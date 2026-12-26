@@ -56,3 +56,15 @@ Ins Register kommen sie nur, wenn sie oft genug gebraucht werden, und dann als u
 - Drei Achsen: `ausgangspunkt`, `entscheidungsrecht`, `problemstruktur`.
 - Paare: Ausgangspunkt mit Entscheidungsrecht, mit Problemstruktur und mit Reihenfolge; Entscheidungsrecht mit Problemstruktur; Hauptarbeitsform mit Reihenfolge.
 - Gerechnet wird mit `scripts/kettenfix/vergleich/ansatz_messen.py`.
+
+## Nachtrag 26.12.2026, 18:50 Uhr: Folgerechnung, festgelegt nach dem ersten Ergebnis
+
+Neun Merkmale und Ansatzfeld treffen im Bestätigungsteil 74,6 %, unter den ersten zwei 86,6 %. Nach der Regel oben reicht das für zwei Vorschläge. Dreißig weitere
+Merkmale bestätigen sich einzeln und bringen zusammen 5 Punkte mehr. Deshalb noch zwei Rechnungen, ausgewählt nur am Auswahlteil:
+
+- Welche wenigen Merkmale bringen das meiste? Schrittweise das Merkmal mit dem größten Gewinn an Log-Wahrscheinlichkeit dazu, ausgehend von neun und Ansatzfeld,
+  höchstens acht Schritte. `verfahren` bleibt außen vor. Getrennt davon: alles, was GeistBERT schon liest (`lernzielniveau`, `weltbezug`, `repraesentation`,
+  `vorwissen`, `anleitung`).
+- Hilft die gewählte Kette als weiteres Merkmal? Dann passt der Vorschlag auch zum Ablauf.
+
+Das Bestätigungsdrittel wird damit ein zweites Mal benutzt. Die Zahlen dieser Folgerechnung sind deshalb etwas zu günstig, und das steht im Bericht.

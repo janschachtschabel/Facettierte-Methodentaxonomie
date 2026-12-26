@@ -1,0 +1,400 @@
+{"fall": "x-0090f684", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-01347093", "m": {"ansatz": [["spiel-simulation", "reflexion"], 2]}}
+{"fall": "x-016c0acb", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-01e537b1", "m": {"ansatz": null}}
+{"fall": "x-0201f489", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-02a64ecd", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-03ecb596", "m": {"ansatz": [["spiel-simulation", "digital-ki"], 2]}}
+{"fall": "x-04927a1f", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-062a7e4e", "m": {"ansatz": [["reflexion"], 2]}}
+{"fall": "x-06fe6578", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-07042266", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-07d0dd71", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-07fdb908", "m": {"ansatz": [["uebung", "digital-ki"], 2]}}
+{"fall": "x-091dc24c", "m": {"ansatz": [["uebung"], 2]}}
+{"fall": "x-09600ea2", "m": {"ansatz": [["instruktion", "kreativ"], 1]}}
+{"fall": "x-0980bb18", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-09ac3e20", "m": {"ansatz": [["digital-ki", "instruktion"], 2]}}
+{"fall": "x-09fd1067", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-0a59c7fa", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-0a68eff3", "m": {"ansatz": null}}
+{"fall": "x-0babcea9", "m": {"ansatz": [["kreativ", "digital-ki"], 2]}}
+{"fall": "x-0c8877dd", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-0cb53245", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-0d72c24b", "m": {"ansatz": [["kreativ", "digital-ki"], 2]}}
+{"fall": "x-0dfffcf5", "m": {"ansatz": null}}
+{"fall": "x-0f7f9163", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-11b7b99e", "m": {"ansatz": [["spiel-simulation"], 1]}}
+{"fall": "x-1249dc18", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-1307a413", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-131ebba6", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-13fd5a87", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-14e8321b", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-14f9856b", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-156a2799", "m": {"ansatz": [["diskurs", "forschend"], 2]}}
+{"fall": "x-15eb7c35", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-16423fed", "m": {"ansatz": [["digital-ki", "kreativ"], 2]}}
+{"fall": "x-17450933", "m": {"ansatz": [["digital-ki", "diskurs"], 1]}}
+{"fall": "x-1745911f", "m": {"ansatz": [["digital-ki", "forschend"], 1]}}
+{"fall": "x-1775c03d", "m": {"ansatz": [["visualisierung"], 2]}}
+{"fall": "x-1876442e", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-18aad156", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-1ac43d1e", "m": {"ansatz": [["kreativ"], 1]}}
+{"fall": "x-1ae15577", "m": {"ansatz": [["visualisierung", "uebung"], 2]}}
+{"fall": "x-1b1d042a", "m": {"ansatz": null}}
+{"fall": "x-1b1dfd2d", "m": {"ansatz": [["kooperativ", "visualisierung"], 1]}}
+{"fall": "x-1bb497c2", "m": {"ansatz": [["forschend", "digital-ki"], 1]}}
+{"fall": "x-1c043924", "m": {"ansatz": [["digital-ki", "uebung"], 2]}}
+{"fall": "x-1c16c626", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-1cbc95b1", "m": {"ansatz": null}}
+{"fall": "x-1cf90361", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-1dc09c8b", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-1df46de7", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-1e6f3c51", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-1f6c0c58", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-1fa32843", "m": {"ansatz": [["uebung"], 2]}}
+{"fall": "x-20451837", "m": {"ansatz": [["kooperativ", "diskurs"], 1]}}
+{"fall": "x-2059a7d9", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-20b6ea3b", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-213cda74", "m": {"ansatz": [["visualisierung", "digital-ki"], 1]}}
+{"fall": "x-22cdcebb", "m": {"ansatz": [["kreativ", "digital-ki"], 2]}}
+{"fall": "x-230a2684", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-260e7fe8", "m": {"ansatz": [["kreativ", "diskurs"], 1]}}
+{"fall": "x-261d62dd", "m": {"ansatz": [["kooperativ", "diskurs"], 2]}}
+{"fall": "x-26891232", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-26e19941", "m": {"ansatz": [["spiel-simulation", "kooperativ"], 2]}}
+{"fall": "x-271755c6", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-2742e8b7", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-2762d6eb", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-27e1245f", "m": {"ansatz": [["digital-ki", "kreativ"], 2]}}
+{"fall": "x-289b2d13", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-28aeb9b3", "m": {"ansatz": [["kooperativ", "visualisierung"], 2]}}
+{"fall": "x-28f00b42", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-2a047a3c", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-2a49c1bc", "m": {"ansatz": [["diskurs", "digital-ki"], 1]}}
+{"fall": "x-2a9e7d28", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-2ba0cbcf", "m": {"ansatz": [["spiel-simulation", "kooperativ"], 2]}}
+{"fall": "x-2c1e5e82", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-2c6d03a5", "m": {"ansatz": [["spiel-simulation"], 1]}}
+{"fall": "x-2ca03702", "m": {"ansatz": [["kreativ", "digital-ki"], 2]}}
+{"fall": "x-2ca6d682", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-2d736035", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-2dcc13e5", "m": {"ansatz": [["kooperativ", "diskurs"], 1]}}
+{"fall": "x-2edda21e", "m": {"ansatz": [["digital-ki", "forschend"], 2]}}
+{"fall": "x-2f2e7cfb", "m": {"ansatz": [["digital-ki", "offen"], 2]}}
+{"fall": "x-2f310963", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-2f32b0ba", "m": {"ansatz": [["instruktion"], 2]}}
+{"fall": "x-30e7daaf", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-32ef7846", "m": {"ansatz": [["spiel-simulation", "uebung"], 2]}}
+{"fall": "x-333c36fe", "m": {"ansatz": [["digital-ki", "uebung"], 2]}}
+{"fall": "x-338e1706", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-36d479c6", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-37102cfe", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-3cd7e61c", "m": {"ansatz": [["spiel-simulation"], 1]}}
+{"fall": "x-3e04edfb", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-3e171f75", "m": {"ansatz": [["spiel-simulation", "uebung"], 2]}}
+{"fall": "x-3e7b653e", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-3e9e9a6d", "m": {"ansatz": [["uebung"], 1]}}
+{"fall": "x-3ecf7226", "m": {"ansatz": [["forschend", "diskurs"], 1]}}
+{"fall": "x-3ffcdfc9", "m": {"ansatz": [["kooperativ", "forschend"], 1]}}
+{"fall": "x-42153a8c", "m": {"ansatz": [["instruktion", "kreativ"], 1]}}
+{"fall": "x-42f098a7", "m": {"ansatz": null}}
+{"fall": "x-43436ffa", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-43b84aba", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-43b8e60a", "m": {"ansatz": [["kooperativ", "digital-ki"], 2]}}
+{"fall": "x-43bebd9f", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-447f060e", "m": {"ansatz": [["spiel-simulation"], 1]}}
+{"fall": "x-44febbad", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-452e3432", "m": {"ansatz": [["spiel-simulation", "uebung"], 2]}}
+{"fall": "x-45382bdc", "m": {"ansatz": [["forschend", "kreativ"], 1]}}
+{"fall": "x-45f8cdc8", "m": {"ansatz": [["digital-ki", "forschend"], 2]}}
+{"fall": "x-482f108b", "m": {"ansatz": [["kreativ"], 1]}}
+{"fall": "x-4ad14337", "m": {"ansatz": [["digital-ki", "kooperativ"], 1]}}
+{"fall": "x-4bcf8663", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-4d212320", "m": {"ansatz": null}}
+{"fall": "x-4d71c0b1", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-4d8c58b3", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-4dac1c07", "m": {"ansatz": [["kreativ", "reflexion"], 2]}}
+{"fall": "x-4ef4d9cf", "m": {"ansatz": [["diskurs", "reflexion"], 2]}}
+{"fall": "x-4f796513", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-504fe8ee", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-50ed8312", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-537ef0bb", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-548dcb43", "m": {"ansatz": null}}
+{"fall": "x-54d01aef", "m": {"ansatz": [["visualisierung"], 2]}}
+{"fall": "x-550d2b6a", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-5521bca9", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-55417a01", "m": {"ansatz": [["reflexion", "visualisierung"], 1]}}
+{"fall": "x-55df15da", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-55e49214", "m": {"ansatz": [["diskurs", "spiel-simulation"], 2]}}
+{"fall": "x-55e4ab0b", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-5697e882", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-56c067ec", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-572eab82", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-57c5c16b", "m": {"ansatz": [["diskurs", "reflexion"], 1]}}
+{"fall": "x-58d26a53", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-59e3cca0", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-59efa117", "m": {"ansatz": [["digital-ki", "kreativ"], 1]}}
+{"fall": "x-5a499f8c", "m": {"ansatz": [["kreativ"], 1]}}
+{"fall": "x-5aca1b3d", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-5ae9df82", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-5b5bf90a", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-5c0f57f8", "m": {"ansatz": [["uebung"], 2]}}
+{"fall": "x-5d6d7b84", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-5d80baea", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-5e94a7ba", "m": {"ansatz": [["forschend", "kooperativ"], 2]}}
+{"fall": "x-5edbf5bb", "m": {"ansatz": [["diskurs", "forschend"], 1]}}
+{"fall": "x-5fac0b1f", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-5fadebbb", "m": {"ansatz": [["visualisierung"], 1]}}
+{"fall": "x-5fb60175", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-603ac1bf", "m": {"ansatz": [["spiel-simulation", "visualisierung"], 2]}}
+{"fall": "x-6095ff87", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-6127b9fa", "m": {"ansatz": [["offen", "kooperativ"], 2]}}
+{"fall": "x-613f32ed", "m": {"ansatz": [["kreativ", "digital-ki"], 2]}}
+{"fall": "x-61bc754e", "m": {"ansatz": [["digital-ki", "forschend"], 1]}}
+{"fall": "x-61eb31be", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-62b74498", "m": {"ansatz": [["digital-ki"], 1]}}
+{"fall": "x-62cb18df", "m": {"ansatz": [["digital-ki", "uebung"], 2]}}
+{"fall": "x-62d06001", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-64988e8a", "m": {"ansatz": [["offen"], 2]}}
+{"fall": "x-64e9173f", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-6543afa1", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-6562ff00", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-672bd869", "m": {"ansatz": [["spiel-simulation", "kooperativ"], 2]}}
+{"fall": "x-67d825fa", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-67fc0b53", "m": {"ansatz": [["kreativ", "visualisierung"], 1]}}
+{"fall": "x-68e659e9", "m": {"ansatz": [["digital-ki", "offen"], 1]}}
+{"fall": "x-69dac004", "m": {"ansatz": [["diskurs", "visualisierung"], 1]}}
+{"fall": "x-69e877f6", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-69fa73b7", "m": {"ansatz": [["diskurs", "reflexion"], 1]}}
+{"fall": "x-6a0b07a2", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-6abfe0d0", "m": {"ansatz": [["forschend", "kooperativ"], 2]}}
+{"fall": "x-6b85d39c", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-6cd70d92", "m": {"ansatz": [["digital-ki", "offen"], 2]}}
+{"fall": "x-6cea2bd1", "m": {"ansatz": [["forschend", "offen"], 2]}}
+{"fall": "x-6e7daf46", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-6fb081e5", "m": {"ansatz": [["digital-ki", "spiel-simulation"], 2]}}
+{"fall": "x-70ffc3d0", "m": {"ansatz": [["forschend", "visualisierung"], 2]}}
+{"fall": "x-71286830", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-7143d58e", "m": {"ansatz": [["kooperativ", "visualisierung"], 2]}}
+{"fall": "x-71d62947", "m": {"ansatz": [["spiel-simulation", "diskurs"], 1]}}
+{"fall": "x-734a63d4", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-7499e3ab", "m": {"ansatz": [["kooperativ"], 1]}}
+{"fall": "x-75de4232", "m": {"ansatz": [["forschend", "kooperativ"], 2]}}
+{"fall": "x-7676c567", "m": {"ansatz": [["kreativ", "instruktion"], 1]}}
+{"fall": "x-76d0e68d", "m": {"ansatz": [["reflexion", "kreativ"], 1]}}
+{"fall": "x-775a0433", "m": {"ansatz": [["kreativ", "reflexion"], 1]}}
+{"fall": "x-7815883d", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-7851beae", "m": {"ansatz": null}}
+{"fall": "x-78b246b1", "m": {"ansatz": [["kooperativ", "visualisierung"], 2]}}
+{"fall": "x-79170f63", "m": {"ansatz": [["forschend", "visualisierung"], 2]}}
+{"fall": "x-7961251f", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-79fe6bc9", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-7a1c6a15", "m": {"ansatz": [["kooperativ", "diskurs"], 2]}}
+{"fall": "x-7a346d37", "m": {"ansatz": [["spiel-simulation"], 1]}}
+{"fall": "x-7abe45f7", "m": {"ansatz": [["diskurs", "reflexion"], 2]}}
+{"fall": "x-7af4a6af", "m": {"ansatz": [["forschend", "digital-ki"], 1]}}
+{"fall": "x-7b986272", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-7bbbc294", "m": {"ansatz": null}}
+{"fall": "x-7c548fb9", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-7c75d709", "m": {"ansatz": [["kreativ", "reflexion"], 2]}}
+{"fall": "x-7ca2f61f", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-7cfe5947", "m": {"ansatz": [["reflexion"], 2]}}
+{"fall": "x-7d13c586", "m": {"ansatz": [["diskurs", "kreativ"], 2]}}
+{"fall": "x-7da0c9f0", "m": {"ansatz": [["kreativ"], 1]}}
+{"fall": "x-7dc44bbe", "m": {"ansatz": null}}
+{"fall": "x-7f331b7a", "m": {"ansatz": [["kreativ", "kooperativ"], 2]}}
+{"fall": "x-814b9809", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-81af476e", "m": {"ansatz": null}}
+{"fall": "x-81f97743", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-82f02190", "m": {"ansatz": [["reflexion", "kooperativ"], 1]}}
+{"fall": "x-8302667b", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-8650b975", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-87dc3c2c", "m": {"ansatz": null}}
+{"fall": "x-884ef657", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-887370db", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-89787c10", "m": {"ansatz": [["forschend", "kooperativ"], 2]}}
+{"fall": "x-8a148310", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-8aa17254", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-8cc5b2e5", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-8cd46ba2", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-8dc0d12d", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-8e416949", "m": {"ansatz": [["digital-ki", "forschend"], 2]}}
+{"fall": "x-8ee2abaa", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-8ef97bab", "m": {"ansatz": [["forschend", "kreativ"], 1]}}
+{"fall": "x-8f18e955", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-90fc75aa", "m": {"ansatz": [["digital-ki"], 1]}}
+{"fall": "x-913ec93e", "m": {"ansatz": [["uebung", "digital-ki"], 2]}}
+{"fall": "x-9145a0a2", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-936598a7", "m": {"ansatz": [["kooperativ", "diskurs"], 2]}}
+{"fall": "x-93faec0c", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-95b4e3d5", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-962418a5", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-9697b586", "m": {"ansatz": null}}
+{"fall": "x-96de994f", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-97142f34", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-97abf3e9", "m": {"ansatz": [["forschend", "diskurs"], 1]}}
+{"fall": "x-97e0b8cb", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-989d8b1c", "m": {"ansatz": [["visualisierung"], 2]}}
+{"fall": "x-98b3f4d8", "m": {"ansatz": [["offen", "digital-ki"], 2]}}
+{"fall": "x-9a554da5", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-9a970ed6", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-9b4738a8", "m": {"ansatz": [["kooperativ", "forschend"], 1]}}
+{"fall": "x-9b84ef72", "m": {"ansatz": [["digital-ki", "forschend"], 2]}}
+{"fall": "x-9bf11380", "m": {"ansatz": [["digital-ki", "kreativ"], 2]}}
+{"fall": "x-9d922b9f", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-9fec758f", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-9ff16779", "m": {"ansatz": [["diskurs", "visualisierung"], 1]}}
+{"fall": "x-a2c573a2", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-a426c3be", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-a47e4bde", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-a4c894bf", "m": {"ansatz": [["spiel-simulation", "digital-ki"], 2]}}
+{"fall": "x-a52c0777", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-a5444aaf", "m": {"ansatz": [["digital-ki", "forschend"], 2]}}
+{"fall": "x-a594e632", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-a77e825e", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-aadc13e8", "m": {"ansatz": [["forschend", "diskurs"], 1]}}
+{"fall": "x-ab5baa2c", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-ac9c6bca", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-ad6440eb", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-adcebc32", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-ae271339", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-aef750bb", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-af4c9449", "m": {"ansatz": [["kreativ"], 1]}}
+{"fall": "x-b03d0bee", "m": {"ansatz": [["visualisierung"], 1]}}
+{"fall": "x-b070f5f4", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-b075c8e8", "m": {"ansatz": [["spiel-simulation", "digital-ki"], 2]}}
+{"fall": "x-b0a66c3c", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-b12c30f5", "m": {"ansatz": [["visualisierung"], 1]}}
+{"fall": "x-b1958819", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-b19df3d9", "m": {"ansatz": [["visualisierung"], 2]}}
+{"fall": "x-b23fb22e", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-b2f8c81e", "m": {"ansatz": [["forschend", "spiel-simulation"], 1]}}
+{"fall": "x-b3560c5a", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-b36c090e", "m": {"ansatz": [["visualisierung"], 1]}}
+{"fall": "x-b52fbe33", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-b5b73a12", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-b5f2679b", "m": {"ansatz": [["spiel-simulation", "uebung"], 2]}}
+{"fall": "x-b6289ec6", "m": {"ansatz": null}}
+{"fall": "x-b69b00b2", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-b71f6784", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-b8b3f020", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-b9feec9a", "m": {"ansatz": [["reflexion"], 2]}}
+{"fall": "x-bb0bf723", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-bb64d728", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-bc098982", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-bc7d580e", "m": {"ansatz": [["kooperativ", "visualisierung"], 2]}}
+{"fall": "x-bcc67c2f", "m": {"ansatz": [["kreativ"], 1]}}
+{"fall": "x-bcdc32f8", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-bd372b90", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-be57f8c5", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-be5eba54", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-beacc2fb", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-bebb2ec8", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-befd7b0f", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-bf9b61d6", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-bfb2ebc8", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-c05bb0cf", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-c1d2c266", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-c2451ee2", "m": {"ansatz": [["forschend", "digital-ki"], 1]}}
+{"fall": "x-c30b9907", "m": {"ansatz": null}}
+{"fall": "x-c5b41689", "m": {"ansatz": [["digital-ki", "forschend"], 1]}}
+{"fall": "x-c5d8f88a", "m": {"ansatz": null}}
+{"fall": "x-c5dc6ca9", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-c60ccd41", "m": {"ansatz": [["spiel-simulation", "diskurs"], 2]}}
+{"fall": "x-c75cf28e", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-c7d86323", "m": {"ansatz": [["kooperativ"], 1]}}
+{"fall": "x-c7d9db3f", "m": {"ansatz": [["forschend", "spiel-simulation"], 1]}}
+{"fall": "x-c7f16d9a", "m": {"ansatz": [["visualisierung"], 1]}}
+{"fall": "x-c838a53f", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-c8d69775", "m": {"ansatz": [["kooperativ", "visualisierung"], 2]}}
+{"fall": "x-ca3f5bc7", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-cb0584d2", "m": {"ansatz": [["diskurs", "kreativ"], 1]}}
+{"fall": "x-cb55d198", "m": {"ansatz": null}}
+{"fall": "x-cbd0d223", "m": {"ansatz": null}}
+{"fall": "x-cbfe210a", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-cd036f1f", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-cd9391c4", "m": {"ansatz": [["forschend", "visualisierung"], 2]}}
+{"fall": "x-cda49c93", "m": {"ansatz": [["forschend", "digital-ki"], 1]}}
+{"fall": "x-cdcff8da", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-cdf65474", "m": {"ansatz": null}}
+{"fall": "x-ce389724", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-cedc5876", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-cfe0ace4", "m": {"ansatz": [["digital-ki", "forschend"], 2]}}
+{"fall": "x-d0674c33", "m": {"ansatz": [["forschend", "digital-ki"], 1]}}
+{"fall": "x-d0df6f0a", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-d1c45477", "m": {"ansatz": [["digital-ki", "visualisierung"], 1]}}
+{"fall": "x-d1f6c230", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-d35c631c", "m": {"ansatz": [["visualisierung"], 2]}}
+{"fall": "x-d45546d0", "m": {"ansatz": [["offen", "digital-ki"], 1]}}
+{"fall": "x-d46d45ef", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-d490c48f", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-d4e05c22", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-d4ff850c", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-d57a6ca8", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-d5c3154e", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-d6baecce", "m": {"ansatz": [["digital-ki", "forschend"], 1]}}
+{"fall": "x-d71c85b9", "m": {"ansatz": [["offen"], 1]}}
+{"fall": "x-d8c98068", "m": {"ansatz": null}}
+{"fall": "x-d9438c6f", "m": {"ansatz": [["diskurs"], 1]}}
+{"fall": "x-d96d178a", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-da44c7e1", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-daa26d43", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-dcf74f24", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-ddebd208", "m": {"ansatz": [["digital-ki"], 1]}}
+{"fall": "x-de30f6fa", "m": {"ansatz": [["diskurs", "spiel-simulation"], 2]}}
+{"fall": "x-de5a107f", "m": {"ansatz": [["spiel-simulation", "digital-ki"], 1]}}
+{"fall": "x-de80101c", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-df1c8084", "m": {"ansatz": [["kreativ", "digital-ki"], 2]}}
+{"fall": "x-df414590", "m": {"ansatz": [["kooperativ", "kreativ"], 2]}}
+{"fall": "x-df620331", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}
+{"fall": "x-e025925a", "m": {"ansatz": [["uebung", "spiel-simulation"], 2]}}
+{"fall": "x-e2b0f79e", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-e2f5f023", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-e3d06a45", "m": {"ansatz": [["spiel-simulation", "reflexion"], 2]}}
+{"fall": "x-e439fd18", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-e44258da", "m": {"ansatz": [["kooperativ"], 2]}}
+{"fall": "x-e579577f", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-e718631e", "m": {"ansatz": [["kooperativ"], 1]}}
+{"fall": "x-e74785fb", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-e7d83eaa", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-e84b86af", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-e929ae3d", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-e93675a9", "m": {"ansatz": [["visualisierung"], 1]}}
+{"fall": "x-e9b03d04", "m": {"ansatz": [["digital-ki", "forschend"], 1]}}
+{"fall": "x-e9ffba12", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-eb538fda", "m": {"ansatz": [["reflexion"], 1]}}
+{"fall": "x-ec172750", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-ecf787e1", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-ed0599df", "m": {"ansatz": [["instruktion"], 1]}}
+{"fall": "x-ed0e7a7b", "m": {"ansatz": [["digital-ki", "kooperativ"], 2]}}
+{"fall": "x-ed29ad51", "m": {"ansatz": [["reflexion", "digital-ki"], 1]}}
+{"fall": "x-ed82d7bd", "m": {"ansatz": null}}
+{"fall": "x-edbecd98", "m": {"ansatz": [["reflexion"], 2]}}
+{"fall": "x-ee25eeed", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-eeed1af7", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-eef79de7", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-ef35f9cd", "m": {"ansatz": [["spiel-simulation"], 2]}}
+{"fall": "x-ef85c6f7", "m": {"ansatz": [["kooperativ", "forschend"], 2]}}
+{"fall": "x-f07ad68b", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-f1126236", "m": {"ansatz": [["diskurs"], 2]}}
+{"fall": "x-f1afee06", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-f1e0c9ce", "m": {"ansatz": [["visualisierung", "offen"], 1]}}
+{"fall": "x-f2f0a596", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-f37d1c81", "m": {"ansatz": [["forschend"], 1]}}
+{"fall": "x-f396b6e2", "m": {"ansatz": [["digital-ki"], 1]}}
+{"fall": "x-f5be7d16", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-f6ccceb5", "m": {"ansatz": [["diskurs", "kooperativ"], 1]}}
+{"fall": "x-f78f1698", "m": {"ansatz": [["offen"], 2]}}
+{"fall": "x-f90bde33", "m": {"ansatz": [["kreativ", "digital-ki"], 1]}}
+{"fall": "x-f98d6fc3", "m": {"ansatz": null}}
+{"fall": "x-f9fc6090", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-fa5f8460", "m": {"ansatz": [["digital-ki"], 1]}}
+{"fall": "x-fc288fc2", "m": {"ansatz": null}}
+{"fall": "x-fc7f40f8", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-fd09fff4", "m": {"ansatz": [["kreativ"], 2]}}
+{"fall": "x-fd198d24", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-fd6b83a1", "m": {"ansatz": null}}
+{"fall": "x-fe7834f3", "m": {"ansatz": [["forschend"], 2]}}
+{"fall": "x-ff059ef9", "m": {"ansatz": [["digital-ki"], 2]}}
+{"fall": "x-ff254198", "m": {"ansatz": [["forschend", "digital-ki"], 2]}}

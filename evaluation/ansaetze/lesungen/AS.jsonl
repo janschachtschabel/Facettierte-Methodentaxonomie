@@ -1,0 +1,400 @@
+{"fall": "x-0090f684", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-01347093", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-016c0acb", "m": {"erster": ["diskursiv", 1]}}
+{"fall": "x-01e537b1", "m": {"erster": ["fallbasiert", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-0201f489", "m": {"erster": ["entdeckend", 2]}}
+{"fall": "x-02a64ecd", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-03ecb596", "m": {"erster": ["spielbasiert", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-04927a1f", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-062a7e4e", "m": {"erster": ["reflexiv", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-06fe6578", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-07042266", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-07d0dd71", "m": {"erster": ["forschend", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-07fdb908", "m": {"erster": ["uebend", 2], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-091dc24c", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-09600ea2", "m": {"erster": ["handlungsorientiert-werkstueck", 2]}}
+{"fall": "x-0980bb18", "m": {"erster": ["diskursiv", 2], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-09ac3e20", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-09fd1067", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["diskursiv", 2]}}
+{"fall": "x-0a59c7fa", "m": {"erster": ["fragend-entwickelnd", 2]}}
+{"fall": "x-0a68eff3", "m": {"erster": ["diskursiv", 1], "zweiter": ["situiert", 1]}}
+{"fall": "x-0babcea9", "m": {"erster": ["handlungsorientiert-werkstueck", 2]}}
+{"fall": "x-0c8877dd", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["spielbasiert", 1]}}
+{"fall": "x-0cb53245", "m": {"erster": ["forschend", 2]}}
+{"fall": "x-0d72c24b", "m": {"erster": ["kollaborativ", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-0dfffcf5", "m": {"erster": ["kooperativ", 1], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-0f7f9163", "m": {"erster": ["fallbasiert", 2], "zweiter": ["problemorientiert", 1]}}
+{"fall": "x-11b7b99e", "m": {"erster": ["kommunikativ-sprache", 2], "zweiter": ["uebend", 1]}}
+{"fall": "x-1249dc18", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-1307a413", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-131ebba6", "m": {"erster": ["diskursiv", 2], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-13fd5a87", "m": {"erster": ["individualisiert", 1], "zweiter": ["selbstgesteuert", 1]}}
+{"fall": "x-14e8321b", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-14f9856b", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["direkte-instruktion", 1]}}
+{"fall": "x-156a2799", "m": {"erster": ["fallbasiert", 2], "zweiter": ["diskursiv", 2]}}
+{"fall": "x-15eb7c35", "m": {"erster": ["forschend", 1], "zweiter": ["bilingualer-sachfachunterricht", 2]}}
+{"fall": "x-16423fed", "m": {"erster": ["lernen-durch-lehren", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-17450933", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-1745911f", "m": {"erster": ["entdeckend", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-1775c03d", "m": {"erster": ["kollaborativ", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-1876442e", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 2]}}
+{"fall": "x-18aad156", "m": {"erster": ["lernen-durch-lehren", 1], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-1ac43d1e", "m": {"erster": ["aufgabenbasiert", 1], "zweiter": ["uebend", 1]}}
+{"fall": "x-1ae15577", "m": {"erster": ["uebend", 2], "zweiter": ["peer-gestuetzt", 2]}}
+{"fall": "x-1b1d042a", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-1b1dfd2d", "m": {"erster": ["kooperativ", 1]}}
+{"fall": "x-1bb497c2", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-1c043924", "m": {"erster": ["uebend", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-1c16c626", "m": {"erster": ["lernen-durch-lehren", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-1cbc95b1", "m": {"erster": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-1cf90361", "m": {"erster": ["forschend", 1]}}
+{"fall": "x-1dc09c8b", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-1df46de7", "m": {"erster": ["diskursiv", 1]}}
+{"fall": "x-1e6f3c51", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-1f6c0c58", "m": {"erster": ["forschend", 1], "zweiter": ["arbeitsprozessorientiert", 1]}}
+{"fall": "x-1fa32843", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-20451837", "m": {"erster": ["kooperativ", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-2059a7d9", "m": {"erster": ["diskursiv", 1], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-20b6ea3b", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-213cda74", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-22cdcebb", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-230a2684", "m": {"erster": ["keiner", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-260e7fe8", "m": {"erster": ["kollaborativ", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-261d62dd", "m": {"erster": ["diskursiv", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-26891232", "m": {"erster": ["entdeckend", 1], "zweiter": ["situiert", 1]}}
+{"fall": "x-26e19941", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-271755c6", "m": {"erster": ["biografieorientiert", 1]}}
+{"fall": "x-2742e8b7", "m": {"erster": ["erfahrungsorientiert", 2], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-2762d6eb", "m": {"erster": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-27e1245f", "m": {"erster": ["sinnlich-aesthetisch", 2], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-289b2d13", "m": {"erster": ["diskursiv", 1]}}
+{"fall": "x-28aeb9b3", "m": {"erster": ["lernen-durch-lehren", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-28f00b42", "m": {"erster": ["biografieorientiert", 2], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-2a047a3c", "m": {"erster": ["diskursiv", 1]}}
+{"fall": "x-2a49c1bc", "m": {"erster": ["diskursiv", 2], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-2a9e7d28", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-2ba0cbcf", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-2c1e5e82", "m": {"erster": ["kooperativ", 1], "zweiter": ["forschend", 1]}}
+{"fall": "x-2c6d03a5", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-2ca03702", "m": {"erster": ["kollaborativ", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-2ca6d682", "m": {"erster": ["uebend", 1]}}
+{"fall": "x-2d736035", "m": {"erster": ["diskursiv", 2], "zweiter": ["fragend-entwickelnd", 1]}}
+{"fall": "x-2dcc13e5", "m": {"erster": ["kooperativ", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-2edda21e", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-2f2e7cfb", "m": {"erster": ["entdeckend", 1], "zweiter": ["erfahrungsorientiert", 1]}}
+{"fall": "x-2f310963", "m": {"erster": ["diskursiv", 2], "zweiter": ["transformativ", 1]}}
+{"fall": "x-2f32b0ba", "m": {"erster": ["direkte-instruktion", 1], "zweiter": ["uebend", 1]}}
+{"fall": "x-30e7daaf", "m": {"erster": ["forschend", 2], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-32ef7846", "m": {"erster": ["uebend", 2], "zweiter": ["spielbasiert", 1]}}
+{"fall": "x-333c36fe", "m": {"erster": ["uebend", 1]}}
+{"fall": "x-338e1706", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-36d479c6", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["arbeitsprozessorientiert", 1]}}
+{"fall": "x-37102cfe", "m": {"erster": ["problemorientiert", 1]}}
+{"fall": "x-3cd7e61c", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-3e04edfb", "m": {"erster": ["entdeckend", 2], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-3e171f75", "m": {"erster": ["uebend", 2], "zweiter": ["peer-gestuetzt", 2]}}
+{"fall": "x-3e7b653e", "m": {"erster": ["uebend", 2], "zweiter": ["kommunikativ-sprache", 1]}}
+{"fall": "x-3e9e9a6d", "m": {"erster": ["kollaborativ", 1], "zweiter": ["uebend", 1]}}
+{"fall": "x-3ecf7226", "m": {"erster": ["erfahrungsorientiert", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-3ffcdfc9", "m": {"erster": ["kooperativ", 2], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-42153a8c", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-42f098a7", "m": {"erster": ["direkte-instruktion", 1], "zweiter": ["peer-gestuetzt", 1]}}
+{"fall": "x-43436ffa", "m": {"erster": ["entdeckend", 2], "zweiter": ["konzeptwechsel-konflikt", 1]}}
+{"fall": "x-43b84aba", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["forschend", 1]}}
+{"fall": "x-43b8e60a", "m": {"erster": ["lernen-durch-lehren", 1], "zweiter": ["forschend", 1]}}
+{"fall": "x-43bebd9f", "m": {"erster": ["diskursiv", 2], "zweiter": ["fallbasiert", 2]}}
+{"fall": "x-447f060e", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-44febbad", "m": {"erster": ["entdeckend", 2], "zweiter": ["forschend", 1]}}
+{"fall": "x-452e3432", "m": {"erster": ["uebend", 1]}}
+{"fall": "x-45382bdc", "m": {"erster": ["entdeckend", 2]}}
+{"fall": "x-45f8cdc8", "m": {"erster": ["entdeckend", 2], "zweiter": ["individualisiert", 2]}}
+{"fall": "x-482f108b", "m": {"erster": ["kooperativ", 1], "zweiter": ["konzeptwechsel-konflikt", 1]}}
+{"fall": "x-4ad14337", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-4bcf8663", "m": {"erster": ["forschend", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-4d212320", "m": {"erster": ["direkte-instruktion", 1]}}
+{"fall": "x-4d71c0b1", "m": {"erster": ["lernen-durch-lehren", 2], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-4d8c58b3", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 2]}}
+{"fall": "x-4dac1c07", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-4ef4d9cf", "m": {"erster": ["diskursiv", 2], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-4f796513", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-504fe8ee", "m": {"erster": ["individualisiert", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-50ed8312", "m": {"erster": ["fragend-entwickelnd", 2], "zweiter": ["bilingualer-sachfachunterricht", 1]}}
+{"fall": "x-537ef0bb", "m": {"erster": ["diskursiv", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-548dcb43", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-54d01aef", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-550d2b6a", "m": {"erster": ["spielbasiert", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-5521bca9", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-55417a01", "m": {"erster": ["reflexiv", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-55df15da", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-55e49214", "m": {"erster": ["bilingualer-sachfachunterricht", 2], "zweiter": ["diskursiv", 2]}}
+{"fall": "x-55e4ab0b", "m": {"erster": ["individualisiert", 1]}}
+{"fall": "x-5697e882", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-56c067ec", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-572eab82", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["transformativ", 1]}}
+{"fall": "x-57c5c16b", "m": {"erster": ["diskursiv", 2], "zweiter": ["transformativ", 1]}}
+{"fall": "x-58d26a53", "m": {"erster": ["konzeptwechsel-konflikt", 1], "zweiter": ["bilingualer-sachfachunterricht", 2]}}
+{"fall": "x-59e3cca0", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-59efa117", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["uebend", 1]}}
+{"fall": "x-5a499f8c", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-5aca1b3d", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-5ae9df82", "m": {"erster": ["entdeckend", 2], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-5b5bf90a", "m": {"erster": ["diskursiv", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-5c0f57f8", "m": {"erster": ["uebend", 2], "zweiter": ["individualisiert", 2]}}
+{"fall": "x-5d6d7b84", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-5d80baea", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-5e94a7ba", "m": {"erster": ["kooperativ", 1], "zweiter": ["lernen-durch-lehren", 1]}}
+{"fall": "x-5edbf5bb", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-5fac0b1f", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["uebend", 1]}}
+{"fall": "x-5fadebbb", "m": {"erster": ["kontrastbildung", 1], "zweiter": ["fragend-entwickelnd", 1]}}
+{"fall": "x-5fb60175", "m": {"erster": ["fallbasiert", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-603ac1bf", "m": {"erster": ["erfahrungsorientiert", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-6095ff87", "m": {"erster": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-6127b9fa", "m": {"erster": ["kooperativ", 2], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-613f32ed", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-61bc754e", "m": {"erster": ["entdeckend", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-61eb31be", "m": {"erster": ["forschend", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-62b74498", "m": {"erster": ["selbstgesteuert", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-62cb18df", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["uebend", 2]}}
+{"fall": "x-62d06001", "m": {"erster": ["forschend", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-64988e8a", "m": {"erster": ["offener-unterricht", 1], "zweiter": ["projektorientiert", 1]}}
+{"fall": "x-64e9173f", "m": {"erster": ["diskursiv", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-6543afa1", "m": {"erster": ["diskursiv", 1], "zweiter": ["transformativ", 1]}}
+{"fall": "x-6562ff00", "m": {"erster": ["entdeckend", 2], "zweiter": ["situiert", 1]}}
+{"fall": "x-672bd869", "m": {"erster": ["lernen-durch-lehren", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-67d825fa", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["projektorientiert", 1]}}
+{"fall": "x-67fc0b53", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-68e659e9", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-69dac004", "m": {"erster": ["kooperativ", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-69e877f6", "m": {"erster": ["forschend", 2], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-69fa73b7", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-6a0b07a2", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-6abfe0d0", "m": {"erster": ["forschend", 1], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-6b85d39c", "m": {"erster": ["entdeckend", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-6cd70d92", "m": {"erster": ["projektorientiert", 2], "zweiter": ["handlungsorientiert-werkstueck", 2]}}
+{"fall": "x-6cea2bd1", "m": {"erster": ["forschend", 1], "zweiter": ["offener-unterricht", 1]}}
+{"fall": "x-6e7daf46", "m": {"erster": ["individualisiert", 1]}}
+{"fall": "x-6fb081e5", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["uebend", 2]}}
+{"fall": "x-70ffc3d0", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-71286830", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-7143d58e", "m": {"erster": ["kooperativ", 1], "zweiter": ["lernen-durch-lehren", 1]}}
+{"fall": "x-71d62947", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-734a63d4", "m": {"erster": ["spielbasiert", 1], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-7499e3ab", "m": {"erster": ["kooperativ", 1]}}
+{"fall": "x-75de4232", "m": {"erster": ["forschend", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-7676c567", "m": {"erster": ["direkte-instruktion", 1]}}
+{"fall": "x-76d0e68d", "m": {"erster": ["sinnlich-aesthetisch", 2], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-775a0433", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-7815883d", "m": {"erster": ["entdeckend", 1], "zweiter": ["forschend", 1]}}
+{"fall": "x-7851beae", "m": {"erster": ["kooperativ", 1], "zweiter": ["situiert", 1]}}
+{"fall": "x-78b246b1", "m": {"erster": ["kooperativ", 2], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-79170f63", "m": {"erster": ["forschend", 1], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-7961251f", "m": {"erster": ["forschend", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-79fe6bc9", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["direkte-instruktion", 1]}}
+{"fall": "x-7a1c6a15", "m": {"erster": ["diskursiv", 2], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-7a346d37", "m": {"erster": ["spielbasiert", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-7abe45f7", "m": {"erster": ["diskursiv", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-7af4a6af", "m": {"erster": ["forschend", 1], "zweiter": ["lernen-durch-lehren", 1]}}
+{"fall": "x-7b986272", "m": {"erster": ["diskursiv", 1], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-7bbbc294", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-7c548fb9", "m": {"erster": ["entdeckend", 1], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-7c75d709", "m": {"erster": ["biografieorientiert", 2], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-7ca2f61f", "m": {"erster": ["spielbasiert", 1], "zweiter": ["uebend", 1]}}
+{"fall": "x-7cfe5947", "m": {"erster": ["biografieorientiert", 2], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-7d13c586", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-7da0c9f0", "m": {"erster": ["uebend", 1]}}
+{"fall": "x-7dc44bbe", "m": {"erster": ["kommunikativ-sprache", 1], "zweiter": ["fragend-entwickelnd", 1]}}
+{"fall": "x-7f331b7a", "m": {"erster": ["kommunikativ-sprache", 2], "zweiter": ["aufgabenbasiert", 1]}}
+{"fall": "x-814b9809", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-81af476e", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["situationsorientiert", 1]}}
+{"fall": "x-81f97743", "m": {"erster": ["diskursiv", 2], "zweiter": ["simulationsbasiert", 2]}}
+{"fall": "x-82f02190", "m": {"erster": ["erfahrungsorientiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-8302667b", "m": {"erster": ["forschend", 1]}}
+{"fall": "x-8650b975", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-87dc3c2c", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["erfahrungsorientiert", 1]}}
+{"fall": "x-884ef657", "m": {"erster": ["entdeckend", 1], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-887370db", "m": {"erster": ["sinnlich-aesthetisch", 2]}}
+{"fall": "x-89787c10", "m": {"erster": ["forschend", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-8a148310", "m": {"erster": ["forschend", 1], "zweiter": ["arbeitsprozessorientiert", 1]}}
+{"fall": "x-8aa17254", "m": {"erster": ["simulationsbasiert", 1], "zweiter": ["erfahrungsorientiert", 1]}}
+{"fall": "x-8cc5b2e5", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-8cd46ba2", "m": {"erster": ["diskursiv", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-8dc0d12d", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-8e416949", "m": {"erster": ["entdeckend", 2], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-8ee2abaa", "m": {"erster": ["diskursiv", 2], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-8ef97bab", "m": {"erster": ["entdeckend", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-8f18e955", "m": {"erster": ["forschend", 2], "zweiter": ["konzeptwechsel-konflikt", 1]}}
+{"fall": "x-90fc75aa", "m": {"erster": ["individualisiert", 1]}}
+{"fall": "x-913ec93e", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-9145a0a2", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-936598a7", "m": {"erster": ["diskursiv", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-93faec0c", "m": {"erster": ["forschend", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-95b4e3d5", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["flipped", 1]}}
+{"fall": "x-962418a5", "m": {"erster": ["forschend", 1]}}
+{"fall": "x-9697b586", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-96de994f", "m": {"erster": ["biografieorientiert", 1]}}
+{"fall": "x-97142f34", "m": {"erster": ["entdeckend", 1], "zweiter": ["forschend", 1]}}
+{"fall": "x-97abf3e9", "m": {"erster": ["fallbasiert", 1], "zweiter": ["problemorientiert", 1]}}
+{"fall": "x-97e0b8cb", "m": {"erster": ["spielbasiert", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-989d8b1c", "m": {"erster": ["kooperativ", 2]}}
+{"fall": "x-98b3f4d8", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["projektorientiert", 1]}}
+{"fall": "x-9a554da5", "m": {"erster": ["problemorientiert", 1], "zweiter": ["forschend", 1]}}
+{"fall": "x-9a970ed6", "m": {"erster": ["entdeckend", 2], "zweiter": ["forschend", 1]}}
+{"fall": "x-9b4738a8", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-9b84ef72", "m": {"erster": ["fallbasiert", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-9bf11380", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["projektorientiert", 1]}}
+{"fall": "x-9d922b9f", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-9fec758f", "m": {"erster": ["individualisiert", 1], "zweiter": ["handlungsorientiert-werkstueck", 2]}}
+{"fall": "x-9ff16779", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["transformativ", 1]}}
+{"fall": "x-a2c573a2", "m": {"erster": ["entdeckend", 2], "zweiter": ["forschend", 1]}}
+{"fall": "x-a426c3be", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-a47e4bde", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-a4c894bf", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["erfahrungsorientiert", 1]}}
+{"fall": "x-a52c0777", "m": {"erster": ["kooperativ", 2], "zweiter": ["lernen-durch-lehren", 2]}}
+{"fall": "x-a5444aaf", "m": {"erster": ["entdeckend", 2]}}
+{"fall": "x-a594e632", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-a77e825e", "m": {"erster": ["entdeckend", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-aadc13e8", "m": {"erster": ["konzeptwechsel-konflikt", 1], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-ab5baa2c", "m": {"erster": ["entdeckend", 2], "zweiter": ["forschend", 1]}}
+{"fall": "x-ac9c6bca", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-ad6440eb", "m": {"erster": ["problemorientiert", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-adcebc32", "m": {"erster": ["kooperativ", 1], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-ae271339", "m": {"erster": ["selbstgesteuert", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-aef750bb", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-af4c9449", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-b03d0bee", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-b070f5f4", "m": {"erster": ["kooperativ", 2], "zweiter": ["lernen-durch-lehren", 2]}}
+{"fall": "x-b075c8e8", "m": {"erster": ["uebend", 1], "zweiter": ["spielbasiert", 1]}}
+{"fall": "x-b0a66c3c", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-b12c30f5", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-b1958819", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["erfahrungsorientiert", 1]}}
+{"fall": "x-b19df3d9", "m": {"erster": ["selbstgesteuert", 1], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-b23fb22e", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-b2f8c81e", "m": {"erster": ["forschend", 1], "zweiter": ["bilingualer-sachfachunterricht", 2]}}
+{"fall": "x-b3560c5a", "m": {"erster": ["kollaborativ", 1]}}
+{"fall": "x-b36c090e", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-b52fbe33", "m": {"erster": ["sinnlich-aesthetisch", 2], "zweiter": ["erfahrungsorientiert", 1]}}
+{"fall": "x-b5b73a12", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-b5f2679b", "m": {"erster": ["uebend", 2], "zweiter": ["spielbasiert", 1]}}
+{"fall": "x-b6289ec6", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-b69b00b2", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-b71f6784", "m": {"erster": ["fragend-entwickelnd", 2]}}
+{"fall": "x-b8b3f020", "m": {"erster": ["kooperativ", 2], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-b9feec9a", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["reflexiv", 2]}}
+{"fall": "x-bb0bf723", "m": {"erster": ["forschend", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-bb64d728", "m": {"erster": ["forschend", 1], "zweiter": ["situiert", 1]}}
+{"fall": "x-bc098982", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-bc7d580e", "m": {"erster": ["kooperativ", 1]}}
+{"fall": "x-bcc67c2f", "m": {"erster": ["biografieorientiert", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-bcdc32f8", "m": {"erster": ["arbeitsprozessorientiert", 1]}}
+{"fall": "x-bd372b90", "m": {"erster": ["selbstgesteuert", 1], "zweiter": ["kommunikativ-sprache", 1]}}
+{"fall": "x-be57f8c5", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-be5eba54", "m": {"erster": ["direkte-instruktion", 1]}}
+{"fall": "x-beacc2fb", "m": {"erster": ["forschend", 1], "zweiter": ["offener-unterricht", 1]}}
+{"fall": "x-bebb2ec8", "m": {"erster": ["biografieorientiert", 2]}}
+{"fall": "x-befd7b0f", "m": {"erster": ["simulationsbasiert", 1], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-bf9b61d6", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["diskursiv", 2]}}
+{"fall": "x-bfb2ebc8", "m": {"erster": ["entdeckend", 1], "zweiter": ["kontrastbildung", 2]}}
+{"fall": "x-c05bb0cf", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-c1d2c266", "m": {"erster": ["simulationsbasiert", 2], "zweiter": ["fallbasiert", 2]}}
+{"fall": "x-c2451ee2", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-c30b9907", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["kommunikativ-sprache", 1]}}
+{"fall": "x-c5b41689", "m": {"erster": ["entdeckend", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-c5d8f88a", "m": {"erster": ["situationsorientiert", 1]}}
+{"fall": "x-c5dc6ca9", "m": {"erster": ["diskursiv", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-c60ccd41", "m": {"erster": ["diskursiv", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-c75cf28e", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-c7d86323", "m": {"erster": ["kooperativ", 1]}}
+{"fall": "x-c7d9db3f", "m": {"erster": ["problemorientiert", 1], "zweiter": ["fallbasiert", 1]}}
+{"fall": "x-c7f16d9a", "m": {"erster": ["entdeckend", 1], "zweiter": ["peer-gestuetzt", 1]}}
+{"fall": "x-c838a53f", "m": {"erster": ["spielbasiert", 2]}}
+{"fall": "x-c8d69775", "m": {"erster": ["kooperativ", 1], "zweiter": ["lernen-durch-lehren", 1]}}
+{"fall": "x-ca3f5bc7", "m": {"erster": ["erfahrungsorientiert", 2], "zweiter": ["situiert", 1]}}
+{"fall": "x-cb0584d2", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-cb55d198", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-cbd0d223", "m": {"erster": ["fragend-entwickelnd", 2]}}
+{"fall": "x-cbfe210a", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-cd036f1f", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-cd9391c4", "m": {"erster": ["fallbasiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-cda49c93", "m": {"erster": ["entdeckend", 2]}}
+{"fall": "x-cdcff8da", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-cdf65474", "m": {"erster": ["bilingualer-sachfachunterricht", 2], "zweiter": ["fragend-entwickelnd", 1]}}
+{"fall": "x-ce389724", "m": {"erster": ["forschend", 1], "zweiter": ["kontrastbildung", 1]}}
+{"fall": "x-cedc5876", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-cfe0ace4", "m": {"erster": ["entdeckend", 1], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-d0674c33", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-d0df6f0a", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["forschend", 2]}}
+{"fall": "x-d1c45477", "m": {"erster": ["kontrastbildung", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-d1f6c230", "m": {"erster": ["erfahrungsorientiert", 1]}}
+{"fall": "x-d35c631c", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-d45546d0", "m": {"erster": ["kollaborativ", 1], "zweiter": ["selbstorganisiert", 1]}}
+{"fall": "x-d46d45ef", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-d490c48f", "m": {"erster": ["entdeckend", 2], "zweiter": ["genetisch", 1]}}
+{"fall": "x-d4e05c22", "m": {"erster": ["entdeckend", 2]}}
+{"fall": "x-d4ff850c", "m": {"erster": ["forschend", 2], "zweiter": ["entdeckend", 2]}}
+{"fall": "x-d57a6ca8", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-d5c3154e", "m": {"erster": ["simulationsbasiert", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-d6baecce", "m": {"erster": ["situiert", 1], "zweiter": ["kooperativ", 2]}}
+{"fall": "x-d71c85b9", "m": {"erster": ["arbeitsprozessorientiert", 1], "zweiter": ["situiert", 1]}}
+{"fall": "x-d8c98068", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-d9438c6f", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["peer-gestuetzt", 1]}}
+{"fall": "x-d96d178a", "m": {"erster": ["kommunikativ-sprache", 2], "zweiter": ["uebend", 2]}}
+{"fall": "x-da44c7e1", "m": {"erster": ["uebend", 2]}}
+{"fall": "x-daa26d43", "m": {"erster": ["lernen-durch-lehren", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-dcf74f24", "m": {"erster": ["kommunikativ-sprache", 2]}}
+{"fall": "x-ddebd208", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-de30f6fa", "m": {"erster": ["diskursiv", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-de5a107f", "m": {"erster": ["spielbasiert", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-de80101c", "m": {"erster": ["entdeckend", 2], "zweiter": ["forschend", 1]}}
+{"fall": "x-df1c8084", "m": {"erster": ["handlungsorientiert-werkstueck", 2], "zweiter": ["selbstgesteuert", 1]}}
+{"fall": "x-df414590", "m": {"erster": ["kooperativ", 2], "zweiter": ["lernen-durch-lehren", 2]}}
+{"fall": "x-df620331", "m": {"erster": ["entdeckend", 2], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-e025925a", "m": {"erster": ["uebend", 2], "zweiter": ["spielbasiert", 1]}}
+{"fall": "x-e2b0f79e", "m": {"erster": ["konzeptwechsel-konflikt", 1], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-e2f5f023", "m": {"erster": ["kooperativ", 1], "zweiter": ["lernen-durch-lehren", 1]}}
+{"fall": "x-e3d06a45", "m": {"erster": ["erfahrungsorientiert", 2], "zweiter": ["simulationsbasiert", 1]}}
+{"fall": "x-e439fd18", "m": {"erster": ["entdeckend", 1]}}
+{"fall": "x-e44258da", "m": {"erster": ["lernen-durch-lehren", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-e579577f", "m": {"erster": ["diskursiv", 2]}}
+{"fall": "x-e718631e", "m": {"erster": ["kollaborativ", 2]}}
+{"fall": "x-e74785fb", "m": {"erster": ["forschend", 2]}}
+{"fall": "x-e7d83eaa", "m": {"erster": ["forschend", 2], "zweiter": ["uebend", 1]}}
+{"fall": "x-e84b86af", "m": {"erster": ["kooperativ", 1]}}
+{"fall": "x-e929ae3d", "m": {"erster": ["biografieorientiert", 2], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-e93675a9", "m": {"erster": ["entdeckend", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-e9b03d04", "m": {"erster": ["entdeckend", 1], "zweiter": ["selbstgesteuert", 1]}}
+{"fall": "x-e9ffba12", "m": {"erster": ["sinnlich-aesthetisch", 2], "zweiter": ["kollaborativ", 1]}}
+{"fall": "x-eb538fda", "m": {"erster": ["biografieorientiert", 2], "zweiter": ["fragend-entwickelnd", 1]}}
+{"fall": "x-ec172750", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-ecf787e1", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-ed0599df", "m": {"erster": ["fragend-entwickelnd", 1], "zweiter": ["direkte-instruktion", 1]}}
+{"fall": "x-ed0e7a7b", "m": {"erster": ["kollaborativ", 1]}}
+{"fall": "x-ed29ad51", "m": {"erster": ["reflexiv", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-ed82d7bd", "m": {"erster": ["aufgabenbasiert", 1], "zweiter": ["kommunikativ-sprache", 1]}}
+{"fall": "x-edbecd98", "m": {"erster": ["reflexiv", 1], "zweiter": ["biografieorientiert", 1]}}
+{"fall": "x-ee25eeed", "m": {"erster": ["entdeckend", 2], "zweiter": ["forschend", 1]}}
+{"fall": "x-eeed1af7", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["handlungsorientiert-werkstueck", 1]}}
+{"fall": "x-eef79de7", "m": {"erster": ["konzeptwechsel-konflikt", 2], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-ef35f9cd", "m": {"erster": ["sinnlich-aesthetisch", 1], "zweiter": ["spielbasiert", 1]}}
+{"fall": "x-ef85c6f7", "m": {"erster": ["kooperativ", 2], "zweiter": ["entdeckend", 2]}}
+{"fall": "x-f07ad68b", "m": {"erster": ["entdeckend", 1], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-f1126236", "m": {"erster": ["diskursiv", 2], "zweiter": ["transformativ", 1]}}
+{"fall": "x-f1afee06", "m": {"erster": ["fallbasiert", 1]}}
+{"fall": "x-f1e0c9ce", "m": {"erster": ["kooperativ", 2], "zweiter": ["peer-gestuetzt", 1]}}
+{"fall": "x-f2f0a596", "m": {"erster": ["forschend", 1]}}
+{"fall": "x-f37d1c81", "m": {"erster": ["fallbasiert", 1], "zweiter": ["reflexiv", 1]}}
+{"fall": "x-f396b6e2", "m": {"erster": ["selbstgesteuert", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-f5be7d16", "m": {"erster": ["forschend", 1], "zweiter": ["situiert", 1]}}
+{"fall": "x-f6ccceb5", "m": {"erster": ["kooperativ", 2], "zweiter": ["diskursiv", 1]}}
+{"fall": "x-f78f1698", "m": {"erster": ["problemorientiert", 2], "zweiter": ["offener-unterricht", 1]}}
+{"fall": "x-f90bde33", "m": {"erster": ["projektorientiert", 1], "zweiter": ["kooperativ", 1]}}
+{"fall": "x-f98d6fc3", "m": {"erster": ["diskursiv", 1]}}
+{"fall": "x-f9fc6090", "m": {"erster": ["selbstgesteuert", 1]}}
+{"fall": "x-fa5f8460", "m": {"erster": ["kooperativ", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-fc288fc2", "m": {"erster": ["fragend-entwickelnd", 1]}}
+{"fall": "x-fc7f40f8", "m": {"erster": ["forschend", 1], "zweiter": ["entdeckend", 1]}}
+{"fall": "x-fd09fff4", "m": {"erster": ["handlungsorientiert-werkstueck", 1], "zweiter": ["sinnlich-aesthetisch", 1]}}
+{"fall": "x-fd198d24", "m": {"erster": ["entdeckend", 2]}}
+{"fall": "x-fd6b83a1", "m": {"erster": ["diskursiv", 1], "zweiter": ["individualisiert", 1]}}
+{"fall": "x-fe7834f3", "m": {"erster": ["forschend", 1], "zweiter": ["projektorientiert", 1]}}
+{"fall": "x-ff059ef9", "m": {"erster": ["keiner", 1]}}
+{"fall": "x-ff254198", "m": {"erster": ["entdeckend", 2], "zweiter": ["individualisiert", 1]}}
