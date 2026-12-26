@@ -801,7 +801,7 @@ export async function generateMaterialCore(
 export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStore, config: ServerConfig) {
   const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
   const validateAnfrage = ajv.compile(store.anfrageSchemaObj);
-  const translateCache = new LruTtlCache<{ anfrage: MatchRequest; vomModell: string[] }>(config.llmCacheMax, config.llmCacheTtlMs);
+  const translateCache = new LruTtlCache<{ anfrage: MatchRequest; vomModell: string[]; weggelassen: string[] }>(config.llmCacheMax, config.llmCacheTtlMs);
   const diffCache = new LruTtlCache<Record<string, Array<{ groupId: string; groupLabel: string; measure: string }>>>(
     config.llmCacheMax,
     config.llmCacheTtlMs
@@ -842,6 +842,78 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     return { felder };
   };
 
+  /**
+   * What of a language model's answer the request takes: unknown fields and invented codes cost only themselves, not the
+   * whole answer; weggelassen names them.
+   */
+  const gueltigeFelder = (antwort: Record<string, unknown>): { felder: Record<string, unknown>; weggelassen: string[] } => {
+    const felder: Record<string, unknown> = {};
+    const weggelassen: string[] = [];
+    const gilt = (feld: string, wert: unknown) =>
+      validateAnfrage({ [feld]: wert }) && (!/^handlung2?$/.test(feld) || store.suchkern.suche.aktionen.has(String(wert)));
+    for (const [feld, wert] of Object.entries(antwort)) {
+      if (feld === 'text' || wert == null || wert === '') continue;
+      if (gilt(feld, wert)) {
+        felder[feld] = wert;
+        continue;
+      }
+      weggelassen.push(feld);
+      const rest = Array.isArray(wert) ? wert.filter((x) => gilt(feld, [x])) : [];
+      if (rest.length) felder[feld] = rest;
+    }
+    return { felder, weggelassen };
+  };
+
+  /** Request and features read by the model from its answer, or null when it holds no more valid than invented fields. */
+  const anfrageAusAntwort = (text: string, antwort: Record<string, unknown>, festgelegt: Record<string, unknown>) => {
+    const { felder, weggelassen } = gueltigeFelder(antwort);
+    if (Object.keys(felder).length <= weggelassen.length) return null;
+    // The text stays in the request, so the matcher reads it exactly as in the rule path (named methods,
+    // negations, topic, subgroups). The LLM fields are explicit fields and take precedence over that reading.
+    const base: Record<string, unknown> = { ...felder, ...festgelegt, text };
+    const merged: Record<string, unknown> = { ...base };
+    if (!merged.modus && (merged.zieltyp || merged.zielart) && !merged.lernfunktion && !merged.liefert) merged.modus = 'ablauf';
+    const anfrage = (validateAnfrage(merged) ? merged : base) as MatchRequest;
+    // As in /api/plan: the learning action (stated, or as the language model read it) orders the methods of each step.
+    const handlung = typeof anfrage.handlung === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung) ? anfrage.handlung : undefined;
+    const handlung2 = typeof anfrage.handlung2 === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung2) ? anfrage.handlung2 : undefined;
+    if (handlung && !anfrage.bevorzugt?.length) anfrage.bevorzugt = bevorzugtNachHandlung(store, { handlung, handlung2 });
+    // What the language model read counts next to the local reader; what the caller set (festgelegt) wins.
+    return { anfrage, vomModell: Object.keys(felder).filter((k) => !(k in festgelegt)), weggelassen };
+  };
+
+  /** Answer of the translation (server and browser path): the local reader fills what the language model left open. */
+  const uebersetzungsAntwort = async (text: string, u: { anfrage: MatchRequest; vomModell: string[]; weggelassen: string[] }, gecacht: boolean) => {
+    const { fach, thema } = extractSubjectAndTopicFromText(text);
+    return {
+      quelle: 'llm',
+      gecacht,
+      erkanntesFach: fach,
+      erkanntesThema: thema,
+      anfrage: u.anfrage,
+      ...(u.weggelassen.length ? { weggelassen: u.weggelassen } : {}),
+      ergebnis: store.matcher.zuordnen(await anfrageMitSignalen(store, { ...u.anfrage, merkmaleAusText: u.vomModell })),
+      leitplanken: FMT_GUARDRAILS
+    };
+  };
+
+  /** Answer without a language model: the rules read the text, the set fields win. */
+  const regelAntwort = async (text: string, festgelegt: Record<string, unknown>, hinweis: string) => {
+    const { fach, thema } = extractSubjectAndTopicFromText(text);
+    const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...festgelegt, text } as MatchRequest));
+    return {
+      quelle: 'regeln-fallback',
+      gecacht: false,
+      hinweis,
+      erkanntesFach: fach,
+      erkanntesThema: thema,
+      anfrage: { ...ergebnis.kriterien, ...festgelegt },
+      ergebnis,
+      leitplanken: FMT_GUARDRAILS
+    };
+  };
+  const OHNE_GUELTIGES_FELD = 'LLM-Ausgabe entsprach nicht dem FMT-Schema – Regel-Zuordnung als Fallback genutzt.';
+
   app.post('/api/assistant/translate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as ({ text?: string } & Record<string, unknown>) | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
@@ -859,20 +931,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       throw e;
     }
 
-    const extractedMeta = extractSubjectAndTopicFromText(text);
-    const fallback = async (hinweis: string) => {
-      const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...festgelegt, text } as MatchRequest));
-      return reply.send({
-        quelle: 'regeln-fallback',
-        gecacht: false,
-        hinweis,
-        erkanntesFach: extractedMeta.fach,
-        erkanntesThema: extractedMeta.thema,
-        anfrage: { ...ergebnis.kriterien, ...festgelegt },
-        ergebnis,
-        leitplanken: FMT_GUARDRAILS
-      });
-    };
+    const fallback = async (hinweis: string) => reply.send(await regelAntwort(text, festgelegt, hinweis));
 
     if (!target) {
       return fallback('Kein LLM-API-Key konfiguriert – deterministische Regel-Zuordnung wurde direkt ausgeführt.');
@@ -881,18 +940,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     const cacheKey = hashKey(['translate', store.bundle.versionHash, target.model, text.toLowerCase(), festgelegt]);
     if (!target.isByok) {
       const cached = translateCache.get(cacheKey);
-      if (cached) {
-        const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...cached.anfrage, merkmaleAusText: cached.vomModell }));
-        return reply.send({
-          quelle: 'llm',
-          gecacht: true,
-          erkanntesFach: extractedMeta.fach,
-          erkanntesThema: extractedMeta.thema,
-          anfrage: cached.anfrage,
-          ergebnis,
-          leitplanken: FMT_GUARDRAILS
-        });
-      }
+      if (cached) return reply.send(await uebersetzungsAntwort(text, cached, true));
     }
 
     const systemPrompt = translateSystemPrompt(store);
@@ -913,36 +961,11 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       );
       const parsed = extractJsonObject(raw);
       if (!parsed) return fallback('LLM-Antwort enthielt kein gültiges JSON – Regel-Zuordnung als Fallback genutzt.');
-      delete parsed.text;
-      if (!validateAnfrage(parsed) || Object.keys(parsed).length === 0) {
-        return fallback('LLM-Ausgabe entsprach nicht dem FMT-Schema – Regel-Zuordnung als Fallback genutzt.');
-      }
-      // The text stays in the request, so the matcher reads it exactly as in the rule path (named methods,
-      // negations, topic, subgroups). The LLM fields are explicit fields and take precedence over that reading.
-      const base: Record<string, unknown> = { ...parsed, ...festgelegt, text };
-      const merged: Record<string, unknown> = { ...base };
-      if (!merged.modus && (merged.zieltyp || merged.zielart) && !merged.lernfunktion && !merged.liefert) {
-        merged.modus = 'ablauf';
-      }
-      const anfrage = (validateAnfrage(merged) ? merged : base) as MatchRequest;
-      // What the language model read counts next to the local reader; what the caller set (festgelegt) wins.
-      const vomModell = Object.keys(parsed).filter((k) => !(k in festgelegt));
-      // As in /api/plan: the learning action (stated, or as the language model read it) orders the methods of each step.
-      const handlung = typeof anfrage.handlung === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung) ? anfrage.handlung : undefined;
-      const handlung2 = typeof anfrage.handlung2 === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung2) ? anfrage.handlung2 : undefined;
-      if (handlung && !anfrage.bevorzugt?.length) anfrage.bevorzugt = bevorzugtNachHandlung(store, { handlung, handlung2 });
-      // The local reader fills what the language model left open.
-      const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...anfrage, merkmaleAusText: vomModell }));
-      if (!target.isByok) translateCache.set(cacheKey, { anfrage, vomModell });
-      return reply.send({
-        quelle: 'llm',
-        gecacht: false,
-        erkanntesFach: extractedMeta.fach,
-        erkanntesThema: extractedMeta.thema,
-        anfrage,
-        ergebnis,
-        leitplanken: FMT_GUARDRAILS
-      });
+      const uebersetzung = anfrageAusAntwort(text, parsed, festgelegt);
+      if (!uebersetzung) return fallback(OHNE_GUELTIGES_FELD);
+      const antwort = await uebersetzungsAntwort(text, uebersetzung, false);
+      if (!target.isByok) translateCache.set(cacheKey, uebersetzung);
+      return reply.send(antwort);
     } catch (e) {
       req.log.warn({ model: target.model, err: e instanceof Error ? e.message : String(e) }, 'LLM translate failed; using rule fallback');
       return fallback('LLM derzeit nicht erreichbar – deterministische Regel-Zuordnung als Fallback genutzt.');
@@ -955,7 +978,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
   app.post('/api/assistant/briefing', async (req, reply) => {
     const t0 = process.hrtime.bigint();
     const body = req.body as {
-      task?: 'translate' | 'elaborate' | 'elaborate-zusammensetzen' | 'differentiate' | 'material';
+      task?: 'translate' | 'translate-auswerten' | 'elaborate' | 'elaborate-zusammensetzen' | 'differentiate' | 'material';
       payload?: Record<string, unknown>;
     } | null;
     const task = body?.task;
@@ -970,6 +993,19 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         if (feldFehlerB) return reply.code(400).send({ fehler: feldFehlerB });
         const b = buildTranslateBriefing(store, text, festgelegtB);
         return reply.send({ task, dauerMs: ms(), ...b, leitplanken: FMT_GUARDRAILS });
+      }
+      if (task === 'translate-auswerten') {
+        // Direct browser connection: the browser asked the model itself; its answer is read exactly as in /translate.
+        const text = typeof payload.text === 'string' ? payload.text.trim() : '';
+        const antwort = payload.antwort;
+        if (!text) return reply.code(400).send({ fehler: 'Bitte payload.text übergeben.' });
+        if (!antwort || typeof antwort !== 'object' || Array.isArray(antwort)) {
+          return reply.code(400).send({ fehler: 'Bitte die Antwort des Sprachmodells als Objekt in payload.antwort übergeben.' });
+        }
+        const { felder: festgelegt, fehler } = festgelegteFelder(payload);
+        if (fehler) return reply.code(400).send({ fehler });
+        const u = anfrageAusAntwort(text, antwort as Record<string, unknown>, festgelegt);
+        return reply.send(u ? await uebersetzungsAntwort(text, u, false) : await regelAntwort(text, festgelegt, OHNE_GUELTIGES_FELD));
       }
       if (task === 'elaborate') {
         const p = payload as unknown as ElaboratePayload;
@@ -1035,7 +1071,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         });
       }
       return reply.code(400).send({
-        fehler: 'Unbekannter task. Erlaubt: translate, elaborate, elaborate-zusammensetzen, differentiate, material.'
+        fehler: 'Unbekannter task. Erlaubt: translate, translate-auswerten, elaborate, elaborate-zusammensetzen, differentiate, material.'
       });
     } catch (e) {
       return reply.code(400).send({ fehler: e instanceof Error ? e.message : 'Briefing konnte nicht erstellt werden.' });

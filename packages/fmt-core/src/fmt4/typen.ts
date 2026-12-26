@@ -9,6 +9,8 @@ export type VokabularVerweis =
   | { quelle: 'crosswalk'; datei: string }
   /** Vokabulardatei unter data/fmt4/vokabulare (`datei` relativ dazu); `vokabular` wählt eines einer Sammeldatei. */
   | { quelle: 'datei'; datei: string; vokabular?: string }
+  /** Ansatzfamilien aus data/fmt4/ansatzregister.json, dazu „keiner“. */
+  | { quelle: 'ansatzregister' }
   | { quelle: 'fmt4'; werte: string[] };
 
 /** Facette des Registers (`methoden_facetten` oder `szenario_facetten` in data/fmt4/facetten.json). */

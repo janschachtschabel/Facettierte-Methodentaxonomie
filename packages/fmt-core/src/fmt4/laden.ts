@@ -126,6 +126,29 @@ function ablaufmusterVokabular(basis: string): Vokabular {
   };
 }
 
+/** Ansatzfamilien des Registers mit Beschreibung und Kennzeichen; `keiner`, wenn keine passt. */
+function ansatzfamilienVokabular(basis: string): Vokabular {
+  const j = lies(path.join(basis, 'ansatzregister.json'));
+  return {
+    id: 'ansatzfamilie',
+    label: 'Ansatzfamilie',
+    definition: 'Welcher didaktische Ansatz prägt die Stunde als Ganzes? Es zählt, was am Anfang steht, wer den Lernweg steuert, was die Lernenden hauptsächlich tun und ob das Ergebnis offen ist.',
+    quelle: 'register',
+    werte: [
+      ...(j.ansaetze as Json[])
+        .filter((a) => a.art === 'approach_family')
+        .map((a) => ({
+          code: a.id,
+          label: a.name,
+          definition: [a.beschreibung, a.kennzeichen?.length ? `Kennzeichen: ${a.kennzeichen.join('; ')}.` : ''].filter(Boolean).join(' '),
+          altLabels: liste(a.alias),
+          verweise: []
+        })),
+      { code: 'keiner', label: 'Kein Ansatz passt', definition: 'Kein Ansatz der Liste passt, oder der Text gibt dazu nichts her.', altLabels: [], verweise: [] }
+    ]
+  };
+}
+
 /**
  * Liest `<dataDir>/fmt4` (Facettenregister mit Anfragevertrag, Methodenprofile, Ablaufmuster) und alle Vokabulare:
  * jedes Schema von data/vocab.json mit seinen Gruppen, dazu die Crosswalk- und Vokabulardateien, die das Register nennt.
@@ -154,6 +177,8 @@ export function loadFmt4Data(dataDir: string): Fmt4Data {
       vok = crosswalkVokabular(dataDir, v.datei);
     } else if (v.quelle === 'datei') {
       vok = dateiVokabular(dataDir, v.datei, v.vokabular);
+    } else if (v.quelle === 'ansatzregister') {
+      vok = ansatzfamilienVokabular(basis);
     } else if (v.quelle === 'fmt4') {
       const werte = v.werte.map((code) => ({ code, label: code, altLabels: [], verweise: [] }));
       vok = { id: f.id, label: f.label, ...(f.definition ? { definition: f.definition } : {}), quelle: 'register', werte };

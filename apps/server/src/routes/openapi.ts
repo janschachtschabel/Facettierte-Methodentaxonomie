@@ -206,6 +206,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
           parameters: [abfrage('herkunft', '1: Register wie gespeichert, mit Herkunftsfeldern (legacy)')]
         })
       },
+      '/api/stundenmerkmale': { get: kurz('Merkmalsblatt für Sprachmodelle: neun Merkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln') },
       '/api/vocabularies': { get: kurz('Übersicht: Anfragefelder und Facetten mit Vokabular-ID und Anzahl der Werte') },
       '/api/vocabularies/{id}': {
         get: kurz('Werte eines Vokabulars mit Bezeichnung, Definition, altLabels und Verweisen (id: Anfragefeld, Facetten-ID oder Vokabular-ID)', {
@@ -228,7 +229,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       '/api/differentiation/meta': { get: kurz('Optionen der Differenzierungsmatrix') },
       '/api/differentiation/score': { post: kurz('Maßnahmen der Differenzierungsmatrix bewerten') },
       '/api/assistant/translate': { post: kurz('Freitext mit LLM in Anfragefelder übersetzen') },
-      '/api/assistant/briefing': { post: kurz('Arbeitsauftrag (Briefing) für ein externes LLM') },
+      '/api/assistant/briefing': { post: kurz('Arbeitsauftrag (Briefing) für ein externes LLM; task translate-auswerten liest dessen Antwort (payload text, antwort) wie /api/assistant/translate') },
       '/api/assistant/elaborate': { post: kurz('Plan ausarbeiten: mode "schnell" sofort und ohne LLM, sonst mit LLM (ohne Schlüssel die Sofort-Fassung mit hinweis)') },
       '/api/assistant/differentiate': { post: kurz('Differenzierung je Phase und Gruppe: mode "schnell" aus der Matrix ohne LLM, sonst mit LLM (ohne Schlüssel die Sofort-Fassung)') },
       '/api/assistant/material': { post: kurz('Material für eine Phase: mode "schnell" als Vorlage ohne LLM, sonst mit LLM') },

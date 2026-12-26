@@ -617,3 +617,16 @@ Ohne zweite Wahl: 4,1 %
 | diagnose-nachsteuerung | 0 (0,0 %) | 0 (0,0 %) |
 | sicherung-vor-anwendung | 5 (0,7 %) | 15 (2,1 %) |
 | angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
+
+## W: Wortmuster-Leser ohne Sprachmodell
+
+guenstig_lauf.py, Verfahren ngramm, je Ziel die drei wahrscheinlichsten Werte mit Wahrscheinlichkeit (`m.<ziel>` = [[wert, p], …]). Etiketten des Pakets.
+
+**Kleiner gelernt als geplant**, wegen Arbeitsspeicher und Rechenzeit auf dem Laptop: Die erste Fassung (alle 30.138 Trainingsfälle, alle Folgen) hatte nach etwa 20 Minuten noch kein Ziel fertig und brach ab, als neben den anderen Lesungen zu wenig Speicher frei war.
+
+- Gelernt auf 8312 Fällen aus split train: 1628 WLO und 684 geschriebene (alle außer den 400 dev-Fällen), dazu 6000 von 27826 Abläufen (Zufallsstichprobe, Seed 700). Keine Testfälle, keine Fälle mit dem Text eines dev-Falls.
+- Höchstens 100000 Zeichen- und Wortfolgen je Ziel (je zur Hälfte, die häufigsten zuerst), dünn besetzt. Bei vielen Werten weniger (Werte mal Folgen höchstens 2400000): handlung 92307, kette 63157.
+- Suche wie im Original: C aus 2, 8, 32, bis zu fünffach, F1-Macro.
+
+
+SHA-256 W.jsonl: `317497902b5e60bc447bd12f30309e5d941ecf2dcd22331a695e24be924999b2`, 400 Zeilen

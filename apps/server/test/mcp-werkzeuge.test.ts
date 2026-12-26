@@ -61,6 +61,35 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
     }
   });
 
+  it('Merkmalsblatt: describe_vocabulary und GET /api/stundenmerkmale liefern dieselben Werte, der genannte Ansatz kommt im Plan an', async () => {
+    const blatt = (await rufe('describe_vocabulary', { feld: 'stundenmerkmale' })).json;
+    expect(blatt.merkmale).toHaveLength(10);
+    expect(blatt.merkmale.find((m: { feld: string }) => m.feld === 'ansatzfamilie').hoechstens).toBe(2);
+    const app = await buildApp({ distDataDir: path.join(ROOT, 'dist-data') });
+    try {
+      expect((await app.inject({ method: 'GET', url: '/api/stundenmerkmale' })).json()).toEqual(blatt);
+    } finally {
+      await app.close();
+    }
+    // Der Weg, den die Hinweise dem Modell nennen: Blatt holen, Werte lesen, in facetten mitgeben.
+    expect(MCP_HINWEISE).toContain('"stundenmerkmale"');
+    const facetten = {
+      ausgangspunkt: 'sachfrage',
+      arbeitsgegenstand: 'versuch',
+      hauptarbeitsform: 'experimentieren',
+      stundenprodukt: 'ergebnissicherung',
+      stundenfunktion: 'erarbeitung',
+      sozialform: 'gruppen-gleich',
+      vorlauf: 'keiner',
+      zielart: 'konzepte',
+      handlung: 'act.investigate',
+      ansatzfamilie: ['approach.forschend']
+    };
+    const plan = await rufe('plan_scenario', { text: 'Chemie, Klasse 8, 45 Minuten. Thema: Verbrennung.', facetten });
+    expect(plan.fehler, plan.text.slice(0, 300)).toBe(false);
+    expect(plan.json.ansatzVorschlaege[0]).toMatchObject({ id: 'approach.forschend', genannt: true });
+  });
+
   describe('Werkzeugliste', () => {
     it('genau die neun Werkzeuge', () => {
       expect(tools.map((t) => t.name).sort()).toEqual(NEUN);
