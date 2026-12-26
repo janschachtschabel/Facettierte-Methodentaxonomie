@@ -2,8 +2,8 @@
 
   python scripts/kettenfix/vergleich/leser_mischen.py <maßstab.jsonl> <tabelle.json> <kette.jsonl> <ergebnis.json> <name=lesung.jsonl> …
 
-Maßstab und Lesungen eines Sprachmodells tragen je Fall m = {Merkmal: [Wert, Grundlage]}, GeistBERT und Wortmuster je Merkmal top3 mit
-Wahrscheinlichkeiten. Die Tabelle (trainiere_werte.py) muss ohne diese Fälle gelernt sein; kette.jsonl nennt je Fall kette und zweite.
+Maßstab und Lesungen eines Sprachmodells tragen je Fall m = {Merkmal: [Wert, Grundlage]}, Wortmuster m = {Merkmal: [[Wert, Wahrscheinlichkeit], …]},
+GeistBERT je Merkmal top3 mit Wahrscheinlichkeiten. Die Tabelle (trainiere_werte.py) muss ohne diese Fälle gelernt sein; kette.jsonl nennt je Fall kette und zweite.
 Mischgewichte in Schritten von 0,25 nach Log-Wahrscheinlichkeit, fünffach geprüft. Ein Boden von 2 % hält falsche feste Werte endlich.
 """
 import itertools
@@ -42,7 +42,8 @@ def waehle(faelle, gitter):
 
 def verteilung(d, k):
     if 'm' in d:
-        return {d['m'][k][0]: 1.0} if d['m'].get(k) else {}
+        w = d['m'].get(k)
+        return {} if not w else dict(w) if isinstance(w[0], list) else {w[0]: 1.0}
     return dict(d[k]['top3']) if k in d else {}
 
 

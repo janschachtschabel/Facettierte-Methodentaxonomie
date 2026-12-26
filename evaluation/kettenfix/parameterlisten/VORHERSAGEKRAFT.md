@@ -74,23 +74,26 @@ bleibt vorerst außen vor.
 
 ## Wer liest ein Merkmal am besten? (400 WLO-Stunden, Maßstab eigene Lesung von Opus)
 
-| Merkmal | GeistBERT | Haiku | Sonnet | GeistBERT und Haiku | GeistBERT und Sonnet |
-|---|---|---|---|---|---|
-| Ausgangspunkt | 82,5 | 81,0 | 87,8 | 83,8 | 87,8 |
-| Arbeitsgegenstand | 81,2 | 83,8 | 91,8 | 83,8 | 91,8 |
-| Hauptarbeitsform | 81,5 | 83,0 | 91,2 | 83,2 | 91,2 |
-| Produkt | 79,0 | 76,5 | 91,0 | 78,0 | 91,0 |
-| Funktion | 84,0 | 89,8 | 95,2 | 89,8 | 95,2 |
-| Sozialform | 80,2 | 85,5 | 92,2 | 85,5 | 92,2 |
-| Vorlauf | 99,5 | 99,8 | 99,5 | 99,8 | 99,5 |
-| Zielart | 80,5 | 82,0 | 91,5 | 82,0 | 91,5 |
-| Lernhandlung | 62,7 | 72,5 | 79,2 | 72,5 | 79,2 |
-| **passende Kette** | **86,0** | **82,8** | **85,2** | **86,5** | **87,8** |
-| Kette, je zur Hälfte gemischt | | | | **87,5** | **88,8** |
+| Merkmal | GeistBERT | Haiku | Sonnet | GeistBERT und Haiku | GeistBERT und Sonnet | Wortmuster | GeistBERT und Wortmuster |
+|---|---|---|---|---|---|---|---|
+| Ausgangspunkt | 82,5 | 81,0 | 87,8 | 83,8 | 87,8 | 73,2 | 83,0 |
+| Arbeitsgegenstand | 81,2 | 83,8 | 91,8 | 83,8 | 91,8 | 69,2 | 81,5 |
+| Hauptarbeitsform | 81,5 | 83,0 | 91,2 | 83,2 | 91,2 | 67,8 | 81,5 |
+| Produkt | 79,0 | 76,5 | 91,0 | 78,0 | 91,0 | 71,8 | 78,8 |
+| Funktion | 84,0 | 89,8 | 95,2 | 89,8 | 95,2 | 81,0 | 83,5 |
+| Sozialform | 80,2 | 85,5 | 92,2 | 85,5 | 92,2 | 77,8 | 80,2 |
+| Vorlauf | 99,5 | 99,8 | 99,5 | 99,8 | 99,5 | 99,5 | 99,5 |
+| Zielart | 80,5 | 82,0 | 91,5 | 82,0 | 91,5 | 69,0 | 80,0 |
+| Lernhandlung | 62,7 | 72,5 | 79,2 | 72,5 | 79,2 | 52,5 | 62,3 |
+| **passende Kette** | **86,0** | **82,8** | **85,2** | **86,5** | **87,8** | **73,2** | **85,8** |
+| Kette, je zur Hälfte gemischt | | | | **87,5** | **88,8** | | **84,0** |
 
 Gleich wie Opus in Prozent, Mischgewichte je Merkmal gewählt und fünffach geprüft. Zwei Befunde: Sonnet liest fast jedes Merkmal klar besser als GeistBERT, die
 Kette wird dadurch aber kaum besser, weil GeistBERT seine Unsicherheit mitliefert. Und die heutige Regel, je zur Hälfte, ist an der Kette mindestens so gut wie eigene
-Gewichte je Merkmal. Sie bleibt. Die Wortmuster fehlen hier noch, ihre Lesung läuft.
+Gewichte je Merkmal. Sie bleibt.
+
+Die Wortmuster (an 8.312 Trainingsfällen gelernt, ohne die 400) lesen jedes Merkmal außer dem Vorlauf schlechter als GeistBERT und verbessern die Kette neben GeistBERT
+nicht. In die Kettenwahl kommen sie deshalb nicht. Alle Mischungen stehen in `endgueltig/leser-mischen-mit-wortmuster.json`.
 
 ## Folgerung
 
@@ -130,5 +133,48 @@ Ohne jede Angabe passt die häufigste Kette in 21 % (Fälle mit Fach: 23 %).
 
 Der Rahmen einer Stunde sagt die Kette kaum voraus. Das Fach sagt für sich viel, aber nichts, was die neun Merkmale nicht schon sagen. Material, Problemstruktur und
 Aktivitätsmodus bringen zusammen über alle 2.518 Fälle +0,8 Punkte (0,2 bis 1,5) zu den neun. Sind die neun bestätigten neuen Merkmale schon dabei, bleibt davon nichts:
-+0,1 (−0,3 bis 0,6). Die Merkmalsliste für die nächste Beschriftung bleibt deshalb bei den neun bestätigten. Fach, Stufe und Zeit wirken in der App weiter dort, wo sie hingehören:
-bei der Auswahl der Methoden und den Zeitgrenzen.
++0,1 (−0,3 bis 0,6). Die drei gehören trotzdem zur Merkmalsliste: Jan hat sie am 26.12.2026 gesetzt, weil andere Elemente sie brauchen, und der nächste Abschnitt zeigt,
+dass zusätzliche Merkmale Lesefehler auffangen. Fach, Stufe und Zeit wirken in der App weiter bei der Auswahl der Methoden und den Zeitgrenzen.
+
+## Nachtrag: Alle Merkmale mit Schrumpfung statt einer Auswahl
+
+Schwache Merkmale fallen nicht heraus, sondern zählen über die Strafe der Regression weniger. Die Stärke der Strafe ist je Satz am Auswahlteil gewählt (`voller_satz.py`,
+`endgueltig/voller-satz.json`). Bekannte Werte, passende Kette in %:
+
+| Satz | Merkmale | Bestätigungsteil (870) | alle 2.518, fünffach geprüft |
+|---|---|---|---|
+| die neun heutigen | 9 | 87,2 | 88,1 |
+| dazu die neun bestätigten | 18 | 91,1 | 91,0 |
+| dazu die zwölf gesetzten | 21 | 91,5 | 91,2 |
+| alle | 73 | 93,1 | 91,7 |
+| alle, dazu Fach, Stufe, Schulform, Jahrgang, Zeit | 79 | 92,8 | 92,2 |
+
+Alle gegen die neun heutigen: +5,9 (3,8 bis 7,9) im Bestätigungsteil, +3,6 (2,6 bis 4,6) über alle Fälle. Alle gegen die 18: +2,0 (0,3 bis 3,6) und +0,7 (−0,1 bis 1,4).
+Bei richtigen Werten ist der Vorteil über die 18 hinaus also klein. Der Bestätigungsteil war schon einmal in Gebrauch, die Fünffachprüfung über alle Fälle ist die
+vorsichtigere Zahl.
+
+## Nachtrag: Fangen mehr Merkmale Lesefehler auf?
+
+Jans Vermutung (26.12.2026): Die Gewichtung mindert Zufallstreffer, und mehr Merkmale mindern den Schaden einzelner Fehler. Geprüft mit absichtlich falschen Werten
+(`stoerung.py`, `endgueltig/stoerung.json`). „Einzeln“: jedes Merkmal irrt für sich. „Gemeinsam“: gleich viele Fehler, aber gehäuft in denselben Stunden und alle aus derselben
+fremden Stunde. Passende Kette in %, in Klammern an ebenso gestörten Lesungen gelernt:
+
+| falsche Werte | Art | neun heutige | dazu die zwölf | alle 73 | alle gegen neun |
+|---|---|---|---|---|---|
+| 0 % | | 88,1 | 91,2 | 91,7 | +3,6 (2,6 bis 4,6) |
+| 10 % | einzeln | 81,6 (83,3) | 87,1 (88,1) | 89,4 (90,1) | +7,7 (6,6 bis 8,8) |
+| 10 % | gemeinsam | 80,3 (80,3) | 83,9 (83,5) | 85,4 (85,3) | +5,1 (3,9 bis 6,3) |
+| 20 % | einzeln | 72,8 (78,0) | 81,9 (84,7) | 84,5 (86,8) | +11,7 (10,5 bis 13,0) |
+| 20 % | gemeinsam | 72,4 (72,1) | 76,6 (75,9) | 79,4 (80,7) | +7,1 (5,7 bis 8,4) |
+| 30 % | einzeln | 62,8 (70,3) | 72,6 (79,5) | 78,7 (82,4) | +16,0 (14,6 bis 17,3) |
+| 30 % | gemeinsam | 63,9 (63,1) | 67,7 (67,3) | 72,3 (75,4) | +8,4 (6,9 bis 9,9) |
+
+Beides trifft zu. Der volle Satz verliert durch dieselben Fehler weniger als die neun, auch bei gemeinsamen Fehlern (bei 20 %: 3,5 Punkte weniger, 2,3 bis 4,6). Ist genau ein
+heutiges Merkmal in jeder Stunde falsch, verlieren die neun bis zu 9,7 Punkte (Arbeitsgegenstand), der volle Satz höchstens 1,1. Hängen die Fehler zusammen, bringen die zwölf
+allein kaum zusätzlichen Schutz (bei 20 %: 1,2 Punkte, −0,1 bis 2,4), der volle Satz schon. Lernen an fehlerhaften Lesungen hilft bei unabhängigen Fehlern allen Sätzen, bei
+gemeinsamen nur dem vollen.
+
+Grenzen: Die Fehler sind künstlich. Der falsche Wert kommt aus einer zufälligen anderen Stunde, während wirkliche Leser eher ähnliche Werte verwechseln. Und alle Merkmale tragen
+hier denselben Fehleranteil, obwohl sich manche schlechter lesen lassen. Die Prüfung mit wirklich gelesenen Werten steht aus.
+
+Folge: Hauptfassung für die nächste Gewichtstabelle ist der volle Satz mit Schrumpfung, gelernt an mehreren Lesern.

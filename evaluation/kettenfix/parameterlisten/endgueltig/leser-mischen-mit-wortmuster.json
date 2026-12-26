@@ -1,0 +1,2590 @@
+{
+ "faelle": 400,
+ "merkmale": {
+  "ausgangspunkt": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     82.5,
+     78.8,
+     86.2
+    ],
+    "log2": -0.7606639120450204
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -1.121303524100944
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     81.0,
+     77.0,
+     84.8
+    ],
+    "log2": -1.7247251210671857
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     73.2,
+     69.0,
+     77.5
+    ],
+    "log2": -1.3375292367058111
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Sonnet": 0.5
+    },
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.5454950629703662
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     83.8,
+     80.0,
+     87.2
+    ],
+    "log2": -0.6643931340890465
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     83.0,
+     79.2,
+     86.5
+    ],
+    "log2": -0.775865860037823
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.8225370251350158
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.7286109535840088
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.5,
+     "Wortmuster": 0.5
+    },
+    "gleich": [
+     81.0,
+     77.0,
+     84.8
+    ],
+    "log2": -0.8256352964094092
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Sonnet": 0.5,
+     "Haiku": 0.0
+    },
+    "gleich": [
+     86.5,
+     83.0,
+     89.8
+    ],
+    "log2": -0.5822414273255253
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Sonnet": 0.5,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.5454950629703662
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     83.5,
+     79.8,
+     87.0
+    ],
+    "log2": -0.6925741442202538
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.6372233996488341
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Sonnet": 0.5,
+     "Haiku": 0.0,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     86.5,
+     83.0,
+     89.8
+    ],
+    "log2": -0.5822414273255253
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.5454950629703662
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     81.0,
+     77.0,
+     84.8
+    ],
+    "log2": -0.6891900795980109
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     80.8,
+     77.0,
+     84.5
+    ],
+    "log2": -0.8205136463819389
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.8413329021385977
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     87.8,
+     84.5,
+     91.0
+    ],
+    "log2": -0.7630995779786086
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     81.0,
+     77.0,
+     84.8
+    ],
+    "log2": -0.8256352964094092
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     87.5,
+     84.0,
+     90.5
+    ],
+    "log2": -0.5520312284325858
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     89.2,
+     86.2,
+     92.2
+    ],
+    "log2": -0.6264704350919034
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     86.0,
+     82.5,
+     89.2
+    ],
+    "log2": -0.6871614183516134
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     88.2,
+     85.0,
+     91.2
+    ],
+    "log2": -0.6627962566654544
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     87.5,
+     84.2,
+     90.5
+    ],
+    "log2": -0.5903925725005654
+   }
+  },
+  "arbeitsgegenstand": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     81.2,
+     77.2,
+     85.2
+    ],
+    "log2": -0.8984592331847513
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.7637203555283562
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     83.8,
+     80.5,
+     87.2
+    ],
+    "log2": -1.4788866926735316
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     69.2,
+     64.8,
+     73.8
+    ],
+    "log2": -1.6161119330541902
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.40887385052681496
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5
+    },
+    "gleich": [
+     83.8,
+     80.5,
+     87.2
+    ],
+    "log2": -0.6086477368029537
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     81.5,
+     77.5,
+     85.5
+    ],
+    "log2": -0.9012449628773624
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.5354726748913239
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.5659727119666583
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     83.8,
+     80.5,
+     87.2
+    ],
+    "log2": -0.8959081485325173
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.41017668033992505
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.40887385052681496
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     83.8,
+     80.5,
+     87.2
+    ],
+    "log2": -0.6086477368029537
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.5674292603285549
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.41017668033992505
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.4259256193533541
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     83.8,
+     80.5,
+     87.2
+    ],
+    "log2": -0.6086477368029537
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     80.2,
+     76.2,
+     84.0
+    ],
+    "log2": -0.9565417813119436
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.565667540391841
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     91.8,
+     89.0,
+     94.2
+    ],
+    "log2": -0.6779714264453923
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     83.8,
+     80.5,
+     87.2
+    ],
+    "log2": -0.9192426472039581
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.4097093155884056
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     89.5,
+     86.5,
+     92.5
+    ],
+    "log2": -0.5762055256535547
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     85.2,
+     81.8,
+     88.8
+    ],
+    "log2": -0.7056025593031496
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     90.0,
+     86.8,
+     92.8
+    ],
+    "log2": -0.5734453721982605
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     90.2,
+     87.2,
+     93.0
+    ],
+    "log2": -0.5175252832271402
+   }
+  },
+  "hauptarbeitsform": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     81.5,
+     77.5,
+     85.2
+    ],
+    "log2": -0.9064594422476546
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.8084182515999296
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     83.0,
+     79.2,
+     86.5
+    ],
+    "log2": -1.545933536780892
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     67.8,
+     63.2,
+     72.2
+    ],
+    "log2": -1.6395428825324836
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.4376662811998452
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5
+    },
+    "gleich": [
+     83.2,
+     79.5,
+     86.8
+    ],
+    "log2": -0.7075768181857558
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     81.5,
+     77.5,
+     85.2
+    ],
+    "log2": -0.8819816211220703
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.597541489041859
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.5704747272125558
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     83.0,
+     79.2,
+     86.5
+    ],
+    "log2": -0.9649177186985767
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.404543097962055
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.4376662811998452
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     83.2,
+     79.5,
+     86.8
+    ],
+    "log2": -0.7075768181857558
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.5468623150929608
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.404543097962055
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.4646127755761818
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     83.0,
+     79.2,
+     86.5
+    ],
+    "log2": -0.6981995052795018
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     80.0,
+     76.0,
+     83.8
+    ],
+    "log2": -0.968975690985733
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.6302217227267625
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "log2": -0.6874408419677818
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     83.0,
+     79.2,
+     86.5
+    ],
+    "log2": -0.9924478142110833
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     88.5,
+     85.2,
+     91.5
+    ],
+    "log2": -0.4366659219069903
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.6050364493474885
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     85.2,
+     81.8,
+     88.8
+    ],
+    "log2": -0.7763149814956549
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     89.5,
+     86.5,
+     92.5
+    ],
+    "log2": -0.6101693617200546
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     90.0,
+     87.0,
+     93.0
+    ],
+    "log2": -0.5469174598143296
+   }
+  },
+  "stundenprodukt": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     79.0,
+     75.0,
+     83.0
+    ],
+    "log2": -0.8522141139987133
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.8307671996357163
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     76.5,
+     72.5,
+     80.5
+    ],
+    "log2": -2.127006185711347
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     71.8,
+     67.2,
+     76.2
+    ],
+    "log2": -1.3817119200827692
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.42175557720778994
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     78.0,
+     74.0,
+     82.2
+    ],
+    "log2": -0.6759468286648462
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     78.8,
+     74.5,
+     82.8
+    ],
+    "log2": -0.8702980720675337
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.6784406315356974
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.5223850591564623
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.5,
+     "Wortmuster": 0.5
+    },
+    "gleich": [
+     76.5,
+     72.5,
+     80.5
+    ],
+    "log2": -0.8995671423292977
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Haiku": 0.0
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.4309027898445455
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.42175557720778994
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     78.0,
+     74.0,
+     82.2
+    ],
+    "log2": -0.6759468286648462
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.5396156095067554
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Haiku": 0.0,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.4309027898445455
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.446811799329817
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     76.5,
+     72.5,
+     80.5
+    ],
+    "log2": -0.6583565942349132
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     78.0,
+     73.8,
+     82.2
+    ],
+    "log2": -0.9054680030273126
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.7496144640553339
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "log2": -0.5984799328231862
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     76.5,
+     72.5,
+     80.5
+    ],
+    "log2": -0.8995671423292977
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     91.0,
+     88.0,
+     93.8
+    ],
+    "log2": -0.4689728218278005
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.55206200044674
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     85.2,
+     81.8,
+     88.5
+    ],
+    "log2": -0.7088489634573627
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     88.5,
+     85.2,
+     91.5
+    ],
+    "log2": -0.5793219259124583
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     91.0,
+     88.0,
+     93.8
+    ],
+    "log2": -0.5335674466380904
+   }
+  },
+  "stundenfunktion": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     84.0,
+     80.2,
+     87.5
+    ],
+    "log2": -0.7302092895589598
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.45083508302734193
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.9425119398146501
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     81.0,
+     76.8,
+     84.8
+    ],
+    "log2": -0.9732661277484027
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.29547215932307813
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5
+    },
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.4407182702139925
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     83.5,
+     79.5,
+     87.0
+    ],
+    "log2": -0.7307630489313712
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.3102505746552949
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.3017125070195718
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.5,
+     "Wortmuster": 0.5
+    },
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.5495193942061619
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.2733819925112895
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.3170249222052026
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.4407182702139925
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.3406798380021132
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.29538840769763086
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.33713463934213467
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.4407182702139925
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     83.2,
+     79.2,
+     86.8
+    ],
+    "log2": -0.7457934703494926
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.33203739711189717
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     95.2,
+     93.2,
+     97.2
+    ],
+    "log2": -0.3624773521564812
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.5433601409201745
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     94.5,
+     92.2,
+     96.8
+    ],
+    "log2": -0.30060564109560534
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     89.2,
+     86.0,
+     92.2
+    ],
+    "log2": -0.39381160398455484
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     86.8,
+     83.2,
+     89.8
+    ],
+    "log2": -0.4841017021272925
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     94.0,
+     91.8,
+     96.2
+    ],
+    "log2": -0.3277836760710438
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     93.8,
+     91.2,
+     96.0
+    ],
+    "log2": -0.34617874952177563
+   }
+  },
+  "sozialform": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     80.2,
+     76.2,
+     84.2
+    ],
+    "log2": -0.9194858333020278
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.7190224594567828
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "log2": -1.3224440564230244
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     77.8,
+     73.5,
+     81.5
+    ],
+    "log2": -1.0853780204982606
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.496197612689355
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5
+    },
+    "gleich": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "log2": -0.6892732533377319
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     80.2,
+     76.0,
+     84.2
+    ],
+    "log2": -0.8063631529984147
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.5509421370181556
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.5164932149297036
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.5,
+     "Wortmuster": 0.5
+    },
+    "gleich": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "log2": -0.736651897878222
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.45126240755172536
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.5293682193285959
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Haiku": 0.5,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "log2": -0.6391060186803393
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.46019450063612183
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.47765686942366714
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.5274006793328199
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "log2": -0.6892732533377319
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     81.0,
+     77.0,
+     84.8
+    ],
+    "log2": -0.802939873719194
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.5779608334217122
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     92.2,
+     89.5,
+     94.8
+    ],
+    "log2": -0.5775869953027801
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "log2": -0.736651897878222
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     89.8,
+     86.8,
+     92.8
+    ],
+    "log2": -0.47915131264697375
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     89.8,
+     86.5,
+     92.8
+    ],
+    "log2": -0.562548347720743
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     85.8,
+     82.2,
+     89.2
+    ],
+    "log2": -0.650644150352852
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     89.0,
+     85.8,
+     92.0
+    ],
+    "log2": -0.4982998975771121
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     89.2,
+     86.0,
+     92.2
+    ],
+    "log2": -0.5085688729354925
+   }
+  },
+  "vorlauf": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05993159411348208
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.07090296641896747
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     99.8,
+     99.2,
+     100.0
+    ],
+    "log2": -0.048554018383180735
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.059139651959184185
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Sonnet": 0.5
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.06470925381939555
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Haiku": 0.75
+    },
+    "gleich": [
+     99.8,
+     99.2,
+     100.0
+    ],
+    "log2": -0.052171783327147433
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Wortmuster": 0.75
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.06498903020695682
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.25,
+     "Haiku": 0.75
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05104668015561937
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.0,
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.059139651959184185
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     99.8,
+     99.2,
+     100.0
+    ],
+    "log2": -0.05134930160933738
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.0,
+     "Sonnet": 0.25,
+     "Haiku": 0.75
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05104668015561937
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.0,
+     "Wortmuster": 0.75
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.06498903020695682
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.0,
+     "Haiku": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     99.8,
+     99.2,
+     100.0
+    ],
+    "log2": -0.05134930160933738
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.25,
+     "Haiku": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05104668015561937
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.0,
+     "Sonnet": 0.25,
+     "Haiku": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05104668015561937
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.057938121621140246
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     99.8,
+     99.2,
+     100.0
+    ],
+    "log2": -0.039075288533431445
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05742972690685263
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.0336830556647099
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.062189068730598526
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     99.8,
+     99.2,
+     100.0
+    ],
+    "log2": -0.0343231288960007
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.03890850019793446
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.05778523903962441
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.039304029781688385
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.035942338246244133
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     99.5,
+     98.8,
+     100.0
+    ],
+    "log2": -0.03982682596091443
+   }
+  },
+  "zielart": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     80.5,
+     76.8,
+     84.2
+    ],
+    "log2": -0.9291776738115722
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.786069303564143
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     82.0,
+     78.2,
+     85.8
+    ],
+    "log2": -1.6353293289240387
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     69.0,
+     64.2,
+     73.8
+    ],
+    "log2": -1.4846209268703232
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.4428641458052676
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5
+    },
+    "gleich": [
+     82.0,
+     78.2,
+     85.8
+    ],
+    "log2": -0.7150823606347607
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     80.0,
+     75.8,
+     84.0
+    ],
+    "log2": -0.8760904085512583
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.5476967269394923
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.523307161712951
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.5,
+     "Wortmuster": 0.5
+    },
+    "gleich": [
+     82.0,
+     78.2,
+     85.8
+    ],
+    "log2": -0.8077602461963056
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.4164924296794565
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.4428641458052676
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Haiku": 0.5,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     82.0,
+     78.2,
+     85.8
+    ],
+    "log2": -0.6838512616547086
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.456815161766549
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.4164924296794565
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.47354564680342665
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     82.0,
+     78.2,
+     85.8
+    ],
+    "log2": -0.7150823606347607
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     79.2,
+     75.2,
+     83.2
+    ],
+    "log2": -0.9435523719138429
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.5856088345713499
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     91.5,
+     88.8,
+     94.0
+    ],
+    "log2": -0.6249411360770076
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     82.0,
+     78.2,
+     85.8
+    ],
+    "log2": -0.8077602461963056
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     90.0,
+     87.2,
+     92.8
+    ],
+    "log2": -0.45311106595083855
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     88.2,
+     85.0,
+     91.2
+    ],
+    "log2": -0.5786620828280736
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     84.8,
+     81.2,
+     88.2
+    ],
+    "log2": -0.7029748721442229
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     89.8,
+     86.8,
+     92.5
+    ],
+    "log2": -0.513224712226598
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     90.2,
+     87.2,
+     93.0
+    ],
+    "log2": -0.5105053393720482
+   }
+  },
+  "handlung": {
+   "GeistBERT": {
+    "gewichte": {
+     "GeistBERT": 1.0
+    },
+    "gleich": [
+     62.7,
+     58.0,
+     67.2
+    ],
+    "log2": -2.1349909654698953
+   },
+   "Sonnet": {
+    "gewichte": {
+     "Sonnet": 1.0
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.8811677573176928
+   },
+   "Haiku": {
+    "gewichte": {
+     "Haiku": 1.0
+    },
+    "gleich": [
+     72.5,
+     68.2,
+     76.8
+    ],
+    "log2": -2.484589354283935
+   },
+   "Wortmuster": {
+    "gewichte": {
+     "Wortmuster": 1.0
+    },
+    "gleich": [
+     52.5,
+     47.5,
+     57.2
+    ],
+    "log2": -3.139315003907859
+   },
+   "GeistBERT+Sonnet": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.2789644115246106
+   },
+   "GeistBERT+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5
+    },
+    "gleich": [
+     72.5,
+     68.2,
+     76.8
+    ],
+    "log2": -1.4498733982296477
+   },
+   "GeistBERT+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     62.3,
+     57.5,
+     67.0
+    ],
+    "log2": -2.0363151089847937
+   },
+   "Sonnet+Haiku": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.4146290292800237
+   },
+   "Sonnet+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.4814385282320186
+   },
+   "Haiku+Wortmuster": {
+    "gewichte": {
+     "Haiku": 0.75,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     72.5,
+     68.2,
+     76.8
+    ],
+    "log2": -1.7402721277454012
+   },
+   "GeistBERT+Sonnet+Haiku": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.0972685410090353
+   },
+   "GeistBERT+Sonnet+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.75,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.2789644115246106
+   },
+   "GeistBERT+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.5,
+     "Haiku": 0.5,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     72.5,
+     68.2,
+     76.8
+    ],
+    "log2": -1.4837398750264381
+   },
+   "Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.25
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.2352329093514722
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster": {
+    "gewichte": {
+     "GeistBERT": 0.25,
+     "Sonnet": 0.5,
+     "Haiku": 0.25,
+     "Wortmuster": 0.0
+    },
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.0972685410090353
+   },
+   "GeistBERT+Sonnet (gleich)": {
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.2680630930428602
+   },
+   "GeistBERT+Haiku (gleich)": {
+    "gleich": [
+     72.5,
+     68.2,
+     76.8
+    ],
+    "log2": -1.4498733982296477
+   },
+   "GeistBERT+Wortmuster (gleich)": {
+    "gleich": [
+     60.5,
+     55.8,
+     65.2
+    ],
+    "log2": -2.1267136736189833
+   },
+   "Sonnet+Haiku (gleich)": {
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.4101972659553426
+   },
+   "Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     79.2,
+     75.2,
+     83.0
+    ],
+    "log2": -1.5876459870772768
+   },
+   "Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     72.5,
+     68.2,
+     76.8
+    ],
+    "log2": -1.7807700427189979
+   },
+   "GeistBERT+Sonnet+Haiku (gleich)": {
+    "gleich": [
+     80.8,
+     76.8,
+     84.5
+    ],
+    "log2": -1.1201309011955203
+   },
+   "GeistBERT+Sonnet+Wortmuster (gleich)": {
+    "gleich": [
+     76.0,
+     71.8,
+     80.0
+    ],
+    "log2": -1.3788209162349354
+   },
+   "GeistBERT+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     73.0,
+     68.5,
+     77.2
+    ],
+    "log2": -1.5356088747977212
+   },
+   "Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     79.2,
+     75.2,
+     83.2
+    ],
+    "log2": -1.2862423649006443
+   },
+   "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": {
+    "gleich": [
+     78.8,
+     74.8,
+     82.8
+    ],
+    "log2": -1.2001825601948568
+   }
+  }
+ },
+ "kette": {
+  "GeistBERT": [
+   86.0,
+   82.2,
+   89.2
+  ],
+  "Sonnet": [
+   85.2,
+   81.5,
+   88.8
+  ],
+  "Haiku": [
+   82.8,
+   79.0,
+   86.5
+  ],
+  "Wortmuster": [
+   73.2,
+   68.8,
+   77.8
+  ],
+  "GeistBERT+Sonnet": [
+   87.8,
+   84.5,
+   91.0
+  ],
+  "GeistBERT+Haiku": [
+   86.5,
+   82.8,
+   89.8
+  ],
+  "GeistBERT+Wortmuster": [
+   85.8,
+   82.0,
+   89.0
+  ],
+  "Sonnet+Haiku": [
+   88.2,
+   85.0,
+   91.2
+  ],
+  "Sonnet+Wortmuster": [
+   86.2,
+   82.8,
+   89.5
+  ],
+  "Haiku+Wortmuster": [
+   84.8,
+   81.2,
+   88.2
+  ],
+  "GeistBERT+Sonnet+Haiku": [
+   88.2,
+   85.0,
+   91.2
+  ],
+  "GeistBERT+Sonnet+Wortmuster": [
+   87.8,
+   84.5,
+   91.0
+  ],
+  "GeistBERT+Haiku+Wortmuster": [
+   86.8,
+   83.0,
+   90.0
+  ],
+  "Sonnet+Haiku+Wortmuster": [
+   88.5,
+   85.5,
+   91.5
+  ],
+  "GeistBERT+Sonnet+Haiku+Wortmuster": [
+   88.2,
+   85.0,
+   91.2
+  ],
+  "GeistBERT+Sonnet (gleich)": [
+   88.8,
+   85.5,
+   91.8
+  ],
+  "GeistBERT+Haiku (gleich)": [
+   87.5,
+   84.0,
+   90.8
+  ],
+  "GeistBERT+Wortmuster (gleich)": [
+   84.0,
+   80.2,
+   87.5
+  ],
+  "Sonnet+Haiku (gleich)": [
+   86.8,
+   83.5,
+   90.2
+  ],
+  "Sonnet+Wortmuster (gleich)": [
+   86.8,
+   83.2,
+   90.0
+  ],
+  "Haiku+Wortmuster (gleich)": [
+   86.0,
+   82.5,
+   89.2
+  ],
+  "GeistBERT+Sonnet+Haiku (gleich)": [
+   88.5,
+   85.2,
+   91.5
+  ],
+  "GeistBERT+Sonnet+Wortmuster (gleich)": [
+   87.8,
+   84.5,
+   90.8
+  ],
+  "GeistBERT+Haiku+Wortmuster (gleich)": [
+   87.8,
+   84.2,
+   90.8
+  ],
+  "Sonnet+Haiku+Wortmuster (gleich)": [
+   89.2,
+   86.2,
+   92.2
+  ],
+  "GeistBERT+Sonnet+Haiku+Wortmuster (gleich)": [
+   89.2,
+   86.2,
+   92.2
+  ],
+  "Maßstab": [
+   86.5,
+   83.0,
+   89.8
+  ]
+ }
+}
