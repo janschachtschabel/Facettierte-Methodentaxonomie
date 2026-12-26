@@ -182,8 +182,10 @@ export function erkannteMerkmale(
     const code = [...genutzt, imText?.wert].find(gesetzt);
     const lesart = gelesen ? `${wertLabel(feld, gelesen.wert)}, ${prozent(gelesen.p)} %` : '';
     if (!code) {
+      // The value table counts every reading with its probability, also below the threshold.
+      const anteilig = r.modus === 'ablauf' && r.kettenGrund === 'werte' && Boolean((kriterien.merkmalsverteilung as Record<string, unknown> | undefined)?.[feld]);
       const unsicher = gelesen && lesung && gelesen.p < lesung.schwelle;
-      return { feld, titel, wert: null, herkunft: unsicher ? 'zu unsicher, nicht verwendet' : 'nicht erkannt', ...(lesart ? { nebenbei: `Modell: ${lesart}` } : {}) };
+      return { feld, titel, wert: null, herkunft: !unsicher ? 'nicht erkannt' : anteilig ? 'unsicher, zählt nur anteilig' : 'zu unsicher, nicht verwendet', ...(lesart ? { nebenbei: `Modell: ${lesart}` } : {}) };
     }
     const vomModell = gelesen && lesung && gelesen.wert === code && gelesen.p >= lesung.schwelle;
     let herkunft: string;

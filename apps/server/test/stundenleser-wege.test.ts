@@ -44,6 +44,16 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
     }
   });
 
+  it('Plan und Match nennen die nächstbesten Abläufe mit Gründen und melden eine knappe Wahl', async () => {
+    const plan = await post('/api/plan', { text: TEXT });
+    const match = await post('/api/match', { text: TEXT });
+    expect(plan.weitereKetten.length).toBeGreaterThan(0);
+    expect(plan.weitereKetten[0]).toMatchObject({ id: expect.any(String), label: expect.any(String), gruende: expect.any(Array) });
+    expect(plan.weitereKetten.map((k: { id: string }) => k.id)).not.toContain(plan.maschinenlesbar.arrangement.zieltyp);
+    expect(plan.weitereKetten).toEqual(match.weitereKetten.filter((k: { p?: number }) => k.p !== undefined));
+    expect(plan.kettenWahlKnapp).toBe(match.kettenWahlKnapp);
+  });
+
   it('eine vorgegebene Zielart bleibt, die übrigen Merkmale liest das Modell', async () => {
     const sig = await textsignale(store, { text: TEXT, gelesen: {}, vorgegeben: true, gesetzt: { zielart: 'konzepte' } });
     expect(sig.felder).toMatchObject({ arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' });

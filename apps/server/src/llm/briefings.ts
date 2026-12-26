@@ -1271,6 +1271,10 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     ...(matched.nachweis ? { nachweis: matched.nachweis } : {}),
     // Accompanying strand per accompanying goal: a proposal to take over, not part of the plan (D3).
     ...(matched.modus === 'ablauf' && matched.begleitstrang?.length ? { begleitstrang: matched.begleitstrang } : {}),
+    // The next best sequences from the lesson features; when the choice was close, the client offers the first of them.
+    ...(matched.modus === 'ablauf' && matched.weitereKetten?.some((k) => k.p !== undefined)
+      ? { weitereKetten: matched.weitereKetten.filter((k) => k.p !== undefined), ...(matched.kettenWahlKnapp ? { kettenWahlKnapp: true } : {}) }
+      : {}),
     // Large forms that suit the features of the request: a proposal next to the plan, not part of it.
     ...(matched.modus === 'ablauf' && matched.grossformen?.length ? { grossformen: matched.grossformen } : {}),
     annahmen: matched.annahmen || [],

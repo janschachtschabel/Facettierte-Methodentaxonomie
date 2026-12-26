@@ -34,12 +34,28 @@ export interface WerteGrund {
   beitrag: number;
 }
 
-export interface WerteWahl {
+/**
+ * Unter diesem Vorsprung (Summe der Gewichte) gilt die Wahl als knapp. Außerhalb des Testsatzes passt dann nur in rund zwei
+ * Dritteln der Fälle die erste Kette, in acht bis neun Zehnteln die erste oder zweite (PROTOKOLL.md, 26.12.2026).
+ */
+export const KNAPPER_VORSPRUNG = 1;
+
+/** Zahl der nächstbesten Ketten, die zur Wahl mitgehen. */
+const WEITERE = 2;
+
+export interface WerteKette {
   kette: string;
-  /** Wahrscheinlichkeit der gewählten Kette unter den erlaubten. */
+  /** Wahrscheinlichkeit der Kette unter den erlaubten. */
   p: number;
-  /** Bis zu drei Werte mit dem größten positiven Beitrag zur gewählten Kette. */
+  /** Bis zu drei Werte mit dem größten positiven Beitrag zu dieser Kette. */
   gruende: WerteGrund[];
+}
+
+export interface WerteWahl extends WerteKette {
+  /** Die nächstbesten Ketten, beste zuerst. */
+  weitere: WerteKette[];
+  /** Die zweite Kette liegt fast gleichauf (KNAPPER_VORSPRUNG). */
+  knapp: boolean;
 }
 
 /** Je Merkmal die gelesenen Werte mit ihrer Wahrscheinlichkeit. */
@@ -89,17 +105,22 @@ export function werteKette(
   const idx = m.ketten.map((_, i) => i).filter((i) => erlaubt(m.ketten[i]));
   if (!idx.length) return null;
   const summe = (i: number) => ms.reduce((s, x) => s + x.p * (m.gewichte[x.name]?.[i] ?? 0), m.achsen[i]);
-  const z = idx.map(summe);
-  const max = Math.max(...z);
-  const e = z.map((x) => Math.exp(x - max));
-  const total = e.reduce((a, b) => a + b, 0);
-  const best = z.indexOf(max);
-  const k = idx[best];
-  const gruende = ms
-    .map((x) => ({ feld: x.feld, wert: x.wert, beitrag: x.p * (m.gewichte[x.name]?.[k] ?? 0) }))
-    .filter((g) => g.beitrag > 0)
-    .sort((a, b) => b.beitrag - a.beitrag)
-    .filter((g, i, alle) => alle.findIndex((x) => x.feld === g.feld) === i)
-    .slice(0, 3);
-  return { kette: m.ketten[k], p: e[best] / total, gruende };
+  const rang = idx.map((i) => ({ i, z: summe(i) })).sort((a, b) => b.z - a.z);
+  const max = rang[0].z;
+  const total = rang.reduce((s, x) => s + Math.exp(x.z - max), 0);
+  const ergebnis = ({ i, z }: { i: number; z: number }): WerteKette => ({
+    kette: m.ketten[i],
+    p: Math.exp(z - max) / total,
+    gruende: ms
+      .map((x) => ({ feld: x.feld, wert: x.wert, beitrag: x.p * (m.gewichte[x.name]?.[i] ?? 0) }))
+      .filter((g) => g.beitrag > 0)
+      .sort((a, b) => b.beitrag - a.beitrag)
+      .filter((g, n, alle) => alle.findIndex((x) => x.feld === g.feld) === n)
+      .slice(0, 3)
+  });
+  return {
+    ...ergebnis(rang[0]),
+    weitere: rang.slice(1, 1 + WEITERE).map(ergebnis),
+    knapp: rang.length > 1 && max - rang[1].z < KNAPPER_VORSPRUNG
+  };
 }

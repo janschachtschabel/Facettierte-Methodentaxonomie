@@ -57,6 +57,18 @@ describe('Wertebasierte Kettenwahl', () => {
     expect(new Set(felder).size).toBe(felder.length);
   });
 
+  it('nennt die nächstbesten Ketten mit ihren Gründen und ob die Wahl knapp war', () => {
+    const klar = werteKette(klein, { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' })!;
+    expect(klar.weitere.map((w) => w.kette)).toEqual(['a', 'k']);
+    expect(klar.knapp).toBe(false); // 3 gegen 0,7
+    const knapp = werteKette(klein, { stundenfunktion: 'diagnose', hauptarbeitsform: 'trainieren', sozialform: 'einzeln' }, (id) => id !== 'a')!;
+    expect(knapp.kette).toBe('d');
+    expect(knapp.knapp).toBe(true); // 2 gegen 2
+    expect(knapp.weitere).toHaveLength(1);
+    expect(knapp.weitere[0]).toMatchObject({ kette: 'k', gruende: [{ feld: 'hauptarbeitsform', wert: 'trainieren', beitrag: 2 }] });
+    expect(knapp.weitere[0].p).toBeCloseTo(knapp.p);
+  });
+
   it('unbekannte Werte tragen nichts bei und werfen nicht', () => {
     const r = werteKette(klein, { stundenfunktion: 'diagnose', ausgangspunkt: 'neu', sozialform: 'neu' });
     expect(r?.kette).toBe('d');
