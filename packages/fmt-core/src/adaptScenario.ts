@@ -493,6 +493,25 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
     signalLabel: 'ADHS / Konzentrations- & Strukturbedarf'
   },
   {
+    // Kein ADHS: genannt ist die Schwierigkeit, nicht die Diagnose. „Konzentrationsberechnung“ ist Chemie.
+    id: 'konzentration',
+    label: 'Kurze Konzentration',
+    re: /\bkonzentrations(?:problem|schwierigkeit|schw[aä]ch|st[oö]rung)\w*/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?konzentrations(?:problem|schwierigkeit|schw[aä]ch|st[oö]rung)\w*/i,
+    selectedValues: { strukturierung: 'strukturierung-stark' },
+    kern: ['strukturierung-stark'],
+    signalLabel: 'Kurze Konzentration'
+  },
+  {
+    id: 'tempo-langsam',
+    label: 'Arbeitet langsamer, braucht mehr Zeit',
+    re: /\blangsame[mns]?\s+(?:lern|arbeits)?tempo\b/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?langsame[mns]?\s+(?:lern|arbeits)?tempo\b/i,
+    selectedValues: { denkverarbeitung: 'denkverarbeitung-langsam' },
+    kern: ['denkverarbeitung-langsam'],
+    signalLabel: 'Langsameres Arbeitstempo'
+  },
+  {
     id: 'autismus',
     label: 'Autismus-Spektrum & Klarheit',
     re: /\b(?:autismus|autist\w*|ass\b|asperger)/i,
@@ -680,6 +699,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
 
 /** Abgestufte Merkmale: ohne Mengenangabe („Klasse mit geringem Vorwissen“) meint der Text die ganze Klasse. */
 const KLASSENWEIT_OHNE_MENGE = new Set(['vorwissen-gering', 'motivation-gering']);
+/** Allgemeine Schwierigkeiten; eine Diagnose im selben Satzteil („ADHS, Konzentrationsprobleme“) sagt es genauer. */
+const ALLGEMEINE_SCHWIERIGKEIT = new Set(['konzentration', 'tempo-langsam']);
 /** „Die Klasse ist leistungsstark“, „leistungsstarke Lerngruppe“: ausdrücklich die ganze Klasse. */
 const GANZE_KLASSE =
   /\b(?:klasse|gruppe|lerngruppe|kurs|alle)\b(?:\s+(?:kinder|sch[uü]ler\w*|sus))?\s+(?:ist|sind)\b|\b(?:leistungsstark|fortgeschritten|sch[uü]chtern|zur[uü]ckhaltend|unmotiviert|unterfordert)\w*\s+(?:klasse|gruppe|lerngruppe|kurs)\b|\bf[uü]r\s+(?:fortgeschrittene|einsteiger\w*)\b/i;
@@ -714,10 +735,15 @@ export function detectLearnerGroupsFromText(text: string): {
 
   const gezaehlt = mitZiffern(raw);
   const alltag = new Map(alltagsGruppen(raw).map((g) => [g.id, g]));
-  for (const pat of SUBGROUP_PATTERNS) {
+  const muster = [
+    ...SUBGROUP_PATTERNS.filter((p) => !ALLGEMEINE_SCHWIERIGKEIT.has(p.id)),
+    ...SUBGROUP_PATTERNS.filter((p) => ALLGEMEINE_SCHWIERIGKEIT.has(p.id))
+  ];
+  for (const pat of muster) {
     const m = nennung(pat.re, raw);
     if (!m) continue;
     const { teil, menge } = satzteilUm(raw, m.index);
+    if (ALLGEMEINE_SCHWIERIGKEIT.has(pat.id) && groups.some((g) => g.beleg === teil)) continue;
     const cm = pat.countRe.exec(gezaehlt);
     // „Klasse 5 DaZ“: die Zahl davor ist der Jahrgang.
     const genau = cm && !/\b(?:klassen?|kl|jahrgang\w*|jgst|stufe)\.?\s*$/i.test(gezaehlt.slice(0, cm.index)) ? Number(cm[1]) : undefined;

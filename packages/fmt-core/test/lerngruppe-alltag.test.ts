@@ -150,3 +150,17 @@ describe('Prüfsatz (vor den Regeln geschrieben, nicht zum Nachstellen)', () => 
     expect(zuviel).toBeLessThanOrEqual(3);
   });
 });
+
+describe('Stichwörter ohne Mengenwort', () => {
+  it.each([
+    ['Klasse 7, Bruchrechnung, Schüler mit Konzentrationsproblemen sind dabei.', { konzentration: null }],
+    ['Kinder mit Konzentrationsschwierigkeiten, Klasse 3, Lesen', { konzentration: null }],
+    ['Drei Kinder mit Konzentrationsproblemen', { konzentration: 3 }],
+    ['Kinder mit langsamem Lerntempo, Klasse 4', { 'tempo-langsam': null }],
+    ['Konzentrationsberechnung in Chemie, Klasse 10', {}],
+    ['Die Schüler haben keine Konzentrationsprobleme.', {}],
+    ['Zwei Kinder mit ADHS haben Konzentrationsprobleme.', { adhs: 2 }]
+  ])('%s', (text, erwartet) => {
+    expect(lies(text)).toEqual(erwartet);
+  });
+});
