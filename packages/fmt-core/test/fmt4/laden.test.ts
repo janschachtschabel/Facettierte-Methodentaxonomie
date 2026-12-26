@@ -16,7 +16,7 @@ describe('FMT 4.1 Lader', () => {
     expect(D.version).toBe('4.1.0');
     expect(D.facetten).toHaveLength(65);
     expect(D.szenarioFacetten.length).toBeGreaterThan(0);
-    expect(D.anfragevertrag).toHaveLength(54);
+    expect(D.anfragevertrag).toHaveLength(62);
     expect(D.methoden).toHaveLength(KATALOG);
     expect(D.methoden.every((m) => typeof m.kennung === 'string' && Array.isArray(m.aussagen))).toBe(true);
   });

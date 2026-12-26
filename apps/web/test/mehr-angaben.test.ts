@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createMatcher, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
-import { MEHR_ANGABEN_CODEFELDER, mehrAngabenAusKontext, mehrAngabenInAnfrage, mehrAngabenLesen, ohneText } from '../src/planner/mehrAngaben.js';
+import { ZUSATZMERKMALE, createMatcher, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
+import { LERNMERKMAL_FELDER, LERNMERKMAL_TITEL, MEHR_ANGABEN_CODEFELDER, mehrAngabenAusKontext, mehrAngabenInAnfrage, mehrAngabenLesen, ohneText } from '../src/planner/mehrAngaben.js';
 import { entwurfAngabenAus, entwurfAngabenLesen } from '../src/planner/scenarioStorage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -135,5 +135,17 @@ describe('Stundenmerkmale im Baukasten: wählbar, erreichen den Kern und wählen
   });
   it('gespeicherte Stundenmerkmale werden gelesen, unbekannte Codes fallen weg', () => {
     expect(mehrAngabenLesen({ vorlauf: 'selbstlernphase', sozialform: 'riesengruppe' }, (f) => werte(f))).toEqual({ vorlauf: 'selbstlernphase' });
+  });
+});
+
+describe('Lernmerkmale im Baukasten: dieselben acht wie im Kern, wählbar und in der Anfrage', () => {
+  it('stimmen mit dem Kern überein und gehen mit in die Anfrage', () => {
+    expect([...LERNMERKMAL_FELDER].sort()).toEqual(ZUSATZMERKMALE.filter((m) => m !== 'ansatz').sort());
+    for (const f of LERNMERKMAL_FELDER) {
+      expect((MEHR_ANGABEN_CODEFELDER as readonly string[]).includes(f), f).toBe(true);
+      expect(LERNMERKMAL_TITEL[f], f).toBeTruthy();
+    }
+    expect(mehrAngabenInAnfrage({ verfahren: 'stationen', diskurs: 'argumentieren' })).toEqual({ verfahren: 'stationen', diskurs: 'argumentieren' });
+    expect(mehrAngabenLesen({ praxis: 'echt', wissensart: 'unsinn' }, (f) => werte(f))).toEqual({ praxis: 'echt' });
   });
 });

@@ -1905,6 +1905,94 @@
       },
       "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
       "traeger": "szenario"
+    },
+    {
+      "id": "lesson.learning_process",
+      "label": "Art des Lernens",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "lernprozess"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.knowledge_type",
+      "label": "Wissensart",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "wissensart"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.competence_area",
+      "label": "Kompetenzbereich",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "kompetenzbereich"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.disciplinary_practice",
+      "label": "Fachliche Arbeitsweise",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "facharbeitsweise"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.contestedness",
+      "label": "Strittigkeit der Sache",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "strittigkeit"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.discourse",
+      "label": "Gespräch untereinander",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "diskurs"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.practice_proximity",
+      "label": "Praxisnähe",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "praxis"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.named_procedure",
+      "label": "Genanntes Verfahren",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "verfahren"
+      },
+      "anmerkung": "Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.",
+      "traeger": "szenario"
     }
   ],
   "anfragevertrag": [
@@ -2389,6 +2477,74 @@
       "traeger": "szenario",
       "w_felder": [
         "zeit"
+      ]
+    },
+    {
+      "feld": "lernprozess",
+      "facette": "lesson.learning_process",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernziele",
+        "methode"
+      ]
+    },
+    {
+      "feld": "wissensart",
+      "facette": "lesson.knowledge_type",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte",
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "kompetenzbereich",
+      "facette": "lesson.competence_area",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "facharbeitsweise",
+      "facette": "lesson.disciplinary_practice",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte",
+        "methode"
+      ]
+    },
+    {
+      "feld": "strittigkeit",
+      "facette": "lesson.contestedness",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte"
+      ]
+    },
+    {
+      "feld": "diskurs",
+      "facette": "lesson.discourse",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "praxis",
+      "facette": "lesson.practice_proximity",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode",
+        "lernumgebung"
+      ]
+    },
+    {
+      "feld": "verfahren",
+      "facette": "lesson.named_procedure",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode"
       ]
     }
   ],

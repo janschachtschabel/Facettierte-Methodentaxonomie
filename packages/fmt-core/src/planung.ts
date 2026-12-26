@@ -81,9 +81,11 @@ export function mitTextsignalen(req: MatchRequest, sig: TextsignaleEingang | nul
     const offen = Object.entries(sig.merkmalsverteilung).flatMap(([feld, gelesen]): Array<[string, Record<string, number>]> => {
       const wert = (req as Record<string, unknown>)[feld];
       if (leer(wert)) return [[feld, gelesen]];
-      if (typeof wert !== 'string' || !ausText(feld)) return [];
+      if (!ausText(feld)) return [];
       const halb = Object.fromEntries(Object.entries(gelesen).map(([w, p]) => [w, p / 2]));
-      return [[feld, { ...halb, [wert]: (halb[wert] ?? 0) + 0.5 }]];
+      // A feature with several values (didactic approach): each named one counts half.
+      for (const w of new Set([wert].flat().map(String))) halb[w] = (halb[w] ?? 0) + 0.5;
+      return [[feld, halb]];
     });
     if (offen.length) out.merkmalsverteilung = Object.fromEntries(offen);
   }

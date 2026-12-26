@@ -5,7 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { MCP_HINWEISE } from '@fmt/core';
+import { MCP_HINWEISE, ZUSATZMERKMALE } from '@fmt/core';
 import { buildApp } from '../src/app.js';
 import { loadCatalogStore, type CatalogStore } from '../src/catalog-store.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
@@ -99,6 +99,7 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
       expect(client.getInstructions()).toBe(MCP_HINWEISE);
       expect(MCP_HINWEISE.length).toBeLessThanOrEqual(1500);
       expect(MCP_HINWEISE).toContain('plan_scenario');
+      for (const m of ZUSATZMERKMALE) expect(MCP_HINWEISE, m).toContain(m);
       expect(MCP_HINWEISE).not.toMatch(/build_scenario_plan|match_scenario|classify_scenario_text/);
     });
 

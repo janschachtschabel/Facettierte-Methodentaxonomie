@@ -31,6 +31,15 @@ export interface MehrAngaben {
   stundenfunktion?: string;
   sozialform?: string;
   vorlauf?: string;
+  /** Learning features (Lernmerkmale): count towards the chain with the lesson features. */
+  lernprozess?: string;
+  wissensart?: string;
+  kompetenzbereich?: string;
+  facharbeitsweise?: string;
+  strittigkeit?: string;
+  diskurs?: string;
+  praxis?: string;
+  verfahren?: string;
 }
 
 /** The seven lesson features, in the order the step shows them. */
@@ -55,6 +64,29 @@ export const STUNDENMERKMAL_TITEL: Record<(typeof STUNDENMERKMAL_FELDER)[number]
   vorlauf: 'Vorlauf vor der Stunde'
 };
 
+/** The eight learning features (core ZUSATZMERKMALE without the approach), in the order the step shows them. */
+export const LERNMERKMAL_FELDER = [
+  'lernprozess',
+  'wissensart',
+  'kompetenzbereich',
+  'facharbeitsweise',
+  'strittigkeit',
+  'diskurs',
+  'praxis',
+  'verfahren'
+] as const;
+
+export const LERNMERKMAL_TITEL: Record<(typeof LERNMERKMAL_FELDER)[number], string> = {
+  lernprozess: 'Art des Lernens',
+  wissensart: 'Wissensart',
+  kompetenzbereich: 'Kompetenzbereich',
+  facharbeitsweise: 'Fachliche Arbeitsweise',
+  strittigkeit: 'Strittigkeit der Sache',
+  diskurs: 'Gespräch untereinander',
+  praxis: 'Praxisnähe',
+  verfahren: 'Genanntes Verfahren'
+};
+
 /** Fields whose values are codes of the core (field list of matcher.felder()). */
 export const MEHR_ANGABEN_CODEFELDER = [
   'bildungsstufe',
@@ -65,7 +97,8 @@ export const MEHR_ANGABEN_CODEFELDER = [
   'planungsprofil',
   'fachausstattungArt',
   'zieltyp',
-  ...STUNDENMERKMAL_FELDER
+  ...STUNDENMERKMAL_FELDER,
+  ...LERNMERKMAL_FELDER
 ] as const;
 
 export type CodeFeld = (typeof MEHR_ANGABEN_CODEFELDER)[number];

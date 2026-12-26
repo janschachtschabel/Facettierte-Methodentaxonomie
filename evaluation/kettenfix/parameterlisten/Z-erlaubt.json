@@ -1,0 +1,74 @@
+{
+ "lernprozess": [
+  "begriffsaufbau",
+  "fertigkeit",
+  "problemloesen",
+  "erfahrung",
+  "urteilen",
+  "gestalten",
+  "werkverstehen",
+  "strategie",
+  "miteinander"
+ ],
+ "wissensart": [
+  "fakten",
+  "konzept",
+  "verfahren",
+  "strategie",
+  "koerperlich",
+  "haltung"
+ ],
+ "kompetenzbereich": [
+  "fachwissen",
+  "erkenntnisgewinnung",
+  "kommunikation",
+  "bewertung",
+  "gestaltung",
+  "personal-sozial"
+ ],
+ "facharbeitsweise": [
+  "experiment",
+  "quellenarbeit",
+  "textarbeit",
+  "modellieren",
+  "rechnen-beweisen",
+  "sprachpraxis",
+  "werken-gestalten",
+  "bewegungspraxis",
+  "berufspraxis",
+  "recherche",
+  "spiel",
+  "gespraech"
+ ],
+ "strittigkeit": [
+  "unstrittig",
+  "deutbar",
+  "strittig"
+ ],
+ "diskurs": [
+  "keiner",
+  "austausch",
+  "argumentieren"
+ ],
+ "praxis": [
+  "theoretisch",
+  "nachgestellt",
+  "praktisch",
+  "echt"
+ ],
+ "verfahren": [
+  "kooperativ",
+  "stationen",
+  "rollenspiel",
+  "experiment",
+  "debatte",
+  "projekt",
+  "flipped",
+  "vortrag",
+  "spiel",
+  "erkundung",
+  "schreibwerkstatt",
+  "anderes",
+  "keines"
+ ]
+}

@@ -92,14 +92,14 @@ describe('FMT 4.1 Vokabulardienst', () => {
 
   it('Übersicht: alle Anfragefelder und Facetten, klein; Zahlenfelder mit Grenzen', () => {
     const u = V.uebersicht();
-    expect(u.anfragefelder).toHaveLength(54);
+    expect(u.anfragefelder).toHaveLength(62);
     expect(u.facetten).toHaveLength(65 + F4.szenarioFacetten.length);
     expect(u.anfragefelder.find((a) => a.feld === 'bildungsstufe')).toMatchObject({ facette: 'scenario.sector', vokabular: 'bildungsstufe', werte: 6 });
     expect(u.anfragefelder.find((a) => a.feld === 'zeitMin')).toMatchObject({ typ: 'zahl', grenzen: { min: 1 } });
     expect(u.anfragefelder.find((a) => a.feld === 'maxTechnik')).toMatchObject({ vokabular: 'technikbedarf', werte: 4 });
     expect(u.facetten.find((f) => f.id === 'teacher.role')).toMatchObject({ vokabular: 'agentenrolle/lehrkraftrolle', werte: 4, traeger: 'methode' });
     expect(u.anfragefelder.every((a) => a.label)).toBe(true);
-    // Ohne Werte: die Übersicht bleibt klein (MCP kürzt sie weiter).
-    expect(JSON.stringify(u).length).toBeLessThan(20000);
+    // Ohne Werte: je Eintrag höchstens rund 150 Zeichen (MCP kürzt die Übersicht weiter).
+    expect(JSON.stringify(u).length).toBeLessThan(150 * (u.anfragefelder.length + u.facetten.length));
   });
 });

@@ -126,7 +126,7 @@ describe('REST-Pfade ohne Version, v1 als Alias, v3 beendet', () => {
   it('GET /api/facets: Facettenregister und Anfragevertrag; GET /api/profiles/:kennung: 4.1-Profil', async () => {
     const f = (await app.inject({ method: 'GET', url: '/api/facets' })).json();
     expect(f.facetten).toHaveLength(65);
-    expect(f.anfragevertrag).toHaveLength(54);
+    expect(f.anfragevertrag).toHaveLength(62);
     expect(f.szenarioFacetten.length).toBeGreaterThan(0);
     const p = await app.inject({ method: 'GET', url: '/api/profiles/gruppenpuzzle' });
     expect(p.statusCode).toBe(200);

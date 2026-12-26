@@ -33,6 +33,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `bildungsstufe` | Bildungsstufe | 6 | FMT, Abbildung auf OEH (6) | `education.sector`, `scenario.sector` | [Seite](bildungsstufe.md) · `/vocabs/bildungsstufe.ttl` |
 | `crosswalk__oeh-didacticPlanningTools` | Didaktische Planungsinstrumente für Openeduhub | 240 | FMT, Abbildung auf OEH (240) | `classification.oeh_planning_tool` | [Seite](crosswalk__oeh-didacticPlanningTools.md) · `/vocabs/crosswalk__oeh-didacticPlanningTools.ttl` |
 | `crosswalk__oeh-faecher` | Zuordnung der OEH/WLO-Fachvokabulare zu den FMT-Fachbereichen | 414 | FMT, Abbildung auf OEH (414) | `subject.discipline` | [Seite](crosswalk__oeh-faecher.md) · `/vocabs/crosswalk__oeh-faecher.ttl` |
+| `diskurs` | Gespräch untereinander | 3 | FMT | `lesson.discourse` | [Seite](diskurs.md) · `/vocabs/diskurs.ttl` |
 | `dqr` | DQR / EQR Niveaustufen (1–8) | 8 | FMT | `context.qualification_level` | [Seite](dqr.md) · `/vocabs/dqr.ttl` |
 | `einsatzposition` | Einsatzposition | 2 | FMT | `sequencing.position` | [Seite](einsatzposition.md) · `/vocabs/einsatzposition.ttl` |
 | `eintragsart` | Eintragsart | 2 | FMT | – | [Seite](eintragsart.md) · `/vocabs/eintragsart.ttl` |
@@ -40,6 +41,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `evidence_methods` | Art einer geplanten Erhebung | 4 | FMT | `evidence.method` | [Seite](evidence_methods.md) · `/vocabs/evidence_methods.ttl` |
 | `evidenzgrad` | Evidenzgrad | 3 | FMT | – | [Seite](evidenzgrad.md) · `/vocabs/evidenzgrad.ttl` |
 | `exposition` | Öffentliche Exposition | 1 | FMT | `participation.exposure` | [Seite](exposition.md) · `/vocabs/exposition.ttl` |
+| `facharbeitsweise` | Fachliche Arbeitsweise | 12 | FMT | `lesson.disciplinary_practice` | [Seite](facharbeitsweise.md) · `/vocabs/facharbeitsweise.ttl` |
 | `fachausstattungart` | Art der Fachausstattung | 6 | FMT | `requirements.equipment` | [Seite](fachausstattungart.md) · `/vocabs/fachausstattungart.ttl` |
 | `fachbereich` | Fachbereich | 8 | FMT, Abbildung auf OEH (56) | `subject.area`, `scenario.subject_area` | [Seite](fachbereich.md) · `/vocabs/fachbereich.ttl` |
 | `feedback` | Feedback & Bewertung | 24 | FMT, Abbildung auf OEH (1) | – | [Seite](feedback.md) · `/vocabs/feedback.ttl` |
@@ -54,14 +56,17 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `hauptarbeitsform` | Hauptarbeitsform der Stunde | 13 | FMT | `lesson.main_activity` | [Seite](hauptarbeitsform.md) · `/vocabs/hauptarbeitsform.ttl` |
 | `interaktion` | Interaktionsstruktur | 6 | FMT, Abbildung auf OEH (1) | `activity.grouping` | [Seite](interaktion.md) · `/vocabs/interaktion.ttl` |
 | `kanal` | Kanal | 3 | FMT | `representation.channel` | [Seite](kanal.md) · `/vocabs/kanal.ttl` |
+| `kompetenzbereich` | Kompetenzbereich | 6 | FMT | `lesson.competence_area` | [Seite](kompetenzbereich.md) · `/vocabs/kompetenzbereich.ttl` |
 | `komplexitaet` | Komplexität des Inhalts | 3 | FMT | – | [Seite](komplexitaet.md) · `/vocabs/komplexitaet.ttl` |
 | `kompositionsoperator` | Kompositionsoperator | 6 | FMT, Abbildung auf OEH (1) | – | [Seite](kompositionsoperator.md) · `/vocabs/kompositionsoperator.ttl` |
 | `lernfunktion` | Lernfunktion | 8 | FMT, Abbildung auf OEH (10) | `method.function` | [Seite](lernfunktion.md) · `/vocabs/lernfunktion.ttl` |
+| `lernprozess` | Art des Lernens | 9 | FMT | `lesson.learning_process` | [Seite](lernprozess.md) · `/vocabs/lernprozess.ttl` |
 | `lernzielniveau` | Lernzielniveaustufen (Bloom / Anderson & Krathwohl) | 6 | FMT | `objective.supported_process`, `objective.process` | [Seite](lernzielniveau.md) · `/vocabs/lernzielniveau.ttl` |
 | `lernzustand` | Lernzustand | 12 | FMT | `learning_state.requires`, `learning_state.produces` | [Seite](lernzustand.md) · `/vocabs/lernzustand.ttl` |
 | `methodenfamilie` | Methodenfamilie | 4 | FMT | `method.family` | [Seite](methodenfamilie.md) · `/vocabs/methodenfamilie.ttl` |
 | `nachweisform` | Nachweisform | 4 | FMT | – | [Seite](nachweisform.md) · `/vocabs/nachweisform.ttl` |
 | `planungsprofil` | Planungsprofil | 5 | FMT | – | [Seite](planungsprofil.md) · `/vocabs/planungsprofil.ttl` |
+| `praxis` | Praxisnähe | 4 | FMT | `lesson.practice_proximity` | [Seite](praxis.md) · `/vocabs/praxis.ttl` |
 | `problem.structure` | Problemstruktur der Aufgabe | 8 | FMT | `problem.structure` | [Seite](problem.structure.md) · `/vocabs/problem.structure.ttl` |
 | `raumbedarf` | Raumbedarf | 6 | FMT | `requirements.space` | [Seite](raumbedarf.md) · `/vocabs/raumbedarf.ttl` |
 | `raumtyp` | Raumtyp | 12 | FMT | – | [Seite](raumtyp.md) · `/vocabs/raumtyp.ttl` |
@@ -81,6 +86,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `sprachniveau` | Sprachniveau | 6 | FMT | – | [Seite](sprachniveau.md) · `/vocabs/sprachniveau.ttl` |
 | `steuerungsdimension` | Steuerungsdimension | 5 | FMT | `decision.authority` | [Seite](steuerungsdimension.md) · `/vocabs/steuerungsdimension.ttl` |
 | `steuerungstraeger` | Steuerungsträger | 3 | FMT | – | [Seite](steuerungstraeger.md) · `/vocabs/steuerungstraeger.ttl` |
+| `strittigkeit` | Strittigkeit der Sache | 3 | FMT | `lesson.contestedness` | [Seite](strittigkeit.md) · `/vocabs/strittigkeit.ttl` |
 | `stundenfunktion` | Funktion der Stunde im Lernweg | 7 | FMT | `lesson.function` | [Seite](stundenfunktion.md) · `/vocabs/stundenfunktion.ttl` |
 | `stundenprodukt` | Produkt der Stunde | 6 | FMT | `lesson.product` | [Seite](stundenprodukt.md) · `/vocabs/stundenprodukt.ttl` |
 | `support_types` | Funktion einer konkreten Hilfe | 4 | FMT | `support.function` | [Seite](support_types.md) · `/vocabs/support_types.ttl` |
@@ -88,9 +94,11 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `typisierung__action_levels` | Handlungsebene | 6 | FMT | `method.action_level` | [Seite](typisierung__action_levels.md) · `/vocabs/typisierung__action_levels.ttl` |
 | `typisierung__instrument_classes` | Klasse eines didaktischen Planungsinstruments | 3 | FMT | `method.class` | [Seite](typisierung__instrument_classes.md) · `/vocabs/typisierung__instrument_classes.ttl` |
 | `typisierung__instrument_purposes` | Einsatzzweck | 65 | FMT | `method.purpose` | [Seite](typisierung__instrument_purposes.md) · `/vocabs/typisierung__instrument_purposes.ttl` |
+| `verfahren` | Genanntes Verfahren | 13 | FMT | `lesson.named_procedure` | [Seite](verfahren.md) · `/vocabs/verfahren.ttl` |
 | `vorlauf` | Vorlauf vor der Stunde | 2 | FMT | `lesson.pre_phase` | [Seite](vorlauf.md) · `/vocabs/vorlauf.ttl` |
 | `vorwissen` | Vorwissen | 3 | FMT | `learner.prior_knowledge` | [Seite](vorwissen.md) · `/vocabs/vorwissen.ttl` |
 | `weltbezug` | Weltbezug | 4 | FMT | `world.reference` | [Seite](weltbezug.md) · `/vocabs/weltbezug.ttl` |
+| `wissensart` | Wissensart | 6 | FMT | `lesson.knowledge_type` | [Seite](wissensart.md) · `/vocabs/wissensart.ttl` |
 | `zielart` | Zielart | 12 | FMT | `objective.kind` | [Seite](zielart.md) · `/vocabs/zielart.ttl` |
 
 ## Entwürfe

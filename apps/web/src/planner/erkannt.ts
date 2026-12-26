@@ -1,5 +1,5 @@
 import { STUNDENMERKMALE_MIN, handlungName, type Baustein, type Funktionskette, type MatchResult, type MethodenBegruendung } from '@fmt/core';
-import { STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL } from './mehrAngaben.js';
+import { LERNMERKMAL_FELDER, LERNMERKMAL_TITEL, STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL } from './mehrAngaben.js';
 import type { ModellLesung } from './textsignale.js';
 
 /** Where the values of a proposal come from, kept when it is made. */
@@ -47,6 +47,7 @@ export interface Erkannt {
 
 const TITEL: Record<string, string> = {
   ...STUNDENMERKMAL_TITEL,
+  ...LERNMERKMAL_TITEL,
   zielart: 'Zielart',
   handlung: 'Lernhandlung',
   kette: 'Ablauf nach Einschätzung des Modells',
@@ -170,7 +171,9 @@ export function erkannteMerkmale(
   const kriterien = r.kriterien as Record<string, unknown>;
   const lesung = stand.lesung;
 
-  const merkmale = KETTENFELDER.map((feld): MerkmalZeile => {
+  // The learning features are not read by the local model yet: they show only where someone stated them.
+  const angegeben = LERNMERKMAL_FELDER.filter((f) => gesetzt(kriterien[f]));
+  const merkmale = [...KETTENFELDER, ...angegeben].map((feld): MerkmalZeile => {
     const titel = TITEL[feld];
     const gelesen = lesung?.merkmale[feld];
     const imText = r.erkannt.find((e) => e.feld === feld);

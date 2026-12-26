@@ -1,0 +1,94 @@
+{
+ "verfahren": [
+  "kooperativ",
+  "stationen",
+  "rollenspiel",
+  "experiment",
+  "debatte",
+  "projekt",
+  "flipped",
+  "vortrag",
+  "spiel",
+  "erkundung",
+  "schreibwerkstatt",
+  "anderes",
+  "keines"
+ ],
+ "phasenfolge": [
+  "keine",
+  "teilweise",
+  "vollstaendig"
+ ],
+ "arbeitsteilung": [
+  "gleich",
+  "geteilt"
+ ],
+ "zerlegbarkeit": [
+  "teilbar",
+  "ganz"
+ ],
+ "lernort": [
+  "klassenraum",
+  "fachraum",
+  "bewegungsraum",
+  "aussen",
+  "online"
+ ],
+ "material": [
+  "text",
+  "bild-film",
+  "gegenstaende",
+  "digital",
+  "aufgaben",
+  "karten-spiel",
+  "ohne"
+ ],
+ "gruppengroesse": [
+  "einzeln",
+  "klein",
+  "klasse",
+  "gross"
+ ],
+ "gruppensituation": [
+  "neu",
+  "vertraut",
+  "konflikt"
+ ],
+ "nachbereitung": [
+  "ja",
+  "nein"
+ ],
+ "oeffentlichkeit": [
+  "niemand",
+  "klasse",
+  "oeffentlich"
+ ],
+ "vorgaben": [
+  "pruefung",
+  "lehrplan",
+  "keine"
+ ],
+ "foerderbedarf": [
+  "ja",
+  "nein"
+ ],
+ "sicherheit": [
+  "ja",
+  "nein"
+ ],
+ "aufwand": [
+  "gering",
+  "hoch"
+ ],
+ "personal": [
+  "team",
+  "fachfremd"
+ ],
+ "vorliebe": [
+  "spielerisch",
+  "strukturiert",
+  "bewegt",
+  "offen",
+  "ruhig"
+ ]
+}
