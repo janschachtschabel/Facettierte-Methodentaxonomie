@@ -52,7 +52,8 @@ def je_stufe(faelle, je=JE_PORTION, seed=42):
     teile = [portionen(stufen[s], round(je / len(stufen)), seed) for s in sorted(stufen)]
     ergebnis = [sum(p, []) for p in itertools.zip_longest(*teile, fillvalue=[])]
     if len(ergebnis) > 1 and len(ergebnis[-1]) < je / 10:  # kein eigener Lauf für ein paar Fälle
-        ergebnis[-2] += ergebnis.pop()
+        rest = ergebnis.pop()
+        ergebnis[-1] += rest
     return ergebnis
 
 
