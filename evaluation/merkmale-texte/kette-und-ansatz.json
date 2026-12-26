@@ -1,0 +1,750 @@
+{
+ "kette": {
+  "lernfaelle": 2118,
+  "davon_auch_haiku": 1000,
+  "faelle": 400,
+  "C": {
+   "neun": 1.0,
+   "neun und verlässliche": 0.5,
+   "neun und alle neuen": 0.5
+  },
+  "saetze": {
+   "Haiku und GeistBERT | an Sonnet | neun": {
+    "passend": [
+     92.25,
+     89.62636351202141,
+     94.87363648797859
+    ],
+    "log2": [
+     -1.2540930270604798,
+     -1.41959828663092,
+     -1.0885877674900395
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun": {
+    "passend": [
+     91.75,
+     89.05039866490975,
+     94.44960133509025
+    ],
+    "log2": [
+     -1.17530097120245,
+     -1.3343162988563022,
+     -1.0162856435485979
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun": {
+    "passend": [
+     92.25,
+     89.62636351202141,
+     94.87363648797859
+    ],
+    "log2": [
+     -1.2540930270604926,
+     -1.4195982866309274,
+     -1.088587767490058
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun": {
+    "passend": [
+     91.75,
+     89.05039866490975,
+     94.44960133509025
+    ],
+    "log2": [
+     -1.1753009712024727,
+     -1.3343162988563226,
+     -1.0162856435486227
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun": {
+    "passend": [
+     91.75,
+     89.05039866490975,
+     94.44960133509025
+    ],
+    "log2": [
+     -1.250331628479036,
+     -1.4207021741212136,
+     -1.0799610828368584
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun": {
+    "passend": [
+     91.75,
+     89.05039866490975,
+     94.44960133509025
+    ],
+    "log2": [
+     -1.1593319695928164,
+     -1.323015829016589,
+     -0.9956481101690439
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet | neun und verlässliche": {
+    "passend": [
+     92.75,
+     90.2055402462219,
+     95.2944597537781
+    ],
+    "log2": [
+     -1.2948216824841412,
+     -1.4679917768387591,
+     -1.1216515881295233
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und verlässliche": {
+    "passend": [
+     92.75,
+     90.2055402462219,
+     95.2944597537781
+    ],
+    "log2": [
+     -1.1311033700323423,
+     -1.2878228462397883,
+     -0.9743838938248963
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "passend": [
+     93.5,
+     91.08102094901118,
+     95.91897905098882
+    ],
+    "log2": [
+     -1.1953928929598967,
+     -1.3621224424422462,
+     -1.0286633434775472
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "passend": [
+     91.0,
+     88.1919064343074,
+     93.8080935656926
+    ],
+    "log2": [
+     -1.0883341974226057,
+     -1.242952682929878,
+     -0.9337157119153333
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "passend": [
+     93.0,
+     90.49642781525866,
+     95.50357218474134
+    ],
+    "log2": [
+     -1.184155101165644,
+     -1.3562439989435213,
+     -1.0120662033877665
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "passend": [
+     92.0,
+     89.33799706064724,
+     94.66200293935277
+    ],
+    "log2": [
+     -1.0823681380526402,
+     -1.2435693409110933,
+     -0.921166935194187
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet | neun und alle neuen": {
+    "passend": [
+     91.0,
+     88.1919064343074,
+     93.8080935656926
+    ],
+    "log2": [
+     -1.157809964038442,
+     -1.322352002822725,
+     -0.9932679252541592
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und alle neuen": {
+    "passend": [
+     94.25,
+     91.96574688777672,
+     96.53425311222328
+    ],
+    "log2": [
+     -0.9328742894043351,
+     -1.0675505435077393,
+     -0.7981980353009311
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "passend": [
+     93.25,
+     90.78823875628593,
+     95.71176124371407
+    ],
+    "log2": [
+     -1.06996716931344,
+     -1.230507637731755,
+     -0.909426700895125
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "passend": [
+     93.5,
+     91.08102094901118,
+     95.91897905098882
+    ],
+    "log2": [
+     -0.9136933347600188,
+     -1.0509837584222566,
+     -0.776402911097781
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "passend": [
+     93.5,
+     91.08102094901118,
+     95.91897905098882
+    ],
+    "log2": [
+     -1.02312537962477,
+     -1.1924685844542702,
+     -0.8537821747952696
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "passend": [
+     94.0,
+     91.6697142709643,
+     96.33028572903568
+    ],
+    "log2": [
+     -0.8982777251913585,
+     -1.040320888685014,
+     -0.7562345616977031
+    ]
+   }
+  },
+  "gegen_neun": {
+   "Haiku und GeistBERT | an Sonnet | neun und verlässliche": {
+    "log2": [
+     -0.04072865542366154,
+     -0.12265279147141485,
+     0.04119548062409177
+    ],
+    "passend": [
+     0.5,
+     -2.18675373155693,
+     3.18675373155693
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und verlässliche": {
+    "log2": [
+     0.0441976011701078,
+     -0.013330483512439067,
+     0.10172568585265467
+    ],
+    "passend": [
+     1.0,
+     -1.1918957588224535,
+     3.1918957588224535
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "log2": [
+     0.05870013410059598,
+     0.0031147433943441646,
+     0.11428552480684778
+    ],
+    "passend": [
+     1.25,
+     -0.9949260527812805,
+     3.49492605278128
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "log2": [
+     0.086966773779867,
+     0.04547968681924226,
+     0.12845386074049175
+    ],
+    "passend": [
+     -0.75,
+     -2.2199999999999998,
+     0.72
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "log2": [
+     0.0661765273133921,
+     0.010316598666921209,
+     0.122036455959863
+    ],
+    "passend": [
+     1.25,
+     -1.0997013621369143,
+     3.5997013621369147
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "log2": [
+     0.07696383154017616,
+     0.03350835003154947,
+     0.12041931304880285
+    ],
+    "passend": [
+     0.25,
+     -1.6499801476340508,
+     2.1499801476340505
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet | neun und alle neuen": {
+    "log2": [
+     0.09628306302203765,
+     -0.015169230207104062,
+     0.20773535625117936
+    ],
+    "passend": [
+     -1.25,
+     -4.611240633529714,
+     2.1112406335297127
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und alle neuen": {
+    "log2": [
+     0.24242668179811486,
+     0.14875998486254477,
+     0.33609337873368494
+    ],
+    "passend": [
+     2.5,
+     -0.17598153823647558,
+     5.175981538236476
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "log2": [
+     0.1841258577470526,
+     0.11037292151600764,
+     0.25787879397809754
+    ],
+    "passend": [
+     1.0,
+     -1.5942284118079464,
+     3.594228411807946
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "log2": [
+     0.26160763644245383,
+     0.19486624817755302,
+     0.3283490247073546
+    ],
+    "passend": [
+     1.7500000000000002,
+     -0.4917071345724406,
+     3.9917071345724406
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "log2": [
+     0.22720624885426616,
+     0.15145563228472408,
+     0.30295686542380823
+    ],
+    "passend": [
+     1.7500000000000002,
+     -0.6970508565897933,
+     4.197050856589794
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "log2": [
+     0.26105424440145786,
+     0.19353082580415887,
+     0.32857766299875685
+    ],
+    "passend": [
+     2.25,
+     -0.09251963612133575,
+     4.592519636121335
+    ]
+   }
+  }
+ },
+ "ansatz": {
+  "lernfaelle": 2118,
+  "davon_auch_haiku": 1000,
+  "faelle": 400,
+  "C": {
+   "neun": 1.0,
+   "neun und verlässliche": 0.5,
+   "neun und alle neuen": 0.3
+  },
+  "saetze": {
+   "Haiku und GeistBERT | an Sonnet | neun": {
+    "passend": [
+     86.0,
+     82.59526851407809,
+     89.40473148592191
+    ],
+    "log2": [
+     -1.9987996104434975,
+     -2.185044184531015,
+     -1.81255503635598
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun": {
+    "passend": [
+     87.25,
+     83.97729067655109,
+     90.52270932344892
+    ],
+    "log2": [
+     -1.9150834496586902,
+     -2.0979667930990367,
+     -1.7322001062183436
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun": {
+    "passend": [
+     86.0,
+     82.59526851407809,
+     89.40473148592191
+    ],
+    "log2": [
+     -1.998799610442031,
+     -2.1850441845300974,
+     -1.8125550363539644
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun": {
+    "passend": [
+     87.25,
+     83.97729067655109,
+     90.52270932344892
+    ],
+    "log2": [
+     -1.9150834496581643,
+     -2.097966793099092,
+     -1.7322001062172365
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun": {
+    "passend": [
+     85.25,
+     81.77053215401722,
+     88.7294678459828
+    ],
+    "log2": [
+     -2.0103871269272684,
+     -2.205369091922584,
+     -1.8154051619319531
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun": {
+    "passend": [
+     88.0,
+     84.81138868702014,
+     91.18861131297986
+    ],
+    "log2": [
+     -1.9119837118589573,
+     -2.1019720756933613,
+     -1.7219953480245533
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet | neun und verlässliche": {
+    "passend": [
+     88.25,
+     85.09029953673708,
+     91.40970046326291
+    ],
+    "log2": [
+     -2.0046760405303043,
+     -2.1890497119586314,
+     -1.8203023691019775
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und verlässliche": {
+    "passend": [
+     89.25,
+     86.21066922186029,
+     92.28933077813971
+    ],
+    "log2": [
+     -1.7894161943104354,
+     -1.958630289683168,
+     -1.6202020989377028
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "passend": [
+     88.0,
+     84.81138868702014,
+     91.18861131297986
+    ],
+    "log2": [
+     -1.900990588076132,
+     -2.079985958304008,
+     -1.7219952178482558
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "passend": [
+     89.5,
+     86.49201413777119,
+     92.50798586222882
+    ],
+    "log2": [
+     -1.7609353515547814,
+     -1.9315457012050308,
+     -1.590325001904532
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "passend": [
+     87.75,
+     84.5329246691738,
+     90.96707533082619
+    ],
+    "log2": [
+     -1.9106622970761225,
+     -2.0976524517022987,
+     -1.7236721424499462
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "passend": [
+     89.5,
+     86.49201413777119,
+     92.50798586222882
+    ],
+    "log2": [
+     -1.7575729843780927,
+     -1.93578458652312,
+     -1.5793613822330654
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet | neun und alle neuen": {
+    "passend": [
+     90.25,
+     87.33931279591914,
+     93.16068720408084
+    ],
+    "log2": [
+     -1.8807377936830953,
+     -2.0773860009952263,
+     -1.6840895863709642
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und alle neuen": {
+    "passend": [
+     91.25,
+     88.4773816922083,
+     94.0226183077917
+    ],
+    "log2": [
+     -1.503360178464024,
+     -1.664082094085225,
+     -1.342638262842823
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "passend": [
+     89.25,
+     86.21066922186029,
+     92.28933077813971
+    ],
+    "log2": [
+     -1.7850013723987366,
+     -1.9669138265059727,
+     -1.6030889182915005
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "passend": [
+     90.75,
+     87.90708544660681,
+     93.59291455339319
+    ],
+    "log2": [
+     -1.5289910316992865,
+     -1.6892318974702585,
+     -1.3687501659283146
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "passend": [
+     90.75,
+     87.90708544660681,
+     93.59291455339319
+    ],
+    "log2": [
+     -1.7385917064519132,
+     -1.9259978745647905,
+     -1.5511855383390358
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "passend": [
+     92.0,
+     89.33799706064724,
+     94.66200293935277
+    ],
+    "log2": [
+     -1.5174175678804098,
+     -1.683462710084834,
+     -1.3513724256759856
+    ]
+   }
+  },
+  "gegen_neun": {
+   "Haiku und GeistBERT | an Sonnet | neun und verlässliche": {
+    "log2": [
+     -0.005876430086806757,
+     -0.11317923660104058,
+     0.10142637642742706
+    ],
+    "passend": [
+     2.25,
+     -1.0337230154361776,
+     5.533723015436178
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und verlässliche": {
+    "log2": [
+     0.1256672553482548,
+     0.036847799724521416,
+     0.21448671097198818
+    ],
+    "passend": [
+     2.0,
+     -1.1734778088886604,
+     5.17347780888866
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "log2": [
+     0.09780902236589883,
+     0.02831169915857812,
+     0.16730634557321955
+    ],
+    "passend": [
+     2.0,
+     -0.8540054955134636,
+     4.854005495513464
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und verlässliche": {
+    "log2": [
+     0.1541480981033827,
+     0.09014595465813739,
+     0.218150241548628
+    ],
+    "passend": [
+     2.25,
+     -0.09251963612133575,
+     4.592519636121335
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "log2": [
+     0.09972482985114568,
+     0.022230995220516275,
+     0.1772186644817751
+    ],
+    "passend": [
+     2.5,
+     -0.17598153823647558,
+     5.175981538236476
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und verlässliche": {
+    "log2": [
+     0.15441072748086443,
+     0.08180885119027471,
+     0.22701260377145416
+    ],
+    "passend": [
+     1.5,
+     -0.6891486769574517,
+     3.6891486769574517
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet | neun und alle neuen": {
+    "log2": [
+     0.11806181676040207,
+     -0.02311245934834945,
+     0.2592360928691536
+    ],
+    "passend": [
+     4.25,
+     0.9124746534900308,
+     7.5875253465099695
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet | neun und alle neuen": {
+    "log2": [
+     0.41172327119466634,
+     0.2885754613463584,
+     0.5348710810429743
+    ],
+    "passend": [
+     4.0,
+     0.9220102253854747,
+     7.077989774614525
+    ]
+   },
+   "Haiku und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "log2": [
+     0.21379823804329437,
+     0.11749370040147619,
+     0.3101027756851126
+    ],
+    "passend": [
+     3.25,
+     0.5370573366293124,
+     5.962942663370688
+    ]
+   },
+   "Sonnet und GeistBERT | an Sonnet lückenfest | neun und alle neuen": {
+    "log2": [
+     0.3860924179588778,
+     0.29871080082778667,
+     0.4734740350899689
+    ],
+    "passend": [
+     3.5000000000000004,
+     0.8348341942892513,
+     6.16516580571075
+    ]
+   },
+   "Haiku und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "log2": [
+     0.27179542047535504,
+     0.16869169110704502,
+     0.37489914984366507
+    ],
+    "passend": [
+     5.5,
+     2.7776467867773182,
+     8.222353213222682
+    ]
+   },
+   "Sonnet und GeistBERT | an beiden lückenfest | neun und alle neuen": {
+    "log2": [
+     0.39456614397854717,
+     0.3027494871104686,
+     0.4863828008466257
+    ],
+    "passend": [
+     4.0,
+     1.5293327842001727,
+     6.4706672157998275
+    ]
+   }
+  }
+ }
+}
