@@ -1,0 +1,253 @@
+[
+ {
+  "id": "kompetenzbereich",
+  "name": "Kompetenzbereich",
+  "frage": "Welcher Kompetenzbereich steht vorn?",
+  "werteJeText": "1",
+  "werte": {
+   "fachwissen": "Wissen aufbauen und nutzen",
+   "erkenntnisgewinnung": "untersuchen, modellieren, Methoden des Fachs",
+   "kommunikation": "sprechen, schreiben, verstehen, darstellen",
+   "bewertung": "urteilen und entscheiden",
+   "gestaltung": "gestalten, musizieren, bauen, bewegen",
+   "personal-sozial": "mit sich und anderen umgehen"
+  }
+ },
+ {
+  "id": "wissensart",
+  "name": "Wissensart",
+  "frage": "Was für Wissen oder Können steht im Mittelpunkt?",
+  "werteJeText": "1",
+  "werte": {
+   "fakten": "einzelne Kenntnisse, Namen, Vokabeln",
+   "konzept": "Begriffe, Zusammenhänge, Modelle",
+   "verfahren": "Regeln, Rechenwege, Techniken",
+   "strategie": "Vorgehen beim Lernen, Lesen, Problemlösen",
+   "koerperlich": "Bewegung oder Handgriff",
+   "haltung": "Einstellungen, Werte, Gefühle"
+  }
+ },
+ {
+  "id": "lernprozess",
+  "name": "Art des Lernens",
+  "frage": "Welche Art von Lernen trägt die Hauptarbeit?",
+  "werteJeText": "1",
+  "werte": {
+   "begriffsaufbau": "einen Begriff, Sachverhalt oder Zusammenhang verstehen",
+   "fertigkeit": "ein Verfahren oder Können einüben, bis es sitzt",
+   "problemloesen": "für ein neues Problem selbst einen Weg finden",
+   "erfahrung": "etwas erleben und auswerten",
+   "urteilen": "Positionen und Werte abwägen",
+   "gestalten": "etwas Eigenes herstellen oder ausdrücken",
+   "werkverstehen": "einen Text, ein Bild oder eine Quelle deuten",
+   "strategie": "das eigene Lernen oder Arbeiten verbessern",
+   "miteinander": "Umgang und Zusammenleben in der Gruppe"
+  }
+ },
+ {
+  "id": "anforderungsbereich",
+  "name": "Anforderungsbereich",
+  "frage": "Welche Anforderung stellt die Hauptaufgabe?",
+  "werteJeText": "1",
+  "werte": {
+   "eins": "wiedergeben und Bekanntes ausführen",
+   "zwei": "Zusammenhänge erklären, Gelerntes anwenden",
+   "drei": "verallgemeinern, begründet urteilen, eigene Lösungen entwickeln"
+  }
+ },
+ {
+  "id": "begleitziel",
+  "name": "Ziel jenseits des Fachs",
+  "frage": "Gibt es ein ausdrückliches Ziel jenseits des Fachs?",
+  "werteJeText": "n",
+  "werte": {
+   "interesse": "Interesse oder Freude wecken",
+   "haltung": "Einstellung oder Wert",
+   "gemeinschaft": "Zusammenhalt, Umgang miteinander",
+   "selbstvertrauen": "sich etwas zutrauen",
+   "sprache": "Sprachkönnen neben dem Fachziel",
+   "zusammenarbeiten": "Teamarbeit als eigenes Lernziel",
+   "selbstregulation": "das eigene Lernen planen und steuern",
+   "keines": "rein fachlich"
+  }
+ },
+ {
+  "id": "stoffumfang",
+  "name": "Stoffumfang",
+  "frage": "Wie viel Stoff wird behandelt?",
+  "werteJeText": "1",
+  "werte": {
+   "einzelaspekt": "ein Begriff, eine Regel, ein Text",
+   "thema": "ein Thema mit mehreren Aspekten",
+   "themenfeld": "ein ganzes Gebiet"
+  }
+ },
+ {
+  "id": "komplexitaet",
+  "name": "Komplexität",
+  "frage": "Wie verwickelt ist der Gegenstand für diese Lerngruppe?",
+  "werteJeText": "1",
+  "werte": {
+   "einfach": "ein Aspekt oder Schritt",
+   "mehrschrittig": "mehrere Schritte nacheinander",
+   "vernetzt": "mehrere Einflüsse zugleich"
+  }
+ },
+ {
+  "id": "sprachanforderung",
+  "name": "Sprachliche Anforderung",
+  "frage": "Was wird sprachlich verlangt?",
+  "werteJeText": "n",
+  "werte": {
+   "gering": "kaum Sprache nötig",
+   "fachsprache": "Fachwörter",
+   "argumentation": "zusammenhängend begründen",
+   "viel-text": "lange Texte lesen oder schreiben"
+  }
+ },
+ {
+  "id": "zerlegbarkeit",
+  "name": "Zerlegbarkeit des Themas",
+  "frage": "Lässt sich das Thema in Teilthemen aufteilen?",
+  "werteJeText": "1",
+  "werte": {
+   "teilbar": "in unabhängige Teile",
+   "ganz": "die Teile bauen aufeinander auf"
+  }
+ },
+ {
+  "id": "strittigkeit",
+  "name": "Strittigkeit",
+  "frage": "Ist die Sache umstritten?",
+  "werteJeText": "1",
+  "werte": {
+   "unstrittig": "es gibt anerkannte Antworten",
+   "deutbar": "mehrere Deutungen, aber kein Streit",
+   "strittig": "Werte oder Interessen stehen gegeneinander"
+  }
+ },
+ {
+  "id": "entdeckbarkeit",
+  "name": "Entdeckbarkeit",
+  "frage": "Können die Lernenden den Inhalt durch eigenes Untersuchen oder Nachdenken herausfinden?",
+  "werteJeText": "1",
+  "werte": {
+   "erschliessbar": "durch Untersuchen, Vergleichen oder Nachdenken zu finden",
+   "setzung": "Namen, Festlegungen oder Regeln, die man mitteilen muss"
+  }
+ },
+ {
+  "id": "anlass",
+  "name": "Anlass",
+  "frage": "Woraus entsteht die Stunde?",
+  "werteJeText": "1",
+  "werte": {
+   "fachinhalt": "ein Thema, Begriff oder Verfahren des Fachs",
+   "werk": "ein bestimmter Text, ein Kunstwerk, ein Film oder eine Quelle",
+   "lebenssituation": "eine Alltags-, Berufs- oder Handlungssituation, die bewältigt werden soll",
+   "gruppensituation": "etwas in der Lerngruppe selbst, etwa Kennenlernen oder Konflikt",
+   "vorhaben": "ein geplantes Produkt, Projekt oder Ereignis"
+  }
+ },
+ {
+  "id": "aufhaenger",
+  "name": "Anstoß am Anfang",
+  "frage": "Wodurch wird die Stunde angestoßen?",
+  "werteJeText": "1",
+  "werte": {
+   "leitfrage": "eine ausformulierte Frage",
+   "phaenomen": "eine Beobachtung oder ein Widerspruch",
+   "auftrag": "ein Auftrag oder Problem",
+   "geschichte": "Erzählung, Bild, Lied, Film",
+   "keiner": "kein besonderer Anstoß"
+  }
+ },
+ {
+  "id": "problemfunktion",
+  "name": "Rolle eines Problems oder Falls",
+  "frage": "Welche Rolle spielt ein Problem oder Fall?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "es kommt kein Problem oder Fall vor",
+   "aufhaenger": "es weckt nur Interesse, danach wird erklärt",
+   "lernanlass": "um es zu lösen, müssen sich die Lernenden neues Wissen erarbeiten",
+   "anwendung": "bekanntes Wissen wird daran angewendet"
+  }
+ },
+ {
+  "id": "erkenntnisweg",
+  "name": "Weg zum neuen Wissen",
+  "frage": "Wie kommen die Lernenden zu neuem Wissen?",
+  "werteJeText": "1",
+  "werte": {
+   "vermittelt": "Lehrkraft, Text oder Film erklären es",
+   "beispiel-zur-regel": "aus Beispielen selbst eine Regel oder ein Muster ableiten",
+   "untersuchen": "eine Frage mit Versuch, Daten oder Quellen klären",
+   "problem-loesen": "beim Lösen eines Problems das nötige Wissen erarbeiten",
+   "vormachen": "zusehen und nachmachen",
+   "erleben": "etwas erleben und danach auswerten",
+   "austausch": "im Gespräch oder durch Erklären voneinander lernen",
+   "umdenken": "eine falsche oder zu einfache Vorstellung wird widerlegt und ersetzt",
+   "nichts-neues": "es wird geübt, gesammelt, geprüft oder reflektiert"
+  }
+ },
+ {
+  "id": "reihenfolge",
+  "name": "Erklären oder Tun zuerst",
+  "frage": "Was kommt bei der Hauptsache zuerst?",
+  "werteJeText": "1",
+  "werte": {
+   "erklaerung-zuerst": "erst wird erklärt oder vorgemacht, danach damit gearbeitet",
+   "aufgabe-zuerst": "erst Aufgabe, Problem oder Fall, danach die Erklärung",
+   "erkunden-zuerst": "erst frei probieren, beobachten, untersuchen, danach benennen",
+   "nur-anwendung": "nichts Neues, Bekanntes wird abgerufen, geübt oder angewendet"
+  }
+ },
+ {
+  "id": "untersuchung",
+  "name": "Anteil an einer Untersuchung",
+  "frage": "Welchen Teil einer Untersuchung übernehmen die Lernenden?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "es wird nichts untersucht",
+   "zusehen": "eine Vorführung wird beobachtet",
+   "nach-anleitung": "selbst durchführen, Frage und Weg sind vorgegeben",
+   "selbst-geplant": "eigene Vermutungen aufstellen und den Weg selbst planen"
+  }
+ },
+ {
+  "id": "input",
+  "name": "Neuer Input",
+  "frage": "Wie viel neuer Input wird gegeben?",
+  "werteJeText": "1",
+  "werte": {
+   "keiner": "Bekanntes wird genutzt",
+   "kurz": "ein kurzer Impuls oder eine kurze Erklärung",
+   "ausfuehrlich": "ein großer Teil der Zeit"
+  }
+ },
+ {
+  "id": "wissensquelle",
+  "name": "Woher das Wissen kommt",
+  "frage": "Woher kommt das Wissen, mit dem gearbeitet wird?",
+  "werteJeText": "n",
+  "werte": {
+   "lehrkraft": "Erklärung oder Vorführung der Lehrkraft",
+   "bereitgestellt": "vorbereitete Texte, Filme, Materialien",
+   "selbst-gesucht": "eigene Suche in Büchern, Internet, bei Fachleuten",
+   "mitlernende": "die anderen Lernenden",
+   "eigene-daten": "eigene Beobachtung, Messung, Befragung",
+   "eigenes-wissen": "Vorwissen, Ideen oder Erfahrungen"
+  }
+ },
+ {
+  "id": "aktivierung",
+  "name": "Vorwissen aufgreifen",
+  "frage": "Wird Vorwissen ausdrücklich aufgegriffen?",
+  "werteJeText": "1",
+  "werte": {
+   "ja": "Vorwissen wird gesammelt oder genutzt",
+   "nein": "es beginnt ohne"
+  }
+ }
+]

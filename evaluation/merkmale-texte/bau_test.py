@@ -22,6 +22,26 @@ class TestBau(unittest.TestCase):
         self.assertIn('- `gerät` (Geräte, mehrere möglich)', a)
         self.assertIn('  - film: Film', a)
 
+    def test_beispiel_zeigt_einen_und_mehrere_werte(self):
+        einzeln = [{**M[0], 'id': f'e{i}'} for i in range(5)]
+        self.assertEqual(bau.beispiel([*einzeln, M[1]]), {'e0': ['regel', 2], 'e1': ['regel', 1], 'gerät': [['tafel', 'keine'], 1]})
+        self.assertEqual(bau.beispiel(einzeln), {'e0': ['regel', 2], 'e1': ['regel', 1]})
+
+    def test_zusatzregel_steht_beim_merkmal(self):
+        a = bau.auftrag('T1', [{**M[0], 'id': 'transfer'}], kurz=False)
+        self.assertIn(f"  Abgrenzung: {bau.ABGRENZUNG['transfer']}", a)
+
+    def test_lange_antwort_wird_nachsichtig_gelesen(self):
+        o, fehler = bau.pruefe({'reihenfolge': [['regel'], 2], 'gerät': ['tafel', 'film', 1]}, M)
+        self.assertEqual((o, fehler), ({'reihenfolge': ['regel', 2], 'gerät': [['tafel', 'film'], 1]}, []))
+        self.assertEqual(bau.pruefe({'gerät': ['tafel', 1]}, M), ({'gerät': [['tafel'], 1]}, []))
+        self.assertEqual(bau.pruefe({'gerät': [['tafel', 'erfunden'], 1]}, M), ({'gerät': [['tafel'], 1]}, ['gerät: erfunden']))
+
+    def test_lange_antwort_verwirft_was_nicht_passt(self):
+        o, fehler = bau.pruefe({'reihenfolge': [['regel', 'beispiel'], 2], 'gerät': ['tafel'], 'fremd': ['x', 1], 'leer': None}, M)
+        self.assertEqual(o, {})
+        self.assertEqual(fehler, ['reihenfolge: mehrere Werte', 'gerät: keine Grundlage', 'fremd: unbekanntes Merkmal'])
+
     def test_kurzer_auftrag_nummeriert(self):
         a = bau.auftrag('T1', M, kurz=True)
         self.assertIn('2. Geräte, mehrere möglich', a)
