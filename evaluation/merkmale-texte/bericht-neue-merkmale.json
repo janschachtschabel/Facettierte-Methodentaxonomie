@@ -4,7 +4,7 @@
   "test": 710,
   "zurueckgehalten": 0
  },
- "weitere": 515,
+ "weitere": 2115,
  "werte": {
   "kompetenzbereich": {
    "fachwissen": 10159,
@@ -475,6 +475,67 @@
    "offen": 182,
    "ruhig": 132,
    "strukturiert": 55
+  },
+  "unterschied": {
+   "keine-angabe": 5882,
+   "leistung": 481,
+   "alter": 431,
+   "tempo-schnell": 136,
+   "grundlagen": 122,
+   "lesen": 100,
+   "tempo-langsam": 96,
+   "unterforderung": 93,
+   "deutsch-gering": 93,
+   "interesse": 91,
+   "anschauung": 87,
+   "konzentration": 86,
+   "motivation": 85,
+   "ausdruck": 82,
+   "zusammenarbeit": 81,
+   "selbststaendigkeit": 81,
+   "zurueckhaltung": 79,
+   "fachsprache": 75
+  },
+  "zielstruktur": {
+   "keine-angabe": 6888,
+   "gemeinsam": 300,
+   "mindestziel": 143,
+   "zieldifferent": 103
+  },
+  "differenzierungsart": {
+   "keine-angabe": 4559,
+   "thema": 1000,
+   "nichts": 927,
+   "niveaus": 243,
+   "umfang": 178,
+   "hilfen": 156,
+   "produkt": 147,
+   "zeit": 123,
+   "zugang": 102,
+   "gruppen": 98,
+   "lernweg": 96,
+   "sprache": 82,
+   "umgebung": 79,
+   "rueckmeldung": 79
+  },
+  "zuweisung": {
+   "keine-angabe": 5831,
+   "entfaellt": 865,
+   "lernende": 362,
+   "lehrkraft": 251,
+   "beide": 125
+  },
+  "lernstandskenntnis": {
+   "keine-angabe": 6881,
+   "test": 322,
+   "beobachtung": 137,
+   "selbsteinschaetzung": 130,
+   "unbekannt": 94
+  },
+  "heterogenitaet": {
+   "keine-angabe": 6326,
+   "verschieden": 956,
+   "aehnlich": 152
   }
  }
 }

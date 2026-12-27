@@ -1,9 +1,24 @@
 {
  "faelle": {
-  "echt": 3227,
-  "ablaeufe": 27826
+  "G1": {
+   "echt": 3227,
+   "ablaeufe": 27826
+  },
+  "G2": {
+   "echt": 3227,
+   "ablaeufe": 27826
+  },
+  "G3": {
+   "echt": 3227,
+   "ablaeufe": 27826
+  },
+  "D1": {
+   "echt": 3227,
+   "ablaeufe": 2607,
+   "geschrieben": 1600
+  }
  },
- "hinweis": "Nennungen je Merkmal und Wert in den Lesungen (Sonnet), ohne keine-angabe. echt = GE und GW, ablaeufe = GA.",
+ "hinweis": "Nennungen je Merkmal und Wert in den Lesungen (Sonnet), ohne keine-angabe. echt = GE, GW, GD-E; ablaeufe = GA, GD-A; geschrieben = BD.",
  "merkmale": {
   "kompetenzbereich": {
    "fachwissen": {
@@ -1293,6 +1308,233 @@
    "ruhig": {
     "echt": 28,
     "ablaeufe": 104
+   }
+  },
+  "unterschied": {
+   "grundlagen": {
+    "echt": 20,
+    "ablaeufe": 7,
+    "geschrieben": 95
+   },
+   "leistung": {
+    "echt": 32,
+    "ablaeufe": 119,
+    "geschrieben": 330
+   },
+   "unterforderung": {
+    "echt": 4,
+    "ablaeufe": 1,
+    "geschrieben": 88
+   },
+   "tempo-langsam": {
+    "echt": 3,
+    "ablaeufe": 0,
+    "geschrieben": 93
+   },
+   "tempo-schnell": {
+    "echt": 28,
+    "ablaeufe": 10,
+    "geschrieben": 98
+   },
+   "deutsch-gering": {
+    "echt": 4,
+    "ablaeufe": 9,
+    "geschrieben": 80
+   },
+   "fachsprache": {
+    "echt": 0,
+    "ablaeufe": 0,
+    "geschrieben": 75
+   },
+   "lesen": {
+    "echt": 17,
+    "ablaeufe": 3,
+    "geschrieben": 80
+   },
+   "anschauung": {
+    "echt": 3,
+    "ablaeufe": 0,
+    "geschrieben": 84
+   },
+   "selbststaendigkeit": {
+    "echt": 2,
+    "ablaeufe": 0,
+    "geschrieben": 79
+   },
+   "konzentration": {
+    "echt": 3,
+    "ablaeufe": 0,
+    "geschrieben": 83
+   },
+   "motivation": {
+    "echt": 4,
+    "ablaeufe": 0,
+    "geschrieben": 81
+   },
+   "interesse": {
+    "echt": 5,
+    "ablaeufe": 1,
+    "geschrieben": 85
+   },
+   "ausdruck": {
+    "echt": 5,
+    "ablaeufe": 4,
+    "geschrieben": 73
+   },
+   "zusammenarbeit": {
+    "echt": 1,
+    "ablaeufe": 0,
+    "geschrieben": 80
+   },
+   "zurueckhaltung": {
+    "echt": 2,
+    "ablaeufe": 0,
+    "geschrieben": 77
+   },
+   "alter": {
+    "echt": 27,
+    "ablaeufe": 215,
+    "geschrieben": 189
+   }
+  },
+  "zielstruktur": {
+   "gemeinsam": {
+    "echt": 19,
+    "ablaeufe": 49,
+    "geschrieben": 232
+   },
+   "mindestziel": {
+    "echt": 15,
+    "ablaeufe": 18,
+    "geschrieben": 110
+   },
+   "zieldifferent": {
+    "echt": 1,
+    "ablaeufe": 0,
+    "geschrieben": 102
+   }
+  },
+  "differenzierungsart": {
+   "nichts": {
+    "echt": 82,
+    "ablaeufe": 648,
+    "geschrieben": 197
+   },
+   "niveaus": {
+    "echt": 45,
+    "ablaeufe": 115,
+    "geschrieben": 83
+   },
+   "hilfen": {
+    "echt": 38,
+    "ablaeufe": 21,
+    "geschrieben": 97
+   },
+   "umfang": {
+    "echt": 41,
+    "ablaeufe": 23,
+    "geschrieben": 114
+   },
+   "zeit": {
+    "echt": 39,
+    "ablaeufe": 13,
+    "geschrieben": 71
+   },
+   "sprache": {
+    "echt": 3,
+    "ablaeufe": 1,
+    "geschrieben": 78
+   },
+   "zugang": {
+    "echt": 10,
+    "ablaeufe": 2,
+    "geschrieben": 90
+   },
+   "lernweg": {
+    "echt": 12,
+    "ablaeufe": 9,
+    "geschrieben": 75
+   },
+   "thema": {
+    "echt": 376,
+    "ablaeufe": 453,
+    "geschrieben": 171
+   },
+   "produkt": {
+    "echt": 33,
+    "ablaeufe": 18,
+    "geschrieben": 96
+   },
+   "gruppen": {
+    "echt": 14,
+    "ablaeufe": 2,
+    "geschrieben": 82
+   },
+   "rueckmeldung": {
+    "echt": 1,
+    "ablaeufe": 0,
+    "geschrieben": 78
+   },
+   "umgebung": {
+    "echt": 1,
+    "ablaeufe": 0,
+    "geschrieben": 78
+   }
+  },
+  "zuweisung": {
+   "lehrkraft": {
+    "echt": 47,
+    "ablaeufe": 17,
+    "geschrieben": 187
+   },
+   "lernende": {
+    "echt": 128,
+    "ablaeufe": 57,
+    "geschrieben": 177
+   },
+   "beide": {
+    "echt": 2,
+    "ablaeufe": 0,
+    "geschrieben": 123
+   },
+   "entfaellt": {
+    "echt": 68,
+    "ablaeufe": 609,
+    "geschrieben": 188
+   }
+  },
+  "lernstandskenntnis": {
+   "test": {
+    "echt": 61,
+    "ablaeufe": 130,
+    "geschrieben": 131
+   },
+   "beobachtung": {
+    "echt": 10,
+    "ablaeufe": 3,
+    "geschrieben": 124
+   },
+   "selbsteinschaetzung": {
+    "echt": 15,
+    "ablaeufe": 1,
+    "geschrieben": 114
+   },
+   "unbekannt": {
+    "echt": 4,
+    "ablaeufe": 0,
+    "geschrieben": 90
+   }
+  },
+  "heterogenitaet": {
+   "aehnlich": {
+    "echt": 0,
+    "ablaeufe": 26,
+    "geschrieben": 126
+   },
+   "verschieden": {
+    "echt": 74,
+    "ablaeufe": 350,
+    "geschrieben": 532
    }
   }
  }

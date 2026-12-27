@@ -125,3 +125,10 @@ Texten einen Unterschied, obwohl die Aussage für alle galt (ohne Leistung, Inte
 20 % dieser Texte einen Unterschied bekommen, „gemeinsam“ bei höchstens 10 % der echten Stunden steht und weiter mindestens 90 % der Vorgaben gefunden werden.
 
 `GD-A` umfasst 2.607 statt 4.000 Abläufe: Nur 652 von 27.826 enthalten eines der Wörter.
+
+**Zweite Lesung (27.12.2026).** Alle drei Grenzen hält der Auftrag, in der Probe und an allen Texten: Bei „ganze-klasse“ nennt die Lesung noch in 5 von 96 Texten einen Unterschied (vorher 36), „gemeinsam“ steht
+bei 19 von 3.227 echten Stunden (vorher 1.706), und 98 % der Vorgaben werden gefunden. Haiku findet an `BE` 92 bis 94 %. Am schwächsten bleibt die Kenntnis des Lernstands (Sonnet 88 bis
+94 %, Haiku 62 bis 76 %). Mindestens eines der sechs Merkmale nennen 788 der 3.227 echten Stunden.
+
+Die Pakete haben jetzt 32.653 Trainingsfälle und 85 Merkmale. Unter den 400 Entwicklungsfällen haben nur „Was verschieden ist“ (106) und „Wer teilt zu“ (43) mindestens 20 Angaben. Für die übrigen vier Merkmale
+gibt es also keine Prüfung an echten Stunden. Sie werden deshalb ohne Sprachmodell nur als Vorschlag mit Rückfrage gezeigt, auch wenn sie an `BE` die 70 % erreichen.
