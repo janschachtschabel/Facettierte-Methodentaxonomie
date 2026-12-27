@@ -198,6 +198,31 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
     expect(b.llmBriefing.systemPrompt).toContain(marke);
   });
 
+  it('Briefing: Thema und zugeordnetes Material sind in jeder Phase Pflicht, auch im Gesamtentwurf', async () => {
+    const payload = { arrangement: reihe(3, 'Pflicht'), thema: 'Pflicht', fach: 'Mathematik', lernziele: '- Brüche erweitern' };
+    const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();
+    for (const p of [...b.tableBatches.map((t: { prompt: { systemPrompt: string } }) => t.prompt.systemPrompt), b.llmBriefing.systemPrompt]) {
+      expect(p).toContain('THEMA UND MATERIAL SIND PFLICHT:');
+      expect(p).toContain('ein Satz, der auch zu einem anderen Thema passen würde, genügt nicht');
+      expect(p).toContain('kommt mit seinem Titel in einem Schritt dieser Phase vor');
+    }
+    expect(b.rahmenPrompt.systemPrompt).not.toContain('SIND PFLICHT');
+  });
+
+  it('trägt zugeordnetes Material mit Link nach, wenn die KI es in der Materialspalte weglässt', async () => {
+    verhalten = 'gut';
+    const oer = (stepKey: string, titel: string) => ({ stepKey, titel, wwwurl: `https://example.org/${stepKey}` });
+    const arrangement = reihe(2, 'Nachtrag');
+    const keys = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload: { arrangement, thema: 'Nachtrag' } } })).json().fallbackTable.map((z: { key: string }) => z.key);
+    const j = (await ausgestalten({ arrangement, thema: 'Nachtrag ' + Date.now(), fach: 'Mathematik', oerRessourcen: [oer(keys[0], 'Brüche im Alltag')] })).json();
+    expect(j.thematischeTabelle[0].materialsAndOer).toBe(`KI-Material ${keys[0]} · Brüche im Alltag (https://example.org/${keys[0]})`);
+    expect(j.thematischeTabelle[1].materialsAndOer).toBe(`KI-Material ${keys[1]}`);
+    // Direct browser connection: the same row rule applies when the server puts the draft together.
+    const payload = { arrangement, thema: 'Nachtrag', oerRessourcen: [oer(keys[0], 'Brüche im Alltag')], zeilen: [{ key: keys[0], materialsAndOer: 'Nur Karten' }] };
+    const zs = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate-zusammensetzen', payload } })).json();
+    expect(zs.thematischeTabelle[0].materialsAndOer).toBe(`Nur Karten · Brüche im Alltag (https://example.org/${keys[0]})`);
+  });
+
   it('Briefing: Rahmenprompt und Zusammensetzen für die direkte Anbindung im Browser', async () => {
     const payload = { arrangement: reihe(3, 'Direkt'), thema: 'Direkt', fach: 'Mathematik' };
     const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();

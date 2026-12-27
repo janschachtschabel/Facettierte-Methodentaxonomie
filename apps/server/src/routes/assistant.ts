@@ -354,6 +354,16 @@ const istSchnell = (mode: unknown) => mode === 'schnell' || mode === 'template';
 /** Die Ausarbeitung kennt dazu „briefing“ (Sofort-Fassung mit Prompt-Paket). */
 const istSchnelleAusarbeitung = (mode: unknown) => istSchnell(mode) || mode === 'briefing';
 
+/** The assigned material stays in the plan even if the model leaves it out: title and link are added to the material cell. */
+function mitMaterial(body: ElaboratePayload, key: string, zelle: string): string {
+  return (body.oerRessourcen || [])
+    .filter((o) => o.stepKey === key)
+    .reduce((z, o) => {
+      const link = o.wwwurl || o.url;
+      return z.includes(link || o.titel) ? z : `${z} · ${o.titel}${link ? ` (${link})` : ''}`;
+    }, zelle);
+}
+
 export async function elaborateScenarioCore(
   store: CatalogStore,
   config: ServerConfig,
@@ -545,7 +555,7 @@ export async function elaborateScenarioCore(
       teacherAction: text(match.teacherAction, baseRow.teacherAction),
       learnerAction: text(match.learnerAction, baseRow.learnerAction),
       groupAdaptations: mergedGroups,
-      materialsAndOer: text(match.materialsAndOer, baseRow.materialsAndOer)
+      materialsAndOer: mitMaterial(body, baseRow.key, text(match.materialsAndOer, baseRow.materialsAndOer))
     };
   });
 
@@ -1056,7 +1066,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
             teacherAction: t(z.teacherAction, b.teacherAction),
             learnerAction: t(z.learnerAction, b.learnerAction),
             groupAdaptations: gruppen,
-            materialsAndOer: t(z.materialsAndOer, b.materialsAndOer)
+            materialsAndOer: mitMaterial(p, b.key, t(z.materialsAndOer, b.materialsAndOer))
           };
         });
         const rahmenText = typeof p.rahmenText === 'string' ? p.rahmenText.slice(0, 40000) : null;

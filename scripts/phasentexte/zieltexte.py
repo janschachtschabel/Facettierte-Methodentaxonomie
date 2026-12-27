@@ -3,9 +3,12 @@
   python zieltexte.py texte      <phasen.jsonl> <texte.jsonl>                    schreibt je Phase einen Zieltext
   python zieltexte.py pruefen    <phasen.jsonl> <texte.jsonl>                    automatische Prüfung, ohne Anfrage
   python zieltexte.py urteile    <phasen.jsonl> <texte.jsonl> <urteile.jsonl>    vergleicht blind mit der heutigen Ausarbeitung
+  python zieltexte.py pakete     <phasen.jsonl> <texte.jsonl> <ordner>           dasselbe Urteil als Dateien für Unteragenten, ohne API
+  python zieltexte.py auswerten  <phasen.jsonl> <texte.jsonl> <ordner>           wertet deren antwort-*.jsonl aus und schreibt urteile.jsonl
   python zieltexte.py antworten  <auftraege.jsonl> <antworten.jsonl>             beantwortet fertige Aufträge (app-vergleich.mts)
-  python zieltexte.py nachschreiben <phasen.jsonl> <texte.jsonl> <neu.jsonl>                   schreibt Texte neu, die ihr Material nicht nennen
-  python zieltexte.py uebernehmen   <phasen.jsonl> <texte.jsonl> <neu.jsonl> <aus.jsonl>       setzt die einwandfreien davon ein
+  python zieltexte.py nachschreiben <phasen.jsonl> <texte.jsonl> <neu.jsonl> [thema]           schreibt Texte neu, die ihr Material nicht nennen oder zu allgemein sind
+  python zieltexte.py uebernehmen   <phasen.jsonl> <texte.jsonl> <neu.jsonl> <aus.jsonl>       setzt davon ein, was besser geprüft ist
+  python zieltexte.py themenschwelle <phasen.jsonl> <texte.jsonl> <urteile.jsonl>                      Begriffe aus Thema und Zielen gegen Sonnets Note
   python zieltexte.py erfunden      <phasen.jsonl> <texte.jsonl> <funde.jsonl>                 Haiku sucht Erfundenes je Text
   python zieltexte.py vergleichen   <phasen.jsonl> <texte.jsonl> <urteile.jsonl> <funde.jsonl> Haikus Funde gegen Sonnets Urteile
 
@@ -108,6 +111,29 @@ def woerter(text):
     return ' '.join(re.findall(r'\w+', text.casefold()))
 
 
+# Ein Text mit weniger verschiedenen Begriffen aus Thema und Zielen gilt als zu allgemein.
+THEMA_MIN = 2
+
+
+def staemme(text):
+    """Wörter ab fünf Buchstaben, auf sechs gekürzt und ohne Umlaute, damit Beugungen zusammenfallen."""
+    return {w[:6] for w in re.findall(r'[a-z]{5,}', text.casefold().translate(str.maketrans('äöü', 'aou')))}
+
+
+def begriffe(eingabe):
+    """Begriffe aus Thema und Zielen, die nicht ohnehin zur Methode gehören, und der Titel, wenn es daneben Ziele gibt."""
+    zeile = dict(z.split(': ', 1) for z in eingabe.split('\n') if ': ' in z)
+    thema, ziele = zeile.get('Thema', ''), zeile.get('Ziele', '')
+    methode = ' '.join(zeile.get(k, '') for k in ('Methode', 'Schritte', 'Lehrkraft', 'Lernende')).replace(thema, ' ')
+    return staemme(f'{thema} {ziele}') - staemme(methode), thema if ziele else ''
+
+
+def themenbegriffe(text, p):
+    """Wie viele dieser Begriffe der Text aufgreift. Der bloß genannte Titel der Stunde zählt nicht."""
+    gesucht, titel = begriffe(p['eingabe'])
+    return len(gesucht & staemme(text.replace(titel, ' ') if titel else text))
+
+
 def maengel(text, p):
     """Was sich ohne Modell prüfen lässt: Länge, Zahlen, Zitate, Links, Kita-Sprache und ob das Material genannt ist."""
     aus = []
@@ -122,6 +148,8 @@ def maengel(text, p):
         aus += [f'kita {w}' for w in ('Lehrkraft', 'Lernenden') if w in text]
     if p['material'] and not any(' '.join(woerter(t).split()[:3]) in woerter(text) for t in p['material']):
         aus.append('material fehlt')
+    if themenbegriffe(text, p) < min(THEMA_MIN, len(begriffe(p['eingabe'])[0])):
+        aus.append('thema schwach')
     return aus
 
 
@@ -136,6 +164,25 @@ def urteilsauftraege(phasen, texte):
         for folge in ('nh', 'hn'):
             aus.append({'custom_id': f'{p["id"]}__{folge}', 'eingabe': f'<angaben>\n{angaben}\n</angaben>\n' + '\n'.join(f'<text nr="{i + 1}">\n{paar[k]}\n</text>' for i, k in enumerate(folge))})
     return aus
+
+
+def schreibe_pakete(phasen, texte, ordner, anweisung, je_paket=25):
+    """Dieselben Aufträge als Dateien für Unteragenten, je Phase einmal und abwechselnd in beiden Reihenfolgen. Die Reihenfolge steht nur in schluessel.json."""
+    auftraege = [a for i, a in enumerate(urteilsauftraege(phasen, texte)) if i % 2 == i // 2 % 2]
+    pathlib.Path(ordner).mkdir(parents=True, exist_ok=True)
+    for i in range(0, len(auftraege), je_paket):
+        nr = i // je_paket + 1
+        kopf = f'{anweisung}\n\nJe Auftrag eine Zeile JSON in antwort-{nr:02}.jsonl, mit der Nummer des Auftrags vorn: {{"auftrag": {i + 1}, "texte": [...], "bester": 1}}\n'
+        inhalt = '\n'.join(f'<auftrag nr="{i + j + 1}">\n{a["eingabe"]}\n</auftrag>' for j, a in enumerate(auftraege[i:i + je_paket]))
+        (pathlib.Path(ordner) / f'paket-{nr:02}.md').write_text(f'{kopf}\n{inhalt}\n', encoding='utf8')
+    (pathlib.Path(ordner) / 'schluessel.json').write_text(json.dumps({i + 1: a['custom_id'] for i, a in enumerate(auftraege)}), encoding='utf8')
+
+
+def lies_paketurteile(ordner):
+    """Antworten der Unteragenten in der Form, die auswertung und themenschwelle lesen."""
+    folgen = json.loads((pathlib.Path(ordner) / 'schluessel.json').read_text(encoding='utf8'))
+    antworten = [a for pfad in sorted(pathlib.Path(ordner).glob('antwort-*.jsonl')) for a in zeilen(pfad)]
+    return {folgen[str(a['auftrag'])]: json.dumps({'texte': a['texte'], 'bester': a['bester']}, ensure_ascii=False) for a in antworten}
 
 
 def auswertung(urteile):
@@ -158,13 +205,22 @@ def auswertung(urteile):
                 'bester': sum(w['bester']), 'urteile': len(w['bester']), 'phasen_mit_erfundenem': len({p for p, _ in w['erfunden']}), 'erfunden': w['erfunden']} for k, w in werte.items()}
 
 
-def ohne_material(phasen, texte):
-    """Phasen, deren Text das zugeordnete Material nicht nennt."""
-    return [p for p in phasen if p['id'] in texte and 'material fehlt' in maengel(texte[p['id']], p)]
+def nachschreibauftraege(phasen, texte, grund):
+    """Aufträge für Phasen, deren Text sein Material nicht nennt (grund material) oder zu allgemein ist (grund thema)."""
+    aus = []
+    for p in phasen:
+        t = texte.get(p['id'])
+        funde = maengel(t, p) if t else []
+        if grund == 'material' and 'material fehlt' in funde:
+            aus.append({'custom_id': p['id'], 'eingabe': p['eingabe'], 'anweisung': 'zieltext-material.md'})
+        elif grund == 'thema' and 'thema schwach' in funde:
+            entwurf = f'\n\nEin erster Entwurf war zu allgemein, er passt fast auf jedes Thema:\n{t}\nSchreib den Text neu und lass die Lernenden in jedem Schritt mit einem Inhalt aus Thema und Zielen arbeiten.'
+            aus.append({'custom_id': p['id'], 'eingabe': p['eingabe'] + entwurf, 'anweisung': 'zieltext.md' if not p['material'] or 'material fehlt' in funde else 'zieltext-material.md'})
+    return aus
 
 
 def uebernimm(phasen, texte, neu):
-    """Ersetzt Texte durch die nachgeschriebenen, aber nur, wenn die automatische Prüfung nichts findet."""
+    """Ersetzt Texte durch die nachgeschriebenen, wenn die automatische Prüfung daran weniger und nichts Neues findet."""
     aus, zahlen = dict(texte), collections.Counter(ersetzt=0, unpassend=0, mangelhaft=0)
     for p in phasen:
         t = neu.get(p['id'])
@@ -172,12 +228,24 @@ def uebernimm(phasen, texte, neu):
             continue
         if 'UNPASSEND' in t:
             zahlen['unpassend'] += 1
-        elif maengel(t, p):
+        elif not set(maengel(t, p)) < set(maengel(texte[p['id']], p)):
             zahlen['mangelhaft'] += 1
         else:
             aus[p['id']] = t
             zahlen['ersetzt'] += 1
     return aus, dict(zahlen)
+
+
+def themenschwelle(phasen, texte, urteile):
+    """Je Zahl aufgegriffener Begriffe: Phasen, mittlerer Themenbezug laut Sonnet und Phasen darunter mit weniger als 3. Damit ist THEMA_MIN gewählt."""
+    noten, gruppen = collections.defaultdict(list), collections.defaultdict(list)
+    for kennung, antwort in urteile.items():
+        phase, folge = kennung.rsplit('__', 1)
+        noten[phase].append(next(t['themenbezug'] for t in json.loads(antwort)['texte'] if folge[t['nr'] - 1] == 'n'))
+    for p in phasen:
+        if p['id'] in noten and p['id'] in texte:
+            gruppen[themenbegriffe(texte[p['id']], p)].append(sum(noten[p['id']]) / len(noten[p['id']]))
+    return {n: {'phasen': len(g), 'themenbezug': round(sum(g) / len(g), 2), 'unter_3': sum(x < 3 for x in g)} for n, g in sorted(gruppen.items())}
 
 
 def pruefer_vergleich(urteile, funde):
@@ -207,8 +275,20 @@ def main(befehl, phasen, texte, urteile=None, funde=None):
             f.writelines(json.dumps({'id': i, 'text': x}, ensure_ascii=False) + '\n' for i, x in neu.items())
         print(json.dumps(zahlen))
         return
+    antworten = lambda pfad: {z['id']: z['text'] for z in zeilen(pfad) if z['text']}
+    if befehl == 'pakete':
+        schreibe_pakete(p, t, urteile, (HIER / 'anweisungen' / 'bewertung.md').read_text(encoding='utf8'))
+        return
+    if befehl == 'auswerten':
+        antwort = lies_paketurteile(urteile)
+        with open(pathlib.Path(urteile) / 'urteile.jsonl', 'w', encoding='utf8') as f:
+            f.writelines(json.dumps({'id': i, 'text': x}, ensure_ascii=False) + '\n' for i, x in antwort.items())
+        print(json.dumps(auswertung(antwort), ensure_ascii=False, indent=1))
+        return
+    if befehl == 'themenschwelle':
+        print(json.dumps(themenschwelle(p, t, antworten(urteile)), indent=1))
+        return
     if befehl == 'vergleichen':
-        antworten = lambda pfad: {z['id']: z['text'] for z in zeilen(pfad) if z['text']}
         print(json.dumps(pruefer_vergleich(antworten(urteile), antworten(funde))))
         return
     import anthropic
@@ -219,7 +299,8 @@ def main(befehl, phasen, texte, urteile=None, funde=None):
     elif befehl == 'antworten':
         lauf(client, p, texte, SCHREIBT, None)
     elif befehl == 'nachschreiben':
-        lauf(client, [{'custom_id': x['id'], 'eingabe': x['eingabe']} for x in ohne_material(p, t)], urteile, SCHREIBT, anweisung('zieltext-material.md'))
+        auftraege = nachschreibauftraege(p, t, funde or 'material')
+        lauf(client, [{**a, 'system': anweisung(a['anweisung'])} for a in auftraege], urteile, SCHREIBT, None)
     elif befehl == 'erfunden':
         lauf(client, [{'custom_id': x['id'], 'eingabe': f'<angaben>\n{x["eingabe"]}\n</angaben>\n<text>\n{t[x["id"]]}\n</text>'} for x in p if x['id'] in t], urteile, SCHREIBT, anweisung('erfunden.md'), FUNDE)
     elif befehl == 'urteile':

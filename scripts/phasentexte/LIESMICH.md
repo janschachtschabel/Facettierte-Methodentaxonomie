@@ -13,12 +13,14 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 | 4a | `vorpruefung.mts` | beliebig | 30 Phasen aus dem Trainingsteil mit der heutigen Ausarbeitung, für die Vorprüfung |
 | 4b | `zieltexte.py` (Paket `anthropic`, `ANTHROPIC_API_KEY`) | Rechner mit dem Schlüssel | Zieltexte (Haiku), automatische Prüfung, blinde Urteile (Sonnet), alles als Batches zu höchstens 1.000 Anfragen |
 | 4c | `app-vergleich.mts`, `zieltexte.py antworten` und `urteile` | Cloud, dann Rechner mit dem Schlüssel | Vergleicht zwei Fassungen der LLM-Ausarbeitung in der App an denselben Phasen: Anfragen der App, Antworten von Haiku, blinde Urteile |
-| 4d | `zieltexte.py nachschreiben`, `uebernehmen`, `erfunden` | Rechner mit dem Schlüssel | Texte ohne ihr Material neu schreiben und einsetzen, Texte mit Erfundenem suchen |
+| 4d | `zieltexte.py nachschreiben`, `uebernehmen` | Rechner mit dem Schlüssel | Texte ohne ihr Material oder mit zu wenig Themenbezug neu schreiben und einsetzen |
+| 4e | `zieltexte.py pakete`, `auswerten` | überall | Urteile von Unteragenten statt über die API; `erfunden` und `vergleichen` testen Haiku als Prüfer |
 | 5 | `datensatz.py` (pyarrow) | Rechner mit den Texten | Datensatz mit Zieltext, Mängeln und Angabe, ob das Material im Text vorkommt, je Phase |
 
 - Kette und Merkmale kommen aus den vorhandenen Etiketten, nicht aus dem Stundenleser. Das prüft also nicht, wie gut die App liest.
 - Material wählt `waehlePhasenmaterial` aus `@fmt/core`, dieselbe Funktion wie in der App. Unsichere Treffer kommen nicht in die Daten.
 - `teil` trennt nach Thema: Training, Auswahl und Test (90/5/5) haben keinen stärksten Themenbegriff gemeinsam.
+- Zu allgemein ist ein Text, der weniger als `THEMA_MIN` Begriffe aus Thema und Zielen aufgreift; Wörter der Methode und der bloße Titel zählen nicht. `themenschwelle` stellt die Zahl der Begriffe Sonnets Note gegenüber.
 - `anweisungen/zieltext.md` ist der Auftrag für die Zieltexte, `anweisungen/bewertung.md` der für das blinde Urteil.
 - Gewählt ist diese Fassung von `zieltext.md` nach fünf Testrunden (27.12.2026). Eine strengere machte die Texte allgemeiner (Themenbezug 2,96 statt 3,24), eine freiere brachte in 33 statt 11 von 60 Phasen Erfundenes. Danach wurde der Maßstab für Erfundenes genauer gefasst; an 60 neuen Phasen: Themenbezug 3,23 (heutiger Text ohne LLM 1,35), 6 Phasen mit Erfundenem, 120 von 120 Urteilen für den neuen Text.
 - Planungstexte, Trefferlisten und Ergebnisse bleiben außerhalb des Repos.
