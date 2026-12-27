@@ -5,7 +5,7 @@ Befehle (Einzelheiten in TRAINING.md):
   kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf die Tokens der Daten kürzen
   trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N]
   erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N]
-  tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS]
+  tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS] [--sperre N, 0 = aus]
 
 Daten: privater Datensatz JanSchachtschabel/phasentexte-eingaben (Konfiguration phasen)
 oder mit DATEN=<ordner> lokale Parquet-Dateien train/validation/test.parquet.
@@ -229,7 +229,7 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
         json.dump(trainer.state.log_history, f, indent=1)
 
 
-def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0):
+def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0, sperre=4):
     """fest > 0 erzwingt genau so viele Ausgabetokens (Tempo ungeübter Modelle)."""
     import torch
     laenge = {'max_new_tokens': fest, 'min_new_tokens': fest} if fest else {'max_new_tokens': MAX_AUS}
@@ -238,7 +238,7 @@ def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0):
         enc = tok([quelle(e) for e in eingaben[i:i + batch]], return_tensors='pt', padding=True,
                   truncation=True, max_length=MAX_EIN).to(m.device)
         with torch.no_grad():
-            ids = m.generate(**enc, num_beams=strahlen, no_repeat_ngram_size=4, **laenge)
+            ids = m.generate(**enc, num_beams=strahlen, no_repeat_ngram_size=sperre, **laenge)
         aus.extend(tok.batch_decode(ids, skip_special_tokens=True))
     return aus
 
@@ -263,14 +263,14 @@ def befehl_tempo(modell, *args):
     zeilen = fuers_training(lade_teil('test'))
     random.Random(SEED).shuffle(zeilen)
     eingaben = [z['eingabe'] for z in zeilen[:anzahl]]
-    strahlen, fest = option(args, '--strahlen', 1, int), option(args, '--fest', 0, int)
-    erzeuge(m, tok, eingaben[:1], 1, 1, fest)
+    strahlen, fest, sperre = option(args, '--strahlen', 1, int), option(args, '--fest', 0, int), option(args, '--sperre', 4, int)
+    erzeuge(m, tok, eingaben[:1], 1, 1, fest, sperre)
     start = time.perf_counter()
-    texte = [erzeuge(m, tok, [e], strahlen, 1, fest)[0] for e in eingaben]
+    texte = [erzeuge(m, tok, [e], strahlen, 1, fest, sperre)[0] for e in eingaben]
     dauer = time.perf_counter() - start
     woerter = [len(t.split()) for t in texte]
     eintoks = statistics.median(len(tok(quelle(e))['input_ids']) for e in eingaben)
-    print(json.dumps({'modell': modell, 'kerne': torch.get_num_threads(), 'eingabeTokens': eintoks, 'phasen': anzahl, 'sekunden': round(dauer, 2), 'jePhase': round(dauer / anzahl, 2),
+    print(json.dumps({'modell': modell, 'kerne': torch.get_num_threads(), 'sperre': sperre, 'eingabeTokens': eintoks, 'phasen': anzahl, 'sekunden': round(dauer, 2), 'jePhase': round(dauer / anzahl, 2),
                       'woerterMedian': statistics.median(woerter)}, ensure_ascii=False))
 
 

@@ -26,6 +26,7 @@ python zieltexte.py pruefen test-300.jsonl texte.jsonl
 - Material wird fünffach gezogen (`gewichte()`), Faktor nicht gemessen.
 - Der Vergleich nimmt alle Phasen mit Material und füllt zufällig auf 10.000 auf. Gewählt wird an der Auswahl, nicht am Test.
 - Standard: AdamW, Lernrate 5e-4, Batch 16, bf16 auf der GPU, drei Epochen im Vergleich, vier im Volllauf. Bestes Zwischenmodell nach Verlust auf 1.000 Auswahlphasen.
+- Pakete: torch, transformers, datasets, sentencepiece und protobuf. Ohne protobuf lädt transformers 5 den Tokenizer des mT5 nicht (es versucht dann tiktoken).
 - `DATEN=<ordner>` liest `train/validation/test.parquet` statt des Datensatzes.
 
 ## Daten
