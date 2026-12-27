@@ -6,7 +6,7 @@
   python zieltexte.py pakete     <phasen.jsonl> <texte.jsonl> <ordner>           dasselbe Urteil als Dateien für Unteragenten, ohne API
   python zieltexte.py auswerten  <phasen.jsonl> <texte.jsonl> <ordner>           wertet deren antwort-*.jsonl aus und schreibt urteile.jsonl
   python zieltexte.py antworten  <auftraege.jsonl> <antworten.jsonl>             beantwortet fertige Aufträge (app-vergleich.mts)
-  python zieltexte.py nachschreiben <phasen.jsonl> <texte.jsonl> <neu.jsonl> [thema]           schreibt Texte neu, die ihr Material nicht nennen oder zu allgemein sind
+  python zieltexte.py nachschreiben <phasen.jsonl> <texte.jsonl> <neu.jsonl> [thema|alle]      schreibt Texte neu, die ihr Material nicht nennen oder zu allgemein sind
   python zieltexte.py uebernehmen   <phasen.jsonl> <texte.jsonl> <neu.jsonl> <aus.jsonl>       setzt davon ein, was besser geprüft ist
   python zieltexte.py themenschwelle <phasen.jsonl> <texte.jsonl> <urteile.jsonl>                      Begriffe aus Thema und Zielen gegen Sonnets Note
   python zieltexte.py erfunden      <phasen.jsonl> <texte.jsonl> <funde.jsonl>                 Haiku sucht Erfundenes je Text
@@ -22,6 +22,7 @@ import pathlib
 import re
 import sys
 import time
+import unicodedata
 
 HIER = pathlib.Path(__file__).parent
 SCHREIBT, URTEILT = 'claude-haiku-5-5', 'claude-sonnet-5-6'
@@ -108,11 +109,17 @@ def lauf(client, auftraege, aus, modell, system, format=None, je_batch=JE_BATCH,
 
 
 def woerter(text):
-    return ' '.join(re.findall(r'\w+', text.casefold()))
+    return ' '.join(re.findall(r'\w+', unicodedata.normalize('NFC', text).casefold()))
+
+
+def nennt(titel, text):
+    """Drei Wörter des Titels in Folge genügen, denn oft fehlt nur ein Vorspann wie „pme010“."""
+    t = woerter(titel).split()
+    return any(f' {" ".join(t[i:i + 3])} ' in f' {woerter(text)} ' for i in range(max(1, len(t) - 2)))
 
 
 # Ein Text mit weniger verschiedenen Begriffen aus Thema und Zielen gilt als zu allgemein.
-THEMA_MIN = 2
+THEMA_MIN = 3
 
 
 def staemme(text):
@@ -146,10 +153,12 @@ def maengel(text, p):
     aus += [f'link {u}' for u in re.findall(r'https?://[^\s)]+?(?=[.,)]*(?:\s|$))', text) if u not in p['eingabe']]
     if p.get('bereich') == 'Elementarbereich':
         aus += [f'kita {w}' for w in ('Lehrkraft', 'Lernenden') if w in text]
-    if p['material'] and not any(' '.join(woerter(t).split()[:3]) in woerter(text) for t in p['material']):
+    if p['material'] and not any(nennt(t, text) for t in p['material']):
         aus.append('material fehlt')
     if themenbegriffe(text, p) < min(THEMA_MIN, len(begriffe(p['eingabe'])[0])):
         aus.append('thema schwach')
+    if re.search('[\u0400-\u04ff]', text + p['eingabe']):
+        aus.append('schrift')
     return aus
 
 
@@ -206,14 +215,14 @@ def auswertung(urteile):
 
 
 def nachschreibauftraege(phasen, texte, grund):
-    """Aufträge für Phasen, deren Text sein Material nicht nennt (grund material) oder zu allgemein ist (grund thema)."""
+    """Aufträge für Phasen, deren Text sein Material nicht nennt (grund material) oder zu allgemein ist (grund thema); grund alle nimmt für eine Probe jede Phase."""
     aus = []
     for p in phasen:
         t = texte.get(p['id'])
         funde = maengel(t, p) if t else []
         if grund == 'material' and 'material fehlt' in funde:
             aus.append({'custom_id': p['id'], 'eingabe': p['eingabe'], 'anweisung': 'zieltext-material.md'})
-        elif grund == 'thema' and 'thema schwach' in funde:
+        elif t and (grund == 'alle' or grund == 'thema' and 'thema schwach' in funde):
             entwurf = f'\n\nEin erster Entwurf war zu allgemein, er passt fast auf jedes Thema:\n{t}\nSchreib den Text neu und lass die Lernenden in jedem Schritt mit einem Inhalt aus Thema und Zielen arbeiten.'
             aus.append({'custom_id': p['id'], 'eingabe': p['eingabe'] + entwurf, 'anweisung': 'zieltext.md' if not p['material'] or 'material fehlt' in funde else 'zieltext-material.md'})
     return aus
@@ -228,7 +237,11 @@ def uebernimm(phasen, texte, neu):
             continue
         if 'UNPASSEND' in t:
             zahlen['unpassend'] += 1
-        elif not set(maengel(t, p)) < set(maengel(texte[p['id']], p)):
+            continue
+        alt, jung = set(maengel(texte[p['id']], p)), set(maengel(t, p))
+        if 'material fehlt' in alt - jung:
+            jung.discard('thema schwach')  # Das Material geht vor, den Themenbezug bessert der nächste Durchgang.
+        if not jung < alt:
             zahlen['mangelhaft'] += 1
         else:
             aus[p['id']] = t

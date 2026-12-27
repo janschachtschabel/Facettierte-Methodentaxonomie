@@ -1,5 +1,6 @@
 import json
 import os
+import pathlib
 import tempfile
 import types
 import unittest
@@ -39,6 +40,15 @@ class Pruefung(unittest.TestCase):
         self.assertEqual(z.maengel(text, phase(material=['Das Klima der Erde - einfach erklärt | Kanal'], eingabe=EINGABE.replace('Das Klima', 'Das Klima der Erde - einfach erklärt | Kanal'))), [])
 
 
+    def test_titel_zaehlt_auch_ohne_vorspann_und_mit_zerlegten_umlauten(self):
+        p = phase(material=['pme010 - Kra\u0308fte-Zerlegung an der schiefen Ebene'], eingabe='Material: pme010 - Kra\u0308fte-Zerlegung an der schiefen Ebene (Video)')
+        self.assertEqual(z.maengel('Sie sehen „Kräfte-Zerlegung an der schiefen Ebene“. ' + 'Sie lesen weiter. ' * 16, p), [])
+        self.assertIn('material fehlt', z.maengel('Sie stehen an der Ebene. ' * 11, p))
+
+    def test_kyrillische_schrift_ist_ein_mangel(self):
+        self.assertIn('schrift', z.maengel('Die Lernenden sehen „Das Klima“. ' + 'Sie lesen gemeinsam weiter. ' * 14, phase(eingabe=EINGABE + ' правильно')))
+
+
 class Urteil(unittest.TestCase):
     def test_beide_reihenfolgen_ohne_hinweis_auf_die_herkunft(self):
         a = z.urteilsauftraege([phase()], {'u-1-1': 'Neu.'})
@@ -63,10 +73,10 @@ class Pakete(unittest.TestCase):
             z.schreibe_pakete(phasen, {p['id']: f'NEU {p["id"]}' for p in phasen}, d, 'Anweisung', je_paket=2)
             pakete = sorted(f for f in os.listdir(d) if f.startswith('paket'))
             self.assertEqual(pakete, ['paket-01.md', 'paket-02.md', 'paket-03.md'])
-            text = open(os.path.join(d, pakete[0]), encoding='utf8').read()
+            text = pathlib.Path(d, pakete[0]).read_text(encoding='utf8')
             self.assertTrue(text.startswith('Anweisung'))
             self.assertNotIn('__', text)
-            folgen = json.load(open(os.path.join(d, 'schluessel.json'), encoding='utf8'))
+            folgen = json.loads(pathlib.Path(d, 'schluessel.json').read_text(encoding='utf8'))
             self.assertEqual({k.rsplit('__', 1)[1] for k in folgen.values()}, {'nh', 'hn'})
             bewertung = {'texte': [{'nr': 1, 'themenbezug': 4}, {'nr': 2, 'themenbezug': 1}], 'bester': 1}
             with open(os.path.join(d, 'antwort-01.jsonl'), 'w', encoding='utf8') as f:
@@ -118,6 +128,10 @@ class Thema(unittest.TestCase):
         self.assertIn('Sie vergleichen.', a[0]['eingabe'])
         self.assertEqual(z.nachschreibauftraege([self.P], {'u-1-1': 'Sie vergleichen. ' * 25}, 'material'), [])
 
+    def test_probe_schreibt_auch_unauffaellige_texte_neu(self):
+        gut = 'Sie färben Anteile im Rechteckmodell und benennen Nenner und Zähler. ' * 6
+        self.assertEqual([len(z.nachschreibauftraege([self.P], {'u-1-1': gut}, g)) for g in ('thema', 'alle')], [0, 1])
+
     def test_genanntes_material_bleibt_beim_neuschreiben_pflicht(self):
         p = phase(eingabe=ZIELE.replace('keines', 'Das Klima (Video)'))
         self.assertEqual(z.nachschreibauftraege([p], {'u-1-1': 'Sie sehen „Das Klima“. ' * 14}, 'thema')[0]['anweisung'], 'zieltext-material.md')
@@ -126,6 +140,11 @@ class Thema(unittest.TestCase):
         p = phase(eingabe=ZIELE.replace('keines', 'Das Klima (Video)'))
         neu = 'Sie färben Anteile im Rechteckmodell und benennen Nenner und Zähler. ' * 6
         self.assertEqual(z.uebernimm([p], {'u-1-1': 'Sie vergleichen. ' * 25}, {'u-1-1': neu})[1]['ersetzt'], 1)
+
+    def test_material_geht_vor_auch_wenn_der_themenbezug_dann_noch_fehlt(self):
+        p = phase(eingabe=ZIELE.replace('keines', 'Das Klima (Video)'))
+        alt = 'Sie färben Anteile im Rechteckmodell und benennen Nenner und Zähler. ' * 6
+        self.assertEqual(z.uebernimm([p], {'u-1-1': alt}, {'u-1-1': 'Sie sehen „Das Klima“. ' * 14})[1]['ersetzt'], 1)
 
     def test_schwelle_gegen_die_urteile(self):
         urteil = lambda n: json.dumps({'texte': [{'nr': 1, 'themenbezug': n}, {'nr': 2, 'themenbezug': n}]})

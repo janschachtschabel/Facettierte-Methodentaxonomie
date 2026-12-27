@@ -28,9 +28,9 @@ class Datensatz(unittest.TestCase):
         self.assertEqual((b['phaseNr'], b['zieltext'], b['maengel'], b['materialGenutzt']), (2, 'Zu kurz.', ['laenge 2'], None))
         self.assertEqual(zahlen, {'phasen': 2, 'ohneText': 0, 'mitMaengeln': 1, 'mitMaterial': 1, 'materialGenutzt': 1})
 
-    def test_nicht_genutztes_material_ist_kein_mangel(self):
+    def test_nicht_genutztes_material_ist_kein_mangel_und_faellt_aus_der_eingabe(self):
         _, (a, _) = self.ergaenze([{'id': 'u-1-1', 'text': 'Sie lesen gemeinsam weiter. ' * 14}])
-        self.assertEqual((a['maengel'], a['materialGenutzt']), ([], False))
+        self.assertEqual((a['maengel'], a['materialGenutzt'], a['eingabe']), ([], False, 'Material: keines'))
 
     def test_fehlender_text_bleibt_leer(self):
         zahlen, (a, b) = self.ergaenze([{'id': 'u-1-1', 'text': TEXT}, {'id': 'u-1-2', 'text': None}])
