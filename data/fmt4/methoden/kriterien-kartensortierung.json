@@ -560,8 +560,8 @@
   ],
   "quellen": [
     {
-      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
-      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "titel": "Synthetic German Lesson Plans – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plans",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
     },
