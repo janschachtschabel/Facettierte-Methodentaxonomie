@@ -12,7 +12,8 @@ genannt (u1 14, u2 20, z1 18, z2 21 von 108).
 ## Eingaben
 
 - Gruppen: `phasen-teil.jsonl` (SHA-256 `c05a3804…`), unverändert. Ketten: `data/ketten.json`, 38 (SHA-256 `164e3a4f…`).
-- Phasen: Hugging Face `JanSchachtschabel/synthetic-german-lesson-plan-annotations`, Stand `fde3dcaa`, `data/phasen/train.parquet`.
+- Phasen: Hugging Face `JanSchachtschabel/synthetic-german-lesson-plan-annotations`, Stand `fde3dcaa`, `data/phasen/train.parquet`. Dieselben Phasen stehen seit dem 27.12.2026 unter gleichem Pfad in
+  `JanSchachtschabel/synthetic-german-lesson-plans` (Stand `b4c64353`).
 - Kopf: Hugging Face `JanSchachtschabel/synthetic-german-lesson-plans`, Stand `4a473215`, `data/originale/train.parquet`.
 - Nur die Teile `train` wurden geladen. Die Phasenzahl passt bei 108 von 108 Abläufen zu `phasen_vorher`.
 
