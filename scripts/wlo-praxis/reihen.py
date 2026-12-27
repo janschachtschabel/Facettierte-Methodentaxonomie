@@ -266,7 +266,8 @@ def bericht(ordner):
         "reihen_mit_trainingsfall": len(je), "groesster_anteil_einer_reihe": max(je.values(), default=0),
         "reihen_ueber_8000_zeichen": {"reihen": len(lang), "trainingsfaelle": sum(n for f, n in je.items() if f in lang)},
         "ketten": dict(collections.Counter(erg[f]["merkmale"]["kette"] for f in gut).most_common()),
-        "hochrechnung_90": hochrechnung([je[f] for f in za], gesamt), "tokens": dict(verbrauch),
+        "hochrechnung_90": hochrechnung([je[f] for f in za], gesamt), "je_reihe": sorted((je[f] for f in za), reverse=True),
+        "hoechstens_drei_je_reihe_90": hochrechnung([min(3, je[f]) for f in za], gesamt), "tokens": dict(verbrauch),
         "tokens_alle_reihen": round((sum(verbrauch.values()) - verbrauch["zerlegen-b"]) / max(len(za), 1) * gesamt),
     }
     with open(BERICHT, "w", encoding="utf-8", newline="\n") as fh:

@@ -21,3 +21,6 @@ Bei der ersten Auswertung sah das Modell höchstens 8.000 Zeichen je Eintrag. 60
   im Training sind.
 
 Stunden einer Reihe teilen Thema, Lerngruppe und Autor. Sie zählen weniger als ebenso viele unabhängige Stunden und müssen immer im selben Datenteil bleiben.
+
+**Nachtrag, bevor Ergebnisse vorlagen (27.12.2026):** Ins Training sollen höchstens drei Stunden je Reihe, damit einzelne Reihen nicht zu stark zählen. Der Bericht rechnet deshalb zusätzlich mit
+dieser Obergrenze hoch. Für „genug Daten“ gilt diese strengere Zahl.
