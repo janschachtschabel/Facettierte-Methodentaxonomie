@@ -1,0 +1,409 @@
+{
+ "stand": "2026-12-28",
+ "bezug": "v5-geistbert-base-final (veröffentlicht)",
+ "kandidat": "v5-geistbert-base-final-alles",
+ "seeds": [
+  42,
+  7,
+  13
+ ],
+ "alte_merkmale_710": {
+  "alle": {
+   "faelle": 710,
+   "mittel": {
+    "bezug": 73.45,
+    "neu": 72.36,
+    "abstand": [
+     -1.09,
+     -1.56,
+     -0.66
+    ]
+   },
+   "kette_wahl_merkmale": {
+    "ausgangspunkt": [
+     1.13,
+     -0.52,
+     2.77
+    ],
+    "arbeitsgegenstand": [
+     -1.17,
+     -3.0,
+     0.61
+    ],
+    "hauptarbeitsform": [
+     -2.02,
+     -3.66,
+     -0.38
+    ],
+    "stundenprodukt": [
+     0.09,
+     -1.46,
+     1.69
+    ],
+    "stundenfunktion": [
+     -2.3,
+     -3.71,
+     -0.85
+    ],
+    "sozialform": [
+     1.74,
+     -0.85,
+     4.27
+    ],
+    "vorlauf": [
+     0.28,
+     -0.23,
+     0.75
+    ],
+    "zielart": [
+     -0.33,
+     -2.02,
+     1.41
+    ],
+    "handlung": [
+     -2.21,
+     -4.23,
+     -0.09
+    ]
+   },
+   "kette": [
+    -0.09,
+    -1.85,
+    1.75
+   ],
+   "bildungsstufe": [
+    -6.22,
+    -8.96,
+    -3.73
+   ],
+   "fach": [
+    -3.98,
+    -6.05,
+    -2.08
+   ]
+  },
+  "w": {
+   "faelle": 178,
+   "mittel": {
+    "bezug": 73.64,
+    "neu": 72.05,
+    "abstand": [
+     -1.59,
+     -2.48,
+     -0.74
+    ]
+   },
+   "kette_wahl_merkmale": {
+    "ausgangspunkt": [
+     -0.37,
+     -3.56,
+     2.81
+    ],
+    "arbeitsgegenstand": [
+     -3.18,
+     -6.55,
+     0.56
+    ],
+    "hauptarbeitsform": [
+     -1.69,
+     -5.81,
+     2.25
+    ],
+    "stundenprodukt": [
+     -0.94,
+     -4.12,
+     2.25
+    ],
+    "stundenfunktion": [
+     -2.43,
+     -5.99,
+     0.94
+    ],
+    "sozialform": [
+     0.94,
+     -4.12,
+     6.18
+    ],
+    "vorlauf": [
+     0.94,
+     0.0,
+     2.43
+    ],
+    "zielart": [
+     -2.43,
+     -5.81,
+     0.56
+    ],
+    "handlung": [
+     0.19,
+     -3.37,
+     3.56
+    ]
+   },
+   "kette": [
+    0.94,
+    -2.25,
+    4.12
+   ],
+   "bildungsstufe": [
+    -8.73,
+    -13.73,
+    -3.86
+   ],
+   "fach": [
+    -4.96,
+    -8.58,
+    -1.59
+   ]
+  },
+  "pf": {
+   "faelle": 292,
+   "mittel": {
+    "bezug": 72.69,
+    "neu": 71.64,
+    "abstand": [
+     -1.05,
+     -1.72,
+     -0.37
+    ]
+   },
+   "kette_wahl_merkmale": {
+    "ausgangspunkt": [
+     2.05,
+     -0.11,
+     4.22
+    ],
+    "arbeitsgegenstand": [
+     -1.03,
+     -4.34,
+     2.17
+    ],
+    "hauptarbeitsform": [
+     -2.4,
+     -5.37,
+     0.46
+    ],
+    "stundenprodukt": [
+     -1.37,
+     -3.54,
+     1.03
+    ],
+    "stundenfunktion": [
+     -2.51,
+     -4.79,
+     -0.23
+    ],
+    "sozialform": [
+     2.17,
+     -1.83,
+     6.39
+    ],
+    "vorlauf": [
+     -0.34,
+     -1.26,
+     0.23
+    ],
+    "zielart": [
+     0.46,
+     -2.17,
+     3.2
+    ],
+    "handlung": [
+     -3.2,
+     -6.51,
+     0.0
+    ]
+   },
+   "kette": [
+    -2.17,
+    -5.02,
+    0.57
+   ],
+   "bildungsstufe": [
+    -4.6,
+    -7.56,
+    -1.87
+   ],
+   "fach": [
+    -3.38,
+    -5.85,
+    -0.97
+   ]
+  },
+  "s": {
+   "faelle": 240,
+   "mittel": {
+    "bezug": 59.14,
+    "neu": 59.15,
+    "abstand": [
+     0.01,
+     -0.63,
+     0.67
+    ]
+   },
+   "kette_wahl_merkmale": {
+    "ausgangspunkt": [
+     1.11,
+     -2.22,
+     4.44
+    ],
+    "arbeitsgegenstand": [
+     0.14,
+     -2.5,
+     2.92
+    ],
+    "hauptarbeitsform": [
+     -1.81,
+     -4.31,
+     0.56
+    ],
+    "stundenprodukt": [
+     2.64,
+     -0.42,
+     5.69
+    ],
+    "stundenfunktion": [
+     -1.94,
+     -4.31,
+     0.42
+    ],
+    "sozialform": [
+     1.81,
+     -2.08,
+     5.69
+    ],
+    "vorlauf": [
+     0.56,
+     0.0,
+     1.39
+    ],
+    "zielart": [
+     0.28,
+     -2.64,
+     3.19
+    ],
+    "handlung": [
+     -2.78,
+     -6.94,
+     1.11
+    ]
+   },
+   "kette": [
+    1.71,
+    -1.45,
+    4.99
+   ],
+   "bildungsstufe": [
+    0,
+    0,
+    0
+   ],
+   "fach": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "kettenwahl_app_704": {
+  "drei_seeds": {
+   "gesamt": [
+    74.4,
+    74.0,
+    -0.5,
+    -2.1,
+    1.1
+   ],
+   "echt": [
+    78.4,
+    76.7,
+    -1.7,
+    -3.5,
+    0.1
+   ],
+   "geschrieben": [
+    66.4,
+    68.4,
+    2.0,
+    -0.9,
+    5.0
+   ]
+  },
+  "s42": {
+   "gesamt": [
+    74.7,
+    73.4,
+    -1.3,
+    -3.7,
+    0.9
+   ],
+   "echt": [
+    79.1,
+    76.4,
+    -2.8,
+    -5.3,
+    -0.2
+   ],
+   "geschrieben": [
+    65.8,
+    67.5,
+    1.7,
+    -2.6,
+    6.4
+   ]
+  },
+  "s7": {
+   "gesamt": [
+    73.7,
+    75.6,
+    1.8,
+    -0.3,
+    4.0
+   ],
+   "echt": [
+    77.9,
+    79.1,
+    1.3,
+    -1.3,
+    3.8
+   ],
+   "geschrieben": [
+    65.4,
+    68.4,
+    3.0,
+    -0.9,
+    6.8
+   ]
+  },
+  "s13": {
+   "gesamt": [
+    74.9,
+    72.9,
+    -2.0,
+    -4.3,
+    0.1
+   ],
+   "echt": [
+    78.3,
+    74.7,
+    -3.6,
+    -6.4,
+    -1.1
+   ],
+   "geschrieben": [
+    67.9,
+    69.2,
+    1.3,
+    -2.6,
+    5.1
+   ]
+  },
+  "spalten": [
+   "bezug_%",
+   "kandidat_%",
+   "abstand",
+   "unten_95",
+   "oben_95"
+  ]
+ }
+}

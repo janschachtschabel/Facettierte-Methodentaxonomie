@@ -1,0 +1,95 @@
+{
+ "faelle": 399,
+ "mittel": {
+  "bezug": 81.15,
+  "neu": 81.5,
+  "abstand": [
+   0.35,
+   -0.45,
+   1.15
+  ]
+ },
+ "je_merkmal": {
+  "ausgangspunkt": {
+   "bezug": 84.46,
+   "neu": 84.09,
+   "abstand": [
+    -0.38,
+    -2.51,
+    1.88
+   ]
+  },
+  "arbeitsgegenstand": {
+   "bezug": 81.2,
+   "neu": 81.83,
+   "abstand": [
+    0.63,
+    -1.38,
+    2.51
+   ]
+  },
+  "hauptarbeitsform": {
+   "bezug": 80.7,
+   "neu": 80.08,
+   "abstand": [
+    -0.63,
+    -3.26,
+    1.88
+   ]
+  },
+  "stundenprodukt": {
+   "bezug": 71.78,
+   "neu": 71.52,
+   "abstand": [
+    -0.26,
+    -2.17,
+    1.54
+   ]
+  },
+  "stundenfunktion": {
+   "bezug": 84.61,
+   "neu": 84.99,
+   "abstand": [
+    0.38,
+    -1.52,
+    2.3
+   ]
+  },
+  "sozialform": {
+   "bezug": 83.76,
+   "neu": 85.75,
+   "abstand": [
+    1.99,
+    -0.42,
+    4.56
+   ]
+  },
+  "vorlauf": {
+   "bezug": 99.62,
+   "neu": 99.75,
+   "abstand": [
+    0.13,
+    0.0,
+    0.38
+   ]
+  },
+  "zielart": {
+   "bezug": 80.95,
+   "neu": 80.95,
+   "abstand": [
+    0.0,
+    -2.63,
+    2.76
+   ]
+  },
+  "handlung": {
+   "bezug": 63.28,
+   "neu": 64.54,
+   "abstand": [
+    1.25,
+    -1.25,
+    3.63
+   ]
+  }
+ }
+}

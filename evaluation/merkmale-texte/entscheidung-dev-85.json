@@ -1,0 +1,306 @@
+{
+ "stand": "2026-12-27",
+ "grundlage": "AUFTRAG-GPU-ALLES.md, LIESMICH.md",
+ "regel_1_mass_3": {
+  "wert_alles": 87.11,
+  "wert_maske": 87.11,
+  "abstand": 0.0,
+  "variante": "dev-alles",
+  "je_seed": {
+   "alles": [
+    0.87,
+    0.8723
+   ],
+   "maske": [
+    0.8709,
+    0.8713
+   ]
+  }
+ },
+ "regel_2_alte_merkmale": {
+  "variante": "alles",
+  "mittel": [
+   0.27,
+   -0.32,
+   0.85
+  ],
+  "kette": {
+   "ausgangspunkt": [
+    -0.14,
+    -2.27,
+    2.16
+   ],
+   "arbeitsgegenstand": [
+    0.99,
+    -0.99,
+    2.92
+   ],
+   "hauptarbeitsform": [
+    0.0,
+    -2.48,
+    2.59
+   ],
+   "stundenprodukt": [
+    -0.74,
+    -2.68,
+    1.08
+   ],
+   "stundenfunktion": [
+    -0.47,
+    -2.31,
+    1.38
+   ],
+   "sozialform": [
+    2.28,
+    -0.17,
+    4.83
+   ],
+   "vorlauf": [
+    0.13,
+    0.0,
+    0.38
+   ],
+   "zielart": [
+    0.43,
+    -1.86,
+    2.8
+   ],
+   "handlung": [
+    1.72,
+    -0.88,
+    4.43
+   ]
+  },
+  "schlechtestes_kettenmerkmal": "stundenprodukt",
+  "verletzt": false,
+  "zum_vergleich_andere": {
+   "alles": [
+    0.27,
+    -0.32,
+    0.85
+   ],
+   "maske": [
+    -0.71,
+    -1.35,
+    -0.13
+   ]
+  }
+ },
+ "regel_3_neue_merkmale": {
+  "schwelle": 0.7,
+  "min_angaben": 20,
+  "ohne_llm_beide_seeds": [
+   "kompetenzbereich",
+   "wissensart",
+   "lernprozess",
+   "anforderungsbereich",
+   "stoffumfang",
+   "komplexitaet",
+   "sprachanforderung",
+   "zerlegbarkeit",
+   "strittigkeit",
+   "entdeckbarkeit",
+   "anlass",
+   "aufhaenger",
+   "problemfunktion",
+   "erkenntnisweg",
+   "wissensquelle",
+   "aktivierung",
+   "erfahrungslernen",
+   "uebung",
+   "facharbeitsweise",
+   "aktivitaet",
+   "kreativitaet",
+   "ausdruck",
+   "diskurs",
+   "perspektiven",
+   "praxis",
+   "anwendungsfeld",
+   "verfahren",
+   "problemstruktur",
+   "lernwegorganisation",
+   "wer-mit-wem",
+   "zusammenarbeit",
+   "abhaengigkeit",
+   "lernendenrolle",
+   "informationsfluss",
+   "gruppenbildung",
+   "zusammenfuehrung",
+   "ergebnistraeger",
+   "produktart",
+   "darstellungsform",
+   "material",
+   "vorliebe"
+  ],
+  "nur_ein_seed": [
+   "transfer",
+   "spielform",
+   "informationsverteilung",
+   "bewegungsmuster"
+  ],
+  "llm": [
+   "begleitziel",
+   "reihenfolge",
+   "untersuchung",
+   "input",
+   "reflexion",
+   "entscheidungsrecht",
+   "loesungsweg",
+   "rolle",
+   "regelung",
+   "sicherung",
+   "rueckmeldung",
+   "rueckmeldeform",
+   "beurteilung",
+   "unterstuetzung"
+  ],
+  "differenzierung": {
+   "unterschied": {
+    "be_verlaesslich": [
+     0.8523,
+     0.8902
+    ],
+    "be_angaben": [
+     114,
+     112
+    ],
+    "be_ok": true,
+    "dev_genannt": 15,
+    "dev_angaben": [
+     3,
+     2
+    ],
+    "dev_verlaesslich": [
+     0.6667,
+     1.0
+    ],
+    "dev_ok": null,
+    "ergebnis": "vorschlag"
+   },
+   "zielstruktur": {
+    "be_verlaesslich": [
+     0.9286,
+     0.9434
+    ],
+    "be_angaben": [
+     56,
+     53
+    ],
+    "be_ok": true,
+    "dev_genannt": 5,
+    "dev_angaben": [
+     1,
+     1
+    ],
+    "dev_verlaesslich": [
+     1.0,
+     1.0
+    ],
+    "dev_ok": null,
+    "ergebnis": "vorschlag"
+   },
+   "differenzierungsart": {
+    "be_verlaesslich": [
+     0.8774,
+     0.8899
+    ],
+    "be_angaben": [
+     84,
+     86
+    ],
+    "be_ok": true,
+    "dev_genannt": 106,
+    "dev_angaben": [
+     73,
+     69
+    ],
+    "dev_verlaesslich": [
+     0.9211,
+     0.9429
+    ],
+    "dev_ok": true,
+    "ergebnis": "ohne-llm"
+   },
+   "zuweisung": {
+    "be_verlaesslich": [
+     0.8889,
+     0.875
+    ],
+    "be_angaben": [
+     81,
+     80
+    ],
+    "be_ok": true,
+    "dev_genannt": 43,
+    "dev_angaben": [
+     30,
+     24
+    ],
+    "dev_verlaesslich": [
+     0.8667,
+     0.7917
+    ],
+    "dev_ok": true,
+    "ergebnis": "ohne-llm"
+   },
+   "lernstandskenntnis": {
+    "be_verlaesslich": [
+     0.7292,
+     0.8511
+    ],
+    "be_angaben": [
+     32,
+     34
+    ],
+    "be_ok": true,
+    "dev_genannt": 1,
+    "dev_angaben": [
+     0,
+     0
+    ],
+    "dev_verlaesslich": [
+     null,
+     null
+    ],
+    "dev_ok": null,
+    "ergebnis": "vorschlag"
+   },
+   "heterogenitaet": {
+    "be_verlaesslich": [
+     0.9398,
+     0.9863
+    ],
+    "be_angaben": [
+     83,
+     73
+    ],
+    "be_ok": true,
+    "dev_genannt": 8,
+    "dev_angaben": [
+     3,
+     0
+    ],
+    "dev_verlaesslich": [
+     0.6667,
+     null
+    ],
+    "dev_ok": null,
+    "ergebnis": "vorschlag"
+   }
+  },
+  "haiku_verlaesslich_genug": [
+   "kompetenzbereich",
+   "stoffumfang",
+   "anlass",
+   "wissensquelle",
+   "facharbeitsweise",
+   "ausdruck",
+   "anwendungsfeld",
+   "spielform",
+   "wer-mit-wem",
+   "material",
+   "vorliebe",
+   "differenzierungsart"
+  ]
+ }
+}
