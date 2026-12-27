@@ -179,6 +179,11 @@ export function teilNachThema(begriff: string): Teil {
   return zahl < 90 ? 'training' : zahl < 95 ? 'auswahl' : 'test';
 }
 
+/** Etwa jede fünfzehnte Methode bleibt dem Training des Versuchs fern und prüft, ob das Modell mit neuen Methoden umgehen kann. */
+export function zurueckgehalteneMethode(kennung: string): boolean {
+  return parseInt(crypto.createHash('sha1').update(`methode:${kennung}`).digest('hex').slice(0, 8), 16) % 15 === 0;
+}
+
 export interface Zeile {
   id: string;
   fall: string;

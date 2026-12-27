@@ -3,12 +3,13 @@
  *
  *   npx tsx scripts/phasentexte/zusammenstellen.mts <plaene.jsonl> <treffer.jsonl> <phasen.jsonl> [<versuch.jsonl>]
  *
- * versuch.jsonl ist die Stichprobe für den Versuch: 2.400 Phasen Training, 300 Auswahl, 300 Test, Themen getrennt.
+ * versuch.jsonl ist die Stichprobe für den Versuch: 2.400 Phasen Training, 300 Auswahl, 300 Test, Themen getrennt. Dazu kommen 100
+ * Testphasen mit Methoden, die in den 3.000 nicht vorkommen (neueMethode).
  */
 import fs from 'node:fs';
 import readline from 'node:readline';
 import { normalizeWloNodes } from '../../apps/server/src/routes/oer.js';
-import { eingabeText, materialJePhase, stichprobe, teilNachThema, type Phase, type Rahmen } from './bausteine.mjs';
+import { eingabeText, materialJePhase, stichprobe, teilNachThema, zurueckgehalteneMethode, type Phase, type Rahmen } from './bausteine.mjs';
 
 const [einPlaene, einTreffer, aus, ausVersuch] = process.argv.slice(2);
 type Plan = Rahmen & { fall: string; bereich: string; kette: string | null; begriffe: string[]; suche: string | null; phasen: Phase[] };
@@ -63,7 +64,11 @@ for (const p of [...jeSuche.values()].flat()) {
   alle.push(...schreibe(p, []));
 }
 if (ausVersuch) {
-  const wahl = stichprobe(alle, { training: 2400, auswahl: 300, test: 300 }, 0.5, 60);
+  const neu = (z: { methode: string }) => zurueckgehalteneMethode(z.methode);
+  const wahl = [
+    ...stichprobe(alle.filter((z) => !neu(z)), { training: 2400, auswahl: 300, test: 300 }, 0.5, 60).map((z) => ({ ...z, neueMethode: false })),
+    ...stichprobe(alle.filter(neu), { training: 0, auswahl: 0, test: 100 }, 0.5, 20).map((z) => ({ ...z, neueMethode: true }))
+  ];
   fs.writeFileSync(ausVersuch, wahl.map((z) => JSON.stringify(z) + '\n').join(''));
   console.log(JSON.stringify({ versuch: wahl.length, ablaeufe: new Set(wahl.map((z) => z.fall)).size, methoden: new Set(wahl.map((z) => z.methode)).size, mitMaterial: wahl.filter((z) => z.material.length).length }));
 }
