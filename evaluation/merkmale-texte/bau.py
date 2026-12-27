@@ -22,6 +22,14 @@ ABGRENZUNG = {
     'transfer': '„aehnlich“ ist gleiche Art Aufgabe mit anderen Beispielen oder Zahlen, „neu“ ist anderer Zusammenhang oder andere Art Aufgabe.',
     'aktivitaet': '„interaktiv“, wenn die Lernenden ihr Ergebnis im Austausch miteinander entwickeln, auch wenn dabei etwas Eigenes entsteht. '
                   '„konstruktiv“ nur, wenn jede Person für sich etwas Eigenes hervorbringt.',
+    # Block D1, nach der ersten Lesung am 27.12.2026: Der Normalfall wurde oft nur gefolgert, Aussagen über alle galten als Unterschied.
+    'unterschied': 'Nur was einen Teil der Lernenden betrifft oder sie verschieden macht. Gilt es für die ganze Klasse („die Klasse liest noch unsicher“, „alle brauchen enge Führung“), '
+                   'ist es kein Unterschied. Auch nicht, wenn es Thema der Stunde ist.',
+    'zielstruktur': '„gemeinsam“ nur, wenn der Text ausdrücklich sagt, dass alle dasselbe erreichen sollen. Ein gewöhnliches Stundenziel genügt nicht, dann weglassen.',
+    'differenzierungsart': '„nichts“ nur, wenn der Text ausdrücklich sagt, dass alle dasselbe bekommen oder dass nicht differenziert wird. Verschiedene Themen je Gruppe in arbeitsteiliger '
+                           'Gruppenarbeit sind „thema“.',
+    'zuweisung': '„entfaellt“ nur, wenn der Text ausdrücklich sagt, dass nichts Verschiedenes verteilt wird. Sagt er nichts darüber, weglassen.',
+    'heterogenitaet': '„aehnlich“ nur, wenn der Text ausdrücklich sagt, dass alle etwa gleich weit sind. „Kennen schon …“ über die ganze Klasse genügt nicht.',
 }
 
 REGEL = '''Jeder TEXT ist die Anfrage einer Lehrkraft oder eine kurze Beschreibung einer Stunde. Prüfe jedes Merkmal einzeln, für die Stunde als Ganzes.

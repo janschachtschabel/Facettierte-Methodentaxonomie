@@ -1,3 +1,4 @@
+import os
 import unittest
 
 import bau
@@ -30,6 +31,12 @@ class TestBau(unittest.TestCase):
     def test_zusatzregel_steht_beim_merkmal(self):
         a = bau.auftrag('T1', [{**M[0], 'id': 'transfer'}], kurz=False)
         self.assertIn(f"  Abgrenzung: {bau.ABGRENZUNG['transfer']}", a)
+
+    def test_d1_ist_mit_den_aktuellen_abgrenzungen_gebaut(self):
+        with open(os.path.join(bau.ORT, 'D1-AUFTRAG.md'), encoding='utf8') as f:
+            a = f.read()
+        for k in ('unterschied', 'zielstruktur', 'differenzierungsart', 'zuweisung', 'heterogenitaet'):
+            self.assertIn(bau.ABGRENZUNG[k], a)
 
     def test_lange_antwort_wird_nachsichtig_gelesen(self):
         o, fehler = bau.pruefe({'reihenfolge': [['regel'], 2], 'gerät': ['tafel', 'film', 1]}, M)
