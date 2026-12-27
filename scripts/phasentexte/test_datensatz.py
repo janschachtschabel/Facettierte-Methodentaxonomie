@@ -33,8 +33,8 @@ class Datensatz(unittest.TestCase):
         self.assertEqual((a['maengel'], a['materialGenutzt'], a['eingabe']), ([], False, 'Material: keines'))
 
     def test_fuers_training_nur_einwandfreie_texte_zu_phasen_mit_zielen(self):
-        phasen = {f'u-1-{i}': {'id': f'u-1-{i}', 'eingabe': e, 'material': [], 'bereich': 'x'} for i, e in enumerate(('Thema: Klima\nZiele: Treibhauseffekt deuten\nMaterial: keines', 'Thema: Klima\nMaterial: keines', 'Thema: Klima\nZiele: Treibhauseffekt deuten\nMaterial: keines', 'Ziele: x'))}
-        gut = 'Sie deuten gemeinsam den Treibhauseffekt. ' * 11
+        phasen = {f'u-1-{i}': {'id': f'u-1-{i}', 'eingabe': e, 'material': [], 'bereich': 'x'} for i, e in enumerate(('Thema: Klima\nZiele: Treibhauseffekt und Kohlenstoff deuten\nMaterial: keines', 'Thema: Klima\nMaterial: keines', 'Thema: Klima\nZiele: Treibhauseffekt und Kohlenstoff deuten\nMaterial: keines', 'Ziele: x'))}
+        gut = 'Sie deuten den Treibhauseffekt mit Kohlenstoff. ' * 9
         with tempfile.TemporaryDirectory() as o:
             ein, aus = os.path.join(o, 'ein.parquet'), os.path.join(o, 'aus.parquet')
             pq.write_table(pa.table({'id': list(phasen), 'eingabe': ['alt'] * 4}), ein)
