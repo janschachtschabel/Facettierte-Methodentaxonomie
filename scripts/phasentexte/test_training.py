@@ -1,0 +1,121 @@
+import json
+import os
+import tempfile
+import unittest
+
+import training as t
+
+try:
+    import torch
+    from transformers import MT5Config, MT5ForConditionalGeneration
+except ImportError:
+    torch = None
+
+
+def zeile(i, material=False, gut=True):
+    eingabe = f'Thema: Klima {i}\nMaterial: ' + ('Das Klima (Text): Ein Text.' if material else 'keines')
+    return {'id': f'u-{i}-1', 'eingabe': eingabe, 'zieltext': f'Text {i}', 'fuersTraining': gut}
+
+
+class Quelle(unittest.TestCase):
+    def test_praefix_und_zeilen_mit_trennzeichen(self):
+        self.assertEqual(t.quelle('Thema: Klima\nFach: Erdkunde'), 'phasentext: Thema: Klima | Fach: Erdkunde')
+
+    def test_mit_material(self):
+        self.assertTrue(t.mit_material(zeile(1, material=True)))
+        self.assertFalse(t.mit_material(zeile(1)))
+
+
+class Auswahl(unittest.TestCase):
+    def test_nur_zeilen_fuers_training(self):
+        zeilen = [zeile(1), zeile(2, gut=False), zeile(3)]
+        self.assertEqual([z['id'] for z in t.fuers_training(zeilen)], ['u-1-1', 'u-3-1'])
+
+    def test_material_wird_mehrfach_gezogen_und_gemischt(self):
+        zeilen = [zeile(i, material=i == 0) for i in range(10)]
+        aus = t.gewichte(zeilen, faktor=5, seed=1)
+        self.assertEqual(len(aus), 14)
+        self.assertEqual(sum(z['id'] == 'u-0-1' for z in aus), 5)
+        self.assertNotEqual([z['id'] for z in aus[:10]], [z['id'] for z in zeilen])
+        self.assertEqual(aus, t.gewichte(zeilen, faktor=5, seed=1))
+
+    def test_vergleich_nimmt_alle_mit_material_und_fuellt_auf(self):
+        zeilen = [zeile(i, material=i < 3) for i in range(50)]
+        aus = t.vergleichsauswahl(zeilen, 10, seed=1)
+        self.assertEqual(len(aus), 10)
+        self.assertEqual(sum(t.mit_material(z) for z in aus), 3)
+        self.assertEqual(len({z['id'] for z in aus}), 10)
+
+    def test_vergleich_mit_mehr_material_als_platz(self):
+        zeilen = [zeile(i, material=True) for i in range(20)]
+        self.assertEqual(len(t.vergleichsauswahl(zeilen, 10, seed=1)), 10)
+
+
+class Laengen(unittest.TestCase):
+    def test_anteil_ueber_der_grenze(self):
+        zahlen = t.laengen([5, 10, 20, 40], grenze=16)
+        self.assertEqual(zahlen, {'n': 4, 'median': 15.0, 'p99': 40, 'max': 40, 'ueberGrenze': 2})
+
+
+class Kuerzen(unittest.TestCase):
+    def test_waehlt_besondere_einzelzeichen_und_haeufige_in_alter_reihenfolge(self):
+        haeufig = {5: 10, 7: 3, 9: 8, 11: 1}
+        self.assertEqual(t.waehle_ids(haeufig, besondere={0, 1, 2}, einzelzeichen={11, 12}, groesse=2), [0, 1, 2, 5, 9, 11, 12])
+
+    def test_einzelzeichen_nur_aus_lateinischer_schrift_und_sonderzeichen(self):
+        self.assertEqual([t.lateinisches_zeichen(z) for z in ('\u2581ä', 'ß', '–', '\u2581', '中', 'ab')], [True, True, True, True, False, False])
+
+    def test_ohne_groesse_bleibt_alles_gesehene(self):
+        self.assertEqual(t.waehle_ids({5: 1, 3: 2}, besondere={0}, einzelzeichen=set(), groesse=0), [0, 3, 5])
+
+    def test_tokenizer_json_wird_umnummeriert(self):
+        daten = {'model': {'type': 'Unigram', 'unk_id': 2, 'vocab': [['<pad>', 0], ['</s>', 0], ['<unk>', 0], ['▁a', -1], ['b', -2], ['▁c', -3]]},
+                 'added_tokens': [{'id': 0, 'content': '<pad>'}, {'id': 1, 'content': '</s>'}, {'id': 2, 'content': '<unk>'}, {'id': 4, 'content': 'b'}],
+                 'post_processor': {'type': 'TemplateProcessing', 'special_tokens': {'</s>': {'id': '</s>', 'ids': [1], 'tokens': ['</s>']}}}}
+        neu = t.kuerze_tokenizer_json(daten, [0, 1, 2, 5])
+        self.assertEqual(neu['model']['vocab'], [['<pad>', 0], ['</s>', 0], ['<unk>', 0], ['▁c', -3]])
+        self.assertEqual(neu['model']['unk_id'], 2)
+        self.assertEqual([a['id'] for a in neu['added_tokens']], [0, 1, 2])
+        self.assertEqual(neu['post_processor']['special_tokens']['</s>']['ids'], [1])
+        self.assertEqual(len(daten['model']['vocab']), 6)
+
+
+@unittest.skipUnless(torch, 'torch und transformers fehlen')
+class KuerzeModell(unittest.TestCase):
+    def modell(self, getrennt):
+        torch.manual_seed(0)
+        m = MT5ForConditionalGeneration(MT5Config(vocab_size=12, d_model=16, d_kv=4, d_ff=32, num_layers=1, num_decoder_layers=1,
+                                                  num_heads=2, decoder_start_token_id=0)).eval()
+        if getrennt:
+            m.lm_head = torch.nn.Linear(16, 12, bias=False)
+        return m
+
+    def pruefe(self, getrennt):
+        m = self.modell(getrennt)
+        ids = [0, 1, 2, 4, 7, 9]
+        ein = torch.tensor([[4, 7, 9, 1]])
+        with torch.no_grad():
+            alt = m(input_ids=ein, decoder_input_ids=torch.tensor([[0, 7]])).logits[..., ids]
+            t.kuerze_modell(m, ids)
+            neu = m(input_ids=torch.tensor([[3, 4, 5, 1]]), decoder_input_ids=torch.tensor([[0, 4]])).logits
+        self.assertEqual(m.config.vocab_size, 6)
+        self.assertTrue(torch.allclose(alt, neu, atol=1e-5))
+
+    def test_getrennter_kopf_wie_beim_mt5(self):
+        self.pruefe(getrennt=True)
+
+    def test_geteilter_kopf(self):
+        self.pruefe(getrennt=False)
+
+
+class Texte(unittest.TestCase):
+    def test_schreibt_texte_fuer_die_pruefung(self):
+        with tempfile.TemporaryDirectory() as o:
+            pfad = os.path.join(o, 'texte.jsonl')
+            t.schreibe_texte(pfad, ['a', 'b'], [' Erster Text. ', 'Zweiter'])
+            with open(pfad, encoding='utf8') as f:
+                self.assertEqual([json.loads(z) for z in f], [{'id': 'a', 'text': 'Erster Text.'}, {'id': 'b', 'text': 'Zweiter'}])
+
+
+if __name__ == '__main__':
+    unittest.main()

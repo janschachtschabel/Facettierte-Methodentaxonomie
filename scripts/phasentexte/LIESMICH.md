@@ -16,6 +16,7 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 | 4d | `zieltexte.py nachschreiben`, `uebernehmen` | Rechner mit dem Schlüssel | Texte ohne ihr Material oder mit zu wenig Themenbezug neu schreiben und einsetzen |
 | 4e | `zieltexte.py pakete`, `auswerten` | überall | Urteile von Unteragenten statt über die API; `erfunden` und `vergleichen` testen Haiku als Prüfer |
 | 5 | `datensatz.py` (pyarrow) | Rechner mit den Texten | Datensatz mit Zieltext, Mängeln und Angabe, ob das Material im Text vorkommt, je Phase |
+| 6 | `training.py` (torch, transformers, datasets, sentencepiece, protobuf) | GPU 0 der Workstation, Tempo auf der CPU | Vokabular kürzen, Längen, Training, Texte erzeugen, Rechenzeit |
 
 - Kette und Merkmale kommen aus den vorhandenen Etiketten, nicht aus dem Stundenleser. Das prüft also nicht, wie gut die App liest.
 - Material wählt `waehlePhasenmaterial` aus `@fmt/core`, dieselbe Funktion wie in der App. Unsichere Treffer kommen nicht in die Daten.
@@ -27,4 +28,5 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 - App-Anweisung (27.12.2026): Eine Pflicht, jedes Material mit Titel in einem Schritt zu nennen, wurde in drei Fassungen geprüft und nicht übernommen. Die mildeste nannte den Titel in 73 statt 29 von 120 Phasen, setzte Material aber öfter falsch ein (24 und 25 statt 13 und 16) und gewann nicht (54 und 55 gegen 66 und 65 Urteile). Die heutige Anweisung baut das Material meist umschreibend ein.
 - Haiku taugt nicht als Prüfer für Erfundenes: 13 der 24 sicheren Fälle gefunden, 29 von 45 Meldungen unbestätigt.
 - Planungstexte, Trefferlisten und Ergebnisse bleiben außerhalb des Repos.
-- Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf test_zieltexte` in diesem Ordner.
+- Für das Training des Modells: `TRAINING.md`.
+- Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf test_zieltexte test_datensatz test_training` in diesem Ordner.
