@@ -159,7 +159,55 @@ Jede Quelle in `ablaufmuster.json` nennt das veröffentlichte Modell, die Abweic
 - EEF zu Dialogic Teaching, Loibl et al. 2017 und weitere Arbeiten, deren Zusammenfassung nicht lesbar war: nicht als eigener Beleg verwendet.
 - gradual-release (B) stützt sich weiter auf zwei Grundlagentexte ohne Wirkungsnachweis. Der Grad ist damit eher zu hoch und bei der Fachprüfung anzusehen.
 
+## Dritte Runde: O1 bis O3
+
+Die restlichen 21 Phasenfolgen und der Ansatz „Berufsorientiert“. Geprüft wurde wie oben: 25 Arbeiten nachgeschlagen (alle vorhanden, keine zurückgezogen), rund 30 Seiten geöffnet.
+
+| Kennzahl | nach Runde 2 | nach Runde 3 |
+|---|---|---|
+| Phasenfolgen mit Quelle (von 42) | 21 | 42 |
+| Ansätze mit Quelle (von 83) | 82 | 83 |
+| Platzhalter „Mühlhausen“ als Beleg (424 Methoden) | 71 | 70 |
+| nur Wikipedia als Quelle | 116 | 115 |
+| ohne Angabe, was die Evidenz belegt | 123 | 122 |
+
+Die Methodenwahl gegen den Gold-Satz ist unverändert (64,9 / 26,3 / 2,3 %).
+
+### Ergebnis für die Phasenfolgen
+
+- **5E ist die einzige der 21 Folgen, die selbst geprüft wurde.** Polanin et al. 2024 finden über 61 Studien mit Zufallszuteilung bessere Leistungen in Naturwissenschaften (g = 0,82), aber sehr uneinheitlich. Das gilt für längere Einheiten, nicht für einzelne Stunden.
+- Für die übrigen 20 ist die Wirkung der ganzen Folge nicht belegt. Das steht jeweils in der Quelle.
+- Kein passendes Modell fand sich für den Auftakt einer Einheit. Verwandt sind die ersten Schritte der Projektmethode.
+- An den Phasen selbst wurde nichts geändert.
+
+Auffällige Unterschiede zu den veröffentlichten Modellen, für die Fachprüfung:
+
+| Phasenfolge | Unterschied |
+|---|---|
+| Beobachten, deuten, Angebot anpassen | Das Deutsche Jugendinstitut dokumentiert vor der Entscheidung, wir danach. Der Austausch im Team fehlt bei uns. |
+| Problemorientiertes Lernen | Das Selbststudium fehlt bei uns als eigener Schritt. |
+| Lernbüro-Schleife | Es gibt keinen Schritt für den Fall, dass der Check nicht gelingt. |
+| Projektorientiert arbeiten | Bei Frey begleitet das Nachdenken das ganze Projekt, bei uns steht es am Ende. |
+| Erfahrung, Reflexion, Transfer | Bei Kolb ist der letzte Schritt das Erproben selbst, bei uns nur dessen Planung. |
+
+### Nebenbei berichtigt
+
+- klassenrat: Platzhalter ersetzt, nur als Praxis belegt.
+- gruppenpuzzle: fünf Experimente ohne Lernvorteil ergänzt (Stanczak et al. 2022). Grad unverändert.
+- flipped: Einschränkung ergänzt (Kapur et al. 2022: herkömmliche Präsenzphase wirksamer als aktives Lernen).
+- Ansatz „Projektorientiert“: Die Zusammenfassung von Chen & Yang 2019 ist jetzt gelesen.
+
+### Nicht übernommen oder anders als in den Antworten
+
+- Berufsorientierungsprogramm (Ratschinski et al. 2018): Die Antwort meldete gemischte bis positive Wirkung. Im gelesenen Teil des Berichts zeigt die Längsschnittstudie keinen Vorsprung bei der Berufswahlkompetenz; eine geeignete Vergleichsgruppe fehlte.
+- Kapur et al. 2022: 46 ausgewertete Metaanalysen laut Zusammenfassung bei OpenAlex, nicht 48. Die Zahl steht deshalb nicht im Eintrag.
+- Gong, Cai & Cheng 2023: Text und Zusammenfassung waren nicht lesbar.
+- Forschend-entwickelndes Verfahren (Maurer 2016): Die fünf Denkstufen und die Stichprobe waren im lesbaren Teil nicht zu finden, sie sind nicht eingetragen.
+- Stone 1983, Lundstrom & Baker 2009, Schmitz & Wiese 2006, Kamp et al. 2012, Gras 2024: vorhanden, aber zu weit weg von der Folge oder nicht gelesen.
+- Kolbs Lernstile: bewusst nicht übernommen.
+
 ## Offen
 
-- Der Ansatz „Berufsorientiert“ hat keine Quelle.
-- 21 Phasenfolgen haben noch keine Quelle, darunter 5E, problemorientiertes Lernen und Projektarbeit.
+- Fachprüfung aller Einträge durch Menschen.
+- gradual-release (B) stützt sich weiter auf zwei Grundlagentexte ohne Wirkungsnachweis.
+- 70 Methoden tragen noch den Platzhalter „Mühlhausen“. Sie kommen in Plänen kaum vor.

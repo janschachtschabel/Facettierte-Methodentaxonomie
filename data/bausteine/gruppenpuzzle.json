@@ -164,8 +164,8 @@
     {
       "grad": "B",
       "evidenzBezug": "methode",
-      "befund": "Jigsaw im Besonderen: inkonsistente Effekte, hohe Varianz zwischen den Studien",
-      "quelle": "Cochon Drouet et al. 2023",
+      "befund": "Jigsaw im Besonderen: inkonsistente Effekte, hohe Varianz zwischen den Studien. Fünf Experimente mit Zufallszuteilung in Klasse 6 fanden keinen Lernvorteil",
+      "quelle": "Cochon Drouet et al. 2023; Stanczak et al. 2022",
       "geltung": "Schule und Hochschule, international"
     }
   ],
@@ -181,6 +181,11 @@
       "url": "https://unterrichten.zum.de/wiki/Gruppenpuzzle",
       "quelltyp": "oer",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Stanczak et al. 2022 – Fünf Experimente zum Gruppenpuzzle",
+      "url": "https://doi.org/10.1037/edu0000730",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -216,7 +216,7 @@
         "Lernende planen mit",
         "Präsentation und Rückschau am Ende"
       ],
-      "quelle": "Ferrero, Vadillo & León 2021 (doi:10.1371/journal.pone.0249627; Zusammenfassung gelesen, Übersicht über elf Arbeiten in Kindergarten und Grundschule: Ergebnisse uneindeutig, deutliche methodische Mängel). Für ältere Lernende gibt es eine Meta-Analyse (Chen & Yang 2019, doi:10.1016/j.edurev.2018.11.001), deren Zusammenfassung nicht lesbar war. Beleg geprüft am 27.12.2026, Fachprüfung offen."
+      "quelle": "Ferrero, Vadillo & León 2021 (doi:10.1371/journal.pone.0249627; Zusammenfassung gelesen, Übersicht über elf Arbeiten in Kindergarten und Grundschule: Ergebnisse uneindeutig, deutliche methodische Mängel). Über verschiedene Stufen: Chen & Yang 2019 (doi:10.1016/j.edurev.2018.11.001; Zusammenfassung gelesen, Meta-Analyse über 30 Artikel: d = 0,71 gegenüber lehrergeleitetem Unterricht). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.problemorientiert",
@@ -707,7 +707,8 @@
         "Erkundung von Berufsfeldern",
         "Abgleich mit eigenen Interessen",
         "Begleitung über längere Zeit"
-      ]
+      ],
+      "quelle": "Kultusministerkonferenz 2017, Empfehlung zur Beruflichen Orientierung an Schulen (https://www.kmk.org/aktuelles/pressearchiv/mitteilung/berufliche-orientierung-schuelerinnen-und-schuelern-eine-attraktive-perspektive-aufzeigen.html); Sharapova et al. 2023 (doi:10.20448/jeelr.v10i2.4554; Zusammenfassung gelesen, Meta-Analyse über neun Studien: Angebote der Schule fördern berufsbezogene Fähigkeiten und Einstellungen, g = 0,42); Ratschinski et al. 2018 (https://www.bibb.de/dienst/publikationen/download/9214; Auszug gelesen: beim deutschen Berufsorientierungsprogramm zeigte die Längsschnittstudie keinen Vorsprung bei der Berufswahlkompetenz, eine geeignete Vergleichsgruppe fehlte). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.arbeitsplatzbezogen",
