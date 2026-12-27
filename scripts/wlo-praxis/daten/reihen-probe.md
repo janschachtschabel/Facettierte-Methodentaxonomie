@@ -24,3 +24,24 @@ Stunden einer Reihe teilen Thema, Lerngruppe und Autor. Sie zählen weniger als 
 
 **Nachtrag, bevor Ergebnisse vorlagen (27.12.2026):** Ins Training sollen höchstens drei Stunden je Reihe, damit einzelne Reihen nicht zu stark zählen. Der Bericht rechnet deshalb zusätzlich mit
 dieser Obergrenze hoch. Für „genug Daten“ gilt diese strengere Zahl.
+
+## Ergebnis (27.12.2026): nicht zerlegen
+
+| Frage | Ergebnis | Schwelle | erreicht |
+|---|---|---|---|
+| Findet der zweite Durchgang die Stunden wieder? | 17 von 18 (94 %) | 70 % | ja |
+| Sind die Stunden richtig geschnitten? | 3 von 11 | 24 von 30 | nein |
+| Trainingsfälle nach Messplan, alle Reihen | 0 | 500 (untere Grenze) | nein |
+| dasselbe in der Nebenrechnung, höchstens drei je Reihe | 246 (74 bis 442) | 500 (untere Grenze) | nein |
+
+- **43 von 50 Reihen enthalten keine abgrenzbare Stunde.** Es sind überwiegend Lernpfade, Materialsammlungen, Modulübersichten und kurze Projektbeschreibungen, oft nur mit
+  einer Gesamtdauer. Die übrigen 7 ergaben 18 Stunden, 15 davon waren lang und genau genug zum Auswerten.
+- **Schwäche des Messplans:** Die Eingabe kündigte jedes Stück als „Stunde aus dieser Reihe“ an. Die Auswertung nannte deshalb alle 15 `reihe-stunde`, und der Plan zählt nur `stunde`
+  und `aktivitaet`. Die Null sagt also wenig. Die Nebenrechnung lässt `reihe-stunde` zu. Sie entstand erst nach Sicht dieser Einordnung: 14 Stunden bestätigt, 3 davon schon im
+  Training, es bleiben 11 aus 5 Reihen (hochgerechnet 270, Bereich 74 bis 491).
+- **Kontrolle an diesen 11** (`reihen-kontrolle.csv`): 7 der 8 Fehler stammen aus zwei Zeitschriften-PDF mit vermischten Spalten. Die Kette passte immer, die Anfrage nur in 4 Fällen, meist
+  weil die Stufe aus den WLO-Daten falsch war.
+- **Unsicherheit:** Der zweite Durchgang fand 24 Stunden, auch in drei Reihen, in denen der erste keine sah. Selbst ein Drittel mehr Fälle erreicht die Schwelle nicht.
+- Für spätere Läufe: Stunden derselben Reihe nie im selben Aufruf auswerten. In einem Fall geriet Inhalt der Nachbarstunde in die Anfrage.
+
+Verbrauch: rund 1,15 Mio. Tokens, das Wochenkontingent stieg von 78 auf 79 %.
