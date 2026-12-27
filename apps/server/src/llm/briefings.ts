@@ -89,13 +89,7 @@ const LEITPLANKEN_PHASENTEXT = leitplankenBlock(ENTWURF_LEITPLANKEN.filter((g) =
 const LESBAR_REGEL =
   'LESBAR FÜR DIE LEHRKRAFT: Deine Texte stehen unverändert im fertigen Entwurf. Beschreib nur den Unterricht, nicht die Entstehung des Textes: kein „Übernommen“, „Erzeugt“, „laut Katalog“ oder „FMT“. ' +
   'Schreib keine internen Namen wie wwwurl, stepKey, groupAdaptations oder Kennungen in die Texte. Schreib nicht, dass Material, Links oder Teilgruppen fehlen. Ohne Teilgruppen bleibt "groupAdaptations" leer. ' +
-  'In "materialsAndOer" stehen nur Titel und Link des zugeordneten Materials und was die Methode an Material braucht.\n';
-
-/** Topic and fitting material belong into every phase (Jan, 2026-12-27). A duty for every material made the texts worse (scripts/phasentexte/LIESMICH.md). */
-const THEMA_MATERIAL_REGEL =
-  'THEMA UND MATERIAL: Bei jeder Phase steht, was Lehrende und Lernende mit dem Inhalt aus Thema und Lernzielen tun; ein Satz, der auch zu einem anderen Thema passen würde, genügt nicht. Die Schritte der Methode bleiben dabei unverändert. ' +
-  'Zugeordnetes Material gehört in den Schritt, in dem jemand etwas zeigt, ansieht, liest, vergleicht oder bearbeitet; nenne dort kurz seinen Titel. Über seinen Inhalt sagst du nur, was Titel und Beschreibung hergeben. ' +
-  'Behandelt es ein anderes Thema, taugt es für die Altersstufe nicht oder hat kein Schritt der Methode Platz dafür, stehen Titel und Link nur in der Materialangabe, ohne Bemerkung dazu.\n';
+  'In "materialsAndOer" stehen nur Titel und Link des zugeordneten Materials und was die Methode an Material braucht. Passt ein Material zu keinem Schritt, nenne es nur dort als Ergänzung.\n';
 
 function collectUsedBlocks(node: unknown, out = new Set<string>()): Set<string> {
   if (!node || typeof node !== 'object') return out;
@@ -402,7 +396,6 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
     '    }\n' +
     '  ]\n' +
     '}\n' +
-    THEMA_MATERIAL_REGEL +
     LESBAR_REGEL +
     'STRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs außerhalb der übergebenen Katalog- und WLO-Daten.\n' +
     `BEGRIFFE: "teacherAction" ist die ${spalten.lehrende}, "learnerAction" die ${spalten.lernende}.\n` +
@@ -475,7 +468,6 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
     (entwurf.module.length ? `Danach die Module zum Ausfüllen: ${entwurf.module.map((m) => m.name).join(', ')} (nur als Überschrift mit Platz, nichts erfinden).\n` : '') +
     'METHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). ' +
     'Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\n' +
-    THEMA_MATERIAL_REGEL +
     'STRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\n' +
     LEITPLANKEN_BLOCK;
 
