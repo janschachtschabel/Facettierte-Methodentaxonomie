@@ -17,8 +17,8 @@ python training.py laengen <modell>                       # Eingaben müssen unt
 python training.py tempo <modell> --kerne 4 --fest 120    # CPU, ungeübt, feste Ausgabelänge
 python training.py trainieren <modell> laeufe/<name> vergleich   # 10.000 Phasen, alle mit Material
 python training.py trainieren <gewinner> laeufe/voll voll        # alle 80.597 Trainingsphasen
-python training.py erzeugen laeufe/<name>/bestes test-300.jsonl texte.jsonl
-python zieltexte.py pruefen test-300.jsonl texte.jsonl
+python training.py pruefen laeufe/<name>/bestes pruefung/<name>            # 300 Auswahlphasen, mind. 100 mit Material
+python training.py pruefen laeufe/voll/bestes pruefung/test test          # erst für das fertige Modell
 ```
 
 - Nur GPU 0 der Workstation. Das Skript setzt `CUDA_VISIBLE_DEVICES=0` und `CUDA_DEVICE_ORDER=PCI_BUS_ID`, wenn nichts gesetzt ist. GPU 1 nie.
@@ -27,6 +27,7 @@ python zieltexte.py pruefen test-300.jsonl texte.jsonl
 - Der Vergleich nimmt alle Phasen mit Material und füllt zufällig auf 10.000 auf. Gewählt wird an der Auswahl, nicht am Test.
 - Standard: AdamW, Lernrate 5e-4, Batch 16, bf16 auf der GPU, drei Epochen im Vergleich, vier im Volllauf. Bestes Zwischenmodell nach Verlust auf 1.000 Auswahlphasen.
 - Pakete: torch, transformers, datasets, sentencepiece und protobuf. Ohne protobuf lädt transformers 5 den Tokenizer des mT5 nicht (es versucht dann tiktoken).
+- `pruefen` erzeugt Texte und prüft sie ohne Sprachmodell (`zieltexte.maengel`: Länge, Zahlen, Zitate, Links, Material, Themenbegriffe). Es zählt außerdem Texte mit Wortfolgen von acht Wörtern aus Materialbeschreibungen des Trainings, die nicht in der Eingabe stehen (auswendig Gelerntes). Ergebnis in `ergebnis.json`, Texte und Phasen für spätere Urteile daneben.
 - `DATEN=<ordner>` liest `train/validation/test.parquet` statt des Datensatzes.
 
 ## Daten
