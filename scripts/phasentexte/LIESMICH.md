@@ -16,6 +16,7 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 | 4d | `zieltexte.py nachschreiben`, `uebernehmen` | Rechner mit dem Schlüssel | Texte ohne ihr Material oder mit zu wenig Themenbezug neu schreiben und einsetzen |
 | 4e | `zieltexte.py pakete`, `auswerten` | überall | Urteile von Unteragenten statt über die API; `erfunden` und `vergleichen` testen Haiku als Prüfer |
 | 5 | `datensatz.py` (pyarrow) | Rechner mit den Texten | Datensatz mit Zieltext, Mängeln und Angabe, ob das Material im Text vorkommt, je Phase |
+| 6 | `training.py` (transformers, datasets, vocabtrimmer) | GPU 0 der Workstation, Tempo auf der CPU | Vokabular kürzen, Längen, Training, Texte erzeugen, Rechenzeit |
 
 - Kette und Merkmale kommen aus den vorhandenen Etiketten, nicht aus dem Stundenleser. Das prüft also nicht, wie gut die App liest.
 - Material wählt `waehlePhasenmaterial` aus `@fmt/core`, dieselbe Funktion wie in der App. Unsichere Treffer kommen nicht in die Daten.
@@ -28,4 +29,4 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 - Haiku taugt nicht als Prüfer für Erfundenes: 13 der 24 sicheren Fälle gefunden, 29 von 45 Meldungen unbestätigt.
 - Planungstexte, Trefferlisten und Ergebnisse bleiben außerhalb des Repos.
 - Für das Training des Modells: `TRAINING.md`.
-- Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf test_zieltexte` in diesem Ordner.
+- Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf test_zieltexte test_datensatz test_training` in diesem Ordner.

@@ -1,12 +1,32 @@
-# Übergabe: Phasentexte als Aufgabe in einem Text-zu-Text-Modell
+# Training des Phasentext-Modells
 
-Das Modell bekommt die Angaben zu einer Unterrichtsphase und schreibt daraus einen Text von 50 bis 90 Wörtern. Es passt nur an, was in der Eingabe steht, und ergänzt kein Fachwissen. Trainiert ist noch nichts (Stand 27.12.2026).
+Das Modell bekommt die Angaben zu einer Unterrichtsphase und schreibt daraus einen Text von 50 bis 90 Wörtern. Es passt nur an, was in der Eingabe steht, und ergänzt kein Fachwissen. Es ist ein eigenes kleines Modell nur für diese Aufgabe (Entscheidung Jan, 27.12.2026), trainiert mit `training.py`.
 
-## Zuerst klären: Erlaubnis von Anthropic
+## Grundmodell
 
-Die Zieltexte stammen von Claude Haiku und wären die Trainingsziele. Die [Hilfeseite von Anthropic](https://support.claude.com/en/articles/12326764-can-i-use-my-outputs-to-train-an-ai-model) erlaubt spezialisierte Werkzeuge, die nicht mit den eigenen Modellen konkurrieren, etwa für Zusammenfassungen. Als verboten nennt sie Modelle für offene Texterzeugung und Ausgaben als Trainingsziele, und sie verlangt allgemein eine schriftliche Erlaubnis (gelesen am 27.12.2026). Ob das ein kleines Modell nur für Phasentexte trifft, bleibt dort offen. Ein allgemeines Text-zu-Text-Modell liegt näher am Verbotenen.
+- Haupt: [GermanT5/t5-efficient-gc4-all-german-small-el32](https://huggingface.co/GermanT5/t5-efficient-gc4-all-german-small-el32) (MIT). Nur Deutsch, 32.128 Wörter, 32 Encoder- und 6 Decoderschichten, 142 Mio. Parameter. Nur vortrainiert, kann also ohne Training nichts.
+- Vergleich: [deutsche-telekom/mt5-small-sum-de-mit-v1](https://huggingface.co/deutsche-telekom/mt5-small-sum-de-mit-v1) (MIT) nach Kürzen des Vokabulars auf Deutsch mit [vocabtrimmer](https://github.com/asahi417/lm-vocab-trimmer) (MIT). 8 und 8 Schichten, 250.100 Wörter, ungekürzt 300 Mio. Parameter.
+- Jans Messung auf der CPU (27.12.): GC4 braucht für dieselben deutschen Texte 235 statt 336 Tokens und für 64 Ausgabetokens 3,2 statt 6,6 s. Längere Eingaben kosten GC4 mehr (128 auf 512 Tokens: +129 % gegen +16 %).
+- Beim mT5 small kostet die Ausgabeschicht mit 250.000 Wörtern je erzeugtem Token mehr als alle Decoderschichten zusammen. Gekürzt auf etwa 60.000 kann er deutlich schneller werden. Deshalb beide nach dem Kürzen mit `tempo --fest 120` messen.
 
-Deshalb erst trainieren, wenn Anthropic schriftlich zugestimmt hat. Sonst die Zieltexte mit einem Modell neu schreiben, dessen Lizenz das Training erlaubt. Anweisungen, Prüfungen und Eingaben bleiben dabei nutzbar.
+## Ablauf
+
+```
+python training.py kuerzen deutsche-telekom/mt5-small-sum-de-mit-v1 modelle/mt5-de 60000
+python training.py laengen <modell>                       # Eingaben müssen unter 1.024 Tokens bleiben
+python training.py tempo <modell> --kerne 4 --fest 120    # CPU, ungeübt, feste Ausgabelänge
+python training.py trainieren <modell> laeufe/<name> vergleich   # 10.000 Phasen, alle mit Material
+python training.py trainieren <gewinner> laeufe/voll voll        # alle 80.597 Trainingsphasen
+python training.py erzeugen laeufe/<name>/bestes test-300.jsonl texte.jsonl
+python zieltexte.py pruefen test-300.jsonl texte.jsonl
+```
+
+- Nur GPU 0 der Workstation. Das Skript setzt `CUDA_VISIBLE_DEVICES=0` und `CUDA_DEVICE_ORDER=PCI_BUS_ID`, wenn nichts gesetzt ist. GPU 1 nie.
+- Eingabe ist `phasentext: ` und dann die Zeilen, getrennt durch ` | ` (`quelle()`). Die App muss genau das erzeugen.
+- Material wird fünffach gezogen (`gewichte()`), Faktor nicht gemessen.
+- Der Vergleich nimmt alle Phasen mit Material und füllt zufällig auf 10.000 auf. Gewählt wird an der Auswahl, nicht am Test.
+- Standard: AdamW, Lernrate 5e-4, Batch 16, bf16 auf der GPU, drei Epochen im Vergleich, vier im Volllauf. Bestes Zwischenmodell nach Verlust auf 1.000 Auswahlphasen.
+- `DATEN=<ordner>` liest `train/validation/test.parquet` statt des Datensatzes.
 
 ## Daten
 
@@ -43,9 +63,8 @@ Danach: Üben mit Abrufquiz. …
 ```
 
 - Ohne Material heißt die Zeile `Material: keines`. Bei zwei Materialien muss der Text nur eines nennen.
-- Als Befehl davor eignet sich ein festes Präfix, zum Beispiel `phasentext: `. Es muss im Training und in der App gleich sein und darf bei keiner anderen Aufgabe vorkommen.
 - Länge: im Median 1.747 Zeichen, 99 % unter 2.500, höchstens 3.307. Nicht hinten abschneiden, ohne die Länge mit dem Tokenizer des Modells zu prüfen, denn die Materialzeile steht weit hinten.
-- Zeilenumbrüche: Der Tokenizer von T5 macht daraus meist Leerzeichen. Entweder ein eigenes Zeichen ergänzen oder das in Training und App gleich hinnehmen.
+- Zeilenumbrüche würde der Tokenizer von T5 zu Leerzeichen machen. Deshalb ersetzt `quelle()` sie durch ` | `.
 - Gebaut wird die Eingabe in `bausteine.mts`. Die App muss später genau dasselbe Format erzeugen.
 
 ## Material stärker gewichten
@@ -59,7 +78,7 @@ mit = train.filter(lambda z: "\nMaterial: keines" not in z["eingabe"])
 train = concatenate_datasets([train] + [mit] * 4).shuffle(seed=1)
 ```
 
-Der Faktor 5 ist ein Vorschlag, nicht gemessen. In einem Modell für mehrere Aufgaben sollten außerdem die übrigen Aufgaben nicht untergehen: Rund 80.000 Phasen können kleinere Aufgaben verdrängen. Für einen ersten Test reichen 5.000 bis 20.000 Phasen, darunter alle mit Material.
+Der Faktor 5 ist ein Vorschlag, nicht gemessen. `training.py` macht das mit `gewichte()`.
 
 ## Prüfmaße
 
