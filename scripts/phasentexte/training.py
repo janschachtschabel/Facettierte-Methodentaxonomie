@@ -5,6 +5,7 @@ Befehle (Einzelheiten in TRAINING.md):
   kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf die Tokens der Daten kürzen
   trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N] [--akku N]
   erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N]
+  pruefen    <modell> <ordner> [validation|test] [--anzahl 300] [--material 100]
   tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS] [--sperre N, 0 = aus]
 
 Daten: privater Datensatz JanSchachtschabel/phasentexte-eingaben (Konfiguration phasen)
@@ -98,6 +99,48 @@ def kuerze_tokenizer_json(daten, ids):
     for eintrag in (neu.get('post_processor') or {}).get('special_tokens', {}).values():
         eintrag['ids'] = [neu_nr[i] for i in eintrag['ids']]
     return neu
+
+
+def pruefauswahl(zeilen, n, n_material, seed=SEED):
+    """n zufällige Zeilen, dazu so viele mit Material, dass es mindestens n_material sind."""
+    rnd = random.Random(seed)
+    zeilen = list(zeilen)
+    rnd.shuffle(zeilen)
+    aus = zeilen[:n]
+    fehlen = n_material - sum(map(mit_material, aus))
+    if fehlen > 0:
+        aus += [z for z in zeilen[n:] if mit_material(z)][:fehlen]
+    return aus
+
+
+def pruefzeile(z):
+    """Form, die zieltexte.maengel erwartet; Materialtitel nur, wenn die Eingabe das Material nennt."""
+    titel = [m['titel'] for m in z.get('material') or []] if mit_material(z) else []
+    return {'id': z['id'], 'bereich': z.get('bereich'), 'eingabe': z['eingabe'], 'material': titel}
+
+
+def woerter_von(text):
+    import re
+    return re.findall(r'\w+', text.lower())
+
+
+def ngramme(text, n=8):
+    w = woerter_von(text)
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def fremde_ngramme(text, eingabe, bekannt, n=8):
+    """Wortfolgen aus Materialbeschreibungen des Trainings, die nicht in der Eingabe stehen."""
+    return len((ngramme(text, n) & bekannt) - ngramme(eingabe, n))
+
+
+def zusammenfassung(funde, mit_mat, texte, fremd):
+    import collections
+    arten = collections.Counter(f.split(' ')[0] for fs in funde for f in fs)
+    mat = [('material fehlt' not in fs) for fs, m in zip(funde, mit_mat) if m]
+    return {'n': len(funde), 'ohneMangel': sum(not fs for fs in funde) / len(funde), 'mangel': dict(arten),
+            'materialGenannt': sum(mat) / len(mat) if mat else None, 'mitMaterial': len(mat),
+            'woerterMedian': statistics.median(len(x.split()) for x in texte), 'mitFremdenWortfolgen': sum(f > 0 for f in fremd)}
 
 
 def schreibe_texte(pfad, ids, texte):
@@ -299,7 +342,39 @@ def befehl_tempo(modell, *args):
                       'woerterMedian': statistics.median(woerter)}, ensure_ascii=False))
 
 
-BEFEHLE = {'laengen': befehl_laengen, 'kuerzen': befehl_kuerzen, 'trainieren': befehl_trainieren,
+def befehl_pruefen(modell, ziel, teil='validation', *args):
+    """Texte für eine feste Auswahl erzeugen und ohne Sprachmodell prüfen. Wählen nur an validation,
+    test erst für das fertige Modell."""
+    import torch
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+    from zieltexte import maengel
+    n, n_mat = option(args, '--anzahl', 300, int), option(args, '--material', 100, int)
+    tok = AutoTokenizer.from_pretrained(modell)
+    m = AutoModelForSeq2SeqLM.from_pretrained(modell).to('cuda' if torch.cuda.is_available() else 'cpu').eval()
+    zeilen = pruefauswahl(fuers_training(lade_teil(teil)), n, n_mat)
+    bekannt = set()
+    for z in lade_teil('train'):
+        for mat in z.get('material') or []:
+            bekannt |= ngramme(mat.get('beschreibung') or '')
+    texte = erzeuge(m, tok, [z['eingabe'] for z in zeilen], option(args, '--strahlen', 1, int))
+    phasen = [pruefzeile(z) for z in zeilen]
+    funde = [maengel(x, p) for x, p in zip(texte, phasen)]
+    fremd = [fremde_ngramme(x, z['eingabe'], bekannt) for x, z in zip(texte, zeilen)]
+    os.makedirs(ziel, exist_ok=True)
+    schreibe_texte(os.path.join(ziel, 'texte.jsonl'), [z['id'] for z in zeilen], texte)
+    with open(os.path.join(ziel, 'phasen.jsonl'), 'w', encoding='utf8') as f:
+        for p, z in zip(phasen, zeilen):
+            f.write(json.dumps(dict(p, zieltext=z['zieltext']), ensure_ascii=False) + '\n')
+    with open(os.path.join(ziel, 'funde.jsonl'), 'w', encoding='utf8') as f:
+        for z, fs, fr in zip(zeilen, funde, fremd):
+            f.write(json.dumps({'id': z['id'], 'funde': fs, 'fremd': fr}, ensure_ascii=False) + '\n')
+    ergebnis = dict(zusammenfassung(funde, [bool(p['material']) for p in phasen], texte, fremd), modell=modell, teil=teil)
+    with open(os.path.join(ziel, 'ergebnis.json'), 'w', encoding='utf8') as f:
+        json.dump(ergebnis, f, ensure_ascii=False, indent=1)
+    print(json.dumps(ergebnis, ensure_ascii=False))
+
+
+BEFEHLE = {'pruefen': befehl_pruefen, 'laengen': befehl_laengen, 'kuerzen': befehl_kuerzen, 'trainieren': befehl_trainieren,
            'erzeugen': befehl_erzeugen, 'tempo': befehl_tempo}
 
 if __name__ == '__main__':

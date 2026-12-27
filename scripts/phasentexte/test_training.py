@@ -80,6 +80,35 @@ class Kuerzen(unittest.TestCase):
         self.assertEqual(len(daten['model']['vocab']), 6)
 
 
+class Pruefung(unittest.TestCase):
+    def test_auswahl_mit_mindestzahl_an_material(self):
+        zeilen = [zeile(i, material=i < 30) for i in range(200)]
+        aus = t.pruefauswahl(zeilen, n=20, n_material=25, seed=1)
+        self.assertGreaterEqual(sum(t.mit_material(z) for z in aus), 25)
+        self.assertEqual(len({z['id'] for z in aus}), len(aus))
+        self.assertEqual(aus, t.pruefauswahl(zeilen, n=20, n_material=25, seed=1))
+
+    def test_pruefzeile_nimmt_titel_nur_wenn_die_eingabe_material_nennt(self):
+        z = dict(zeile(1, material=True), bereich='Sek I', material=[{'titel': 'Das Klima', 'beschreibung': 'x'}])
+        self.assertEqual(t.pruefzeile(z), {'id': 'u-1-1', 'bereich': 'Sek I', 'eingabe': z['eingabe'], 'material': ['Das Klima']})
+        ohne = dict(zeile(2), bereich='Sek I', material=[{'titel': 'Das Klima', 'beschreibung': 'x'}])
+        self.assertEqual(t.pruefzeile(ohne)['material'], [])
+
+    def test_fremde_wortfolgen_aus_materialbeschreibungen(self):
+        bekannt = t.ngramme('eins zwei drei vier fünf sechs sieben acht neun', 8)
+        self.assertEqual(t.fremde_ngramme('Am Ende eins zwei drei vier fünf sechs sieben acht.', 'Thema: x', bekannt), 1)
+        self.assertEqual(t.fremde_ngramme('eins zwei drei vier fünf sechs sieben acht', 'eins zwei drei vier fünf sechs sieben acht', bekannt), 0)
+
+    def test_zusammenfassung(self):
+        funde = [[], ['laenge 30', 'zahl 5'], ['material fehlt'], []]
+        z = t.zusammenfassung(funde, [False, False, True, True], ['a b', 'c', 'd e f', 'g'], [0, 0, 1, 0])
+        self.assertEqual(z['ohneMangel'], 0.5)
+        self.assertEqual(z['mangel'], {'laenge': 1, 'zahl': 1, 'material': 1})
+        self.assertEqual(z['materialGenannt'], 0.5)
+        self.assertEqual(z['woerterMedian'], 1.5)
+        self.assertEqual(z['mitFremdenWortfolgen'], 1)
+
+
 @unittest.skipUnless(torch, 'torch und transformers fehlen')
 class KuerzeModell(unittest.TestCase):
     def modell(self, getrennt):
