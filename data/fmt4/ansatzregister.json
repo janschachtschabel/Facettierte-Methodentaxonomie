@@ -26,7 +26,8 @@
         "freiwillige Beteiligung der Kinder",
         "vorbereitete Spielumgebung",
         "Fachkraft beobachtet, begleitet und erweitert"
-      ]
+      ],
+      "quelle": "Skene et al. 2022 (doi:10.1111/cdev.13730; Zusammenfassung gelesen, Meta-Analyse über 17 Studien mit Kindern von 1 bis 8 Jahren: begleitetes Spiel war direkter Anleitung bei frühen Mathematik- und Formkenntnissen überlegen, sonst meist kein Unterschied). Gilt für Spiel mit Lernziel der Fachkraft, nicht für freies Spiel. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.situationsorientiert",
@@ -46,7 +47,8 @@
         "Thema aus der Lebenswelt der Kinder",
         "Initiative und Mitbestimmung der Kinder",
         "Vorhaben statt Lehrgang"
-      ]
+      ],
+      "quelle": "Zimmer 2002 (https://www.pedocs.de/volltexte/2015/10701/pdf/Diskurs_2002_2_Zimmer_Rad_erfinden.pdf); Heller 2013 (https://www.kita-fachtexte.de/fileadmin/Redaktion/Publikationen/KiTaFT_heller_2013.pdf; konzeptionelle Grundsätze). Eine Wirkungsstudie war nicht prüfbar. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.selbstbildungsorientiert",
@@ -69,7 +71,8 @@
         "Kreislauf Beobachten, Deuten, Antworten",
         "Interessen des Kindes als Ausgangspunkt",
         "Dokumentation der Lernwege"
-      ]
+      ],
+      "quelle": "Schäfer 2001 (https://www.bafep-ktn.at/wp-content/uploads/2017/03/Prozesse_Fruehkindlicher_Bildung.pdf; Typoskript, Grundlagentext: frühkindliche Bildung als Selbst-Bildung). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.sinnlich-aesthetisch",
@@ -92,7 +95,8 @@
         "Wahrnehmen als eigener Schritt",
         "eigene Gestaltung statt Nachmachen",
         "Austausch über die Werke"
-      ]
+      ],
+      "quelle": "Brinkmann & Willatt Herrera 2019 (https://www.pedocs.de/volltexte/2022/24151/pdf/ZfPaed_2019_6_Brinkmann_WillattHerrera_Aesthetische_Bildung.pdf; Zeitschrift für Pädagogik 65(6), Grundlagentext). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.bewegt",
@@ -111,7 +115,8 @@
         "Bewegungsanteile in Erarbeitung und Übung",
         "Wechsel von Sitzen und Bewegen",
         "Lernen an Stationen oder im Raum"
-      ]
+      ],
+      "quelle": "Norris et al. 2020 (doi:10.1136/bjsports-2018-100502; Zusammenfassung gelesen, Meta-Analyse über 37 Studien: Bewegung als Teil der Fachaufgabe verbessert Lernergebnisse in der Stunde, d = 0,81, und insgesamt, d = 0,36). Reine Bewegungspausen sind damit nicht belegt. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.anschaulich",
@@ -131,7 +136,8 @@
         "Reihenfolge Phänomen, dann Begriff",
         "Wechsel der Darstellungsformen",
         "Gegenstand, Modell oder Bild vor dem Fachwort"
-      ]
+      ],
+      "quelle": "McNeil & Fyfe 2012 (doi:10.1016/j.learninstruc.2012.05.001; Zusammenfassung gelesen, 80 Studierende: der schrittweise Übergang vom Bild zum Symbol führte zum besten Transfer); Ebner et al. 2025 (doi:10.1177/09388982241292299; Zusammenfassung gelesen, Meta-Analyse über 30 Einzelfallstudien in Mathematik: Material, dann Bild, dann Symbol wirkt). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.handlungsorientiert-werkstueck",
@@ -148,10 +154,11 @@
       ],
       "beschreibung": "Lernende planen, bauen und prüfen ein eigenes Werkstück. Das Produkt steuert den Lernweg; Fehler beim Bauen werden zum Anlass für die nächste Verbesserung.",
       "kennzeichen": [
-        "greifbares Produkt als Ziel",
+        "vereinbartes, greifbares Produkt als Ziel",
         "Planen, Herstellen, Prüfen, Verbessern",
         "Werkzeug- und Materialerfahrung"
-      ]
+      ],
+      "quelle": "Rohen 2019 (https://www.pedocs.de/volltexte/2023/26479/pdf/Rohen_2019_Handlungsorientiertes_Lernen_in.pdf; Seite gelesen, zitiert die Definition von Meyer: vereinbarte Handlungsprodukte steuern den Unterricht). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.entdeckend",
@@ -170,7 +177,8 @@
         "Erkunden vor dem Erklären",
         "Vermutungen äußern und prüfen",
         "Rückmeldung und gestufte Hilfen"
-      ]
+      ],
+      "quelle": "Alfieri et al. 2011 (doi:10.1037/a0021017; Zusammenfassung gelesen, zwei Meta-Analysen über 164 Studien: Entdecken ohne Hilfe ist direkter Anleitung unterlegen, d = −0,38; Entdecken mit Rückmeldung, Beispielen und Hilfen ist anderen Formen überlegen, d = 0,30). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.forschend",
@@ -184,12 +192,13 @@
       "methoden": [
         "experiment"
       ],
-      "beschreibung": "Lernende gehen einer Frage nach wie Forschende: Sie vermuten, planen eine Untersuchung, erheben Daten, werten aus und berichten.",
+      "beschreibung": "Lernende gehen einer Frage nach wie Forschende: Sie vermuten, planen eine Untersuchung, erheben Daten, werten aus und berichten. Die Lehrkraft leitet das Untersuchen an.",
       "kennzeichen": [
         "eigene oder gemeinsame Fragestellung",
         "Untersuchung planen und durchführen",
         "Ergebnis begründen und darstellen"
-      ]
+      ],
+      "quelle": "Lazonder & Harmsen 2016 (doi:10.3102/0034654315627366; Zusammenfassung gelesen, Meta-Analyse über 72 Studien: Anleitung verbessert den Lernerfolg, d = 0,50). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.projektorientiert",
@@ -206,7 +215,8 @@
         "gemeinsames Vorhaben mit Ergebnis",
         "Lernende planen mit",
         "Präsentation und Rückschau am Ende"
-      ]
+      ],
+      "quelle": "Ferrero, Vadillo & León 2021 (doi:10.1371/journal.pone.0249627; Zusammenfassung gelesen, Übersicht über elf Arbeiten in Kindergarten und Grundschule: Ergebnisse uneindeutig, deutliche methodische Mängel). Für ältere Lernende gibt es eine Meta-Analyse (Chen & Yang 2019, doi:10.1016/j.edurev.2018.11.001), deren Zusammenfassung nicht lesbar war. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.problemorientiert",
@@ -224,7 +234,8 @@
         "Problem vor der Instruktion",
         "Lernfragen aus dem Problem ableiten",
         "Rückbezug auf das Ausgangsproblem"
-      ]
+      ],
+      "quelle": "Dochy et al. 2003 (doi:10.1016/s0959-4752(02)00025-7; Zusammenfassung gelesen, Meta-Analyse über 43 Artikel: deutlich positiv für Fertigkeiten, beim Wissen eher ein leichter Nachteil). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.fallbasiert",
@@ -245,7 +256,8 @@
         "realer oder realistischer Fall",
         "Entscheidung oder Diagnose als Ziel",
         "Abwägen und Begründen"
-      ]
+      ],
+      "quelle": "Varma et al. 2025 (doi:10.4103/jehp.jehp_510_24; Zusammenfassung gelesen, Übersicht über 22 Studien in Gesundheitsberufen: besseres kritisches Denken als nach Vorlesungen; die Angaben zum Wissenszuwachs widersprechen sich in der Quelle). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.exemplarisch",
@@ -263,7 +275,8 @@
         "Auswahl weniger, tragender Beispiele",
         "Tiefe vor Vollständigkeit",
         "Übertragung auf weitere Fälle"
-      ]
+      ],
+      "quelle": "Köhnlein 1973 (https://www.pedocs.de/volltexte/2017/14546/pdf/Koehnlein_1973_Die_Paedagogik_Martin_Wagenscheins.pdf; Dissertation zu Wagenschein: weniger Stoff, dafür entscheidende Begriffe, Methoden und Strukturen). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.genetisch",
@@ -284,7 +297,8 @@
         "Ausgangsfrage aus der Entstehung des Wissens",
         "Erkenntnis im Gespräch entwickeln",
         "Begriff am Ende, nicht am Anfang"
-      ]
+      ],
+      "quelle": "Köhnlein 1973 (https://www.pedocs.de/volltexte/2017/14546/pdf/Koehnlein_1973_Die_Paedagogik_Martin_Wagenscheins.pdf; Dissertation zu Wagenschein, der genetisches, sokratisches und exemplarisches Lehren verbindet). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.induktiv",
@@ -300,7 +314,8 @@
         "Beispiele oder Problem zuerst",
         "Regel selbst ableiten",
         "Instruktion nach dem Problemlösen"
-      ]
+      ],
+      "quelle": "Sinha & Kapur 2021 (doi:10.3102/00346543211019105; Zusammenfassung gelesen, Meta-Analyse über 53 Studien: erst Problem, dann Erklärung, g = 0,36; in den Klassen 2 bis 5 war die umgekehrte Reihenfolge besser). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.deduktiv",
@@ -320,7 +335,8 @@
         "Erklärung zuerst",
         "Anwenden an Beispielen",
         "angeleitetes, dann selbstständiges Üben"
-      ]
+      ],
+      "quelle": "Alfieri et al. 2011 (doi:10.1037/a0021017; Zusammenfassung gelesen, Meta-Analyse: ausdrückliche Anleitung ist Entdecken ohne Hilfe überlegen, d = −0,38 für das Entdecken); Sinha & Kapur 2021 (doi:10.3102/00346543211019105; Zusammenfassung gelesen: in den Klassen 2 bis 5 war Erklärung vor Problemlösen besser, sonst eher umgekehrt). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.kooperativ",
@@ -340,7 +356,8 @@
         "gegenseitige Abhängigkeit in der Gruppe",
         "individuelle Verantwortung",
         "festgelegte Rollen und Schritte"
-      ]
+      ],
+      "quelle": "Kyndt et al. 2013 (doi:10.1016/j.edurev.2013.02.002; Kurzbewertung des Clearing House Unterricht gelesen: mittlerer positiver Effekt auf die Leistung, 0,54). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.kollaborativ",
@@ -358,7 +375,8 @@
         "ein gemeinsames Produkt",
         "Aushandeln statt Aufteilen",
         "geteilte Verantwortung für das Ergebnis"
-      ]
+      ],
+      "quelle": "Godau 2018 (https://www.pedocs.de/volltexte/2020/20729/pdf/AMPF_2018_Band_39_Godau_Kollaboration_und_Kooperation.pdf; Zusammenfassung gelesen, grenzt gemeinsames Handeln von arbeitsteiliger Kooperation ab). Wirkungsstudien trennen beides meist nicht. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.peer-gestuetzt",
@@ -376,10 +394,11 @@
       "parameter": "Peer-Überarbeitung",
       "beschreibung": "Lernende unterstützen sich gegenseitig: Sie geben Rückmeldung zu Entwürfen, erklären einander oder üben zu zweit. Die Lehrkraft gibt dafür Kriterien und Abläufe vor.",
       "kennzeichen": [
-        "Rückmeldung unter Lernenden",
-        "Kriterien für das Feedback",
+        "Rückmeldung unter Lernenden nach Kriterien",
+        "gegenseitig erklären oder zu zweit üben",
         "Überarbeiten nach der Rückmeldung"
-      ]
+      ],
+      "quelle": "Double, McGrane & Hopfenbeck 2020 (doi:10.1007/s10648-019-09510-3; Zusammenfassung gelesen, Meta-Analyse zur gegenseitigen Rückmeldung: kleiner bis mittlerer positiver Effekt); Tenenbaum et al. 2020 (doi:10.1037/edu0000436; Zusammenfassung gelesen, Meta-Analyse über 71 Studien zum Lernen unter Gleichaltrigen: g = 0,40, nicht besser als Einzelarbeit mit Erwachsenen). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.lernen-durch-lehren",
@@ -400,7 +419,8 @@
         "Expertenrolle für einen Teilbereich",
         "Vorbereitung auf das Erklären",
         "Vermitteln an Mitlernende"
-      ]
+      ],
+      "quelle": "Martin 1996 (https://www.ldl.de/Material/Publikationen/flul.pdf; Grundlagentext); Kobayashi 2019 (doi:10.1111/jpr.12221; Zusammenfassung gelesen, Meta-Analyse über 28 Studien: Vorbereiten und Erklären bringen mehr als bloßes Lernen, g = 0,56; das Vorbereiten allein 0,35). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.differenziert",
@@ -418,7 +438,8 @@
         "gemeinsames Ziel, verschiedene Wege",
         "gestufte Hilfen und Materialien",
         "Anpassung je Schritt und Teilgruppe"
-      ]
+      ],
+      "quelle": "Smale-Jacobse et al. 2019 (doi:10.3389/fpsyg.2019.02366; Zusammenfassung gelesen, Übersicht über zwölf Studien der Sekundarstufe: meist kleine bis mittlere positive Effekte, große Forschungslücken). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.individualisiert",
@@ -439,7 +460,8 @@
         "Lernstand als Ausgangspunkt",
         "eigener Plan und eigenes Tempo",
         "regelmäßige Rückmeldung zum Fortschritt"
-      ]
+      ],
+      "quelle": "Pane et al. 2017 (https://eric.ed.gov/?id=ED605445; Zusammenfassung gelesen, Vergleich mit ähnlichen Lernenden: etwa 3 Prozentränge mehr in Mathematik, im Lesen kein gesicherter Unterschied). Untersucht wurden ganze Schulprogramme in den USA. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.inklusiv",
@@ -455,7 +477,8 @@
         "gemeinsamer Lerngegenstand",
         "mehrere Zugangsebenen",
         "Barrieren abbauen statt Lernende aussondern"
-      ]
+      ],
+      "quelle": "Feuser 2018 (https://www.pedocs.de/volltexte/2019/17007/pdf/Feuser_2018_Entwicklungslogische_Didaktik.pdf; Grundlagentext: Kooperation am Gemeinsamen Gegenstand und innere Differenzierung); Dalgaard et al. 2022 (doi:10.1002/cl2.1291; Zusammenfassung gelesen, Meta-Analyse über 15 Studien: Inklusion verändert Leistung und soziale Anpassung im Mittel weder deutlich zum Guten noch zum Schlechten). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.sprachsensibel",
@@ -471,7 +494,8 @@
         "Sprachgerüst vor dem Sprechen oder Schreiben",
         "Fachwortschatz sichtbar machen",
         "Wechsel zwischen Alltags- und Fachsprache"
-      ]
+      ],
+      "quelle": "Leisen (https://www.josefleisen.de/downloads/sprachbildung/55%20Fachliches%20und%20sprachliches%20Lernen%20i-%20IDE%202013.pdf; Grundlagentext); Höfler et al. 2024 (doi:10.1007/s11618-023-01214-3; Zusammenfassung gelesen, Übersicht über 53 Studien: 38 zeigen in Teilbereichen bessere, mindestens aber vergleichbare Ergebnisse). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.mehrsprachig",
@@ -489,7 +513,8 @@
         "Herkunftssprachen sind erlaubt und erwünscht",
         "Sprachvergleich als Lernanlass",
         "mehrsprachige Materialien"
-      ]
+      ],
+      "quelle": "Wang & Zhang 2026 (doi:10.1017/s0261444826101335; Zusammenfassung gelesen, Meta-Analyse über 40 Studien: großer positiver Effekt auf das Lernen der Zweitsprache, g = 1,01, am größten bei Erwachsenen und beim Sprechen; stark verschieden). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.interkulturell",
@@ -507,7 +532,8 @@
         "Begegnung und Perspektivwechsel",
         "Reflexion eigener Selbstverständlichkeiten",
         "Umgang mit Vielfalt und Konflikt"
-      ]
+      ],
+      "quelle": "Kultusministerkonferenz 2025, Diversitätsbewusste und interkulturelle Bildung und Erziehung in der Schule (https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2025/2025_09_18-Interkulturelle-Bildung.pdf); Beelmann & Heinemann 2014 (doi:10.1016/j.appdev.2013.11.002; Zusammenfassung gelesen, Meta-Analyse über 81 Arbeiten: Trainings gegen Vorurteile wirken klein bis mittel, d = 0,30; Langzeitbefunde fehlen). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.global-bne",
@@ -525,7 +551,8 @@
         "Erkennen, Bewerten, Handeln",
         "ökologische, soziale und wirtschaftliche Sicht",
         "Bezug zum eigenen Umfeld"
-      ]
+      ],
+      "quelle": "Orientierungsrahmen für den Lernbereich Globale Entwicklung, Kurzfassung 2017 (https://www.globaleslernen.de/sites/default/files/files/pages/01_or-ge_kurzfassung_bf.pdf); Olsson, Gericke & Boeve-de Pauw 2022 (doi:10.1080/13504622.2022.2033170; Zusammenfassung gelesen, 760 Lernende der Sekundarstufe II in Schweden: Handlungskompetenz lässt sich fördern, braucht aber Zeit). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.demokratisch",
@@ -542,12 +569,13 @@
         "parlamentssimulation"
       ],
       "parameter": "Planspiel oder Urteilsbildung",
-      "beschreibung": "Lernende erleben und üben demokratisches Handeln: Sie bilden sich ein Urteil, vertreten Positionen, verhandeln und entscheiden gemeinsam.",
+      "beschreibung": "Lernende erleben und üben demokratisches Handeln: Sie bilden sich ein Urteil, vertreten Positionen, verhandeln und entscheiden gemeinsam. Strittiges bleibt im Unterricht strittig, niemand wird zu einer Meinung gedrängt.",
       "kennzeichen": [
         "Urteilsbildung zu einer strittigen Frage",
         "Mitbestimmung und Aushandeln",
         "Simulation politischer Abläufe"
-      ]
+      ],
+      "quelle": "Beutelsbacher Konsens (https://www.bpb.de/die-bpb/ueber-uns/auftrag/51310/beutelsbacher-konsens/); Donbavand & Hoskins 2021 (doi:10.3390/socsci10050151; Zusammenfassung gelesen, Übersicht über 25 kontrollierte Studien: beteiligende Formen und ein Vorgehen der ganzen Schule helfen, Wissen allein verändert Verhalten kaum). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.sozial",
@@ -570,7 +598,8 @@
         "sozial-emotionales Lernziel",
         "Üben in Rollen und Situationen",
         "Rückmeldung und Reflexion des Verhaltens"
-      ]
+      ],
+      "quelle": "Durlak et al. 2011 (doi:10.1111/j.1467-8624.2010.01564.x; Zusammenfassung gelesen, Meta-Analyse über 213 Schulprogramme: bessere soziale und emotionale Fähigkeiten, besseres Verhalten und bessere Leistung). Belegt sind geplante Programme, nicht einzelne Stunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.reflexiv",
@@ -606,7 +635,8 @@
         "mehrere Fachbereiche an einem Thema",
         "parallele Arbeitsstränge",
         "Zusammenführung am Ende"
-      ]
+      ],
+      "quelle": "Becker & Park 2011 (https://jstem.org/jstem/index.php/JSTEM/article/download/1509/1394; Zusammenfassung gelesen, vorläufige Meta-Analyse über 28 Studien in Mathematik, Naturwissenschaften und Technik: überwiegend positive, aber sehr verschiedene Effekte, sieben von 33 negativ). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.interdisziplinaer",
@@ -622,7 +652,8 @@
         "gemeinsame Leitfrage",
         "Methoden mehrerer Fächer verbinden",
         "integriertes Ergebnis"
-      ]
+      ],
+      "quelle": "Becker & Park 2011 (https://jstem.org/jstem/index.php/JSTEM/article/download/1509/1394; Zusammenfassung gelesen, vorläufige Meta-Analyse über 28 Studien; sie trennt nicht zwischen fächerübergreifend und interdisziplinär). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.dual",
@@ -640,7 +671,8 @@
         "zwei Lernorte im Wechsel",
         "Erfahrung aus dem Betrieb als Ausgangspunkt",
         "Rückführung in die Praxis"
-      ]
+      ],
+      "quelle": "Bundesinstitut für Berufsbildung, Lernortkooperation in der dualen Ausbildung (https://www.bibb.de/de/137890.php; Seite gelesen). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.arbeitsprozessorientiert",
@@ -652,12 +684,13 @@
         "sequence.vocational_complete_action"
       ],
       "methoden": [],
-      "beschreibung": "Lernaufgaben folgen realen Arbeitsprozessen des Berufs: informieren, planen, entscheiden, ausführen, kontrollieren, bewerten.",
+      "beschreibung": "Ausgangspunkt sind reale Arbeits- und Geschäftsprozesse des Berufs. Lernende bearbeiten daraus Aufträge und durchlaufen die vollständige Handlung: informieren, planen, entscheiden, ausführen, kontrollieren, bewerten.",
       "kennzeichen": [
+        "Auftrag aus einem realen Arbeitsprozess",
         "vollständige Handlung",
-        "berufliche Arbeitsaufträge",
         "Selbstkontrolle und Bewertung"
-      ]
+      ],
+      "quelle": "Methodenpool Universität zu Köln, Auftragsmethode (http://methodenpool.uni-koeln.de/download/auftragsmethode.pdf; Seite gelesen); BIBB, Didaktische Prinzipien (https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/practice_examples/sonstiges/AG_FkVt_Kap2_didakt-Prinzipien.pdf; Modell der vollständigen Handlung). Eine Wirkungsstudie wurde nicht gefunden. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.berufsorientiert",
@@ -694,7 +727,8 @@
         "Vormachen und Nachmachen",
         "schrittweise Übergabe der Verantwortung",
         "echte Arbeitsaufgaben"
-      ]
+      ],
+      "quelle": "Michaelson et al. 2026 (https://cteresearchnetwork.org/sites/default/files/2026-06/CTERN2.0-WBL-EvSynFnlRpt-508.pdf; Kurzfassung gelesen, Meta-Analyse über 21 Studien: kleine positive Effekte in Schule, 0,06, und Studium, 0,23; unter den einzelnen Programmformen gesichert nur für Praktika); Lyons et al. 2017 (doi:10.1007/s10459-016-9707-4; Zusammenfassung gelesen, Übersicht zur kognitiven Meisterlehre in Gesundheitsberufen, keine Effektstärken). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.simulationsbasiert",
@@ -714,7 +748,8 @@
         "realitätsnahe, geschützte Situation",
         "Handeln mit Folgen im Modell",
         "Auswertung nach dem Durchlauf"
-      ]
+      ],
+      "quelle": "Chernikova et al. 2020 (doi:10.3102/0034654320933544; Zusammenfassung gelesen, Meta-Analyse über 145 Studien in der Hochschule: großer positiver Effekt, g = 0,85; Auswertungsphasen helfen eher Geübten, Beispiele eher Anfängern). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.service-learning",
@@ -734,7 +769,8 @@
         "Einsatz für einen realen Bedarf",
         "Verknüpfung mit fachlichem Lernen",
         "Reflexion des Engagements"
-      ]
+      ],
+      "quelle": "Celio, Durlak & Dymnicki 2011 (doi:10.1177/105382591103400205; Zusammenfassung gelesen, Meta-Analyse über 62 Studien: kleine bis mittlere Zuwächse bei Einstellungen, Engagement, sozialen Fähigkeiten und Leistung; besser mit Lehrplanbezug, Mitsprache und Reflexion). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.selbstgesteuert",
@@ -753,7 +789,8 @@
         "eigene Lernziele",
         "eigene Wahl der Wege und Mittel",
         "Selbstkontrolle des Fortschritts"
-      ]
+      ],
+      "quelle": "Weinert 1982 (Unterrichtswissenschaft 10, S. 99–110; Definition nach der Wiedergabe in https://www.pedocs.de/volltexte/2017/13717/pdf/BZL_2009_2_163_174.pdf); Dignath & Büttner 2008 (doi:10.1007/s11409-008-9029-x; Zusammenfassung gelesen, Meta-Analyse über 84 Trainings: Selbststeuerung lässt sich ab der Grundschule fördern, mittlerer Effekt 0,69). Belegt ist das Training, nicht der freie Lernweg. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.selbstorganisiert",
@@ -773,7 +810,8 @@
         "kurze Arbeitszyklen",
         "Team plant und verteilt Aufgaben",
         "regelmäßige Rückschau"
-      ]
+      ],
+      "quelle": "López-Alcarria, Olivares-Vicente & Poza-Vilches 2019 (doi:10.3390/su11102915; Zusammenfassung gelesen, Übersicht über elf Studien zu agilem Lernen); Voštinár 2024 (doi:10.7717/peerj-cs.1822; Zusammenfassung gelesen, 251 Lernende im Informatikunterricht: Ältere bevorzugten eduScrum, Jüngere den Frontalunterricht). Lernleistung ist kaum geprüft. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.transformativ",
@@ -793,7 +831,8 @@
         "Irritation eigener Annahmen",
         "kritische Reflexion im Austausch",
         "Handlungsplan als Ergebnis"
-      ]
+      ],
+      "quelle": "Rojo et al. 2023 (doi:10.1016/j.teln.2022.09.013; Zusammenfassung gelesen, Übersicht über zwölf Studien in Gesundheitsberufen zur Theorie von Mezirow: neun berichten veränderte Sichtweisen, einheitliche Messverfahren fehlen). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.biografieorientiert",
@@ -811,7 +850,8 @@
         "eigene Erfahrungen als Material",
         "Verknüpfung mit neuen Inhalten",
         "Schutz persönlicher Daten"
-      ]
+      ],
+      "quelle": "Egger 2009 (https://www.pedocs.de/volltexte/2013/7660/pdf/Erwachsenenbildung_7_8_2009_Egger_Die_eigene_Geschichte.pdf; Grundlagentext); Pinquart & Forstmeier 2012 (doi:10.1080/13607863.2011.651434; Zusammenfassung gelesen, Meta-Analyse über 128 Studien: Erinnerungsarbeit verbessert vor allem das Wohlbefinden; Lernen im Unterricht wurde nicht geprüft). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.erfahrungsorientiert",
@@ -831,7 +871,8 @@
         "konkrete Erfahrung als Anfang",
         "Reflexion und Verallgemeinerung",
         "Erprobung in neuen Situationen"
-      ]
+      ],
+      "quelle": "Ternes 2019 (https://www.pedocs.de/volltexte/2020/18531/pdf/Ternes_2019_Videoanalyse_Feedbacktool_des_Erfahrungslernens.pdf; Seite gelesen, beschreibt den Lernzyklus nach Kolb 1984). Eine Wirkungsstudie wurde nicht geprüft. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.situiert",
@@ -849,7 +890,8 @@
         "authentischer Anwendungszusammenhang",
         "mehrere Kontexte und Perspektiven",
         "Austausch in einer Gemeinschaft"
-      ]
+      ],
+      "quelle": "Fölling-Albers, Hartinger & Mörtl-Hafizović 2004 (https://www.pedocs.de/volltexte/2011/4837/pdf/ZfPaed_2004_5_FoellingAlbers_Hartinger_MoertlHafizovic_Situiertes_Lernen_Lehrerbildung_D_A.pdf; Seite gelesen: situiert Lernende im Lehramt konnten besser diagnostizieren und fördern als eine Textgruppe, beim Faktenwissen gleichauf). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.digital",
@@ -860,12 +902,13 @@
       "muster": [],
       "methoden": [],
       "parameter": "delivery.place = distanz",
-      "beschreibung": "Lernen findet ganz oder überwiegend in digitalen Räumen statt. Der Ablauf bleibt derselbe, Kommunikation und Material laufen über digitale Werkzeuge.",
+      "beschreibung": "Lernen findet ganz oder überwiegend in digitalen Räumen statt. Kommunikation und Material laufen über digitale Werkzeuge.",
       "kennzeichen": [
         "Lernen auf Distanz",
         "digitale Werkzeuge für Austausch und Material",
         "zeitgleiche und zeitversetzte Phasen"
-      ]
+      ],
+      "quelle": "Means et al. 2009 (https://files.eric.ed.gov/fulltext/ED505824.pdf; Zusammenfassung gelesen, Meta-Analyse, vor allem Hochschule und Weiterbildung: reines Onlinelernen lag leicht vor Präsenz, +0,14). Vorteile gehen oft auf mehr Lernzeit und Material zurück, nicht auf das Medium. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.hybrid-blended",
@@ -885,7 +928,8 @@
         "Vorphase, Präsenz, Nachphase",
         "klare Aufgaben je Phase",
         "Präsenzzeit für Austausch und Anwendung"
-      ]
+      ],
+      "quelle": "Means et al. 2009 (https://files.eric.ed.gov/fulltext/ED505824.pdf; Zusammenfassung gelesen, Meta-Analyse, vor allem Hochschule und Weiterbildung: verzahntes Lernen lag vor reiner Präsenz, +0,35). Die Gruppen hatten oft mehr Lernzeit und Material. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.mobil",
@@ -903,7 +947,8 @@
         "kurze Lerneinheiten",
         "Lernen unabhängig vom Ort",
         "Gerät als Werkzeug vor Ort"
-      ]
+      ],
+      "quelle": "Sung, Chang & Liu 2016 (doi:10.1016/j.compedu.2015.11.008; Zusammenfassung gelesen, Meta-Analyse über 110 Studien: mittlerer positiver Effekt, 0,52). Dazu zählen auch Laptops; kurze Einheiten und Lernen vor Ort sind nicht eigens geprüft. Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.gamebasiert-escape-room",
@@ -925,7 +970,8 @@
         "Spielgeschichte und Mission",
         "Rätsel und Aufgaben als Spielzüge",
         "Auswertung nach dem Spiel"
-      ]
+      ],
+      "quelle": "Sailer & Homner 2020 (doi:10.1007/s10648-019-09498-w; Zusammenfassung gelesen, Meta-Analyse zu Spielelementen: kleine positive Effekte auf Lernen, g = 0,49, Motivation und Verhalten); López-Pernas 2023 (doi:10.1109/tlt.2023.3328913; Zusammenfassung gelesen, Meta-Analyse zu Escape Rooms: große Zuwächse vorher zu nachher, gegenüber anderen Lernformen nicht gesichert besser). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.ki-gestuetzt",
@@ -946,7 +992,8 @@
         "KI als Werkzeug, nicht als Ersatz",
         "Ergebnisse prüfen und hinterfragen",
         "Regeln für Nutzung und Kennzeichnung"
-      ]
+      ],
+      "quelle": "Bastani et al. 2025 (doi:10.1073/pnas.2422633122; Zusammenfassung gelesen, Feldversuch mit fast 1.000 Lernenden in Mathematik: Mit freiem Chatbot lösten sie mehr Übungsaufgaben, schnitten ohne ihn aber 17 % schlechter ab; ein Tutor mit Schutzregeln vermied das weitgehend). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.adaptiv",
@@ -966,7 +1013,8 @@
         "Lernpfad vom System gesteuert",
         "laufende Diagnose des Lernstands",
         "Weiter erst nach Erreichen des Ziels"
-      ]
+      ],
+      "quelle": "Ma et al. 2014 (doi:10.1037/a0037123; Zusammenfassung gelesen, Meta-Analyse zu tutoriellen Lernprogrammen: besser als Unterricht in der Großgruppe, g = 0,42; kein Unterschied zu Einzelförderung durch Menschen). Beleg geprüft am 27.12.2026, Fachprüfung offen."
     },
     {
       "id": "approach.direkte-instruktion",

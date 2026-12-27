@@ -162,6 +162,14 @@
       "befund": "Evaluationsbefunde zu Jugend debattiert zeigen Zuwächse bei Argumentationsfähigkeit und politischem Interesse",
       "quelle": "Hertie-Stiftung / Jugend debattiert Evaluationen",
       "geltung": "Sekundarstufe I/II, Deutschland"
+    },
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Debatten im Sprachunterricht verbesserten mehrere Seiten des mündlichen und schriftlichen Argumentierens gegenüber Unterricht ohne Debatten.",
+      "quelle": "el Majidi, Janssen & de Graaff 2021",
+      "geltung": "Acht Klassen an drei weiterführenden Schulen, Niederlande",
+      "umstritten": "Wenige Klassen; das genaue Format von Jugend debattiert wurde nicht geprüft"
     }
   ],
   "quellen": [
@@ -180,6 +188,16 @@
     {
       "titel": "Scholz 2020 – Methoden-Kiste (bpb, 9. Auflage)",
       "url": "https://www.bpb.de/system/files/dokument_pdf/methoden-kiste_aufl9_online.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "el Majidi, Janssen & de Graaff 2021 – Debatten und Argumentieren im Sprachunterricht",
+      "url": "https://doi.org/10.1016/j.system.2021.102576",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Jugend debattiert Hamburg – Ablauf und Bewertung der Debatte",
+      "url": "https://www.jugend-debattiert-hamburg.de/die-debatte/",
       "quelltyp": "institution"
     }
   ],

@@ -165,8 +165,9 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Fachdidaktisch etabliertes Dreischritt-Verfahren zur Förderung von Bild- und Urteilskompetenz",
-      "quelle": "Politik- und Geschichtsdidaktik (Sander; Pandel)",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Die Auswertung trennt Beschreiben und Deuten. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Bundeszentrale für politische Bildung",
       "geltung": "Sekundarstufe I & II, Gesellschaftswissenschaften und Deutsch"
     }
   ],
@@ -176,6 +177,11 @@
       "url": "https://de.wikipedia.org/wiki/Karikatur",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb) – Karikatur interpretieren",
+      "url": "https://www.bpb.de/lernen/formate/methoden/46832/karikatur-interpretieren",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

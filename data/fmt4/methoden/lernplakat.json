@@ -614,11 +614,12 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Alltagsmethode in allen Schulformen; Wirksamkeit hängt an fachlicher Verdichtung und klaren Kriterien",
-      "quelle": "Mattes 2011",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Das Lernplakat wird als großes, gut lesbares Merkblatt beschrieben. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Methodenkartei Universität Oldenburg; Mattes 2002",
       "geltung": "Primar bis Hochschule, DACH",
       "fmt3": {
-        "richtung_vorschlag": "für",
+        "richtung_vorschlag": "unklar",
         "review": "unreviewed"
       }
     }
@@ -629,6 +630,11 @@
       "url": "https://de.wikipedia.org/wiki/Plakat",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Methodenkartei Universität Oldenburg – Lernplakat",
+      "url": "https://www.methodenkartei.uni-oldenburg.de/methode/lernplakat/",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

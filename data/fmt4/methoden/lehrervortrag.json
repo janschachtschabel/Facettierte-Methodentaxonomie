@@ -454,6 +454,11 @@
       "url": "https://de.wikipedia.org/wiki/Frontalunterricht",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb) – Lehrervortrag",
+      "url": "https://www.bpb.de/lernen/methoden/46956/lehrervortrag/",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

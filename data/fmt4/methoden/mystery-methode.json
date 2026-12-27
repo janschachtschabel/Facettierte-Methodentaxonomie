@@ -709,10 +709,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung",
+      "evidenzBezug": "methode",
+      "befund": "Wer mehrmals mit Mysterys arbeitete und die Erklärung als Concept Map festhielt, dachte stärker in Zusammenhängen. Viele Erklärungen blieben trotzdem einfache Ketten.",
+      "quelle": "Karkdijk 2021",
+      "geltung": "Geografie in der Sekundarstufe, Niederlande",
+      "umstritten": "Mystery und Concept Map wurden zusammen eingesetzt; der Anteil des Mysterys allein ist offen",
       "fmt3": {
         "richtung_vorschlag": "für",
         "review": "unreviewed"
@@ -725,6 +726,16 @@
       "url": "https://de.wikipedia.org/wiki/Mystery-Methode",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Karkdijk 2021 – Dissertation zu Mysterys im Geografieunterricht (Vrije Universiteit Amsterdam)",
+      "url": "https://research.vu.nl/en/publications/mysteries-to-support-geographical-relational-thinking-in-secondar/",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Pädagogische Hochschule Ludwigsburg – Mystery-Methode",
+      "url": "https://www.ph-ludwigsburg.de/fakultaet-1/institut-fuer-sozialwissenschaften/geographie/forschung-und-projekte/denken-lernen/mystery-methode",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

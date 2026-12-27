@@ -542,9 +542,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etablierte Methode der politischen und sprachlichen Bildung; keine isolierte Meta-Analyse",
-      "quelle": "bpb Methodenkoffer; Mattes 2011",
-      "geltung": "Sekundarstufe I/II, DACH",
+      "evidenzBezug": "prinzip",
+      "befund": "Eine Übersicht zu Debatten im Medizinstudium berichtet, dass Lernende sie in 10 von 12 Studien für wirksam hielten; objektive Maße fehlen meist.",
+      "quelle": "Ang et al. 2019",
+      "geltung": "Gesundheitsberufe, Studium und Weiterbildung",
+      "umstritten": "Untersucht wurden Debatten allgemein, nicht dieses Format mit wechselnden Rednerinnen und Rednern",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -562,6 +564,11 @@
       "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
       "url": "https://www.bpb.de/lernen/",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Ang et al. 2019 – Übersicht zu Debatten in Gesundheitsberufen",
+      "url": "https://doi.org/10.3205/zma001245",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

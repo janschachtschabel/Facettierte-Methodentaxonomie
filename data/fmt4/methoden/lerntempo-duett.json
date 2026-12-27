@@ -593,8 +593,9 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Verbreitete Methode des kooperativen Lernens im deutschsprachigen Raum (Brüning & Saum)",
-      "quelle": "Brüning & Saum 2009",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Wer mit der Einzelarbeit fertig ist, tauscht sich mit einer ebenso schnellen Person aus. Die Methode geht auf Wahl (2004) zurück. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Brüning & Saum 2016; Wahl 2004",
       "geltung": "Praxisliteratur Sekundarstufe, keine isolierte Wirksamkeitsstudie",
       "fmt3": {
         "richtung_vorschlag": "unklar",
@@ -608,6 +609,11 @@
       "url": "https://de.wikipedia.org/wiki/Binnendifferenzierung",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Brüning & Saum 2016 – Individuelle Förderung und kooperatives Lernen",
+      "url": "https://www.erfolgreich-unterrichten.de/wp-content/uploads/2021/08/06_2016_2_Individuelle-Foerderung_Kunze_Solzbacher-1.pdf",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

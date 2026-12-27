@@ -489,9 +489,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Klassische Großgruppenmethode der Hochschul- und Erwachsenenbildung",
-      "quelle": "Phillips 1948; Mattes 2011",
-      "geltung": "Hochschule, Erwachsenenbildung, Sek II",
+      "evidenzBezug": "methode",
+      "befund": "Sechs Wochen nach einer Phillips-66-Sitzung berichteten Studierende mehr Engagement im Studium als vorher (kleine bis mittlere Effekte).",
+      "quelle": "Taştan et al. 2026",
+      "geltung": "85 Pflegestudierende, Nordzypern; Großgruppen in Hochschule und Erwachsenenbildung",
+      "umstritten": "Keine Vergleichsgruppe, nur Selbstauskunft; Lernleistung wurde nicht gemessen",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -504,6 +506,16 @@
       "url": "https://de.wikipedia.org/wiki/Discussion_66",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Taştan et al. 2026 – Phillips 66 und Engagement im Studium",
+      "url": "https://doi.org/10.1186/s12909-026-09498-9",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Washington State University 1976 – Organizing Instructional Strategies (Beschreibung der Methode)",
+      "url": "https://files.eric.ed.gov/fulltext/ED133558.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

@@ -605,10 +605,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung",
+      "evidenzBezug": "programm",
+      "befund": "Ein siebenwöchiger Kurs, der SCAMPER mit einem Problemlösemodell verband, steigerte die Kreativität der Studierenden gegenüber einer Vergleichsgruppe.",
+      "quelle": "Xia et al. 2025",
+      "geltung": "70 Studierende der Innenarchitektur",
+      "umstritten": "Der Anteil der SCAMPER-Fragen am Ergebnis lässt sich nicht trennen",
       "fmt3": {
         "richtung_vorschlag": "für",
         "review": "unreviewed"
@@ -621,6 +622,11 @@
       "url": "https://de.wikipedia.org/wiki/SCAMPER",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Xia et al. 2025 – SCAMPER im Problemlösekurs",
+      "url": "https://doi.org/10.1016/j.tsc.2025.101758",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

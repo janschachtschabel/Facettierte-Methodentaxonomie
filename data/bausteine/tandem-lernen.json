@@ -163,10 +163,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "evidenzBezug": "methode",
+      "befund": "Wer ein Online-Tandem bis zum Ende mitmachte, war danach motivierter und weniger ängstlich. Die meisten brachen wegen Technik, Terminen oder Unsicherheit ab.",
+      "quelle": "Flick 2013",
+      "geltung": "Englischlernende einer Sekundarschule, Québec",
+      "umstritten": "Unveröffentlichte Pilotstudie ohne Vergleichsgruppe; Sprachkönnen wurde nicht geprüft"
     }
   ],
   "quellen": [
@@ -175,6 +176,11 @@
       "url": "https://de.wikipedia.org/wiki/Tandem_(Sprachlernmethode)",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Flick 2013 – Pilotstudie zum Online-Tandem (Universität Ottawa, Abschlussarbeit)",
+      "url": "https://ruor.uottawa.ca/items/6363aad6-89e0-4eb8-886c-4822903b3912",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

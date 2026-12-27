@@ -183,6 +183,11 @@
       "url": "https://de.wikipedia.org/wiki/Lerntheke",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Deutscher Bildungsserver, Elixier – Stationenlernen und Lerntheke",
+      "url": "https://www.bildungsserver.de/elixier/elixier_details.php?id=49dc4ed6519e0cdfbf2c0b8d287068ce",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

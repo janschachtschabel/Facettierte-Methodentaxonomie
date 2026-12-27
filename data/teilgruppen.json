@@ -67,14 +67,16 @@
       "auspraegungen": ["denkverarbeitung-schnell"],
       "antwort": "hilfe",
       "wohin": "weiterführende Aufgabe zum selben Inhalt, nicht mehr vom Gleichen",
-      "grundlage": "S"
+      "grundlage": "S",
+      "quelle": "Reis et al. 1993 (bereits Beherrschtes durch Neues ersetzt, kein Nachteil in Tests; besonders leistungsstarke Kinder)"
     },
     {
       "id": "anschauung",
       "auspraegungen": ["anschauung-noetig"],
       "antwort": "hilfe",
       "wohin": "Bild, Modell oder Material zum Anfassen in derselben Methode, dann der Schritt zur abstrakten Form",
-      "grundlage": "S"
+      "grundlage": "S",
+      "quelle": "Ebner et al. 2025 (Material, Bild, Symbol in Mathematik; Einzelfallstudien)"
     },
     {
       "id": "motivation-interesse",
@@ -103,14 +105,16 @@
       ],
       "antwort": "hilfe",
       "wohin": "Vorschlag; keine belegte Grenze",
-      "grundlage": "U"
+      "grundlage": "U",
+      "quelle": "Tenenbaum et al. 2020 (Lernen mit Gleichaltrigen hilft, klare Einigungsregeln verstärken es; diese Gruppe nicht eigens geprüft)"
     },
     {
       "id": "selbstregulation-gering",
       "auspraegungen": ["metakognitive-gering", "lernstrategien-kaum"],
       "antwort": "hilfe",
       "wohin": "Vorschlag; keine belegte Grenze",
-      "grundlage": "U"
+      "grundlage": "U",
+      "quelle": "Dignath & Büttner 2008; Panadero et al. 2017 (Strategien und Selbsteinschätzung lassen sich trainieren; einzelne Hilfen nicht geprüft)"
     },
     {
       "id": "kann-sich-nicht-frei-bewegen",

@@ -137,15 +137,22 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Erfinden vor Instruktion förderte Transfer beim Konzept Dichte",
-      "quelle": "Schwartz, Chase, Oppezzo & Chin 2011",
-      "geltung": "Klasse 8, USA"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Erst selbst eine Lösung suchen, dann die Erklärung: Das bringt im Mittel mehr als die umgekehrte Reihenfolge (g = 0,36; 53 Studien).",
+      "quelle": "Sinha & Kapur 2021; Schwartz et al. 2011",
+      "geltung": "Vor allem ab der Sekundarstufe, Mathematik und Naturwissenschaften",
+      "umstritten": "In den Klassen 2 bis 5 und bei fachübergreifenden Fähigkeiten war die umgekehrte Reihenfolge besser"
     }
   ],
   "quellen": [
     {
       "titel": "Schwartz et al. (2011): Practicing versus inventing with contrasting cases",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sinha & Kapur 2021 – Metaanalyse: Problemlösen vor der Erklärung",
+      "url": "https://doi.org/10.3102/00346543211019105",
       "quelltyp": "fachliteratur"
     }
   ],

@@ -476,9 +476,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxistradition der Hochschul- und Erwachsenendidaktik; knappe Segmentierung entspricht Aufmerksamkeitsbefunden",
-      "quelle": "Meyer 1987; Mattes 2011",
-      "geltung": "Allgemeindidaktische Praxisempfehlung, keine isolierte Meta-Analyse",
+      "evidenzBezug": "prinzip",
+      "befund": "Dass die Aufmerksamkeit nach 10 bis 15 Minuten nachlässt, ist kaum belegt. Für einen kurzen Impuls sprechen eher die Zeit und die anschließende Eigenarbeit.",
+      "quelle": "Wilson & Korn 2007",
+      "geltung": "Vorträge in der Hochschule",
+      "umstritten": "Eine Studie zum Impulsreferat selbst wurde nicht gefunden",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -496,6 +498,11 @@
       "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
       "url": "https://www.bpb.de/lernen/",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Wilson & Korn 2007 – Aufmerksamkeit in Vorlesungen",
+      "url": "https://doi.org/10.1177/009862830703400202",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

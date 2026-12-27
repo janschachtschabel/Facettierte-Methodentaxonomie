@@ -621,12 +621,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung",
+      "evidenzBezug": "methode",
+      "befund": "Bodypercussion mit gleichzeitiger Denkaufgabe zeigte in kontrollierten Studien positive Ergebnisse, einstudierte Bodypercussion ohne solche Aufgabe kleine oder keine Veränderungen.",
+      "quelle": "Cabral Domínguez & March Luján 2026",
+      "geltung": "Übersicht über Studien von 2013 bis 2026, verschiedene Altersgruppen",
+      "umstritten": "Der größte Teil der Studien stammt aus einer einzigen Forschungsgruppe; unabhängige Wiederholungen fehlen",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -637,6 +638,11 @@
       "url": "https://de.wikipedia.org/wiki/Bodypercussion",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Cabral Domínguez & March Luján 2026 – Übersicht zu Bodypercussion",
+      "url": "https://doi.org/10.3389/feduc.2026.1957523",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

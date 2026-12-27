@@ -148,7 +148,7 @@
       "befund": "Meta-Analyse zeigt kleine bis mittlere Vorteile von differenziellem gegenüber klassischem Wiederholungslernen im Bewegungserwerb.",
       "quelle": "Tassignon et al. 2021",
       "geltung": "Sport- und Bewegungsunterricht, Jugend & Erwachsene",
-      "umstritten": "Studienqualität und optimale Variationsbreite teils heterogen"
+      "umstritten": "Eine Arbeitsgruppe der Universität Bern hält den Ansatz für weder theoretisch noch empirisch begründet: Geordnete Varianten mit Korrektur waren in ihren Versuchen überlegen. Studienqualität teils gering"
     }
   ],
   "quellen": [
@@ -157,6 +157,11 @@
       "url": "https://de.wikipedia.org/wiki/Differenzielles_Lernen",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Universität Bern, Sportwissenschaft – Kritische Studien zum differenziellen Lernen",
+      "url": "https://www.ispw.unibe.ch/forschung/bewegungs__und_trainingswissenschaft/forschungsprojekte/differenzielles_lehren_und_lernen/index_ger.html",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

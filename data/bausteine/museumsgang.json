@@ -161,9 +161,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Verbreitete Präsentations- und Feedbackform; einzeln kaum meta-analytisch geprüft",
-      "quelle": "Mattes 2011; Brüning & Saum 2009",
-      "geltung": "Deutschsprachige Unterrichtspraxis, Schule und Hochschule"
+      "evidenzBezug": "methode",
+      "befund": "In Biologie lernten Klassen mit Gallery Walk etwas mehr dazu als Klassen mit herkömmlichem Unterricht (Zuwachs 10,3 gegenüber 7,8 Punkten).",
+      "quelle": "Nomsoor, Bello & Sulaiman 2021",
+      "geltung": "79 Lernende der Oberstufe, Nigeria, Thema Zellteilung",
+      "umstritten": "Kleine Studie ohne Zufallszuteilung"
     }
   ],
   "quellen": [
@@ -178,6 +180,11 @@
       "url": "https://en.wikipedia.org/wiki/Gallery_walk",
       "quelltyp": "oer",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Nomsoor, Bello & Sulaiman 2021 – Gallery Walk im Biologieunterricht",
+      "url": "https://journal.uinsuku.ac.id/index.php/jbe/article/download/10816/pdf_1",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

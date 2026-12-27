@@ -161,10 +161,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Erste kontrollierte Studien zeigen Nutzen bei klarer Kriterienbindung; Risiko des Auslagerns bei Umschreib-Funktionen hoch",
-      "quelle": "Bastani et al. 2025; Wisniewski et al. 2020",
-      "geltung": "Sekundarstufe und Hochschule; Evidenz zu KI-Feedback jung und rasch im Wandel"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Automatische Rückmeldung zu Texten verbessert das Schreiben im Mittel deutlich (g = 0,55; 20 Studien); die Ergebnisse streuen stark.",
+      "quelle": "Fleckenstein, Liebenow & Meyer 2023; Bastani et al. 2025",
+      "geltung": "Sekundarstufe und Hochschule; Evidenz zu KI-Feedback jung und rasch im Wandel",
+      "umstritten": "Die Studien prüfen vor allem ältere Rückmeldeprogramme, nicht Sprachmodelle. Freier Zugang zu einem Chatbot beim Üben senkte in Mathematik die spätere Leistung (Bastani et al. 2025)"
     }
   ],
   "quellen": [
@@ -176,6 +178,16 @@
     },
     {
       "titel": "Wisniewski et al. (2020); Bastani et al. (2025)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Fleckenstein, Liebenow & Meyer 2023 – Metaanalyse zu automatischer Rückmeldung auf Texte",
+      "url": "https://doi.org/10.3389/frai.2023.1162454",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bastani et al. 2025 – Feldversuch mit KI-Tutoren in Mathematik",
+      "url": "https://doi.org/10.1073/pnas.2422633122",
       "quelltyp": "fachliteratur"
     }
   ],

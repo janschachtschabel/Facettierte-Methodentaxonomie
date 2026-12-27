@@ -596,11 +596,12 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Fachdidaktisches Standardverfahren in Naturwissenschaften; hohe Aktivierung erst mit Vorhersage und Deutungsauftrag",
+      "evidenzBezug": "methode",
+      "befund": "Wer ein Demonstrationsexperiment nur ansah, verstand das Konzept nicht besser als Studierende ohne Vorführung. Wer das Ergebnis vorher vorhersagte, verstand es deutlich besser.",
       "quelle": "Crouch et al. 2004",
-      "geltung": "Hochschulphysik und naturwissenschaftliche Fachdidaktik",
+      "geltung": "Hochschulphysik, USA",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -611,6 +612,16 @@
       "url": "https://de.wikipedia.org/wiki/Demonstrationsexperiment",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Crouch et al. 2004 – Demonstrationsversuche in der Physikvorlesung",
+      "url": "https://doi.org/10.1119/1.1707018",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Universität Bremen, Physikdidaktik – Hinweise für Demonstrationsversuche",
+      "url": "https://physikdidaktik.uni-bremen.de/lehrveranstaltungen/experimente-und-medien-1-schulorientiertes-experimentieren/hinweise-fuer-demonstrationsversuche/",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

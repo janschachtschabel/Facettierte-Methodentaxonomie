@@ -599,11 +599,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etabliertes Großgruppenverfahren der politischen und Erwachsenenbildung; kaum kontrollierte Lernleistungsstudien",
-      "quelle": "Brown & Isaacs 2005",
-      "geltung": "Erwachsenenbildung, Hochschule, Sek II",
+      "evidenzBezug": "methode",
+      "befund": "In einem Versuch mit acht Klassen schnitten World-Café-Gruppen in der Abschlussprüfung nicht bedeutsam besser ab als Vorlesungsgruppen; die Methode kam gut an.",
+      "quelle": "Xie et al. 2026",
+      "geltung": "890 Pflegestudierende, China, Pharmakologie",
+      "umstritten": "Bei acht Klassen lassen sich Wirkung der Methode und Unterschiede zwischen den Klassen nicht trennen",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "kein Unterschied",
         "review": "unreviewed"
       }
     }
@@ -619,6 +621,11 @@
       "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
       "url": "https://www.bpb.de/lernen/",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Xie et al. 2026 – World Café und Vorlesung im Vergleich",
+      "url": "https://doi.org/10.1186/s12912-026-05708-3",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

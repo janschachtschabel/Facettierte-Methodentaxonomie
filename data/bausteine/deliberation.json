@@ -154,10 +154,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "evidenzBezug": "methode",
+      "befund": "Die Ergebnisse widersprechen sich: Ein Feldversuch mit über 1.200 Lernenden fand kaum Zuwachs an politischer Kompetenz. In einer kleineren Studie wuchsen Wissen und Bereitschaft zum Engagement.",
+      "quelle": "Persson et al. 2020; Latimer & Hempson 2012",
+      "geltung": "59 Schulklassen in Schweden; Studierende in den USA",
+      "umstritten": "Der größere und strengere Versuch spricht gegen eine deutliche Wirkung"
     }
   ],
   "quellen": [
@@ -166,6 +167,16 @@
       "url": "https://de.wikipedia.org/wiki/Deliberation",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Persson et al. 2020 – Feldversuch zu deliberativem Unterricht",
+      "url": "https://doi.org/10.1017/xps.2019.29",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Latimer & Hempson 2012 – Deliberation im Seminar",
+      "url": "https://doi.org/10.1080/15512169.2012.729447",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

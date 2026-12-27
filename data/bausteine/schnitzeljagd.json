@@ -152,10 +152,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "evidenzBezug": "methode",
+      "befund": "Escape Rooms im Unterricht gehen mit großen Lernzuwächsen einher (33 Studien). Im direkten Vergleich mit anderen Lernformen waren sie bisher nicht gesichert besser.",
+      "quelle": "López-Pernas 2023",
+      "geltung": "Verschiedene Fächer und Bildungsstufen",
+      "umstritten": "Der große Effekt stammt vor allem aus Vorher-Nachher-Vergleichen; online fiel er kleiner aus. Klassische Rallyes sind nicht eigens untersucht"
     }
   ],
   "quellen": [
@@ -164,6 +165,11 @@
       "url": "https://de.wikipedia.org/wiki/Schnitzeljagd",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "López-Pernas 2023 – Metaanalyse zu Escape Rooms im Unterricht",
+      "url": "https://doi.org/10.1109/tlt.2023.3328913",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {
