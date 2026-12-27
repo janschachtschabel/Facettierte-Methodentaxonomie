@@ -17,6 +17,7 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 - Kette und Merkmale kommen aus den vorhandenen Etiketten, nicht aus dem Stundenleser. Das prüft also nicht, wie gut die App liest.
 - Material wählt `waehlePhasenmaterial` aus `@fmt/core`, dieselbe Funktion wie in der App. Unsichere Treffer kommen nicht in die Daten.
 - `teil` trennt nach Thema: Training, Auswahl und Test (90/5/5) haben keinen stärksten Themenbegriff gemeinsam.
-- `anweisungen/zieltext.md` ist der Auftrag für die Zieltexte, `anweisungen/bewertung.md` der für das blinde Urteil. Beide sind Entwürfe.
+- `anweisungen/zieltext.md` ist der Auftrag für die Zieltexte, `anweisungen/bewertung.md` der für das blinde Urteil.
+- Gewählt ist diese Fassung von `zieltext.md` nach fünf Testrunden (27.12.2026). Eine strengere machte die Texte allgemeiner (Themenbezug 2,96 statt 3,24), eine freiere brachte in 33 statt 11 von 60 Phasen Erfundenes. Danach wurde der Maßstab für Erfundenes genauer gefasst; an 60 neuen Phasen: Themenbezug 3,23 (heutiger Text ohne LLM 1,35), 6 Phasen mit Erfundenem, 120 von 120 Urteilen für den neuen Text.
 - Planungstexte, Trefferlisten und Ergebnisse bleiben außerhalb des Repos.
 - Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf test_zieltexte` in diesem Ordner.
