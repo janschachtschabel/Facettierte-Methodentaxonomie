@@ -139,7 +139,7 @@ export const WLO_INHALTSTYPEN = [
 ] as const;
 export type WloInhaltstyp = (typeof WLO_INHALTSTYPEN)[number];
 
-const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
+export const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
   primar: 'http://w3id.org/openeduhub/vocabs/educationalContext/grundschule',
   sek1: 'http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_1',
   sek2: 'http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_2',
@@ -531,7 +531,7 @@ async function fetchEduSharing(
 }
 
 /** Kleinschreibung, Umlaute ausgeschrieben, „ph“ als „f“ (Photosynthese = Fotosynthese), nur Buchstaben und Ziffern. */
-function vergleichsform(text: string): string {
+export function vergleichsform(text: string): string {
   return text
     .toLowerCase()
     .replace(/ä/g, 'ae')

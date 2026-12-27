@@ -1,0 +1,16 @@
+# Durchlauf für die Phasentexte
+
+Vorbereitung für ein kleines Modell, das im letzten Baukastenschritt je Phase einen kurzen Text schreibt. Der Durchlauf schickt die
+synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je Phase mit der Eingabe des Modells. Zieltexte entstehen hier nicht.
+
+| Schritt | Skript | Läuft auf | Ergebnis |
+|---|---|---|---|
+| 1a | `vorbereiten.py` (pyarrow) | beliebig | Planung, Kurzanfrage, Fach, Etiketten und Suchbegriffe je Ablauf |
+| 1b | `plane.mts` (nach `npm run build:data`) | beliebig, mit `TEIL=i/n` parallel | Phasen je Ablauf, WLO-Suchen ohne Doppelte |
+| 2 | `wlo_abruf.py` (nur Standardbibliothek) | Rechner mit Zugang zu WLO | Trefferlisten, setzt nach Abbruch fort |
+| 3 | `zusammenstellen.mts` | beliebig | eine Zeile je Phase: Eingabetext und 0 bis 2 Materialien |
+
+- Kette und Merkmale kommen aus den vorhandenen Etiketten, nicht aus dem Stundenleser. Das prüft also nicht, wie gut die App liest.
+- `materialJePhase` in `bausteine.mts` ist vorläufig und wird durch die Materialauswahl der App ersetzt, sobald es sie gibt.
+- Planungstexte, Trefferlisten und Ergebnisse bleiben außerhalb des Repos.
+- Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf` in diesem Ordner.
