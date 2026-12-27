@@ -106,6 +106,29 @@ def schreibe_texte(pfad, ids, texte):
             f.write(json.dumps({'id': i, 'text': text.strip()}, ensure_ascii=False) + '\n')
 
 
+def kuerze_modell(m, ids):
+    """Eingabe-Embeddings und Ausgabekopf auf ids beschränken. Ob der Kopf geteilt ist, steht nicht
+    verlässlich in der Konfiguration (transformers 5 setzt beim mT5 immer tie_word_embeddings=True,
+    lädt einen getrennten Kopf aber getrennt), deshalb wird am Speicher geprüft."""
+    import torch
+    auswahl = torch.tensor(ids)
+    alt = m.get_input_embeddings().weight
+    kopf = m.get_output_embeddings()
+    geteilt = kopf.weight.data_ptr() == alt.data_ptr()
+    neu = torch.nn.Embedding.from_pretrained(alt.data[auswahl].clone(), freeze=False)
+    if geteilt:
+        m.set_input_embeddings(neu)
+        neuer_kopf = torch.nn.Linear(alt.shape[1], len(ids), bias=False)
+        neuer_kopf.weight = neu.weight
+    else:
+        neuer_kopf = torch.nn.Linear(alt.shape[1], len(ids), bias=False)
+        neuer_kopf.weight.data = kopf.weight.data[auswahl].clone()
+        m.set_input_embeddings(neu)
+    m.set_output_embeddings(neuer_kopf)
+    m.config.vocab_size = len(ids)
+    return m
+
+
 # --- Daten ---
 
 def lade_teil(teil):
@@ -169,16 +192,7 @@ def befehl_kuerzen(modell, ziel, groesse='0'):
     with open(pfad, 'w', encoding='utf8') as f:
         json.dump(kuerze_tokenizer_json(daten, ids), f, ensure_ascii=False)
     neu_tok = T5TokenizerFast(tokenizer_file=pfad, eos_token='</s>', unk_token='<unk>', pad_token='<pad>', extra_ids=0)
-    auswahl = torch.tensor(ids)
-    ein = torch.nn.Embedding.from_pretrained(m.get_input_embeddings().weight[auswahl].clone(), freeze=False)
-    m.set_input_embeddings(ein)
-    if m.config.tie_word_embeddings:
-        m.tie_weights()
-    else:
-        kopf = torch.nn.Linear(m.config.d_model, len(ids), bias=False)
-        kopf.weight.data = m.lm_head.weight.data[auswahl].clone()
-        m.lm_head = kopf
-    m.config.vocab_size = len(ids)
+    kuerze_modell(m, ids)
     m.save_pretrained(ziel)
     neu_tok.save_pretrained(ziel)
     # Probe: gleiche Stücke, gleiche Ausgabe
