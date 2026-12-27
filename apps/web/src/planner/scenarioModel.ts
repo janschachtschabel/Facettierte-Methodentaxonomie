@@ -5,6 +5,8 @@ import {
   entwurfMarkdown,
   extractSubjectAndTopic,
   gestaltePhase,
+  materialEinsatz,
+  mitMaterialEinsatz,
   isRegularGroupId,
   istPruefschritt,
   phasenVorlage,
@@ -396,11 +398,12 @@ export function buildScenarioRows(
   thema = ''
 ): ScenarioPhaseRow[] {
   /** Who does what, from the step texts of the method; without valid texts the short summary of the catalogue. */
-  const rollen = (b: Baustein, dauerMin: number) => {
-    const t = gestaltePhase(b, { thema, dauerMin }, phasenVorlage(bundle, b.kennung));
+  const rollen = (b: Baustein, dauerMin: number, stepKey?: string) => {
+    const eingesetzt = ((stepKey && oerByStep[stepKey]) || []).map((o) => o.title);
+    const t = gestaltePhase(b, { thema, dauerMin, eingesetzt }, phasenVorlage(bundle, b.kennung));
     return t.ausSchritttexten
       ? { teacherRole: t.teacherAction, learnerRole: t.learnerAction }
-      : { teacherRole: summarizeTeacherRole(b, labelOf), learnerRole: summarizeLearnerRole(b, labelOf) };
+      : { teacherRole: [summarizeTeacherRole(b, labelOf), materialEinsatz(eingesetzt)].filter(Boolean).join(' '), learnerRole: summarizeLearnerRole(b, labelOf) };
   };
   const { seq } = getMainSequence(arrangement);
   const kette = arrangement.zieltyp ? bundle.ketten.find((k) => k.id === arrangement.zieltyp) : null;
@@ -463,7 +466,7 @@ export function buildScenarioRows(
       methodUrl: `${baseUrl}/methoden/${node.baustein}`,
       evidenceGrade: gradeOf(b),
       ...(evidenzBezugBeiGrad(b, gradeOf(b)).length ? { evidenceBezug: evidenzBezugBeiGrad(b, gradeOf(b)) } : {}),
-      ...(b ? rollen(b, node.dauerMin ?? b.dauerMin ?? 15) : { teacherRole: 'Moderation', learnerRole: 'Bearbeitung' }),
+      ...(b ? rollen(b, node.dauerMin ?? b.dauerMin ?? 15, key) : { teacherRole: 'Moderation', learnerRole: 'Bearbeitung' }),
       socialForm: social,
       environment: tech ? `${room} (${tech})` : room,
       materials: b?.material || [],
@@ -620,7 +623,7 @@ export function buildDefaultThematicRows(
     }
     // Same text as the API and MCP (gestaltePhase in the core).
     const text = r.block
-      ? gestaltePhase(r.block, { thema, dauerMin: r.durationMin }, r.vorlage || {})
+      ? gestaltePhase(r.block, { thema, dauerMin: r.durationMin, eingesetzt: r.oerResources.map((o) => o.title) }, r.vorlage || {})
       : {
           methodProcedure: `Durchführung nach „${r.methodName}“.`,
           teacherAction: `Leitet „${r.methodName}“ an.`,
@@ -643,6 +646,12 @@ export function buildDefaultThematicRows(
       materialsAndOer: matParts.join(' | ') || 'Kein besonderes Material'
     };
   });
+}
+
+/** Saved rows (edited or elaborated) with the sentence on the attached material brought up to date, e.g. after a swap. */
+export function mitAktuellemMaterial(saved: ThematicPhaseRow[], rows: ScenarioPhaseRow[]): ThematicPhaseRow[] {
+  const titel = new Map(rows.map((r) => [r.key, r.oerResources.map((o) => o.title)]));
+  return saved.map((s) => (s.teacherAction && titel.has(s.key) ? { ...s, teacherAction: mitMaterialEinsatz(s.teacherAction, titel.get(s.key)!) } : s));
 }
 
 /** What the draft needs beyond the plan rows. Without `planungsprofile` no draft is built (old callers). */

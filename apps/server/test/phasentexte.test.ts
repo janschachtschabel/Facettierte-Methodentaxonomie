@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { eingabeText, lernziele, materialJePhase, stichprobe, suchstufen, teilNachThema, themaAusPlanung, themenbezug, type Phase, type Treffer, type Zeile } from '../../../scripts/phasentexte/bausteine.mjs';
+import { eingabeText, lernziele, stichprobe, suchstufen, teilNachThema, themaAusPlanung, type Material, type Phase, type Zeile } from '../../../scripts/phasentexte/bausteine.mjs';
 
 const phase = (x: Partial<Phase>): Phase => ({
   nr: 1, von: 3, phase: 'Erarbeiten', dauerMin: 15, sozialform: ['Partnerarbeit'], kennung: 'm', methode: 'Lesetandem', kurz: 'Zu zweit lesen.',
-  schritte: ['Text lesen', 'Austauschen'], lehrkraft: 'Gibt den Text aus.', lernende: 'Lesen den Text.', brauchtThemenmaterial: true, inhaltstypen: [],
+  schritte: ['Text lesen', 'Austauschen'], lehrkraft: 'Gibt den Text aus.', lernende: 'Lesen den Text.',
   ...x
 });
-const treffer = (x: Partial<Treffer>): Treffer => ({ id: 'a', titel: 'Fotosynthese einfach erklärt', beschreibung: null, schlagworte: [], inhaltstyp: 'Video', fach: ['Biologie'], bildungsstufe: [], wwwurl: 'https://a.example', lizenz: 'CC0', ...x });
+const video: Material = { titel: 'Fotosynthese einfach erklärt', inhaltstyp: 'Video', beschreibung: 'Kurzes Video.' };
 
 describe('Thema und Ziele aus der synthetischen Planung', () => {
   it('nimmt den Titel ohne Vorspann, Anführungszeichen und Auszeichnung', () => {
@@ -39,54 +39,9 @@ describe('Suchstufen', () => {
   });
 });
 
-describe('Themenbezug eines Treffers', () => {
-  const medizin = { thema: 'Ärztliche Aufklärung und wirksame Einwilligung', fach: 'Medizin' };
-  const begriffe = ['Aufklärung', 'Einwilligung'];
-  it('lässt ein einzelnes mehrdeutiges Wort aus einem anderen Fach nicht gelten', () => {
-    expect(themenbezug(treffer({ titel: 'Literatur der Aufklärung', fach: ['Deutsch'] }), medizin, begriffe)).toBe(0);
-  });
-  it('nimmt zwei Themenwörter auch ohne passendes Fach', () => {
-    expect(themenbezug(treffer({ titel: 'Aufklärung vor der Operation', beschreibung: 'Wann ist eine Einwilligung wirksam?', fach: [] }), medizin, begriffe)).toBeGreaterThan(0);
-  });
-  it('nimmt den stärksten Begriff allein nur im eigenen Fach und nur in Titel oder Schlagwörtern', () => {
-    expect(themenbezug(treffer({ titel: 'Aufklärung im Gespräch', fach: ['Medizin'] }), medizin, begriffe)).toBeGreaterThan(0);
-    expect(themenbezug(treffer({ titel: 'Klinikalltag', beschreibung: 'Auch die Aufklärung kommt vor.', fach: ['Medizin'] }), medizin, begriffe)).toBe(0);
-  });
-  it('zählt kurze Wörter nur am Wortanfang', () => {
-    const r = { thema: 'Kontrapunkt', fach: 'Musik' };
-    expect(themenbezug(treffer({ titel: 'Fußnote im Kontrapunkt', fach: [] }), r, ['Note', 'Kontrapunkt'])).toBe(0);
-    expect(themenbezug(treffer({ titel: 'Noten im Kontrapunkt', fach: [] }), r, ['Note', 'Kontrapunkt'])).toBeGreaterThan(0);
-  });
-});
-
-describe('Material je Phase (vorläufige Regel)', () => {
-  const bio = { thema: 'Fotosynthese', fach: 'Biologie', bereich: 'Sekundarstufe I' };
-  const wahl = (p: Phase[], t: Treffer[]) => materialJePhase(bio, p, t, ['Fotosynthese']).map((l) => l.map((m) => m.id));
-  it('lässt Phasen ohne Bedarf an Themenmaterial aus', () => {
-    expect(wahl([phase({ brauchtThemenmaterial: false })], [treffer({})])).toEqual([[]]);
-  });
-  it('nimmt nur Treffer mit Themenbezug', () => {
-    const t = [treffer({ id: 'x', titel: 'Zellatmung', wwwurl: 'https://x.example' }), treffer({ id: 'y', titel: 'Pflanzen', schlagworte: ['Photosynthese'], wwwurl: 'https://y.example' })];
-    expect(wahl([phase({}), phase({ nr: 2 })], t)).toEqual([['y'], []]);
-  });
-  it('zieht die eigene Bildungsstufe vor und lässt ausdrücklich andere Stufen weg', () => {
-    const t = [['uni', 'Hochschule'], ['ohne', 'Schule'], ['sek1', 'Sekundarstufe I']].map(([id, s]) => treffer({ id, bildungsstufe: [s], wwwurl: `https://${id}.example` }));
-    expect(wahl([phase({}), phase({ nr: 2 }), phase({ nr: 3 })], t)).toEqual([['sek1'], ['ohne'], []]);
-  });
-  it('vergibt jeden Treffer einmal, passende Materialart zuerst', () => {
-    const t = [treffer({ id: 'v' }), treffer({ id: 'ab', inhaltstyp: 'Arbeitsblatt', wwwurl: 'https://b.example' })];
-    expect(wahl([phase({ inhaltstypen: ['Arbeitsblatt'] }), phase({ nr: 2 }), phase({ nr: 3 })], t)).toEqual([['ab'], ['v'], []]);
-  });
-  it('gibt zwei Materialien nur langen Phasen mit zwei Treffern der passenden Art', () => {
-    const t = [1, 2, 3].map((i) => treffer({ id: String(i), inhaltstyp: 'Arbeitsblatt', wwwurl: `https://${i}.example` }));
-    expect(wahl([phase({ dauerMin: 25, inhaltstypen: ['Arbeitsblatt'] })], t)[0]).toHaveLength(2);
-    expect(wahl([phase({ dauerMin: 15, inhaltstypen: ['Arbeitsblatt'] })], t)[0]).toHaveLength(1);
-  });
-});
-
 it('baut die Eingabe des Modells aus einer Phase, ihren Nachbarn und dem Material', () => {
   const p = [phase({ nr: 1, phase: 'Einstieg', methode: 'Stummer Impuls', kurz: 'Ein Bild ohne Worte zeigen.' }), phase({ nr: 2 }), phase({ nr: 3, phase: 'Sichern', methode: 'Exit-Ticket', kurz: 'Kurz schreiben.' })];
-  const text = eingabeText({ thema: 'Fotosynthese', fach: 'Biologie', stufe: 'Klasse 7', ziele: ['erklären den Vorgang'] }, p, 1, [treffer({ beschreibung: 'Kurzes Video.' })]);
+  const text = eingabeText({ thema: 'Fotosynthese', fach: 'Biologie', stufe: 'Klasse 7', ziele: ['erklären den Vorgang'] }, p, 1, [video]);
   expect(text).toBe(
     'Thema: Fotosynthese\nFach: Biologie\nStufe: Klasse 7\nZiele: erklären den Vorgang\nPhase 2 von 3: Erarbeiten, 15 Minuten, Partnerarbeit\n' +
       'Methode: Lesetandem. Zu zweit lesen.\nSchritte: 1. Text lesen 2. Austauschen\nLehrkraft: Gibt den Text aus.\nLernende: Lesen den Text.\n' +

@@ -9,7 +9,7 @@ import { loadConfig, type ServerConfig } from '../src/config.js';
 import type { CatalogStore } from '../src/catalog-store.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
 import { KACHEL_FELDER, WLO_EINORDNUNG, alsKachel, normalizeWloNodes } from '../src/routes/oer.js';
-import { wloTrefferFuerPlan } from '../src/wlo-plan.js';
+import { WLO_PARALLEL, wloTrefferFuerPlan } from '../src/wlo-plan.js';
 
 // WLO-Inhalte im Kachel-Format: Suche (REST, MCP) und je Phase eines Plans. Kein echter Netzaufruf: fetch ist ersetzt.
 
@@ -142,7 +142,7 @@ describe('WLO je Phase: Ablaufsteuerung (ohne Netz)', () => {
   const phasen = ['Einstieg', 'Erarbeitung', 'Konsolidieren', 'Transfer'].map((p, i) => ({ key: `step-${i}`, phaseLabel: p }));
   const kachel = (id: string) => ({ id, titel: id, beschreibung: null, vorschaubild: null, schlagworte: [], inhaltstyp: null, fach: [], bildungsstufe: [], lizenz: null, wwwurl: `https://example.org/${id}`, quelle: 'WirLernenOnline' as const });
 
-  it('sucht höchstens 3 gleichzeitig und jede gleiche Anfrage nur einmal', async () => {
+  it('sucht höchstens WLO_PARALLEL gleichzeitig und jede gleiche Anfrage nur einmal', async () => {
     let gleichzeitig = 0;
     let hoechstens = 0;
     const anfragen: string[] = [];
@@ -156,7 +156,7 @@ describe('WLO je Phase: Ablaufsteuerung (ohne Netz)', () => {
     });
     const viele = Array.from({ length: 8 }, (_, i) => ({ key: `s${i}`, phaseLabel: ['Einstieg', 'Erarbeitung', 'Üben', 'Lernstand prüfen', 'Reflexion'][i % 5] }));
     const r = await wloTrefferFuerPlan(viele, { thema: 'Bruchrechnung' }, { proPhase: 2 }, { suche });
-    expect(hoechstens).toBeLessThanOrEqual(3);
+    expect(hoechstens).toBeLessThanOrEqual(WLO_PARALLEL);
     expect(new Set(anfragen).size).toBe(anfragen.length);
     expect(r.jePhase).toHaveLength(8);
   });
@@ -239,13 +239,13 @@ describe('WLO-Inhalte über REST und MCP', () => {
     expect(fn).not.toHaveBeenCalled();
   });
 
-  it('wlo: true liefert je Phase bis zu 3 Treffer im Kachel-Format und die Suchangaben auf Planebene', async () => {
+  it('wlo: { proPhase: 3 } liefert je Phase bis zu 3 Treffer im Kachel-Format und die Suchangaben auf Planebene', async () => {
     const { fn, aufrufe } = wloAttrappe(16, 'plan-rest');
     vi.stubGlobal('fetch', fn);
-    const res = await plan({ text: 'Mathematik Klasse 6, Bruchrechnung je Phase, 45 Minuten', wlo: true });
+    const res = await plan({ text: 'Mathematik Klasse 6, Bruchrechnung je Phase, 45 Minuten', wlo: { proPhase: 3 } });
     expect(res.statusCode).toBe(200);
     const p = res.json();
-    expect(p.wlo).toMatchObject({ quelle: 'WirLernenOnline', einordnung: WLO_EINORDNUNG, suchangaben: { fach: 'Mathematik', bildungsstufe: 'sek1', proPhase: 3 } });
+    expect(p.wlo).toMatchObject({ quelle: 'WirLernenOnline', einordnung: WLO_EINORDNUNG, suchangaben: { fach: 'Mathematik', bildungsstufe: 'sek1', proPhase: 3, auswahl: 'liste' } });
     expect(p.wlo.suchangaben.suchbegriff).toMatch(/Bruchrechnung/);
     expect(p.wlo.suchangaben.phasen).toHaveLength(p.methodenDetails.length);
     expect(p.wlo).not.toHaveProperty('fehler');

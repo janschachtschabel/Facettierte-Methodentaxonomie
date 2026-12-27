@@ -288,8 +288,9 @@ export const MCP_WERKZEUGE: Array<[string, ReactNode]> = [
       parallelen Methoden für Teilgruppen; ohne Angabe antwortet es <code>kompakt</code> (REST <code>/plan</code> dagegen{' '}
       <code>voll</code>), mit <code>umfang: "voll"</code> zusätzlich <code>entwurf</code>, <code>llmBriefing</code> und
       JSON-LD, mit <code>umfang: "kandidaten"</code> die Zuordnung in fünf Stufen (<code>fach</code> als Objekt,{' '}
-      <code>erkanntesFach</code>, <code>erkanntesThema</code>); mit <code>wlo: true</code> oder{' '}
-      <code>wlo: {'{ proPhase: n }'}</code> je Phase bis zu n WLO-Inhalte im Kachel-Format.
+      <code>erkanntesFach</code>, <code>erkanntesThema</code>); mit <code>wlo: true</code> wählt es je
+      Phase Material aus WirLernenOnline aus (meist eines, höchstens zwei, Phasen ohne Bedarf bleiben leer), mit{' '}
+      <code>wlo: {'{ proPhase: n }'}</code> liefert es je Phase bis zu n Treffer, beides im Kachel-Format.
     </>
   ],
   [
@@ -615,6 +616,15 @@ function planEndpunkte(meta: ReturnType<typeof useCatalog>['meta']): Array<[stri
         die Methode braucht, vorn; andere bleiben in der Liste (Antwortfeld <code>vorrang</code>)
       </>
     ],
+    [
+      'POST /api/oer/phasenmaterial',
+      <>
+        Material aus WirLernenOnline für die Phasen eines Plans auswählen: <code>phasen</code> (<code>key</code>,{' '}
+        <code>methode</code>), <code>thema</code>, dazu Fach und Stufe. Je Phase meist eines, höchstens zwei; Phasen ohne Bedarf
+        und ohne Treffer zum Thema bleiben leer und nennen den <code>grund</code>; dazu bis zu drei <code>alternativen</code> zum
+        Austauschen
+      </>
+    ],
     ['GET /api/oer/vorschau', 'Vorschaubild eines WLO-Treffers über den Server (für die Kacheln der Web-App)'],
     ['POST /api/text-signals', 'Textsignale der Anfrage für den Baukasten der Web-App'],
     ['GET /api/contact/address', 'Kontaktadresse für Impressum und Datenschutz (gegen Adresssammler nicht im HTML)'],
@@ -780,10 +790,13 @@ export function ApiMcpPage() {
           </p>
           <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
             <code>POST /api/plan</code> und <code>plan_scenario</code> nehmen dafür den freiwilligen Parameter <code>wlo</code>{' '}
-            an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3, höchstens 6).
-            Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit Thema, Fach und
-            Bildungsstufe des Plans. Treffer der Materialart, die die Methode braucht (ohne Angabe an der Methode: nach der
-            Funktion der Phase), stehen vorn, ohne andere auszuschließen; der Block <code>wlo</code> nennt die{' '}
+            an (Voreinstellung aus). <code>true</code> wählt aus: Material nur für Phasen, deren Methode welches zum Thema braucht,
+            meist eines, höchstens zwei, jedes nur einmal im Plan; leere Phasen nennen <code>wloGrund</code>. Das Material ist auch in
+            Tabelle und Briefing des Plans eingearbeitet.{' '}
+            <code>{'{ "proPhase": n }'}</code> (Voreinstellung 1, höchstens 6) gibt stattdessen für jede Phase die Trefferliste.
+            In beiden Fällen trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit Thema,
+            Fach und Bildungsstufe des Plans. Treffer der Materialart, die die Methode braucht (in der Trefferliste ohne Angabe an der
+            Methode: nach der Funktion der Phase), stehen vorn, ohne andere auszuschließen; der Block <code>wlo</code> nennt die{' '}
             <code>suchangaben</code>. Ist WLO nicht erreichbar oder zu langsam, kommt der Plan trotzdem, mit{' '}
             <code>wlo.fehler</code> statt Treffern. Die Binnendifferenzierung bleibt davon unberührt und eigenständig nutzbar (
             <code>differentiate_plan</code> mit <code>art</code> <code>anpassen</code>, <code>matrix</code> oder{' '}
@@ -791,7 +804,7 @@ export function ApiMcpPage() {
           </p>
           <pre aria-label="Beispiel WLO-Inhalte je Phase">{`curl -s -X POST ${origin}/api/plan \\
   -H "Content-Type: application/json" \\
-  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":{"proPhase":2}}'
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":true}'
 
 # Auszug der Antwort
 "methodenDetails": [{ "phase": "Konzept generieren oder darbieten und sichern", "kennung": "sos-modell",
@@ -809,7 +822,7 @@ export function ApiMcpPage() {
     "quelle": "WirLernenOnline"
   }] }],
 "wlo": { "quelle": "WirLernenOnline", "einordnung": "Treffer der WLO-Suche …",
-  "suchangaben": { "suchbegriff": "Bruchrechnung", "fach": "Mathematik", "bildungsstufe": "sek1", "proPhase": 2 } }`}</pre>
+  "suchangaben": { "suchbegriff": "Bruchrechnung", "fach": "Mathematik", "bildungsstufe": "sek1", "proPhase": 2, "auswahl": "automatisch" } }`}</pre>
         </Klappe>
       </section>
 

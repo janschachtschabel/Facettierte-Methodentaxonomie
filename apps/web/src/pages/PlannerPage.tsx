@@ -109,6 +109,7 @@ import { verstandenAus } from '../planner/pflichtangaben.js';
 import { meldungenImAblauf, regelZeile } from '../planner/regelmeldung.js';
 import {
   buildDefaultThematicRows,
+  mitAktuellemMaterial,
   buildNeutralLearningScenario,
   buildScenarioRows,
   buildStructuredLessonText,
@@ -1417,7 +1418,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
 
   const handlePrintPdf = () => {
-    const effThematic = thematicRows?.length ? thematicRows : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
+    const effThematic = thematicRows?.length ? mitAktuellemMaterial(thematicRows, scenarioRows) : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
     const effNarrative =
       elaboration && elaboration.trim()
         ? elaboration
@@ -1469,7 +1470,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
 
   const handlePrintOnePage = () => {
-    const effThematic = thematicRows?.length ? thematicRows : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
+    const effThematic = thematicRows?.length ? mitAktuellemMaterial(thematicRows, scenarioRows) : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
     const html = exportArrangementOnePageSheet(arrangement, blocksById, validation, {
       fach,
       thema,

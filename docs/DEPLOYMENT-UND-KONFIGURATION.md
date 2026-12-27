@@ -268,6 +268,7 @@ Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` besch
 | `POST /api/adapt`, `GET /api/differentiation/meta`, `POST /api/differentiation/score` | Binnendifferenzierung |
 | `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete, Ausarbeitung, Differenzierung und Material; `mode: "schnell"` antwortet bei den drei letzten sofort ohne LLM |
 | `POST /api/oer/wlo-search`, `GET /api/oer/vorschau` | WLO-Suche im Kachel-Format, Vorschaubilder |
+| `POST /api/oer/phasenmaterial` | Material für die Phasen eines Plans auswählen (meist eines, höchstens zwei; Phasen ohne Bedarf bleiben leer) |
 | `GET /api/contact/address` | Kontaktadresse für Impressum und Datenschutz |
 | `GET /api/openapi` | OpenAPI-3.1-Beschreibung aller Pfade unter `/api` |
 
@@ -303,12 +304,12 @@ Liefert in `< 5 ms` (mit Model2Vec ~30–45 ms):
 
 ### WLO-Inhalte je Phase (`wlo`)
 
-Mit `"wlo": true` oder `"wlo": { "proPhase": n }` (Voreinstellung 3, höchstens 6; ohne Angabe aus) sucht `/plan` (ebenso `plan_scenario`) auf WirLernenOnline und hängt an jede Zeile von `methodenDetails` das Feld `wloTreffer` mit bis zu n Treffern im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`). Der Block `wlo` nennt `quelle`, `einordnung` und `suchangaben`. Der Server braucht dafür ausgehenden HTTPS-Zugang zu `redaktion.openeduhub.net`; ohne ihn (oder bei Zeitüberschreitung: 9 s je Suche, 15 s gesamt, höchstens drei Suchen gleichzeitig) kommt der Plan trotzdem, mit `wlo.fehler` statt Treffern. Die Antwort dauert mit `wlo` einige Sekunden statt Millisekunden. Das Schema steht in `GET /api/openapi` (`WloKachel`, `WloPlanBlock`).
+Mit `"wlo": true` oder `"wlo": { "proPhase": n }` (Voreinstellung 1, höchstens 6; ohne Angabe aus) sucht `/plan` (ebenso `plan_scenario`) auf WirLernenOnline und hängt an jede Zeile von `methodenDetails` das Feld `wloTreffer` im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`). `true` wählt je Phase kein, ein oder zwei Materialien aus und arbeitet sie in den Plan ein (leere Phasen nennen `wloGrund`), `proPhase` gibt für jede Phase bis zu n Treffer. Der Block `wlo` nennt `quelle`, `einordnung` und `suchangaben`. Der Server braucht dafür ausgehenden HTTPS-Zugang zu `redaktion.openeduhub.net`; ohne ihn (oder bei Zeitüberschreitung: 9 s je Suche, 15 s gesamt, höchstens acht Suchen gleichzeitig) kommt der Plan trotzdem, mit `wlo.fehler` statt Treffern. Die Antwort dauert mit `wlo` einige Sekunden statt Millisekunden. Das Schema steht in `GET /api/openapi` (`WloKachel`, `WloPlanBlock`).
 
 ```bash
 curl -s -X POST http://localhost:8080/api/plan \
   -H "Content-Type: application/json" \
-  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","wlo":{"proPhase":2}}'
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","wlo":true}'
 ```
 
 ### Hybride Freitext-Klassifikation (`POST /api/classify`)

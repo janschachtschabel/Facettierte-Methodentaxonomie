@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
+import { vergleichsform } from '@fmt/core';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
 
@@ -139,7 +140,7 @@ export const WLO_INHALTSTYPEN = [
 ] as const;
 export type WloInhaltstyp = (typeof WLO_INHALTSTYPEN)[number];
 
-export const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
+const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
   primar: 'http://w3id.org/openeduhub/vocabs/educationalContext/grundschule',
   sek1: 'http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_1',
   sek2: 'http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_2',
@@ -528,18 +529,6 @@ async function fetchEduSharing(
   }
   const data = (await res.json()) as { nodes?: WloNode[] };
   return normalizeWloNodes(Array.isArray(data.nodes) ? data.nodes : []);
-}
-
-/** Kleinschreibung, Umlaute ausgeschrieben, „ph“ als „f“ (Photosynthese = Fotosynthese), nur Buchstaben und Ziffern. */
-export function vergleichsform(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/ä/g, 'ae')
-    .replace(/ö/g, 'oe')
-    .replace(/ü/g, 'ue')
-    .replace(/ß/g, 'ss')
-    .replace(/ph/g, 'f')
-    .replace(/[^a-z0-9]+/g, ' ');
 }
 
 /**

@@ -7,9 +7,12 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { brauchtThemenmaterial } from '@fmt/core';
+import { loadCatalogStore } from '../../apps/server/src/catalog-store.js';
 import { suchstufen, type Phase } from './bausteine.mjs';
 
 const [ein, ausPlaene, ausSuchen, ...teile] = process.argv.slice(2);
+const { bundle } = loadCatalogStore('dist-data') as any;
 const zeilen = (p: string): any[] => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
 const faelle = new Map(zeilen(ein).map((f) => [f.fall, { begriffe: f.begriffe as string[], fach: f.oeh_uri as string | null }]));
 const suchen = new Map<string, unknown>();
@@ -17,7 +20,7 @@ const o = fs.openSync(ausPlaene, 'w');
 let plaene = 0;
 for (const p of teile.flatMap(zeilen)) {
   const { begriffe, fach } = faelle.get(p.fall)!;
-  const stufen = p.phasen.some((ph: Phase) => ph.brauchtThemenmaterial) ? suchstufen(begriffe, fach ? [fach] : []) : [];
+  const stufen = p.phasen.some((ph: Phase) => brauchtThemenmaterial(bundle, ph.kennung)) ? suchstufen(begriffe, fach ? [fach] : []) : [];
   const suche = stufen.length ? crypto.createHash('sha1').update(JSON.stringify(stufen)).digest('hex').slice(0, 16) : null;
   if (suche) suchen.set(suche, { suche, stufen });
   plaene++;

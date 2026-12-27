@@ -669,6 +669,10 @@ export interface WloMaterialrollen {
   inhaltstypen: Record<string, { uri: string; label: string }>;
   /** Method id → content type keys, most important first. */
   methoden: Record<string, string[]>;
+  /** Method id → why the automatic material proposals search nothing for it, although its material belongs to the topic. */
+  ohneVorschlag?: Record<string, string>;
+  /** Methods that need several materials side by side: up to two proposals per phase instead of one. */
+  mehrere?: string[];
 }
 
 export interface RuleMeta {

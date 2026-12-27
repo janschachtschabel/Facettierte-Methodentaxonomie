@@ -6,38 +6,27 @@
  * Kette und Merkmale kommen aus den vorhandenen Etiketten statt aus dem Stundenleser. Abläufe, für die die App nur eine einzelne Phase vorschlägt, zählt die Ausgabe und lässt sie aus.
  */
 import fs from 'node:fs';
-import { gestaltePhase, phasenVorlage, wloInhaltstypenFuerMethode } from '@fmt/core';
+import { gestaltePhase, phasenVorlage } from '@fmt/core';
 import { loadCatalogStore, schemeValues } from '../../apps/server/src/catalog-store.js';
 import { buildScenarioPlanZeroLlm } from '../../apps/server/src/llm/briefings.js';
-import { WLO_INHALTSTYP_LABEL, istInhaltstyp } from '../../apps/server/src/routes/oer.js';
-import { lernziele, themaAusPlanung, type Phase } from './bausteine.mjs';
+import { STUFE_JE_BEREICH, lernziele, themaAusPlanung, type Phase } from './bausteine.mjs';
 
 const [ein, ausPlaene] = process.argv.slice(2);
 const [teil, von] = (process.env.TEIL || '0/1').split('/').map(Number);
-const STUFE: Record<string, string> = {
-  Primarstufe: 'primar', 'Sekundarstufe I': 'sek1', 'Sekundarstufe II': 'sek2', 'Berufliche Bildung': 'berufsbildung', Hochschule: 'hochschule', Erwachsenenbildung: 'erwachsenenbildung'
-};
 const MERKMALE = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung'];
 
 const store: any = loadCatalogStore('dist-data');
 store.textmodell = null;
 const interaktion = new Map(schemeValues(store.bundle, 'interaktion').map((w) => [w.id, w.label]));
 const handlungen: ReadonlyMap<string, unknown> | ReadonlySet<string> = store.suchkern.suche.aktionen;
-const auszeichnung = store.bundle.materialEntwurf?.auszeichnung.methoden ?? {};
-
-/** Braucht die Methode Material zum Thema: ausdrücklich, oder vorzubereitendes bzw. besonderes Material mit einer Materialrolle. */
-function brauchtThemenmaterial(kennung: string, rolle: readonly string[]): boolean {
-  const m = auszeichnung[kennung];
-  return !!m && (m.herkunft?.includes('thema') || (['vorzubereiten', 'speziell'].includes(m.bedarf) && rolle.length > 0));
-}
 
 const faelle = fs.readFileSync(ein, 'utf8').split('\n').filter(Boolean).filter((_, i) => i % von === teil).map((z) => JSON.parse(z));
 const plaene = fs.openSync(ausPlaene, 'w');
-const zahl = { ablaeufe: 0, einzelphase: 0, phasen: 0, bedarf: 0 };
+const zahl = { ablaeufe: 0, einzelphase: 0, phasen: 0 };
 const start = Date.now();
 for (const f of faelle) {
   const thema = themaAusPlanung(f.antwort) ?? f.begriffe.join(', ');
-  const bildungsstufe = STUFE[f.bereich];
+  const bildungsstufe = STUFE_JE_BEREICH[f.bereich];
   // Die Etiketten kennen Lernhandlungen, die das Anfragefeld nicht annimmt (act.write).
   if (f.labels.handlung && !handlungen.has(f.labels.handlung)) f.labels.handlung = null;
   const merkmale = Object.fromEntries(MERKMALE.filter((m) => f.labels[m]).map((m) => [m, f.labels[m]]));
@@ -53,17 +42,13 @@ for (const f of faelle) {
   const phasen: Phase[] = reihen.map((r: any, i: number) => {
     const b = store.blocksById.get(r.methodId);
     const text = gestaltePhase(b, { thema, dauerMin: r.durationMin }, phasenVorlage(store.bundle, b.kennung));
-    const rolle = wloInhaltstypenFuerMethode(store.data, b.kennung);
     return {
       nr: i + 1, von: reihen.length, phase: r.phaseLabel, dauerMin: r.durationMin, sozialform: (b.interaktion ?? []).map((x: string) => interaktion.get(x) ?? x),
-      kennung: b.kennung, methode: b.name, kurz: b.kurzbeschreibung, schritte: b.durchfuehrung ?? [], lehrkraft: text.teacherAction, lernende: text.learnerAction,
-      brauchtThemenmaterial: brauchtThemenmaterial(b.kennung, rolle), inhaltstypen: rolle.filter(istInhaltstyp).map((t) => WLO_INHALTSTYP_LABEL[t])
+      kennung: b.kennung, methode: b.name, kurz: b.kurzbeschreibung, schritte: b.durchfuehrung ?? [], lehrkraft: text.teacherAction, lernende: text.learnerAction
     };
   });
-  const bedarf = phasen.filter((p) => p.brauchtThemenmaterial).length;
   zahl.ablaeufe++;
   zahl.phasen += phasen.length;
-  zahl.bedarf += bedarf;
   fs.writeSync(plaene, JSON.stringify({ fall: f.fall, thema, fach: f.fach, stufe: f.niveau ?? f.bereich, bereich: f.bereich, ziele: lernziele(f.antwort), kette: f.labels.kette ?? null, phasen }) + '\n');
 }
 console.log(JSON.stringify({ ...zahl, sekunden: (Date.now() - start) / 1000, msJeAblauf: Math.round((Date.now() - start) / faelle.length) }));

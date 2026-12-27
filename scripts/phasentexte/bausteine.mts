@@ -1,6 +1,11 @@
 /** Reine Funktionen des Durchlaufs für die Phasentexte (Anleitung: LIESMICH.md); getestet in apps/server/test/phasentexte.test.ts. */
 import crypto from 'node:crypto';
-import { vergleichsform } from '../../apps/server/src/routes/oer.js';
+import { vergleichsform } from '@fmt/core';
+
+/** Code der Bildungsstufe je Bereich der synthetischen Abläufe; der Elementarbereich hat in der App keinen. */
+export const STUFE_JE_BEREICH: Record<string, string> = {
+  Primarstufe: 'primar', 'Sekundarstufe I': 'sek1', 'Sekundarstufe II': 'sek2', 'Berufliche Bildung': 'berufsbildung', Hochschule: 'hochschule', Erwachsenenbildung: 'erwachsenenbildung'
+};
 
 export interface Phase {
   nr: number;
@@ -15,21 +20,13 @@ export interface Phase {
   /** Sofort-Ausarbeitung der App (gestaltePhase). */
   lehrkraft: string;
   lernende: string;
-  brauchtThemenmaterial: boolean;
-  /** WLO-Inhaltstypen der Materialrolle als Klartext, wichtigster zuerst. */
-  inhaltstypen: string[];
 }
 
-export interface Treffer {
-  id: string;
+/** Was die Eingabe von einem Material nennt. */
+export interface Material {
   titel: string;
-  beschreibung: string | null;
-  schlagworte: string[];
   inhaltstyp: string | null;
-  fach: string[];
-  bildungsstufe: string[];
-  wwwurl: string;
-  lizenz: string | null;
+  beschreibung: string | null;
 }
 
 export interface Rahmen {
@@ -71,7 +68,7 @@ type Kriterium = { property: string; values: string[] };
 
 /**
  * Suchen zu einem Thema; der Abruf geht nur weiter, solange zu wenig Treffer da sind. Begriffe: stärkster zuerst. Die Bildungsstufe
- * filtert hier nicht, in der Probe blieb die engste Suche damit fast immer leer; sie zählt erst bei der Auswahl.
+ * filtert hier nicht, in der Probe blieb die engste Suche damit fast immer leer; sie zählt erst bei der Auswahl (waehlePhasenmaterial).
  */
 export function suchstufen(begriffe: readonly string[], fachUris: readonly string[]): Kriterium[][] {
   const [erster, zweiter] = begriffe;
@@ -87,71 +84,10 @@ export function suchstufen(begriffe: readonly string[], fachUris: readonly strin
   return stufen;
 }
 
-const LANGE_PHASE_MIN = 20;
-/** Stufen, deren Material auch passt; andere Angaben bei WLO („Schule“, „Fortbildung“) sagen nichts Genaues und zählen wie keine. */
-const NACHBARSTUFEN: Record<string, string[]> = {
-  Elementarbereich: ['Primarstufe'],
-  Primarstufe: ['Elementarbereich'],
-  'Sekundarstufe I': ['Sekundarstufe II'],
-  'Sekundarstufe II': ['Sekundarstufe I', 'Hochschule'],
-  'Berufliche Bildung': ['Sekundarstufe II', 'Erwachsenenbildung'],
-  Hochschule: ['Sekundarstufe II'],
-  Erwachsenenbildung: ['Sekundarstufe I', 'Sekundarstufe II', 'Berufliche Bildung']
-};
-const HAUPTWORT = /\p{Lu}[\p{L}-]{3,}/gu;
-
-/**
- * Wie gut ein Treffer zum Thema passt; 0 heißt nicht belegt. Ein einzelnes Wort ist oft mehrdeutig („Aufklärung“ in Medizin und
- * Literatur). Deshalb müssen zwei verschiedene Themenwörter vorkommen, oder der stärkste Begriff steht in Titel oder
- * Schlagwörtern und das Fach stimmt.
- */
-export function themenbezug(t: Treffer, r: Pick<Rahmen, 'thema' | 'fach'>, begriffe: readonly string[]): number {
-  const vorn = vergleichsform([t.titel, ...t.schlagworte].join(' '));
-  const alles = `${vorn} ${vergleichsform(t.beschreibung ?? '')}`;
-  // Kurze Wörter zählen nur am Wortanfang („Note“ nicht in „Fußnote“).
-  const steht = (w: string, text: string) => ` ${text}`.includes(w.length <= 5 ? ` ${w}` : w);
-  const woerter = new Set([...begriffe, ...(r.thema.match(HAUPTWORT) ?? [])].map((w) => vergleichsform(w).trim()).filter(Boolean));
-  const belegt = [...woerter].filter((w) => steht(w, alles));
-  const imFach = !!r.fach && t.fach.some((f) => vergleichsform(f).trim() === vergleichsform(r.fach!).trim());
-  const stark = vergleichsform(begriffe[0] ?? '').trim();
-  const reicht = belegt.length >= 2 ? belegt.some((w) => steht(w, vorn)) : imFach && !!stark && steht(stark, vorn);
-  return reicht ? belegt.length + belegt.filter((w) => steht(w, vorn)).length + (imFach ? 1 : 0) : 0;
-}
-
-/** 1 für die eigene Stufe, 0 für Nachbarstufen oder ohne Angabe, null für ausdrücklich andere Stufen. */
-function stufenwert(t: Treffer, bereich: string): number | null {
-  const genannt = t.bildungsstufe.filter((s) => s in NACHBARSTUFEN);
-  if (genannt.includes(bereich)) return 1;
-  return !genannt.length || genannt.some((s) => NACHBARSTUFEN[bereich]?.includes(s)) ? 0 : null;
-}
-
-/**
- * Vorläufige Auswahl, bis die App eine eigene Funktion dafür hat: Phasen ohne Bedarf an Themenmaterial bleiben leer, jeder Treffer
- * kommt einmal vor. Mehr Themenbezug, die eigene Bildungsstufe und eine Beschreibung gehen vor, ausdrücklich andere Stufen
- * entfallen. In der Regel ein Material; zwei nur in langen Phasen, wenn beide zur Materialart der Methode passen.
- */
-export function materialJePhase(r: Pick<Rahmen, 'thema' | 'fach'> & { bereich: string }, phasen: readonly Phase[], treffer: readonly Treffer[], begriffe: readonly string[]): Treffer[][] {
-  const zumThema = treffer
-    .map((t) => ({ t, bezug: themenbezug(t, r, begriffe), stufe: stufenwert(t, r.bereich) }))
-    .filter((x) => x.bezug > 0 && x.stufe !== null)
-    .map((x) => ({ t: x.t, wert: x.bezug + x.stufe! + (x.t.beschreibung ? 1 : 0) }))
-    .sort((a, b) => b.wert - a.wert)
-    .map((x) => x.t);
-  const vergeben = new Set<string>();
-  return phasen.map((p) => {
-    if (!p.brauchtThemenmaterial) return [];
-    const frei = zumThema.filter((t) => !vergeben.has(t.wwwurl));
-    const passend = frei.filter((t) => t.inhaltstyp != null && p.inhaltstypen.includes(t.inhaltstyp));
-    const wahl = p.dauerMin >= LANGE_PHASE_MIN && passend.length >= 2 ? passend.slice(0, 2) : [passend[0] ?? frei[0]].filter(Boolean);
-    for (const t of wahl) vergeben.add(t.wwwurl);
-    return wahl;
-  });
-}
-
 const mitPunkt = (s: string) => (/[.!?…]$/.test(s) ? s : `${s}.`);
 
 /** Eingabe des Modells zu einer Phase (Index in phasen). */
-export function eingabeText(r: Rahmen, phasen: readonly Phase[], i: number, material: readonly Treffer[]): string {
+export function eingabeText(r: Rahmen, phasen: readonly Phase[], i: number, material: readonly Material[]): string {
   const p = phasen[i];
   const nachbar = (n: Phase | undefined) => (n ? `${n.phase} mit ${n.methode}. ${n.kurz}` : null);
   const zeilen: Array<[string, string | null]> = [

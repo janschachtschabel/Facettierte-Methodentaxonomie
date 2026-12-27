@@ -8,9 +8,12 @@
  */
 import fs from 'node:fs';
 import readline from 'node:readline';
+import { brauchtThemenmaterial, waehlePhasenmaterial } from '@fmt/core';
+import { STUFE_JE_BEREICH, eingabeText, stichprobe, teilNachThema, zurueckgehalteneMethode, type Phase, type Rahmen } from './bausteine.mjs';
+import { loadCatalogStore } from '../../apps/server/src/catalog-store.js';
 import { normalizeWloNodes } from '../../apps/server/src/routes/oer.js';
-import { eingabeText, materialJePhase, stichprobe, teilNachThema, zurueckgehalteneMethode, type Phase, type Rahmen } from './bausteine.mjs';
 
+const { bundle } = loadCatalogStore('dist-data') as any;
 const [einPlaene, einTreffer, aus, ausVersuch] = process.argv.slice(2);
 type Plan = Rahmen & { fall: string; bereich: string; kette: string | null; begriffe: string[]; suche: string | null; phasen: Phase[] };
 const zeilen = (p: string) => readline.createInterface({ input: fs.createReadStream(p, 'utf8'), crlfDelay: Infinity });
@@ -26,12 +29,15 @@ for await (const z of zeilen(einPlaene)) {
 }
 
 const o = fs.openSync(aus, 'w');
-const zahl = { ablaeufe: 0, sucheFehlt: 0, ohneTreffer: 0, ohneMaterial: 0, phasen: 0, bedarf: 0, material1: 0, material2: 0 };
+const zahl = { ablaeufe: 0, sucheFehlt: 0, ohneTreffer: 0, ohneMaterial: 0, phasen: 0, bedarf: 0, unsicher: 0, material1: 0, material2: 0 };
 const laengen: number[] = [];
 const alle: ReturnType<typeof schreibe> = [];
 
 function schreibe(p: Plan, nodes: any[]) {
-  const material = materialJePhase(p, p.phasen, normalizeWloNodes(nodes), p.begriffe);
+  // Dieselbe Auswahl wie in der App; Unsicheres (alternativen) kommt nicht in die Daten.
+  const rahmen = { thema: p.thema, fach: p.fach ?? undefined, bildungsstufe: STUFE_JE_BEREICH[p.bereich] };
+  const wahl = waehlePhasenmaterial(bundle, p.phasen.map((ph) => ({ key: String(ph.nr), methodId: ph.kennung })), rahmen, { treffer: normalizeWloNodes(nodes) });
+  const material = wahl.map((w) => w.treffer);
   zahl.ablaeufe++;
   if (p.suche && !nodes.length) zahl.ohneTreffer++;
   if (!material.some((m) => m.length)) zahl.ohneMaterial++;
@@ -40,12 +46,14 @@ function schreibe(p: Plan, nodes: any[]) {
     const eingabe = eingabeText(p, p.phasen, i, material[i]);
     laengen.push(eingabe.length);
     zahl.phasen++;
-    if (ph.brauchtThemenmaterial) zahl.bedarf++;
+    const bedarf = brauchtThemenmaterial(bundle, ph.kennung);
+    if (bedarf) zahl.bedarf++;
+    if (wahl[i].luecke === 'unsicher') zahl.unsicher++;
     if (m.length === 1) zahl.material1++;
     if (m.length === 2) zahl.material2++;
     const zeile = {
       id: `${p.fall}-${ph.nr}`, fall: p.fall, teil: teilNachThema(p.begriffe[0] ?? p.thema), bereich: p.bereich, fach: p.fach, thema: p.thema, kette: p.kette, phase: ph.phase,
-      methode: ph.kennung, dauerMin: ph.dauerMin, brauchtThemenmaterial: ph.brauchtThemenmaterial, material: m, eingabe
+      methode: ph.kennung, dauerMin: ph.dauerMin, brauchtThemenmaterial: bedarf, material: m, eingabe
     };
     fs.writeSync(o, JSON.stringify(zeile) + '\n');
     return zeile;
