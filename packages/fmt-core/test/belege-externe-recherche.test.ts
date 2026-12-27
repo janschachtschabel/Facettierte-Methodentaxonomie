@@ -71,9 +71,9 @@ describe('Antworten der externen Recherche, geprüft eingebaut', () => {
     expect(methode('pro-contra-debatte').evidenz.map((e) => `${e.grad}/${e.evidenzBezug}`)).toEqual(['C/programm', 'C/methode']);
   });
 
-  it('jeder Ansatz hat eine Quelle, bis auf die ausdrücklich offenen', () => {
+  it('jeder Ansatz hat eine Quelle', () => {
     const { ansaetze } = lies<{ ansaetze: Array<{ id: string; quelle?: string }> }>('fmt4', 'ansatzregister.json');
-    expect(ansaetze.filter((a) => !a.quelle).map((a) => a.id).sort()).toEqual(['approach.berufsorientiert']);
+    expect(ansaetze.filter((a) => !a.quelle).map((a) => a.id).sort()).toEqual([]);
   });
 
   it('Unterstützungsbedarfe: neue Quellen ändern die Einstufung der Regel nicht', () => {
@@ -138,5 +138,56 @@ describe('Zweite Runde der externen Recherche', () => {
     const quelle = muster.find((m) => m.id === `sequence.${id}`)?.quelle ?? '';
     expect(quelle).toContain(stelle);
     expect(quelle).toContain('Wirkung der ganzen Phasenfolge nicht belegt');
+  });
+});
+
+/** Third round (O1 to O3), checked on 2026-12-27: [id, address of the model, address of a study or null]. */
+const MUSTER_RUNDE_3: Array<[string, string, string | null]> = [
+  ['explicit_instruction', 'teachingtools.uzh.ch', '10.3102/0034654317751919'],
+  ['concept_building', 'josefleisen.de', '10.3102/00346543211019105'],
+  ['scientific_inquiry', 'media.bscs.org', '10.3102/0034654315627366'],
+  ['cooperative_construction', 'methodenkartei.uni-oldenburg.de', '10.1037/edu0000730'],
+  ['problem_based_learning', 'lehreladen.ruhr-uni-bochum.de', '10.1016/s0959-4752(02)00025-7'],
+  ['project_based', 'beltz.de', '10.1016/j.edurev.2018.11.001'],
+  ['argumentation_judgment', 'bpb.de', '10.3102/0013189x08330540'],
+  ['creative_production', 'ku.de', '10.1016/j.destud.2015.04.004'],
+  ['source_work', 'klett.de', '10.1080/07370008.2011.634081'],
+  ['peer_review', 'starkerstart.uni-frankfurt.de', '10.1080/02602938.2018.1545896'],
+  ['flipped_qa', 'die-bonn.de', '10.3389/feduc.2022.956416'],
+  ['task_based_language', 'Willis', '10.1177/13621688231167573'],
+  ['diagnostic_support', 'sinus-an-grundschulen.de', '10.1111/ldrp.12172'],
+  ['group_decision', 'pedocs.de', '10.1080/09500693.2011.617789'],
+  ['kickoff', 'aseminar.schule.de', '10.3102/00028312017002211'],
+  ['sel_regulation', 'pedocs.de', '10.1007/s10567-019-00308-x'],
+  ['self_regulated_learning', '10.3389/fpsyg.2017.00422', '10.1007/s11409-008-9029-x'],
+  ['experiential_cycle', 'Kolb', '10.1177/1053825914547153'],
+  ['mastery_loop', 'bildungsserver.berlin-brandenburg.de', '10.3102/00346543060002265'],
+  ['observe_interpret_respond', 'dji.de', null]
+];
+
+describe('Dritte Runde der externen Recherche', () => {
+  const { muster } = lies<{ muster: Array<{ id: string; quelle?: string }> }>('fmt4', 'ablaufmuster.json');
+  const quelle = (id: string) => muster.find((m) => m.id === `sequence.${id}`)?.quelle ?? '';
+
+  it('jede Phasenfolge hat eine Quelle', () => {
+    expect(muster.filter((m) => !m.quelle).map((m) => m.id)).toEqual([]);
+  });
+
+  it.each(MUSTER_RUNDE_3)('sequence.%s: Modell, Studie und Grenze genannt', (id, modell, studie) => {
+    expect(quelle(id)).toContain(modell);
+    if (studie) expect(quelle(id)).toContain(studie);
+    expect(quelle(id)).toContain('Wirkung der ganzen Phasenfolge nicht belegt');
+  });
+
+  it('5E: als einzige Folge selbst geprüft, aber nur für längere Einheiten', () => {
+    expect(quelle('inquiry_5e')).toContain('10.1177/23328584241269866');
+    expect(quelle('inquiry_5e')).toContain('nicht für einzelne Stunden');
+  });
+
+  it('Klassenrat, Gruppenpuzzle und Flipped Classroom nennen die Grenzen', () => {
+    expect(methode('klassenrat').evidenz[0].befund).toMatch(/^Nur als Praxis belegt: .*Eine Wirkungsstudie wurde nicht gefunden\.$/);
+    expect(methode('gruppenpuzzle').evidenz.map((e) => `${e.grad}/${e.evidenzBezug}`)).toEqual(['A/prinzip', 'B/methode']);
+    expect(methode('gruppenpuzzle').evidenz[1].quelle).toContain('Stanczak et al. 2022');
+    expect(methode('flipped').evidenz[0].umstritten).toContain('Kapur et al. 2022');
   });
 });

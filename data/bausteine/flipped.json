@@ -180,7 +180,8 @@
       "evidenzBezug": "methode",
       "befund": "g ≈ 0,36, stark heterogen",
       "quelle": "van Alten et al. 2019",
-      "geltung": "Überwiegend Hochschule; Sekundarstufe wenig vertreten"
+      "geltung": "Überwiegend Hochschule; Sekundarstufe wenig vertreten",
+      "umstritten": "In einer Metaanalyse über 173 Studien war eine eher herkömmliche Präsenzphase wirksamer als aktives Lernen (Kapur et al. 2022)"
     }
   ],
   "quellen": [
@@ -192,6 +193,11 @@
     },
     {
       "titel": "van Alten et al. (2019): Effects of flipping the classroom",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kapur et al. 2022 – Metaanalyse zur Gestaltung von Flipped Learning",
+      "url": "https://doi.org/10.3389/feduc.2022.956416",
       "quelltyp": "fachliteratur"
     }
   ],
