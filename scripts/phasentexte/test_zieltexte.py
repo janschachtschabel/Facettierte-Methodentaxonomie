@@ -56,6 +56,31 @@ class Urteil(unittest.TestCase):
         self.assertEqual((e['neu']['phasen_mit_erfundenem'], e['heute']['phasen_mit_erfundenem']), (0, 1))
 
 
+class Nachschreiben(unittest.TestCase):
+    OHNE = 'Sie lesen gemeinsam weiter. ' * 14
+    MIT = 'Die Lernenden sehen „Das Klima“. ' + OHNE
+
+    def test_nur_phasen_deren_text_das_material_nicht_nennt(self):
+        p = [phase(id='a'), phase(id='b'), phase(id='c', material=[]), phase(id='d')]
+        self.assertEqual([x['id'] for x in z.ohne_material(p, {'a': self.OHNE, 'b': self.MIT, 'c': self.OHNE})], ['a'])
+
+    def test_uebernimmt_nur_einwandfreie_neue_texte(self):
+        p = [phase(id=i) for i in 'abcd']
+        alt = {i: self.OHNE for i in 'abcd'}
+        texte, zahlen = z.uebernimm(p, alt, {'a': self.MIT, 'b': 'UNPASSEND', 'c': self.OHNE, 'x': self.MIT})
+        self.assertEqual(texte, {**alt, 'a': self.MIT})
+        self.assertEqual(zahlen, {'ersetzt': 1, 'unpassend': 1, 'mangelhaft': 1})
+
+
+class Pruefer(unittest.TestCase):
+    def test_vergleich_mit_den_urteilen(self):
+        def urteil(neu_nr, erfunden):
+            return json.dumps({'bester': 1, 'texte': [{'nr': n, 'erfunden': erfunden if n == neu_nr else ['heute']} for n in (1, 2)]})
+        urteile = {'a__nh': urteil(1, ['x']), 'a__hn': urteil(2, []), 'b__nh': urteil(1, []), 'b__hn': urteil(2, []), 'c__nh': urteil(1, ['y']), 'c__hn': urteil(2, ['y'])}
+        funde = {'a': '{"erfunden": []}', 'b': '{"erfunden": ["z"]}', 'c': '{"erfunden": ["y"]}'}
+        self.assertEqual(z.pruefer_vergleich(urteile, funde), {'phasen': 3, 'laut_urteil': 2, 'in_beiden_urteilen': 1, 'gemeldet': 2, 'davon_laut_urteil': 1, 'gefunden_von_beiden': 1})
+
+
 class FalscherClient:
     """Batch-Schnittstelle, die sofort fertig ist und jede Anfrage beantwortet."""
     def __init__(self):

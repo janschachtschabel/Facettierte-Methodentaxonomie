@@ -4,6 +4,10 @@
   python zieltexte.py pruefen    <phasen.jsonl> <texte.jsonl>                    automatische Prüfung, ohne Anfrage
   python zieltexte.py urteile    <phasen.jsonl> <texte.jsonl> <urteile.jsonl>    vergleicht blind mit der heutigen Ausarbeitung
   python zieltexte.py antworten  <auftraege.jsonl> <antworten.jsonl>             beantwortet fertige Aufträge (app-vergleich.mts)
+  python zieltexte.py nachschreiben <phasen.jsonl> <texte.jsonl> <neu.jsonl>                   schreibt Texte neu, die ihr Material nicht nennen
+  python zieltexte.py uebernehmen   <phasen.jsonl> <texte.jsonl> <neu.jsonl> <aus.jsonl>       setzt die einwandfreien davon ein
+  python zieltexte.py erfunden      <phasen.jsonl> <texte.jsonl> <funde.jsonl>                 Haiku sucht Erfundenes je Text
+  python zieltexte.py vergleichen   <phasen.jsonl> <texte.jsonl> <urteile.jsonl> <funde.jsonl> Haikus Funde gegen Sonnets Urteile
 
 phasen.jsonl braucht id, eingabe und material (Titel), für die Urteile auch heute (vorpruefung.mts). Braucht das Paket anthropic und
 den Schlüssel in ANTHROPIC_API_KEY. Ein neuer Aufruf holt gestellte Batches ab (<ausgabe>.batches) und stellt nur, was fehlt.
@@ -31,6 +35,8 @@ FORMAT = {'type': 'json_schema', 'schema': {
             'type': 'object', 'additionalProperties': False, 'required': ['nr', 'themenbezug', 'erfunden', 'material', 'methode', 'deutsch'], 'properties': {
                 'nr': {'type': 'integer', 'enum': [1, 2]}, 'themenbezug': STUFE, 'erfunden': {'type': 'array', 'items': {'type': 'string'}},
                 'material': {'type': 'string', 'enum': ['richtig', 'falsch', 'fehlt', 'erfunden', 'entfällt']}, 'methode': {'type': 'boolean'}, 'deutsch': STUFE}}}}}}
+
+FUNDE = {'type': 'json_schema', 'schema': {'type': 'object', 'additionalProperties': False, 'required': ['erfunden'], 'properties': {'erfunden': {'type': 'array', 'items': {'type': 'string'}}}}}
 
 
 def zeilen(pfad):
@@ -152,12 +158,58 @@ def auswertung(urteile):
                 'bester': sum(w['bester']), 'urteile': len(w['bester']), 'phasen_mit_erfundenem': len({p for p, _ in w['erfunden']}), 'erfunden': w['erfunden']} for k, w in werte.items()}
 
 
-def main(befehl, phasen, texte, urteile=None):
+def ohne_material(phasen, texte):
+    """Phasen, deren Text das zugeordnete Material nicht nennt."""
+    return [p for p in phasen if p['id'] in texte and 'material fehlt' in maengel(texte[p['id']], p)]
+
+
+def uebernimm(phasen, texte, neu):
+    """Ersetzt Texte durch die nachgeschriebenen, aber nur, wenn die automatische Prüfung nichts findet."""
+    aus, zahlen = dict(texte), collections.Counter(ersetzt=0, unpassend=0, mangelhaft=0)
+    for p in phasen:
+        t = neu.get(p['id'])
+        if t is None:
+            continue
+        if 'UNPASSEND' in t:
+            zahlen['unpassend'] += 1
+        elif maengel(t, p):
+            zahlen['mangelhaft'] += 1
+        else:
+            aus[p['id']] = t
+            zahlen['ersetzt'] += 1
+    return aus, dict(zahlen)
+
+
+def pruefer_vergleich(urteile, funde):
+    """Findet der günstige Prüfer dieselben Phasen mit Erfundenem wie die beiden Urteile von Sonnet?"""
+    sonnet = collections.defaultdict(list)
+    for kennung, antwort in urteile.items():
+        phase, folge = kennung.rsplit('__', 1)
+        neu = next(t for t in json.loads(antwort)['texte'] if folge[t['nr'] - 1] == 'n')
+        sonnet[phase].append(bool(neu['erfunden']))
+    ids = [i for i in sonnet if i in funde]
+    eines, beide = ({i for i in ids if art(sonnet[i])} for art in (any, all))
+    gemeldet = {i for i in ids if json.loads(funde[i])['erfunden']}
+    return {'phasen': len(ids), 'laut_urteil': len(eines), 'in_beiden_urteilen': len(beide), 'gemeldet': len(gemeldet), 'davon_laut_urteil': len(gemeldet & eines), 'gefunden_von_beiden': len(gemeldet & beide)}
+
+
+def main(befehl, phasen, texte, urteile=None, funde=None):
     p = zeilen(phasen)
     if befehl == 'pruefen':
         t = {z['id']: z['text'] for z in zeilen(texte) if z['text']}
         funde = {x['id']: m for x in p if x['id'] in t and (m := maengel(t[x['id']], x))}
         print(json.dumps({'texte': len(t), 'mit_maengeln': len(funde), 'funde': funde}, ensure_ascii=False, indent=1))
+        return
+    t = {z['id']: z['text'] for z in zeilen(texte) if z['text']}
+    if befehl == 'uebernehmen':
+        neu, zahlen = uebernimm(p, t, {z['id']: z['text'] for z in zeilen(urteile) if z['text']})
+        with open(funde, 'w', encoding='utf8') as f:
+            f.writelines(json.dumps({'id': i, 'text': x}, ensure_ascii=False) + '\n' for i, x in neu.items())
+        print(json.dumps(zahlen))
+        return
+    if befehl == 'vergleichen':
+        antworten = lambda pfad: {z['id']: z['text'] for z in zeilen(pfad) if z['text']}
+        print(json.dumps(pruefer_vergleich(antworten(urteile), antworten(funde))))
         return
     import anthropic
     client = anthropic.Anthropic()
@@ -166,8 +218,11 @@ def main(befehl, phasen, texte, urteile=None):
         lauf(client, [{'custom_id': x['id'], 'eingabe': x['eingabe']} for x in p], texte, SCHREIBT, anweisung('zieltext.md'))
     elif befehl == 'antworten':
         lauf(client, p, texte, SCHREIBT, None)
+    elif befehl == 'nachschreiben':
+        lauf(client, [{'custom_id': x['id'], 'eingabe': x['eingabe']} for x in ohne_material(p, t)], urteile, SCHREIBT, anweisung('zieltext-material.md'))
+    elif befehl == 'erfunden':
+        lauf(client, [{'custom_id': x['id'], 'eingabe': f'<angaben>\n{x["eingabe"]}\n</angaben>\n<text>\n{t[x["id"]]}\n</text>'} for x in p if x['id'] in t], urteile, SCHREIBT, anweisung('erfunden.md'), FUNDE)
     elif befehl == 'urteile':
-        t = {z['id']: z['text'] for z in zeilen(texte) if z['text']}
         print(json.dumps(auswertung(lauf(client, urteilsauftraege(p, t), urteile, URTEILT, anweisung('bewertung.md'), FORMAT)), ensure_ascii=False, indent=1))
     else:
         raise SystemExit(__doc__)
