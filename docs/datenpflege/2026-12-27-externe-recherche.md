@@ -202,7 +202,7 @@ Auffällige Unterschiede zu den veröffentlichten Modellen, für die Fachprüfun
 - Berufsorientierungsprogramm (Ratschinski et al. 2018): Die Antwort meldete gemischte bis positive Wirkung. Im gelesenen Teil des Berichts zeigt die Längsschnittstudie keinen Vorsprung bei der Berufswahlkompetenz; eine geeignete Vergleichsgruppe fehlte.
 - Kapur et al. 2022: 46 ausgewertete Metaanalysen laut Zusammenfassung bei OpenAlex, nicht 48. Die Zahl steht deshalb nicht im Eintrag.
 - Gong, Cai & Cheng 2023: Text und Zusammenfassung waren nicht lesbar.
-- Forschend-entwickelndes Verfahren (Maurer 2016): Die fünf Denkstufen und die Stichprobe waren im lesbaren Teil nicht zu finden, sie sind nicht eingetragen.
+- Forschend-entwickelndes Verfahren (Maurer 2016): Die fünf Denkstufen waren im lesbaren Teil nicht zu finden und sind nicht eingetragen. Stichprobe (32 Klassen, 796 Lernende) und Ergebnis bestätigt die Zusammenfassung der Dissertation.
 - Stone 1983, Lundstrom & Baker 2009, Schmitz & Wiese 2006, Kamp et al. 2012, Gras 2024: vorhanden, aber zu weit weg von der Folge oder nicht gelesen.
 - Kolbs Lernstile: bewusst nicht übernommen.
 
