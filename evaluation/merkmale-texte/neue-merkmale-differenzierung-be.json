@@ -1,0 +1,290 @@
+{
+ "faelle": 200,
+ "leser": {
+  "vorhersagen-v5-geistbert-base-dev-alles-s42-s2.jsonl": {
+   "mittel_ab_20_genannten": {
+    "erkennen_f1": 0.8855,
+    "wert": 0.8436,
+    "verlaesslich": 0.8694
+   },
+   "verlaesslich_genug": [
+    "unterschied",
+    "zielstruktur",
+    "differenzierungsart",
+    "zuweisung",
+    "lernstandskenntnis",
+    "heterogenitaet"
+   ],
+   "je_merkmal": {
+    "unterschied": {
+     "genannt": 126,
+     "angaben": 114,
+     "erkennen_f1": 0.925,
+     "wert": 0.7382,
+     "verlaesslich": 0.8523
+    },
+    "zielstruktur": {
+     "genannt": 61,
+     "angaben": 56,
+     "erkennen_f1": 0.8889,
+     "wert": 0.9508,
+     "verlaesslich": 0.9286
+    },
+    "differenzierungsart": {
+     "genannt": 114,
+     "angaben": 84,
+     "erkennen_f1": 0.8283,
+     "wert": 0.7602,
+     "verlaesslich": 0.8774
+    },
+    "zuweisung": {
+     "genannt": 86,
+     "angaben": 81,
+     "erkennen_f1": 0.9102,
+     "wert": 0.9302,
+     "verlaesslich": 0.8889
+    },
+    "lernstandskenntnis": {
+     "genannt": 43,
+     "angaben": 32,
+     "erkennen_f1": 0.8267,
+     "wert": 0.6822,
+     "verlaesslich": 0.7292
+    },
+    "heterogenitaet": {
+     "genannt": 84,
+     "angaben": 83,
+     "erkennen_f1": 0.9341,
+     "wert": 1.0,
+     "verlaesslich": 0.9398
+    }
+   }
+  },
+  "vorhersagen-v5-geistbert-base-dev-alles-s7-s2.jsonl": {
+   "mittel_ab_20_genannten": {
+    "erkennen_f1": 0.8878,
+    "wert": 0.8568,
+    "verlaesslich": 0.906
+   },
+   "verlaesslich_genug": [
+    "unterschied",
+    "zielstruktur",
+    "differenzierungsart",
+    "zuweisung",
+    "lernstandskenntnis",
+    "heterogenitaet"
+   ],
+   "je_merkmal": {
+    "unterschied": {
+     "genannt": 126,
+     "angaben": 112,
+     "erkennen_f1": 0.9244,
+     "wert": 0.7348,
+     "verlaesslich": 0.8902
+    },
+    "zielstruktur": {
+     "genannt": 61,
+     "angaben": 53,
+     "erkennen_f1": 0.8947,
+     "wert": 0.9508,
+     "verlaesslich": 0.9434
+    },
+    "differenzierungsart": {
+     "genannt": 114,
+     "angaben": 86,
+     "erkennen_f1": 0.83,
+     "wert": 0.75,
+     "verlaesslich": 0.8899
+    },
+    "zuweisung": {
+     "genannt": 86,
+     "angaben": 80,
+     "erkennen_f1": 0.9036,
+     "wert": 0.8953,
+     "verlaesslich": 0.875
+    },
+    "lernstandskenntnis": {
+     "genannt": 43,
+     "angaben": 34,
+     "erkennen_f1": 0.8571,
+     "wert": 0.8101,
+     "verlaesslich": 0.8511
+    },
+    "heterogenitaet": {
+     "genannt": 84,
+     "angaben": 73,
+     "erkennen_f1": 0.9172,
+     "wert": 1.0,
+     "verlaesslich": 0.9863
+    }
+   }
+  },
+  "vorhersagen-v5-geistbert-base-dev-maske-s42-s2.jsonl": {
+   "mittel_ab_20_genannten": {
+    "erkennen_f1": 0.6186,
+    "wert": 0.8632,
+    "verlaesslich": 0.4743
+   },
+   "verlaesslich_genug": [
+    "unterschied"
+   ],
+   "je_merkmal": {
+    "unterschied": {
+     "genannt": 126,
+     "angaben": 145,
+     "erkennen_f1": 0.8708,
+     "wert": 0.7679,
+     "verlaesslich": 0.783
+    },
+    "zielstruktur": {
+     "genannt": 61,
+     "angaben": 200,
+     "erkennen_f1": 0.4674,
+     "wert": 0.9508,
+     "verlaesslich": 0.29
+    },
+    "differenzierungsart": {
+     "genannt": 114,
+     "angaben": 125,
+     "erkennen_f1": 0.7699,
+     "wert": 0.7164,
+     "verlaesslich": 0.695
+    },
+    "zuweisung": {
+     "genannt": 86,
+     "angaben": 200,
+     "erkennen_f1": 0.6014,
+     "wert": 0.9535,
+     "verlaesslich": 0.41
+    },
+    "lernstandskenntnis": {
+     "genannt": 43,
+     "angaben": 152,
+     "erkennen_f1": 0.4103,
+     "wert": 0.8023,
+     "verlaesslich": 0.2531
+    },
+    "heterogenitaet": {
+     "genannt": 84,
+     "angaben": 200,
+     "erkennen_f1": 0.5915,
+     "wert": 0.9881,
+     "verlaesslich": 0.415
+    }
+   }
+  },
+  "vorhersagen-v5-geistbert-base-dev-maske-s7-s2.jsonl": {
+   "mittel_ab_20_genannten": {
+    "erkennen_f1": 0.6179,
+    "wert": 0.8375,
+    "verlaesslich": 0.4672
+   },
+   "verlaesslich_genug": [
+    "unterschied"
+   ],
+   "je_merkmal": {
+    "unterschied": {
+     "genannt": 126,
+     "angaben": 146,
+     "erkennen_f1": 0.8676,
+     "wert": 0.7804,
+     "verlaesslich": 0.7915
+    },
+    "zielstruktur": {
+     "genannt": 61,
+     "angaben": 200,
+     "erkennen_f1": 0.4674,
+     "wert": 0.8852,
+     "verlaesslich": 0.27
+    },
+    "differenzierungsart": {
+     "genannt": 114,
+     "angaben": 119,
+     "erkennen_f1": 0.7897,
+     "wert": 0.6966,
+     "verlaesslich": 0.6897
+    },
+    "zuweisung": {
+     "genannt": 86,
+     "angaben": 200,
+     "erkennen_f1": 0.6014,
+     "wert": 0.907,
+     "verlaesslich": 0.39
+    },
+    "lernstandskenntnis": {
+     "genannt": 43,
+     "angaben": 157,
+     "erkennen_f1": 0.39,
+     "wert": 0.7674,
+     "verlaesslich": 0.247
+    },
+    "heterogenitaet": {
+     "genannt": 84,
+     "angaben": 200,
+     "erkennen_f1": 0.5915,
+     "wert": 0.9881,
+     "verlaesslich": 0.415
+    }
+   }
+  },
+  "HBE.jsonl": {
+   "mittel_ab_20_genannten": {
+    "erkennen_f1": 0.9153,
+    "wert": 0.8727,
+    "verlaesslich": 0.9197
+   },
+   "verlaesslich_genug": [
+    "unterschied",
+    "zielstruktur",
+    "differenzierungsart",
+    "zuweisung",
+    "lernstandskenntnis",
+    "heterogenitaet"
+   ],
+   "je_merkmal": {
+    "unterschied": {
+     "genannt": 126,
+     "angaben": 136,
+     "erkennen_f1": 0.9542,
+     "wert": 0.9187,
+     "verlaesslich": 0.8755
+    },
+    "zielstruktur": {
+     "genannt": 61,
+     "angaben": 63,
+     "erkennen_f1": 0.9032,
+     "wert": 0.918,
+     "verlaesslich": 0.8889
+    },
+    "differenzierungsart": {
+     "genannt": 114,
+     "angaben": 116,
+     "erkennen_f1": 0.9478,
+     "wert": 0.9123,
+     "verlaesslich": 0.9198
+    },
+    "zuweisung": {
+     "genannt": 86,
+     "angaben": 73,
+     "erkennen_f1": 0.9057,
+     "wert": 0.8256,
+     "verlaesslich": 0.9726
+    },
+    "lernstandskenntnis": {
+     "genannt": 43,
+     "angaben": 34,
+     "erkennen_f1": 0.8571,
+     "wert": 0.7209,
+     "verlaesslich": 0.9535
+    },
+    "heterogenitaet": {
+     "genannt": 84,
+     "angaben": 87,
+     "erkennen_f1": 0.924,
+     "wert": 0.9405,
+     "verlaesslich": 0.908
+    }
+   }
+  }
+ }
+}

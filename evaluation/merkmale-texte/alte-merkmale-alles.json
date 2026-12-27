@@ -1,0 +1,194 @@
+{
+ "faelle": 400,
+ "mittel": {
+  "bezug": 83.95,
+  "neu": 84.22,
+  "abstand": [
+   0.27,
+   -0.32,
+   0.85
+  ]
+ },
+ "je_merkmal": {
+  "ausgangspunkt": {
+   "bezug": 87.85,
+   "neu": 87.71,
+   "abstand": [
+    -0.14,
+    -2.27,
+    2.16
+   ]
+  },
+  "arbeitsgegenstand": {
+   "bezug": 85.37,
+   "neu": 86.36,
+   "abstand": [
+    0.99,
+    -0.99,
+    2.92
+   ]
+  },
+  "hauptarbeitsform": {
+   "bezug": 86.18,
+   "neu": 86.18,
+   "abstand": [
+    0.0,
+    -2.48,
+    2.59
+   ]
+  },
+  "stundenprodukt": {
+   "bezug": 82.17,
+   "neu": 81.43,
+   "abstand": [
+    -0.74,
+    -2.68,
+    1.08
+   ]
+  },
+  "stundenfunktion": {
+   "bezug": 87.89,
+   "neu": 87.42,
+   "abstand": [
+    -0.47,
+    -2.31,
+    1.38
+   ]
+  },
+  "sozialform": {
+   "bezug": 91.93,
+   "neu": 94.21,
+   "abstand": [
+    2.28,
+    -0.17,
+    4.83
+   ]
+  },
+  "vorlauf": {
+   "bezug": 99.87,
+   "neu": 100.0,
+   "abstand": [
+    0.13,
+    0.0,
+    0.38
+   ]
+  },
+  "zielart": {
+   "bezug": 86.13,
+   "neu": 86.56,
+   "abstand": [
+    0.43,
+    -1.86,
+    2.8
+   ]
+  },
+  "handlung": {
+   "bezug": 73.28,
+   "neu": 75.0,
+   "abstand": [
+    1.72,
+    -0.88,
+    4.43
+   ]
+  },
+  "kette": {
+   "bezug": 75.75,
+   "neu": 76.38,
+   "abstand": [
+    0.62,
+    -1.88,
+    3.12
+   ]
+  },
+  "bildungsstufe": {
+   "bezug": 96.52,
+   "neu": 93.62,
+   "abstand": [
+    -2.9,
+    -4.6,
+    -1.26
+   ]
+  },
+  "fachbereich": {
+   "bezug": 92.11,
+   "neu": 91.98,
+   "abstand": [
+    -0.13,
+    -2.13,
+    1.88
+   ]
+  },
+  "planungsprofil": {
+   "bezug": 98.95,
+   "neu": 98.04,
+   "abstand": [
+    -0.92,
+    -1.73,
+    -0.26
+   ]
+  },
+  "fach": {
+   "bezug": 57.26,
+   "neu": 54.25,
+   "abstand": [
+    -3.01,
+    -5.29,
+    -0.71
+   ]
+  },
+  "lernzielniveau": {
+   "bezug": 79.62,
+   "neu": 78.97,
+   "abstand": [
+    -0.64,
+    -3.22,
+    1.92
+   ]
+  },
+  "weltbezug": {
+   "bezug": 71.5,
+   "neu": 72.75,
+   "abstand": [
+    1.25,
+    -1.75,
+    4.25
+   ]
+  },
+  "repraesentation": {
+   "bezug": 81.22,
+   "neu": 83.38,
+   "abstand": [
+    2.16,
+    -0.26,
+    4.43
+   ]
+  },
+  "vorwissen": {
+   "bezug": 88.12,
+   "neu": 88.12,
+   "abstand": [
+    0.0,
+    -2.0,
+    2.0
+   ]
+  },
+  "ansatz": {
+   "bezug": 64.25,
+   "neu": 69.25,
+   "abstand": [
+    5.0,
+    1.88,
+    8.12
+   ]
+  },
+  "anleitung": {
+   "bezug": 93.11,
+   "neu": 92.86,
+   "abstand": [
+    -0.25,
+    -2.0,
+    1.51
+   ]
+  }
+ }
+}
