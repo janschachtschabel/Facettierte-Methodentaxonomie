@@ -106,9 +106,13 @@ export function materialAnzahl(data: Daten, kennung: string): number {
 const FUELLWOERTER = new Set(
   (
     'der die das den dem des ein eine einen einem einer eines und oder von vom zu zum zur im in ins am an auf mit fuer ueber bei beim als aus nach durch ' +
-    'wie was warum wer sich ist sind man kein keine ohne klasse minuten stunde stunden doppelstunde unterricht unterrichtsstunde thema konzept verstehen lernen einfuehrung einstieg erklaeren ' +
-    'ueben uebung uebungen vertiefen vertiefung anwenden anwendung grundlagen methode methoden schueler lernende einheit reihe projekt wiederholung ueberblick beispiel'
+    'wie was warum wer sich ist sind man kein keine ohne klasse minuten stunde stunden doppelstunde unterricht unterrichtsstunde thema konzept lernen einfuehrung einstieg ' +
+    'ueben uebung uebungen vertiefen vertiefung anwenden anwendung grundlagen methode methoden schueler lernende reihe projekt wiederholung ueberblick beispiel detail sicher mathe bio geo reli'
   ).split(' ')
+);
+/** Tätigkeiten im Stundentitel („Doppelkonsonanten erkennen und schreiben“); sie zählen nur, wenn sonst kein Themenwort bleibt. */
+const TAETIGKEITEN = new Set(
+  'verstehen erklaeren erkennen erstellen herstellen gestalten bauen beschreiben bestimmen untersuchen erforschen erkunden entdecken nutzen vergleichen pruefen darstellen formulieren kennen kennenlernen lesen schreiben'.split(' ')
 );
 
 /** Kleinschreibung, Umlaute ausgeschrieben, „ph“ als „f“ (Photosynthese = Fotosynthese), nur Buchstaben und Ziffern. */
@@ -124,13 +128,19 @@ export function vergleichsform(text: string): string {
     .trim();
 }
 
-/** Themenwort ohne Beugungsendung; kurze Wörter bleiben ganz. */
-const stamm = (w: string) => (w.length >= 6 ? w.replace(/(?:en|er|es|em|e|n|s)$/, '') : w);
+const ENDUNG = /(?:en|er|es|em|e|n|s)$/;
+/** Themenwort ohne Beugungsendung; Stämme unter fünf Buchstaben träfen zu viel („Wett…“ für „Wetter“), das Wort bleibt dann ganz. */
+const stamm = (w: string) => (w.replace(ENDUNG, '').length >= 5 ? w.replace(ENDUNG, '') : w);
+/** Grundform für den Vergleich ganzer Wörter („Karten“ = „Karte“, „Erster“ = „Erste“). */
+const grundform = (w: string) => (w.replace(ENDUNG, '').length >= 4 ? w.replace(ENDUNG, '') : w);
 
-/** Inhaltswörter eines Themas in Vergleichsform, ohne Füllwörter und ohne den Fachnamen. */
+/** Inhaltswörter eines Themas in Vergleichsform, ohne Füllwörter und ohne den Fachnamen; zwei Buchstaben nur als Abkürzung („KI“, „EU“). */
 export function themenwoerter(thema: string, fach = ''): string[] {
   const fachwoerter = new Set(vergleichsform(fach).split(' '));
-  return [...new Set(vergleichsform(thema).split(' ').filter((w) => w.length >= 3 && !FUELLWOERTER.has(w) && !fachwoerter.has(w)).map(stamm))];
+  const kurz = thema === thema.toUpperCase() && thema.trim().length > 3 ? [] : (thema.match(/(?<![\p{L}\d])\p{Lu}{2}(?![\p{L}\d])/gu) ?? []).map(vergleichsform);
+  const woerter = vergleichsform(thema).split(' ').filter((w) => (w.length >= 3 || kurz.includes(w)) && !FUELLWOERTER.has(w) && !fachwoerter.has(w));
+  const ohneTaetigkeit = woerter.filter((w) => !TAETIGKEITEN.has(w));
+  return [...new Set((ohneTaetigkeit.length ? ohneTaetigkeit : woerter).map(stamm))];
 }
 
 /**
@@ -142,8 +152,9 @@ const gewicht = (w: string) => (/.{3}isch$/.test(w) ? w.length / 2 : w.length);
 /** Trefferquote der Themenwörter in einem Text: gewichteter Anteil und Zahl der gefundenen Wörter. */
 function trefferquote(woerter: string[], text: string): { anteil: number; anzahl: number } {
   const ort = ` ${vergleichsform(text)} `;
-  // Kurze Wörter nur am Wortanfang („eis“ nicht in „Kreis“), längere auch im Wortinneren (Komposita).
-  const da = woerter.filter((w) => ort.includes(w.length <= 4 ? ` ${w}` : w));
+  const formen = new Set(ort.trim().split(' ').map(grundform));
+  // Abkürzungen nur als ganzes Wort, kurze Wörter nur am Wortanfang („eis“ nicht in „Kreis“), längere auch im Wortinneren (Komposita).
+  const da = woerter.filter((w) => formen.has(grundform(w)) || (w.length > 2 && ort.includes(w.length <= 4 ? ` ${w}` : w)));
   const summe = (l: string[]) => l.reduce((x, w) => x + gewicht(w), 0);
   return { anteil: woerter.length ? summe(da) / summe(woerter) : 0, anzahl: da.length };
 }
@@ -153,8 +164,15 @@ export function themennaehe(thema: string, treffer: Pick<PhasenmaterialTreffer, 
   return trefferquote(themenwoerter(thema, fach), [treffer.titel, ...treffer.schlagworte].join(' ')).anteil;
 }
 
-/** Titelteil eines Stundentitels mit Untertitel („Wildbienen – kleine Helfer der Pflanzen“); leer ohne Untertitel. */
-const titelteil = (thema: string): string => /^(.+?)(?:\s[–—-]\s|:\s)/.exec(thema.trim())?.[1] ?? '';
+const FACHNAMEN = new Set(
+  'mathematik deutsch englisch franzoesisch spanisch latein biologie fysik chemie informatik geschichte geografie erdkunde politik sozialkunde wirtschaft musik kunst sport religion ethik sachunterricht'.split(' ')
+);
+
+/** Titelteil eines Stundentitels mit Untertitel („Wildbienen – kleine Helfer der Pflanzen“); leer ohne Untertitel oder wenn er nur das Fach nennt. */
+function titelteil(thema: string): string {
+  const titel = /^(.+?)(?:\s[–—-]\s|:\s)/.exec(thema.trim())?.[1] ?? '';
+  return vergleichsform(titel).split(' ').some((w) => w.length > 2 && !FACHNAMEN.has(w)) ? titel : '';
+}
 
 /** Ab so vielen Themenwörtern wird bei Titeln mit Untertitel nur nach dem Titelteil gesucht. */
 const LANGES_THEMA = 4;
@@ -235,19 +253,41 @@ function fachvergleich(data: Daten, rahmen: PhasenmaterialRahmen, material: read
   return bereiche.includes('') ? 'offen' : 'anders';
 }
 
+const ORDNUNGSZAHLEN = ['erst', 'zweit', 'dritt', 'viert', 'fuenft'];
+
+/** Steht das Themenwort als Wort oder als Anfang einer längeren Zusammensetzung im Text? „Recht“ zählt nicht in „Rechtschreibung“. */
+const stehtFuerSich = (wort: string, formen: readonly string[]) => {
+  const g = grundform(wort);
+  return formen.some((f) => f === g || (wort.length >= 6 && f.startsWith(wort)));
+};
+
+/** Ist das Thema im Text ganz genannt? Bis drei Themenwörter alle, darüber drei von fünf; bei Untertiteln genügt der ganze Titelteil. */
+function nenntGanzesThema(thema: string, fach: string | undefined, text: string): boolean {
+  const formen = vergleichsform(text).split(' ').map(grundform);
+  const eigene = ORDNUNGSZAHLEN.filter((z) => vergleichsform(thema).split(' ').map(grundform).includes(z));
+  // „Zweiter Weltkrieg“ gehört nicht zum „Ersten“, auch wenn sonst alles stimmt.
+  if (eigene.length && !eigene.some((z) => formen.includes(z)) && ORDNUNGSZAHLEN.some((z) => formen.includes(z))) return false;
+  const genannt = (woerter: string[], anteil: number) => woerter.length > 0 && woerter.filter((w) => stehtFuerSich(w, formen)).length >= woerter.length * anteil;
+  const woerter = themenwoerter(thema, fach);
+  return genannt(woerter, woerter.length > 3 ? 0.6 : 1) || genannt(themenwoerter(titelteil(thema), fach), 1);
+}
+
 /**
- * Darf der Treffer ohne Nachfrage in den Plan? Nur wenn Fach und Bildungsstufe nicht widersprechen und das Thema im Titel
- * steht; in den Schlagworten genügen zwei Themenwörter oder eines, das auch die Beschreibung nennt (bei gleichem Fachbereich).
- * Alles andere, was zum Thema gehört, steht nur zur Wahl.
+ * Darf der Treffer ohne Nachfrage in den Plan? Nur wenn Bildungsstufe und Fach nicht widersprechen und Titel und
+ * Schlagworte das ganze Thema nennen (ein Grundwort wie „Revolution“ genügt nicht). Steht das Thema nicht im Titel und
+ * trägt es nur ein Wort, müssen es auch die Beschreibung nennen und der Fachbereich gleich sein. Bei anderem Fachbereich
+ * muss ein mehrteiliges Thema ganz im Titel stehen. Alles andere, was zum Thema gehört, steht nur zur Wahl.
  */
 function istSicher(data: Daten, rahmen: PhasenmaterialRahmen, treffer: PhasenmaterialTreffer): boolean {
+  const { thema, fach } = rahmen;
   if (stufeWiderspricht(rahmen.bildungsstufe, treffer.bildungsstufe ?? [])) return false;
-  const woerter = themenwoerter(rahmen.thema, rahmen.fach);
-  const fach = fachvergleich(data, rahmen, treffer.fach ?? []);
-  if (fach === 'anders') return woerter.length > 1 && trefferquote(woerter, treffer.titel).anzahl === woerter.length;
-  if (gehoertZumThema(rahmen.thema, { titel: treffer.titel, schlagworte: [] }, rahmen.fach)) return true;
-  if (trefferquote(woerter, [treffer.titel, ...treffer.schlagworte].join(' ')).anzahl >= 2) return true;
-  return fach === 'gleich' && gehoertZumThema(rahmen.thema, { titel: treffer.beschreibung ?? '', schlagworte: [] }, rahmen.fach);
+  const vergleich = fachvergleich(data, rahmen, treffer.fach ?? []);
+  const mehrteilig = themenwoerter(thema, fach).length > 1;
+  if (nenntGanzesThema(thema, fach, treffer.titel)) return vergleich !== 'anders' || mehrteilig;
+  if (vergleich === 'anders' || !nenntGanzesThema(thema, fach, [treffer.titel, ...treffer.schlagworte].join(' '))) return false;
+  const woerter = themenwoerter(thema, fach);
+  if (trefferquote(woerter, [treffer.titel, ...treffer.schlagworte].join(' ')).anzahl > 1) return true;
+  return vergleich === 'gleich' && nenntGanzesThema(thema, fach, treffer.beschreibung ?? '');
 }
 
 /** Kennzeichen eines Materials: derselbe Link oder derselbe Titel gilt als dasselbe. */

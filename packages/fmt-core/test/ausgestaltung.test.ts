@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { loadFmtData } from '../src/load-data.js';
 import { DIFF_MATRIX_PERSONAS, scoreDifferentiationMatrix } from '../src/differentiationMatrix.js';
-import { differenzierungOhneKi, gestaltePhase, lernendenSchritte, phasenVorlage, schrittBasis, verteileMinuten } from '../src/ausgestaltung.js';
+import { differenzierungOhneKi, gestaltePhase, mitMaterialEinsatz, lernendenSchritte, phasenVorlage, schrittBasis, verteileMinuten } from '../src/ausgestaltung.js';
 
 const D = loadFmtData(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data'));
 const methode = (k: string) => D.bausteine.find((b) => b.kennung === k)!;
@@ -67,6 +67,13 @@ describe('gestaltePhase', () => {
     expect(p(['Karte „A“', 'Text\nB'])).toBe(`${p()} Setzt dafür „Karte A“ und „Text B“ ein.`);
     expect(p(['A'])).toBe(`${p()} Setzt dafür „A“ ein.`);
     expect(p([' '])).toBe(p());
+  });
+
+  it('erneuert in einem gespeicherten Text nur den Satz zum Material', () => {
+    const alt = 'Erklärt kurz. Setzt dafür „A“ und „B“ ein.';
+    expect(mitMaterialEinsatz(alt, ['C'])).toBe('Erklärt kurz. Setzt dafür „C“ ein.');
+    expect(mitMaterialEinsatz(alt, [])).toBe('Erklärt kurz.');
+    expect(mitMaterialEinsatz('Eigener Text.', ['C'])).toBe('Eigener Text.');
   });
 
   it('schreibt ohne Thema „zum Stundenthema“ und nie leere Anführungszeichen', () => {

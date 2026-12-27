@@ -78,6 +78,16 @@ export function WloOerCards({
   const [alternativen, setAlternativen] = useState<Record<string, OerResource[] | string>>({});
   const oerRef = useRef(oerByStep);
   oerRef.current = oerByStep;
+  /** Plan, zu dem eine Antwort noch passen muss: Thema und Phasen beim Eintreffen; leer nach dem Schließen. */
+  const planRef = useRef('');
+  const planKennung = JSON.stringify([thema, scenarioRows.map((r) => [r.key, r.methodId])]);
+  planRef.current = planKennung;
+  useEffect(() => {
+    planRef.current = planKennung;
+    return () => {
+      planRef.current = '';
+    };
+  }, [planKennung]);
   const [results, setResults] = useState<OerResource[]>([]);
   const [instanz, setInstanz] = useState('https://redaktion.openeduhub.net');
 
@@ -170,6 +180,9 @@ export function WloOerCards({
     void runSearch(neuesThema ? seed : query.trim() || seed, targetStep);
   }, [thema, fach, fachbereich, bildungsstufe, targetStep, methodeVon(targetStep)]);
 
+  // Gemerkte Alternativen gelten nur für den Suchbegriff und den Lizenzfilter, mit denen sie gesucht wurden.
+  useEffect(() => setAlternativen({}), [query, nurOffeneLizenz, thema]);
+
   /** Fragt den Server nach Material für die genannten Phasen (dieselbe Auswahl wie in API und MCP). */
   const fetchVorschlaege = async (q: string, rows: ScenarioPhaseRow[]): Promise<Map<string, PhasenVorschlag>> => {
     const res = await fetch('/api/oer/phasenmaterial', {
@@ -240,6 +253,8 @@ export function WloOerCards({
     setBusyAutoAll(true);
     try {
       const antwort = await fetchVorschlaege(q, leer);
+      // Der Plan hat sich inzwischen geändert: Die Antwort gehört nicht mehr zu diesen Phasen.
+      if (planRef.current !== planKennung) return;
       // Während der Suche Zugeordnetes bleibt stehen.
       const next = { ...oerRef.current };
       let belegt = 0;
@@ -640,6 +655,7 @@ export function WloOerCards({
                         wwwurl: {href}
                       </div>
                       <details
+                        key={`${query}|${nurOffeneLizenz}`}
                         style={{ marginTop: 4, fontSize: 13 }}
                         onToggle={(e) => {
                           if (e.currentTarget.open) void ladeAlternativen(r);

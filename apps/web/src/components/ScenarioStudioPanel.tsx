@@ -14,6 +14,7 @@ import {
 } from '../planner/arrangementOps.js';
 import {
   buildDefaultThematicRows,
+  mitAktuellemMaterial,
   buildNeutralLearningScenario,
   buildStructuredLessonText,
   detectMaterialTypeForBlock,
@@ -197,7 +198,7 @@ export function ScenarioStudioPanel({
   const effectiveThematicRows = useMemo(() => {
     const defaults = buildDefaultThematicRows(scenarioRows, groups, fach, thema);
     if (!thematicRows || !thematicRows.length) return defaults;
-    const byKey = new Map(thematicRows.map((r) => [r.key, r]));
+    const byKey = new Map(mitAktuellemMaterial(thematicRows, scenarioRows).map((r) => [r.key, r]));
     return defaults.map((d) => {
       const saved = byKey.get(d.key);
       if (!saved) return d;

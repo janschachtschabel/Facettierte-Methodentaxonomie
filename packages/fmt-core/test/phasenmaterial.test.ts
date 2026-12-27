@@ -224,6 +224,43 @@ describe('Von selbst nur Sicheres, Unsicheres zur Wahl', () => {
     expect(sicher(eins(t('1', 'Vulkanismus', { schlagworte: ['Lithosphäre', 'Asthenosphäre'] }), { thema: 'Lithosphäre und Asthenosphäre' }))).toBe(true);
   });
 
+  it('ein gemeinsames Grundwort macht aus einem anderen Thema kein sicheres', () => {
+    const titel = (thema: string, name: string, fach = '') => waehlePhasenmaterial(D, [phase('a', 'einzelarbeit-uebung')], { thema, fach }, { treffer: [t('1', name)] })[0].treffer.length === 1;
+    for (const [thema, name] of [
+      ['Erster Weltkrieg', 'Der Zweite Weltkrieg'],
+      ['Ursachen, Verlauf und Folgen des Ersten Weltkriegs', 'Zweiter Weltkrieg: Ursachen, Verlauf, Folgen'],
+      ['Französische Revolution', 'Die Industrielle Revolution'],
+      ['Lineare Funktionen', 'Quadratische Funktionen'],
+      ['Weimarer Republik', 'Römische Republik'],
+      ['Dunkle Energie', 'Erneuerbare Energie'],
+      ['Deutsche Einheit', 'Deutsche Kolonien in Afrika'],
+      ['Wetter', 'Wettbewerb Jugend forscht'],
+      ['Karten', 'Kartoffelanbau'],
+      ['Daten', 'Soldaten im Krieg'],
+      ['Recht', 'Rechtschreibung üben'],
+      ['Mathe 7: Brüche', 'Mathematik: Satz des Pythagoras'],
+      ['Mathematik 7: Brüche addieren', 'Mathematik für alle'],
+      ['Bio: Die Zelle', 'Biologie der Vögel'],
+      ['KI', 'Kinder und Medien'],
+      ['Brüche addieren', 'Brüche multiplizieren']
+    ]) expect(titel(thema, name), `${thema} ← ${name}`).toBe(false);
+    for (const [thema, name] of [
+      ['Erster Weltkrieg', 'Der Erste Weltkrieg im Überblick'],
+      ['Französische Revolution', 'Ursachen der Französischen Revolution'],
+      ['Lineare Funktionen', 'Eine lineare Funktion zeichnen'],
+      ['Deutsche Einheit', 'Der Weg zur deutschen Einheit'],
+      ['Wetter', 'Das Wetter'],
+      ['Karten lesen', 'Eine Karte lesen'],
+      ['Atome', 'Das Atom'],
+      ['Vulkane', 'Vulkanausbruch auf Island'],
+      ['Mathe 7: Brüche', 'Brüche vergleichen'],
+      ['Doppelkonsonanten erkennen und schreiben', 'Übung zu Doppelkonsonanten'],
+      ['Lesen', 'Lesen üben'],
+      ['KI', 'Was ist KI?'],
+      ['Die EU', 'Wie funktioniert die EU?']
+    ]) expect(titel(thema, name), `${thema} ← ${name}`).toBe(true);
+  });
+
   it('Sicheres steht vor Unsicherem, auch wenn dieses dem Thema näher ist', () => {
     const treffer = [t('fern', 'Photosynthese im Detail', { bildungsstufe: ['Hochschule'] }), t('nah', 'Photosynthese kurz')];
     const [r] = waehlePhasenmaterial(D, [phase('a', 'einzelarbeit-uebung')], { thema: 'Photosynthese im Detail', bildungsstufe: 'primar' }, { treffer });

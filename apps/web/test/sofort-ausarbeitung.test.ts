@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gestaltePhase, phasenVorlage, type Baustein, type CatalogBundle } from '@fmt/core';
 import { describe, expect, it } from 'vitest';
-import { buildDefaultThematicRows, buildScenarioRows, STANDARD_LEARNER_GROUPS } from '../src/planner/scenarioModel.js';
+import { buildDefaultThematicRows, buildScenarioRows, mitAktuellemMaterial, STANDARD_LEARNER_GROUPS } from '../src/planner/scenarioModel.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const bundle = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -37,6 +37,13 @@ describe('Sofort-Ausarbeitung im Baukasten', () => {
     const text = `${rows[0].teacherRole} Setzt dafür „Blatt und Licht“ ein.`;
     expect(mit[0].teacherRole).toBe(text);
     expect(buildDefaultThematicRows(mit, [], 'Biologie', 'Fotosynthese')[0].teacherAction).toBe(text);
+  });
+  it('nennt nach dem Tauschen auch in gespeicherten Zeilen das neue Material', () => {
+    const mit = (title: string) => buildScenarioRows(arrangement, bundle, blocks, (_s, c) => c, STANDARD_LEARNER_GROUPS, {}, { [rows[0].key]: [{ id: title, title, wwwurl: `https://example.org/${title}` }] } as never, '', {}, [], 'Fotosynthese');
+    const gespeichert = buildDefaultThematicRows(mit('Alt'), [], '', 'Fotosynthese');
+    const [zeile] = mitAktuellemMaterial(gespeichert, mit('Neu'));
+    expect(zeile.teacherAction).toMatch(/Setzt dafür „Neu“ ein\.$/);
+    expect(zeile.teacherAction).not.toContain('„Alt“');
   });
   it('kommt mit einer Methode ohne Katalogeintrag zurecht', () => {
     const [zeile] = buildDefaultThematicRows([{ ...rows[0], block: undefined, vorlage: undefined }], [], '', '');

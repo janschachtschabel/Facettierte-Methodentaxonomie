@@ -120,6 +120,27 @@ describe('WLO-Suche mit Materialrolle der Methode', () => {
     expect(onChange.mock.calls[0][0].s0.map((x: { id: string }) => x.id)).toEqual(['c']);
   });
 
+  it('verwirft eine Antwort, wenn der Baustein inzwischen geschlossen oder der Plan geändert ist', async () => {
+    for (const aendern of ['zu', 'plan'] as const) {
+      let antworte = () => {};
+      vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+        if (url !== '/api/oer/phasenmaterial') return { ok: true, json: async () => ({ ergebnisse: [] }) };
+        await new Promise<void>((r) => (antworte = r));
+        return { ok: true, json: async () => ({ phasen: [{ key: 's0', material: [m('spaet')] }] }) };
+      }));
+      const onChange = vi.fn();
+      const props = { ...basis, initialStepKey: 's0', onOerByStepChange: onChange };
+      const { unmount, rerender } = render(<WloOerCards {...props} scenarioRows={[zeile('s0', 'erklaervideo')]} />);
+      fireEvent.click(knopf());
+      if (aendern === 'zu') unmount();
+      else rerender(<WloOerCards {...props} scenarioRows={[zeile('s0', 'gruppenpuzzle')]} />);
+      antworte();
+      await new Promise((r) => setTimeout(r, 20));
+      expect(onChange, aendern).not.toHaveBeenCalled();
+      cleanup();
+    }
+  });
+
   it('zeigt den Fehler des Servers und ändert nichts', async () => {
     vorschlaege({ ok: false, body: { fehler: 'WirLernenOnline ist gerade nicht erreichbar.' } });
     const onChange = vi.fn();

@@ -6,6 +6,7 @@ import {
   extractSubjectAndTopic,
   gestaltePhase,
   materialEinsatz,
+  mitMaterialEinsatz,
   isRegularGroupId,
   istPruefschritt,
   phasenVorlage,
@@ -645,6 +646,12 @@ export function buildDefaultThematicRows(
       materialsAndOer: matParts.join(' | ') || 'Kein besonderes Material'
     };
   });
+}
+
+/** Saved rows (edited or elaborated) with the sentence on the attached material brought up to date, e.g. after a swap. */
+export function mitAktuellemMaterial(saved: ThematicPhaseRow[], rows: ScenarioPhaseRow[]): ThematicPhaseRow[] {
+  const titel = new Map(rows.map((r) => [r.key, r.oerResources.map((o) => o.title)]));
+  return saved.map((s) => (s.teacherAction && titel.has(s.key) ? { ...s, teacherAction: mitMaterialEinsatz(s.teacherAction, titel.get(s.key)!) } : s));
 }
 
 /** What the draft needs beyond the plan rows. Without `planungsprofile` no draft is built (old callers). */

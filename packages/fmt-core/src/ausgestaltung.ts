@@ -163,6 +163,12 @@ export function materialEinsatz(titel: readonly string[] = []): string {
   return `Setzt dafür ${namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen[namen.length - 1]}` : namen[0]} ein.`;
 }
 
+/** Erneuert in einem gespeicherten Text den Satz zum Material, etwa nach dem Tauschen; Texte ohne diesen Satz bleiben, wie sie sind. */
+export function mitMaterialEinsatz(text: string, titel: readonly string[]): string {
+  const ohne = text.replace(/\s*Setzt dafür „[^“]+“(?:(?:, | und )„[^“]+“)* ein\.\s*$/, '');
+  return ohne === text ? text : [ohne, materialEinsatz(titel)].filter(Boolean).join(' ');
+}
+
 /** Gestaltet eine Phase ohne Sprachmodell aus: gleiche Eingabe, gleicher Text. */
 export function gestaltePhase(
   b: Pick<Baustein, 'name' | 'kurzbeschreibung' | 'durchfuehrung' | 'kernkomponente' | 'qualitaetsrisiko' | 'material'>,

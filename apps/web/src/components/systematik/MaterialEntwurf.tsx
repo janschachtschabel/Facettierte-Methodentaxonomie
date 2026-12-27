@@ -141,7 +141,7 @@ export function MaterialEntwurfMethode({ bundle, kennung, material }: { bundle: 
         <span className="muted"> · {name('materialbedarf', m.bedarf)}</span>
       </summary>
       <p className="muted" style={{ fontSize: 14 }}>
-        Ungeprüfter Entwurf; wirkt nicht auf Suche und Planung, nur auf die automatischen Materialvorschläge im Baukasten.
+        Ungeprüfter Entwurf; wirkt nicht auf Suche und Planung, nur auf die automatischen Materialvorschläge.
       </p>
       <p style={{ fontSize: 14 }}>
         <strong>Bedarf:</strong> {name('materialbedarf', m.bedarf)}

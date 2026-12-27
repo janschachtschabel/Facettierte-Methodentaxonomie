@@ -22,7 +22,7 @@ Auftrag (Jan, 27.12.2026): Die App soll für alle Phasen eines Plans Material vo
 4. **Anzahl:** ein Material; zwei nur bei Methoden, die mehrere nebeneinander brauchen (`mehrere` in `wlo-materialrollen.json`, etwa Stationenlernen). Erst bekommt jede Phase eines, dann folgen die zweiten.
 5. **Einmal je Plan:** Ein Material erscheint nur in einer Phase.
 6. **Alternativen:** je Phase bis zu drei der nächstbesten Treffer zum Austauschen (Jan, 27.12.2026, 17:20 Uhr UTC).
-7. **Von selbst nur Sicheres** (Befund an 657 Plänen mit echten Treffern: ein einzelnes Themenwort in den Schlagworten führt oft in die Irre): Thema im Titel, zwei Themenwörter in Titel oder Schlagworten, oder ein Schlagwort plus Beschreibung bei gleichem Fachbereich; kein anderer Fachbereich (außer das ganze mehrteilige Thema steht im Titel), höchstens die Nachbarstufe. Alles andere zum Thema steht nur zur Wahl.
+7. **Von selbst nur Sicheres** (Befund an 657 Plänen mit echten Treffern: ein einzelnes Themenwort in den Schlagworten führt oft in die Irre): Titel und Schlagworte nennen das ganze Thema (bis drei Themenwörter alle, darüber drei von fünf, bei Untertiteln der Titelteil); steht ein einzelnes Themenwort nur im Schlagwort, muss es auch die Beschreibung nennen und der Fachbereich gleich sein. Ein gemeinsames Grundwort genügt nicht („Erster“ und „Zweiter Weltkrieg“); kein anderer Fachbereich (außer das ganze mehrteilige Thema steht im Titel), höchstens die Nachbarstufe. Alles andere zum Thema steht nur zur Wahl.
 8. Leere Phasen tragen einen Grund: kein Bedarf, kein Treffer zum Thema, kein Thema.
 
 ## Schnittstellen
