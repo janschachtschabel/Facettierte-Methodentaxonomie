@@ -205,6 +205,7 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
       expect(p).toContain('THEMA UND MATERIAL SIND PFLICHT:');
       expect(p).toContain('ein Satz, der auch zu einem anderen Thema passen würde, genügt nicht');
       expect(p).toContain('kommt mit seinem Titel in einem Schritt dieser Phase vor');
+      expect(p).toContain('Nur wenn es ein anderes Thema behandelt oder für diese Altersstufe nicht taugt, steht es allein in der Materialangabe');
     }
     expect(b.rahmenPrompt.systemPrompt).not.toContain('SIND PFLICHT');
   });

@@ -95,7 +95,7 @@ const LESBAR_REGEL =
 const PFLICHT_REGEL =
   'THEMA UND MATERIAL SIND PFLICHT: Bei jeder Phase steht, was Lehrende und Lernende mit dem Inhalt aus Thema und Lernzielen tun; ein Satz, der auch zu einem anderen Thema passen würde, genügt nicht. ' +
   'Jedes Material, das einer Phase zugeordnet ist, kommt mit seinem Titel in einem Schritt dieser Phase vor: wer es wofür nutzt (ein Video ansehen, einen Text lesen, ein Bild betrachten). ' +
-  'Passt es nur am Rand, nutze es zum Einstieg, zum Vergleich oder zur Vertiefung. Über seinen Inhalt sagst du nur, was Titel und Beschreibung hergeben.\n';
+  'Passt es nur am Rand, nutze es zum Einstieg, zum Vergleich oder zur Vertiefung. Nur wenn es ein anderes Thema behandelt oder für diese Altersstufe nicht taugt, steht es allein in der Materialangabe. Über seinen Inhalt sagst du nur, was Titel und Beschreibung hergeben.\n';
 
 function collectUsedBlocks(node: unknown, out = new Set<string>()): Set<string> {
   if (!node || typeof node !== 'object') return out;
