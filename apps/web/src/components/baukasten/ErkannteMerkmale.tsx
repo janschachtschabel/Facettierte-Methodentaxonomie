@@ -30,7 +30,7 @@ function Schritt({ s }: { s: SchrittGrund }) {
  * Anfrage gelesen hat.
  */
 export function ErkannteMerkmale({ erkannt }: { erkannt: Erkannt }) {
-  const { ablauf, ansatz, schritte, merkmale, weitere, modell } = erkannt;
+  const { ablauf, ansatz, schritte, merkmale, weitere, ohneAngabe, modell } = erkannt;
   return (
     <div className="bk-erkannt no-print">
       <Abschnitt titel="Warum dieser Vorschlag?" zusatz="Zum Nachprüfen: Gründe für Ablauf, Ansatz und Methoden, erkannte Merkmale" spaet>
@@ -102,6 +102,11 @@ export function ErkannteMerkmale({ erkannt }: { erkannt: Erkannt }) {
               </tbody>
             </table>
           </div>
+        )}
+        {ohneAngabe > 0 && (
+          <p className="muted bk-klein">
+            Zu {ohneAngabe === 1 ? 'einem weiteren Merkmal' : `${ohneAngabe} weiteren Merkmalen`} nennt der Text nach Einschätzung des Modells nichts.
+          </p>
         )}
         <p className="muted bk-klein">
           {modell

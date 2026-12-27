@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createMatcher, createValidator, mitTextsignalen, planeAblauf, type MatchRequest } from '@fmt/core';
 import { loadFmtData } from '@fmt/core/load-data';
 import { ErkannteMerkmale } from '../src/components/baukasten/ErkannteMerkmale.js';
-import { erkannteMerkmale, type LeseStand } from '../src/planner/erkannt.js';
+import { erkannteMerkmale, ladeMerkmalNamen, type LeseStand } from '../src/planner/erkannt.js';
 
 const data = loadFmtData(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data'));
 const blocks = new Map(data.bausteine.map((b) => [b.kennung, b]));
@@ -26,7 +26,8 @@ const LESUNG = {
     handlung: { wert: 'act.explain', p: 0.7 },
     vorwissen: { wert: 'keine-angabe', p: 0.9 },
     ansatz: { wert: 'forschend', p: 0.3, werte: [] },
-    kette: { wert: 'experiment', p: 0.8 }
+    kette: { wert: 'experiment', p: 0.8 },
+    wissensart: { wert: 'prozedural', p: 0.45 }
   }
 };
 
@@ -79,10 +80,19 @@ describe('Warum dieser Vorschlag?', () => {
   });
 
   it('trennt, was das Modell sonst liest, und stellt seinen eigenen Ablauf voran', () => {
-    const { weitere } = lies();
-    expect(weitere.map((w) => w.feld)).toEqual(['kette', 'vorwissen', 'ansatz']);
-    expect(weitere[1].wert).toBe('keine Angabe');
-    expect(weitere[2].sicher).toBe(false);
+    const { weitere, ohneAngabe } = lies();
+    // Without a value (keine-angabe, or no value of a head with several) a reading is only counted: the model has 85 heads.
+    expect(weitere.map((w) => w.feld)).toEqual(['kette', 'wissensart']);
+    expect(ohneAngabe).toBe(2);
+    expect(weitere[1].sicher).toBe(false);
+  });
+
+  it('benennt die neuen Merkmale mit Namen und Werten aus den Elementmerkmalen', () => {
+    const namen = new Map([['wissensart', { name: 'Wissensart', werte: { prozedural: 'Verfahrenswissen' } }]]);
+    const anfrage = { text: TEXT } as MatchRequest;
+    const r = planeAblauf(matcher, mitTextsignalen(anfrage, { text: TEXT, felder: {} }, matcher.lesen(TEXT).kriterien)).ergebnis;
+    const e = erkannteMerkmale(r, { gewaehlt: anfrage as never, lesung: LESUNG }, labelOf, data.ketten, blocks, new Set(), namen);
+    expect(e.weitere.find((w) => w.feld === 'wissensart')).toMatchObject({ titel: 'Wissensart', wert: 'Verfahrenswissen' });
   });
 
   it('nennt eine abweichende direkte Schätzung des Modells als Kontrolle, eine gleiche nicht', () => {
@@ -113,6 +123,20 @@ describe('Warum dieser Vorschlag?', () => {
     expect(e.weitere).toEqual([]);
     expect(e.ablauf?.grund).not.toBe('');
     expect(zeile(e, 'handlung').herkunft).toBe('aus dem Text: „untersuchen“');
+  });
+
+  it('lädt die Namen der Merkmale vom Server, ohne Antwort bleibt die Zuordnung leer', async () => {
+    const antwort = { merkmale: [{ id: 'wissensart', name: 'Wissensart', werte: { prozedural: 'Verfahrenswissen' } }] };
+    const namen = await ladeMerkmalNamen((async () => new Response(JSON.stringify(antwort))) as typeof fetch);
+    expect(namen.get('wissensart')).toEqual({ name: 'Wissensart', werte: { prozedural: 'Verfahrenswissen' } });
+    expect((await ladeMerkmalNamen((async () => new Response('', { status: 404 })) as typeof fetch)).size).toBe(0);
+    expect((await ladeMerkmalNamen((async () => { throw new Error('offline'); }) as typeof fetch)).size).toBe(0);
+  });
+
+  it('zählt Lesungen ohne Wert nur', () => {
+    render(<ErkannteMerkmale erkannt={lies()} />);
+    fireEvent.click(screen.getByText('Warum dieser Vorschlag?'));
+    expect(screen.getByText(/Zu 2 weiteren Merkmalen nennt der Text/, { selector: 'p' })).toBeTruthy();
   });
 
   it('ist zugeklappt und zeigt die Tabelle beim Aufklappen', () => {
