@@ -1,0 +1,120 @@
+{
+ "reihen": 50,
+ "reihen_gesamt": 1228,
+ "ohne_stunden": 43,
+ "text_gekuerzt": 4,
+ "stunden_gefunden": 18,
+ "detail": {
+  "1": 3,
+  "2": 10,
+  "3": 5
+ },
+ "unter_300_zeichen": 3,
+ "zwei_zerlegungen": {
+  "verglichen": 50,
+  "gleiche_zahl": 46,
+  "hoechstens_eine_daneben": 47,
+  "stunden_a": 18,
+  "davon_in_b": 17
+ },
+ "ausgewertet": 15,
+ "brauchbar": 15,
+ "art": {
+  "reihe-stunde": 15
+ },
+ "eine_stunde_mit_kette": 0,
+ "kette_bestaetigt": 0,
+ "schon_im_training": 0,
+ "aus_testsatz": 0,
+ "trainingsfaelle": 0,
+ "je_detail": {
+  "1": [
+   0,
+   1
+  ],
+  "2": [
+   0,
+   9
+  ],
+  "3": [
+   0,
+   5
+  ]
+ },
+ "reihen_mit_trainingsfall": 0,
+ "groesster_anteil_einer_reihe": 0,
+ "reihen_ueber_8000_zeichen": {
+  "reihen": 22,
+  "trainingsfaelle": 0
+ },
+ "ketten": {},
+ "hochrechnung_90": [
+  0,
+  0,
+  0
+ ],
+ "je_reihe": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "hoechstens_drei_je_reihe_90": [
+  0,
+  0,
+  0
+ ],
+ "tokens": {
+  "zerlegen-a": 515020,
+  "ergebnis": 102174,
+  "zweitlesung": 0,
+  "zerlegen-b": 514117
+ },
+ "tokens_alle_reihen": 15158285
+}

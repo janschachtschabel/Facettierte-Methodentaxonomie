@@ -1,0 +1,12 @@
+fall,auswahl,genau_eine_stunde,vollstaendig,nichts_fremdes,anfrage_passt,kette_passt,grund
+x-0f3b8cbd-03,nebenrechnung-reihe-stunde,ja,ja,ja,ja,ja,
+x-0f3b8cbd-06,nebenrechnung-reihe-stunde,ja,ja,ja,ja,ja,
+x-1e69ed4e-01,nebenrechnung-reihe-stunde,ja,nein,nein,nein,ja,"Zeitschriftenspalten vermischt: Anfang fehlt, allgemeine Einleitung mit drin; Stufe falsch (Klasse 4 statt Sek I)"
+x-1e69ed4e-02,nebenrechnung-reihe-stunde,nein,ja,nein,nein,ja,Nachbarspalten enthalten Folgestunde und Improvisation; Stufe falsch (Klasse 4 statt Sek I)
+x-1e69ed4e-03,nebenrechnung-reihe-stunde,ja,nein,ja,nein,ja,"nur das Arbeitsblatt, die Stundenbeschreibung fehlt; Anfrage nennt Inhalt der Nachbarstunde; Stufe falsch (Klasse 4 statt Sek I)"
+x-60b4f4cc-01,nebenrechnung-reihe-stunde,ja,ja,ja,ja,ja,
+x-65c7a0fe-01,nebenrechnung-reihe-stunde,ja,ja,nein,nein,ja,Überblick über alle Module und allgemeine Hinweise mit drin; Stufe falsch (Klasse 4 statt Sek I)
+x-65c7a0fe-02,nebenrechnung-reihe-stunde,ja,ja,nein,nein,ja,Überschrift und Einleitung von Modul 1 mit drin; Stufe falsch (Klasse 4 statt Sek I)
+x-65c7a0fe-03,nebenrechnung-reihe-stunde,nein,ja,nein,nein,ja,rechte Spalte gehört zu Modul 4; Stufe falsch (Klasse 4 statt Sek I)
+x-65c7a0fe-04,nebenrechnung-reihe-stunde,ja,nein,ja,nein,ja,"Gespräch über Zorn und Gleichnis fehlt, steht im Schnitt von Modul 3; Stufe falsch (Klasse 4 statt Sek I)"
+x-ddcd5189-01,nebenrechnung-reihe-stunde,nein,ja,ja,ja,ja,"Einführungsphase eines Projekts, eine Sitzung ist nicht belegt"
