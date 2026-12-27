@@ -57,5 +57,7 @@ if (befehl === 'auftraege') {
   });
   schreibe(aus, paare);
   schreibe(texte, paare.map((p) => ({ id: p.id, text: p.neu })));
-  console.log(JSON.stringify({ paare: paare.length }));
+  // Vermerke zur Entstehung und interne Namen, die im fertigen Entwurf nichts zu suchen haben.
+  const vermerk = /[Üü]bernommen|[Ee]rzeugt|laut Katalog|\bFMT\b|wwwurl|stepKey|groupAdaptations|keine? (WLO|OER)|nicht übergeben|zugeordnet, daher/;
+  console.log(JSON.stringify({ paare: paare.length, mitVermerkAlt: paare.filter((p) => vermerk.test(p.heute)).length, mitVermerkNeu: paare.filter((p) => vermerk.test(p.neu)).length }));
 } else throw new Error('auftraege oder paare');
