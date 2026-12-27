@@ -5,7 +5,7 @@
 
 Lesungen je Zeile: {"fall", "m": {Merkmal: [Wert oder Liste, Grundlage]}}. Was die Lesung weglässt, steht nicht im Text und wird zum Wert „keine-angabe“: Das Modell
 soll auch lernen, wann eine Anfrage nichts dazu sagt. Mit --maske bleibt es stattdessen ohne Etikett (Vergleichslauf). Fälle ohne Lesung behalten ihre Etiketten.
---weitere nimmt Fälle auf, die nicht im Paket stehen: split=train, nur mit den neuen Merkmalen. texte.jsonl enthält dann ihre Texte mit.
+--weitere nimmt Fälle auf, die nicht im Paket stehen: split=train, nur mit den neuen Merkmalen, Feld satz wie angegeben oder „wlo-weitere“. texte.jsonl enthält dann ihre Texte mit.
 """
 import collections
 import json
@@ -60,7 +60,7 @@ def baue(paket, ziel, bloecke, maske=False, weitere=None, texte=None):
     neu = lade(bloecke, maske)
     bekannt = {d['fall'] for ds in faelle.values() for d in ds}
     dazu = [z for z in (lies(weitere) if weitere else []) if z['fall'] in neu and z['fall'] not in bekannt]
-    faelle[DATEIEN[0]] += [{'fall': z['fall'], 'split': 'train', 'satz': 'wlo-weitere', 'labels': {}} for z in dazu]
+    faelle[DATEIEN[0]] += [{'fall': z['fall'], 'split': 'train', 'satz': z.get('satz', 'wlo-weitere'), 'labels': {}} for z in dazu]
     if fremd := neu.keys() - bekannt - {z['fall'] for z in dazu}:
         raise ValueError(f'Kennung nicht im Paket: {sorted(fremd)[:5]}')
     os.makedirs(ziel, exist_ok=True)

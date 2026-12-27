@@ -1,0 +1,1299 @@
+{
+ "faelle": {
+  "echt": 3227,
+  "ablaeufe": 27826
+ },
+ "hinweis": "Nennungen je Merkmal und Wert in den Lesungen (Sonnet), ohne keine-angabe. echt = GE und GW, ablaeufe = GA.",
+ "merkmale": {
+  "kompetenzbereich": {
+   "fachwissen": {
+    "echt": 957,
+    "ablaeufe": 9202
+   },
+   "erkenntnisgewinnung": {
+    "echt": 579,
+    "ablaeufe": 3565
+   },
+   "kommunikation": {
+    "echt": 322,
+    "ablaeufe": 3663
+   },
+   "bewertung": {
+    "echt": 409,
+    "ablaeufe": 3624
+   },
+   "gestaltung": {
+    "echt": 324,
+    "ablaeufe": 3243
+   },
+   "personal-sozial": {
+    "echt": 144,
+    "ablaeufe": 1303
+   }
+  },
+  "wissensart": {
+   "fakten": {
+    "echt": 118,
+    "ablaeufe": 545
+   },
+   "konzept": {
+    "echt": 1259,
+    "ablaeufe": 11684
+   },
+   "verfahren": {
+    "echt": 508,
+    "ablaeufe": 7212
+   },
+   "strategie": {
+    "echt": 73,
+    "ablaeufe": 833
+   },
+   "koerperlich": {
+    "echt": 94,
+    "ablaeufe": 1293
+   },
+   "haltung": {
+    "echt": 167,
+    "ablaeufe": 837
+   }
+  },
+  "lernprozess": {
+   "begriffsaufbau": {
+    "echt": 857,
+    "ablaeufe": 7710
+   },
+   "fertigkeit": {
+    "echt": 387,
+    "ablaeufe": 5082
+   },
+   "problemloesen": {
+    "echt": 92,
+    "ablaeufe": 1049
+   },
+   "erfahrung": {
+    "echt": 173,
+    "ablaeufe": 1337
+   },
+   "urteilen": {
+    "echt": 287,
+    "ablaeufe": 2466
+   },
+   "gestalten": {
+    "echt": 226,
+    "ablaeufe": 1421
+   },
+   "werkverstehen": {
+    "echt": 260,
+    "ablaeufe": 1216
+   },
+   "strategie": {
+    "echt": 30,
+    "ablaeufe": 145
+   },
+   "miteinander": {
+    "echt": 34,
+    "ablaeufe": 477
+   }
+  },
+  "anforderungsbereich": {
+   "eins": {
+    "echt": 235,
+    "ablaeufe": 1980
+   },
+   "zwei": {
+    "echt": 1004,
+    "ablaeufe": 11769
+   },
+   "drei": {
+    "echt": 759,
+    "ablaeufe": 7604
+   }
+  },
+  "begleitziel": {
+   "interesse": {
+    "echt": 41,
+    "ablaeufe": 106
+   },
+   "haltung": {
+    "echt": 208,
+    "ablaeufe": 2134
+   },
+   "gemeinschaft": {
+    "echt": 72,
+    "ablaeufe": 1072
+   },
+   "selbstvertrauen": {
+    "echt": 35,
+    "ablaeufe": 385
+   },
+   "sprache": {
+    "echt": 60,
+    "ablaeufe": 1056
+   },
+   "zusammenarbeiten": {
+    "echt": 43,
+    "ablaeufe": 248
+   },
+   "selbstregulation": {
+    "echt": 66,
+    "ablaeufe": 296
+   },
+   "keines": {
+    "echt": 163,
+    "ablaeufe": 1734
+   }
+  },
+  "stoffumfang": {
+   "einzelaspekt": {
+    "echt": 1237,
+    "ablaeufe": 11010
+   },
+   "thema": {
+    "echt": 1517,
+    "ablaeufe": 15150
+   },
+   "themenfeld": {
+    "echt": 128,
+    "ablaeufe": 289
+   }
+  },
+  "komplexitaet": {
+   "einfach": {
+    "echt": 88,
+    "ablaeufe": 1271
+   },
+   "mehrschrittig": {
+    "echt": 599,
+    "ablaeufe": 8079
+   },
+   "vernetzt": {
+    "echt": 1175,
+    "ablaeufe": 11094
+   }
+  },
+  "sprachanforderung": {
+   "gering": {
+    "echt": 192,
+    "ablaeufe": 3050
+   },
+   "fachsprache": {
+    "echt": 700,
+    "ablaeufe": 12436
+   },
+   "argumentation": {
+    "echt": 589,
+    "ablaeufe": 8399
+   },
+   "viel-text": {
+    "echt": 150,
+    "ablaeufe": 545
+   }
+  },
+  "zerlegbarkeit": {
+   "teilbar": {
+    "echt": 316,
+    "ablaeufe": 2680
+   },
+   "ganz": {
+    "echt": 105,
+    "ablaeufe": 2514
+   }
+  },
+  "strittigkeit": {
+   "unstrittig": {
+    "echt": 992,
+    "ablaeufe": 10435
+   },
+   "deutbar": {
+    "echt": 307,
+    "ablaeufe": 2143
+   },
+   "strittig": {
+    "echt": 340,
+    "ablaeufe": 2196
+   }
+  },
+  "entdeckbarkeit": {
+   "erschliessbar": {
+    "echt": 493,
+    "ablaeufe": 3089
+   },
+   "setzung": {
+    "echt": 220,
+    "ablaeufe": 2959
+   }
+  },
+  "anlass": {
+   "fachinhalt": {
+    "echt": 1919,
+    "ablaeufe": 17063
+   },
+   "werk": {
+    "echt": 301,
+    "ablaeufe": 1219
+   },
+   "lebenssituation": {
+    "echt": 380,
+    "ablaeufe": 6353
+   },
+   "gruppensituation": {
+    "echt": 44,
+    "ablaeufe": 164
+   },
+   "vorhaben": {
+    "echt": 295,
+    "ablaeufe": 843
+   }
+  },
+  "aufhaenger": {
+   "leitfrage": {
+    "echt": 308,
+    "ablaeufe": 6873
+   },
+   "phaenomen": {
+    "echt": 81,
+    "ablaeufe": 201
+   },
+   "auftrag": {
+    "echt": 624,
+    "ablaeufe": 3789
+   },
+   "geschichte": {
+    "echt": 288,
+    "ablaeufe": 1389
+   },
+   "keiner": {
+    "echt": 0,
+    "ablaeufe": 3
+   }
+  },
+  "problemfunktion": {
+   "keine": {
+    "echt": 434,
+    "ablaeufe": 3221
+   },
+   "aufhaenger": {
+    "echt": 11,
+    "ablaeufe": 49
+   },
+   "lernanlass": {
+    "echt": 114,
+    "ablaeufe": 1712
+   },
+   "anwendung": {
+    "echt": 207,
+    "ablaeufe": 5605
+   }
+  },
+  "erkenntnisweg": {
+   "vermittelt": {
+    "echt": 308,
+    "ablaeufe": 3805
+   },
+   "beispiel-zur-regel": {
+    "echt": 35,
+    "ablaeufe": 738
+   },
+   "untersuchen": {
+    "echt": 593,
+    "ablaeufe": 2859
+   },
+   "problem-loesen": {
+    "echt": 68,
+    "ablaeufe": 556
+   },
+   "vormachen": {
+    "echt": 41,
+    "ablaeufe": 2048
+   },
+   "erleben": {
+    "echt": 162,
+    "ablaeufe": 1291
+   },
+   "austausch": {
+    "echt": 167,
+    "ablaeufe": 742
+   },
+   "umdenken": {
+    "echt": 7,
+    "ablaeufe": 27
+   },
+   "nichts-neues": {
+    "echt": 408,
+    "ablaeufe": 588
+   }
+  },
+  "reihenfolge": {
+   "erklaerung-zuerst": {
+    "echt": 241,
+    "ablaeufe": 7744
+   },
+   "aufgabe-zuerst": {
+    "echt": 105,
+    "ablaeufe": 604
+   },
+   "erkunden-zuerst": {
+    "echt": 358,
+    "ablaeufe": 2581
+   },
+   "nur-anwendung": {
+    "echt": 396,
+    "ablaeufe": 612
+   }
+  },
+  "untersuchung": {
+   "keine": {
+    "echt": 1035,
+    "ablaeufe": 11237
+   },
+   "zusehen": {
+    "echt": 81,
+    "ablaeufe": 250
+   },
+   "nach-anleitung": {
+    "echt": 557,
+    "ablaeufe": 3297
+   },
+   "selbst-geplant": {
+    "echt": 49,
+    "ablaeufe": 192
+   }
+  },
+  "input": {
+   "keiner": {
+    "echt": 425,
+    "ablaeufe": 561
+   },
+   "kurz": {
+    "echt": 136,
+    "ablaeufe": 4357
+   },
+   "ausfuehrlich": {
+    "echt": 127,
+    "ablaeufe": 493
+   }
+  },
+  "wissensquelle": {
+   "lehrkraft": {
+    "echt": 181,
+    "ablaeufe": 5578
+   },
+   "bereitgestellt": {
+    "echt": 1396,
+    "ablaeufe": 8999
+   },
+   "selbst-gesucht": {
+    "echt": 204,
+    "ablaeufe": 34
+   },
+   "mitlernende": {
+    "echt": 731,
+    "ablaeufe": 6725
+   },
+   "eigene-daten": {
+    "echt": 458,
+    "ablaeufe": 2639
+   },
+   "eigenes-wissen": {
+    "echt": 898,
+    "ablaeufe": 3599
+   }
+  },
+  "aktivierung": {
+   "ja": {
+    "echt": 1008,
+    "ablaeufe": 7176
+   },
+   "nein": {
+    "echt": 38,
+    "ablaeufe": 525
+   }
+  },
+  "erfahrungslernen": {
+   "keines": {
+    "echt": 228,
+    "ablaeufe": 2092
+   },
+   "ausprobieren": {
+    "echt": 775,
+    "ablaeufe": 8106
+   },
+   "erleben": {
+    "echt": 491,
+    "ablaeufe": 2453
+   }
+  },
+  "reflexion": {
+   "keine": {
+    "echt": 32,
+    "ablaeufe": 255
+   },
+   "ergebnis": {
+    "echt": 270,
+    "ablaeufe": 2629
+   },
+   "vorgehen": {
+    "echt": 216,
+    "ablaeufe": 826
+   }
+  },
+  "transfer": {
+   "keiner": {
+    "echt": 121,
+    "ablaeufe": 377
+   },
+   "aehnlich": {
+    "echt": 133,
+    "ablaeufe": 3609
+   },
+   "neu": {
+    "echt": 264,
+    "ablaeufe": 2167
+   }
+  },
+  "uebung": {
+   "keine": {
+    "echt": 61,
+    "ablaeufe": 143
+   },
+   "einmal": {
+    "echt": 190,
+    "ablaeufe": 5859
+   },
+   "wiederholt": {
+    "echt": 364,
+    "ablaeufe": 4284
+   }
+  },
+  "facharbeitsweise": {
+   "experiment": {
+    "echt": 471,
+    "ablaeufe": 2564
+   },
+   "quellenarbeit": {
+    "echt": 350,
+    "ablaeufe": 2209
+   },
+   "textarbeit": {
+    "echt": 744,
+    "ablaeufe": 4478
+   },
+   "modellieren": {
+    "echt": 120,
+    "ablaeufe": 1978
+   },
+   "rechnen-beweisen": {
+    "echt": 320,
+    "ablaeufe": 5302
+   },
+   "sprachpraxis": {
+    "echt": 260,
+    "ablaeufe": 3169
+   },
+   "werken-gestalten": {
+    "echt": 422,
+    "ablaeufe": 3231
+   },
+   "bewegungspraxis": {
+    "echt": 104,
+    "ablaeufe": 1415
+   },
+   "berufspraxis": {
+    "echt": 101,
+    "ablaeufe": 4294
+   },
+   "recherche": {
+    "echt": 293,
+    "ablaeufe": 238
+   },
+   "spiel": {
+    "echt": 323,
+    "ablaeufe": 2274
+   },
+   "gespraech": {
+    "echt": 710,
+    "ablaeufe": 4452
+   }
+  },
+  "aktivitaet": {
+   "aufnehmend": {
+    "echt": 73,
+    "ablaeufe": 250
+   },
+   "aktiv": {
+    "echt": 363,
+    "ablaeufe": 4127
+   },
+   "konstruktiv": {
+    "echt": 587,
+    "ablaeufe": 1704
+   },
+   "interaktiv": {
+    "echt": 868,
+    "ablaeufe": 12458
+   }
+  },
+  "kreativitaet": {
+   "wiedergabe": {
+    "echt": 319,
+    "ablaeufe": 3224
+   },
+   "abwandlung": {
+    "echt": 58,
+    "ablaeufe": 809
+   },
+   "eigenes": {
+    "echt": 505,
+    "ablaeufe": 3725
+   }
+  },
+  "ausdruck": {
+   "muendlich": {
+    "echt": 998,
+    "ablaeufe": 10590
+   },
+   "schriftlich": {
+    "echt": 779,
+    "ablaeufe": 8364
+   },
+   "bildlich": {
+    "echt": 298,
+    "ablaeufe": 2697
+   },
+   "koerperlich": {
+    "echt": 212,
+    "ablaeufe": 2937
+   },
+   "hantieren": {
+    "echt": 407,
+    "ablaeufe": 4422
+   },
+   "digital": {
+    "echt": 625,
+    "ablaeufe": 658
+   }
+  },
+  "diskurs": {
+   "keiner": {
+    "echt": 397,
+    "ablaeufe": 234
+   },
+   "austausch": {
+    "echt": 587,
+    "ablaeufe": 4612
+   },
+   "argumentieren": {
+    "echt": 387,
+    "ablaeufe": 5200
+   }
+  },
+  "perspektiven": {
+   "eine": {
+    "echt": 15,
+    "ablaeufe": 145
+   },
+   "mehrere": {
+    "echt": 325,
+    "ablaeufe": 2575
+   },
+   "rollenuebernahme": {
+    "echt": 212,
+    "ablaeufe": 1911
+   }
+  },
+  "praxis": {
+   "theoretisch": {
+    "echt": 1058,
+    "ablaeufe": 10939
+   },
+   "nachgestellt": {
+    "echt": 276,
+    "ablaeufe": 3923
+   },
+   "praktisch": {
+    "echt": 542,
+    "ablaeufe": 5525
+   },
+   "echt": {
+    "echt": 115,
+    "ablaeufe": 227
+   }
+  },
+  "anwendungsfeld": {
+   "keiner": {
+    "echt": 379,
+    "ablaeufe": 2875
+   },
+   "alltag": {
+    "echt": 613,
+    "ablaeufe": 5494
+   },
+   "beruf": {
+    "echt": 290,
+    "ablaeufe": 7084
+   },
+   "gesellschaft": {
+    "echt": 860,
+    "ablaeufe": 4408
+   }
+  },
+  "spielform": {
+   "keine": {
+    "echt": 1574,
+    "ablaeufe": 13471
+   },
+   "spielelemente": {
+    "echt": 164,
+    "ablaeufe": 282
+   },
+   "regelspiel": {
+    "echt": 88,
+    "ablaeufe": 131
+   },
+   "rolle": {
+    "echt": 137,
+    "ablaeufe": 1849
+   },
+   "simulation": {
+    "echt": 65,
+    "ablaeufe": 301
+   },
+   "freispiel": {
+    "echt": 0,
+    "ablaeufe": 58
+   }
+  },
+  "verfahren": {
+   "kooperativ": {
+    "echt": 64,
+    "ablaeufe": 755
+   },
+   "stationen": {
+    "echt": 66,
+    "ablaeufe": 467
+   },
+   "rollenspiel": {
+    "echt": 126,
+    "ablaeufe": 1476
+   },
+   "experiment": {
+    "echt": 302,
+    "ablaeufe": 1215
+   },
+   "debatte": {
+    "echt": 22,
+    "ablaeufe": 120
+   },
+   "projekt": {
+    "echt": 33,
+    "ablaeufe": 6
+   },
+   "flipped": {
+    "echt": 50,
+    "ablaeufe": 14
+   },
+   "vortrag": {
+    "echt": 75,
+    "ablaeufe": 4235
+   },
+   "spiel": {
+    "echt": 129,
+    "ablaeufe": 275
+   },
+   "erkundung": {
+    "echt": 46,
+    "ablaeufe": 36
+   },
+   "schreibwerkstatt": {
+    "echt": 15,
+    "ablaeufe": 208
+   },
+   "anderes": {
+    "echt": 53,
+    "ablaeufe": 122
+   },
+   "keines": {
+    "echt": 678,
+    "ablaeufe": 6014
+   }
+  },
+  "entscheidungsrecht": {
+   "lehrkraft": {
+    "echt": 936,
+    "ablaeufe": 13069
+   },
+   "auswahl": {
+    "echt": 187,
+    "ablaeufe": 1013
+   },
+   "lernende": {
+    "echt": 62,
+    "ablaeufe": 446
+   }
+  },
+  "loesungsweg": {
+   "vorgegeben": {
+    "echt": 383,
+    "ablaeufe": 4421
+   },
+   "waehlbar": {
+    "echt": 22,
+    "ablaeufe": 191
+   },
+   "selbst-entwickeln": {
+    "echt": 138,
+    "ablaeufe": 1067
+   }
+  },
+  "problemstruktur": {
+   "eine-loesung": {
+    "echt": 742,
+    "ablaeufe": 7203
+   },
+   "mehrere-loesungen": {
+    "echt": 782,
+    "ablaeufe": 7602
+   },
+   "offen": {
+    "echt": 193,
+    "ablaeufe": 1058
+   },
+   "keine-loesung": {
+    "echt": 129,
+    "ablaeufe": 1241
+   }
+  },
+  "rolle": {
+   "erklaeren": {
+    "echt": 70,
+    "ablaeufe": 608
+   },
+   "anleiten": {
+    "echt": 25,
+    "ablaeufe": 629
+   },
+   "moderieren": {
+    "echt": 99,
+    "ablaeufe": 372
+   },
+   "begleiten": {
+    "echt": 207,
+    "ablaeufe": 450
+   }
+  },
+  "regelung": {
+   "frei": {
+    "echt": 3,
+    "ablaeufe": 45
+   },
+   "auftrag": {
+    "echt": 270,
+    "ablaeufe": 2431
+   },
+   "schritte": {
+    "echt": 486,
+    "ablaeufe": 3575
+   },
+   "regeln": {
+    "echt": 88,
+    "ablaeufe": 191
+   }
+  },
+  "lernwegorganisation": {
+   "gleichschritt": {
+    "echt": 210,
+    "ablaeufe": 2453
+   },
+   "parallel": {
+    "echt": 973,
+    "ablaeufe": 13409
+   },
+   "stationen": {
+    "echt": 78,
+    "ablaeufe": 550
+   },
+   "eigener-plan": {
+    "echt": 114,
+    "ablaeufe": 35
+   },
+   "gemeinsames-vorhaben": {
+    "echt": 134,
+    "ablaeufe": 766
+   },
+   "runden": {
+    "echt": 51,
+    "ablaeufe": 89
+   }
+  },
+  "wer-mit-wem": {
+   "lehrkraft-klasse": {
+    "echt": 267,
+    "ablaeufe": 2327
+   },
+   "allein": {
+    "echt": 592,
+    "ablaeufe": 1645
+   },
+   "gemeinsam-loesen": {
+    "echt": 850,
+    "ablaeufe": 17003
+   },
+   "gegenseitig-erklaeren": {
+    "echt": 46,
+    "ablaeufe": 640
+   },
+   "wechselnde-partner": {
+    "echt": 12,
+    "ablaeufe": 26
+   },
+   "gegenueberstellung": {
+    "echt": 101,
+    "ablaeufe": 428
+   },
+   "vortragen": {
+    "echt": 16,
+    "ablaeufe": 85
+   }
+  },
+  "zusammenarbeit": {
+   "strukturiert": {
+    "echt": 110,
+    "ablaeufe": 2166
+   },
+   "einfach": {
+    "echt": 831,
+    "ablaeufe": 16782
+   },
+   "gemeinschaft": {
+    "echt": 42,
+    "ablaeufe": 556
+   },
+   "keine": {
+    "echt": 586,
+    "ablaeufe": 788
+   }
+  },
+  "abhaengigkeit": {
+   "keine": {
+    "echt": 585,
+    "ablaeufe": 1425
+   },
+   "hilfreich": {
+    "echt": 45,
+    "ablaeufe": 850
+   },
+   "notwendig": {
+    "echt": 142,
+    "ablaeufe": 1700
+   }
+  },
+  "lernendenrolle": {
+   "keine": {
+    "echt": 245,
+    "ablaeufe": 469
+   },
+   "arbeitsrollen": {
+    "echt": 15,
+    "ablaeufe": 501
+   },
+   "experten": {
+    "echt": 82,
+    "ablaeufe": 1394
+   },
+   "lehrende": {
+    "echt": 23,
+    "ablaeufe": 252
+   },
+   "figuren": {
+    "echt": 178,
+    "ablaeufe": 1746
+   },
+   "beobachtende": {
+    "echt": 13,
+    "ablaeufe": 472
+   }
+  },
+  "informationsverteilung": {
+   "gleich": {
+    "echt": 392,
+    "ablaeufe": 8178
+   },
+   "verteilt": {
+    "echt": 187,
+    "ablaeufe": 3922
+   },
+   "an-orten": {
+    "echt": 31,
+    "ablaeufe": 132
+   },
+   "ungeordnet": {
+    "echt": 13,
+    "ablaeufe": 24
+   },
+   "widerspruechlich": {
+    "echt": 63,
+    "ablaeufe": 254
+   },
+   "selbst-gesucht": {
+    "echt": 243,
+    "ablaeufe": 94
+   },
+   "selbst-erzeugt": {
+    "echt": 602,
+    "ablaeufe": 3132
+   }
+  },
+  "informationsfluss": {
+   "einseitig": {
+    "echt": 67,
+    "ablaeufe": 144
+   },
+   "gegenseitig": {
+    "echt": 440,
+    "ablaeufe": 3247
+   },
+   "weitergereicht": {
+    "echt": 9,
+    "ablaeufe": 13
+   },
+   "zusammenlaufend": {
+    "echt": 53,
+    "ablaeufe": 374
+   },
+   "keiner": {
+    "echt": 253,
+    "ablaeufe": 126
+   }
+  },
+  "gruppenbildung": {
+   "keine": {
+    "echt": 522,
+    "ablaeufe": 875
+   },
+   "fest": {
+    "echt": 83,
+    "ablaeufe": 1908
+   },
+   "wechselnd": {
+    "echt": 25,
+    "ablaeufe": 253
+   },
+   "gemischt": {
+    "echt": 13,
+    "ablaeufe": 146
+   },
+   "nach-stand": {
+    "echt": 13,
+    "ablaeufe": 39
+   },
+   "nach-interesse": {
+    "echt": 31,
+    "ablaeufe": 66
+   },
+   "zufall": {
+    "echt": 0,
+    "ablaeufe": 1
+   },
+   "frei": {
+    "echt": 0,
+    "ablaeufe": 12
+   }
+  },
+  "zusammenfuehrung": {
+   "keine": {
+    "echt": 78,
+    "ablaeufe": 139
+   },
+   "vorstellen": {
+    "echt": 196,
+    "ablaeufe": 1901
+   },
+   "sammeln-ordnen": {
+    "echt": 79,
+    "ablaeufe": 438
+   },
+   "ergaenzen": {
+    "echt": 15,
+    "ablaeufe": 35
+   },
+   "einigen": {
+    "echt": 77,
+    "ablaeufe": 669
+   },
+   "abstimmen": {
+    "echt": 22,
+    "ablaeufe": 94
+   },
+   "zusammensetzen": {
+    "echt": 56,
+    "ablaeufe": 700
+   },
+   "vergleichen": {
+    "echt": 76,
+    "ablaeufe": 1061
+   }
+  },
+  "ergebnistraeger": {
+   "person": {
+    "echt": 640,
+    "ablaeufe": 3320
+   },
+   "gruppe": {
+    "echt": 402,
+    "ablaeufe": 6128
+   },
+   "klasse": {
+    "echt": 144,
+    "ablaeufe": 1183
+   }
+  },
+  "bewegungsmuster": {
+   "sitzplatz": {
+    "echt": 54,
+    "ablaeufe": 238
+   },
+   "kreis": {
+    "echt": 55,
+    "ablaeufe": 1394
+   },
+   "aufstellen": {
+    "echt": 7,
+    "ablaeufe": 3
+   },
+   "rundgang": {
+    "echt": 77,
+    "ablaeufe": 493
+   },
+   "frei": {
+    "echt": 164,
+    "ablaeufe": 1273
+   }
+  },
+  "produktart": {
+   "loesung": {
+    "echt": 341,
+    "ablaeufe": 4363
+   },
+   "notiz": {
+    "echt": 228,
+    "ablaeufe": 1192
+   },
+   "text": {
+    "echt": 191,
+    "ablaeufe": 1469
+   },
+   "praesentation": {
+    "echt": 140,
+    "ablaeufe": 571
+   },
+   "werkstueck": {
+    "echt": 217,
+    "ablaeufe": 2275
+   },
+   "auffuehrung": {
+    "echt": 141,
+    "ablaeufe": 2213
+   },
+   "digital": {
+    "echt": 115,
+    "ablaeufe": 309
+   },
+   "urteil": {
+    "echt": 322,
+    "ablaeufe": 5224
+   },
+   "keines": {
+    "echt": 35,
+    "ablaeufe": 686
+   }
+  },
+  "darstellungsform": {
+   "text": {
+    "echt": 389,
+    "ablaeufe": 2800
+   },
+   "liste-tabelle": {
+    "echt": 54,
+    "ablaeufe": 456
+   },
+   "netz": {
+    "echt": 54,
+    "ablaeufe": 264
+   },
+   "diagramm-skala": {
+    "echt": 47,
+    "ablaeufe": 268
+   },
+   "karten": {
+    "echt": 19,
+    "ablaeufe": 190
+   },
+   "plakat-tafel": {
+    "echt": 92,
+    "ablaeufe": 583
+   },
+   "digital": {
+    "echt": 221,
+    "ablaeufe": 410
+   },
+   "gegenstand": {
+    "echt": 127,
+    "ablaeufe": 1520
+   },
+   "nichts": {
+    "echt": 16,
+    "ablaeufe": 413
+   }
+  },
+  "sicherung": {
+   "vor-anwendung": {
+    "echt": 4,
+    "ablaeufe": 553
+   },
+   "nach-anwendung": {
+    "echt": 66,
+    "ablaeufe": 957
+   },
+   "vergleich-dann-einzeln": {
+    "echt": 0,
+    "ablaeufe": 720
+   },
+   "rueckmeldung-ueberarbeitung": {
+    "echt": 62,
+    "ablaeufe": 629
+   }
+  },
+  "rueckmeldung": {
+   "lehrkraft": {
+    "echt": 33,
+    "ablaeufe": 157
+   },
+   "peer": {
+    "echt": 96,
+    "ablaeufe": 1853
+   },
+   "selbst": {
+    "echt": 108,
+    "ablaeufe": 386
+   },
+   "programm": {
+    "echt": 48,
+    "ablaeufe": 10
+   },
+   "sache": {
+    "echt": 160,
+    "ablaeufe": 850
+   },
+   "keine": {
+    "echt": 1,
+    "ablaeufe": 6
+   }
+  },
+  "rueckmeldeform": {
+   "muendlich": {
+    "echt": 20,
+    "ablaeufe": 242
+   },
+   "schriftlich": {
+    "echt": 24,
+    "ablaeufe": 7
+   },
+   "kriterien": {
+    "echt": 45,
+    "ablaeufe": 272
+   },
+   "signal": {
+    "echt": 14,
+    "ablaeufe": 12
+   },
+   "automatisch": {
+    "echt": 91,
+    "ablaeufe": 104
+   }
+  },
+  "beurteilung": {
+   "lernstand": {
+    "echt": 90,
+    "ablaeufe": 757
+   },
+   "rueckmeldung": {
+    "echt": 74,
+    "ablaeufe": 1235
+   },
+   "pruefung": {
+    "echt": 48,
+    "ablaeufe": 299
+   },
+   "keine": {
+    "echt": 18,
+    "ablaeufe": 311
+   }
+  },
+  "unterstuetzung": {
+   "gering": {
+    "echt": 6,
+    "ablaeufe": 14
+   },
+   "hilfen": {
+    "echt": 183,
+    "ablaeufe": 1252
+   },
+   "eng": {
+    "echt": 22,
+    "ablaeufe": 280
+   }
+  },
+  "material": {
+   "text": {
+    "echt": 722,
+    "ablaeufe": 5377
+   },
+   "bild-film": {
+    "echt": 664,
+    "ablaeufe": 2742
+   },
+   "gegenstaende": {
+    "echt": 718,
+    "ablaeufe": 7329
+   },
+   "digital": {
+    "echt": 849,
+    "ablaeufe": 753
+   },
+   "aufgaben": {
+    "echt": 358,
+    "ablaeufe": 4118
+   },
+   "karten-spiel": {
+    "echt": 194,
+    "ablaeufe": 2467
+   },
+   "ohne": {
+    "echt": 17,
+    "ablaeufe": 157
+   }
+  },
+  "vorliebe": {
+   "spielerisch": {
+    "echt": 189,
+    "ablaeufe": 577
+   },
+   "strukturiert": {
+    "echt": 10,
+    "ablaeufe": 45
+   },
+   "bewegt": {
+    "echt": 42,
+    "ablaeufe": 391
+   },
+   "offen": {
+    "echt": 18,
+    "ablaeufe": 164
+   },
+   "ruhig": {
+    "echt": 28,
+    "ablaeufe": 104
+   }
+  }
+ }
+}

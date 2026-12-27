@@ -46,3 +46,11 @@ Mehr als Sonnet gegen sich selbst ist von GeistBERT kaum zu erwarten. Der Unters
 - Danach ein Lauf der gewählten Variante mit allen Trainingsfällen und Seeds 42, 7 und 13. Erst dieser wird einmal an den 710 Testfällen und am Testteil der Abläufe gemessen.
 
 Alle Etiketten stammen von Sonnet 5.6. Gemessen wird, wie gut GeistBERT Sonnet nachahmt, nicht die Übereinstimmung mit Menschen.
+
+## Nachtrag vom 27.12.2026, vor dem Training
+
+- Die 59 Merkmale sind für alle 31.053 Trainingsfälle gelesen. Seltene Werte: `evaluation/merkmale-texte/LIESMICH.md`.
+- Dazu kommen sechs Merkmale der Binnendifferenzierung (Auftrag D1) an 1.600 geschriebenen Texten, den 3.227 echten Stunden und 4.000 Abläufen. Bei den übrigen Abläufen zählen sie nicht.
+  Zusammen sind es 85 Merkmale. Die Regeln oben gelten unverändert, für die sechs zusätzlich die Regel in `LIESMICH.md`.
+- 200 geschriebene Texte (`BE`) kommen nicht ins Training und werden mit `--lesen` vorhergesagt.
+- Merkmale der alten Aufgabe, an denen „kein Merkmal der Kettenwahl verliert mehr als 3 Punkte“ geprüft wird: die neun aus `ZIELE` in `mehrkopf_lauf.py` ohne `kette`.

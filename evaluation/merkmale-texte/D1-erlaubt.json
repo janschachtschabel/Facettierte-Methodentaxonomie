@@ -1,0 +1,93 @@
+[
+ {
+  "id": "unterschied",
+  "name": "Worin sich Lernende unterscheiden",
+  "frage": "Worin unterscheiden sich die Lernenden laut Text?",
+  "werteJeText": "n",
+  "werte": {
+   "grundlagen": "einigen fehlen Grundlagen",
+   "leistung": "verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung",
+   "unterforderung": "einige sind weit voraus oder langweilen sich",
+   "tempo-langsam": "einige brauchen mehr Zeit",
+   "tempo-schnell": "einige sind früh fertig",
+   "deutsch-gering": "einige sprechen oder verstehen kaum Deutsch",
+   "fachsprache": "Fachbegriffe und Bildungssprache fallen einigen schwer",
+   "lesen": "Lesen fällt einigen schwer",
+   "anschauung": "einige brauchen Anschauung oder konkretes Material",
+   "selbststaendigkeit": "einige brauchen enge Führung",
+   "konzentration": "einige können sich nur kurz konzentrieren",
+   "motivation": "einige sind schwer zu gewinnen",
+   "interesse": "verschiedene Interessen",
+   "ausdruck": "einige können ihr Wissen schwer sagen oder aufschreiben",
+   "zusammenarbeit": "Zusammenarbeit fällt einigen schwer",
+   "zurueckhaltung": "einige trauen sich nicht, vor anderen zu sprechen",
+   "alter": "verschiedene Altersstufen"
+  }
+ },
+ {
+  "id": "zielstruktur",
+  "name": "Gleiches Ziel für alle",
+  "frage": "Sollen alle dasselbe Lernziel erreichen?",
+  "werteJeText": "1",
+  "werte": {
+   "gemeinsam": "alle erreichen dasselbe Ziel",
+   "mindestziel": "gemeinsamer Kern, einige gehen weiter",
+   "zieldifferent": "einzelne haben eigene Ziele, im Text nur bei ausdrücklicher Nennung"
+  }
+ },
+ {
+  "id": "differenzierungsart",
+  "name": "Was verschieden ist",
+  "frage": "Was bekommen oder tun Lernende verschieden?",
+  "werteJeText": "n",
+  "werte": {
+   "nichts": "alle tun dasselbe",
+   "niveaus": "Aufgaben auf mehreren Schwierigkeitsstufen",
+   "hilfen": "verschieden viele oder starke Hilfen",
+   "umfang": "verschieden viele Aufgaben, Pflicht und Zusatz",
+   "zeit": "verschiedenes Tempo",
+   "sprache": "sprachlich verschiedene Fassungen",
+   "zugang": "verschiedene Darstellung, etwa Bild, Handlung, Text",
+   "lernweg": "verschiedene Wege zum Ziel",
+   "thema": "verschiedene Themen oder Beispiele",
+   "produkt": "verschiedene Formen des Ergebnisses",
+   "gruppen": "verschiedene Zusammensetzung der Gruppen",
+   "rueckmeldung": "verschieden viel Rückmeldung",
+   "umgebung": "verschiedener Arbeitsplatz, etwa ruhige Ecke"
+  }
+ },
+ {
+  "id": "zuweisung",
+  "name": "Wer teilt zu",
+  "frage": "Wer entscheidet, wer was bekommt?",
+  "werteJeText": "1",
+  "werte": {
+   "lehrkraft": "die Lehrkraft teilt zu",
+   "lernende": "die Lernenden wählen",
+   "beide": "gemeinsam",
+   "entfaellt": "es wird nichts Verschiedenes verteilt"
+  }
+ },
+ {
+  "id": "lernstandskenntnis",
+  "name": "Kenntnis des Lernstands",
+  "frage": "Woher kennt die Lehrkraft den Lernstand?",
+  "werteJeText": "n",
+  "werte": {
+   "test": "durch Aufgaben oder Test",
+   "beobachtung": "durch Beobachten",
+   "selbsteinschaetzung": "durch Einschätzung der Lernenden",
+   "unbekannt": "im Text ausdrücklich unbekannt, beim Element: es liefert keine"
+  }
+ },
+ {
+  "id": "heterogenitaet",
+  "name": "Verschiedenheit der Gruppe",
+  "frage": "Wie verschieden ist die Lerngruppe?",
+  "werteJeText": "1",
+  "werte": {
+   "aehnlich": "ähnlicher Stand",
+   "verschieden": "deutlich verschiedener Stand oder verschiedenes Alter"
+  }
+ }
+]
