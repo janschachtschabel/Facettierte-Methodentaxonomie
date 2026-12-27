@@ -40,6 +40,7 @@ export { createSubjectDetector, oehDisciplinesForFachbereich } from './fach.js';
 export type { DetectedSubject, FmtSubjectDetector, OehSubject, OehSubjectCrosswalk } from './fach.js';
 export * from './kennung.js';
 export { wloInhaltstypenFuerMethode } from './wlo-materialrollen.js';
+export * from './phasenmaterial.js';
 export * from './materialentwurf.js';
 export * from './ausgestaltung.js';
 export * from './technik.js';

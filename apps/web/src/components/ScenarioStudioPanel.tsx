@@ -330,6 +330,8 @@ export function ScenarioStudioPanel({
           wwwurl: getOerWwwUrl(o),
           url: getOerWwwUrl(o),
           lizenz: o.license || null,
+          inhaltstyp: o.resourceType || undefined,
+          beschreibung: o.description?.slice(0, 280) || undefined,
           notiz: o.note || undefined
         }))
       );

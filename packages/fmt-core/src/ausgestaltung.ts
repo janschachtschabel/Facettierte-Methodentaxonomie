@@ -60,6 +60,8 @@ export function phasenVorlage(
 export interface PhasenAngaben {
   thema?: string;
   dauerMin: number;
+  /** Titel des Materials, das dieser Phase zugeordnet ist (WLO-Inhalte, eigene Links). */
+  eingesetzt?: readonly string[];
 }
 
 export interface PhasenAusgestaltung {
@@ -154,6 +156,13 @@ function zeitangaben(schritte: readonly string[], texte: SchrittText[] | undefin
   return texte.map((t) => (t.gewicht > 0 ? (minuten ? ` (ca. ${minuten[i++]} min)` : '') : ` (${ausserhalb(t)})`));
 }
 
+/** Satz zum zugeordneten Material: „Setzt dafür „A“ und „B“ ein.“; leer ohne Material. */
+export function materialEinsatz(titel: readonly string[] = []): string {
+  const namen = titel.map((t) => t.replace(/\s+/g, ' ').replace(/[„“"]/g, '').trim()).filter(Boolean).map((t) => `„${t}“`);
+  if (!namen.length) return '';
+  return `Setzt dafür ${namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen[namen.length - 1]}` : namen[0]} ein.`;
+}
+
 /** Gestaltet eine Phase ohne Sprachmodell aus: gleiche Eingabe, gleicher Text. */
 export function gestaltePhase(
   b: Pick<Baustein, 'name' | 'kurzbeschreibung' | 'durchfuehrung' | 'kernkomponente' | 'qualitaetsrisiko' | 'material'>,
@@ -183,7 +192,9 @@ export function gestaltePhase(
       .join(' ');
   return {
     methodProcedure,
-    teacherAction: satz('lehrkraft') || `Leitet „${b.name}“ ${thema} an und begleitet die Schritte der Methode.`,
+    teacherAction: [satz('lehrkraft') || `Leitet „${b.name}“ ${thema} an und begleitet die Schritte der Methode.`, materialEinsatz(a.eingesetzt)]
+      .filter(Boolean)
+      .join(' '),
     learnerAction:
       satz('lernende') ||
       (schritte.length ? `Arbeiten ${thema} nach den Schritten der Methode „${b.name}“.` : `Arbeiten ${thema} mit der Methode „${b.name}“.`),

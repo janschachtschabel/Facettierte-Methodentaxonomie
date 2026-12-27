@@ -62,6 +62,13 @@ describe('gestaltePhase', () => {
     expect(p.material).toContain('Zum Thema vorbereiten:');
   });
 
+  it('nennt zugeordnetes Material bei der Lehrkraft, ohne Material keinen Satz', () => {
+    const p = (eingesetzt?: string[]) => gestaltePhase(methode('partnerpuzzle'), { thema: 'X', dauerMin: 27, eingesetzt }, phasenVorlage(D, 'partnerpuzzle')).teacherAction;
+    expect(p(['Karte „A“', 'Text\nB'])).toBe(`${p()} Setzt dafür „Karte A“ und „Text B“ ein.`);
+    expect(p(['A'])).toBe(`${p()} Setzt dafür „A“ ein.`);
+    expect(p([' '])).toBe(p());
+  });
+
   it('schreibt ohne Thema „zum Stundenthema“ und nie leere Anführungszeichen', () => {
     for (const thema of [undefined, '', '  ']) {
       const p = gestaltePhase(methode('partnerpuzzle'), { thema, dauerMin: 27 }, phasenVorlage(D, 'partnerpuzzle'));

@@ -29,6 +29,16 @@ interface Props {
   onOerByStepChange: (next: Record<string, OerResource[]>) => void;
 }
 
+/** Antwort von POST /api/oer/phasenmaterial je Phase. */
+interface PhasenVorschlag {
+  key: string;
+  material: OerResource[];
+  /** Die nächstbesten Treffer zum Austauschen. */
+  alternativen?: OerResource[];
+  grund?: string;
+  fehler?: string;
+}
+
 const WLO_CONTENT_TYPES = [
   { id: '', label: 'Alle Medientypen (Materialart der Methode zuerst)' },
   { id: 'arbeitsblatt', label: 'Arbeitsblatt' },
@@ -62,6 +72,12 @@ export function WloOerCards({
   const [hint, setHint] = useState<string | null>(null);
   const [fachfilter, setFachfilter] = useState<{ art: string; fachbereich?: string; faecher: string[] } | null>(null);
   const { labelOf, bundle } = useCatalog();
+  /** Ergebnis des automatischen Vorschlagens (getrennt vom Hinweis der Suche): Text und leer gebliebene Phasen mit Grund. */
+  const [vorschlag, setVorschlag] = useState<{ text: string; ohne: Array<{ key: string; name: string; grund: string; moeglich: OerResource[] }> } | null>(null);
+  /** Alternativen je Phase; „laedt“ während der Nachfrage, ein Text, wenn es keine gibt. */
+  const [alternativen, setAlternativen] = useState<Record<string, OerResource[] | string>>({});
+  const oerRef = useRef(oerByStep);
+  oerRef.current = oerByStep;
   const [results, setResults] = useState<OerResource[]>([]);
   const [instanz, setInstanz] = useState('https://redaktion.openeduhub.net');
 
@@ -88,9 +104,6 @@ export function WloOerCards({
 
   /** Methode der gewählten Phase: der Server stellt Treffer ihrer Materialart nach vorn (ohne gewählten Medientyp). */
   const methodeVon = (stepKey: string) => scenarioRows.find((r) => r.key === stepKey)?.methodId || undefined;
-  /** Methode mit Materialrolle; ohne Rolle sucht der Server ohne Vorrang, deshalb teilen sich solche Methoden eine Suche. */
-  const mitRolle = (methode: string) => (bundle?.wloMaterialrollen?.methoden && Object.hasOwn(bundle.wloMaterialrollen.methoden, methode) ? methode : '');
-
   const fetchWlo = async (q: string, lrt: string, maxItems = 6, methode?: string) => {
     const res = await fetch('/api/oer/wlo-search', {
       method: 'POST',
@@ -157,67 +170,107 @@ export function WloOerCards({
     void runSearch(neuesThema ? seed : query.trim() || seed, targetStep);
   }, [thema, fach, fachbereich, bildungsstufe, targetStep, methodeVon(targetStep)]);
 
-  // Smart batch search: one search per method of an empty phase (its material kinds first), 1 suggestion per empty phase
+  /** Fragt den Server nach Material für die genannten Phasen (dieselbe Auswahl wie in API und MCP). */
+  const fetchVorschlaege = async (q: string, rows: ScenarioPhaseRow[]): Promise<Map<string, PhasenVorschlag>> => {
+    const res = await fetch('/api/oer/phasenmaterial', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phasen: rows.map((row) => ({ key: row.key, methode: row.methodId })),
+        thema: q,
+        fach,
+        fachbereich: fachbereich || undefined,
+        bildungsstufe,
+        nurOffeneLizenz,
+        vergeben: Object.values(oerRef.current).flat().map((x) => getOerWwwUrl(x))
+      })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.fehler || 'Automatische Zuordnung fehlgeschlagen.');
+    const mitLink = (l?: OerResource[]) => (l || []).map((m) => ({ ...m, wwwurl: m.wwwurl || m.url }));
+    return new Map(
+      ((json.phasen || []) as PhasenVorschlag[]).map((p) => [p.key, { ...p, material: mitLink(p.material), alternativen: mitLink(p.alternativen) }])
+    );
+  };
+
+  /** Alternativen zu einem zugeordneten Material: aus dem letzten Vorschlag, sonst einmal beim Server nachgefragt. */
+  const ladeAlternativen = async (row: ScenarioPhaseRow) => {
+    if (Array.isArray(alternativen[row.key]) || alternativen[row.key] === 'laedt') return;
+    const q = (query || thema).trim();
+    const setze = (wert: OerResource[] | string) => setAlternativen((alt) => ({ ...alt, [row.key]: wert }));
+    if (!q) return setze('Trage zuerst ein Thema ein.');
+    setze('laedt');
+    try {
+      const p = (await fetchVorschlaege(q, [row])).get(row.key);
+      const liste = [...(p?.material || []), ...(p?.alternativen || [])].slice(0, 3);
+      setze(liste.length ? liste : p?.grund || p?.fehler || 'Keine Alternativen gefunden.');
+    } catch (e) {
+      setze(e instanceof Error ? e.message : 'Suche fehlgeschlagen.');
+    }
+  };
+
+  /** Tauscht ein zugeordnetes Material gegen eine Alternative; das bisherige steht danach selbst zur Wahl. */
+  const tausche = (row: ScenarioPhaseRow, alt: OerResource, neu: OerResource) => {
+    const weg = getOerWwwUrl(alt);
+    onOerByStepChange({ ...oerByStep, [row.key]: (oerByStep[row.key] || []).map((x) => (getOerWwwUrl(x) === weg ? neu : x)) });
+    setAlternativen((a) => {
+      const liste = a[row.key];
+      return Array.isArray(liste) ? { ...a, [row.key]: liste.map((x) => (getOerWwwUrl(x) === getOerWwwUrl(neu) ? { ...alt, note: undefined } : x)) } : a;
+    });
+  };
+
+  /**
+   * Vorschläge für alle leeren Phasen: Der Server wählt aus (dieselbe Auswahl wie in API und MCP), je Phase meist ein,
+   * höchstens zwei Materialien. Phasen ohne Bedarf und Phasen ohne Treffer zum Thema bleiben leer, mit Grund.
+   */
   const runAutoSuggestAllPhases = async () => {
-    const q = (query || thema || fach).trim();
-    if (!q) return;
-    const next = { ...oerByStep };
-    const leer = scenarioRows.filter((row) => (next[row.key] || []).length === 0);
+    const q = (query || thema).trim();
+    setError(null);
+    setVorschlag(null);
+    if (!q) {
+      setVorschlag({ text: 'Trage zuerst ein Thema ein, dann lassen sich Materialien vorschlagen.', ohne: [] });
+      return;
+    }
+    const istLeer = (row: ScenarioPhaseRow) => !(oerRef.current[row.key] || []).length;
+    const leer = scenarioRows.filter(istLeer);
     if (!leer.length) {
-      setError(null);
-      setHint('Alle Phasen haben bereits OER-Materialien zugeordnet.');
+      setVorschlag({ text: 'Alle Phasen haben schon Material.', ohne: [] });
       return;
     }
     setBusyAutoAll(true);
-    setError(null);
-    setHint(null);
     try {
-      // Eine Suche je Materialrolle, gleichzeitig; Methoden ohne Rolle teilen sich eine Suche ohne Vorrang.
-      const rollen = [...new Set(leer.map((row) => mitRolle(row.methodId)))];
-      const antworten = await Promise.allSettled(rollen.map((m) => fetchWlo(q, '', 12, m || undefined)));
-      const jeMethode = new Map<string, OerResource[]>(
-        rollen.map((m, i) => {
-          const a = antworten[i];
-          return [m, a.status === 'fulfilled' ? a.value.items : []];
+      const antwort = await fetchVorschlaege(q, leer);
+      // Während der Suche Zugeordnetes bleibt stehen.
+      const next = { ...oerRef.current };
+      let belegt = 0;
+      for (const row of leer.filter(istLeer)) {
+        const material = antwort.get(row.key)?.material || [];
+        if (!material.length) continue;
+        belegt++;
+        next[row.key] = material;
+      }
+      setAlternativen((alt) => ({ ...alt, ...Object.fromEntries([...antwort].filter(([, p]) => p.material.length).map(([key, p]) => [key, p.alternativen || []])) }));
+      if (belegt) onOerByStepChange(next);
+      setVorschlag({
+        text: belegt
+          ? `${belegt} von ${leer.length} Phasen ${belegt === 1 ? 'hat' : 'haben'} einen Vorschlag bekommen. Du kannst jeden unten austauschen, verschieben oder entfernen. Ob ein Material zur Methode passt, prüfst du selbst.`
+          : 'Für keine Phase gab es einen Vorschlag.',
+        ohne: leer.flatMap((row) => {
+          const p = antwort.get(row.key);
+          if (!p || p.material.length) return [];
+          return [{ key: row.key, name: `${row.orderLabel} · ${row.methodName}`, grund: p.grund || p.fehler || 'Kein Vorschlag.', moeglich: p.alternativen || [] }];
         })
-      );
-      const alle = [...jeMethode.values()].flat();
-      if (!alle.length) {
-        const fehler = antworten.find((a): a is PromiseRejectedResult => a.status === 'rejected');
-        if (fehler) throw fehler.reason;
-        setHint('Keine WLO-Treffer für automatische Phasenzuordnung gefunden.');
-        return;
-      }
-      const zielListe = jeMethode.get(mitRolle(methodeVon(targetStep) || ''));
-      const einmal = alle.filter((x, i) => alle.findIndex((y) => getOerWwwUrl(y) === getOerWwwUrl(x)) === i);
-      setResults(zielListe?.length ? zielListe : einmal);
-      const usedUrls = new Set(Object.values(next).flat().map((x) => getOerWwwUrl(x)));
-      let assigned = 0;
-
-      for (const row of leer) {
-        const items = jeMethode.get(mitRolle(row.methodId)) || [];
-        const match = items.find((it) => !usedUrls.has(getOerWwwUrl(it)));
-        if (match) {
-          usedUrls.add(getOerWwwUrl(match));
-          next[row.key] = [
-            ...(next[row.key] || []),
-            { ...match, note: `Vorgeschlagen für „${row.methodName}“ – bei Bedarf unten anpassen oder entfernen.` }
-          ];
-          assigned++;
-        }
-      }
-      onOerByStepChange(next);
-      setHint(
-        assigned > 0
-          ? `${assigned} WLO-OER-Vorschläge aus der Prod-Instanz den Phasen zugeordnet. Du kannst unten jeden Vorschlag anpassen, verschieben oder entfernen.`
-          : 'Für die leeren Phasen fand sich kein weiterer, noch nicht genutzter WLO-Treffer.'
-      );
+      });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Automatische WLO-Zuordnung fehlgeschlagen.');
+      setError(e instanceof Error ? e.message : 'Automatische Zuordnung fehlgeschlagen.');
     } finally {
       setBusyAutoAll(false);
     }
   };
+
+  const vergebeneLinks = new Set(Object.values(oerByStep).flat().map((x) => getOerWwwUrl(x)));
+  /** Leer gebliebene Phasen, die seither auch von Hand kein Material bekommen haben. */
+  const ohneVorschlag = (vorschlag?.ohne || []).filter((p) => !(oerByStep[p.key] || []).length);
 
   const attachOer = (stepKey: string, item: OerResource) => {
     const existing = oerByStep[stepKey] || [];
@@ -347,10 +400,10 @@ export function WloOerCards({
           type="button"
           className="btn"
           disabled={busyAutoAll || !scenarioRows.length}
-          title="Sucht WLO-OER-Inhalte zum Thema und schlägt je Phase eine Ressource vor (danach frei anpassbar)"
+          title="Sucht Material zum Thema für alle leeren Phasen, meist eines je Phase, höchstens zwei. Phasen, deren Methode keines braucht, bleiben leer."
           onClick={() => void runAutoSuggestAllPhases()}
         >
-          {busyAutoAll ? 'Ordne Phasen zu…' : 'OER automatisch für alle Phasen vorschlagen'}
+          {busyAutoAll ? 'Suche Material…' : 'Material für alle Phasen vorschlagen'}
         </button>
         <button type="button" className="btn btn-sm btn-ghost" onClick={() => setShowCustomForm((s) => !s)}>
           + Eigenen OER-Link ergänzen
@@ -408,6 +461,27 @@ export function WloOerCards({
         <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
           ℹ️ {hint}
         </p>
+      )}
+      {vorschlag && (
+        <div role="status" className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+          <p style={{ margin: 0 }}>{vorschlag.text}</p>
+          {ohneVorschlag.length > 0 && (
+            <details style={{ marginTop: 4 }}>
+              <summary style={{ cursor: 'pointer' }}>
+                {ohneVorschlag.length === 1 ? 'Eine Phase ohne Vorschlag' : `${ohneVorschlag.length} Phasen ohne Vorschlag`}
+                {ohneVorschlag.some((p) => p.moeglich.length) && ', teils mit möglichem Material'}
+              </summary>
+              <ul style={{ margin: '4px 0 0', paddingLeft: 20 }}>
+                {ohneVorschlag.map((p) => (
+                  <li key={p.key}>
+                    {p.name}: {p.grund}
+                    {p.moeglich.length > 0 && <Alternativen eintrag={p.moeglich} vergeben={vergebeneLinks} knopf="Übernehmen" onWahl={(neu) => attachOer(p.key, neu)} />}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
       )}
 
       {/* Visual OER tile grid: 3 per row × 2 rows = up to 6 cards */}
@@ -538,14 +612,14 @@ export function WloOerCards({
                       background: 'var(--paper)',
                       border: '1px solid var(--dA)',
                       display: 'grid',
-                      gridTemplateColumns: 'minmax(180px, 240px) 1fr auto',
+                      gridTemplateColumns: 'minmax(0, 1fr) auto',
                       gap: 10,
                       alignItems: 'center'
                     }}
                   >
                     <select
                       aria-label={`Phase für ${o.title}`}
-                      style={{ fontSize: 13 }}
+                      style={{ fontSize: 13, gridColumn: '1 / -1', maxWidth: '100%' }}
                       value={r.key}
                       onChange={(e) => moveAttachedOer(r.key, e.target.value, o)}
                     >
@@ -565,6 +639,20 @@ export function WloOerCards({
                       <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--dA)', wordBreak: 'break-all' }}>
                         wwwurl: {href}
                       </div>
+                      <details
+                        style={{ marginTop: 4, fontSize: 13 }}
+                        onToggle={(e) => {
+                          if (e.currentTarget.open) void ladeAlternativen(r);
+                        }}
+                      >
+                        <summary style={{ cursor: 'pointer' }}>Anderes Material wählen</summary>
+                        <Alternativen
+                          eintrag={alternativen[r.key]}
+                          vergeben={vergebeneLinks}
+                          knopf="Tauschen"
+                          onWahl={(neu) => tausche(r, o, neu)}
+                        />
+                      </details>
                       <input
                         type="text"
                         style={{ width: '100%', marginTop: 4, fontSize: 13, padding: '4px 8px' }}
@@ -584,5 +672,29 @@ export function WloOerCards({
         </div>
       )}
     </div>
+  );
+}
+
+/** Bis zu drei Materialien zur Wahl, jedes mit einem Knopf zum Tauschen oder Übernehmen. */
+function Alternativen({ eintrag, vergeben, knopf, onWahl }: { eintrag: OerResource[] | string | undefined; vergeben: ReadonlySet<string>; knopf: 'Tauschen' | 'Übernehmen'; onWahl: (neu: OerResource) => void }) {
+  if (eintrag === undefined || eintrag === 'laedt') return <p className="muted" style={{ margin: '4px 0 0' }}>Suche läuft…</p>;
+  const frei = Array.isArray(eintrag) ? eintrag.filter((x) => !vergeben.has(getOerWwwUrl(x))) : [];
+  if (!frei.length) return <p className="muted" style={{ margin: '4px 0 0' }}>{typeof eintrag === 'string' ? eintrag : 'Keine Alternativen gefunden.'}</p>;
+  return (
+    <ul style={{ listStyle: 'none', margin: '4px 0 0', padding: 0, display: 'grid', gap: 4 }}>
+      {frei.map((x) => (
+        <li key={getOerWwwUrl(x)} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ minWidth: 0 }}>
+            <a href={getOerWwwUrl(x)} target="_blank" rel="noreferrer">
+              {x.title} ↗
+            </a>
+            {(x.resourceType || x.license) && <span className="muted"> · {[x.resourceType, x.license].filter(Boolean).join(' · ')}</span>}
+          </span>
+          <button type="button" className="btn btn-sm" aria-label={knopf === 'Tauschen' ? `Tauschen gegen ${x.title}` : `${x.title} übernehmen`} onClick={() => onWahl(x)}>
+            {knopf}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -31,6 +31,13 @@ describe('Sofort-Ausarbeitung im Baukasten', () => {
     expect(rows[0].teacherRole).toBe(kern.teacherAction);
     expect(rows[0].learnerRole).toBe(kern.learnerAction);
   });
+  it('nennt zugeordnetes Material in Plantabelle und Ausarbeitung bei der Lehrkraft', () => {
+    const oer = { [rows[0].key]: [{ id: '1', title: 'Blatt und Licht', wwwurl: 'https://example.org/1' }] } as unknown as Parameters<typeof buildScenarioRows>[6];
+    const mit = buildScenarioRows(arrangement, bundle, blocks, (_s, c) => c, STANDARD_LEARNER_GROUPS, {}, oer, '', {}, [], 'Fotosynthese');
+    const text = `${rows[0].teacherRole} Setzt dafür „Blatt und Licht“ ein.`;
+    expect(mit[0].teacherRole).toBe(text);
+    expect(buildDefaultThematicRows(mit, [], 'Biologie', 'Fotosynthese')[0].teacherAction).toBe(text);
+  });
   it('kommt mit einer Methode ohne Katalogeintrag zurecht', () => {
     const [zeile] = buildDefaultThematicRows([{ ...rows[0], block: undefined, vorlage: undefined }], [], '', '');
     expect(zeile.teacherAction).toContain('Leitet');

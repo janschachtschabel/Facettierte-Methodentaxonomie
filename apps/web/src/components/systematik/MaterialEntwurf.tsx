@@ -86,7 +86,7 @@ export function MaterialEntwurfAbschnitt({ bundle }: { bundle: CatalogBundle }) 
         Damit Methoden später mit dem richtigen Material verbunden werden können, beschreibt ein Entwurf das Material jeder Methode:
         wie viel sie braucht (Bedarf) und für die meistgenutzten Methoden, welches Material in welchem Schritt wozu dient, woher es
         kommt und welche Anforderungen es erfüllen muss. Die Vokabulare sind eigene der Taxonomie; nur die Funktion verweist auf den OEH-Inhaltstyp.
-        Der Entwurf ist ungeprüft und wirkt nicht auf Suche und Planung.
+        Der Entwurf ist ungeprüft und wirkt nicht auf Suche und Planung. Nur die automatischen Materialvorschläge lesen, ob eine Methode Material zum Thema braucht.
       </p>
       <p className="suchkern-text">
         Ausgezeichnet: {methoden.length} Einträge des Katalogs
@@ -141,7 +141,7 @@ export function MaterialEntwurfMethode({ bundle, kennung, material }: { bundle: 
         <span className="muted"> · {name('materialbedarf', m.bedarf)}</span>
       </summary>
       <p className="muted" style={{ fontSize: 14 }}>
-        Ungeprüfter Entwurf für die spätere Materialanbindung; wirkt nicht auf Suche und Planung.
+        Ungeprüfter Entwurf; wirkt nicht auf Suche und Planung, nur auf die automatischen Materialvorschläge im Baukasten.
       </p>
       <p style={{ fontSize: 14 }}>
         <strong>Bedarf:</strong> {name('materialbedarf', m.bedarf)}

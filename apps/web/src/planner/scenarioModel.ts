@@ -5,6 +5,7 @@ import {
   entwurfMarkdown,
   extractSubjectAndTopic,
   gestaltePhase,
+  materialEinsatz,
   isRegularGroupId,
   istPruefschritt,
   phasenVorlage,
@@ -396,11 +397,12 @@ export function buildScenarioRows(
   thema = ''
 ): ScenarioPhaseRow[] {
   /** Who does what, from the step texts of the method; without valid texts the short summary of the catalogue. */
-  const rollen = (b: Baustein, dauerMin: number) => {
-    const t = gestaltePhase(b, { thema, dauerMin }, phasenVorlage(bundle, b.kennung));
+  const rollen = (b: Baustein, dauerMin: number, stepKey?: string) => {
+    const eingesetzt = ((stepKey && oerByStep[stepKey]) || []).map((o) => o.title);
+    const t = gestaltePhase(b, { thema, dauerMin, eingesetzt }, phasenVorlage(bundle, b.kennung));
     return t.ausSchritttexten
       ? { teacherRole: t.teacherAction, learnerRole: t.learnerAction }
-      : { teacherRole: summarizeTeacherRole(b, labelOf), learnerRole: summarizeLearnerRole(b, labelOf) };
+      : { teacherRole: [summarizeTeacherRole(b, labelOf), materialEinsatz(eingesetzt)].filter(Boolean).join(' '), learnerRole: summarizeLearnerRole(b, labelOf) };
   };
   const { seq } = getMainSequence(arrangement);
   const kette = arrangement.zieltyp ? bundle.ketten.find((k) => k.id === arrangement.zieltyp) : null;
@@ -463,7 +465,7 @@ export function buildScenarioRows(
       methodUrl: `${baseUrl}/methoden/${node.baustein}`,
       evidenceGrade: gradeOf(b),
       ...(evidenzBezugBeiGrad(b, gradeOf(b)).length ? { evidenceBezug: evidenzBezugBeiGrad(b, gradeOf(b)) } : {}),
-      ...(b ? rollen(b, node.dauerMin ?? b.dauerMin ?? 15) : { teacherRole: 'Moderation', learnerRole: 'Bearbeitung' }),
+      ...(b ? rollen(b, node.dauerMin ?? b.dauerMin ?? 15, key) : { teacherRole: 'Moderation', learnerRole: 'Bearbeitung' }),
       socialForm: social,
       environment: tech ? `${room} (${tech})` : room,
       materials: b?.material || [],
@@ -620,7 +622,7 @@ export function buildDefaultThematicRows(
     }
     // Same text as the API and MCP (gestaltePhase in the core).
     const text = r.block
-      ? gestaltePhase(r.block, { thema, dauerMin: r.durationMin }, r.vorlage || {})
+      ? gestaltePhase(r.block, { thema, dauerMin: r.durationMin, eingesetzt: r.oerResources.map((o) => o.title) }, r.vorlage || {})
       : {
           methodProcedure: `Durchführung nach „${r.methodName}“.`,
           teacherAction: `Leitet „${r.methodName}“ an.`,

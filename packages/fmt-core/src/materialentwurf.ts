@@ -1,7 +1,8 @@
 /**
  * Materialanbindung, Entwurfsstand (Vorabkonzept vom 11.12.2026, docs/konzepte/materialanbindung): vier FMT-Vokabulare
  * (data/entwurf/materialvokabulare.json) und die Auszeichnung der Methoden (data/entwurf/materialauszeichnung.json).
- * Nur Beschreibung: Suche, Planung und WLO-Suche lesen die Auszeichnung nicht.
+ * Suche und Planung lesen die Auszeichnung nicht; die automatischen Materialvorschläge (phasenmaterial.ts) lesen Bedarf
+ * und Herkunft.
  */
 
 export interface MaterialVokabularWert {
