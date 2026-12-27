@@ -63,6 +63,12 @@ class Paket(unittest.TestCase):
         self.assertEqual(self.lies('neu', 'daten.jsonl')[-1], {'fall': 'x-9', 'split': 'train', 'satz': 'wlo-weitere', 'labels': {'reflexion': 'ergebnis', 'material': [OHNE]}})
         self.assertEqual([z['fall'] for z in self.lies('neu', 'texte.jsonl')], ['x-1', 'x-9'])
 
+    def test_weitere_faelle_behalten_ihren_satz(self):
+        les = self.lege('g.jsonl', [{'fall': 'BD-1', 'm': {}}])
+        weitere, texte = self.lege('w.jsonl', [{'fall': 'BD-1', 'satz': 'differenzierung', 'text': 'neu'}]), self.lege('texte.jsonl', [])
+        baue(self.o, os.path.join(self.o, 'neu'), {self.erlaubt: [les]}, weitere=weitere, texte=texte)
+        self.assertEqual(self.lies('neu', 'daten.jsonl')[-1]['satz'], 'differenzierung')
+
     def test_doppelte_lesung_eines_blocks_ist_ein_fehler(self):
         les = self.lege('g.jsonl', [{'fall': 'x-1', 'm': {}}, {'fall': 'x-1', 'm': {}}])
         with self.assertRaisesRegex(ValueError, 'x-1'):

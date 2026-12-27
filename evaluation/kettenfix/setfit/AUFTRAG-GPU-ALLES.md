@@ -46,3 +46,33 @@ Mehr als Sonnet gegen sich selbst ist von GeistBERT kaum zu erwarten. Der Unters
 - Danach ein Lauf der gewählten Variante mit allen Trainingsfällen und Seeds 42, 7 und 13. Erst dieser wird einmal an den 710 Testfällen und am Testteil der Abläufe gemessen.
 
 Alle Etiketten stammen von Sonnet 5.6. Gemessen wird, wie gut GeistBERT Sonnet nachahmt, nicht die Übereinstimmung mit Menschen.
+
+## Nachtrag vom 27.12.2026, vor dem Training
+
+- Die 59 Merkmale sind für alle 31.053 Trainingsfälle gelesen. Seltene Werte: `evaluation/merkmale-texte/LIESMICH.md`.
+- Dazu kommen sechs Merkmale der Binnendifferenzierung (Auftrag D1) an 1.600 geschriebenen Texten, den 3.227 echten Stunden und 4.000 Abläufen. Bei den übrigen Abläufen zählen sie nicht.
+  Zusammen sind es 85 Merkmale. Die Regeln oben gelten unverändert, für die sechs zusätzlich die Regel in `LIESMICH.md`.
+- 200 geschriebene Texte (`BE`) kommen nicht ins Training und werden mit `--lesen` vorhergesagt.
+- Merkmale der alten Aufgabe, an denen „kein Merkmal der Kettenwahl verliert mehr als 3 Punkte“ geprüft wird: die neun aus `ZIELE` in `mehrkopf_lauf.py` ohne `kette`.
+
+## Aufrufe
+
+`alles/` und `maske/` sind die beiden Pakete aus `neue_merkmale.py` (mit und ohne `--maske`), Prüfsummen in `evaluation/merkmale-texte/paket-sha256.txt`. `texte-be.jsonl` sind die 200
+geschriebenen Prüftexte. Ein Lauf braucht rund 25 bis 30 Minuten, je Karte läuft einer.
+```
+set ZIELE=bildungsstufe,fachbereich,planungsprofil,fach,lernzielniveau,weltbezug,repraesentation,vorwissen,ansatz,anleitung,kompetenzbereich,wissensart,lernprozess,anforderungsbereich,begleitziel,stoffumfang,komplexitaet,sprachanforderung,zerlegbarkeit,strittigkeit,entdeckbarkeit,anlass,aufhaenger,problemfunktion,erkenntnisweg,reihenfolge,untersuchung,input,wissensquelle,aktivierung,erfahrungslernen,reflexion,transfer,uebung,facharbeitsweise,aktivitaet,kreativitaet,ausdruck,diskurs,perspektiven,praxis,anwendungsfeld,spielform,verfahren,entscheidungsrecht,loesungsweg,problemstruktur,rolle,regelung,lernwegorganisation,wer-mit-wem,zusammenarbeit,abhaengigkeit,lernendenrolle,informationsverteilung,informationsfluss,gruppenbildung,zusammenfuehrung,ergebnistraeger,bewegungsmuster,produktart,darstellungsform,sicherung,rueckmeldung,rueckmeldeform,beurteilung,unterstuetzung,material,vorliebe,unterschied,zielstruktur,differenzierungsart,zuweisung,lernstandskenntnis,heterogenitaet
+
+python scripts/kettenfix/vergleich/entwicklungssatz.py alles/daten.jsonl dev-alles.jsonl --satz=wlo-praxis
+python scripts/kettenfix/vergleich/entwicklungssatz.py maske/daten.jsonl dev-maske.jsonl --satz=wlo-praxis
+python scripts/kettenfix/vergleich/laeufe.py dev-alles.jsonl alles/texte.jsonl --kandidaten=geistbert-base --seeds=42,7 --epochen=3 --zusatz=dev-alles --gpus=0,1 --lesen=texte-be.jsonl --ziele=%ZIELE%
+python scripts/kettenfix/vergleich/laeufe.py dev-maske.jsonl maske/texte.jsonl --kandidaten=geistbert-base --seeds=42,7 --epochen=3 --zusatz=dev-maske --gpus=0,1 --lesen=texte-be.jsonl --ziele=%ZIELE%
+```
+Vor dem Start prüfen: Beide Entwicklungssätze enthalten genau die 400 Fälle aus `vorhersagen-v5-geistbert-base-dev-basis-s42.jsonl`, und kein Text aus `BD` beruht auf einem davon.
+
+Auswertung nach den Maßen oben:
+```
+python scripts/kettenfix/vergleich/alte_merkmale.py alte-merkmale-alles.json --daten=dev-alles.jsonl --merkmale=<die 20 alten> <dev-basis-s42>,<dev-alles-s42> <dev-basis-s7>,<dev-alles-s7>
+python scripts/kettenfix/vergleich/neue_merkmale_messen.py neue-merkmale-alles.json --gold=GE-G1.jsonl,… --erlaubt=G1-erlaubt.json,… <dev-alles-s42> <dev-alles-s7> <dev-maske-s42> <dev-maske-s7> GH-G1.jsonl,…
+```
+Der Endlauf nimmt das Paket der gewählten Variante ohne `entwicklungssatz.py`, Seeds 42, 7 und 13, dazu `--speichern=ja` und `--lesen` mit den zurückgehaltenen Abläufen.
+Auf die Workstation kommen nur die Pakete, zurück nur `metriken-…json` und `vorhersagen-…jsonl`. Modellgewichte bleiben dort, bis Jan dem Hochladen zustimmt.

@@ -79,6 +79,41 @@ Erwarteter Verbrauch: rund 2.100 Tokens je Fall. Am 26.12. ließen sich mindeste
   GeistBERT sie lernen kann.
 - Nie gewählt: „vergleich-dann-einzeln“ (Sicherung), „keine“ (Rückmeldung), „zufall“ und „frei“ (Gruppenbildung), „keiner“ (Aufhänger), „freispiel“ (Spielform).
 
+### Stand: Abläufe (27.12.2026)
+
+Alle 27.826 Abläufe des Trainingsteils und die 6.863 aus Auswahl und Test sind gelesen (Sonnet, G1 bis G3), 46 und 14 Verstöße, 67,2 Mio. Tokens. Die Etiketten der Abläufe liegen
+nicht im Repo. Häufigkeiten: `haeufigkeit-neue-merkmale.json`, Trainingspakete: `bericht-neue-merkmale.json`, `bericht-neue-merkmale-maske.json` und `paket-sha256.txt`.
+
+Von 352 Werten (mit „keine-angabe“) kommen 23 in weniger als 100 Trainingsfällen vor, sechs davon höchstens zwanzigmal: Aufhänger „keiner“ (3), Gruppenbildung „zufall“ (1) und
+„frei“ (12), Bewegung „aufstellen“ (10), Rückmeldung „keine“ (7), Unterstützung „gering“ (20). Dafür schreiben wir keine eigenen Texte: „keiner“, „keine“ und
+„gering“ heißen, dass nichts Besonderes geplant ist, die anderen drei liest das Sprachmodell oder später ein festes Muster („auslosen“, „frei wählen“, „stellen sich auf“). Ob ein Merkmal ohne Sprachmodell gelesen werden
+darf, entscheidet weiter die Regel aus `AUFTRAG-GPU-ALLES.md`.
+
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.
 
 Haiku hat 1.400 dieser Fälle ebenso gelesen (`GH-G1` bis `GH-G3`). Wie verlässlich es liest und was die neuen Merkmale bei Kette und Ansatz bringen, steht in `KETTE-UND-ANSATZ.md`.
+
+## Binnendifferenzierung: sechs Merkmale mit geschriebenen Texten (Plan vom 27.12.2026, vor den Lesungen)
+
+Etwa 90 % der Anfragen sagen nichts über Unterschiede in der Gruppe. Damit GeistBERT die sechs Merkmale trotzdem lernt, bekommt es geschriebene Texte dazu (Freigabe wie oben).
+
+| Datei | Inhalt |
+|---|---|
+| `differenzierung.py` | zieht zu vorhandenen Texten Vorgaben, alle Werte etwa gleich oft, höchstens drei Merkmale je Text |
+| `DS-AUFTRAG.md` | Schreibauftrag: neue Fassung des Textes, die das Vorgegebene in Alltagssprache sagt |
+| `D1-AUFTRAG.md` | Leseauftrag für die sechs Merkmale |
+
+1. **Schreiben** (Sonnet): `BD`, 1.600 Texte fürs Training aus 1.000 Trainingsabläufen (gleich viele je Bildungsstufe) und 600 WLO-Trainingsstunden, die nicht im Entwicklungssatz sind. `BE`, 200
+   Texte aus dem Auswahlteil der Abläufe, nur zum Messen.
+2. **Lesen** (Sonnet, eigener Aufruf ohne Vorgabe): BD, BE, alle 3.227 echten Trainingsstunden und 4.000 Trainingsabläufe (2.000 zufällig, 2.000 mit Wörtern wie „Niveau“, „Förder“, „leistungs“,
+   „heterogen“, „Differenzier“). Etikett ist die Lesung, nicht die Vorgabe. Die übrigen Abläufe bleiben bei diesen Merkmalen ohne Etikett.
+3. **Prüfung der Texte:** Anteil der vorgegebenen Werte, die die Lesung nennt, und Anteil der gelesenen Merkmale ohne Vorgabe. Bei „ganze-klasse“ und „nur-thema“ soll die Lesung keinen
+   Unterschied nennen. Findet sie weniger als 70 % der Vorgaben, wird der Schreibauftrag geändert, bevor weitere Texte entstehen. Dafür zuerst nur 100 Texte schreiben und lesen.
+4. **Haiku** liest BE und die 400 Entwicklungsfälle, damit GeistBERT einen Vergleich hat. Dazu kommt die feste Erkennung der App (`packages/fmt-core/src/lerngruppe.ts`).
+5. **Regel:** Ein Merkmal darf ohne Sprachmodell gelesen werden, wenn an BE mindestens 70 % der behaupteten Werte bestätigt sind und an den Entwicklungsfällen ebenso, sofern dort mindestens
+   20 Angaben vorliegen. Geschriebene Texte sind leichter als echte. Ergebnisse an BE und an echten Stunden stehen deshalb immer getrennt.
+
+**Schreibprobe (27.12.2026, 100 Texte).** Die Lesung nennt 270 von 271 vorgegebenen Werten, die Schwelle von 70 % ist erreicht. Bei „nur-thema“ las sie nie einen Unterschied (10 Texte), bei
+„ganze-klasse“ einmal (4 Texte). 26 % der gelesenen Merkmale waren nicht vorgegeben. In den zehn angesehenen Beispielen folgen sie meist aus dem Text, etwa „wählt selbst, ob er die Anleitung in
+einfachem Deutsch nimmt“ und Zuweisung durch die Lernenden. Die Texte sagen das Vorgegebene aber sehr deutlich, meist in einem eigenen Satz. Echte Anfragen sind knapper. Ab Text 101 und in
+ganz `BE` ist deshalb etwa die Hälfte kurz (Feld `form`).

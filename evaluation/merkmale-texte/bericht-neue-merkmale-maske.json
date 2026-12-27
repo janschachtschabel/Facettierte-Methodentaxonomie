@@ -1,0 +1,421 @@
+{
+ "ohne_lesung": {
+  "train": 0,
+  "test": 710,
+  "zurueckgehalten": 0
+ },
+ "weitere": 515,
+ "werte": {
+  "kompetenzbereich": {
+   "fachwissen": 10159,
+   "erkenntnisgewinnung": 4144,
+   "bewertung": 4033,
+   "kommunikation": 3985,
+   "gestaltung": 3567,
+   "personal-sozial": 1447
+  },
+  "wissensart": {
+   "konzept": 12943,
+   "verfahren": 7720,
+   "koerperlich": 1387,
+   "haltung": 1004,
+   "strategie": 906,
+   "fakten": 663
+  },
+  "strittigkeit": {
+   "unstrittig": 11427,
+   "strittig": 2536,
+   "deutbar": 2450
+  },
+  "entdeckbarkeit": {
+   "erschliessbar": 3582,
+   "setzung": 3179
+  },
+  "anlass": {
+   "fachinhalt": 18982,
+   "lebenssituation": 6733,
+   "werk": 1520,
+   "vorhaben": 1138,
+   "gruppensituation": 208
+  },
+  "uebung": {
+   "einmal": 6049,
+   "wiederholt": 4648,
+   "keine": 204
+  },
+  "facharbeitsweise": {
+   "rechnen-beweisen": 5622,
+   "textarbeit": 5222,
+   "gespraech": 5162,
+   "berufspraxis": 4395,
+   "werken-gestalten": 3653,
+   "sprachpraxis": 3429,
+   "experiment": 3035,
+   "spiel": 2597,
+   "quellenarbeit": 2559,
+   "modellieren": 2098,
+   "bewegungspraxis": 1519,
+   "recherche": 531
+  },
+  "aktivitaet": {
+   "interaktiv": 13326,
+   "aktiv": 4490,
+   "konstruktiv": 2291,
+   "aufnehmend": 323
+  },
+  "anwendungsfeld": {
+   "beruf": 7374,
+   "alltag": 6107,
+   "gesellschaft": 5268,
+   "keiner": 3254
+  },
+  "problemstruktur": {
+   "mehrere-loesungen": 8384,
+   "eine-loesung": 7945,
+   "keine-loesung": 1370,
+   "offen": 1251
+  },
+  "lernprozess": {
+   "begriffsaufbau": 8567,
+   "fertigkeit": 5469,
+   "urteilen": 2753,
+   "gestalten": 1647,
+   "erfahrung": 1510,
+   "werkverstehen": 1476,
+   "problemloesen": 1141,
+   "miteinander": 511,
+   "strategie": 175
+  },
+  "stoffumfang": {
+   "thema": 16667,
+   "einzelaspekt": 12247,
+   "themenfeld": 417
+  },
+  "erkenntnisweg": {
+   "vermittelt": 4113,
+   "untersuchen": 3452,
+   "vormachen": 2089,
+   "erleben": 1453,
+   "nichts-neues": 996,
+   "austausch": 909,
+   "beispiel-zur-regel": 773,
+   "problem-loesen": 624,
+   "umdenken": 34
+  },
+  "reihenfolge": {
+   "erklaerung-zuerst": 7985,
+   "erkunden-zuerst": 2939,
+   "nur-anwendung": 1008,
+   "aufgabe-zuerst": 709
+  },
+  "untersuchung": {
+   "keine": 12272,
+   "nach-anleitung": 3854,
+   "zusehen": 331,
+   "selbst-geplant": 241
+  },
+  "input": {
+   "kurz": 4493,
+   "keiner": 986,
+   "ausfuehrlich": 620
+  },
+  "aktivierung": {
+   "ja": 8184,
+   "nein": 563
+  },
+  "transfer": {
+   "aehnlich": 3742,
+   "neu": 2431,
+   "keiner": 498
+  },
+  "beurteilung": {
+   "rueckmeldung": 1309,
+   "lernstand": 847,
+   "pruefung": 347,
+   "keine": 329
+  },
+  "begleitziel": {
+   "haltung": 2342,
+   "keines": 1897,
+   "gemeinschaft": 1144,
+   "sprache": 1116,
+   "selbstvertrauen": 420,
+   "selbstregulation": 362,
+   "zusammenarbeiten": 291,
+   "interesse": 147
+  },
+  "komplexitaet": {
+   "vernetzt": 12269,
+   "mehrschrittig": 8678,
+   "einfach": 1359
+  },
+  "sprachanforderung": {
+   "fachsprache": 13136,
+   "argumentation": 8988,
+   "gering": 3242,
+   "viel-text": 695
+  },
+  "erfahrungslernen": {
+   "ausprobieren": 8881,
+   "erleben": 2944,
+   "keines": 2320
+  },
+  "verfahren": {
+   "keines": 6692,
+   "vortrag": 4310,
+   "rollenspiel": 1602,
+   "experiment": 1517,
+   "kooperativ": 819,
+   "stationen": 533,
+   "spiel": 404,
+   "schreibwerkstatt": 223,
+   "anderes": 175,
+   "debatte": 142,
+   "erkundung": 82,
+   "flipped": 64,
+   "projekt": 39
+  },
+  "bewegungsmuster": {
+   "kreis": 1449,
+   "frei": 1437,
+   "rundgang": 570,
+   "sitzplatz": 292,
+   "aufstellen": 10
+  },
+  "praxis": {
+   "theoretisch": 11997,
+   "praktisch": 6067,
+   "nachgestellt": 4199,
+   "echt": 342
+  },
+  "informationsverteilung": {
+   "gleich": 8570,
+   "verteilt": 4109,
+   "selbst-erzeugt": 3734,
+   "selbst-gesucht": 337,
+   "widerspruechlich": 317,
+   "an-orten": 163,
+   "ungeordnet": 37
+  },
+  "material": {
+   "gegenstaende": 8047,
+   "text": 6099,
+   "aufgaben": 4476,
+   "bild-film": 3406,
+   "karten-spiel": 2661,
+   "digital": 1602,
+   "ohne": 174
+  },
+  "anforderungsbereich": {
+   "zwei": 12773,
+   "drei": 8363,
+   "eins": 2215
+  },
+  "kreativitaet": {
+   "eigenes": 4230,
+   "wiedergabe": 3543,
+   "abwandlung": 867
+  },
+  "ausdruck": {
+   "muendlich": 11588,
+   "schriftlich": 9143,
+   "hantieren": 4829,
+   "koerperlich": 3149,
+   "bildlich": 2995,
+   "digital": 1283
+  },
+  "produktart": {
+   "urteil": 5546,
+   "loesung": 4704,
+   "werkstueck": 2492,
+   "auffuehrung": 2354,
+   "text": 1660,
+   "notiz": 1420,
+   "keines": 721,
+   "praesentation": 711,
+   "digital": 424
+  },
+  "wissensquelle": {
+   "bereitgestellt": 10395,
+   "mitlernende": 7456,
+   "lehrkraft": 5759,
+   "eigenes-wissen": 4497,
+   "eigene-daten": 3097,
+   "selbst-gesucht": 238
+  },
+  "aufhaenger": {
+   "leitfrage": 7181,
+   "auftrag": 4413,
+   "geschichte": 1677,
+   "phaenomen": 282,
+   "keiner": 3
+  },
+  "spielform": {
+   "keine": 15045,
+   "rolle": 1986,
+   "spielelemente": 446,
+   "simulation": 366,
+   "regelspiel": 219,
+   "freispiel": 58
+  },
+  "loesungsweg": {
+   "vorgegeben": 4804,
+   "selbst-entwickeln": 1205,
+   "waehlbar": 213
+  },
+  "rueckmeldung": {
+   "peer": 1949,
+   "sache": 1010,
+   "selbst": 494,
+   "lehrkraft": 190,
+   "programm": 58,
+   "keine": 7
+  },
+  "wer-mit-wem": {
+   "gemeinsam-loesen": 17853,
+   "lehrkraft-klasse": 2594,
+   "allein": 2237,
+   "gegenseitig-erklaeren": 686,
+   "gegenueberstellung": 529,
+   "vortragen": 101,
+   "wechselnde-partner": 38
+  },
+  "lernwegorganisation": {
+   "parallel": 14382,
+   "gleichschritt": 2663,
+   "gemeinsames-vorhaben": 900,
+   "stationen": 628,
+   "eigener-plan": 149,
+   "runden": 140
+  },
+  "ergebnistraeger": {
+   "gruppe": 6530,
+   "person": 3960,
+   "klasse": 1327
+  },
+  "zerlegbarkeit": {
+   "teilbar": 2996,
+   "ganz": 2619
+  },
+  "darstellungsform": {
+   "text": 3189,
+   "gegenstand": 1647,
+   "plakat-tafel": 675,
+   "digital": 631,
+   "liste-tabelle": 510,
+   "nichts": 429,
+   "netz": 318,
+   "diagramm-skala": 315,
+   "karten": 209
+  },
+  "perspektiven": {
+   "mehrere": 2900,
+   "rollenuebernahme": 2123,
+   "eine": 160
+  },
+  "vorliebe": {
+   "spielerisch": 766,
+   "bewegt": 433,
+   "offen": 182,
+   "ruhig": 132,
+   "strukturiert": 55
+  },
+  "problemfunktion": {
+   "anwendung": 5812,
+   "keine": 3655,
+   "lernanlass": 1826,
+   "aufhaenger": 60
+  },
+  "diskurs": {
+   "argumentieren": 5587,
+   "austausch": 5199,
+   "keiner": 631
+  },
+  "zusammenarbeit": {
+   "einfach": 17613,
+   "strukturiert": 2276,
+   "keine": 1374,
+   "gemeinschaft": 598
+  },
+  "lernendenrolle": {
+   "figuren": 1924,
+   "experten": 1476,
+   "keine": 714,
+   "arbeitsrollen": 516,
+   "beobachtende": 485,
+   "lehrende": 275
+  },
+  "informationsfluss": {
+   "gegenseitig": 3687,
+   "zusammenlaufend": 427,
+   "keiner": 379,
+   "einseitig": 211,
+   "weitergereicht": 22
+  },
+  "reflexion": {
+   "ergebnis": 2899,
+   "vorgehen": 1042,
+   "keine": 287
+  },
+  "gruppenbildung": {
+   "fest": 1991,
+   "keine": 1397,
+   "wechselnd": 278,
+   "gemischt": 159,
+   "nach-interesse": 97,
+   "nach-stand": 52,
+   "frei": 12,
+   "zufall": 1
+  },
+  "rueckmeldeform": {
+   "kriterien": 317,
+   "muendlich": 262,
+   "automatisch": 195,
+   "schriftlich": 31,
+   "signal": 26
+  },
+  "sicherung": {
+   "nach-anwendung": 1023,
+   "vergleich-dann-einzeln": 720,
+   "rueckmeldung-ueberarbeitung": 691,
+   "vor-anwendung": 557
+  },
+  "rolle": {
+   "erklaeren": 678,
+   "begleiten": 657,
+   "anleiten": 654,
+   "moderieren": 471
+  },
+  "entscheidungsrecht": {
+   "lehrkraft": 14005,
+   "auswahl": 1200,
+   "lernende": 508
+  },
+  "regelung": {
+   "schritte": 4061,
+   "auftrag": 2701,
+   "regeln": 279,
+   "frei": 48
+  },
+  "abhaengigkeit": {
+   "keine": 2010,
+   "notwendig": 1842,
+   "hilfreich": 895
+  },
+  "zusammenfuehrung": {
+   "vorstellen": 2097,
+   "vergleichen": 1137,
+   "zusammensetzen": 756,
+   "einigen": 746,
+   "sammeln-ordnen": 517,
+   "keine": 217,
+   "abstimmen": 116,
+   "ergaenzen": 50
+  },
+  "unterstuetzung": {
+   "hilfen": 1435,
+   "eng": 302,
+   "gering": 20
+  }
+ }
+}
