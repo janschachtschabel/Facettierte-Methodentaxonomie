@@ -209,10 +209,27 @@ def befehl_kuerzen(modell, ziel, groesse='0'):
                       'ausgabeGleich': ausgabe_gleich, 'parameter': sum(p.numel() for p in neu.parameters())}))
 
 
+def trainingsargumente(ziel, epochen, lr, batch, akku, bf16):
+    """Argumente für Seq2SeqTrainingArguments (transformers 5: warmup_steps < 1 ist ein Anteil,
+    train_sampling_strategy ersetzt group_by_length)."""
+    return dict(
+        output_dir=ziel, num_train_epochs=epochen, learning_rate=lr, lr_scheduler_type='linear', warmup_steps=0.05,
+        per_device_train_batch_size=batch, gradient_accumulation_steps=akku, per_device_eval_batch_size=batch * 2,
+        weight_decay=0.01, bf16=bf16, fp16=False, eval_strategy='epoch', save_strategy='epoch', save_total_limit=2,
+        load_best_model_at_end=True, metric_for_best_model='loss', logging_steps=100, report_to=[],
+        train_sampling_strategy='group_by_length', dataloader_num_workers=2, seed=SEED)
+
+
+def baue_trainer(m, tok, train, val, argumente):
+    from transformers import DataCollatorForSeq2Seq, Seq2SeqTrainer, Seq2SeqTrainingArguments
+    return Seq2SeqTrainer(model=m, args=Seq2SeqTrainingArguments(**argumente), train_dataset=tokenisiere(tok, train),
+                          eval_dataset=tokenisiere(tok, val), processing_class=tok,
+                          data_collator=DataCollatorForSeq2Seq(tok, model=m))
+
+
 def befehl_trainieren(modell, ziel, art='vergleich', *args):
     import torch
-    from transformers import (AutoModelForSeq2SeqLM, AutoTokenizer, DataCollatorForSeq2Seq,
-                              Seq2SeqTrainer, Seq2SeqTrainingArguments)
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
     epochen = option(args, '--epochen', 3 if art == 'vergleich' else 4, float)
     lr = option(args, '--lr', 5e-4, float)
     batch = option(args, '--batch', 16, int)
@@ -222,21 +239,14 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
     train = fuers_training(lade_teil('train'))
     if art == 'vergleich':
         train = vergleichsauswahl(train)
+    print(f'{len(train)} Phasen, davon {sum(map(mit_material, train))} mit Material', flush=True)
     train = gewichte(train)
     val = fuers_training(lade_teil('validation'))
     random.Random(SEED).shuffle(val)
     val = val[:1000]
-    print(f'Training {len(train)} Zeilen ({sum(map(mit_material, train))} mit Material), Auswahl {len(val)}', flush=True)
+    print(f'Training {len(train)} Zeilen nach Gewichtung ({sum(map(mit_material, train))} mit Material), Auswahl {len(val)}', flush=True)
     bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-    argumente = Seq2SeqTrainingArguments(
-        output_dir=ziel, num_train_epochs=epochen, learning_rate=lr, lr_scheduler_type='linear', warmup_ratio=0.05,
-        per_device_train_batch_size=batch, gradient_accumulation_steps=akku, per_device_eval_batch_size=batch * 2, weight_decay=0.01,
-        bf16=bf16, fp16=False, eval_strategy='epoch', save_strategy='epoch', save_total_limit=2,
-        load_best_model_at_end=True, metric_for_best_model='loss', logging_steps=100, report_to=[],
-        group_by_length=True, dataloader_num_workers=2, seed=SEED)
-    trainer = Seq2SeqTrainer(model=m, args=argumente, train_dataset=tokenisiere(tok, train),
-                             eval_dataset=tokenisiere(tok, val), processing_class=tok,
-                             data_collator=DataCollatorForSeq2Seq(tok, model=m))
+    trainer = baue_trainer(m, tok, train, val, trainingsargumente(ziel, epochen, lr, batch, akku, bf16))
     trainer.train()
     trainer.save_model(os.path.join(ziel, 'bestes'))
     tok.save_pretrained(os.path.join(ziel, 'bestes'))
