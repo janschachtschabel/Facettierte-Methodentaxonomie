@@ -309,6 +309,7 @@ Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` besch
 | `POST /api/adapt`, `GET /api/differentiation/meta`, `POST /api/differentiation/score` | Binnendifferenzierung |
 | `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete, Ausarbeitung, Differenzierung und Material; `mode: "schnell"` antwortet bei den drei letzten sofort ohne LLM |
 | `POST /api/oer/wlo-search`, `GET /api/oer/vorschau` | WLO-Suche im Kachel-Format, Vorschaubilder |
+| `POST /api/oer/phasenmaterial` | Material für die Phasen eines Plans auswählen (meist eines, höchstens zwei; Phasen ohne Bedarf bleiben leer) |
 | `GET /api/contact/address` | Kontaktadresse für Impressum und Datenschutz |
 | `GET /api/openapi` | OpenAPI-3.1-Beschreibung aller Pfade unter `/api` |
 
@@ -344,12 +345,17 @@ Die Abläufe der Ablaufplanung sind ungeprüfte Ablaufvorlagen (siehe unten, Fel
 
 Fehlt ein Wert in WLO, steht `null` bzw. eine leere Liste; nichts wird ergänzt. Jede Antwort nennt einmal `einordnung`: „Treffer der WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
 
-**WLO-Inhalte je Phase eines Plans:** `POST /api/plan` und `plan_scenario` nehmen den freiwilligen Parameter `wlo` an (Voreinstellung aus): `true` oder `{ "proPhase": n }` (Voreinstellung 3, höchstens 6). Dann trägt jede Zeile von `methodenDetails` das Feld `wloTreffer` mit bis zu n Treffern im Kachel-Format (nur die Kachel-Felder, auch in der kompakten MCP-Antwort). Gesucht wird mit dem Thema des Plans (nie nur mit dem Methodennamen), dem Fach bzw. Fachbereich und der Bildungsstufe der erkannten Kriterien und einem Inhaltstyp nach der Funktion der Phase (z. B. Einstieg: Video, Erarbeitung: Arbeitsblatt, Üben: Übung, Lernstand: Quiz; die Suche lockert den Inhaltstyp selbst, wenn er zu wenig bringt). Der Block `wlo` auf Planebene nennt `quelle`, `einordnung` und `suchangaben` (Suchbegriff, Fach, Fachbereich, Bildungsstufe, `proPhase`, Inhaltstyp je Phase). Höchstens drei Suchen laufen gleichzeitig, jede mit 9 s Zeitlimit, alle zusammen höchstens 15 s; gleiche Suchanfragen laufen nur einmal, und ein Treffer erscheint nur in einer Phase, solange es Alternativen gibt. **Fällt WLO aus** (nicht erreichbar, Fehlerstatus, Zeitüberschreitung), kommt der Plan trotzdem mit HTTP 200, mit `wlo.fehler` statt Treffern; ein unlesbarer Wert (z. B. `{ "proPhase": 7 }`) ergibt HTTP 400 bzw. `isError`. Das ältere `includeWloOer` (eine Liste `wloOerRessourcen` für den ganzen Plan) bleibt erhalten.
+**WLO-Inhalte je Phase eines Plans:** `POST /api/plan` und `plan_scenario` nehmen den freiwilligen Parameter `wlo` an (Voreinstellung aus): `true` oder `{ "proPhase": n }`.
+
+- **`true` wählt aus** (dieselbe Auswahl wie der Knopf „Material für alle Phasen vorschlagen“ im Baukasten): Material nur für Phasen, deren Methode welches zum Thema braucht, nur Treffer, die sicher zum Thema gehören (Titel und Schlagworte nennen das ganze Thema, kein anderer Fachbereich, keine weit entfernte Bildungsstufe), in der Regel eines je Phase, bei Methoden mit mehreren Materialien nebeneinander (z. B. Stationenlernen) höchstens zwei, jedes nur einmal im Plan. Leere Phasen nennen `wloGrund`. Das Material ist in `thematischeTabelle` und `llmBriefing` eingearbeitet. Ob es didaktisch zur Methode passt, wird nicht geprüft. Für einen vorhandenen Plan macht das `POST /api/oer/phasenmaterial`, dort mit bis zu drei `alternativen` je Phase, auch unsicheren (`luecke: "unsicher"`, wenn es nur solche gibt).
+- **`{ "proPhase": n }` gibt die Trefferliste** (Voreinstellung 1, höchstens 6) für jede Phase, ohne Auswahl und ohne Einarbeitung.
+
+In beiden Fällen trägt jede Zeile von `methodenDetails` das Feld `wloTreffer` im Kachel-Format (nur die Kachel-Felder, auch in der kompakten MCP-Antwort). Gesucht wird mit dem Thema des Plans (nie nur mit dem Methodennamen), dem Fach bzw. Fachbereich und der Bildungsstufe der erkannten Kriterien; Treffer der Materialart, die die Methode braucht, stehen vorn (in der Trefferliste ohne Angabe an der Methode: nach der Funktion der Phase). Der Block `wlo` auf Planebene nennt `quelle`, `einordnung` und `suchangaben` (Suchbegriff, Fach, Fachbereich, Bildungsstufe, `proPhase`, `auswahl`, Inhaltstyp je Phase). Höchstens acht Suchen laufen gleichzeitig, jede mit 9 s Zeitlimit, alle zusammen höchstens 15 s; gleiche Suchanfragen laufen nur einmal, und in der Trefferliste erscheint ein Treffer nur in einer Phase, solange es Alternativen gibt. **Fällt WLO aus** (nicht erreichbar, Fehlerstatus, Zeitüberschreitung), kommt der Plan trotzdem mit HTTP 200, mit `wlo.fehler` statt Treffern; ein unlesbarer Wert (z. B. `{ "proPhase": 7 }`) ergibt HTTP 400 bzw. `isError`. Das ältere `includeWloOer` (eine Liste `wloOerRessourcen` für den ganzen Plan) bleibt erhalten.
 
 ```bash
 curl -s -X POST http://localhost:8080/api/plan \
   -H "Content-Type: application/json" \
-  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":{"proPhase":2}}'
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":true}'
 ```
 
 ```json

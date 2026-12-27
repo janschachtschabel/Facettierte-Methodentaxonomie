@@ -51,7 +51,7 @@ export function registriere(ctx: WerkzeugKontext) {
         wlo: z
           .union([z.boolean(), z.object({ proPhase: z.number().int().min(1).max(WLO_PRO_PHASE.max).optional() }).strict()])
           .optional()
-          .describe(`WLO-Inhalte je Phase im Kachel-Format (true oder {proPhase ≤ ${WLO_PRO_PHASE.max}}); dauert einige Sekunden`)
+          .describe(`WLO-Material je Phase (Kacheln): true wählt 0 bis 2 aus, {proPhase ≤ ${WLO_PRO_PHASE.max}} gibt die Trefferliste`)
       })
     },
     async (args) => {

@@ -1,6 +1,6 @@
 {
   "titel": "Materialauszeichnung der Methoden (Entwurf)",
-  "beschreibung": "Materialbedarf, Herkunft je Materialangabe (gleiche Reihenfolge wie beschreibung.material) und Materialplätze je Ablaufschritt. Vokabulare: data/entwurf/materialvokabulare.json. Wirkt nicht auf Suche, Planung und WLO-Suche.",
+  "beschreibung": "Materialbedarf, Herkunft je Materialangabe (gleiche Reihenfolge wie beschreibung.material) und Materialplätze je Ablaufschritt. Vokabulare: data/entwurf/materialvokabulare.json. Wirkt nicht auf Suche und Planung; die automatischen Materialvorschläge (phasenmaterial.ts) lesen Bedarf und Herkunft.",
   "status": "entwurf",
   "stand": "2026-12-11",
   "methoden": {
@@ -157,7 +157,7 @@
       "bedarf": "speziell",
       "herkunft": [
         "ausstattung",
-        "thema"
+        "vorlage"
       ]
     },
     "bisoziation": {
@@ -380,7 +380,7 @@
       "bedarf": "speziell",
       "herkunft": [
         "ausstattung",
-        "thema",
+        "ausstattung",
         "ausstattung"
       ]
     },
@@ -1136,7 +1136,7 @@
     "klassendiskussion": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "thema",
+        "allgemein",
         "vorlage",
         "allgemein"
       ]
@@ -1739,7 +1739,7 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage",
-        "thema"
+        "allgemein"
       ]
     },
     "parlamentssimulation": {
@@ -1843,9 +1843,9 @@
       ]
     },
     "planspiel": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "allgemein"
+        "thema"
       ]
     },
     "planspiel-simulation-computer": {
@@ -1999,7 +1999,7 @@
     "reziprokes-lesen": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "werkzeug",
+        "thema",
         "vorlage"
       ]
     },
@@ -2219,7 +2219,7 @@
       "herkunft": [
         "ausstattung",
         "vorlage",
-        "thema"
+        "vorlage"
       ]
     },
     "sprachvergleich": {
@@ -2261,7 +2261,7 @@
       "herkunft": [
         "vorlage",
         "ausstattung",
-        "thema"
+        "ausstattung"
       ]
     },
     "stegreiftheater": {
@@ -2596,7 +2596,7 @@
         "werkzeug",
         "werkzeug",
         "vorlage",
-        "thema"
+        "ausstattung"
       ]
     },
     "vier-ecken-methode": {

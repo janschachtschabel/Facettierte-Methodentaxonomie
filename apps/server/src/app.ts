@@ -15,6 +15,7 @@ import { registerAssistantRoutes } from './routes/assistant.js';
 import { oehDisciplinesForFachbereich } from '@fmt/core';
 import { wloInhaltstypenFuerMethode } from '@fmt/core';
 import { registerOerRoutes, setWloAreaLookup, setWloSubjectLookup } from './routes/oer.js';
+import { registerPhasenmaterialRoute } from './routes/phasenmaterial.js';
 import { registerMcpHttpRoutes } from './mcp/http.js';
 import { registerContactRoutes } from './routes/contact.js';
 import { findTooLongString, tooLongMessage } from './routes/validation.js';
@@ -111,6 +112,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   setWloSubjectLookup((name) => store.subjects.schulfachUri(name));
   setWloAreaLookup((fachbereich) => oehDisciplinesForFachbereich(store.bundle.faecher, fachbereich).map((f) => f.uri));
   registerOerRoutes(app, config, (kennung) => wloInhaltstypenFuerMethode(store.data, kennung));
+  registerPhasenmaterialRoute(app, config, store);
   registerContactRoutes(app);
   registerMcpHttpRoutes(app, store, config);
   registriereAliasse(app);

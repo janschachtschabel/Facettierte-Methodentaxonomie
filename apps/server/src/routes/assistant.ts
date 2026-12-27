@@ -75,6 +75,9 @@ export interface ElaboratePayload {
     wwwurl?: string;
     url?: string;
     lizenz?: string | null;
+    /** Art und Kurzbeschreibung, damit ein LLM das Material in die Phase einarbeiten kann. */
+    inhaltstyp?: string;
+    beschreibung?: string;
     notiz?: string;
   }>;
   materialien?: Array<{
@@ -273,7 +276,12 @@ export function buildDeterministicThematicTable(
     const stepMats = mats.filter((m) => !m.stepKey || m.stepKey === p.key);
     // Sofort-Ausarbeitung aus dem Kern: alle Schritte, Rollen und Zeiten, dieselben Texte wie im Baukasten.
     const text = b
-      ? gestaltePhase(b, { thema: payload.thema, dauerMin: p.durationMin }, phasenVorlage(store.bundle, b.kennung))
+      ? gestaltePhase(
+          b,
+          // Nur ausdrücklich dieser Phase zugeordnetes Material, keine Liste für den ganzen Plan.
+          { thema: payload.thema, dauerMin: p.durationMin, eingesetzt: stepOers.filter((o) => o.stepKey).map((o) => o.titel) },
+          phasenVorlage(store.bundle, b.kennung)
+        )
       : {
           methodProcedure: `Durchführung nach „${p.methodName}“.`,
           teacherAction: `Leitet „${p.methodName}“ an.`,

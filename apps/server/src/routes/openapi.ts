@@ -1,5 +1,7 @@
 import { KACHEL_FELDER, WLO_BILDUNGSSTUFEN, WLO_EINORDNUNG, WLO_INHALTSTYPEN } from './oer.js';
+import { PHASENMATERIAL_ALTERNATIVEN, PHASENMATERIAL_MAX } from '@fmt/core';
 import { WLO_PRO_PHASE } from '../wlo-plan.js';
+import { PHASENMATERIAL_PHASEN_MAX } from './phasenmaterial.js';
 
 /**
  * OpenAPI-Beschreibung der REST-API unter /api (eine Beschreibung für alle Pfade; früher /api/v1/openapi und
@@ -73,12 +75,12 @@ const wloTreffer: Schema = {
 };
 
 const wloParameter: Schema = {
-  description: `Freiwillig, Voreinstellung aus. true oder { proPhase: n } (Voreinstellung ${WLO_PRO_PHASE.voreinstellung}, höchstens ${WLO_PRO_PHASE.max}): jede Zeile von methodenDetails bekommt wloTreffer mit bis zu n Treffern im Kachel-Format, gesucht mit Thema, Fach und Bildungsstufe des Plans; Treffer der Materialart, die die Methode braucht, stehen vorn (kein Filter).`,
+  description: `Freiwillig, Voreinstellung aus. true wählt automatisch: Material nur für Phasen, deren Methode welches zum Thema braucht, in der Regel eines, höchstens ${PHASENMATERIAL_MAX}, jedes nur einmal je Plan; leere Phasen nennen wloGrund, und das Material steht auch in thematischeTabelle und llmBriefing. { proPhase: n } (Voreinstellung ${WLO_PRO_PHASE.voreinstellung}, höchstens ${WLO_PRO_PHASE.max}) gibt stattdessen für jede Phase bis zu n Treffer der Suche. Gesucht wird mit Thema, Fach und Bildungsstufe des Plans, Treffer der Materialart der Methode stehen vorn; beides im Feld wloTreffer im Kachel-Format.`,
   oneOf: [
     { type: 'boolean' },
     { type: 'object', additionalProperties: false, properties: { proPhase: { type: 'integer', minimum: 1, maximum: WLO_PRO_PHASE.max } } }
   ],
-  example: { proPhase: 3 }
+  example: true
 };
 
 const wloPlanBlock: Schema = {
@@ -96,6 +98,7 @@ const wloPlanBlock: Schema = {
         fachbereich: { type: ['string', 'null'] },
         bildungsstufe: { type: ['string', 'null'] },
         proPhase: { type: 'integer' },
+        auswahl: { type: 'string', enum: ['automatisch', 'liste'], description: 'automatisch bei wlo: true, liste bei wlo: { proPhase }' },
         phasen: {
           type: 'array',
           items: {
@@ -293,6 +296,68 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
           }
         }
       },
+      '/api/oer/phasenmaterial': {
+        post: {
+          summary: 'Material aus WirLernenOnline für die Phasen eines Plans auswählen; Phasen ohne Bedarf bleiben leer',
+          requestBody: {
+            required: true,
+            content: json({
+              type: 'object',
+              required: ['phasen', 'thema'],
+              properties: {
+                phasen: {
+                  type: 'array',
+                  minItems: 1,
+                  maxItems: PHASENMATERIAL_PHASEN_MAX,
+                  items: {
+                    type: 'object',
+                    required: ['key', 'methode'],
+                    properties: { key: { type: 'string', description: 'Eigener Schlüssel der Phase' }, methode: { type: 'string', description: 'Kennung der Methode' } }
+                  }
+                },
+                thema: { type: 'string' },
+                fach: { type: 'string' },
+                fachbereich: { type: 'string' },
+                bildungsstufe: { type: 'string', enum: [...WLO_BILDUNGSSTUFEN] },
+                nurOffeneLizenz: { type: 'boolean' },
+                vergeben: { type: 'array', items: { type: 'string' }, description: 'Links, die im Plan schon vorkommen und nicht noch einmal vorgeschlagen werden' }
+              },
+              example: { thema: 'Bruchrechnung', fach: 'Mathematik', bildungsstufe: 'sek1', phasen: [{ key: '1', methode: 'erklaervideo' }, { key: '2', methode: 'blitzlicht' }] }
+            })
+          },
+          responses: {
+            '200': {
+              description: `Je Phase bis zu ${PHASENMATERIAL_MAX} Materialien, in der Regel eines, oder der Grund, warum keines vorgeschlagen wird`,
+              content: json({
+                type: 'object',
+                required: ['quelle', 'einordnung', 'phasen'],
+                properties: {
+                  quelle: { type: 'string', const: 'WirLernenOnline' },
+                  einordnung: { type: 'string', const: WLO_EINORDNUNG },
+                  suchbegriff: { type: 'string' },
+                  phasen: {
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      required: ['key', 'material', 'alternativen'],
+                      properties: {
+                        key: { type: 'string' },
+                        material: { type: 'array', items: ref('WloTreffer'), maxItems: PHASENMATERIAL_MAX },
+                        alternativen: { type: 'array', items: ref('WloTreffer'), maxItems: PHASENMATERIAL_ALTERNATIVEN, description: 'Die nächstbesten Treffer zum Austauschen' },
+                        luecke: { type: 'string', enum: ['kein-bedarf', 'kein-treffer', 'unsicher', 'kein-thema'] },
+                        grund: { type: 'string', description: 'luecke in Worten' },
+                        fehler: { type: 'string', description: 'Nur wenn die Suche dieser Phase scheiterte, andere aber gelangen' }
+                      }
+                    }
+                  }
+                }
+              })
+            },
+            '400': { description: 'Phasen oder Thema fehlen oder sind unlesbar', content: json(fehlerText) },
+            '502': { description: 'WirLernenOnline nicht erreichbar oder zu langsam', content: json(fehlerText) }
+          }
+        }
+      },
       '/api/plan': {
         post: {
           summary: 'Plan ohne LLM; mit wlo zusätzlich WLO-Inhalte je Phase',
@@ -308,7 +373,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
                 wlo: wloParameter,
                 includeWloOer: { type: 'boolean', description: 'Älter: eine Liste von WLO-Treffern für den ganzen Plan (wloOerRessourcen)' }
               },
-              example: { text: 'Mathematik Klasse 6, Bruchrechnung, 45 Minuten', wlo: { proPhase: 3 } }
+              example: { text: 'Mathematik Klasse 6, Bruchrechnung, 45 Minuten', wlo: true }
             })
           },
           responses: {
@@ -325,6 +390,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
                         phase: { type: 'string' },
                         kennung: { type: 'string' },
                         wloTreffer: { type: 'array', items: ref('WloKachel'), maxItems: WLO_PRO_PHASE.max },
+                        wloGrund: { type: 'string', description: 'Nur bei wlo: true und leerer Phase: warum kein Material vorgeschlagen wird' },
                         wloFehler: { type: 'string', description: 'Nur wenn die Suche dieser Phase scheiterte, andere aber gelangen' }
                       }
                     }

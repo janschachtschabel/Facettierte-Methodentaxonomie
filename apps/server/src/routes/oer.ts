@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
+import { vergleichsform } from '@fmt/core';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
 
@@ -528,18 +529,6 @@ async function fetchEduSharing(
   }
   const data = (await res.json()) as { nodes?: WloNode[] };
   return normalizeWloNodes(Array.isArray(data.nodes) ? data.nodes : []);
-}
-
-/** Kleinschreibung, Umlaute ausgeschrieben, „ph“ als „f“ (Photosynthese = Fotosynthese), nur Buchstaben und Ziffern. */
-function vergleichsform(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/ä/g, 'ae')
-    .replace(/ö/g, 'oe')
-    .replace(/ü/g, 'ue')
-    .replace(/ß/g, 'ss')
-    .replace(/ph/g, 'f')
-    .replace(/[^a-z0-9]+/g, ' ');
 }
 
 /**
