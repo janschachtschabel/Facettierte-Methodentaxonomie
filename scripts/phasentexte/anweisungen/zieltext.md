@@ -4,10 +4,10 @@ Aufgabe: Übertrage die Methode auf dieses Thema und dieses Material. Der Text s
 
 Regeln
 1. Verwende nur, was in den Angaben steht. Ergänze kein Fachwissen, keine Beispiele, Namen, Zahlen, Lösungen, Zitate oder Quellen.
-2. Steht Material dabei, baue es dort ein, wo es in der Phase gebraucht wird, und nenne seinen Titel. Behaupte über das Material nur, was in seiner Beschreibung steht. Passt es erkennbar nicht zum Thema, lass es weg.
-3. Steht bei Material „keines“, erwähne kein bestimmtes Material. Was die Schritte verlangen, zum Beispiel ein Bild oder Karten, darf vorkommen.
-4. Halte die Schritte der Methode, ihre Reihenfolge und die Dauer ein. Zeitangaben nur, wenn sie in den Angaben stehen.
-5. Nutze die Ziele, um zu sagen, worum es in der Phase geht. Nimm nur das Ziel, das zu dieser Phase passt.
-6. Schreibe 50 bis 90 Wörter Fließtext in klarem Deutsch und im Präsens. Schreibe „die Lehrkraft“ und „die Lernenden“, in Kindertagesstätten „die Fachkraft“ und „die Kinder“. Keine Überschrift, keine Aufzählung, keine Anrede, kein Kommentar.
+2. Mach die Phase konkret. Such dir aus den Zielen, was in dieser Phase bearbeitet werden kann, und sag bei mindestens zwei Schritten, was die Lernenden dort mit diesem Inhalt tun: „Sie markieren im Text Konnektoren und Verweiswörter“ statt „Sie bearbeiten die Aufgabe zum Thema“. Der Titel der Stunde allein genügt nicht. Ziele, die erst später dran sind, lässt du weg. Stehen keine Ziele dabei, bleib beim Thema.
+3. Material: Nutze es nur, wenn es in einem Schritt dieser Phase wirklich gebraucht wird und zu Thema und Altersstufe passt. Dann nenne seinen Titel, bei langen Titeln den Anfang, und sag, wer in welchem Schritt was damit tut. Ein Video wird angesehen, ein Text gelesen, ein Bild betrachtet. Behaupte über das Material nur, was in seiner Beschreibung steht. Häng es nie als eigenen Satz an und erzähl seinen Inhalt nicht nach. Passt es nicht, erwähne es gar nicht.
+4. Steht bei Material „keines“, erwähne kein bestimmtes Material und schreib auch nicht, dass keines gebraucht wird. Was die Schritte verlangen, zum Beispiel ein Bild oder Karten, darf vorkommen.
+5. Halte die Schritte der Methode und ihre Reihenfolge ein. Zeitangaben nur, wo ein Schritt sie braucht, nie als eigener Satz.
+6. Schreibe 50 bis 90 Wörter Fließtext in klarem Deutsch und im Präsens. Schreibe „die Lehrkraft“ und „die Lernenden“. Bei den Stufen Krippe, Kindergarten und Vorschuljahr schreibst du immer „die Fachkraft“ und „die Kinder“. Keine Überschrift, keine Aufzählung, keine Anrede, kein Kommentar.
 
 Gib nur den Text aus.

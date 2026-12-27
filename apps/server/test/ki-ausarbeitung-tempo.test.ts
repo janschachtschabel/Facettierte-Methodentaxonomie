@@ -181,6 +181,23 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
     expect(j.ausarbeitung).toContain('KI-Rahmendaten zum Thema.');
   });
 
+  it('Briefing: Phasentexte stehen fertig im Entwurf, ohne Vermerke zur Entstehung und ohne interne Namen', async () => {
+    const payload = { arrangement: reihe(3, 'Lesbar'), thema: 'Lesbar', fach: 'Mathematik' };
+    const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();
+    const marke = 'Kennzeichne, was übernommen und was erzeugt ist.';
+    for (const t of b.tableBatches) {
+      const p = t.prompt.systemPrompt;
+      expect(p).toContain('LESBAR FÜR DIE LEHRKRAFT:');
+      expect(p).toContain('Schreib nicht, dass Material, Links oder Teilgruppen fehlen');
+      // Die Kennzeichnung führt in den Phasentexten zu „Übernommen: … Erzeugt: …“; die übrigen Leitplanken bleiben.
+      expect(p).not.toContain(marke);
+      expect(p).toContain('Beschreibe Gruppen, keine einzelnen Lernenden.');
+    }
+    // Rahmentext und Gesamtentwurf behalten die Kennzeichnung.
+    expect(b.rahmenPrompt.systemPrompt).toContain(marke);
+    expect(b.llmBriefing.systemPrompt).toContain(marke);
+  });
+
   it('Briefing: Rahmenprompt und Zusammensetzen für die direkte Anbindung im Browser', async () => {
     const payload = { arrangement: reihe(3, 'Direkt'), thema: 'Direkt', fach: 'Mathematik' };
     const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();
