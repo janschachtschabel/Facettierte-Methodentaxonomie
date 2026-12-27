@@ -27,4 +27,5 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 - App-Anweisung (27.12.2026): Eine Pflicht, jedes Material mit Titel in einem Schritt zu nennen, wurde in drei Fassungen geprüft und nicht übernommen. Die mildeste nannte den Titel in 73 statt 29 von 120 Phasen, setzte Material aber öfter falsch ein (24 und 25 statt 13 und 16) und gewann nicht (54 und 55 gegen 66 und 65 Urteile). Die heutige Anweisung baut das Material meist umschreibend ein.
 - Haiku taugt nicht als Prüfer für Erfundenes: 13 der 24 sicheren Fälle gefunden, 29 von 45 Meldungen unbestätigt.
 - Planungstexte, Trefferlisten und Ergebnisse bleiben außerhalb des Repos.
+- Für das Training des Modells: `TRAINING.md`.
 - Tests: `npx vitest run test/phasentexte.test.ts` in `apps/server`, `python -m unittest test_wlo_abruf test_zieltexte` in diesem Ordner.
