@@ -80,18 +80,23 @@ def lauf(client, auftraege, aus, modell, system, format=None, je_batch=JE_BATCH,
     return {z['id']: z['text'] for z in alle if z['text'] is not None}
 
 
+def woerter(text):
+    return ' '.join(re.findall(r'\w+', text.casefold()))
+
+
 def maengel(text, p):
-    """Was sich ohne Modell prüfen lässt: Länge, Zahlen, Zitate, Links und ob das Material genannt ist."""
+    """Was sich ohne Modell prüfen lässt: Länge, Zahlen, Zitate, Links, Kita-Sprache und ob das Material genannt ist."""
     aus = []
     ohne_links = re.sub(r'https?://\S+', '', text)
     n = len(re.findall(r'\w+(?:[-/]\w+)*', ohne_links))
     if not 45 <= n <= 100:
         aus.append(f'laenge {n}')
     aus += [f'zahl {z}' for z in dict.fromkeys(re.findall(r'\d+(?:[.,]\d+)*', ohne_links)) if not re.search(rf'(?<!\d){re.escape(z)}(?!\d)', p['eingabe'])]
-    aus += [f'zitat {z}' for z in re.findall(r'„([^“”"]+)[“”"]', text) if z.rstrip('.,!?…') not in p['eingabe']]
+    aus += [f'zitat {z}' for z in re.findall(r'„([^“”"]+)[“”"]', text) if woerter(z) not in woerter(p['eingabe'])]
     aus += [f'link {u}' for u in re.findall(r'https?://[^\s)]+?(?=[.,)]*(?:\s|$))', text) if u not in p['eingabe']]
-    titel = [re.findall(r'\w+', t.casefold())[:3] for t in p['material']]
-    if titel and not any(' '.join(t) in ' '.join(re.findall(r'\w+', text.casefold())) for t in titel):
+    if p.get('bereich') == 'Elementarbereich':
+        aus += [f'kita {w}' for w in ('Lehrkraft', 'Lernenden') if w in text]
+    if p['material'] and not any(' '.join(woerter(t).split()[:3]) in woerter(text) for t in p['material']):
         aus.append('material fehlt')
     return aus
 

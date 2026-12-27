@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eingabeText, lernziele, stichprobe, suchstufen, teilNachThema, themaAusPlanung, type Material, type Phase, type Zeile } from '../../../scripts/phasentexte/bausteine.mjs';
+import { eingabeText, lernziele, mitMaterialzeile, stichprobe, suchstufen, teilNachThema, themaAusPlanung, type Material, type Phase, type Zeile } from '../../../scripts/phasentexte/bausteine.mjs';
 
 const phase = (x: Partial<Phase>): Phase => ({
   nr: 1, von: 3, phase: 'Erarbeiten', dauerMin: 15, sozialform: ['Partnerarbeit'], kennung: 'm', methode: 'Lesetandem', kurz: 'Zu zweit lesen.',
@@ -23,6 +23,19 @@ describe('Thema und Ziele aus der synthetischen Planung', () => {
     const md = '# T\n## 1. Lernziele\nDie Lernenden …\n\n- **erkennen** den Dativ.\n- ordnen Artikel zu;\n- bilden Sätze.\n- lernen mehr.\n\n## 2. Material\n- Karten';
     expect(lernziele(md)).toEqual(['erkennen den Dativ', 'ordnen Artikel zu', 'bilden Sätze']);
     expect(lernziele('# T\n## Ablauf\n- x')).toEqual([]);
+  });
+});
+
+describe('Materialzeile', () => {
+  const laut: Material = { titel: '🍅🥕 Erntezeit: Karotten & Kohl #kinderautos #animation', inhaltstyp: 'Video', beschreibung: '⭐ Leo der Lastwagen erntet.\nMehr: https://a.de/x?y=1 🛒 Beet Nr. #3' };
+  it('lässt Links, Schlagwortmarken und Bildzeichen weg', () => {
+    const e = eingabeText({ thema: 'Ernte', fach: null, stufe: null, ziele: [] }, [phase({})], 0, [laut]);
+    expect(e).toContain('Material: Erntezeit: Karotten & Kohl (Video): Leo der Lastwagen erntet. Mehr: Beet Nr. #3');
+  });
+  it('erneuert die Zeile einer fertigen Eingabe, auch wenn sie Umbrüche enthält', () => {
+    const alt = 'Thema: Ernte\nMaterial: 🍅 Alt\nzweite Zeile\nDanach: Üben mit X. Y.';
+    expect(mitMaterialzeile(alt, [laut])).toBe('Thema: Ernte\nMaterial: Erntezeit: Karotten & Kohl (Video): Leo der Lastwagen erntet. Mehr: Beet Nr. #3\nDanach: Üben mit X. Y.');
+    expect(mitMaterialzeile('Thema: Ernte\nMaterial: 🍅 Alt', [])).toBe('Thema: Ernte\nMaterial: keines');
   });
 });
 

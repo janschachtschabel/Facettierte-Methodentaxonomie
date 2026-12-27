@@ -22,6 +22,14 @@ class Pruefung(unittest.TestCase):
         text = 'In 25 Minuten lesen alle „Das Wetter“ auf https://a.de/x.'
         self.assertEqual(z.maengel(text, phase()), ['laenge 8', 'zahl 25', 'zitat Das Wetter', 'link https://a.de/x', 'material fehlt'])
 
+    def test_kita_hat_fachkraft_und_kinder(self):
+        text = 'Die Lehrkraft liest „Das Klima“ vor. ' + 'Alle hören gut zu. ' * 12
+        self.assertEqual(z.maengel(text, phase(bereich='Elementarbereich')), ['kita Lehrkraft'])
+
+    def test_zitat_mit_anderem_strich(self):
+        text = 'Sie sehen „Das Klima – ein Film“. ' + 'Sie lesen weiter. ' * 16
+        self.assertEqual(z.maengel(text, phase(material=['Das Klima - ein Film'], eingabe='Material: Das Klima - ein Film (Video)')), [])
+
     def test_langer_titel_darf_gekuerzt_sein(self):
         text = 'Sie sehen das Video „Das Klima der Erde“. ' + 'Sie lesen weiter. ' * 16
         self.assertEqual(z.maengel(text, phase(material=['Das Klima der Erde - einfach erklärt | Kanal'], eingabe=EINGABE.replace('Das Klima', 'Das Klima der Erde - einfach erklärt | Kanal'))), [])
