@@ -1,25 +1,40 @@
 /**
  * Schritt 3: verbindet Pläne und WLO-Treffer zu einer Zeile je Phase mit der Eingabe des Modells; Zieltexte fehlen noch.
  *
- *   npx tsx scripts/phasentexte/zusammenstellen.mts <plaene.jsonl> <treffer.jsonl> <phasen.jsonl>
+ *   npx tsx scripts/phasentexte/zusammenstellen.mts <plaene.jsonl> <treffer.jsonl> <phasen.jsonl> [<versuch.jsonl>]
+ *
+ * versuch.jsonl ist die Stichprobe für den Versuch: 2.400 Phasen Training, 300 Auswahl, 300 Test, Themen getrennt.
  */
 import fs from 'node:fs';
+import readline from 'node:readline';
 import { normalizeWloNodes } from '../../apps/server/src/routes/oer.js';
-import { eingabeText, materialJePhase, type Phase, type Rahmen, type Treffer } from './bausteine.mjs';
+import { eingabeText, materialJePhase, stichprobe, teilNachThema, type Phase, type Rahmen } from './bausteine.mjs';
 
-const [einPlaene, einTreffer, aus] = process.argv.slice(2);
-const zeilen = (p: string): any[] => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
-const treffer = new Map<string, Treffer[]>(zeilen(einTreffer).map((d) => [d.suche, normalizeWloNodes(d.nodes)]));
-const plaene: Array<Rahmen & { fall: string; bereich: string; kette: string | null; begriffe: string[]; suche: string | null; phasen: Phase[] }> = zeilen(einPlaene);
+const [einPlaene, einTreffer, aus, ausVersuch] = process.argv.slice(2);
+type Plan = Rahmen & { fall: string; bereich: string; kette: string | null; begriffe: string[]; suche: string | null; phasen: Phase[] };
+const zeilen = (p: string) => readline.createInterface({ input: fs.createReadStream(p, 'utf8'), crlfDelay: Infinity });
+
+// Die Trefferdatei ist zu groß für einen String und wird Zeile für Zeile ausgewertet; Pläne warten nach Suche geordnet.
+const jeSuche = new Map<string, Plan[]>();
+const ohneSuche: Plan[] = [];
+for await (const z of zeilen(einPlaene)) {
+  if (!z) continue;
+  const p: Plan = JSON.parse(z);
+  if (!p.suche) ohneSuche.push(p);
+  else jeSuche.set(p.suche, [...(jeSuche.get(p.suche) ?? []), p]);
+}
 
 const o = fs.openSync(aus, 'w');
-const zahl = { ablaeufe: plaene.length, ohneTreffer: 0, phasen: 0, bedarf: 0, material1: 0, material2: 0, trefferDatei: treffer.size };
+const zahl = { ablaeufe: 0, sucheFehlt: 0, ohneTreffer: 0, ohneMaterial: 0, phasen: 0, bedarf: 0, material1: 0, material2: 0 };
 const laengen: number[] = [];
-for (const p of plaene) {
-  const liste = (p.suche && treffer.get(p.suche)) || [];
-  if (p.suche && !liste.length) zahl.ohneTreffer++;
-  const material = materialJePhase(p.phasen, liste, p.begriffe);
-  p.phasen.forEach((ph, i) => {
+const alle: ReturnType<typeof schreibe> = [];
+
+function schreibe(p: Plan, nodes: any[]) {
+  const material = materialJePhase(p, p.phasen, normalizeWloNodes(nodes), p.begriffe);
+  zahl.ablaeufe++;
+  if (p.suche && !nodes.length) zahl.ohneTreffer++;
+  if (!material.some((m) => m.length)) zahl.ohneMaterial++;
+  return p.phasen.map((ph, i) => {
     const m = material[i].map(({ id, titel, beschreibung, inhaltstyp, wwwurl, lizenz }) => ({ id, titel, beschreibung, inhaltstyp, wwwurl, lizenz }));
     const eingabe = eingabeText(p, p.phasen, i, material[i]);
     laengen.push(eingabe.length);
@@ -27,8 +42,30 @@ for (const p of plaene) {
     if (ph.brauchtThemenmaterial) zahl.bedarf++;
     if (m.length === 1) zahl.material1++;
     if (m.length === 2) zahl.material2++;
-    fs.writeSync(o, JSON.stringify({ id: `${p.fall}-${ph.nr}`, fall: p.fall, bereich: p.bereich, fach: p.fach, kette: p.kette, methode: ph.kennung, dauerMin: ph.dauerMin, brauchtThemenmaterial: ph.brauchtThemenmaterial, material: m, eingabe }) + '\n');
+    const zeile = {
+      id: `${p.fall}-${ph.nr}`, fall: p.fall, teil: teilNachThema(p.begriffe[0] ?? p.thema), bereich: p.bereich, fach: p.fach, thema: p.thema, kette: p.kette, phase: ph.phase,
+      methode: ph.kennung, dauerMin: ph.dauerMin, brauchtThemenmaterial: ph.brauchtThemenmaterial, material: m, eingabe
+    };
+    fs.writeSync(o, JSON.stringify(zeile) + '\n');
+    return zeile;
   });
+}
+
+for (const p of ohneSuche) alle.push(...schreibe(p, []));
+for await (const z of zeilen(einTreffer)) {
+  if (!z) continue;
+  const { suche, nodes } = JSON.parse(z);
+  for (const p of jeSuche.get(suche) ?? []) alle.push(...schreibe(p, nodes));
+  jeSuche.delete(suche);
+}
+for (const p of [...jeSuche.values()].flat()) {
+  zahl.sucheFehlt++;
+  alle.push(...schreibe(p, []));
+}
+if (ausVersuch) {
+  const wahl = stichprobe(alle, { training: 2400, auswahl: 300, test: 300 }, 0.5, 60);
+  fs.writeFileSync(ausVersuch, wahl.map((z) => JSON.stringify(z) + '\n').join(''));
+  console.log(JSON.stringify({ versuch: wahl.length, ablaeufe: new Set(wahl.map((z) => z.fall)).size, methoden: new Set(wahl.map((z) => z.methode)).size, mitMaterial: wahl.filter((z) => z.material.length).length }));
 }
 laengen.sort((a, b) => a - b);
 const q = (x: number) => laengen[Math.floor((laengen.length - 1) * x)];

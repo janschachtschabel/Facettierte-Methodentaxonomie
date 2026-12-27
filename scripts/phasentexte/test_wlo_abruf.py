@@ -76,6 +76,12 @@ class Abruf(unittest.TestCase):
         b = self.lauf([suche(str(i), 'kaputt' if i % 2 else 'viel') for i in range(12)], stufen=[2, 4, 8])
         self.assertEqual([x['parallel'] for x in b], [2, 2, 2])
 
+    def test_endet_nach_der_zeitgrenze_und_macht_beim_naechsten_aufruf_weiter(self):
+        s = [suche('a', 'viel'), suche('b', 'viel')]
+        self.assertEqual((self.lauf(s, stufen=[1], sekunden=-1), Server.anfragen), ([], []))
+        b = self.lauf(s, stufen=[1], sekunden=60)
+        self.assertEqual((b[0]['suchen'], b[0]['offen'], len(self.zeilen())), (2, 0, 2))
+
 
 if __name__ == '__main__':
     unittest.main()

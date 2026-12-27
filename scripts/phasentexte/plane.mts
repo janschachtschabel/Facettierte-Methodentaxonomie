@@ -1,20 +1,18 @@
 /**
- * Schritt 1b: plant die Abläufe mit der App ohne Sprachmodell und legt je Ablauf Phasen und WLO-Suchen ab.
+ * Schritt 1b: plant die Abläufe mit der App ohne Sprachmodell und legt je Ablauf die Phasen ab.
  *
- *   npx tsx scripts/phasentexte/plane.mts <ein.jsonl aus vorbereiten.py> <plaene.jsonl> <suchen.jsonl>      (TEIL=i/n rechnet jeden n-ten Ablauf)
+ *   npx tsx scripts/phasentexte/plane.mts <ein.jsonl aus vorbereiten.py> <plaene.jsonl>      (TEIL=i/n rechnet jeden n-ten Ablauf)
  *
- * Kette und Merkmale kommen aus den vorhandenen Etiketten statt aus dem Stundenleser. Gleiche Suchen verschiedener Abläufe stehen
- * einmal in der Suchdatei. Abläufe, für die die App nur eine einzelne Phase vorschlägt, zählt die Ausgabe und lässt sie aus.
+ * Kette und Merkmale kommen aus den vorhandenen Etiketten statt aus dem Stundenleser. Abläufe, für die die App nur eine einzelne Phase vorschlägt, zählt die Ausgabe und lässt sie aus.
  */
 import fs from 'node:fs';
-import crypto from 'node:crypto';
 import { gestaltePhase, phasenVorlage, wloInhaltstypenFuerMethode } from '@fmt/core';
 import { loadCatalogStore, schemeValues } from '../../apps/server/src/catalog-store.js';
 import { buildScenarioPlanZeroLlm } from '../../apps/server/src/llm/briefings.js';
-import { STAGE_TO_WLO_CONTEXT, WLO_INHALTSTYP_LABEL, istInhaltstyp } from '../../apps/server/src/routes/oer.js';
-import { lernziele, suchstufen, themaAusPlanung, type Phase } from './bausteine.mjs';
+import { WLO_INHALTSTYP_LABEL, istInhaltstyp } from '../../apps/server/src/routes/oer.js';
+import { lernziele, themaAusPlanung, type Phase } from './bausteine.mjs';
 
-const [ein, ausPlaene, ausSuchen] = process.argv.slice(2);
+const [ein, ausPlaene] = process.argv.slice(2);
 const [teil, von] = (process.env.TEIL || '0/1').split('/').map(Number);
 const STUFE: Record<string, string> = {
   Primarstufe: 'primar', 'Sekundarstufe I': 'sek1', 'Sekundarstufe II': 'sek2', 'Berufliche Bildung': 'berufsbildung', Hochschule: 'hochschule', Erwachsenenbildung: 'erwachsenenbildung'
@@ -35,7 +33,6 @@ function brauchtThemenmaterial(kennung: string, rolle: readonly string[]): boole
 
 const faelle = fs.readFileSync(ein, 'utf8').split('\n').filter(Boolean).filter((_, i) => i % von === teil).map((z) => JSON.parse(z));
 const plaene = fs.openSync(ausPlaene, 'w');
-const suchen = new Map<string, unknown>();
 const zahl = { ablaeufe: 0, einzelphase: 0, phasen: 0, bedarf: 0 };
 const start = Date.now();
 for (const f of faelle) {
@@ -64,13 +61,9 @@ for (const f of faelle) {
     };
   });
   const bedarf = phasen.filter((p) => p.brauchtThemenmaterial).length;
-  const stufen = bedarf ? suchstufen(f.begriffe, f.oeh_uri ? [f.oeh_uri] : [], bildungsstufe ? STAGE_TO_WLO_CONTEXT[bildungsstufe] : null) : [];
-  const suche = stufen.length ? crypto.createHash('sha1').update(JSON.stringify(stufen)).digest('hex').slice(0, 16) : null;
-  if (suche) suchen.set(suche, { suche, stufen });
   zahl.ablaeufe++;
   zahl.phasen += phasen.length;
   zahl.bedarf += bedarf;
-  fs.writeSync(plaene, JSON.stringify({ fall: f.fall, thema, fach: f.fach, stufe: f.niveau ?? f.bereich, bereich: f.bereich, ziele: lernziele(f.antwort), kette: f.labels.kette ?? null, begriffe: f.begriffe, suche, phasen }) + '\n');
+  fs.writeSync(plaene, JSON.stringify({ fall: f.fall, thema, fach: f.fach, stufe: f.niveau ?? f.bereich, bereich: f.bereich, ziele: lernziele(f.antwort), kette: f.labels.kette ?? null, phasen }) + '\n');
 }
-fs.writeFileSync(ausSuchen, [...suchen.values()].map((s) => JSON.stringify(s) + '\n').join(''));
-console.log(JSON.stringify({ ...zahl, suchen: suchen.size, sekunden: (Date.now() - start) / 1000, msJeAblauf: Math.round((Date.now() - start) / faelle.length) }));
+console.log(JSON.stringify({ ...zahl, sekunden: (Date.now() - start) / 1000, msJeAblauf: Math.round((Date.now() - start) / faelle.length) }));

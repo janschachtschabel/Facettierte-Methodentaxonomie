@@ -2,8 +2,8 @@
 
   python -I scripts/phasentexte/vorbereiten.py <train.parquet> <texte.jsonl> <daten.jsonl> <fach-je-ablauf.jsonl> <aus.jsonl> [--stichprobe=N]
 
-Suchbegriffe: Substantive der Planung nach Häufigkeit im Text mal Seltenheit im ganzen Bestand; Wörter aus Titel und Kurzanfrage
-zählen mehr. Die Stichprobe ist nach Bildungsstufe gleich verteilt (Startwert 42). Die Ausgabe enthält Planungstexte: nie ins Repo.
+Suchbegriffe: Substantive der Planung nach Häufigkeit im Text mal Seltenheit im ganzen Bestand; Wörter aus dem Titel zählen dreifach,
+aus der Kurzanfrage anderthalbfach. Sehr seltene Wörter (Namen, Eigenbildungen) bekommen keinen Vorteil, zu ihnen findet WLO nichts. Die Stichprobe ist nach Bildungsstufe gleich verteilt (Startwert 42). Die Ausgabe enthält Planungstexte: nie ins Repo.
 """
 import collections
 import json
@@ -13,6 +13,7 @@ import re
 import sys
 
 KEIN_THEMA = re.compile(r'^(?:Direkt|Unterrichts|Hochschul|Bildungsangebot|Klasse|Sekundarstufe|Primarstufe|Qualifikationsphase|Einführungsphase|Minuten)')
+SELTEN = 10
 WORT = re.compile(r'[A-ZÄÖÜ][A-Za-zÄÖÜäöüßéèàçñ]*(?:-[A-Za-zÄÖÜäöüß]+)*')
 
 
@@ -29,12 +30,12 @@ def substantive(text):
 def suchbegriffe(antwort, kurz, df, n, fach='', anzahl=3):
     """Die stärksten Themenwörter, bestes zuerst; der Name des Fachs ist keins."""
     titel = antwort.split('\n', 1)[0].split(':', 1)[-1]
-    vorn = set(WORT.findall(titel)) | set(WORT.findall(kurz))
+    im_titel, in_anfrage = set(WORT.findall(titel)), set(WORT.findall(kurz))
     tf = collections.Counter(substantive(antwort))
     for w in WORT.findall(titel):
         if len(w) >= 4:
             tf[w] += 1
-    wert = {w: (1 + math.log(c)) * math.log(n / (1 + df[w])) * (2 if w in vorn else 1) for w, c in tf.items() if not KEIN_THEMA.match(w) and w.casefold()[:6] not in fach.casefold()}
+    wert = {w: (1 + math.log(c)) * math.log(max(n, SELTEN) / max(1 + df[w], SELTEN)) * (3 if w in im_titel else 1.5 if w in in_anfrage else 1) for w, c in tf.items() if not KEIN_THEMA.match(w) and w.casefold()[:6] not in fach.casefold()}
     wahl = []
     for w, _ in sorted(wert.items(), key=lambda x: (-x[1], x[0])):
         # Beugungen und Zusammensetzungen desselben Wortes bringen keine neue Suche.
