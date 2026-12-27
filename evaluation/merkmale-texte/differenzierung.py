@@ -22,7 +22,8 @@ STILE = ['im letzten Satz', 'gleich am Anfang', 'beiläufig in einem Nebensatz',
 
 
 def vorgaben(block, basis, name, seed=42):
-    zufall = random.Random(seed)
+    # Die Form hat eine eigene Folge: Sie kam nach der Schreibprobe dazu, die übrigen Vorgaben blieben gleich.
+    zufall, form = random.Random(seed), random.Random(seed + 1)
     bedeutung, frage = {m['id']: m['werte'] for m in block}, {m['id']: m['frage'] for m in block}
     reihen = {}
 
@@ -46,7 +47,7 @@ def vorgaben(block, basis, name, seed=42):
             werte = {m: [EINHEITLICH[m]] for m in zufall.sample(list(EINHEITLICH), zufall.randint(2, 3))}
         else:
             werte = {'unterschied': ziehe('unterschied', 1)}
-        aus.append({'fall': f'{name}-{i:04d}', 'basis': b, 'art': art, 'stil': zufall.choice(STILE), 'werte': werte,
+        aus.append({'fall': f'{name}-{i:04d}', 'basis': b, 'art': art, 'stil': zufall.choice(STILE), 'form': form.choice(['kurz', 'normal']), 'werte': werte,
                     'sagen': [f'{frage[m]} {"; ".join(bedeutung[m][w] for w in ws)}' for m, ws in werte.items()]})
     return aus
 

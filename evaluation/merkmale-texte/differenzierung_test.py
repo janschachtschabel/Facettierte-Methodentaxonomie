@@ -48,6 +48,11 @@ class Vorgaben(unittest.TestCase):
             if v['art'] in ('nur-thema', 'ganze-klasse'):
                 self.assertEqual(list(w), ['unterschied'])
 
+    def test_die_haelfte_ist_kurz(self):
+        z = collections.Counter(v['form'] for v in self.v)
+        self.assertEqual(set(z), {'kurz', 'normal'})
+        self.assertAlmostEqual(z['kurz'] / 1600, .5, delta=.05)
+
     def test_bedeutungen_stehen_dabei(self):
         v = next(v for v in self.v if v['art'] == 'genannt')
         m, (w, *_) = next(iter(v['werte'].items()))

@@ -112,3 +112,8 @@ Etwa 90 % der Anfragen sagen nichts über Unterschiede in der Gruppe. Damit Geis
 4. **Haiku** liest BE und die 400 Entwicklungsfälle, damit GeistBERT einen Vergleich hat. Dazu kommt die feste Erkennung der App (`packages/fmt-core/src/lerngruppe.ts`).
 5. **Regel:** Ein Merkmal darf ohne Sprachmodell gelesen werden, wenn an BE mindestens 70 % der behaupteten Werte bestätigt sind und an den Entwicklungsfällen ebenso, sofern dort mindestens
    20 Angaben vorliegen. Geschriebene Texte sind leichter als echte. Ergebnisse an BE und an echten Stunden stehen deshalb immer getrennt.
+
+**Schreibprobe (27.12.2026, 100 Texte).** Die Lesung nennt 270 von 271 vorgegebenen Werten, die Schwelle von 70 % ist erreicht. Bei „nur-thema“ las sie nie einen Unterschied (10 Texte), bei
+„ganze-klasse“ einmal (4 Texte). 26 % der gelesenen Merkmale waren nicht vorgegeben. In den zehn angesehenen Beispielen folgen sie meist aus dem Text, etwa „wählt selbst, ob er die Anleitung in
+einfachem Deutsch nimmt“ und Zuweisung durch die Lernenden. Die Texte sagen das Vorgegebene aber sehr deutlich, meist in einem eigenen Satz. Echte Anfragen sind knapper. Ab Text 101 und in
+ganz `BE` ist deshalb etwa die Hälfte kurz (Feld `form`).
