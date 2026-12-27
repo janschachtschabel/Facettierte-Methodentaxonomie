@@ -1,8 +1,9 @@
-"""Zieltexte und Urteile über die Batch-Schnittstelle von Anthropic (halber Preis, höchstens 1.000 Anfragen je Batch).
+"""Zieltexte und Urteile über die Batch-Schnittstelle von Anthropic (halber Preis, höchstens 1.000 Anfragen je Batch, bis zu 50 Batches zugleich).
 
   python zieltexte.py texte      <phasen.jsonl> <texte.jsonl>                    schreibt je Phase einen Zieltext
   python zieltexte.py pruefen    <phasen.jsonl> <texte.jsonl>                    automatische Prüfung, ohne Anfrage
   python zieltexte.py urteile    <phasen.jsonl> <texte.jsonl> <urteile.jsonl>    vergleicht blind mit der heutigen Ausarbeitung
+  python zieltexte.py antworten  <auftraege.jsonl> <antworten.jsonl>             beantwortet fertige Aufträge (app-vergleich.mts)
 
 phasen.jsonl braucht id, eingabe und material (Titel), für die Urteile auch heute (vorpruefung.mts). Braucht das Paket anthropic und
 den Schlüssel in ANTHROPIC_API_KEY. Ein neuer Aufruf holt gestellte Batches ab (<ausgabe>.batches) und stellt nur, was fehlt.
@@ -18,6 +19,8 @@ import time
 HIER = pathlib.Path(__file__).parent
 SCHREIBT, URTEILT = 'claude-haiku-5-5', 'claude-sonnet-5-6'
 JE_BATCH = 1000
+# So viele Batches sind zugleich offen; 50.000 Anfragen bleiben unter der Grenze der Warteschlange (100.000 in der untersten Stufe).
+GLEICHZEITIG = 50
 # Dollar je Million Tokens im Batch (Eingabe, Ausgabe), Stand 12/2026.
 PREIS = {SCHREIBT: (.05, .25), URTEILT: (1, 5)}
 STUFE = {'type': 'integer', 'enum': [1, 2, 3, 4, 5]}
@@ -37,17 +40,15 @@ def zeilen(pfad):
         return [json.loads(z) for z in f if z.strip()]
 
 
-def lauf(client, auftraege, aus, modell, system, format=None, je_batch=JE_BATCH, pause=30):
+def lauf(client, auftraege, aus, modell, system, format=None, je_batch=JE_BATCH, pause=30, gleichzeitig=GLEICHZEITIG):
     """Antworten je custom_id. Jede fertige Antwort steht in aus, auch eine unbrauchbare (text null), damit nichts zweimal bezahlt wird."""
     def params(a):
-        p = {'model': modell, 'max_tokens': 8000, 'system': system, 'messages': [{'role': 'user', 'content': a['eingabe']}], 'output_config': {'effort': 'medium'}}
+        p = {'model': modell, 'max_tokens': 8000, 'system': a.get('system', system), 'messages': [{'role': 'user', 'content': a['eingabe']}], 'output_config': {'effort': 'medium'}}
         if format:
             p['output_config']['format'] = format
         return p
 
     def hole(batch):
-        while client.messages.batches.retrieve(batch).processing_status != 'ended':
-            time.sleep(pause)
         with open(aus, 'a', encoding='utf8') as o:
             for r in client.messages.batches.results(batch):
                 if r.result.type != 'succeeded':
@@ -62,17 +63,34 @@ def lauf(client, auftraege, aus, modell, system, format=None, je_batch=JE_BATCH,
     def liste(pfad):
         return pathlib.Path(pfad).read_text(encoding='utf8').split() if os.path.exists(pfad) else []
 
-    for batch in liste(f'{aus}.batches'):
-        if batch not in liste(f'{aus}.geholt'):
-            hole(batch)
+    def hole_fertige(laufend):
+        rest = []
+        for batch in laufend:
+            if client.messages.batches.retrieve(batch).processing_status == 'ended':
+                hole(batch)
+            else:
+                rest.append(batch)
+        if rest and len(rest) == len(laufend):
+            time.sleep(pause)
+        return rest
+
+    # Erst alles abholen, was ein früherer Aufruf gestellt hat, sonst würde es noch einmal gestellt und bezahlt.
+    geholt = set(liste(f'{aus}.geholt'))
+    laufend = [batch for batch in liste(f'{aus}.batches') if batch not in geholt]
+    while laufend:
+        laufend = hole_fertige(laufend)
     fertig = {z['id'] for z in zeilen(aus)}
     offen = [a for a in auftraege if a['custom_id'] not in fertig]
-    for i in range(0, len(offen), je_batch):
-        batch = client.messages.batches.create(requests=[{'custom_id': a['custom_id'], 'params': params(a)} for a in offen[i:i + je_batch]]).id
-        with open(f'{aus}.batches', 'a', encoding='utf8') as f:
-            f.write(batch + '\n')
-        print(f'{batch}: {len(offen[i:i + je_batch])} Anfragen', flush=True)
-        hole(batch)
+    pakete = [offen[i:i + je_batch] for i in range(0, len(offen), je_batch)]
+    while pakete or laufend:
+        while pakete and len(laufend) < gleichzeitig:
+            paket = pakete.pop(0)
+            batch = client.messages.batches.create(requests=[{'custom_id': a['custom_id'], 'params': params(a)} for a in paket]).id
+            with open(f'{aus}.batches', 'a', encoding='utf8') as f:
+                f.write(batch + '\n')
+            print(f'{batch}: {len(paket)} Anfragen', flush=True)
+            laufend.append(batch)
+        laufend = hole_fertige(laufend)
     alle = zeilen(aus)
     ein, raus = sum(z['ein'] for z in alle), sum(z['aus'] for z in alle)
     dollar = (ein * PREIS[modell][0] + raus * PREIS[modell][1]) / 1e6
@@ -146,6 +164,8 @@ def main(befehl, phasen, texte, urteile=None):
     anweisung = lambda name: (HIER / 'anweisungen' / name).read_text(encoding='utf8')
     if befehl == 'texte':
         lauf(client, [{'custom_id': x['id'], 'eingabe': x['eingabe']} for x in p], texte, SCHREIBT, anweisung('zieltext.md'))
+    elif befehl == 'antworten':
+        lauf(client, p, texte, SCHREIBT, None)
     elif befehl == 'urteile':
         t = {z['id']: z['text'] for z in zeilen(texte) if z['text']}
         print(json.dumps(auswertung(lauf(client, urteilsauftraege(p, t), urteile, URTEILT, anweisung('bewertung.md'), FORMAT)), ensure_ascii=False, indent=1))

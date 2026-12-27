@@ -12,6 +12,7 @@ synthetischen Abläufe ohne Sprachmodell durch die App und ergibt eine Zeile je 
 | 3 | `zusammenstellen.mts` | beliebig | eine Zeile je Phase: Eingabetext und 0 bis 2 Materialien, dazu die Stichprobe für den Versuch |
 | 4a | `vorpruefung.mts` | beliebig | 30 Phasen aus dem Trainingsteil mit der heutigen Ausarbeitung, für die Vorprüfung |
 | 4b | `zieltexte.py` (Paket `anthropic`, `ANTHROPIC_API_KEY`) | Rechner mit dem Schlüssel | Zieltexte (Haiku), automatische Prüfung, blinde Urteile (Sonnet), alles als Batches zu höchstens 1.000 Anfragen |
+| 4c | `app-vergleich.mts`, `zieltexte.py antworten` und `urteile` | Cloud, dann Rechner mit dem Schlüssel | Vergleicht zwei Fassungen der LLM-Ausarbeitung in der App an denselben Phasen: Anfragen der App, Antworten von Haiku, blinde Urteile |
 
 - Kette und Merkmale kommen aus den vorhandenen Etiketten, nicht aus dem Stundenleser. Das prüft also nicht, wie gut die App liest.
 - Material wählt `waehlePhasenmaterial` aus `@fmt/core`, dieselbe Funktion wie in der App. Unsichere Treffer kommen nicht in die Daten.

@@ -82,6 +82,13 @@ export interface ElaborateBriefingResult {
 /** The four guardrails for a language model writing out a draft, as a prompt block. */
 const LEITPLANKEN_BLOCK = `LEITPLANKEN:\n${ENTWURF_LEITPLANKEN.map((g) => `- ${g}`).join('\n')}`;
 
+/** How the prompts that write phases tie the goals and the assigned material to the steps (measured with scripts/phasentexte/app-vergleich.mts). */
+const PHASENTEXT_REGELN =
+  'KONKRET: Nimm aus den Lernzielen, was in der jeweiligen Phase bearbeitet werden kann, und sag bei mindestens zwei Schritten, was die Lernenden dort mit diesem Inhalt tun ' +
+  '(„Sie markieren im Text Konnektoren“ statt „Sie bearbeiten die Aufgabe zum Thema“). Nur das Thema zu nennen genügt nicht. Ziele, die erst in späteren Phasen dran sind, lässt du dort weg. Ohne Lernziele bleibst du beim Thema.\n' +
+  'MATERIAL: Nenne zugeordnetes Material in dem Schritt, in dem es gebraucht wird, und sag, wer was damit tut: Ein Video wird angesehen, ein Text gelesen, ein Bild betrachtet. ' +
+  'Häng es nicht als eigenen Satz an und erzähl seinen Inhalt nicht nach. Ist einer Phase keines zugeordnet, nenne nur, was die Schritte der Methode verlangen, und schreib nicht, dass keines gebraucht wird.\n';
+
 function collectUsedBlocks(node: unknown, out = new Set<string>()): Set<string> {
   if (!node || typeof node !== 'object') return out;
   const n = node as Record<string, unknown>;
@@ -387,6 +394,7 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
     '    }\n' +
     '  ]\n' +
     '}\n' +
+    PHASENTEXT_REGELN +
     'STRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs außerhalb der übergebenen Katalog- und WLO-Daten.\n' +
     `BEGRIFFE: "teacherAction" ist die ${spalten.lehrende}, "learnerAction" die ${spalten.lernende}.\n` +
     LEITPLANKEN_BLOCK;
@@ -458,6 +466,7 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
     (entwurf.module.length ? `Danach die Module zum Ausfüllen: ${entwurf.module.map((m) => m.name).join(', ')} (nur als Überschrift mit Platz, nichts erfinden).\n` : '') +
     'METHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). ' +
     'Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\n' +
+    PHASENTEXT_REGELN +
     'STRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\n' +
     LEITPLANKEN_BLOCK;
 

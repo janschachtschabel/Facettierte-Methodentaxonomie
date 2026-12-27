@@ -181,6 +181,20 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
     expect(j.ausarbeitung).toContain('KI-Rahmendaten zum Thema.');
   });
 
+  it('Briefing: Phasentexte und Gesamtentwurf verlangen Tätigkeiten aus den Lernzielen und Material im passenden Schritt', async () => {
+    const payload = { arrangement: reihe(3, 'Konkret'), thema: 'Konkret', fach: 'Mathematik', lernziele: '- Brüche erweitern' };
+    const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();
+    const prompts = [...b.tableBatches.map((t: { prompt: { systemPrompt: string } }) => t.prompt.systemPrompt), b.llmBriefing.systemPrompt];
+    expect(prompts.length).toBe(3);
+    for (const p of prompts) {
+      expect(p).toContain('KONKRET: Nimm aus den Lernzielen, was in der jeweiligen Phase bearbeitet werden kann');
+      expect(p).toContain('MATERIAL: Nenne zugeordnetes Material in dem Schritt, in dem es gebraucht wird, und sag, wer was damit tut');
+      expect(p).toContain('schreib nicht, dass keines gebraucht wird');
+    }
+    // Der Rahmentext beschreibt keine Phasen und bleibt ohne diese Regeln.
+    expect(b.rahmenPrompt.systemPrompt).not.toContain('KONKRET:');
+  });
+
   it('Briefing: Rahmenprompt und Zusammensetzen für die direkte Anbindung im Browser', async () => {
     const payload = { arrangement: reihe(3, 'Direkt'), thema: 'Direkt', fach: 'Mathematik' };
     const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();

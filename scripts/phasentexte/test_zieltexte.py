@@ -92,6 +92,34 @@ class Batches(unittest.TestCase):
             erg = z.lauf(client, [{'custom_id': 'a0', 'eingabe': 'x'}], aus, 'claude-haiku-5-5', 'System', pause=0)
             self.assertEqual((len(client.gestellt), erg['a0']), (1, 'ok a0'))
 
+    def test_ein_auftrag_kann_seine_eigene_anweisung_mitbringen(self):
+        with tempfile.TemporaryDirectory() as d:
+            client = FalscherClient()
+            z.lauf(client, [{'custom_id': 'a', 'eingabe': 'x', 'system': 'Eigene'}, {'custom_id': 'b', 'eingabe': 'x'}], os.path.join(d, 'aus.jsonl'), 'claude-haiku-5-5', 'Allgemein', pause=0)
+            self.assertEqual([r['params']['system'] for r in client.gestellt[0]], ['Eigene', 'Allgemein'])
+
+    def test_batches_laufen_gleichzeitig_bis_zur_grenze(self):
+        class Langsam(FalscherClient):
+            """Ein Batch ist erst beim zweiten Nachsehen fertig."""
+            def __init__(self):
+                super().__init__()
+                self.gesehen, self.geholt, self.hoechstens = set(), 0, 0
+
+            def retrieve(self, kennung):
+                self.hoechstens = max(self.hoechstens, len(self.gestellt) - self.geholt)
+                fertig = kennung in self.gesehen
+                self.gesehen.add(kennung)
+                return types.SimpleNamespace(processing_status='ended' if fertig else 'in_progress')
+
+            def results(self, kennung):
+                self.geholt += 1
+                return super().results(kennung)
+
+        with tempfile.TemporaryDirectory() as d:
+            client = Langsam()
+            erg = z.lauf(client, [{'custom_id': f'a{i}', 'eingabe': 'x'} for i in range(10)], os.path.join(d, 'aus.jsonl'), 'claude-haiku-5-5', 'System', je_batch=2, pause=0, gleichzeitig=3)
+            self.assertEqual((len(erg), len(client.gestellt), client.hoechstens), (10, 5, 3))
+
 
 if __name__ == '__main__':
     unittest.main()
