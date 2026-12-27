@@ -141,11 +141,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Lernstoff als Geschichte bringt gegenüber sachlicher Darstellung einen kleinen Vorteil, eher beim Verstehen (g = 0,16; 30 Studien). Die Ergebnisse streuen stark.",
+      "quelle": "Tobler et al. 2024",
+      "geltung": "Lernmaterial in erzählender Form, über 5.300 Lernende",
+      "umstritten": "Die Metaanalyse ist ein Vorabdruck. Untersucht wurden erzählende Lerntexte, nicht das freie Erzählen; der Nutzen hängt auch vom Vorwissen ab"
     }
   ],
   "quellen": [
@@ -154,6 +155,21 @@
       "url": "https://de.wikipedia.org/wiki/Storytelling_(Methode)",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Tobler et al. 2024 – Metaanalyse zu erzählenden Lernmaterialien (Vorabdruck)",
+      "url": "https://doi.org/10.31219/osf.io/ev6gd",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Tobler et al. 2024 – Erzählende Lernmaterialien und Vorwissen",
+      "url": "https://doi.org/10.1016/j.learninstruc.2024.101944",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Hellmuth 2015 – Vom Storytelling zum Historytelling (bpb)",
+      "url": "https://www.bpb.de/lernen/digitale-bildung/werkstatt/212519/vom-storytelling-zum-historytelling/",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

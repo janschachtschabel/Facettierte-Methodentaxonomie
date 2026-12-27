@@ -145,9 +145,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Weit verbreitete Classroom Assessment Technique in Hochschulen; kleine positive Effekte auf Verstehen und Kurszufriedenheit in Einzelstudien",
-      "quelle": "Angelo & Cross 1993; Stead 2005",
-      "geltung": "Hochschule und Sek II, international"
+      "evidenzBezug": "methode",
+      "befund": "Studierende mit One-Minute-Papers hatten weniger Angst vor Statistik und schnitten besser ab als Studierende mit Übungen aus dem Lehrbuch. Bei zu häufigem Einsatz lässt die Beteiligung schnell nach.",
+      "quelle": "Chiou, Wang & Lee 2014; Stead 2005",
+      "geltung": "77 Studierende in zwei Statistikkursen; Überblick zur Hochschule",
+      "umstritten": "Kleine Studie mit zwei bestehenden Kursen. Studien aus der Schule wurden nicht gefunden"
     }
   ],
   "quellen": [
@@ -159,6 +161,16 @@
     },
     {
       "titel": "Angelo & Cross (1993): Classroom Assessment Techniques",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Chiou, Wang & Lee 2014 – One-Minute-Paper im Statistikkurs",
+      "url": "https://doi.org/10.2466/11.04.pr0.115c12z3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Stead 2005 – Überblick zum One-Minute-Paper",
+      "url": "https://doi.org/10.1177/1469787405054237",
       "quelltyp": "fachliteratur"
     }
   ],

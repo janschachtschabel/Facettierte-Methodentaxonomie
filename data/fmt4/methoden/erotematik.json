@@ -577,10 +577,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung",
+      "evidenzBezug": "prinzip",
+      "befund": "Lehrerfragen helfen beim Lernen vor allem dann, wenn anspruchsvolle Fragen überwiegen und genug Zeit zum Nachdenken bleibt.",
+      "quelle": "Redfield & Rousseau 1981; Tobin 1987",
+      "geltung": "Schulunterricht, vor allem Naturwissenschaften und Mathematik",
+      "umstritten": "Geprüft wurden Fragen und Wartezeit, nicht das Abfragen nach festem Muster",
       "fmt3": {
         "richtung_vorschlag": "für",
         "review": "unreviewed"
@@ -593,6 +594,21 @@
       "url": "https://de.wikipedia.org/wiki/Erotematik",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Redfield & Rousseau 1981 – Metaanalyse zum Niveau von Lehrerfragen",
+      "url": "https://doi.org/10.3102/00346543051002237",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Tobin 1987 – Übersicht zur Wartezeit nach Fragen",
+      "url": "https://doi.org/10.3102/00346543057001069",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kant, Metaphysik der Sitten – Ethische Didaktik (§ 50, erotematische Lehrart)",
+      "url": "https://projekt-gutenberg.org/authors/immanuel-kant/books/ethische-elementarlehre/chapter/8/",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

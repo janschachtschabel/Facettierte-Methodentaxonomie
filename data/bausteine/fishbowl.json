@@ -158,9 +158,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Standardmethode der politischen Bildung und Hochschuldidaktik; keine isolierte Meta-Analyse",
-      "quelle": "bpb Methodenkoffer; Mattes 2011",
-      "geltung": "Sekundarstufe, Hochschule, Erwachsenenbildung, DACH"
+      "evidenzBezug": "methode",
+      "befund": "Studierende lernten in der Fishbowl-Diskussion ebenso viel wie in einem von Studierenden geleiteten Seminar. Beide Gruppen verbesserten sich von 7 auf 10 Punkte.",
+      "quelle": "Kagal, Hashilkar & Mahalmani 2026",
+      "geltung": "92 Medizinstudierende, Indien",
+      "umstritten": "Einzelne Studie aus der Hochschule. Studien aus der Schule wurden nicht gefunden"
     }
   ],
   "quellen": [
@@ -174,6 +176,11 @@
       "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
       "url": "https://www.bpb.de/lernen/",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Kagal, Hashilkar & Mahalmani 2026 – Fishbowl und Seminar im Vergleich",
+      "url": "https://doi.org/10.1080/2331186x.2026.2649980",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

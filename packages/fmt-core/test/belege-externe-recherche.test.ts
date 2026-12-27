@@ -73,7 +73,7 @@ describe('Antworten der externen Recherche, geprüft eingebaut', () => {
 
   it('jeder Ansatz hat eine Quelle, bis auf die ausdrücklich offenen', () => {
     const { ansaetze } = lies<{ ansaetze: Array<{ id: string; quelle?: string }> }>('fmt4', 'ansatzregister.json');
-    expect(ansaetze.filter((a) => !a.quelle).map((a) => a.id).sort()).toEqual(['approach.berufsorientiert', 'approach.reflexiv']);
+    expect(ansaetze.filter((a) => !a.quelle).map((a) => a.id).sort()).toEqual(['approach.berufsorientiert']);
   });
 
   it('Unterstützungsbedarfe: neue Quellen ändern die Einstufung der Regel nicht', () => {
@@ -83,5 +83,60 @@ describe('Antworten der externen Recherche, geprüft eingebaut', () => {
       expect(zeile(id).grundlage, id).toBe(grundlage);
       expect(zeile(id).quelle, id).toBeTruthy();
     }
+  });
+});
+
+/** Second round (N1 to N4), checked on 2026-12-27: [code, grade/reference, link of the study]. */
+const STUDIEN_RUNDE_2: Array<[string, string, string]> = [
+  ['fishbowl', 'C/methode', '10.1080/2331186x.2026.2649980'],
+  ['one-minute-paper', 'C/methode', '10.2466/11.04.pr0.115c12z3'],
+  ['storytelling', 'B/prinzip', '10.31219/osf.io/ev6gd'],
+  ['ankerfall', 'C/methode', '10.1177/016264349801300403'],
+  ['kriteriales-rubric', 'B/methode', '10.1007/s10648-023-09823-4'],
+  ['lehrgespraech', 'C/prinzip', '10.3102/00346543057001069'],
+  ['erotematik', 'C/prinzip', '10.3102/00346543051002237'],
+  ['vorlesen-lesung', 'B/prinzip', '10.1177/0022219410378444'],
+  ['numbered-heads-together', 'C/methode', '10.1007/s10864-010-9108-3']
+];
+
+/** Patterns whose source names a published model or the reviewed parts: [id, address of the model or study]. */
+const MUSTER_RUNDE_2: Array<[string, string]> = [
+  ['procedure_skill', 'aft.org'],
+  ['general_problem_solving', '10.3102/00346543211019105'],
+  ['retrieval_facts', '10.1037/bul0000309'],
+  ['psychomotor_skill', '10.3205/zma001062'],
+  ['conditioning_training', '10.1136/bjsports-2014-094228'],
+  ['language_communication', '10.1002/9781118784235.eelt0092'],
+  ['text_media_analysis', 'lehrerfortbildung-bw.de'],
+  ['play_based', '10.1111/cdev.13730'],
+  ['design_cycle', 'jpl.nasa.gov'],
+  ['experience_reflection', 'reflection.ed.ac.uk'],
+  ['simulation_game', 'bpb.de'],
+  ['work_reception', 'goethe.de'],
+  ['exam_preparation', '10.3102/00346543251360775'],
+  ['field_inquiry', 'edb.gov.hk'],
+  ['inquiry_research', 'Big6']
+];
+
+describe('Zweite Runde der externen Recherche', () => {
+  it.each(STUDIEN_RUNDE_2)('%s: %s, die Studie ist verlinkt', (k, stufe, doi) => {
+    const m = methode(k);
+    expect(m.evidenz.map((e) => `${e.grad}/${e.evidenzBezug}`)).toEqual([stufe]);
+    expect(m.evidenz[0].fmt3?.review).toBe('unreviewed');
+    expect(m.evidenz[0].quelle).not.toMatch(/Mühlhausen|Mol & Bus/);
+    expect(m.quellen.map((q) => q.url)).toContain(`https://doi.org/${doi}`);
+  });
+
+  it('Einzelarbeit: nennt offen, dass eine Wirkungsstudie fehlt', () => {
+    const m = methode('einzelarbeit-uebung');
+    expect(`${m.evidenz[0].grad}/${m.evidenz[0].evidenzBezug}`).toBe('C/methode');
+    expect(m.evidenz[0].befund).toMatch(/^Nur als Praxis belegt: .*Eine Wirkungsstudie wurde nicht gefunden\.$/);
+  });
+
+  it.each(MUSTER_RUNDE_2)('sequence.%s: Quelle genannt, Grenze der Aussage auch', (id, stelle) => {
+    const { muster } = lies<{ muster: Array<{ id: string; quelle?: string }> }>('fmt4', 'ablaufmuster.json');
+    const quelle = muster.find((m) => m.id === `sequence.${id}`)?.quelle ?? '';
+    expect(quelle).toContain(stelle);
+    expect(quelle).toContain('Wirkung der ganzen Phasenfolge nicht belegt');
   });
 });

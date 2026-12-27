@@ -111,6 +111,55 @@ Die Education Endowment Foundation stützt den Grundsatz „gleiches Ziel, Zugan
 - Wang & Fan 2025 (Metaanalyse zu ChatGPT) ist zurückgezogen. Sie wird im Katalog nirgends verwendet.
 - Fallbasiertes Lernen: Die Antwort nannte einen falschen Erstautor; richtig ist Varma et al. 2025.
 
-## Nächster Schritt
+## Zweite Runde: N1 bis N4
 
-M1 (15 Methoden) und P1 noch einmal in kleineren Portionen an das externe Modell geben. Die 15 Methoden aus M1 gehören zu den am häufigsten gewählten.
+Die 15 Methoden und 15 Phasenfolgen, die in der ersten Runde fehlten, liegen jetzt vor. Geprüft wurde wie oben: 33 Arbeiten nachgeschlagen (alle vorhanden, keine zurückgezogen), bei rund 25 die Zusammenfassung gelesen, rund 30 Seiten geöffnet.
+
+| Kennzahl | nach Runde 1 | nach Runde 2 |
+|---|---|---|
+| Platzhalter „Mühlhausen“ als Beleg (424 Methoden) | 75 | 71 |
+| nur Wikipedia als Quelle | 122 | 116 |
+| ohne Angabe, was die Evidenz belegt | 130 | 123 |
+| Ansätze mit Quelle (von 83) | 81 | 82 |
+| Phasenfolgen mit Quelle (von 42) | 6 | 21 |
+
+Die Methodenwahl gegen den Gold-Satz ist unverändert (64,9 / 26,3 / 2,3 %).
+
+### Methoden mit neuem Befund (10)
+
+| Methode | Grad/Bezug vorher | jetzt | Beleg |
+|---|---|---|---|
+| fishbowl | C/ohne | C/methode | Kagal et al. 2026: kein Unterschied zum Seminar |
+| one-minute-paper | C/ohne | C/methode | Chiou, Wang & Lee 2014; Stead 2005 |
+| storytelling | C/ohne | B/prinzip | Tobler et al. 2024 (Vorabdruck), g = 0,16 |
+| ankerfall | C/methode | C/methode | Langone et al. 1998: gemischt |
+| kriteriales-rubric | C/ohne | B/methode | Panadero et al. 2023, g = 0,45 |
+| lehrgespraech, erotematik | C/ohne | C/prinzip | Redfield & Rousseau 1981; Tobin 1987 (Fragen und Wartezeit) |
+| vorlesen-lesung | B/methode | B/prinzip | Swanson et al. 2011, Kinder mit Leserisiko |
+| numbered-heads-together | B/methode | C/methode | Haydon, Maheady & Hunter 2010, drei Lernende |
+| einzelarbeit-uebung | C/ohne | C/methode | nur als Praxis belegt |
+
+Berichtigt:
+
+- vorlesen-lesung stützte sich auf Mol & Bus 2011. Diese Arbeit untersucht Lesen in der Freizeit, nicht das Vorlesen im Unterricht.
+- numbered-heads-together stand auf B. Gefunden wurden nur kleine Einzelstudien, deshalb C.
+
+Nur eine weitere Quelle bekamen kooperatives-skript, gradual-release und selbstevaluation-bogen. entdeckendes-lernen und lernen-am-modell waren schon gut belegt und bleiben, wie sie sind.
+
+### Phasenfolgen (15)
+
+Jede Quelle in `ablaufmuster.json` nennt das veröffentlichte Modell, die Abweichungen zu unserer Folge und eine Studie mit ihrer Grenze. Für keine der 15 ist die Wirkung der ganzen Folge belegt, das steht jeweils dabei. Kein veröffentlichtes Phasenmodell fand sich für spielbasiertes Lernen, Text- und Medienanalyse sowie Faktenwissen. An den Phasen selbst wurde nichts geändert.
+
+### Nicht übernommen
+
+- Falsche Autoren in den Antworten: Die Übersicht 10.1002/tea.21851 stammt von Soares et al. 2023; der Artikel „Recherchieren – aber richtig“ von Borrmann & Gerdzen.
+- „Bielefelder Anleitung“ (befristeter Link auf eine Datei) und Universität Potsdam zum Planspiel (Zitat leer).
+- Universität Zürich zum Lernen am Modell: Aussage auf der Seite nicht gefunden.
+- Kölner Seite zu Anchored Instruction: in Wahrheit ein gespiegelter Text der Virginia Tech.
+- EEF zu Dialogic Teaching, Loibl et al. 2017 und weitere Arbeiten, deren Zusammenfassung nicht lesbar war: nicht als eigener Beleg verwendet.
+- gradual-release (B) stützt sich weiter auf zwei Grundlagentexte ohne Wirkungsnachweis. Der Grad ist damit eher zu hoch und bei der Fachprüfung anzusehen.
+
+## Offen
+
+- Der Ansatz „Berufsorientiert“ hat keine Quelle.
+- 21 Phasenfolgen haben noch keine Quelle, darunter 5E, problemorientiertes Lernen und Projektarbeit.

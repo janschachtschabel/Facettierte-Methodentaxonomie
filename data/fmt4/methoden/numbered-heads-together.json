@@ -559,13 +559,14 @@
   },
   "evidenz": [
     {
-      "grad": "B",
+      "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "Strukturierte kooperative Abrufverfahren mit individueller Verantwortlichkeit steigern aktive Beteiligung und Aufgabenleistung auch bei leistungsschwächeren Lernenden.",
-      "quelle": "Slavin (1995); Maheady et al. (2006)",
-      "geltung": "Primar- und Sekundarstufe, besonders in heterogenen Klassen.",
+      "befund": "Drei Lernende mit Behinderung arbeiteten mit Numbered Heads Together aufmerksamer mit und hatten bessere tägliche Testergebnisse als im üblichen Unterricht.",
+      "quelle": "Haydon, Maheady & Hunter 2010",
+      "geltung": "Sprachunterricht in Klasse 7, USA",
+      "umstritten": "Einzelfallstudie mit drei Personen. Eine weitere Studie in Klasse 6 (Maheady et al. 2006) konnte nur dem Titel nach geprüft werden",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -576,6 +577,21 @@
       "url": "https://de.wikipedia.org/wiki/Kooperatives_Lernen",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Haydon, Maheady & Hunter 2010 – Numbered Heads Together bei Lernenden mit Behinderung",
+      "url": "https://doi.org/10.1007/s10864-010-9108-3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Maheady et al. 2006 – Numbered Heads Together in Naturwissenschaften",
+      "url": "https://doi.org/10.1007/s10864-005-9002-6",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "K20 Center, University of Oklahoma – Numbered Heads Together",
+      "url": "https://learn.k20center.ou.edu/strategy/2476",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

@@ -185,7 +185,8 @@
       "relatedMatch": [
         "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4",
         "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5"
-      ]
+      ],
+      "quelle": "Rosenshine 2012 (https://www.aft.org/sites/default/files/Rosenshine.pdf): kurze Wiederholung, Vormachen in kleinen Schritten, angeleitete und selbstständige Übung, wöchentliche und monatliche Wiederholung; Verschachteln kommt dort nicht als eigener Schritt vor. Mawson & Kang 2025 (doi:10.3390/bs15060771; Zusammenfassung gelesen, Meta-Analyse über 22 Berichte: verteiltes Üben ist geballtem überlegen, d = 0,54). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.general_problem_solving",
@@ -268,7 +269,8 @@
       "varianten": [],
       "relatedMatch": [
         "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33"
-      ]
+      ],
+      "quelle": "Sinha & Kapur 2021 (doi:10.3102/00346543211019105; Zusammenfassung gelesen, Meta-Analyse über 53 Studien: erst Problem, dann Erklärung, g = 0,36; in den Klassen 2 bis 5 war die umgekehrte Reihenfolge besser). Vorteile vor allem beim Verstehen und wenn die Erklärung an die Lösungen der Lernenden anknüpft (LSE Evidence-Based Teaching Guide, https://lse.ascb.org/evidence-based-teaching-guides/problem-solving/problem-solving-followed-by-instruction/). Die Anwendung auf neue Fälle ist dort kein fester Schritt. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.retrieval_facts",
@@ -341,7 +343,8 @@
       ],
       "varianten": [
         "mobil"
-      ]
+      ],
+      "quelle": "Nur einzelne Schritte belegt: Abrufen nach Yang et al. 2021 (doi:10.1037/bul0000309; Zusammenfassung gelesen, Meta-Analyse, g = 0,50), verteiltes Üben nach Mawson & Kang 2025 (doi:10.3390/bs15060771; Zusammenfassung gelesen, d = 0,54). Praxisleitfaden: Australian Education Research Organisation (https://www.edresearch.edu.au/guides-resources/practice-guides/spacing-and-retrieval-practice-guide-full-publication); er gibt keine feste Reihenfolge vor. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.inquiry_5e",
@@ -1053,7 +1056,8 @@
       "soll_4_0": [
         "Sicherheit und Demonstration als Pflicht"
       ],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Vier Schritte nach Peyton, beschrieben bei Bugaj & Nikendei 2016 (doi:10.3205/zma001062; Volltext gelesen, Medizin): vormachen, erklären, Lernende sagen die Schritte an, selbst ausführen; dazu wiederholtes Üben mit Rückmeldung. Einstimmung und Auswertung fehlen dort. Breckwoldt et al. 2023 (doi:10.1016/j.resplu.2023.100457; Zusammenfassung gelesen): gegenüber anderen schrittweisen Verfahren meist kein Unterschied. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.conditioning_training",
@@ -1125,7 +1129,8 @@
         "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Dreiteilung in Aufwärmen, Hauptteil und Abwärmen: Rollstuhlbasketball, Didaktische Aspekte (https://parasport.de/rtk/rollstuhl-basketball/bedeutsame-didaktische-und-methodische-aspekte). Die Spiel- oder Wettkampfform als eigener Schritt ist nicht belegt. McCrary et al. 2015 (doi:10.1136/bjsports-2014-094228; Zusammenfassung gelesen: dynamisches Aufwärmen verbessert Kraft und Schnellkraft, kurzes statisches Dehnen nicht); Van Hooren & Peake 2018 (doi:10.1007/s40279-018-0916-2; Zusammenfassung gelesen: aktives Abwärmen hilft der Erholung meist nicht). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.vocational_complete_action",
@@ -1449,7 +1454,8 @@
       "soll_4_0": [
         "auf Sprachhandeln inkl. Mediation erweitern (GER Companion Volume)"
       ],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Presentation, Practice, Production nach Ur 2018 (doi:10.1002/9781118784235.eelt0092; Zusammenfassung gelesen: nützlich, wenn der Ablauf beweglich bleibt und das Üben auch bedeutungsvolle Aufgaben enthält; die feste Abfolge ist umstritten). Rückmeldung und Reflexion kommen hier hinzu. Borro 2021 (doi:10.1017/9781108868327.031; Zusammenfassung gelesen: bei Grammatik gleichauf mit aufgabenbasiertem Unterricht, bei lebensnahen Aufgaben unterlegen). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.text_media_analysis",
@@ -1553,7 +1559,8 @@
       "varianten": [
         "KI-Ausgaben prüfen"
       ],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Nur einzelne Teile belegt: Die Korrekturhilfe zur Textanalyse der Lehrkräftefortbildung Baden-Württemberg (https://lehrerfortbildung-bw.de/u_sprachlit/deutsch/bs/projekte/abiturkorrekturen/2_ean/2_korrektur/5_textanalyse/) nennt Einleitung, Inhalt und Absicht, Analyse und kritische Stellungnahme. Das beschreibt den Aufbau des Aufsatzes, nicht den Unterricht. Ein veröffentlichtes Phasenmodell und eine Wirkungsstudie wurden nicht gefunden. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.diagnostic_support",
@@ -1867,7 +1874,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); 15 Fälle als beste, 28 als auch gut (Lernspiele, Bewegungs- und Sprachspiele vor allem in der Primarstufe); Schritte nach dem Entwurf sequence.play_based"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Kein veröffentlichtes Phasenmodell gefunden. Skene et al. 2022 (doi:10.1111/cdev.13730; Zusammenfassung gelesen, Meta-Analyse über 17 Studien mit Kindern von 1 bis 8 Jahren: begleitetes Spiel war direkter Anleitung bei frühen Mathematik- und Formkenntnissen überlegen, sonst meist kein Unterschied). Das Nachgespräch als eigener Schritt ist nur für Simulationen untersucht (Cheng et al. 2014, doi:10.1111/medu.12432). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.observe_interpret_respond",
@@ -2041,7 +2049,8 @@
         "Design Thinking",
         "Werkstück"
       ],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Engineering Design Process der NASA (https://www.jpl.nasa.gov/edu/resources/image/engineering-design-process-flow-chart/): Problem klären, Ideen sammeln, Entwurf wählen, Prototyp bauen, testen, wiederholen, vorstellen. Ideensammlung und Vorstellen sind hier nicht eigens genannt. Panergayo 2025 (doi:10.46328/ijemst.5224; Zusammenfassung gelesen, Meta-Analyse über 18 Studien: großer positiver Effekt, aber sehr uneinheitlich). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.mastery_loop",
@@ -2215,7 +2224,8 @@
         "Entwurf aus dem WLO-Realtest (Schrittpassung 2026-12-12); verwandt mit sequence.experiential_cycle"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Reflexionszyklus nach Gibbs 1988, beschrieben von der University of Edinburgh (https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/gibbs-reflective-cycle): beschreiben, Gefühle, bewerten, analysieren, Schluss ziehen, Handlungsplan. Der Austausch in der Gruppe fehlt dort. Zhai et al. 2023 (doi:10.1016/j.tsc.2023.101373; Zusammenfassung gelesen, Meta-Analyse über 25 Studien: Anleitung zur Reflexion verbessert die Leistung, g = 0,79). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.simulation_game",
@@ -2304,7 +2314,8 @@
         "Entwurf aus dem WLO-Realtest (Schrittpassung 2026-12-12); verwandt mit sequence.experiential_cycle"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Aufbau eines Planspiels nach der Bundeszentrale für politische Bildung (https://www.bpb.de/lernen/angebote/planspiele/266134/zum-allgemeinen-aufbau-eines-planspiels/): sieben Phasen, hier auf vier zusammengefasst. Chernikova et al. 2020 (doi:10.3102/0034654320933544; Zusammenfassung gelesen, Meta-Analyse über 145 Studien zu Simulationen in der Hochschule: g = 0,85). Welche Form der Auswertung am besten wirkt, ist offen (Cheng et al. 2014, doi:10.1111/medu.12432; Zusammenfassung gelesen). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.work_reception",
@@ -2392,7 +2403,8 @@
         "Entwurf aus dem WLO-Realtest (Schrittpassung 2026-12-12); verwandt mit sequence.text_media_analysis"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Aufgaben vor, während und nach dem Sehen: Reissenberger 2019, Goethe-Institut (https://www.goethe.de/ins/be/de/m/spr/mgs/21464804.html; für Filme im Sprachunterricht). Tarshaei & Karbalaei 2015 (https://european-science.com/eojnss/article/view/2592; Zusammenfassung gelesen): Aufgaben nur vor, nur während oder nur nach dem Lesen brachten keinen Vorteil gegenüber der Kontrollgruppe. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.task_based_language",
@@ -2765,7 +2777,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Wiederholung vor Klassenarbeit und Prüfung; Abruf und verteiltes Üben nach Dunlosky et al. 2013"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Praxisempfehlungen der Universität Freiburg (Schweiz) (https://www.unifr.ch/campus/de/support/lernen-and-erfolg/lernstrategien/pruefungsvorbereitung.html) und der Princeton University (https://mcgraw.princeton.edu/undergraduates/resources/resource-library/preparing-for-exams): Erwartungen klären, Schwächen finden, gezielt lernen, Probeprüfung auswerten. Hao et al. 2025 (doi:10.3102/00346543251360775; Zusammenfassung gelesen, Meta-Analyse über 28 Studien zur Prüfungsvorbereitung: g = 0,26; für Probetests allein kaum ein Beleg). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.flipped_qa",
@@ -3030,7 +3043,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); fehlende Kette für Exkursionen und Unterrichtsgänge (Gold: passt_keine); Ablauf nach Exkursionsdidaktik (Hemmer & Uphues 2009)"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Forschende Feldarbeit nach dem Geografie-Lehrplan Hongkong, Sekundarstufe I (https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/js_geog/Geography%20Curriculum%20framework%20S1-3%20eng_6_11_2026_combined.pdf): vorbereiten, Daten sammeln, auswerten, deuten, reflektieren; Auswerten und Deuten sind hier ein Schritt. Eine Übersicht des Schwedischen Instituts für Bildungsforschung über 15 Studien (https://www.skolfi.se/other-languages/english/research-summaries/fieldwork-in-geography-education/) beschreibt gute Praxis, belegt aber keine Ursache und Wirkung. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.inquiry_research",
@@ -3115,7 +3129,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); fehlende Kette für Recherche- und Informationsstunden (Gold: passt_keine); Ablauf nach dem Big6-Modell (Eisenberg & Berkowitz 1990)"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Big6 von Eisenberg & Berkowitz (sechs Schritte von der Aufgabe bis zur Bewertung); Borrmann & Gerdzen 2001, Praxis Deutsch 167 (https://www.friedrich-verlag.de/shop/recherchieren-52167): Orientierung, Planung, Suche, Auswertung, Präsentation und Reflexion. Die abschließende Reflexion fehlt hier. Chen, Chen & Ma 2014 (https://ajba.um.edu.my/index.php/MJLIS/article/view/1788; Zusammenfassung gelesen, zwei 7. Klassen in Taiwan: mit Big6 besseres Verständnis und Problemlösen, beim Faktenwissen kein Unterschied). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.kickoff",

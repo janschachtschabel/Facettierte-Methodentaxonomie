@@ -565,9 +565,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Klassische Grundform im deutschsprachigen Unterricht; Wirksamkeit hängt stark an Gesprächsqualität und kognitiver Aktivierung",
-      "quelle": "Aebli 1983; Praetorius et al. 2018",
-      "geltung": "Allgemeindidaktik und Unterrichtsqualitätsforschung, DACH",
+      "evidenzBezug": "prinzip",
+      "befund": "Mehr gelernt wird, wenn anspruchsvolle Fragen überwiegen und die Lehrkraft nach einer Frage mindestens drei Sekunden wartet.",
+      "quelle": "Redfield & Rousseau 1981; Tobin 1987",
+      "geltung": "Schulunterricht, vor allem Naturwissenschaften und Mathematik",
+      "umstritten": "Geprüft wurden Fragen und Wartezeit, nicht das Lehrgespräch als Ganzes. In der Praxis beteiligen sich oft nur wenige",
       "fmt3": {
         "richtung_vorschlag": "für",
         "review": "unreviewed"
@@ -584,6 +586,21 @@
     {
       "titel": "Meyer (1987): Unterrichtsmethoden",
       "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Redfield & Rousseau 1981 – Metaanalyse zum Niveau von Lehrerfragen",
+      "url": "https://doi.org/10.3102/00346543051002237",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Tobin 1987 – Übersicht zur Wartezeit nach Fragen",
+      "url": "https://doi.org/10.3102/00346543057001069",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Methodenpool Universität zu Köln – Fragend-entwickelnde Methode",
+      "url": "https://www.uni-koeln.de/hf/konstrukt/didaktik/fragend/darstellung.html",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {
