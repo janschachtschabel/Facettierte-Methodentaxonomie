@@ -149,10 +149,10 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Die Wandzeitung macht Themen und Arbeitsschritte sichtbar und hält sie fest. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Methodenkartei Universität Oldenburg",
+      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht"
     }
   ],
   "quellen": [
@@ -161,6 +161,11 @@
       "url": "https://de.wikipedia.org/wiki/Wandzeitung",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Methodenkartei Universität Oldenburg – Wandzeitung",
+      "url": "https://www.methodenkartei.uni-oldenburg.de/methode/wandzeitung/",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

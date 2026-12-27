@@ -150,9 +150,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etabliertes Instrument der Selbstregulations- und Erwachsenenbildung; eng verwandt mit Zielsetzungsforschung",
-      "quelle": "Knowles 1986; Locke & Latham 2002",
-      "geltung": "Sekundarstufe, Berufsbildung, Erwachsenenbildung"
+      "evidenzBezug": "methode",
+      "befund": "Pflegestudierende mit Lernvertrag schätzten ihr selbstgesteuertes Lernen höher ein als Studierende mit üblicher Anleitung. Bei der Zufriedenheit gab es keinen gesicherten Unterschied.",
+      "quelle": "Sajadi et al. 2017",
+      "geltung": "59 Pflegestudierende, Iran, klinische Praxis",
+      "umstritten": "Kleine Studie mit Selbstauskunft; Lernleistung wurde nicht gemessen"
     }
   ],
   "quellen": [
@@ -164,6 +166,11 @@
     },
     {
       "titel": "Knowles (1986): Using Learning Contracts",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sajadi et al. 2017 – Lernvertrag in der Pflegeausbildung",
+      "url": "https://doi.org/10.14196/mjiri.31.72",
       "quelltyp": "fachliteratur"
     }
   ],

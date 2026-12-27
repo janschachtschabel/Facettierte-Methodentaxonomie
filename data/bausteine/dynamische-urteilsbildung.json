@@ -159,10 +159,10 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Das Verfahren hat Lex Bos entwickelt, um Urteilsbildung in Gruppen zu begleiten und nachvollziehbar zu machen. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Bächtold & Supersaxo (Hrsg.), Dynamische Urteilsbildung",
+      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht"
     }
   ],
   "quellen": [
@@ -171,6 +171,11 @@
       "url": "https://de.wikipedia.org/wiki/Dynamische_Urteilsbildung",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Bächtold & Supersaxo (Hrsg.) – Dynamische Urteilsbildung (Haupt Verlag)",
+      "url": "https://www.haupt.ch/buecher/soziales-wirtschaft/dynamische-urteilsbildung.html",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

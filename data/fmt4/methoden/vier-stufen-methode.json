@@ -704,13 +704,14 @@
   },
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung",
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Das verwandte Vier-Schritt-Vorgehen nach Peyton verbessert praktische Fertigkeiten gegenüber üblicher Unterweisung (SMD = 0,45; 14 Studien). Gegenüber anderen schrittweisen Verfahren zeigt sich meist kein Unterschied.",
+      "quelle": "Giacomino, Caliesch & Sattelmayer 2020; Breckwoldt et al. 2023",
+      "geltung": "Praktische Fertigkeiten in Gesundheitsberufen und Erster Hilfe",
+      "umstritten": "Peytons Schritte sind mit der Vier-Stufen-Methode der Ausbildung nicht deckungsgleich; ein Vorteil beim Behalten ist nicht gesichert",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -721,6 +722,21 @@
       "url": "https://de.wikipedia.org/wiki/Vier-Stufen-Methode",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Giacomino, Caliesch & Sattelmayer 2020 – Metaanalyse zum Vier-Schritt-Vorgehen nach Peyton",
+      "url": "https://doi.org/10.7717/peerj.10129",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Breckwoldt et al. 2023 – Übersicht zu schrittweiser Unterweisung in der Wiederbelebung",
+      "url": "https://doi.org/10.1016/j.resplu.2023.100457",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Ausbildungsmethoden (IHK Ulm) – die vier Stufen der Unterweisung",
+      "url": "https://www.nova-nexus.de/wp-content/uploads/2021/07/Ausbildungsmethoden-IHK-Ulm.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

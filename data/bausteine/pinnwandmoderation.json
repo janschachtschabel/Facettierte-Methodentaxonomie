@@ -154,10 +154,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "evidenzBezug": "prinzip",
+      "befund": "Beim mündlichen Brainstorming entstehen weniger und schwächere Ideen, als wenn dieselben Personen allein sammeln. Schriftliche Beiträge verringern den Verlust.",
+      "quelle": "Mullen, Johnson & Salas 1991",
+      "geltung": "Ideensammlung in Gruppen, meist Laborversuche",
+      "umstritten": "Stützt das Schreiben auf Karten; die Kartenabfrage selbst wurde nicht untersucht"
     }
   ],
   "quellen": [
@@ -166,6 +167,16 @@
       "url": "https://de.wikipedia.org/wiki/Pinnwandmoderation",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Mullen, Johnson & Salas 1991 – Metaanalyse zum Brainstorming in Gruppen",
+      "url": "https://doi.org/10.1207/s15324834basp1201_1",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Methodenpool Universität zu Köln – Moderation und Kartenabfrage",
+      "url": "http://methodenpool.uni-koeln.de/moderation/moderation_darstellung.html",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

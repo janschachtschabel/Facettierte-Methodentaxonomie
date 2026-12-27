@@ -655,12 +655,12 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Die Gruppe sammelt fördernde und hemmende Kräfte für ein Ziel. Die Methode geht auf Kurt Lewin zurück. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Bildungsserver Rheinland-Pfalz",
       "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung",
       "fmt3": {
-        "richtung_vorschlag": "für",
+        "richtung_vorschlag": "unklar",
         "review": "unreviewed"
       }
     }
@@ -671,6 +671,11 @@
       "url": "https://de.wikipedia.org/wiki/Kraftfeldanalyse",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Bildungsserver Rheinland-Pfalz – Kraftfeldanalyse",
+      "url": "https://zv.bildung-rp.de/fileadmin/user_upload/zv.bildung-rp.de/Handlungsfelder/Evaluationsmethode_Kraftfeldanalyse.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

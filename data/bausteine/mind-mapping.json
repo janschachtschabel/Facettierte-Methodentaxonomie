@@ -148,9 +148,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Weit verbreitetes Organisationswerkzeug; empirische Vorteile kleiner und uneinheitlicher als bei Concept Mapping",
-      "quelle": "Buzan 1993; Farrand et al. 2002",
-      "geltung": "Schule und Hochschule; Nutzen hängt an aktiver Strukturierung"
+      "evidenzBezug": "methode",
+      "befund": "Zwei Versuche mit Medizinstudierenden: einmal kein Vorteil beim Behalten gegenüber gewöhnlichen Notizen, einmal nach einer Woche etwa 10 % mehr, statistisch nicht gesichert.",
+      "quelle": "D'Antoni et al. 2010; Farrand, Hussain & Hennessy 2002",
+      "geltung": "131 Studierende in den USA, 50 in Großbritannien",
+      "umstritten": "Nur kurze Einführung in die Technik; in London war die Motivation mit Mind Maps geringer. Deutliche Vorteile sind für Concept Maps belegt (Nesbit & Adesope 2006)"
     }
   ],
   "quellen": [
@@ -164,6 +166,21 @@
       "titel": "Scholz 2020 – Methoden-Kiste (bpb, 9. Auflage)",
       "url": "https://www.bpb.de/system/files/dokument_pdf/methoden-kiste_aufl9_online.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "D'Antoni et al. 2010 – Mind Maps und Notizen im Vergleich",
+      "url": "https://doi.org/10.1186/1472-6920-10-61",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Methodenkartei Universität Oldenburg – Mindmap",
+      "url": "https://www.methodenkartei.uni-oldenburg.de/methode/mindmap/",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Farrand, Hussain & Hennessy 2002 – Mind Maps als Lerntechnik",
+      "url": "https://doi.org/10.1046/j.1365-2923.2002.01205.x",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

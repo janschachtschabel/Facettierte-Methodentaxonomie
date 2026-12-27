@@ -152,10 +152,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "evidenzBezug": "methode",
+      "befund": "Mit Wettbewerb waren Interesse und Zufriedenheit höher als in derselben Gruppenaufgabe ohne Wettbewerb. Die Leistung im Nachtest war ohne Wettbewerb höher.",
+      "quelle": "Sennebogen, Wetsch & Neuhaus 2010",
+      "geltung": "199 Lernende in Klasse 5, Realschule, Biologie",
+      "umstritten": "Die Gruppen unterschieden sich schon im Vortest; der Vergleich der Leistung ist deshalb eingeschränkt"
     }
   ],
   "quellen": [
@@ -164,6 +165,11 @@
       "url": "https://de.wikipedia.org/wiki/Egg-Race",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Sennebogen, Wetsch & Neuhaus 2010 – Kooperatives Lernen und Wettbewerb im Biologieunterricht",
+      "url": "https://www.bcp.fu-berlin.de/biologie/arbeitsgruppen/didaktik/forschung/Erkenntnisweg/2010/Sennebogen_2010_2-6.pdf",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

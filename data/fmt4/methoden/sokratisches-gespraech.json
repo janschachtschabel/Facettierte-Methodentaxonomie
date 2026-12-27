@@ -586,9 +586,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Philosophisch-didaktische Tradition (Nelson/Heckmann); qualitative Fallstudien zur Diskursqualität",
-      "quelle": "Horster 1994",
-      "geltung": "Ethik, Philosophie, Sek II und Erwachsenenbildung, DACH",
+      "evidenzBezug": "methode",
+      "befund": "In einer Untersuchung in Klasse 2 hielten Kinder mit sokratischen Gesprächsrunden ihr Niveau im kritischen Denken, während die Vergleichsgruppe nachließ.",
+      "quelle": "Reid 2010; Horster 1994",
+      "geltung": "Sprachunterricht der Grundschule, USA; Tradition in Ethik und Philosophie",
+      "umstritten": "Unveröffentlichte Dissertation; ein Zuwachs wurde nicht gemessen",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -604,6 +606,11 @@
     },
     {
       "titel": "Nelson (1922); Horster (1994)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Reid 2010 – Dissertation zu sokratischen Gesprächsrunden in der Grundschule",
+      "url": "https://eric.ed.gov/?id=ED523475",
       "quelltyp": "fachliteratur"
     }
   ],

@@ -570,12 +570,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung",
+      "evidenzBezug": "methode",
+      "befund": "Clustering brachte beim Schreiben in der Fremdsprache mehr Ideen als freies Losschreiben. Die Qualität der fertigen Texte unterschied sich nicht bedeutsam.",
+      "quelle": "Choi 2012",
+      "geltung": "Studierende, Südkorea, englische Argumentationstexte",
+      "umstritten": "Verglichen wurde nur mit freiem Losschreiben",
       "fmt3": {
-        "richtung_vorschlag": "für",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -586,6 +587,16 @@
       "url": "https://de.wikipedia.org/wiki/Cluster_(Kreatives_Schreiben)",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Choi 2012 – Clustering und freies Losschreiben vor dem Text",
+      "url": "https://doi.org/10.15738/kjell.12.3.201210.567",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Universität Jena, Schreibwerkstatt – Clustering (nach Gabriele L. Rico)",
+      "url": "https://www.schreibenlernen.uni-jena.de/lsslmedia/1551/clustering.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

@@ -538,9 +538,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Verbreitete Praxis- und Aktivierungsmethode im deutschsprachigen Raum; keine kontrollierte Meta-Analyse",
-      "quelle": "Birkenbihl 2001; Mattes 2011",
+      "evidenzBezug": "prinzip",
+      "befund": "Zur ABC-Liste selbst wurde keine Studie gefunden. Wer damit gelernten Stoff aus dem Gedächtnis abruft, nutzt einen gut belegten Effekt: Abrufen stärkt das Behalten (g = 0,50).",
+      "quelle": "Yang et al. 2021",
       "geltung": "Alle Bildungsstufen, DACH",
+      "umstritten": "Gilt nur für die Wiederholung, nicht für das Sammeln von Einfällen zu einem neuen Thema",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -553,6 +555,16 @@
       "url": "https://de.wikipedia.org/wiki/ABC-Liste",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Yang et al. 2021 – Metaanalyse zu Abrufaufgaben im Unterricht",
+      "url": "https://doi.org/10.1037/bul0000309",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Universität Osnabrück, Lehrportal – ABC-Liste (nach Vera F. Birkenbihl)",
+      "url": "https://lehrportal.uni-osnabrueck.de/aktive-auseinandersetzung-mit-inhalten/",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

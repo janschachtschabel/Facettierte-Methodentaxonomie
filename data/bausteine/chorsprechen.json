@@ -145,10 +145,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung"
+      "evidenzBezug": "methode",
+      "befund": "Gemeinsames Antworten im Chor hing gegenüber dem Einzelaufruf mit mehr Beteiligung, mehr Aufmerksamkeit und mehr richtigen Antworten zusammen (sechs Studien).",
+      "quelle": "Haydon, Marsicano & Scott 2013; MacSuga-Gage & Simonsen 2015",
+      "geltung": "Lernende mit Behinderungen, Vorschule bis Klasse 12",
+      "umstritten": "Die Übersicht nennt ihr Ergebnis wegen der wenigen Studien vorläufig. Untersucht wurden Antworten im Chor, nicht das Nachsprechen in der Fremdsprache"
     }
   ],
   "quellen": [
@@ -157,6 +158,16 @@
       "url": "https://de.wikipedia.org/wiki/Aussprache",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Haydon, Marsicano & Scott 2013 – Übersicht zum Antworten im Chor",
+      "url": "https://doi.org/10.1080/1045988x.2012.682184",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "MacSuga-Gage & Simonsen 2015 – Übersicht zu Antwortgelegenheiten",
+      "url": "https://doi.org/10.1353/etc.2015.0009",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -155,10 +155,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Entwickelt in der psychologischen Wissensdiagnostik (Scheele & Groeben); stützt aktive Relationsbildung",
-      "quelle": "Scheele & Groeben 1988; Wahl 2013",
-      "geltung": "Schule und Hochschule, DACH"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Begriffe in Netzen zu ordnen geht mit besserem Behalten einher (55 Studien); die Effekte reichen je nach Einsatz und Vergleich von klein bis groß.",
+      "quelle": "Nesbit & Adesope 2006",
+      "geltung": "Ab Klasse 4 bis Hochschule, vor allem Naturwissenschaften",
+      "umstritten": "Untersucht wurden Concept Maps, nicht das Legen vorgegebener Karten. Das Verfahren stammt aus der Wissensdiagnostik (Scheele & Groeben 1988)"
     }
   ],
   "quellen": [
@@ -167,6 +169,16 @@
       "url": "https://de.wikipedia.org/wiki/Strukturlegetechnik",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Nesbit & Adesope 2006 – Metaanalyse zu Concept Maps",
+      "url": "https://doi.org/10.3102/00346543076003413",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Universität Bern, Methodenkompass – Strukturlegetechnik",
+      "url": "https://teachinghub.unibe.ch/methodenkompass/strukturlegetechnik/index_ger.html",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

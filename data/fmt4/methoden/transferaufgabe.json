@@ -674,10 +674,10 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Die Fachliteratur trennt nahen Transfer (bekannte Situation) und weiten Transfer (neue Situation). Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Reinfried 2016",
       "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -690,6 +690,11 @@
       "url": "https://de.wikipedia.org/wiki/Lerntransfer",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Reinfried 2016 – Lernaufgaben (Geografiedidaktik)",
+      "url": "https://www.geoeduc.ch/files_publi/Reinfried_2016_Lernaufgaben.pdf",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

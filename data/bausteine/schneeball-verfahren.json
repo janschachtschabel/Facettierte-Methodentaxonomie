@@ -147,10 +147,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "evidenzBezug": "methode",
+      "befund": "In einer Anatomie-Lehrveranstaltung lag das Abschlusswissen nach drei Schneeball-Sitzungen etwas höher als nach Vorlesungen (d = 0,27).",
+      "quelle": "Salehi et al. 2026",
+      "geltung": "333 Medizinstudierende, Iran",
+      "umstritten": "Keine Zufallszuteilung: Die Gruppen waren bestehende Kurse. Studien aus der Schule wurden nicht gefunden"
     }
   ],
   "quellen": [
@@ -159,6 +160,16 @@
       "url": "https://de.wikipedia.org/wiki/Schneeball-Verfahren",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Salehi et al. 2026 – Schneeball-Verfahren und Vorlesung im Vergleich",
+      "url": "https://doi.org/10.1177/23821205261483954",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Politische Bildung Bayern – Schneeballverfahren",
+      "url": "https://www.politischebildung.schule.bayern.de/fileadmin/user_upload/Demokratielernen/Methoden/Schneeballverfahren.pdf",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

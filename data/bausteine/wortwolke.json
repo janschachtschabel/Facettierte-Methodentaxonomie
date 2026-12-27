@@ -136,9 +136,10 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Digitales Aktivierungs- und Rückkanalformat; einzeln nicht als Lernmethode meta-analysiert",
-      "quelle": "Praxisliteratur digitale Lehre",
-      "geltung": "Sekundarstufe, Hochschule, Erwachsenenbildung"
+      "evidenzBezug": "methode",
+      "befund": "Ein Erfahrungsbericht aus der Medizin beschreibt die Wortwolke als schnelle, anonyme Lernstandsabfrage. Eine Wirkung auf das Lernen wurde nicht gemessen.",
+      "quelle": "Keba et al. 2024",
+      "geltung": "Physiologie im Medizinstudium, Indien"
     }
   ],
   "quellen": [
@@ -147,6 +148,11 @@
       "url": "https://de.wikipedia.org/wiki/Schlagwortwolke",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Keba et al. 2024 – Wortwolke als Lernstandsabfrage",
+      "url": "https://doi.org/10.1152/advan.00142.2023",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

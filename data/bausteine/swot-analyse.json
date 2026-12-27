@@ -168,8 +168,9 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Strukturierte 2×2-Analysematrizen fördern mehrperspektivisches Abwägen in Fall- und Urteilsaufgaben",
-      "quelle": "Wirtschafts- und Politikdidaktik",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Lernende prüfen Stärken, Schwächen, Chancen und Risiken einer Idee. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Adams (ACTE)",
       "geltung": "Sekundarstufe, Berufsbildung und Hochschule"
     }
   ],
@@ -179,6 +180,11 @@
       "url": "https://de.wikipedia.org/wiki/SWOT-Analyse",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Association for Career & Technical Education (ACTE) – SWOT im Unterricht",
+      "url": "https://www.acteonline.org/teaching-strategy-swot/",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

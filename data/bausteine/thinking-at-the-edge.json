@@ -149,10 +149,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "evidenzBezug": "methode",
+      "befund": "Masterstudierende berichteten nach einem angepassten Kurs mehr Selbstwahrnehmung und hielten das Vorgehen für ihre Praxis für nützlich.",
+      "quelle": "Walter & Hazan-Liran 2025; Gendlin 2004",
+      "geltung": "20 Studierende der Sozialen Arbeit, Israel",
+      "umstritten": "Auswertung von Tagebüchern ohne Vergleichsgruppe; fachliches Lernen wurde nicht gemessen"
     }
   ],
   "quellen": [
@@ -161,6 +162,16 @@
       "url": "https://de.wikipedia.org/wiki/Thinking_at_the_Edge",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Walter & Hazan-Liran 2025 – Thinking at the Edge im Studium",
+      "url": "https://doi.org/10.3390/bs15030323",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Gendlin 2004 – Introduction to 'Thinking at the Edge'",
+      "url": "https://focusing.org/gendlin/docs/gol_2160.html",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

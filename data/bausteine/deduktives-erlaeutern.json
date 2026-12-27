@@ -139,10 +139,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "evidenzBezug": "methode",
+      "befund": "Im Grammatikunterricht war jede untersuchte Form der Vermittlung besser als keine. Ein Vorsprung der deduktiven Form wurde nicht berichtet.",
+      "quelle": "Tammenga-Helmantel, Arends & Canrinus 2014",
+      "geltung": "981 Lernende der unteren Sekundarstufe, Niederlande, Fremdsprachengrammatik",
+      "umstritten": "Gilt für Grammatik in Fremdsprachen; auf andere Fächer nicht ohne Weiteres übertragbar"
     }
   ],
   "quellen": [
@@ -151,6 +152,11 @@
       "url": "https://de.wikipedia.org/wiki/Deduktiv",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Tammenga-Helmantel, Arends & Canrinus 2014 – Formen des Grammatikunterrichts im Vergleich",
+      "url": "https://doi.org/10.1016/j.system.2014.06.003",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {
