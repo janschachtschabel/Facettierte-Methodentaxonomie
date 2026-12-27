@@ -30,6 +30,10 @@ class Pruefung(unittest.TestCase):
         text = 'Sie sehen „Das Klima – ein Film“. ' + 'Sie lesen weiter. ' * 16
         self.assertEqual(z.maengel(text, phase(material=['Das Klima - ein Film'], eingabe='Material: Das Klima - ein Film (Video)')), [])
 
+    def test_frage_ist_kein_zitat(self):
+        text = 'Sie sehen „Das Klima“ und fragen: „Woran erkennt ihr das?“ ' + 'Sie lesen weiter. ' * 16
+        self.assertEqual(z.maengel(text, phase()), [])
+
     def test_langer_titel_darf_gekuerzt_sein(self):
         text = 'Sie sehen das Video „Das Klima der Erde“. ' + 'Sie lesen weiter. ' * 16
         self.assertEqual(z.maengel(text, phase(material=['Das Klima der Erde - einfach erklärt | Kanal'], eingabe=EINGABE.replace('Das Klima', 'Das Klima der Erde - einfach erklärt | Kanal'))), [])

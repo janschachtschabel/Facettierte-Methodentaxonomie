@@ -110,7 +110,7 @@ def maengel(text, p):
     if not 45 <= n <= 100:
         aus.append(f'laenge {n}')
     aus += [f'zahl {z}' for z in dict.fromkeys(re.findall(r'\d+(?:[.,]\d+)*', ohne_links)) if not re.search(rf'(?<!\d){re.escape(z)}(?!\d)', p['eingabe'])]
-    aus += [f'zitat {z}' for z in re.findall(r'„([^“”"]+)[“”"]', text) if woerter(z) not in woerter(p['eingabe'])]
+    aus += [f'zitat {z}' for z in re.findall(r'„([^“”"]+)[“”"]', text) if not z.endswith('?') and woerter(z) not in woerter(p['eingabe'])]
     aus += [f'link {u}' for u in re.findall(r'https?://[^\s)]+?(?=[.,)]*(?:\s|$))', text) if u not in p['eingabe']]
     if p.get('bereich') == 'Elementarbereich':
         aus += [f'kita {w}' for w in ('Lehrkraft', 'Lernenden') if w in text]
