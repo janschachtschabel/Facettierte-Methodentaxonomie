@@ -117,3 +117,11 @@ Etwa 90 % der Anfragen sagen nichts über Unterschiede in der Gruppe. Damit Geis
 „ganze-klasse“ einmal (4 Texte). 26 % der gelesenen Merkmale waren nicht vorgegeben. In den zehn angesehenen Beispielen folgen sie meist aus dem Text, etwa „wählt selbst, ob er die Anleitung in
 einfachem Deutsch nimmt“ und Zuweisung durch die Lernenden. Die Texte sagen das Vorgegebene aber sehr deutlich, meist in einem eigenen Satz. Echte Anfragen sind knapper. Ab Text 101 und in
 ganz `BE` ist deshalb etwa die Hälfte kurz (Feld `form`).
+
+**Erste Lesung aller Texte (27.12.2026, `GD-E-1`, `HD-1`, `BE-1`, `HBE-1`) und berichtigter Auftrag.** Die Vorgaben fand die Lesung zu 98 % (BD ab Text 101, kurz und normal). An zwei Stellen war
+der Auftrag zu großzügig. „Gemeinsames Ziel“ stand bei 1.706 von 3.227 echten Stunden, fast immer nur gefolgert. Und in der Gegenprobe „ganze-klasse“ nannte die Lesung in 35 von 96
+Texten einen Unterschied, obwohl die Aussage für alle galt (ohne Leistung, Interesse und Alter, dort ist die Aussage über die Klasse selbst ein Unterschied). GeistBERT hätte beides gelernt.
+`D1` grenzt jetzt fünf Merkmale schärfer ab, und alle D1-Texte werden neu gelesen (`GD-E`, `GD-A`, `HD`, `BD`, `BE`, `HBE`). Festgelegt vor der zweiten Lesung: Der Auftrag gilt, wenn bei „ganze-klasse“ höchstens
+20 % dieser Texte einen Unterschied bekommen, „gemeinsam“ bei höchstens 10 % der echten Stunden steht und weiter mindestens 90 % der Vorgaben gefunden werden.
+
+`GD-A` umfasst 2.607 statt 4.000 Abläufe: Nur 652 von 27.826 enthalten eines der Wörter.

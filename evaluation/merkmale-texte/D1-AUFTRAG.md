@@ -12,6 +12,7 @@ Wann ein Merkmal gesetzt wird:
 Höchstens ein Wert je Merkmal, außer wo „mehrere möglich“ steht.
 
 - `unterschied` (Worin unterscheiden sich die Lernenden laut Text?, mehrere möglich)
+  Abgrenzung: Nur was einen Teil der Lernenden betrifft oder sie verschieden macht. Gilt es für die ganze Klasse („die Klasse liest noch unsicher“, „alle brauchen enge Führung“), ist es kein Unterschied. Auch nicht, wenn es Thema der Stunde ist.
   - grundlagen: einigen fehlen Grundlagen
   - leistung: verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung
   - unterforderung: einige sind weit voraus oder langweilen sich
@@ -30,10 +31,12 @@ Höchstens ein Wert je Merkmal, außer wo „mehrere möglich“ steht.
   - zurueckhaltung: einige trauen sich nicht, vor anderen zu sprechen
   - alter: verschiedene Altersstufen
 - `zielstruktur` (Sollen alle dasselbe Lernziel erreichen?)
+  Abgrenzung: „gemeinsam“ nur, wenn der Text ausdrücklich sagt, dass alle dasselbe erreichen sollen. Ein gewöhnliches Stundenziel genügt nicht, dann weglassen.
   - gemeinsam: alle erreichen dasselbe Ziel
   - mindestziel: gemeinsamer Kern, einige gehen weiter
   - zieldifferent: einzelne haben eigene Ziele, im Text nur bei ausdrücklicher Nennung
 - `differenzierungsart` (Was bekommen oder tun Lernende verschieden?, mehrere möglich)
+  Abgrenzung: „nichts“ nur, wenn der Text ausdrücklich sagt, dass alle dasselbe bekommen oder dass nicht differenziert wird. Verschiedene Themen je Gruppe in arbeitsteiliger Gruppenarbeit sind „thema“.
   - nichts: alle tun dasselbe
   - niveaus: Aufgaben auf mehreren Schwierigkeitsstufen
   - hilfen: verschieden viele oder starke Hilfen
@@ -48,6 +51,7 @@ Höchstens ein Wert je Merkmal, außer wo „mehrere möglich“ steht.
   - rueckmeldung: verschieden viel Rückmeldung
   - umgebung: verschiedener Arbeitsplatz, etwa ruhige Ecke
 - `zuweisung` (Wer entscheidet, wer was bekommt?)
+  Abgrenzung: „entfaellt“ nur, wenn der Text ausdrücklich sagt, dass nichts Verschiedenes verteilt wird. Sagt er nichts darüber, weglassen.
   - lehrkraft: die Lehrkraft teilt zu
   - lernende: die Lernenden wählen
   - beide: gemeinsam
@@ -58,6 +62,7 @@ Höchstens ein Wert je Merkmal, außer wo „mehrere möglich“ steht.
   - selbsteinschaetzung: durch Einschätzung der Lernenden
   - unbekannt: im Text ausdrücklich unbekannt, beim Element: es liefert keine
 - `heterogenitaet` (Wie verschieden ist die Lerngruppe?)
+  Abgrenzung: „aehnlich“ nur, wenn der Text ausdrücklich sagt, dass alle etwa gleich weit sind. „Kennen schon …“ über die ganze Klasse genügt nicht.
   - aehnlich: ähnlicher Stand
   - verschieden: deutlich verschiedener Stand oder verschiedenes Alter
 

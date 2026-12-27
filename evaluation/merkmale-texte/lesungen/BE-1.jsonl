@@ -1,0 +1,200 @@
+{"fall": "BE-0001", "m": {"unterschied": [["konzentration", "lesen"], 2]}}
+{"fall": "BE-0002", "m": {}}
+{"fall": "BE-0003", "m": {"unterschied": [["leistung", "alter"], 2], "heterogenitaet": ["verschieden", 2], "zielstruktur": ["zieldifferent", 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0004", "m": {}}
+{"fall": "BE-0005", "m": {"unterschied": [["selbststaendigkeit"], 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0006", "m": {"unterschied": [["motivation"], 2], "differenzierungsart": [["sprache"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0007", "m": {"unterschied": [["tempo-schnell", "interesse"], 2], "differenzierungsart": [["umfang"], 2], "zuweisung": ["lernende", 1]}}
+{"fall": "BE-0008", "m": {"differenzierungsart": [["zugang"], 2], "lernstandskenntnis": [["unbekannt"], 2]}}
+{"fall": "BE-0009", "m": {"unterschied": [["grundlagen", "anschauung"], 2], "heterogenitaet": ["verschieden", 2], "differenzierungsart": [["zugang"], 1], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0010", "m": {"unterschied": [["deutsch-gering"], 2], "differenzierungsart": [["gruppen"], 1], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0011", "m": {"unterschied": [["leistung", "alter", "zurueckhaltung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0012", "m": {"unterschied": [["ausdruck"], 2]}}
+{"fall": "BE-0013", "m": {"unterschied": [["leistung", "tempo-langsam"], 2], "heterogenitaet": ["verschieden", 2], "differenzierungsart": [["produkt"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0014", "m": {"unterschied": [["leistung"], 2], "heterogenitaet": ["verschieden", 2], "zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["hilfen"], 2]}}
+{"fall": "BE-0015", "m": {"heterogenitaet": ["aehnlich", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1], "zielstruktur": ["gemeinsam", 1]}}
+{"fall": "BE-0016", "m": {"heterogenitaet": ["aehnlich", 2], "zielstruktur": ["gemeinsam", 2]}}
+{"fall": "BE-0017", "m": {"unterschied": [["alter", "leistung", "zusammenarbeit"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0018", "m": {"unterschied": [["leistung", "konzentration", "lesen"], 2], "zielstruktur": ["gemeinsam", 1], "zuweisung": ["lehrkraft", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0019", "m": {"unterschied": [["unterforderung"], 2], "zuweisung": ["beide", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0020", "m": {"unterschied": [["fachsprache"], 2], "differenzierungsart": [["niveaus"], 2], "lernstandskenntnis": [["test", "beobachtung"], 2]}}
+{"fall": "BE-0021", "m": {"heterogenitaet": ["aehnlich", 2], "differenzierungsart": [["nichts"], 2], "zielstruktur": ["gemeinsam", 1], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0022", "m": {"unterschied": [["selbststaendigkeit"], 2], "differenzierungsart": [["umgebung", "zeit"], 2]}}
+{"fall": "BE-0023", "m": {"differenzierungsart": [["thema", "rueckmeldung"], 2], "zuweisung": ["lehrkraft", 1]}}
+{"fall": "BE-0024", "m": {"unterschied": [["alter", "motivation", "tempo-schnell"], 2], "zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["thema"], 2], "zuweisung": ["lernende", 2], "lernstandskenntnis": [["selbsteinschaetzung", "unbekannt"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0025", "m": {"differenzierungsart": [["produkt"], 2]}}
+{"fall": "BE-0026", "m": {"differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "zielstruktur": ["gemeinsam", 1]}}
+{"fall": "BE-0027", "m": {"unterschied": [["alter"], 2], "zielstruktur": ["mindestziel", 2], "differenzierungsart": [["lernweg", "sprache"], 2], "zuweisung": ["lehrkraft", 1], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0028", "m": {"zuweisung": ["lehrkraft", 2], "zielstruktur": ["zieldifferent", 2]}}
+{"fall": "BE-0029", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["umfang", "produkt"], 2], "zuweisung": ["lernende", 1], "lernstandskenntnis": [["test"], 1]}}
+{"fall": "BE-0030", "m": {}}
+{"fall": "BE-0031", "m": {"unterschied": [["grundlagen", "leistung"], 2], "zielstruktur": ["mindestziel", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0032", "m": {"unterschied": [["deutsch-gering"], 2], "differenzierungsart": [["gruppen", "produkt"], 2], "zuweisung": ["beide", 1]}}
+{"fall": "BE-0033", "m": {"lernstandskenntnis": [["test", "beobachtung"], 2], "differenzierungsart": [["niveaus", "hilfen"], 2], "zuweisung": ["lehrkraft", 1]}}
+{"fall": "BE-0034", "m": {"lernstandskenntnis": [["selbsteinschaetzung"], 2], "differenzierungsart": [["umgebung"], 2], "zielstruktur": ["zieldifferent", 2]}}
+{"fall": "BE-0035", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0036", "m": {"lernstandskenntnis": [["unbekannt"], 2], "unterschied": [["tempo-langsam"], 2], "differenzierungsart": [["zeit", "rueckmeldung"], 2]}}
+{"fall": "BE-0037", "m": {"unterschied": [["zurueckhaltung", "ausdruck"], 2]}}
+{"fall": "BE-0038", "m": {}}
+{"fall": "BE-0039", "m": {"unterschied": [["leistung"], 2], "heterogenitaet": ["verschieden", 2], "zielstruktur": ["gemeinsam", 2]}}
+{"fall": "BE-0040", "m": {"differenzierungsart": [["nichts"], 1], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0041", "m": {"unterschied": [["alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0042", "m": {"zielstruktur": ["mindestziel", 2], "zuweisung": ["beide", 2], "differenzierungsart": [["thema", "lernweg"], 2]}}
+{"fall": "BE-0043", "m": {"unterschied": [["konzentration"], 2], "lernstandskenntnis": [["test"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0044", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2]}}
+{"fall": "BE-0045", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2]}}
+{"fall": "BE-0046", "m": {"unterschied": [["lesen", "unterforderung"], 2], "zielstruktur": ["mindestziel", 1], "differenzierungsart": [["sprache", "umfang"], 2], "lernstandskenntnis": [["beobachtung", "selbsteinschaetzung"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0047", "m": {"unterschied": [["fachsprache", "selbststaendigkeit"], 2], "differenzierungsart": [["zugang", "gruppen", "thema"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0048", "m": {"unterschied": [["motivation", "tempo-schnell"], 2], "differenzierungsart": [["produkt"], 2], "zuweisung": ["lernende", 1], "lernstandskenntnis": [["test"], 2]}}
+{"fall": "BE-0049", "m": {"unterschied": [["alter", "leistung"], 2], "zielstruktur": ["gemeinsam", 1], "differenzierungsart": [["niveaus", "hilfen"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0050", "m": {"unterschied": [["interesse", "anschauung"], 2], "differenzierungsart": [["umgebung", "zeit"], 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0051", "m": {"unterschied": [["grundlagen", "deutsch-gering"], 2], "zielstruktur": ["zieldifferent", 2], "lernstandskenntnis": [["beobachtung", "selbsteinschaetzung"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0052", "m": {"unterschied": [["zurueckhaltung", "ausdruck"], 2], "differenzierungsart": [["thema", "rueckmeldung"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0053", "m": {"unterschied": [["leistung", "tempo-langsam"], 2], "differenzierungsart": [["zugang", "sprache"], 2], "zuweisung": ["lehrkraft", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0054", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0055", "m": {"unterschied": [["leistung"], 2], "zielstruktur": ["mindestziel", 1], "differenzierungsart": [["umfang"], 2], "zuweisung": ["beide", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0056", "m": {"unterschied": [["alter", "zusammenarbeit"], 2], "differenzierungsart": [["zugang"], 2], "lernstandskenntnis": [["unbekannt"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0057", "m": {"differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0058", "m": {}}
+{"fall": "BE-0059", "m": {"unterschied": [["lesen", "unterforderung"], 2], "zielstruktur": ["gemeinsam", 1], "differenzierungsart": [["gruppen", "produkt"], 2], "zuweisung": ["beide", 1], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0060", "m": {"unterschied": [["alter", "leistung", "fachsprache"], 2], "zielstruktur": ["mindestziel", 1], "differenzierungsart": [["umfang"], 1], "lernstandskenntnis": [["test"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0061", "m": {"unterschied": [["selbststaendigkeit"], 2], "differenzierungsart": [["hilfen"], 1], "zuweisung": ["lernende", 2], "lernstandskenntnis": [["beobachtung", "selbsteinschaetzung"], 2]}}
+{"fall": "BE-0062", "m": {"unterschied": [["alter", "leistung", "motivation", "tempo-schnell"], 2], "lernstandskenntnis": [["unbekannt"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0063", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2]}}
+{"fall": "BE-0064", "m": {"unterschied": [["interesse"], 2]}}
+{"fall": "BE-0065", "m": {"unterschied": [["leistung", "anschauung"], 2], "lernstandskenntnis": [["test", "beobachtung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0066", "m": {"unterschied": [["grundlagen", "deutsch-gering"], 2], "zielstruktur": ["gemeinsam", 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0067", "m": {"unterschied": [["zurueckhaltung", "ausdruck"], 2], "zielstruktur": ["mindestziel", 2], "differenzierungsart": [["hilfen"], 2], "zuweisung": ["lehrkraft", 1]}}
+{"fall": "BE-0068", "m": {"unterschied": [["tempo-langsam"], 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0069", "m": {"unterschied": [["leistung"], 2], "lernstandskenntnis": [["test"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0070", "m": {"unterschied": [["zusammenarbeit"], 2]}}
+{"fall": "BE-0071", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0072", "m": {"unterschied": [["alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0073", "m": {"unterschied": [["leistung", "konzentration", "lesen"], 2], "differenzierungsart": [["niveaus", "umgebung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0074", "m": {"unterschied": [["unterforderung", "fachsprache"], 2], "differenzierungsart": [["zeit", "rueckmeldung"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0075", "m": {"differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0076", "m": {"unterschied": [["selbststaendigkeit"], 2], "differenzierungsart": [["hilfen"], 1], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0077", "m": {"unterschied": [["motivation"], 2], "zielstruktur": ["gemeinsam", 1], "differenzierungsart": [["thema", "lernweg"], 2], "lernstandskenntnis": [["beobachtung"], 2]}}
+{"fall": "BE-0078", "m": {"zielstruktur": ["zieldifferent", 2], "differenzierungsart": [["sprache"], 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0079", "m": {"differenzierungsart": [["umfang", "zugang"], 2], "zuweisung": ["lernende", 1]}}
+{"fall": "BE-0080", "m": {}}
+{"fall": "BE-0081", "m": {"differenzierungsart": [["gruppen", "produkt"], 2], "lernstandskenntnis": [["unbekannt"], 2]}}
+{"fall": "BE-0082", "m": {"unterschied": [["interesse", "anschauung"], 2], "zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["zugang"], 1], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0083", "m": {"unterschied": [["grundlagen"], 2], "differenzierungsart": [["hilfen"], 1], "zuweisung": ["lernende", 2], "lernstandskenntnis": [["test", "beobachtung"], 2]}}
+{"fall": "BE-0084", "m": {"unterschied": [["deutsch-gering", "zurueckhaltung"], 2], "differenzierungsart": [["niveaus", "hilfen"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0085", "m": {"zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0086", "m": {"unterschied": [["ausdruck", "tempo-langsam"], 2], "differenzierungsart": [["zeit", "umgebung"], 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0087", "m": {"zielstruktur": ["mindestziel", 2], "differenzierungsart": [["thema", "rueckmeldung"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0088", "m": {"zielstruktur": ["zieldifferent", 2], "zuweisung": ["lehrkraft", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0089", "m": {"zielstruktur": ["gemeinsam", 2], "heterogenitaet": ["aehnlich", 1]}}
+{"fall": "BE-0090", "m": {"unterschied": [["leistung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0091", "m": {"unterschied": [["zusammenarbeit"], 2]}}
+{"fall": "BE-0092", "m": {"unterschied": [["alter", "konzentration"], 2], "zielstruktur": ["gemeinsam", 1], "differenzierungsart": [["lernweg"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0093", "m": {"zielstruktur": ["gemeinsam", 1], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0094", "m": {"zielstruktur": ["mindestziel", 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0095", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0096", "m": {"unterschied": [["lesen", "unterforderung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0097", "m": {"unterschied": [["fachsprache", "selbststaendigkeit"], 2], "differenzierungsart": [["sprache", "umfang"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0098", "m": {}}
+{"fall": "BE-0099", "m": {"zielstruktur": ["zieldifferent", 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0100", "m": {"unterschied": [["tempo-schnell"], 2], "differenzierungsart": [["umfang"], 1], "zuweisung": ["lernende", 2], "lernstandskenntnis": [["unbekannt"], 2]}}
+{"fall": "BE-0101", "m": {"unterschied": [["interesse"], 2]}}
+{"fall": "BE-0102", "m": {"unterschied": [["anschauung"], 2], "differenzierungsart": [["zugang", "gruppen"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0103", "m": {"unterschied": [["grundlagen"], 2], "differenzierungsart": [["produkt"], 2]}}
+{"fall": "BE-0104", "m": {"unterschied": [["deutsch-gering"], 2]}}
+{"fall": "BE-0105", "m": {"zielstruktur": ["gemeinsam", 2], "lernstandskenntnis": [["test"], 2]}}
+{"fall": "BE-0106", "m": {"unterschied": [["leistung"], 2], "heterogenitaet": ["verschieden", 2], "lernstandskenntnis": [["beobachtung", "selbsteinschaetzung"], 2], "zielstruktur": ["mindestziel", 2], "differenzierungsart": [["umfang"], 2]}}
+{"fall": "BE-0107", "m": {"unterschied": [["alter", "leistung", "zurueckhaltung", "ausdruck"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0108", "m": {"unterschied": [["tempo-langsam"], 2], "differenzierungsart": [["hilfen"], 2], "zielstruktur": ["zieldifferent", 2]}}
+{"fall": "BE-0109", "m": {}}
+{"fall": "BE-0110", "m": {"unterschied": [["alter", "zusammenarbeit"], 2], "heterogenitaet": ["verschieden", 1], "differenzierungsart": [["niveaus"], 2], "zielstruktur": ["gemeinsam", 2]}}
+{"fall": "BE-0111", "m": {"unterschied": [["konzentration", "alter"], 2], "heterogenitaet": ["verschieden", 1], "differenzierungsart": [["nichts"], 1], "zuweisung": ["entfaellt", 1], "zielstruktur": ["gemeinsam", 1]}}
+{"fall": "BE-0112", "m": {"unterschied": [["leistung", "lesen", "unterforderung"], 2], "heterogenitaet": ["verschieden", 2], "zielstruktur": ["mindestziel", 2], "differenzierungsart": [["umfang"], 2]}}
+{"fall": "BE-0113", "m": {"unterschied": [["fachsprache", "alter"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0114", "m": {"unterschied": [["alter", "leistung", "selbststaendigkeit"], 2], "heterogenitaet": ["verschieden", 2], "lernstandskenntnis": [["unbekannt"], 2]}}
+{"fall": "BE-0115", "m": {"unterschied": [["motivation"], 2]}}
+{"fall": "BE-0116", "m": {"zielstruktur": ["zieldifferent", 2], "unterschied": [["tempo-schnell"], 2], "differenzierungsart": [["umgebung"], 2]}}
+{"fall": "BE-0117", "m": {"differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "zielstruktur": ["gemeinsam", 1], "lernstandskenntnis": [["test"], 1]}}
+{"fall": "BE-0118", "m": {"unterschied": [["interesse", "anschauung"], 2], "differenzierungsart": [["zugang"], 1], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0119", "m": {"zielstruktur": ["gemeinsam", 2], "unterschied": [["grundlagen", "deutsch-gering"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0120", "m": {"unterschied": [["tempo-langsam", "tempo-schnell", "zurueckhaltung", "ausdruck"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0121", "m": {"unterschied": [["leistung", "tempo-langsam", "alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0122", "m": {"differenzierungsart": [["rueckmeldung"], 2], "zuweisung": ["lehrkraft", 1], "unterschied": [["alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0123", "m": {"unterschied": [["alter", "zusammenarbeit"], 2], "differenzierungsart": [["thema"], 2], "zielstruktur": ["mindestziel", 1], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0124", "m": {"lernstandskenntnis": [["test", "beobachtung"], 2], "zuweisung": ["beide", 2], "zielstruktur": ["zieldifferent", 2]}}
+{"fall": "BE-0125", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2]}}
+{"fall": "BE-0126", "m": {"unterschied": [["konzentration", "lesen", "alter"], 2], "differenzierungsart": [["lernweg", "sprache"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0127", "m": {"zielstruktur": ["gemeinsam", 2], "unterschied": [["unterforderung", "fachsprache"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0128", "m": {"differenzierungsart": [["umfang", "hilfen"], 1], "unterschied": [["selbststaendigkeit"], 2]}}
+{"fall": "BE-0129", "m": {"unterschied": [["motivation", "tempo-schnell"], 2]}}
+{"fall": "BE-0130", "m": {"unterschied": [["leistung"], 2], "heterogenitaet": ["verschieden", 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2], "differenzierungsart": [["gruppen"], 1]}}
+{"fall": "BE-0131", "m": {"unterschied": [["leistung", "interesse", "anschauung"], 2], "heterogenitaet": ["verschieden", 2], "zielstruktur": ["mindestziel", 2], "differenzierungsart": [["umfang"], 2]}}
+{"fall": "BE-0132", "m": {"lernstandskenntnis": [["test", "unbekannt"], 2], "unterschied": [["grundlagen", "deutsch-gering", "alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0133", "m": {"zuweisung": ["lernende", 2], "differenzierungsart": [["produkt"], 2], "unterschied": [["leistung", "alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0134", "m": {"lernstandskenntnis": [["beobachtung"], 2], "unterschied": [["zurueckhaltung", "ausdruck"], 2]}}
+{"fall": "BE-0135", "m": {"heterogenitaet": ["aehnlich", 1]}}
+{"fall": "BE-0136", "m": {"heterogenitaet": ["aehnlich", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "zielstruktur": ["gemeinsam", 1]}}
+{"fall": "BE-0137", "m": {"zuweisung": ["lehrkraft", 2], "differenzierungsart": [["hilfen"], 1]}}
+{"fall": "BE-0138", "m": {"unterschied": [["leistung"], 2], "heterogenitaet": ["verschieden", 2], "differenzierungsart": [["nichts"], 1], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0139", "m": {"heterogenitaet": ["aehnlich", 2], "zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2]}}
+{"fall": "BE-0140", "m": {"unterschied": [["zusammenarbeit"], 2], "zielstruktur": ["zieldifferent", 2], "heterogenitaet": ["aehnlich", 1]}}
+{"fall": "BE-0141", "m": {"unterschied": [["alter", "konzentration"], 2], "heterogenitaet": ["verschieden", 2], "differenzierungsart": [["hilfen"], 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0142", "m": {"heterogenitaet": ["aehnlich", 2], "differenzierungsart": [["nichts"], 2], "zielstruktur": ["gemeinsam", 2], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0143", "m": {"differenzierungsart": [["niveaus", "umgebung"], 2], "zuweisung": ["lernende", 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0144", "m": {"unterschied": [["lesen"], 2], "zielstruktur": ["gemeinsam", 2]}}
+{"fall": "BE-0145", "m": {"unterschied": [["unterforderung", "fachsprache"], 2], "zielstruktur": ["mindestziel", 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0146", "m": {"unterschied": [["selbststaendigkeit", "motivation"], 2], "lernstandskenntnis": [["test"], 2], "differenzierungsart": [["rueckmeldung", "thema"], 2]}}
+{"fall": "BE-0147", "m": {"unterschied": [["tempo-schnell", "interesse"], 2], "differenzierungsart": [["lernweg", "sprache"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0148", "m": {"unterschied": [["grundlagen", "anschauung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0149", "m": {"unterschied": [["deutsch-gering", "zurueckhaltung"], 2], "lernstandskenntnis": [["beobachtung"], 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0150", "m": {"differenzierungsart": [["zugang", "umfang"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0151", "m": {"unterschied": [["ausdruck"], 2], "differenzierungsart": [["gruppen", "produkt"], 2]}}
+{"fall": "BE-0152", "m": {"unterschied": [["alter"], 2], "zielstruktur": ["zieldifferent", 2], "differenzierungsart": [["niveaus", "hilfen"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0153", "m": {"unterschied": [["tempo-langsam"], 2], "zielstruktur": ["gemeinsam", 2]}}
+{"fall": "BE-0154", "m": {"unterschied": [["leistung", "zusammenarbeit"], 2], "differenzierungsart": [["umgebung", "zeit"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0155", "m": {"zielstruktur": ["mindestziel", 2], "differenzierungsart": [["thema", "hilfen"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0156", "m": {"unterschied": [["alter", "konzentration"], 2], "differenzierungsart": [["lernweg", "sprache"], 2], "zuweisung": ["beide", 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0157", "m": {"unterschied": [["lesen", "unterforderung"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0158", "m": {"unterschied": [["leistung", "fachsprache", "selbststaendigkeit"], 2], "zuweisung": ["lernende", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0159", "m": {"unterschied": [["motivation"], 2]}}
+{"fall": "BE-0160", "m": {"unterschied": [["tempo-schnell"], 2]}}
+{"fall": "BE-0161", "m": {"unterschied": [["interesse"], 2], "zielstruktur": ["zieldifferent", 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0162", "m": {}}
+{"fall": "BE-0163", "m": {"unterschied": [["grundlagen"], 2], "zielstruktur": ["mindestziel", 1], "differenzierungsart": [["umfang"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0164", "m": {}}
+{"fall": "BE-0165", "m": {"unterschied": [["zurueckhaltung", "ausdruck"], 2], "differenzierungsart": [["zugang"], 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0166", "m": {"zielstruktur": ["gemeinsam", 1]}}
+{"fall": "BE-0167", "m": {"unterschied": [["leistung"], 2], "differenzierungsart": [["gruppen"], 2], "zuweisung": ["lehrkraft", 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0168", "m": {"unterschied": [["leistung"], 2], "zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["produkt", "hilfen"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0169", "m": {"unterschied": [["alter", "zusammenarbeit"], 2], "zielstruktur": ["mindestziel", 2], "differenzierungsart": [["umfang"], 1], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0170", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1]}}
+{"fall": "BE-0171", "m": {"unterschied": [["leistung", "lesen", "konzentration"], 2], "lernstandskenntnis": [["test"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0172", "m": {"unterschied": [["leistung"], 2], "differenzierungsart": [["niveaus", "umgebung"], 2], "lernstandskenntnis": [["beobachtung"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0173", "m": {"unterschied": [["unterforderung"], 2], "differenzierungsart": [["zeit", "rueckmeldung"], 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0174", "m": {}}
+{"fall": "BE-0175", "m": {"differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 2], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0176", "m": {"unterschied": [["selbststaendigkeit", "motivation"], 2], "differenzierungsart": [["thema"], 2], "zuweisung": ["lernende", 2]}}
+{"fall": "BE-0177", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["lernweg"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0178", "m": {}}
+{"fall": "BE-0179", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0180", "m": {"zielstruktur": ["mindestziel", 1], "differenzierungsart": [["sprache", "umfang"], 2]}}
+{"fall": "BE-0181", "m": {"differenzierungsart": [["gruppen", "zugang"], 2], "zuweisung": ["lehrkraft", 1]}}
+{"fall": "BE-0182", "m": {"unterschied": [["interesse", "anschauung"], 2]}}
+{"fall": "BE-0183", "m": {"differenzierungsart": [["produkt"], 2], "lernstandskenntnis": [["unbekannt"], 2]}}
+{"fall": "BE-0184", "m": {"unterschied": [["grundlagen", "deutsch-gering"], 2]}}
+{"fall": "BE-0185", "m": {"unterschied": [["zurueckhaltung"], 2], "differenzierungsart": [["hilfen"], 2]}}
+{"fall": "BE-0186", "m": {"differenzierungsart": [["niveaus", "umgebung"], 2], "zuweisung": ["beide", 2], "lernstandskenntnis": [["test", "beobachtung"], 2]}}
+{"fall": "BE-0187", "m": {"zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1], "heterogenitaet": ["aehnlich", 2]}}
+{"fall": "BE-0188", "m": {"unterschied": [["ausdruck", "tempo-langsam"], 2], "zielstruktur": ["zieldifferent", 2]}}
+{"fall": "BE-0189", "m": {"unterschied": [["leistung", "zusammenarbeit"], 2], "zielstruktur": ["gemeinsam", 2], "differenzierungsart": [["gruppen"], 1], "zuweisung": ["lernende", 2], "heterogenitaet": ["verschieden", 1]}}
+{"fall": "BE-0190", "m": {"unterschied": [["alter"], 2], "heterogenitaet": ["verschieden", 2]}}
+{"fall": "BE-0191", "m": {"unterschied": [["konzentration", "lesen"], 2], "differenzierungsart": [["zeit"], 2]}}
+{"fall": "BE-0192", "m": {}}
+{"fall": "BE-0193", "m": {"unterschied": [["fachsprache", "selbststaendigkeit"], 2], "zielstruktur": ["mindestziel", 2]}}
+{"fall": "BE-0194", "m": {"differenzierungsart": [["rueckmeldung"], 2], "zuweisung": ["lehrkraft", 1]}}
+{"fall": "BE-0195", "m": {"unterschied": [["motivation"], 2], "differenzierungsart": [["thema", "lernweg"], 2], "zuweisung": ["lehrkraft", 2]}}
+{"fall": "BE-0196", "m": {"unterschied": [["tempo-schnell", "interesse"], 2], "zielstruktur": ["mindestziel", 1], "differenzierungsart": [["sprache", "umfang"], 2], "zuweisung": ["beide", 2]}}
+{"fall": "BE-0197", "m": {}}
+{"fall": "BE-0198", "m": {"unterschied": [["grundlagen", "deutsch-gering"], 2], "lernstandskenntnis": [["selbsteinschaetzung"], 2]}}
+{"fall": "BE-0199", "m": {"unterschied": [["zurueckhaltung"], 2], "differenzierungsart": [["gruppen", "zugang"], 2], "zuweisung": ["lehrkraft", 2], "lernstandskenntnis": [["test", "beobachtung"], 2]}}
+{"fall": "BE-0200", "m": {"heterogenitaet": ["aehnlich", 2], "differenzierungsart": [["nichts"], 2], "zuweisung": ["entfaellt", 1], "zielstruktur": ["gemeinsam", 1]}}
