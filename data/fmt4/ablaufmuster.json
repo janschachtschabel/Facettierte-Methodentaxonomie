@@ -101,7 +101,8 @@
       "varianten": [
         "anschaulich (Phänomen → Begriff)",
         "genetisch"
-      ]
+      ],
+      "quelle": "Lehr-Lern-Modell nach Leisen 2018 (https://www.josefleisen.de/downloads/lehrenlernen/00%20Was%20Lehrkr%C3%A4fte%20brauchen%20-%20Ein%20praktikables%20Lehr-Lern-Modell%202018.pdf): Problem entdecken, Vorstellungen entwickeln, Lernprodukt erstellen, verhandeln, sichern und vernetzen, übertragen. Eine eigene Reflexion fehlt dort. Ob Lernende das Konzept zuerst selbst suchen sollen, hängt vom Alter ab: Sinha & Kapur 2021 (doi:10.3102/00346543211019105; Zusammenfassung gelesen, im Mittel ja, g = 0,36; in den Klassen 2 bis 5 eher umgekehrt). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.procedure_skill",
@@ -435,7 +436,8 @@
       ],
       "closeMatch": [
         "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-1"
-      ]
+      ],
+      "quelle": "BSCS 5E Instructional Model, Bericht des BSCS 2006 (https://media.bscs.org/bscsmw/5es/bscs_5e_full_report.pdf); die Phasen stimmen überein. Polanin et al. 2024 (doi:10.1177/23328584241269866; Zusammenfassung gelesen, Meta-Analyse über 61 Studien mit Zufallszuteilung: bessere Leistungen in Naturwissenschaften, g = 0,82, aber sehr uneinheitlich). Das gilt für längere Unterrichtseinheiten, nicht für einzelne Stunden."
     },
     {
       "id": "sequence.problem_based_learning",
@@ -530,7 +532,8 @@
       "varianten": [
         "fallbasiert",
         "problemorientierte Einzelsitzung"
-      ]
+      ],
+      "quelle": "Siebensprung der Universität Maastricht, Handreichung von Slemeyer 2013 (https://lehreladen.ruhr-uni-bochum.de/wp-content/uploads/2019/12/siebensprung-methode.pdf): Begriffe klären, Problem bestimmen, Hypothesen sammeln und ordnen, Lernziele, Selbststudium, Austausch, wahlweise Auswertung. Das Selbststudium fehlt hier als eigener Schritt, die Übertragung auf einen neuen Fall fehlt dort. Dochy et al. 2003 (doi:10.1016/s0959-4752(02)00025-7; Zusammenfassung gelesen, Meta-Analyse über 43 Artikel zum problemorientierten Lernen: deutlich positiv für Fertigkeiten, beim Wissen eher ein leichter Nachteil). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.explicit_instruction",
@@ -621,7 +624,8 @@
       "soll_4_0": [],
       "varianten": [
         "deduktiv"
-      ]
+      ],
+      "quelle": "AVIVA-Modell nach Städeli et al. 2013, Arbeitsblatt der Universität Zürich (https://teachingtools.uzh.ch/asset/62165c541b153698f9638052/download): ausrichten, Vorwissen aktivieren, informieren, verarbeiten, auswerten. Die Prüfung vor dem selbstständigen Üben und das verteilte Abrufen stehen dort nicht, wohl aber bei Rosenshine 2012 (https://www.aft.org/sites/default/files/Rosenshine.pdf). Stockard et al. 2018 (doi:10.3102/0034654317751919; Zusammenfassung gelesen, Meta-Analyse über 328 Studien: mittlere bis große Effekte) prüfen fertige Direct-Instruction-Programme. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.cooperative_construction",
@@ -703,7 +707,8 @@
       "varianten": [
         "kollaborativ",
         "Lernen durch Lehren"
-      ]
+      ],
+      "quelle": "Ablauf des Gruppenpuzzles, Methodenkartei der Universität Oldenburg (https://www.methodenkartei.uni-oldenburg.de/methode/gruppenpuzzle/): Einführung, Stammgruppen, Expertengruppen, Vermittlung, Kontrolle im Plenum. Vorwissen aktivieren und Diagnose fehlen dort. Die Befunde zum Gruppenpuzzle sind uneinheitlich: Cochon Drouet et al. 2023 (doi:10.3389/fpsyg.2023.1216437; Zusammenfassung gelesen, Übersicht über 69 Studien: sehr verschiedene Ergebnisse); Stanczak et al. 2022 (doi:10.1037/edu0000730; Zusammenfassung gelesen, fünf Experimente in Klasse 6: kein Lernvorteil). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.creative_production",
@@ -789,7 +794,8 @@
       "varianten": [
         "sinnlich-ästhetisch (Wahrnehmen als Pflicht)",
         "peer-gestützt"
-      ]
+      ],
+      "quelle": "Phasen des Kunstunterrichts nach Gunter Otto, wiedergegeben im Praktikumsleitfaden der Katholischen Universität Eichstätt-Ingolstadt (https://www.ku.de/fileadmin/12020301/Leitfaden_Praktikum_im_Fach_Kunst_neu.pdf): Initiation, Exploration, Objektivierung, Integration. Rückmeldung gibt es dort nur in Zwischenbesprechungen, eine Überarbeitung danach fehlt. Zu Vorbildern: Sio, Kotovsky & Cagan 2015 (doi:10.1016/j.destud.2015.04.004; Zusammenfassung gelesen, Meta-Analyse zu Entwurfsaufgaben: Beispiele engen die Bandbreite der Ideen ein, machen sie aber neuartiger; günstig sind wenige, ungewöhnliche Beispiele). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.project_based",
@@ -872,7 +878,8 @@
         "situationsorientiert",
         "situiert",
         "selbstorganisiert (iterativ)"
-      ]
+      ],
+      "quelle": "Projektmethode nach Frey 2012 (https://www.beltz.de/fileadmin/beltz/leseproben/978-3-407-25688-1.pdf; Leseprobe): Initiative, Projektskizze, Projektplan, Durchführung, Abschluss, dazu Fixpunkte und Zwischengespräche. Nachgedacht wird dort während des ganzen Projekts, nicht nur am Ende; Recherche und Konzeptsicherung sind kein eigener Schritt. Chen & Yang 2019 (doi:10.1016/j.edurev.2018.11.001; Zusammenfassung gelesen, Meta-Analyse über 30 Artikel zum Projektlernen allgemein: d = 0,71 gegenüber lehrergeleitetem Unterricht). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.argumentation_judgment",
@@ -967,7 +974,8 @@
       "varianten": [
         "Globales Lernen",
         "transformativ"
-      ]
+      ],
+      "quelle": "Pro-Contra-Debatte, Bundeszentrale für politische Bildung (https://www.bpb.de/lernen/methoden/46892/5-pro-contra-debatte/): Positionen vorbereiten, Plädoyers, Erwiderung, Fragen, Abstimmung, Auswertung. Ein eigenes schriftlich begründetes Urteil fehlt dort. Johnson & Johnson 2009 (doi:10.3102/0013189x08330540; Zusammenfassung gelesen: strukturierte Kontroversen wirken positiv auf das Lernen) stammt von den Entwicklern dieses Verfahrens, das auf Einigung statt auf ein Einzelurteil zielt. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.psychomotor_skill",
@@ -1340,7 +1348,8 @@
       "soll_4_0": [
         "evidenzbasierte Schlussfolgerung Pflicht, Hypothese optional"
       ],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Lernzyklus nach Heiss, Obourn und Hoffman (um 1950), wiedergegeben im Bericht des BSCS 2006 (https://media.bscs.org/bscsmw/5es/bscs_5e_full_report.pdf): fragen und vermuten, Versuch planen und durchführen, Ergebnisse ordnen, anwenden. Das Anwenden fehlt hier. Lazonder & Harmsen 2016 (doi:10.3102/0034654315627366; Zusammenfassung gelesen, Meta-Analyse über 72 Studien: Anleitung verbessert den Lernerfolg, d = 0,50). Im deutschsprachigen Raum verwandt ist das forschend-entwickelnde Verfahren; in einer Laborstudie zum Impuls war es weniger lernwirksam als eine Folge nach Osers Basismodellen (Maurer 2016, https://epub.uni-regensburg.de/33741/). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.language_communication",
@@ -1653,7 +1662,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Förderstunden, Klausurrückgaben mit Überarbeitung, Einzelnachhilfe; Schritte nach dem Entwurf sequence.diagnostic_support"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Diagnose- und Förderkreislauf nach Schönknecht & Maier, Handreichung des Programms SINUS an Grundschulen (http://www.sinus-an-grundschulen.de/fileadmin/uploads/Material_aus_SGS/Handreichung_Schoenknecht_Maier.pdf): Bestandsaufnahme, Förderplanung, Lernprozess, Bewertung. Die Planung wird dort gemeinsam mit dem Kind gemacht. Jung et al. 2018 (doi:10.1111/ldrp.12172; Zusammenfassung gelesen, Meta-Analyse über 14 Studien: laufende Messung mit angepasster Förderung, g = 0,37; nur Lernende mit hohem Förderbedarf). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.self_regulated_learning",
@@ -1733,7 +1743,8 @@
         "selbstgesteuert (Lernvertrag)",
         "biografieorientiert"
       ],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Phasenmodell nach Zimmerman, dargestellt bei Panadero 2017 (doi:10.3389/fpsyg.2017.00422; Auszug gelesen): Planung, Ausführung mit Selbstbeobachtung, Selbstreflexion, die in die nächste Planung führt. Motivation und Ursachensuche kommen dort hinzu. Dignath & Büttner 2008 (doi:10.1007/s11409-008-9029-x; Zusammenfassung gelesen, Meta-Analyse über 84 Trainings: mittlerer Effekt 0,69) belegen das Training der Selbststeuerung, nicht den Stundenablauf. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.experiential_cycle",
@@ -1802,7 +1813,8 @@
         "Service Learning",
         "dual (Lernortwechsel)"
       ],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Lernzyklus nach Kolb 1984, dargestellt bei Schenck & Cruickshank 2015 (doi:10.1177/1053825914547153; Volltext in Auszügen gelesen): erfahren, beobachten und nachdenken, Begriffe bilden, erproben. Der letzte Schritt ist dort das Erproben selbst, nicht nur die Planung. Die feste Reihenfolge ist umstritten, das Modell gilt den Autoren als schwer prüfbar. Kolbs Lernstile werden hier bewusst nicht übernommen. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.play_based",
@@ -1939,7 +1951,8 @@
         "Planungszyklus der Fachkraft (Selbstbildung, Bildungs- und Lerngeschichten), Granularität programme"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Bildungs- und Lerngeschichten nach Margaret Carr, Deutsches Jugendinstitut (https://www.dji.de/index.php?id=39668&print=1): beschreiben, diskutieren, dokumentieren, entscheiden. Dokumentiert wird dort vor der Entscheidung, hier danach; der Austausch im Team ist dort ein eigener Schritt. Eine größere Untersuchung zur Wirkung fehlte nach Blaiklock 2008 (https://oece.nz/wp-content/uploads/Blaiklock_2008.pdf), der auch die Verlässlichkeit der Deutungen bezweifelt. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.design_cycle",
@@ -2131,7 +2144,8 @@
         "Wochenplan",
         "adaptiv (systemgesteuert)"
       ],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Toolkit Lernbüro, Schule im Aufbruch, auf dem Bildungsserver Berlin-Brandenburg (https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/unterrichtsentwicklung/Initiativprogramm_BB/TK_Lernbuero.pdf): Kompetenzraster, Baustein wählen, bearbeiten, Test auf Anmeldung, nächste Schritte vereinbaren. Zum Lernbüro selbst wurde keine Wirkungsstudie gefunden. Kulik, Kulik & Bangert-Drowns 1990 (doi:10.3102/00346543060002265; Meta-Analyse über 108 Untersuchungen zum Mastery Learning: bessere Prüfungsleistungen) betreffen ein verwandtes Verfahren mit fester Nacharbeit nach dem Test. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.experience_reflection",
@@ -2502,7 +2516,8 @@
         "Entwurf nach Jans Recherche R5 (2026-12-12): Willis 1996, Nunan 2004; Wahl nur bei ausdrücklicher Nennung oder Fremdsprache mit authentischer Aufgabe"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Aufgabenzyklus nach Willis 1996 (Kurzfassung der Autorin: https://www3.gobiernodecanarias.org/medusa/proyecto/38010141-0004/wp-content/uploads/sites/245/2018/01/a-flexible-framework-for-task-based-learning.pdf): Voraufgabe; Aufgabe, Planung, Bericht; Blick auf die Sprachform. Die Folge stimmt überein. Xuan, Cheung & Liu 2022 (doi:10.1177/13621688221131127; Zusammenfassung gelesen, Meta-Analyse über Programme: g = 0,61); Boers & Faez 2023 (doi:10.1177/13621688231167573; Zusammenfassung gelesen) halten die Studien dafür noch nicht für tragfähig. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.source_work",
@@ -2600,7 +2615,8 @@
         "Entwurf nach Jans Recherche R5/R6 (2026-12-12): Pandel 2003, Wineburg 1991, Reisman 2012; verwandt mit sequence.text_media_analysis"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Schulbuchmodelle: Sachanalyse, Sachurteil, Werturteil (Klett, Geschichte und Geschehen, https://www.klett.de/inhalt/sixcms/media.php/145/GuG_BG_BW_416802_S_194_195.pdf); Leitfrage, Analyse, Interpretation (Westermann, https://c.wgr.de/f/pdf/978-3-14-024970-6-7-l.pdf). Der Vergleich mehrerer Quellen ist dort kein eigener Schritt. Reisman 2012 (doi:10.1080/07370008.2011.634081; Zusammenfassung gelesen, 236 Lernende in Klasse 11, USA: ein halbjähriger Lehrgang mit Quellenvergleich verbesserte historisches Denken, Faktenwissen und Lesen; keine Zufallszuteilung). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.peer_review",
@@ -2686,7 +2702,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); kollegiale Begutachtung von Entwürfen (Exposé, Text, Entwurfsmappe); Ablauf nach Topping 1998 und Nicol & Macfarlane-Dick 2006"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Peer-Textfeedback, Schreibzentrum der Goethe-Universität Frankfurt (https://www.starkerstart.uni-frankfurt.de/89231659.pdf): Kriterien klären, Texte lesen und kommentieren, besprechen, überarbeiten. Die Folge stimmt weitgehend überein. Huisman et al. 2019 (doi:10.1080/02602938.2018.1545896; Zusammenfassung gelesen, Meta-Analyse über 24 Studien in der Hochschule: besseres Schreiben als ohne Rückmeldung, ähnlich wie nach Rückmeldung durch Lehrende; wenige gut kontrollierte Studien). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.exam_preparation",
@@ -2867,7 +2884,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Präsenzphase nach asynchronem Input; Just-in-Time-Teaching nach Novak et al. 1999"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Nimmerfroh 2016, Deutsches Institut für Erwachsenenbildung (https://www.die-bonn.de/wb/2016-flipped-classroom-01.pdf): In der Präsenzphase werden Verständnisfragen geklärt, dann wird vertieft und angewendet. Sichern und Ausblick fehlen dort. Kapur et al. 2022 (doi:10.3389/feduc.2022.956416; Zusammenfassung gelesen, Meta-Analyse über 173 Studien: Wirksamer war eine eher herkömmliche Präsenzphase, nicht aktives Lernen). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.sel_regulation",
@@ -2955,7 +2973,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Selbstregulation und soziales Lernen (Förderschwerpunkt emotional-sozial, Klassenrat); Ablauf nach CASEL-SAFE-Prinzip (Durlak et al. 2011)"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Aufbau einer FAUSTLOS-Lektion nach Krannich et al. 1997 (https://www.pedocs.de/volltexte/2010/891/pdf/Krannich_Sanders_Ratzke_Diepold_Cierpka_FAUSTLOS_Curriculum_1997_W_D_A.pdf): Bild und Geschichte, Gefühle erkennen, Modellrollenspiel, Rollenspiel zu zweit, Übertragung auf den Alltag. Die Geschichte zum Einstieg fehlt hier. De Mooij et al. 2020 (doi:10.1007/s10567-019-00308-x; Zusammenfassung gelesen, Meta-Analyse über 97 Artikel zu sozialen Trainings: d = 0,37; Erklären und Üben von Fertigkeiten verstärken die Wirkung). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.field_inquiry",
@@ -3217,7 +3236,8 @@
         "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); fehlende Kette für Einstiegs- und Orientierungsstunden einer Reihe oder eines Kurses (Gold: passt_keine); Advance Organizer nach Ausubel 1960"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Kein Modell für den Auftakt einer beliebigen Einheit gefunden. Ähnlich sind die ersten Schritte der Projektmethode nach Frey, beschrieben von Rosenbach (https://aseminar.schule.de/gestaltung/projektmet.htm): Initiative, Auseinandersetzung, Projektplan. Zum Überblick: Luiten, Ames & Ackerson 1980 (doi:10.3102/00028312017002211; Zusammenfassung gelesen, Meta-Analyse über 135 Studien: Ein vorangestellter Überblick fördert Lernen und Behalten). Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.group_decision",
@@ -3316,7 +3336,8 @@
         "Entwurf (Kettenfix 2026-12-17, Jan per Karte): Lücke in 240 Zusatzszenarien zu seltenen Situationen (6 Fälle passt_keine: gemeinsam eine Entscheidung aushandeln); Ablauf nach dem Harvard-Konzept (Fisher & Ury 1981: Interessen, Optionen, Kriterien, Übereinkunft), Nominal Group Technique (Delbecq & Van de Ven 1971) und Klassenrat (Blum & Blum 2006)"
       ],
       "varianten": [],
-      "zeitanteile": "Startwerte, nicht kalibriert"
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Ablauf des Klassenrats nach Daublebsky & Lauble 2006 (https://www.pedocs.de/volltexte/2009/555/pdf/BW_Klassenrat.pdf): Anliegen aufrufen, Vorschläge sammeln, abstimmen, Beschluss festhalten, Umsetzung später prüfen. Gemeinsame Kriterien fehlen dort. Gresch, Hasselhorn & Bögeholz 2013 (doi:10.1080/09500693.2011.617789; Zusammenfassung gelesen, 386 Lernende der Klassen 11 bis 13: Übung im Abwägen nach Kriterien verbessert Entscheidungen) untersuchten Einzelarbeit am Computer. Wirkung der ganzen Phasenfolge nicht belegt."
     },
     {
       "id": "sequence.application_consolidation_transfer",
