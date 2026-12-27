@@ -198,16 +198,16 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
     expect(b.llmBriefing.systemPrompt).toContain(marke);
   });
 
-  it('Briefing: Thema und zugeordnetes Material sind in jeder Phase Pflicht, auch im Gesamtentwurf', async () => {
+  it('Briefing: jede Phase arbeitet am Thema, passendes Material steht mit Titel im Schritt, auch im Gesamtentwurf', async () => {
     const payload = { arrangement: reihe(3, 'Pflicht'), thema: 'Pflicht', fach: 'Mathematik', lernziele: '- Brüche erweitern' };
     const b = (await app.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'elaborate', payload } })).json();
     for (const p of [...b.tableBatches.map((t: { prompt: { systemPrompt: string } }) => t.prompt.systemPrompt), b.llmBriefing.systemPrompt]) {
-      expect(p).toContain('THEMA UND MATERIAL SIND PFLICHT:');
+      expect(p).toContain('THEMA UND MATERIAL:');
       expect(p).toContain('ein Satz, der auch zu einem anderen Thema passen würde, genügt nicht');
-      expect(p).toContain('kommt mit seinem Titel in einem Schritt dieser Phase vor');
-      expect(p).toContain('Nur wenn es ein anderes Thema behandelt oder für diese Altersstufe nicht taugt, steht es allein in der Materialangabe');
+      expect(p).toContain('nenne dort kurz seinen Titel');
+      expect(p).toContain('hat kein Schritt der Methode Platz dafür');
     }
-    expect(b.rahmenPrompt.systemPrompt).not.toContain('SIND PFLICHT');
+    expect(b.rahmenPrompt.systemPrompt).not.toContain('THEMA UND MATERIAL:');
   });
 
   it('trägt zugeordnetes Material mit Link nach, wenn die KI es in der Materialspalte weglässt', async () => {
