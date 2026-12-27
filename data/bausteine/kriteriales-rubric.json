@@ -148,11 +148,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Bewertungsraster verbessern die Leistung im Mittel deutlich (g = 0,45; 21 Studien). Für Selbstregulation und Selbstwirksamkeit ist ein Nutzen nicht gesichert.",
+      "quelle": "Panadero et al. 2023",
+      "geltung": "Verschiedene Fächer und Bildungsstufen",
+      "umstritten": "Raster helfen nur, wenn sie Kriterien und Stufen inhaltlich beschreiben; reine Punktelisten sind damit nicht gemeint (Brookhart 2018)"
     }
   ],
   "quellen": [
@@ -161,6 +162,16 @@
       "url": "https://en.wikipedia.org/wiki/Rubric_(academic)",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Panadero et al. 2023 – Metaanalyse zu Bewertungsrastern",
+      "url": "https://doi.org/10.1007/s10648-023-09823-4",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Brookhart 2018 – Merkmale guter Bewertungsraster",
+      "url": "https://doi.org/10.3389/feduc.2018.00022",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

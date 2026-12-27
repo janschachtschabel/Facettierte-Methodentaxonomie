@@ -566,12 +566,12 @@
     {
       "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "Der Aufsatz begründet, warum Unterricht von einem gemeinsamen, lebensnahen Problemfall ausgehen soll. Eine Wirkung weist seine Zusammenfassung nicht nach.",
-      "quelle": "Cognition and Technology Group at Vanderbilt 1990",
-      "geltung": "Unterricht mit Problemfällen auf Video, USA",
-      "umstritten": "Belegt ist das Konzept, keine Wirkung",
+      "befund": "Direkt nach dem Seminar gab es keinen Unterschied zu herkömmlichem Unterricht. Später waren Studierende mit Ankerfall im Multiple-Choice-Test besser, im Aufsatztest schlechter.",
+      "quelle": "Langone et al. 1998; Cognition and Technology Group at Vanderbilt 1990",
+      "geltung": "100 Studierende, USA",
+      "umstritten": "Einzelne ältere Studie aus der Hochschule. Der Aufsatz von 1990 begründet das Konzept, weist aber keine Wirkung nach",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -586,6 +586,11 @@
     {
       "titel": "Cognition and Technology Group at Vanderbilt 1990 – Anchored Instruction",
       "url": "https://doi.org/10.3102/0013189X019006002",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Langone et al. 1998 – Ankerfälle und herkömmlicher Unterricht im Vergleich",
+      "url": "https://doi.org/10.1177/016264349801300403",
       "quelltyp": "fachliteratur"
     }
   ],

@@ -448,13 +448,13 @@
   "evidenz": [
     {
       "grad": "B",
-      "evidenzBezug": "methode",
-      "befund": "Regelmäßiges Vorlesen fördert Hörverstehen, Wortschatz und Lesemotivation, besonders in Primarstufe und Sek I.",
-      "quelle": "Mol & Bus 2011; Stiftung Lesen",
-      "geltung": "Allgemeinbildende & berufliche Schulen, Hochschulen",
-      "umstritten": "Rezeptives Zuhören allein sichert kein tiefes Textverständnis ohne anschließende Verarbeitung",
+      "evidenzBezug": "prinzip",
+      "befund": "Vorlesen mit Gespräch und Aktivitäten fördert bei jungen Kindern Sprache, Wortschatz und Verstehen (29 Studien).",
+      "quelle": "Swanson et al. 2011",
+      "geltung": "Kinder von 3 bis 8 Jahren mit Risiko für Leseschwierigkeiten",
+      "umstritten": "Untersucht wurde meist gemeinsames oder wiederholtes Vorlesen mit Fragen, nicht reines Zuhören. Für ältere Lernende ist damit nichts belegt",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -465,6 +465,16 @@
       "url": "https://de.wikipedia.org/wiki/Vorlesen",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Swanson et al. 2011 – Übersicht zum Vorlesen bei Kindern mit Leserisiko",
+      "url": "https://doi.org/10.1177/0022219410378444",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Schulministerium NRW 2023 – Vorlesen als Teil der Lesekultur",
+      "url": "https://msb.xn--broschren-v9a.nrw/handreichungstaerkunglesekompetenz/wie-kann-schulische-lesekultur-zum-lesen-animieren",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {
