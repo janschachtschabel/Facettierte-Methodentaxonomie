@@ -1,0 +1,54 @@
+/**
+ * Schritt 1b: plant die Abläufe mit der App ohne Sprachmodell und legt je Ablauf die Phasen ab.
+ *
+ *   npx tsx scripts/phasentexte/plane.mts <ein.jsonl aus vorbereiten.py> <plaene.jsonl>      (TEIL=i/n rechnet jeden n-ten Ablauf)
+ *
+ * Kette und Merkmale kommen aus den vorhandenen Etiketten statt aus dem Stundenleser. Abläufe, für die die App nur eine einzelne Phase vorschlägt, zählt die Ausgabe und lässt sie aus.
+ */
+import fs from 'node:fs';
+import { gestaltePhase, phasenVorlage } from '@fmt/core';
+import { loadCatalogStore, schemeValues } from '../../apps/server/src/catalog-store.js';
+import { buildScenarioPlanZeroLlm } from '../../apps/server/src/llm/briefings.js';
+import { STUFE_JE_BEREICH, lernziele, themaAusPlanung, type Phase } from './bausteine.mjs';
+
+const [ein, ausPlaene] = process.argv.slice(2);
+const [teil, von] = (process.env.TEIL || '0/1').split('/').map(Number);
+const MERKMALE = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung'];
+
+const store: any = loadCatalogStore('dist-data');
+store.textmodell = null;
+const interaktion = new Map(schemeValues(store.bundle, 'interaktion').map((w) => [w.id, w.label]));
+const handlungen: ReadonlyMap<string, unknown> | ReadonlySet<string> = store.suchkern.suche.aktionen;
+
+const faelle = fs.readFileSync(ein, 'utf8').split('\n').filter(Boolean).filter((_, i) => i % von === teil).map((z) => JSON.parse(z));
+const plaene = fs.openSync(ausPlaene, 'w');
+const zahl = { ablaeufe: 0, einzelphase: 0, phasen: 0 };
+const start = Date.now();
+for (const f of faelle) {
+  const thema = themaAusPlanung(f.antwort) ?? f.begriffe.join(', ');
+  const bildungsstufe = STUFE_JE_BEREICH[f.bereich];
+  // Die Etiketten kennen Lernhandlungen, die das Anfragefeld nicht annimmt (act.write).
+  if (f.labels.handlung && !handlungen.has(f.labels.handlung)) f.labels.handlung = null;
+  const merkmale = Object.fromEntries(MERKMALE.filter((m) => f.labels[m]).map((m) => [m, f.labels[m]]));
+  const plan: any = await buildScenarioPlanZeroLlm(store, {
+    text: f.text, thema, fach: f.fach ?? undefined, bildungsstufe, fachbereich: f.fachbereich && f.fachbereich !== 'uebergreifend' ? f.fachbereich : undefined, zieltyp: f.labels.kette ?? undefined, ...merkmale, umfang: 'voll'
+  } as any);
+  if (plan.modus === 'phase' || !plan.thematischeTabelle?.length) {
+    zahl.einzelphase++;
+    continue;
+  }
+  // Wiederholungen in späteren Stunden (0 Minuten) sind keine Phase dieser Stunde.
+  const reihen = plan.thematischeTabelle.filter((r: any) => !r.wiederkehr && r.durationMin > 0);
+  const phasen: Phase[] = reihen.map((r: any, i: number) => {
+    const b = store.blocksById.get(r.methodId);
+    const text = gestaltePhase(b, { thema, dauerMin: r.durationMin }, phasenVorlage(store.bundle, b.kennung));
+    return {
+      nr: i + 1, von: reihen.length, phase: r.phaseLabel, dauerMin: r.durationMin, sozialform: (b.interaktion ?? []).map((x: string) => interaktion.get(x) ?? x),
+      kennung: b.kennung, methode: b.name, kurz: b.kurzbeschreibung, schritte: b.durchfuehrung ?? [], lehrkraft: text.teacherAction, lernende: text.learnerAction
+    };
+  });
+  zahl.ablaeufe++;
+  zahl.phasen += phasen.length;
+  fs.writeSync(plaene, JSON.stringify({ fall: f.fall, thema, fach: f.fach, stufe: f.niveau ?? f.bereich, bereich: f.bereich, ziele: lernziele(f.antwort), kette: f.labels.kette ?? null, phasen }) + '\n');
+}
+console.log(JSON.stringify({ ...zahl, sekunden: (Date.now() - start) / 1000, msJeAblauf: Math.round((Date.now() - start) / faelle.length) }));
