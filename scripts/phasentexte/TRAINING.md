@@ -5,14 +5,14 @@ Das Modell bekommt die Angaben zu einer Unterrichtsphase und schreibt daraus ein
 ## Grundmodell
 
 - Haupt: [GermanT5/t5-efficient-gc4-all-german-small-el32](https://huggingface.co/GermanT5/t5-efficient-gc4-all-german-small-el32) (MIT). Nur Deutsch, 32.128 Wörter, 32 Encoder- und 6 Decoderschichten, 142 Mio. Parameter. Nur vortrainiert, kann also ohne Training nichts.
-- Vergleich: [deutsche-telekom/mt5-small-sum-de-mit-v1](https://huggingface.co/deutsche-telekom/mt5-small-sum-de-mit-v1) (MIT) nach Kürzen des Vokabulars auf Deutsch mit [vocabtrimmer](https://github.com/asahi417/lm-vocab-trimmer) (MIT). 8 und 8 Schichten, 250.100 Wörter, ungekürzt 300 Mio. Parameter.
+- Vergleich: [deutsche-telekom/mt5-small-sum-de-mit-v1](https://huggingface.co/deutsche-telekom/mt5-small-sum-de-mit-v1) (MIT) nach Kürzen des Vokabulars auf die Tokens, die in Eingaben und Zieltexten vorkommen, dazu alle lateinischen Einzelzeichen (`kuerzen`, nach dem Vorbild von [lm-vocab-trimmer](https://github.com/asahi417/lm-vocab-trimmer); dessen Paket von 2023 lädt mit heutigem `huggingface_hub` nicht mehr). Das Skript prüft danach, dass 200 Proben gleich tokenisiert werden und die Ausgabe gleich bleibt. 8 und 8 Schichten, 250.100 Wörter, ungekürzt 300 Mio. Parameter.
 - Jans Messung auf der CPU (27.12.): GC4 braucht für dieselben deutschen Texte 235 statt 336 Tokens und für 64 Ausgabetokens 3,2 statt 6,6 s. Längere Eingaben kosten GC4 mehr (128 auf 512 Tokens: +129 % gegen +16 %).
-- Beim mT5 small kostet die Ausgabeschicht mit 250.000 Wörtern je erzeugtem Token mehr als alle Decoderschichten zusammen. Gekürzt auf etwa 60.000 kann er deutlich schneller werden. Deshalb beide nach dem Kürzen mit `tempo --fest 120` messen.
+- Beim mT5 small kostet die Ausgabeschicht mit 250.000 Wörtern je erzeugtem Token mehr als alle Decoderschichten zusammen. Gekürzt auf die Wörter unserer Daten kann er deutlich schneller werden. Deshalb beide nach dem Kürzen mit `tempo --fest 120` messen.
 
 ## Ablauf
 
 ```
-python training.py kuerzen deutsche-telekom/mt5-small-sum-de-mit-v1 modelle/mt5-de 60000
+python training.py kuerzen deutsche-telekom/mt5-small-sum-de-mit-v1 modelle/mt5-de
 python training.py laengen <modell>                       # Eingaben müssen unter 1.024 Tokens bleiben
 python training.py tempo <modell> --kerne 4 --fest 120    # CPU, ungeübt, feste Ausgabelänge
 python training.py trainieren <modell> laeufe/<name> vergleich   # 10.000 Phasen, alle mit Material

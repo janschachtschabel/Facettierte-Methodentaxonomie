@@ -51,6 +51,29 @@ class Laengen(unittest.TestCase):
         self.assertEqual(zahlen, {'n': 4, 'median': 15.0, 'p99': 40, 'max': 40, 'ueberGrenze': 2})
 
 
+class Kuerzen(unittest.TestCase):
+    def test_waehlt_besondere_einzelzeichen_und_haeufige_in_alter_reihenfolge(self):
+        haeufig = {5: 10, 7: 3, 9: 8, 11: 1}
+        self.assertEqual(t.waehle_ids(haeufig, besondere={0, 1, 2}, einzelzeichen={11, 12}, groesse=2), [0, 1, 2, 5, 9, 11, 12])
+
+    def test_einzelzeichen_nur_aus_lateinischer_schrift_und_sonderzeichen(self):
+        self.assertEqual([t.lateinisches_zeichen(z) for z in ('\u2581ä', 'ß', '–', '\u2581', '中', 'ab')], [True, True, True, True, False, False])
+
+    def test_ohne_groesse_bleibt_alles_gesehene(self):
+        self.assertEqual(t.waehle_ids({5: 1, 3: 2}, besondere={0}, einzelzeichen=set(), groesse=0), [0, 3, 5])
+
+    def test_tokenizer_json_wird_umnummeriert(self):
+        daten = {'model': {'type': 'Unigram', 'unk_id': 2, 'vocab': [['<pad>', 0], ['</s>', 0], ['<unk>', 0], ['▁a', -1], ['b', -2], ['▁c', -3]]},
+                 'added_tokens': [{'id': 0, 'content': '<pad>'}, {'id': 1, 'content': '</s>'}, {'id': 2, 'content': '<unk>'}, {'id': 4, 'content': 'b'}],
+                 'post_processor': {'type': 'TemplateProcessing', 'special_tokens': {'</s>': {'id': '</s>', 'ids': [1], 'tokens': ['</s>']}}}}
+        neu = t.kuerze_tokenizer_json(daten, [0, 1, 2, 5])
+        self.assertEqual(neu['model']['vocab'], [['<pad>', 0], ['</s>', 0], ['<unk>', 0], ['▁c', -3]])
+        self.assertEqual(neu['model']['unk_id'], 2)
+        self.assertEqual([a['id'] for a in neu['added_tokens']], [0, 1, 2])
+        self.assertEqual(neu['post_processor']['special_tokens']['</s>']['ids'], [1])
+        self.assertEqual(len(daten['model']['vocab']), 6)
+
+
 class Texte(unittest.TestCase):
     def test_schreibt_texte_fuer_die_pruefung(self):
         with tempfile.TemporaryDirectory() as o:

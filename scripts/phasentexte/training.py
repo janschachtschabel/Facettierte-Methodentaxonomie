@@ -2,7 +2,7 @@
 
 Befehle (Einzelheiten in TRAINING.md):
   laengen    <modell> [teil]                 Tokenlängen von Eingabe und Ziel
-  kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf Deutsch kürzen (vocabtrimmer)
+  kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf die Tokens der Daten kürzen
   trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N]
   erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N]
   tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS]
@@ -73,6 +73,33 @@ def laengen(werte, grenze):
             'max': s[-1], 'ueberGrenze': sum(w > grenze for w in s)}
 
 
+def lateinisches_zeichen(stueck):
+    """Einzelnes Zeichen aus lateinischer Schrift, Satz- oder Sonderzeichen (bleibt beim Kürzen immer)."""
+    z = stueck.lstrip('\u2581')
+    return len(z) <= 1 and (not z or ord(z) < 0x0250 or 0x2000 <= ord(z) < 0x2C00)
+
+
+def waehle_ids(haeufigkeit, besondere, einzelzeichen, groesse):
+    """Zu behaltende Token-Nummern in alter Reihenfolge: besondere, alle Einzelzeichen
+    und die groesse häufigsten gesehenen (0 = alle gesehenen)."""
+    gesehen = sorted(haeufigkeit, key=lambda i: (-haeufigkeit[i], i))
+    if groesse:
+        gesehen = gesehen[:groesse]
+    return sorted(set(besondere) | set(einzelzeichen) | set(gesehen))
+
+
+def kuerze_tokenizer_json(daten, ids):
+    """tokenizer.json eines Unigram-Tokenizers (T5/mT5) auf ids beschränken und umnummerieren."""
+    neu_nr = {alt: neu for neu, alt in enumerate(ids)}
+    neu = json.loads(json.dumps(daten))
+    neu['model']['vocab'] = [daten['model']['vocab'][i] for i in ids]
+    neu['model']['unk_id'] = neu_nr[daten['model']['unk_id']]
+    neu['added_tokens'] = [dict(a, id=neu_nr[a['id']]) for a in daten.get('added_tokens', []) if a['id'] in neu_nr]
+    for eintrag in (neu.get('post_processor') or {}).get('special_tokens', {}).values():
+        eintrag['ids'] = [neu_nr[i] for i in eintrag['ids']]
+    return neu
+
+
 def schreibe_texte(pfad, ids, texte):
     with open(pfad, 'w', encoding='utf8') as f:
         for i, text in zip(ids, texte):
@@ -114,9 +141,58 @@ def befehl_laengen(modell, teil='validation'):
     print(json.dumps({'eingabe': laengen(ein, MAX_EIN), 'ziel': laengen(aus, MAX_AUS)}, indent=1))
 
 
-def befehl_kuerzen(modell, ziel, groesse='60000'):
-    import vocabtrimmer
-    vocabtrimmer.VocabTrimmer(modell).trim_vocab(path_to_save=ziel, language='de', target_vocab_size=int(groesse))
+def befehl_kuerzen(modell, ziel, groesse='0'):
+    """Behält die Tokens, die in Eingaben und Zieltexten aller Teile vorkommen, dazu alle Einzelzeichen.
+    Prüft danach, dass Tokenisierung und Ausgabe des Modells gleich bleiben."""
+    import collections
+    import tempfile
+    import torch
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer, T5TokenizerFast
+    tok = AutoTokenizer.from_pretrained(modell)
+    m = AutoModelForSeq2SeqLM.from_pretrained(modell).eval()
+    zeilen = [z for teil in ('train', 'validation', 'test') for z in lade_teil(teil)]
+    texte = [quelle(z['eingabe']) for z in zeilen] + [z['zieltext'] for z in zeilen if z.get('zieltext')]
+    haeufig = collections.Counter()
+    for i in range(0, len(texte), 1000):
+        for ids in tok(texte[i:i + 1000], add_special_tokens=False)['input_ids']:
+            haeufig.update(ids)
+    with tempfile.TemporaryDirectory() as o:
+        tok.save_pretrained(o)
+        with open(os.path.join(o, 'tokenizer.json'), encoding='utf8') as f:
+            daten = json.load(f)
+    vocab = daten['model']['vocab']
+    einzel = {i for i, (stueck, _) in enumerate(vocab) if lateinisches_zeichen(stueck)}
+    besondere = {tok.pad_token_id, tok.eos_token_id, tok.unk_token_id}
+    ids = waehle_ids(haeufig, besondere, einzel, int(groesse))
+    os.makedirs(ziel, exist_ok=True)
+    pfad = os.path.join(ziel, 'tokenizer.json')
+    with open(pfad, 'w', encoding='utf8') as f:
+        json.dump(kuerze_tokenizer_json(daten, ids), f, ensure_ascii=False)
+    neu_tok = T5TokenizerFast(tokenizer_file=pfad, eos_token='</s>', unk_token='<unk>', pad_token='<pad>', extra_ids=0)
+    auswahl = torch.tensor(ids)
+    ein = torch.nn.Embedding.from_pretrained(m.get_input_embeddings().weight[auswahl].clone(), freeze=False)
+    m.set_input_embeddings(ein)
+    if m.config.tie_word_embeddings:
+        m.tie_weights()
+    else:
+        kopf = torch.nn.Linear(m.config.d_model, len(ids), bias=False)
+        kopf.weight.data = m.lm_head.weight.data[auswahl].clone()
+        m.lm_head = kopf
+    m.config.vocab_size = len(ids)
+    m.save_pretrained(ziel)
+    neu_tok.save_pretrained(ziel)
+    # Probe: gleiche Stücke, gleiche Ausgabe
+    neu_nr = {alt: neu for neu, alt in enumerate(ids)}
+    probe = random.Random(SEED).sample(texte, 200)
+    gleich = sum([neu_nr.get(i, -1) for i in tok(p)['input_ids']] == neu_tok(p)['input_ids'] for p in probe)
+    alt = AutoModelForSeq2SeqLM.from_pretrained(modell).eval()
+    neu = AutoModelForSeq2SeqLM.from_pretrained(ziel).eval()
+    with torch.no_grad():
+        a = alt.generate(**tok(probe[:3], return_tensors='pt', padding=True), max_new_tokens=20)
+        b = neu.generate(**neu_tok(probe[:3], return_tensors='pt', padding=True), max_new_tokens=20)
+    ausgabe_gleich = tok.batch_decode(a, skip_special_tokens=True) == neu_tok.batch_decode(b, skip_special_tokens=True)
+    print(json.dumps({'alt': len(vocab), 'neu': len(ids), 'gesehen': len(haeufig), 'tokenisierungGleich': f'{gleich}/200',
+                      'ausgabeGleich': ausgabe_gleich, 'parameter': sum(p.numel() for p in neu.parameters())}))
 
 
 def befehl_trainieren(modell, ziel, art='vergleich', *args):
