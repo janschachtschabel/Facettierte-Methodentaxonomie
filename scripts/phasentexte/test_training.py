@@ -108,6 +108,36 @@ class KuerzeModell(unittest.TestCase):
         self.pruefe(getrennt=False)
 
 
+@unittest.skipUnless(torch, 'torch und transformers fehlen')
+class Trainieren(unittest.TestCase):
+    def test_argumente_passen_zur_installierten_fassung(self):
+        from transformers import Seq2SeqTrainingArguments
+        with tempfile.TemporaryDirectory() as o:
+            a = Seq2SeqTrainingArguments(**t.trainingsargumente(o, epochen=1, lr=5e-4, batch=2, akku=1, bf16=False))
+            self.assertEqual(a.warmup_steps, 0.05)
+
+    def test_zwei_schritte_mit_kleinem_modell(self):
+        import sentencepiece as spm
+        from transformers import AutoTokenizer
+        with tempfile.TemporaryDirectory() as o:
+            korpus = os.path.join(o, 'k.txt')
+            with open(korpus, 'w', encoding='utf8') as f:
+                f.write('\n'.join(t.quelle(z['eingabe']) + ' ' + z['zieltext'] for z in (zeile(i, i % 2 == 0) for i in range(50))))
+            spm.SentencePieceTrainer.train(input=korpus, model_prefix=os.path.join(o, 'spiece'), vocab_size=60, pad_id=0, eos_id=1,
+                                           unk_id=2, bos_id=-1, minloglevel=2)
+            with open(os.path.join(o, 'tokenizer_config.json'), 'w') as f:
+                json.dump({'tokenizer_class': 'T5Tokenizer', 'eos_token': '</s>', 'unk_token': '<unk>', 'pad_token': '<pad>', 'extra_ids': 0}, f)
+            tok = AutoTokenizer.from_pretrained(o)
+            m = MT5ForConditionalGeneration(MT5Config(vocab_size=len(tok), d_model=16, d_kv=4, d_ff=32, num_layers=1,
+                                                      num_decoder_layers=1, num_heads=2, decoder_start_token_id=0))
+            zeilen = [zeile(i, i % 2 == 0) for i in range(8)]
+            argumente = t.trainingsargumente(os.path.join(o, 'lauf'), epochen=1, lr=1e-3, batch=4, akku=1, bf16=False)
+            argumente.update(dataloader_num_workers=0, use_cpu=True)
+            trainer = t.baue_trainer(m, tok, zeilen, zeilen[:4], argumente)
+            ergebnis = trainer.train()
+            self.assertEqual(ergebnis.global_step, 2)
+
+
 class Texte(unittest.TestCase):
     def test_schreibt_texte_fuer_die_pruefung(self):
         with tempfile.TemporaryDirectory() as o:
