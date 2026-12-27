@@ -3,7 +3,7 @@
 Befehle (Einzelheiten in TRAINING.md):
   laengen    <modell> [teil]                 Tokenlängen von Eingabe und Ziel
   kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf die Tokens der Daten kürzen
-  trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N]
+  trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N] [--akku N]
   erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N]
   tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS] [--sperre N, 0 = aus]
 
@@ -202,6 +202,7 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
     epochen = option(args, '--epochen', 3 if art == 'vergleich' else 4, float)
     lr = option(args, '--lr', 5e-4, float)
     batch = option(args, '--batch', 16, int)
+    akku = option(args, '--akku', 1, int)
     tok = AutoTokenizer.from_pretrained(modell)
     m = AutoModelForSeq2SeqLM.from_pretrained(modell)
     train = fuers_training(lade_teil('train'))
@@ -215,7 +216,7 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
     bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
     argumente = Seq2SeqTrainingArguments(
         output_dir=ziel, num_train_epochs=epochen, learning_rate=lr, lr_scheduler_type='linear', warmup_ratio=0.05,
-        per_device_train_batch_size=batch, per_device_eval_batch_size=batch * 2, weight_decay=0.01,
+        per_device_train_batch_size=batch, gradient_accumulation_steps=akku, per_device_eval_batch_size=batch * 2, weight_decay=0.01,
         bf16=bf16, fp16=False, eval_strategy='epoch', save_strategy='epoch', save_total_limit=2,
         load_best_model_at_end=True, metric_for_best_model='loss', logging_steps=100, report_to=[],
         group_by_length=True, dataloader_num_workers=2, seed=SEED)
