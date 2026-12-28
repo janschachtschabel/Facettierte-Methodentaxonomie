@@ -106,3 +106,7 @@ Die Zieltexte liegen beim Erfundenen und bei der Methode genau an der Schwelle. 
 
 - Mit den Phasentexten trainierte Gewichte können Materialbeschreibungen aus WirLernenOnline wiedergeben. Das vor einer Veröffentlichung prüfen.
 - T5-Modelle mit bf16 oder fp32 trainieren, nicht mit fp16.
+
+## Erzeugen
+
+Gierig und ohne Sperre gegen Wiederholungen erzeugen (Voreinstellung). Gemessen am fertigen Modell an 386 Auswahlphasen (28.12.2026): Eine Sperre von 4 Tokens verbietet das zweite „Die Lernenden …“ eines Textes und erzwingt Formen wie „Die Lernende“ oder „Lernten“. Ohne Sperre fielen nie gesehene Wörter von 26,7 auf 9,8 je 100 Texte, Deutsch im blinden Urteil stieg von 3,2 auf 3,9. Vier Strahlen nennen das Material etwas öfter, schwächen aber den Themenbezug und sind fünfmal langsamer.

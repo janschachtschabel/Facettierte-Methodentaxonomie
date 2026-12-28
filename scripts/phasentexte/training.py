@@ -300,11 +300,11 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
 
 def erzeugungsoptionen(args):
     """Suchbreite, Sperre für wiederholte Wortfolgen (Tokens, 0 = aus) und Wiederholungsstrafe."""
-    return {'strahlen': option(args, '--strahlen', 1, int), 'sperre': option(args, '--sperre', 4, int),
+    return {'strahlen': option(args, '--strahlen', 1, int), 'sperre': option(args, '--sperre', 0, int),
             'wiederholung': option(args, '--wiederholung', 1.0, float)}
 
 
-def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0, sperre=4, wiederholung=1.0):
+def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0, sperre=0, wiederholung=1.0):
     """fest > 0 erzwingt genau so viele Ausgabetokens (Tempo ungeübter Modelle)."""
     import torch
     laenge = {'max_new_tokens': fest, 'min_new_tokens': fest} if fest else {'max_new_tokens': MAX_AUS}
