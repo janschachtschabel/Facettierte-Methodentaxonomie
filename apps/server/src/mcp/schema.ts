@@ -227,6 +227,10 @@ function zahlAus(feld: string, v: unknown): Ergebnis<unknown> {
 /** Freie Werte eines Anfragefelds ohne Werteliste: Text (thema, einheit) oder Kennungen (bevorzugt). */
 function freiAus(feld: string, typ: string | undefined, v: unknown): Ergebnis<unknown> {
   const textOk = (x: unknown) => typeof x === 'string';
+  if (typ === 'object')
+    return v && typeof v === 'object' && !Array.isArray(v)
+      ? { ok: v }
+      : { fehler: { fehler: `Feld „${feld}“: erwartet wird ein Objekt {Merkmal: Wert oder Liste von Werten}.`, feld, eingabe: v, vorschlaege: [] } };
   const ok = typ === 'codes' ? textOk(v) || (Array.isArray(v) && v.length <= 50 && v.every(textOk)) : textOk(v);
   if (ok) return { ok: v };
   const erwartet = typ === 'codes' ? 'ein Text oder eine Liste von Texten' : 'ein Text';

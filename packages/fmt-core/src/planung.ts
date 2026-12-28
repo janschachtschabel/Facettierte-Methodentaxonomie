@@ -27,6 +27,7 @@ export function planungsDaten(bundle: CatalogBundle): FmtData {
     ansatzwerte: bundle.ansatzwerte,
     ansatzfamilien: bundle.ansatzfamilien,
     methodenwerte: bundle.methodenwerte,
+    elementwahl: bundle.elementwahl,
     regeln: bundle.regeln ?? [],
     // Without the subgroup table no row triggers.
     teilgruppen: bundle.teilgruppen ?? { merkmale: [], sonst: { antwort: 'hilfe', grundlage: 'U', wohin: '' }, gesperrt: [], gesperrtText: '', abbau: {}, neutral: [] },

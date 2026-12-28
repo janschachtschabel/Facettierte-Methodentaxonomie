@@ -14,6 +14,8 @@ import {
 import { createMatcher } from '../src/zuordnung.js';
 import { createValidator } from '../src/validate.js';
 import { loadFmtData } from '../src/load-data.js';
+import { elementwahlAus } from '../src/elementgewichte.js';
+import fs from 'node:fs';
 import type { AblaufMatchResult, Baustein, MatchRequest } from '../src/types.js';
 
 const b = (kennung: string, rest: Partial<Baustein> = {}) =>
@@ -40,6 +42,20 @@ describe('Methodenwerte: Tabelle', () => {
       'vorlauf=keiner',
       'kette=k'
     ]);
+  });
+
+  it('nimmt weitere Merkmale der Stunde mit, gelesene mit ihrer Wahrscheinlichkeit; Felder der Tabelle bleiben bei den Angaben', () => {
+    const s = stundeFuerWerte({ sozialform: 'partner', vorlauf: 'keiner', ausgangspunkt: 'phaenomen' }, 'k', {
+      beurteilung: { selbst: 1 },
+      material: { text: 0.6, bild: 0.3 },
+      sozialform: { einzel: 0.9 }
+    });
+    expect(s).toEqual(['ausgangspunkt=phaenomen', 'sozialform=partner', 'vorlauf=keiner', 'kette=k', 'beurteilung=selbst', ['material=text', 0.6], ['material=bild', 0.3]]);
+  });
+
+  it('ein gelesener Wert zählt mit seinem Gewicht', () => {
+    expect(methodenwert(T, [['sozialform=partner', 0.5]], b('a'))).toBeCloseTo(1.025);
+    expect(methodenwertGruende(T, [['sozialform=partner', 0.5]], b('a'))[0]).toMatchObject({ feld: 'sozialform', wert: 'partner' });
   });
 
   it('Wert ist Grundgewicht plus Summe der Paare; eine neue Methode bekommt ihn über ihre Merkmale', () => {
@@ -134,5 +150,49 @@ describe('Methodenwerte in der Planung', () => {
         methoden(r).filter((k) => data.bausteine.find((x) => x.kennung === k)!.interaktion!.every((i) => i.startsWith('kleingruppe'))).length;
       expect(nurGruppe(plan(mit, a))).toBeLessThanOrEqual(nurGruppe(plan(ohne, a)));
     }
+  });
+});
+
+describe('Merkmale der Elemente in der Planung', () => {
+  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data');
+  const data = loadFmtData(dir);
+  const roh = JSON.parse(fs.readFileSync(path.join(dir, 'elementmerkmale.json'), 'utf8'));
+  const mitGewicht = (gewichte: Record<string, [number, number]>) => {
+    const d = { ...data, elementwahl: elementwahlAus(roh, { version: 1, arten: { methode: gewichte } }) };
+    return createMatcher(d, createValidator(d));
+  };
+  const text = 'Politik, Klasse 9, 90 Minuten: Die Lernenden beurteilen in Gruppen, ob ein Tempolimit sinnvoll ist.';
+  const anfrage = {
+    modus: 'ablauf',
+    text,
+    zieltyp: 'urteilsbildung',
+    ausgangspunkt: 'streitfrage',
+    arbeitsgegenstand: 'positionen',
+    hauptarbeitsform: 'diskutieren-abwaegen',
+    sozialform: 'gruppen-gleich'
+  } as MatchRequest;
+  const gross = Object.entries(roh.elemente as Record<string, Record<string, string[]>>).filter(([k]) => k.startsWith('methode:'));
+  // A value of the feature that some methods have at their core and others rule out.
+  const wert = (gross.find(([, p]) => p.beurteilung?.some((w) => !/^[+-]/.test(w)))![1].beurteilung.find((w) => !/^[+-]/.test(w)))!;
+
+  it('prüft das Feld merkmale gegen die Merkmale der Elemente', () => {
+    const m = mitGewicht({ beurteilung: [1, -1] });
+    expect(() => m.zuordnen({ ...anfrage, merkmale: { unsinn: 'x' } })).toThrow(/unbekanntes Merkmal „unsinn“/);
+    expect(() => m.zuordnen({ ...anfrage, merkmale: { beurteilung: 'gibtesnicht' } })).toThrow(/unbekannter Wert/);
+    expect((m.schema() as { properties: Record<string, { type?: string }> }).properties.merkmale.type).toBe('object');
+  });
+
+  it('ein Merkmal mit Gewicht ordnet die Großformen um und wird als Grund genannt', () => {
+    const ohne = (mitGewicht({}).zuordnen({ ...anfrage, merkmale: { beurteilung: wert } }) as AblaufMatchResult).grossformen!.map((g) => g.baustein);
+    const r = mitGewicht({ beurteilung: [8, -8] }).zuordnen({ ...anfrage, merkmale: { beurteilung: wert } }) as AblaufMatchResult;
+    expect(r.grossformen!.map((g) => g.baustein)).not.toEqual(ohne);
+    const erste = r.grossformen![0];
+    expect(roh.elemente[`methode:${erste.baustein}`].beurteilung).toContain(wert);
+    expect(erste.gruende.join()).toMatch(/passt zum Merkmal .+ „.+“/);
+  });
+
+  it('ohne Angabe zum Merkmal ändert sein Gewicht nichts', () => {
+    const a = (m: ReturnType<typeof mitGewicht>) => ({ ...(m.zuordnen(anfrage) as AblaufMatchResult), dauerMs: 0 });
+    expect(a(mitGewicht({ beurteilung: [8, -8] }))).toEqual(a(mitGewicht({})));
   });
 });

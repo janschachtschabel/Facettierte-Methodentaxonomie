@@ -8,6 +8,7 @@ import type { SchrittTexte } from './ausgestaltung.js';
 import type { Kettenmodell } from './kettenmodell.js';
 import type { Ansatzfamilie, Ansatzwerte } from './ansatzwerte.js';
 import type { Kettenwerte } from './kettenwerte.js';
+import { elementwahlAus, type Elementgewichte } from './elementgewichte.js';
 import type { Methodenmodell } from './methodenmodell.js';
 import type { Methodenwerte } from './methodenwerte.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
@@ -79,6 +80,11 @@ export function loadFmtData(dataDir: string): FmtData {
     : undefined;
   // Methodenwahl aus Merkmalen (2026-12-25); ohne Datei ordnet nur das Ranking.
   const methodenwerte = fs.existsSync(path.join(dataDir, 'methodenwerte.json')) ? readJson<Methodenwerte>('methodenwerte.json') : undefined;
+  // Merkmale der Methoden in der Wahl (2026-12-28): Gewichte je Merkmal und die Profile der Methoden; ohne eine der Dateien nicht.
+  const elementwahl =
+    fs.existsSync(path.join(dataDir, 'elementgewichte.json')) && fs.existsSync(path.join(dataDir, 'elementmerkmale.json'))
+      ? elementwahlAus(readJson('elementmerkmale.json'), readJson<Elementgewichte>('elementgewichte.json'))
+      : undefined;
 
   return {
     VERSION: meta.version,
@@ -99,6 +105,7 @@ export function loadFmtData(dataDir: string): FmtData {
     ansatzwerte,
     ansatzfamilien,
     methodenwerte,
+    elementwahl,
     regeln,
     teilgruppen,
     planungsprofile,
