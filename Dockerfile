@@ -42,6 +42,7 @@ ENV FMT_STUNDENLESER_DTYPE=fp16
 # Phasentext-Modell (mT5-small, ONNX fp32, ca. 395 MB, MIT): schreibt im letzten Baukastenschritt den Ablauf jeder Phase ohne LLM.
 # Wird wie der Stundenleser beim ersten Start ins Volume geladen; FMT_PHASENTEXT_REPO= (leer) oder FMT_PHASENTEXT_DIR=none schalten es ab.
 ENV FMT_PHASENTEXT_REPO=JanSchachtschabel/fmt-phasentext-mt5-small-de
+ENV FMT_PHASENTEXT_REVISION=56f4626d6dce92e68c3dc98f58448f17a908d0f4
 ENV HOST=0.0.0.0
 
 COPY --from=builder /app/package.json ./
