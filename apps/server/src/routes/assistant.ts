@@ -27,6 +27,7 @@ import {
   type LlmBriefingPacket
 } from '../llm/briefings.js';
 import { profilRahmen } from '../llm/entwurf.js';
+import { PHASENTEXT_MAX_WARTEND, phasentexteSchreiben } from '../llm/phasentexte.js';
 import { InvalidRequestError, isMaterialGroupList } from './validation.js';
 import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, entwurfFelderFehler, teilgruppenFehler } from '../eingaben.js';
 
@@ -353,6 +354,9 @@ export const OHNE_LLM_HINWEIS =
 const istSchnell = (mode: unknown) => mode === 'schnell' || mode === 'template';
 /** Die Ausarbeitung kennt dazu „briefing“ (Sofort-Fassung mit Prompt-Paket). */
 const istSchnelleAusarbeitung = (mode: unknown) => istSchnell(mode) || mode === 'briefing';
+
+const PHASENTEXT_FEHLT = 'Das Phasentext-Modell ist auf diesem Server nicht geladen (FMT_PHASENTEXT_DIR, FMT_PHASENTEXT_REPO). Die Sofort-Ausarbeitung (mode "schnell") geht ohne.';
+const PHASENTEXT_AUSGELASTET = 'Das Phasentext-Modell ist gerade ausgelastet. Bitte in einer Minute erneut versuchen.';
 
 /** The assigned material stays in the plan even if the model leaves it out: title and link are added to the material cell. */
 function mitMaterial(body: ElaboratePayload, key: string, zelle: string): string {
@@ -1104,7 +1108,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
   });
 
   app.post('/api/assistant/elaborate', { config: limitMitSchnell(istSchnelleAusarbeitung) }, async (req, reply) => {
-    const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'schnell' | 'briefing' }) | null;
+    const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'schnell' | 'briefing' | 'modell' }) | null;
     if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
       return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
     }
@@ -1131,6 +1135,13 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     };
     if (body.mode === 'briefing') return sofort({ mitBriefing: true });
     if (istSchnelleAusarbeitung(body.mode)) return sofort();
+    if (body.mode === 'modell') {
+      const modell = store.phasentextModell;
+      if (!modell) return reply.code(503).send({ fehler: PHASENTEXT_FEHLT });
+      if (modell.warteschlange.wartend >= PHASENTEXT_MAX_WARTEND) return reply.code(503).send({ fehler: PHASENTEXT_AUSGELASTET });
+      const res = await phasentexteSchreiben(store, body as ElaboratePayload, modell);
+      return reply.send({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS });
+    }
 
     const override = readByokHeaders(req, body as Record<string, unknown> | null);
     let target;
@@ -1315,6 +1326,39 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         fehler: e instanceof Error ? e.message : 'Materialgenerierung fehlgeschlagen.'
       });
     }
+  });
+
+  // Phase texts from the small local model (no language model): NDJSON lines {typ:'start',phasen,schaetzungMs}, one
+  // {typ:'phase',key,nr,von,text,restMs} per phase, then {typ:'ende', …draft} or {typ:'fehler',fehler}. 503 without the model.
+  app.post('/api/assistant/phasentexte', { config: rateLimitConfig }, async (req, reply) => {
+    const body = req.body as Partial<ElaboratePayload> | null;
+    if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
+      return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
+    }
+    const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
+    if (badField) return reply.code(400).send(badField);
+    const modell = store.phasentextModell;
+    if (!modell) return reply.code(503).send({ fehler: PHASENTEXT_FEHLT });
+    if (modell.warteschlange.wartend >= PHASENTEXT_MAX_WARTEND) return reply.code(503).send({ fehler: PHASENTEXT_AUSGELASTET });
+
+    const schonGesetzt = reply.getHeaders() as Record<string, string | number | string[]>;
+    reply.hijack();
+    const raw = reply.raw;
+    raw.writeHead(200, {
+      ...schonGesetzt,
+      'Content-Type': 'application/x-ndjson; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      'X-Accel-Buffering': 'no'
+    });
+    const schreibe = (o: Record<string, unknown>) => raw.write(`${JSON.stringify(o)}\n`);
+    try {
+      const res = await phasentexteSchreiben(store, body as ElaboratePayload, modell, schreibe);
+      schreibe({ typ: 'ende', ...res, leitplanken: FMT_GUARDRAILS });
+    } catch (e) {
+      req.log.error(e);
+      schreibe({ typ: 'fehler', fehler: e instanceof Error ? e.message : 'Phasentexte konnten nicht geschrieben werden.' });
+    }
+    raw.end();
   });
 
   // Same as /api/assistant/material, but the text arrives while the model writes it (NDJSON lines:

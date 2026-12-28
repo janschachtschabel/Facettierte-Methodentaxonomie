@@ -39,6 +39,9 @@ ENV FMT_EMBEDDING_DOWNLOAD=1
 ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-geistbert-base
 ENV FMT_STUNDENLESER_REVISION=9b33c853f4d9fe1e0b596363c41157c5d8448604
 ENV FMT_STUNDENLESER_DTYPE=fp16
+# Phasentext-Modell (mT5-small, ONNX fp32, ca. 395 MB, MIT): schreibt im letzten Baukastenschritt den Ablauf jeder Phase ohne LLM.
+# Wird wie der Stundenleser beim ersten Start ins Volume geladen; FMT_PHASENTEXT_REPO= (leer) oder FMT_PHASENTEXT_DIR=none schalten es ab.
+ENV FMT_PHASENTEXT_REPO=JanSchachtschabel/fmt-phasentext-mt5-small-de
 ENV HOST=0.0.0.0
 
 COPY --from=builder /app/package.json ./

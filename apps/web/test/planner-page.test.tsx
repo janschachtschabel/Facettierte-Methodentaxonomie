@@ -8,6 +8,7 @@ import { baueSituation, createMatcher, createSearch, createValidator, erstelleRe
 import { PlannerPage } from '../src/pages/PlannerPage.js';
 import { createChainPreset } from './kettenVorlage.js';
 import { regelZeile } from '../src/planner/regelmeldung.js';
+import { vergissPhasentextModell } from '../src/lib/phasentextModell.js';
 import { ACTIVE_PLANNER_DRAFT_KEY, DIFF_HANDOFF_KEY, SAVED_SCENARIOS_KEY } from '../src/planner/scenarioStorage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -611,7 +612,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     fireEvent.click(knopf);
     expect(within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* zurücknehmen$/ }).length).toBe(1);
     zuSchritt(4);
-    fireEvent.click(screen.getByRole('button', { name: /Material per KI erstellen/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Material erstellen/ }));
     expect(screen.getByText(/angehängte Materialien \(1\)/)).toBeTruthy();
     expect(screen.getAllByText(/^Hilfe für /).length).toBeGreaterThan(0);
     zuSchritt(3);
@@ -958,21 +959,74 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     try {
       renderPlanner();
       fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'etwas über Pflanzen' } });
-      fireEvent.click(screen.getByRole('button', { name: 'Ohne KI vorschlagen' }));
+      // Without KI is the main way, also with a KI connected (Jan, 2026-12-28); the KI is an extra button.
+      const haupt = screen.getByRole('button', { name: /^Ablauf vorschlagen/ });
+      expect(haupt.className).toContain('bk-btn--haupt');
+      expect(screen.getByRole('button', { name: 'Mit KI vorschlagen' }).className).not.toContain('bk-btn--haupt');
+      fireEvent.click(haupt);
       // The proposal waits for the server's reading of the text.
       await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
+      expect(bodies).toHaveLength(0);
       zuSchritt(1);
       const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
       fireEvent.change(within(zeile).getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'primar' } });
       fireEvent.change(within(zeile).getByLabelText('Zeit in Minuten ergänzen'), { target: { value: '45' } });
       waehle('Sprachniveau', 'a2');
-      fireEvent.click(screen.getByRole('button', { name: /^Ablauf vorschlagen/ }));
+      fireEvent.click(screen.getByRole('button', { name: 'Mit KI vorschlagen' }));
       await waitFor(() => expect(bodies.length).toBe(1));
       expect(bodies[0]).toMatchObject({ bildungsstufe: 'primar', zeitMin: 45, sprachniveau: 'a2' });
       expect(String(bodies[0].text)).toContain('etwas über Pflanzen');
     } finally {
       (CATALOG as { meta: unknown }).meta = meta;
       vi.unstubAllGlobals();
+    }
+  });
+
+  it('Schritt 5: mit Phasentext-Modell schreibt der Hauptknopf die Phasentexte ohne KI, mit Wartebalken und ohne Sprachmodell', async () => {
+    vergissPhasentextModell();
+    const urls: string[] = [];
+    let ende: () => void = () => {};
+    const gebremst = new Promise<void>((r) => (ende = r));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: { body?: string }) => {
+        urls.push(url);
+        if (url === '/api/meta') return { ok: true, status: 200, json: async () => ({ phasentextModell: { bereit: true, modell: 'probe', msJePhase: 1700 } }) };
+        if (url === '/api/assistant/phasentexte') {
+          const phasen = JSON.parse(init?.body || '{}').phasen as Array<{ key: string }>;
+          const enc = new TextEncoder();
+          const body = new ReadableStream<Uint8Array>({
+            async start(c) {
+              c.enqueue(enc.encode(`{"typ":"start","phasen":${phasen.length},"schaetzungMs":${phasen.length * 1700}}\n`));
+              c.enqueue(enc.encode(`{"typ":"phase","key":"${phasen[0].key}","nr":1,"von":${phasen.length},"text":"x","restMs":3400}\n`));
+              await gebremst;
+              const tabelle = phasen.map((p) => ({ key: p.key, methodProcedure: `Modelltext für ${p.key}` }));
+              c.enqueue(enc.encode(JSON.stringify({ typ: 'ende', quelle: 'modell', ausarbeitung: '# Entwurf vom Modell', thematischeTabelle: tabelle, meta: { dauerMs: 5000 } }) + '\n'));
+              c.close();
+            }
+          });
+          return new Response(body, { status: 200 });
+        }
+        return { ok: true, status: 200, json: async () => ({}) };
+      })
+    );
+    try {
+      renderPlanner();
+      propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
+      await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
+      zuSchritt(5);
+      fireEvent.click(await screen.findByRole('button', { name: 'Phasen inhaltlich ausarbeiten' }));
+      const knopf = await screen.findByRole('button', { name: /^Phasentexte ohne KI schreiben \(ca\. \d+ s\)$/ });
+      expect(knopf.className).toContain('btn-primary');
+      fireEvent.click(knopf);
+      expect(await screen.findByText(/^Kleines Modell schreibt Phase 2 von \d+ · noch etwa 4 s$/)).toBeTruthy();
+      ende();
+      await waitFor(() => expect(document.body.textContent).toContain('Phasentexte vom kleinen Modell geschrieben'));
+      expect(document.body.textContent).toMatch(/Modelltext für step-0/);
+      expect(urls.some((u) => u.includes('/api/assistant/elaborate') || u.includes('/translate'))).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      vergissPhasentextModell();
     }
   });
 

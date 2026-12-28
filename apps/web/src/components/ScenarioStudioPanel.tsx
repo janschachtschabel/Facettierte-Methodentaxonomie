@@ -36,6 +36,9 @@ import { printHtmlDocument } from '../planner/scenarioStorage.js';
 import type { ByokSettings } from '../data/CatalogContext.js';
 import { runDirectDifferentiate, runDirectElaborate, runDirectMaterial } from '../lib/directLlm.js';
 import { leseMaterialAntwort } from '../lib/materialStream.js';
+import { lesePhasentextAntwort, type PhasentextFortschritt } from '../lib/phasentextStream.js';
+import { kiSchaetzungMs, merkeKiDauer, usePhasentextModell } from '../lib/phasentextModell.js';
+import { Wartebalken, sekundenText } from './Wartebalken.js';
 
 export type StudioTab = 'oer' | 'diff' | 'material';
 
@@ -164,6 +167,10 @@ export function ScenarioStudioPanel({
   const [busyElab, setBusyElab] = useState(false);
   const [elabError, setElabError] = useState<string | null>(null);
   const [elabStatus, setElabStatus] = useState<string | null>(null);
+  // Waiting display: progress of the small model, or the KI's usual duration.
+  const [modellStand, setModellStand] = useState<PhasentextFortschritt | null>(null);
+  const [kiLaeuft, setKiLaeuft] = useState(false);
+  const phasentextModell = usePhasentextModell();
   const [editingTable, setEditingTable] = useState(false);
   const [editingText, setEditingText] = useState(false);
   const [previewModal, setPreviewModal] = useState<
@@ -308,92 +315,100 @@ export function ScenarioStudioPanel({
     };
   };
 
+  /** Request of the elaboration, the same for the KI and for the small model. */
+  const baueElaboratePayload = () => {
+    const activeGroups = groups.filter((g) => g.active);
+    const diffPayload = activeGroups.map((g) => {
+      const mRes = scoreDifferentiationMatrix({ personaId: g.personaId, selectedValues: g.matrixValues, maxTechnik: maxTechnik || undefined, ohneInternet, ohneKI, limit: 5 });
+      return {
+        id: g.id,
+        gruppe: g.label,
+        profil: g.profile,
+        anzahl: g.count,
+        matrixMassnahmen: mRes.topRecommendations.map((r) => `${r.name} (+${r.score})`)
+      };
+    });
+
+    const oerPayload = scenarioRows.flatMap((r) =>
+      r.oerResources.map((o) => ({
+        stepKey: r.key,
+        titel: o.title,
+        wwwurl: getOerWwwUrl(o),
+        url: getOerWwwUrl(o),
+        lizenz: o.license || null,
+        inhaltstyp: o.resourceType || undefined,
+        beschreibung: o.description?.slice(0, 280) || undefined,
+        notiz: o.note || undefined
+      }))
+    );
+
+    const matPayload = generatedMaterials.map((m) => ({
+      stepKey: m.stepKey,
+      titel: m.title,
+      typ: m.materialType,
+      kurzinhalt: m.content.slice(0, 320)
+    }));
+
+    const phasenPayload = scenarioRows.map((r) => ({
+      key: r.key,
+      orderLabel: r.orderLabel,
+      phaseLabel: r.phaseLabel,
+      durationMin: r.durationMin,
+      methodId: r.methodId,
+      methodName: r.methodName,
+      subgroupMethods: Object.fromEntries(
+        Object.entries(r.subgroupMethods).map(([gid, sm]) => [gid, { methodId: sm.methodId, methodName: sm.methodName }])
+      )
+    }));
+
+    const akteureSummary = [
+      lehrendeZeile || exportProfil?.lehrende || '1 Lehrkraft',
+      totalLearners ? `${totalLearners} Lernende gesamt` : '',
+      activeGroups.map((g) => `${g.label}${g.count ? ` (${g.count})` : ''}`).join(', ')
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+    const elaboratePayload = {
+      arrangement,
+      thema,
+      fach,
+      didaktischerAnsatz: didaktischerAnsatz || undefined,
+      akteure: akteureSummary || undefined,
+      lernziele: lernziele.trim() || undefined,
+      problemstellung: problemstellung.trim() || undefined,
+      hinweise: hinweise.trim() || undefined,
+      differenzierung: diffPayload,
+      oerRessourcen: oerPayload,
+      materialien: matPayload,
+      phasen: phasenPayload,
+      bildungsstufe: arrangement.kontext?.bildungsstufe || undefined,
+      // An assumed profile stays marked as assumed; the plan details fill the core fields as in the structured text.
+      planungsprofil: entwurfMeta.planungsprofil,
+      planungsprofilAngenommen: entwurfMeta.planungsprofilAngenommen || undefined,
+      raum: entwurfMeta.raum,
+      anzahl: entwurfMeta.anzahl,
+      einheit: entwurfMeta.einheit,
+      nachweis: entwurfMeta.nachweis,
+      bewertet: entwurfMeta.bewertet,
+      // Rule messages in the plan's form; the server lists them with rule, effect and basis (as the local draft does).
+      regelmeldungen: entwurfMeta.regelmeldungen?.length ? entwurfMeta.regelmeldungen : undefined,
+      // Accompanying goals and the proposed strand (labels; the server reads labels as well), for the field Ziele.
+      begleitziel: entwurfMeta.begleitziele?.length ? entwurfMeta.begleitziele : undefined,
+      begleitstrang: entwurfMeta.begleitstrang?.length
+        ? entwurfMeta.begleitstrang.map((s) => ({ begleitziel: s.begleitziel, baustein: s.baustein, name: s.methode, dauerMin: s.dauerMin }))
+        : undefined
+    };
+    return elaboratePayload;
+  };
+
   const runAiElaborate = async () => {
     setBusyElab(true);
     setElabError(null);
+    setKiLaeuft(true);
+    const kiStart = Date.now();
     try {
-      const activeGroups = groups.filter((g) => g.active);
-      const diffPayload = activeGroups.map((g) => {
-        const mRes = scoreDifferentiationMatrix({ personaId: g.personaId, selectedValues: g.matrixValues, maxTechnik: maxTechnik || undefined, ohneInternet, ohneKI, limit: 5 });
-        return {
-          id: g.id,
-          gruppe: g.label,
-          profil: g.profile,
-          anzahl: g.count,
-          matrixMassnahmen: mRes.topRecommendations.map((r) => `${r.name} (+${r.score})`)
-        };
-      });
-
-      const oerPayload = scenarioRows.flatMap((r) =>
-        r.oerResources.map((o) => ({
-          stepKey: r.key,
-          titel: o.title,
-          wwwurl: getOerWwwUrl(o),
-          url: getOerWwwUrl(o),
-          lizenz: o.license || null,
-          inhaltstyp: o.resourceType || undefined,
-          beschreibung: o.description?.slice(0, 280) || undefined,
-          notiz: o.note || undefined
-        }))
-      );
-
-      const matPayload = generatedMaterials.map((m) => ({
-        stepKey: m.stepKey,
-        titel: m.title,
-        typ: m.materialType,
-        kurzinhalt: m.content.slice(0, 320)
-      }));
-
-      const phasenPayload = scenarioRows.map((r) => ({
-        key: r.key,
-        orderLabel: r.orderLabel,
-        phaseLabel: r.phaseLabel,
-        durationMin: r.durationMin,
-        methodId: r.methodId,
-        methodName: r.methodName,
-        subgroupMethods: Object.fromEntries(
-          Object.entries(r.subgroupMethods).map(([gid, sm]) => [gid, { methodId: sm.methodId, methodName: sm.methodName }])
-        )
-      }));
-
-      const akteureSummary = [
-        lehrendeZeile || exportProfil?.lehrende || '1 Lehrkraft',
-        totalLearners ? `${totalLearners} Lernende gesamt` : '',
-        activeGroups.map((g) => `${g.label}${g.count ? ` (${g.count})` : ''}`).join(', ')
-      ]
-        .filter(Boolean)
-        .join(' · ');
-
-      const elaboratePayload = {
-        arrangement,
-        thema,
-        fach,
-        didaktischerAnsatz: didaktischerAnsatz || undefined,
-        akteure: akteureSummary || undefined,
-        lernziele: lernziele.trim() || undefined,
-        problemstellung: problemstellung.trim() || undefined,
-        hinweise: hinweise.trim() || undefined,
-        differenzierung: diffPayload,
-        oerRessourcen: oerPayload,
-        materialien: matPayload,
-        phasen: phasenPayload,
-        bildungsstufe: arrangement.kontext?.bildungsstufe || undefined,
-        // An assumed profile stays marked as assumed; the plan details fill the core fields as in the structured text.
-        planungsprofil: entwurfMeta.planungsprofil,
-        planungsprofilAngenommen: entwurfMeta.planungsprofilAngenommen || undefined,
-        raum: entwurfMeta.raum,
-        anzahl: entwurfMeta.anzahl,
-        einheit: entwurfMeta.einheit,
-        nachweis: entwurfMeta.nachweis,
-        bewertet: entwurfMeta.bewertet,
-        // Rule messages in the plan's form; the server lists them with rule, effect and basis (as the local draft does).
-        regelmeldungen: entwurfMeta.regelmeldungen?.length ? entwurfMeta.regelmeldungen : undefined,
-        // Accompanying goals and the proposed strand (labels; the server reads labels as well), for the field Ziele.
-        begleitziel: entwurfMeta.begleitziele?.length ? entwurfMeta.begleitziele : undefined,
-        begleitstrang: entwurfMeta.begleitstrang?.length
-          ? entwurfMeta.begleitstrang.map((s) => ({ begleitziel: s.begleitziel, baustein: s.baustein, name: s.methode, dauerMin: s.dauerMin }))
-          : undefined
-      };
+      const elaboratePayload = baueElaboratePayload();
 
       let json: {
         fehler?: string;
@@ -426,6 +441,7 @@ export function ScenarioStudioPanel({
         onThematicRowsChange(json.thematischeTabelle as ThematicPhaseRow[]);
       }
       onElaborationChange(String(json.ausarbeitung));
+      if (json.meta && typeof json.meta.teilprompts === 'number') merkeKiDauer(Date.now() - kiStart);
       if (json.meta && typeof json.meta.teilprompts === 'number') {
         const sec = ((Number(json.meta.dauerMs) || 0) / 1000).toFixed(1).replace('.', ',');
         setElabStatus(
@@ -441,6 +457,36 @@ export function ScenarioStudioPanel({
     } catch (e) {
       setElabError(e instanceof Error ? e.message : 'Netzwerkfehler');
     } finally {
+      setKiLaeuft(false);
+      setBusyElab(false);
+    }
+  };
+
+  /** Phase texts from the small model on the server, without a language model; progress per phase. */
+  const runModellElaborate = async () => {
+    setBusyElab(true);
+    setElabError(null);
+    setElabStatus(null);
+    setModellStand({ fertig: 0, gesamt: 0, restMs: phasentextModell.schaetzungMs(scenarioRows.length) });
+    try {
+      const res = await fetch('/api/assistant/phasentexte', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(baueElaboratePayload())
+      });
+      const ende = await lesePhasentextAntwort(res, setModellStand);
+      if (ende.fehler) {
+        if (ende.ohneModell) phasentextModell.nichtBereit();
+        setElabError(ende.fehler);
+        return;
+      }
+      if (ende.thematischeTabelle?.length) onThematicRowsChange(ende.thematischeTabelle);
+      if (ende.ausarbeitung) onElaborationChange(ende.ausarbeitung);
+      setElabStatus(`✓ Phasentexte vom kleinen Modell geschrieben (${sekundenText(ende.dauerMs || 0)}), ohne KI. Prüfe und ergänze sie in Tabelle und Text.`);
+    } catch (e) {
+      setElabError(e instanceof Error ? e.message : 'Netzwerkfehler');
+    } finally {
+      setModellStand(null);
       setBusyElab(false);
     }
   };
@@ -679,7 +725,7 @@ export function ScenarioStudioPanel({
               className={`btn btn-sm ${effectiveTab === 'material' ? 'btn-primary' : ''}`}
               onClick={() => onResourceTabChange('material')}
             >
-              Material per KI erstellen {generatedMaterials.length > 0 ? `(${generatedMaterials.length} angehängt)` : ''}
+              Material erstellen {generatedMaterials.length > 0 ? `(${generatedMaterials.length} angehängt)` : ''}
             </button>
           </div>
           {onNextStep && (
@@ -760,34 +806,19 @@ export function ScenarioStudioPanel({
             </label>
 
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {llmAvailable ? (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={busyMat || !selectedMatRow}
-                    onClick={() => void runMaterialGen('ki')}
-                  >
-                    {busyMat ? 'Generiere Material…' : 'Material per KI erstellen'}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={busyMat || !selectedMatRow}
-                    title="Erzeugt sofort ein druckfertiges Struktur-Arbeitsblatt ohne KI-Tokens aus FMT-Schritten & Matrix"
-                    onClick={() => void runMaterialGen('template')}
-                  >
-                    Struktur-Vorlage ohne KI (&lt;1 ms)
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  disabled={busyMat || !selectedMatRow}
-                  onClick={() => void runMaterialGen('template')}
-                >
-                  {busyMat ? 'Erstelle Vorlage…' : 'Material-Vorlage erstellen (ohne KI)'}
+              {/* Without KI first: the template is the main way, the KI an extra one (Jan, 2026-12-28). */}
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={busyMat || !selectedMatRow}
+                title="Erzeugt sofort ein druckfertiges Arbeitsblatt aus den Schritten der Methode und der Matrix, ohne KI"
+                onClick={() => void runMaterialGen('template')}
+              >
+                {busyMat ? 'Erstelle Material…' : 'Material-Vorlage erstellen (ohne KI)'}
+              </button>
+              {llmAvailable && (
+                <button type="button" className="btn" disabled={busyMat || !selectedMatRow} onClick={() => void runMaterialGen('ki')}>
+                  Material per KI erstellen
                 </button>
               )}
             </div>
@@ -928,14 +959,16 @@ export function ScenarioStudioPanel({
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-primary" disabled={busyElab} onClick={() => void runAiElaborate()}>
-              {' '}
-              {busyElab
-                ? `Arbeite ${scenarioRows.length} Phasen + Entwurf in ${Math.max(1, Math.ceil(scenarioRows.length / 3)) + 1} parallelen Teilprompts aus…`
-                : elaboration
-                  ? 'Thematische Tabelle & Entwurf neu ausarbeiten (KI)'
-                  : 'Thematische Tabelle & Entwurf ausarbeiten (KI)'}
-            </button>
+            {phasentextModell.bereit && (
+              <button type="button" className="btn btn-primary" disabled={busyElab} onClick={() => void runModellElaborate()}>
+                {modellStand ? 'Kleines Modell schreibt…' : `Phasentexte ohne KI schreiben (ca. ${sekundenText(phasentextModell.schaetzungMs(scenarioRows.length))})`}
+              </button>
+            )}
+            {llmAvailable && (
+              <button type="button" className="btn" disabled={busyElab} onClick={() => void runAiElaborate()} title="Nutzt die verbundene KI">
+                {kiLaeuft ? 'KI arbeitet…' : elaboration ? 'Mit KI neu ausarbeiten' : 'Mit KI ausarbeiten'}
+              </button>
+            )}
             <button type="button" className="btn btn-primary" onClick={onPrintPdf}>
               Als PDF drucken / speichern
             </button>
@@ -1076,6 +1109,8 @@ export function ScenarioStudioPanel({
             {elabStatus}
           </div>
         )}
+        {modellStand && <Wartebalken art="modell" fertig={modellStand.fertig} gesamt={modellStand.gesamt} restMs={modellStand.restMs} />}
+        {kiLaeuft && <Wartebalken art="ki" schaetzungMs={kiSchaetzungMs()} />}
 
         {/* Clear, transparent prompt when thematic AI elaboration hasn't been triggered yet */}
         {!elaboration && (
@@ -1098,20 +1133,25 @@ export function ScenarioStudioPanel({
                 ℹ Sofort-Ausarbeitung ohne KI.
               </strong>{' '}
               Alle Schritte stehen mit Zeiten, getrennt nach Lehrkraft und Lernenden, bezogen auf dein Thema.{' '}
+              {phasentextModell.bereit
+                ? `Ein kleines Modell auf dem Server schreibt den Ablauf jeder Phase passend zu „${thema || arrangement.name}“ und zum Material, ebenfalls ohne KI.`
+                : ''}{' '}
               {llmAvailable
-                ? `Fachliche Aufgaben, Impulse und Beispiele zu „${thema || arrangement.name}“ ergänzt auf Wunsch die KI.`
+                ? `Fachliche Aufgaben, Impulse und Beispiele ergänzt auf Wunsch die KI.`
                 : 'Fachliche Aufgaben und Beispiele ergänzt du selbst direkt in Tabelle und Text oder verbindest dafür eine KI.'}
             </div>
-            {llmAvailable && (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                disabled={busyElab}
-                onClick={() => void runAiElaborate()}
-              >
-                {busyElab ? 'Generiere…' : 'Jetzt thematisch ausarbeiten (KI)'}
-              </button>
-            )}
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {phasentextModell.bereit && (
+                <button type="button" className="btn btn-primary btn-sm" disabled={busyElab} onClick={() => void runModellElaborate()}>
+                  {modellStand ? 'Kleines Modell schreibt…' : 'Phasentexte ohne KI schreiben'}
+                </button>
+              )}
+              {llmAvailable && (
+                <button type="button" className="btn btn-sm" disabled={busyElab} onClick={() => void runAiElaborate()}>
+                  {kiLaeuft ? 'KI arbeitet…' : 'Mit KI ausarbeiten'}
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>

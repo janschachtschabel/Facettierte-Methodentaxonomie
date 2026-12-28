@@ -21,6 +21,7 @@ import { registerContactRoutes } from './routes/contact.js';
 import { findTooLongString, tooLongMessage } from './routes/validation.js';
 import { erfasseRouten, registriereAliasse } from './routes/aliasse.js';
 import type { Stundenleser } from './embeddings/stundenleser.js';
+import type { PhasentextModell } from './embeddings/phasentextmodell.js';
 import { ladeModelle } from './embeddings/modelle-laden.js';
 
 /** The only request fields that reach the log. */
@@ -39,13 +40,15 @@ export interface BuildAppOptions {
   textmodell?: TextmodellIndex | null;
   /** Stundenmerkmal reader to use instead of loading it in the background (tests); null turns it off. */
   stundenleser?: Stundenleser | null;
+  /** Given (also null): used instead of loading the phase-text model, for tests. */
+  phasentextModell?: PhasentextModell | null;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
   const config = options.config ?? loadConfig();
   const store = loadCatalogStore(options.distDataDir);
   // In the background: the server answers at once and uses each model as soon as it is ready.
-  void ladeModelle(store, options.distDataDir, { textmodell: options.textmodell, stundenleser: options.stundenleser });
+  void ladeModelle(store, options.distDataDir, { textmodell: options.textmodell, stundenleser: options.stundenleser, phasentextModell: options.phasentextModell });
 
   const trustProxy =
     typeof config.trustProxy === 'number'

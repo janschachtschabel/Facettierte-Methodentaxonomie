@@ -1,5 +1,6 @@
 import type { CatalogStore } from '../catalog-store.js';
 import { ladeStundenleser, stundenleserEinstellung, type Stundenleser } from './stundenleser.js';
+import { ladePhasentextModell, type PhasentextModell } from './phasentextmodell.js';
 import { ladeTextmodell } from './textmodell-laden.js';
 import type { TextmodellIndex } from './textmodell-index.js';
 
@@ -9,6 +10,7 @@ export interface ModelleOptionen {
   /** Given (also null): used instead of loading, for tests. */
   textmodell?: TextmodellIndex | null;
   stundenleser?: Stundenleser | null;
+  phasentextModell?: PhasentextModell | null;
 }
 
 /**
@@ -21,6 +23,7 @@ export async function ladeModelle(store: CatalogStore, distDataDir: string, o: M
   store.stundenleserSchwelle = stundenleserEinstellung(distDataDir, env).schwelle;
   if (o.textmodell !== undefined) store.textmodell = o.textmodell;
   if (o.stundenleser !== undefined) store.stundenleser = o.stundenleser;
+  if (o.phasentextModell !== undefined) store.phasentextModell = o.phasentextModell;
   await Promise.all([
     o.textmodell === undefined &&
       ladeTextmodell(distDataDir, store.data, env, o.log, store.suchkern.data).then((index) => {
@@ -29,6 +32,10 @@ export async function ladeModelle(store: CatalogStore, distDataDir: string, o: M
     o.stundenleser === undefined &&
       ladeStundenleser(distDataDir, env, o.log).then((leser) => {
         store.stundenleser = leser;
+      }),
+    o.phasentextModell === undefined &&
+      ladePhasentextModell(distDataDir, env, o.log).then((modell) => {
+        store.phasentextModell = modell;
       })
   ]);
 }

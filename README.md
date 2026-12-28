@@ -164,6 +164,14 @@ Das Modell (`model.fp16.onnx`, `tokenizer.json`, `koepfe.json`, erzeugt von `scr
 docker compose exec fmt sh -c 'cd /app/models/stundenleser && rm -f model.onnx tokenizer.json koepfe.json'
 ```
 
+### Phasentexte ohne LLM (kleines Modell)
+
+Im letzten Schritt des Baukastens schreibt ein kleines Modell den Ablauf jeder Phase zum Thema, zu den Zielen und zum Material, ohne Sprachmodell und ohne Kosten je Aufruf: [`JanSchachtschabel/fmt-phasentext-mt5-small-de`](https://huggingface.co/JanSchachtschabel/fmt-phasentext-mt5-small-de), ein auf deutsche Phasentexte trainiertes, gekürztes mT5-small (Modellkarte mit allen Messungen dort). Der Server rechnet es als ONNX fp32 mit eigener Schleife: gleiche Texte wie PyTorch, rund 1,7 s je Phase auf 4 Threads, etwa 0,5 GB Arbeitsspeicher. Die Spalten Lehrkraft und Lernende bleiben aus der Sofort-Ausarbeitung. Die Texte sind schlichter als die eines LLM und erfinden in rund 9 % der Phasen Fachinhalt, deshalb prüft die Lehrkraft sie.
+
+In der App ist es der Hauptknopf „Phasentexte ohne KI schreiben“ mit Wartebalken und Restzeit; die KI bleibt ein zusätzlicher Knopf. Über die API: `POST /api/assistant/phasentexte` (Fortschritt als NDJSON) oder `POST /api/assistant/elaborate` mit `mode: "modell"`, im MCP `elaborate_plan` mit `phasentextModell: true`. Ohne Modell antworten die beiden Routen mit 503. Alle Anfragen teilen sich eine Warteschlange, damit ein kleiner Server nie zwei Texte zugleich rechnet. `GET /api/meta` meldet es unter `phasentextModell` (`bereit`, `msJePhase`).
+
+Docker lädt es beim ersten Start ins Volume (`FMT_PHASENTEXT_REPO`, leer schaltet den Download ab; `FMT_PHASENTEXT_DIR=none` schaltet es ganz ab).
+
 ---
 
 ## Installation & Nutzung ohne Docker (Node.js)
@@ -271,6 +279,10 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `FMT_STUNDENLESER_DTYPE` | lokal `fp32`, Docker `fp16` | `fp32`, `fp16` (halb so groß, liest gleich) oder `int8` (am kleinsten, liest aber spürbar schlechter). |
 | `FMT_STUNDENLESER_SCHWELLE` | `0.5` | Mindestwahrscheinlichkeit, ab der ein gelesener Wert ein Feld füllt. |
 | `FMT_STUNDENLESER_THREADS` | Laufzeit-Standard | CPU-Threads je Lesung. |
+| `FMT_PHASENTEXT_REPO` | lokal leer, Docker `JanSchachtschabel/fmt-phasentext-mt5-small-de` | Hugging-Face-Repository, aus dem ein fehlendes Phasentext-Modell beim Start geladen wird (`FMT_PHASENTEXT_TOKEN` für private). |
+| `FMT_PHASENTEXT_REVISION` | `main` | Fassung des Phasentext-Modells; jede Fassung hat einen eigenen Ordner. |
+| `FMT_PHASENTEXT_DIR` | `./models/phasentext/<repo>-<fassung>` | Ordner des Phasentext-Modells (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
+| `FMT_PHASENTEXT_THREADS` | Laufzeit-Standard | CPU-Threads je Phase. |
 | `FMT_M2V_MODEL_DIR` | `./models/m2v-qwen3-4b-256-edu` (Docker: `/app/models/m2v-qwen3-4b-256-edu`) | Verzeichnis für das optionale statische Model2Vec-Modell (`npm run download:m2v`). Mit `none` explizit abschaltbar (Fallback: `hybrid-bm25-trigram`). |
 | `FMT_DATA_DIR` | `<repo>/dist-data` | Abweichender Pfad zu den gebauten Katalog-Artefakten (gilt für Server und `mcp:stdio`). |
 | `FMT_WEB_DIR` | `<repo>/apps/web/dist` | Abweichender Pfad zum gebauten Frontend-Bundle. |
