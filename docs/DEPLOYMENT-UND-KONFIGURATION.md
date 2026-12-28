@@ -231,7 +231,7 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 | `LLM_CACHE_MAX` | Integer | `500` | Server | Maximale LRU-Cache-Größe für Server-LLM-Antworten |
 | `LLM_CACHE_TTL_MS` | Integer (ms) | `3600000` | Server | Cache-Lebensdauer in ms (1 Stunde) |
 | `FMT_PHASENTEXT_REPO` | Hugging-Face-Repository oder leer | lokal leer, Docker `JanSchachtschabel/fmt-phasentext-mt5-small-de` | Server | Lädt das kleine Phasentext-Modell (ONNX fp32, ca. 395 MB, ca. 0,5 GB RAM) beim Start im Hintergrund; leer: kein Download |
-| `FMT_PHASENTEXT_REVISION` | Commit oder Branch | `main` | Server | Fassung des Phasentext-Modells; jede Fassung bekommt im Volume einen eigenen Ordner |
+| `FMT_PHASENTEXT_REVISION` | Commit oder Branch | lokal `main`, Docker `56f4626d…` | Server | Fassung des Phasentext-Modells; jede Fassung bekommt im Volume einen eigenen Ordner |
 | `FMT_PHASENTEXT_DIR` | Pfad oder `none` | `./models/phasentext/<repo>-<fassung>` | Server | Ordner des Phasentext-Modells; `none` schaltet es ab |
 | `FMT_PHASENTEXT_TOKEN` | String | *(leer, sonst `HF_TOKEN`)* | Server | Nur für ein privates Repository |
 | `FMT_PHASENTEXT_THREADS` | Integer | Laufzeit-Standard | Server | CPU-Threads je Phase (gemessen: 4 Threads, 1,7 s je Phase) |

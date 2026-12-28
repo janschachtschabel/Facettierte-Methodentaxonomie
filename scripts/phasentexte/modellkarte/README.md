@@ -3,14 +3,16 @@ language:
 - de
 license: mit
 library_name: transformers
-pipeline_tag: text2text-generation
+pipeline_tag: text-generation
 base_model: deutsche-telekom/mt5-small-sum-de-mit-v1
+base_model_relation: finetune
 tags:
 - education
 - lesson-planning
 - german
 - mt5
 - seq2seq
+- onnx
 ---
 
 # fmt-phasentext-mt5-small-de
@@ -55,6 +57,8 @@ print(tok.decode(model.generate(**enc)[0], skip_special_tokens=True))
 
 **Decoding.** Use greedy decoding without `no_repeat_ngram_size` (the defaults in `generation_config.json`). A repeat block of 4 tokens forbids the second "Die Lernenden …" in a text and forces broken forms such as "Die Lernende"; switching it off cut words never seen in training from 26.7 to 9.8 per 100 texts, and in a blind side-by-side judgement of 60 validation phases German rose from 3.2 to 3.9 (better in 33, worse in 1, equal in 26). Beam search (4 beams) mentions the material slightly more often but weakens the topic and is about five times slower.
 
+**ONNX (CPU).** The folder `onnx/` holds an fp32 export made with optimum (`encoder_model.onnx`, 148 MB, and `decoder_model_merged.onnx` with key-value cache, 246 MB). The app runs it with onnxruntime and its own greedy loop. In the first decoding step, `use_cache_branch` must be `false` with empty cache tensors of shape `[1, 6, 0, 64]`; in later steps the decoder cache comes from the step before and the encoder cache from the first step. With this loop all 386 validation texts were word for word the same as with PyTorch. On 4 threads of the server CPU below, one phase took 1.7 s in Python and 2.1 s in Node.js (the app's loop) instead of 4.7 s with PyTorch in the same run (5.5 s in the earlier measurement below), with about 0.5 to 0.65 GB of memory. An int8 version was about as fast (1.6 s) but wrote worse German (3.17 vs 3.47 in a blind judgement), so it is not published. The app's loop is `apps/server/src/embeddings/phasentextmodell.ts` in the repository.
+
 ## Training
 
 - **Base model:** [deutsche-telekom/mt5-small-sum-de-mit-v1](https://huggingface.co/deutsche-telekom/mt5-small-sum-de-mit-v1) (MIT), a German mT5-small. Its vocabulary was trimmed from 250,112 to the 35,406 tokens seen in the data plus Latin-script single characters. This gives the same outputs and makes generation on the CPU about three times faster. 80.3 M parameters.
@@ -80,9 +84,9 @@ All numbers are on the held-out test phases, measured once after all choices wer
 | German, 1 to 5 | 3.53 | 4.91 | at least 4.5 |
 | Model text judged better | 4 (12 ties) of 150 | | |
 
-**Speed:** 5.5 s per phase on 4 cores of an Intel Xeon E5-2698B v3 at 2.0 GHz, a server CPU from 2014 (greedy, median 79 words), so five phases take about 27 s. The goal was 10 s for five phases. Speed depends strongly on the CPU: on 4 cores of a current laptop, the same architecture needed 2.9 s per phase for 120 output tokens. ONNX and int8 versions are still to be tested.
+**Speed:** 5.5 s per phase on 4 cores of an Intel Xeon E5-2698B v3 at 2.0 GHz, a server CPU from 2014 (greedy, median 79 words), so five phases take about 27 s with PyTorch. With the ONNX export (see *Usage*) the same phase takes 1.7 to 2.1 s, so five phases take about 10 s. The goal was 10 s for five phases. Speed depends strongly on the CPU: on 4 cores of a current laptop, the same architecture needed 2.9 s per phase with PyTorch for 120 output tokens.
 
-The model meets the goals for topic fit and method, and misses them for German, material and invented content, and for speed.
+The model meets the goals for topic fit and method, and with ONNX about the goal for speed. It misses them for German, material and invented content.
 
 ## Limitations
 

@@ -280,7 +280,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `FMT_STUNDENLESER_SCHWELLE` | `0.5` | Mindestwahrscheinlichkeit, ab der ein gelesener Wert ein Feld füllt. |
 | `FMT_STUNDENLESER_THREADS` | Laufzeit-Standard | CPU-Threads je Lesung. |
 | `FMT_PHASENTEXT_REPO` | lokal leer, Docker `JanSchachtschabel/fmt-phasentext-mt5-small-de` | Hugging-Face-Repository, aus dem ein fehlendes Phasentext-Modell beim Start geladen wird (`FMT_PHASENTEXT_TOKEN` für private). |
-| `FMT_PHASENTEXT_REVISION` | `main` | Fassung des Phasentext-Modells; jede Fassung hat einen eigenen Ordner. |
+| `FMT_PHASENTEXT_REVISION` | lokal `main`, Docker `56f4626d` | Fassung des Phasentext-Modells; jede Fassung hat einen eigenen Ordner. |
 | `FMT_PHASENTEXT_DIR` | `./models/phasentext/<repo>-<fassung>` | Ordner des Phasentext-Modells (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
 | `FMT_PHASENTEXT_THREADS` | Laufzeit-Standard | CPU-Threads je Phase. |
 | `FMT_M2V_MODEL_DIR` | `./models/m2v-qwen3-4b-256-edu` (Docker: `/app/models/m2v-qwen3-4b-256-edu`) | Verzeichnis für das optionale statische Model2Vec-Modell (`npm run download:m2v`). Mit `none` explizit abschaltbar (Fallback: `hybrid-bm25-trigram`). |
