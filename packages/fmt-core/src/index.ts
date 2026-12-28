@@ -93,3 +93,5 @@ export * as fmt4 from './fmt4/index.js';
 export * from './ablaufpruefung.js';
 export { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
 export { liesLernhandlungen } from './lernhandlung.js';
+export { PHASENTEXT_PRAEFIX, STUFE_JE_BEREICH, eingabeText, mitMaterialzeile, ohneWerbung, phasentextQuelle, stufeFuerPhasentext } from './phasentext.js';
+export type { Material as PhasentextMaterial, Phase as PhasentextPhase, Rahmen as PhasentextRahmen } from './phasentext.js';
