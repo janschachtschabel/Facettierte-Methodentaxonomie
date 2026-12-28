@@ -168,8 +168,8 @@ class Trainieren(unittest.TestCase):
 
 
 class Erzeugung(unittest.TestCase):
-    def test_standard_ist_gierig_mit_sperre_4(self):
-        self.assertEqual(t.erzeugungsoptionen([]), {'strahlen': 1, 'sperre': 4, 'wiederholung': 1.0})
+    def test_standard_ist_gierig_ohne_sperre(self):
+        self.assertEqual(t.erzeugungsoptionen([]), {'strahlen': 1, 'sperre': 0, 'wiederholung': 1.0})
 
     def test_optionen_aus_der_befehlszeile(self):
         o = t.erzeugungsoptionen(['--strahlen', '4', '--sperre', '0', '--wiederholung', '1.2'])
