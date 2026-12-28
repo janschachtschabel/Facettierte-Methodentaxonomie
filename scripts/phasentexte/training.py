@@ -3,7 +3,7 @@
 Befehle (Einzelheiten in TRAINING.md):
   laengen    <modell> [teil]                 Tokenlängen von Eingabe und Ziel
   kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf die Tokens der Daten kürzen
-  trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N] [--akku N]
+  trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N] [--akku N] [--faktor 5]
   erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N]
   pruefen    <modell> <ordner> [validation|test] [--anzahl 300] [--material 100]
   tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS] [--sperre N, 0 = aus]
@@ -277,13 +277,14 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
     lr = option(args, '--lr', 5e-4, float)
     batch = option(args, '--batch', 16, int)
     akku = option(args, '--akku', 1, int)
+    faktor = option(args, '--faktor', FAKTOR_MATERIAL, int)
     tok = AutoTokenizer.from_pretrained(modell)
     m = AutoModelForSeq2SeqLM.from_pretrained(modell)
     train = fuers_training(lade_teil('train'))
     if art == 'vergleich':
         train = vergleichsauswahl(train)
     print(f'{len(train)} Phasen, davon {sum(map(mit_material, train))} mit Material', flush=True)
-    train = gewichte(train)
+    train = gewichte(train, faktor)
     val = fuers_training(lade_teil('validation'))
     random.Random(SEED).shuffle(val)
     val = val[:1000]
