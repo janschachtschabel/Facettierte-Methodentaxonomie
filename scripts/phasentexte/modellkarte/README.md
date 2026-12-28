@@ -69,7 +69,7 @@ All numbers are on the held-out test phases, measured once after all choices wer
 
 **Automatic checks** (388 phases, of which 100 with material): 84.5 % of texts have no finding (length, numbers, quotes, links, material, topic words). The material title appears in 66 % of the phases with material. No text contains a sequence of 8 words from a WLO material description that is not in its own input, so the model does not reproduce material descriptions from the training data.
 
-**Blind judgement** of 150 test phases (100 with material, 50 without). For each phase the judge saw the input and two texts in random order, the model's and the target text, without knowing which was which. The judge was Claude Opus 5.5, a language model, not a human. When the same judge rated the same target texts a second time, its scores moved by up to 0.26 points on topic fit and 8 points on method, so read small differences with care; the gap between model and target texts is far larger than that.
+**Blind judgement** of 150 test phases (100 with material, 50 without). For each phase the judge saw the input and two texts in random order, the model's and the target text, without knowing which was which. The judge was Claude Opus 5.5, a language model, not a human. When the same judge rated the same target texts a second time, its scores moved by up to 0.26 points on topic fit and 8 points on method; for 42 model texts that were word for word the same in two rounds, topic fit moved by 0.43. Read small differences with care; the gap between model and target texts is far larger than that.
 
 | Measure | Model | Target texts | Goal set before training |
 |---|---|---|---|
