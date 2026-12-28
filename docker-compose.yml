@@ -39,7 +39,7 @@ services:
       # Stundenleser (GeistBERT, ONNX fp16, ca. 0,25 GB): liest Stundenmerkmale für die Kettenwahl ohne LLM; wird beim ersten
       # Start ins Volume geladen. FMT_STUNDENLESER_REPO leer setzen schaltet den Download ab.
       FMT_STUNDENLESER_REPO: "${FMT_STUNDENLESER_REPO-JanSchachtschabel/fmt-stundenleser-geistbert-base}"
-      FMT_STUNDENLESER_REVISION: "${FMT_STUNDENLESER_REVISION-948c6f6a7363fdb97aec8defd2d86b29039fb760}"
+      FMT_STUNDENLESER_REVISION: "${FMT_STUNDENLESER_REVISION-b85ef6db8f13e152ff1764efb8c883ca12e769fc}"
       FMT_STUNDENLESER_TOKEN: "${FMT_STUNDENLESER_TOKEN:-}"
       FMT_STUNDENLESER_DTYPE: "${FMT_STUNDENLESER_DTYPE:-fp16}"
       # Phasentext-Modell (mT5-small, ONNX fp32, ca. 395 MB, ca. 0,5 GB RAM): schreibt im letzten Baukastenschritt den Ablauf

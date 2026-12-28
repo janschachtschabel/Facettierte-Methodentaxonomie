@@ -33,11 +33,11 @@ ENV PORT=8080
 # The text model (Mozilla moz-embeddings-de-en, q8, about 32 MB) is not part of the image: the server downloads it in the background at the first
 # start into the volume /app/models and keeps answering meanwhile (FMT_EMBEDDING_DOWNLOAD=0 or FMT_EMBEDDING_MODEL=none turn it off).
 ENV FMT_EMBEDDING_DOWNLOAD=1
-# Stundenleser (GeistBERT, ONNX fp16, ca. 0,25 GB, MIT; Fassung 2 mit 85 Merkmalen): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie das Textmodell beim
+# Stundenleser (GeistBERT, ONNX fp16, ca. 0,25 GB, MIT; Fassung 4 mit 85 Merkmalen): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie das Textmodell beim
 # ersten Start im Hintergrund ins Volume /app/models geladen; FMT_STUNDENLESER_REPO= (leer) oder FMT_STUNDENLESER_DIR=none
 # schalten ihn ab.
 ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-geistbert-base
-ENV FMT_STUNDENLESER_REVISION=948c6f6a7363fdb97aec8defd2d86b29039fb760
+ENV FMT_STUNDENLESER_REVISION=b85ef6db8f13e152ff1764efb8c883ca12e769fc
 ENV FMT_STUNDENLESER_DTYPE=fp16
 # Phasentext-Modell (mT5-small, ONNX fp32, ca. 395 MB, MIT): schreibt im letzten Baukastenschritt den Ablauf jeder Phase ohne LLM.
 # Wird wie der Stundenleser beim ersten Start ins Volume geladen; FMT_PHASENTEXT_REPO= (leer) oder FMT_PHASENTEXT_DIR=none schalten es ab.
