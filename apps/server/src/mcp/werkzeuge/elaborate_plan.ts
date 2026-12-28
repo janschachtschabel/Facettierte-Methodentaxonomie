@@ -4,6 +4,7 @@ import { schemeValues } from '../../catalog-store.js';
 import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, REGEL_GRUNDLAGEN, REGEL_WIRKUNGEN, REGELMELDUNGEN_MAX, regelmeldungenFehler } from '../../eingaben.js';
 import { elaborateScenarioCore, generateMaterialCore } from '../../routes/assistant.js';
 import { buildElaborateBriefing, buildMaterialBriefing } from '../../llm/briefings.js';
+import { PHASENTEXT_MAX_WARTEND, phasentexteSchreiben } from '../../llm/phasentexte.js';
 import { LLM_BUDGET_EXCEEDED, serverLlmBudget } from '../../llm/budget.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
 import { errorResult, facetten, mitUebersetzt, normalFehler, normalisiereAnfrage, offen, plan, text, textResult, type WerkzeugKontext } from '../schema.js';
@@ -42,7 +43,16 @@ const AUSARBEITUNG = {
   ),
   oerRessourcen: liste(
     z
-      .object({ stepKey: kurz.optional(), titel: kurz, wwwurl: kurz.optional(), url: kurz.optional(), lizenz: kurz.nullable().optional(), notiz: kurz.optional() })
+      .object({
+        stepKey: kurz.optional(),
+        titel: kurz,
+        wwwurl: kurz.optional(),
+        url: kurz.optional(),
+        lizenz: kurz.nullable().optional(),
+        notiz: kurz.optional(),
+        inhaltstyp: kurz.optional(),
+        beschreibung: kurz.optional()
+      })
       .refine((o) => Boolean(o.wwwurl || o.url), { message: 'Feld „oerRessourcen“: je Eintrag wwwurl oder url angeben.' })
   ).describe('OER je Phase (stepKey) mit titel und wwwurl aus search_oer'),
   entwurfTeilgruppen: liste(z.object({ id: kurz.optional(), gruppe: kurz, profil: kurz.optional(), anzahl: z.number().int().min(1).optional() }), 50),
@@ -64,7 +74,8 @@ const AUSARBEITUNG = {
     })
   ),
   materialien: liste(z.object({ stepKey: kurz.optional(), titel: kurz, typ: kurz.optional(), kurzinhalt: kurz.optional() })),
-  useServerLlm: z.boolean().describe('true: Server-LLM statt llmBriefing (nur wenn ausdrücklich gewünscht)')
+  useServerLlm: z.boolean().describe('true: Server-LLM statt llmBriefing (nur wenn ausdrücklich gewünscht)'),
+  phasentextModell: z.boolean().describe('true: Ablauf je Phase vom kleinen Phasentext-Modell des Servers (ohne LLM, etwa 2 s je Phase)')
 };
 
 /** Weitere Argumente des Materials (wie REST /api/assistant/material). */
@@ -149,8 +160,17 @@ export function registriere(ctx: WerkzeugKontext) {
           return textResult({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS, ...extra });
         }
         const briefing = buildElaborateBriefing(store, payload);
+        const modell = e.phasentextModell ? store.phasentextModell : null;
+        if (modell && modell.warteschlange.wartend < PHASENTEXT_MAX_WARTEND) {
+          const res = await phasentexteSchreiben(store, payload, modell);
+          return textResult({ ...res, dauerMs: dauer(), llmBriefing: briefing.llmBriefing, leitplanken: FMT_GUARDRAILS, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS, ...extra });
+        }
+        const ohneModell = e.phasentextModell
+          ? { hinweis: modell ? 'Das Phasentext-Modell ist gerade ausgelastet: Sofort-Fassung.' : 'Das Phasentext-Modell ist auf diesem Server nicht geladen: Sofort-Fassung.' }
+          : {};
         return textResult({
           quelle: 'deterministisch',
+          ...ohneModell,
           dauerMs: dauer(),
           pruefung: briefing.pruefung,
           ausarbeitung: briefing.fallbackMarkdown,

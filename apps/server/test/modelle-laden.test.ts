@@ -26,4 +26,20 @@ describe('Modelle laden: HTTP-Server und lokaler MCP gleich', () => {
     expect(store.stundenleser).toBeNull();
     expect(zeilen.join('\n')).toMatch(/Stundenleser nicht geladen/);
   });
+
+  it('lädt auch das Phasentext-Modell und meldet einen Fehler, ohne zu werfen', async () => {
+    const store = loadCatalogStore(DIST);
+    const zeilen: string[] = [];
+    const leer = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'fmt-phasentext-'));
+    fs.mkdirSync(path.join(leer, 'onnx'));
+    for (const f of ['config.json', 'generation_config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/encoder_model.onnx', 'onnx/decoder_model_merged.onnx']) {
+      fs.writeFileSync(path.join(leer, f), 'kaputt'.repeat(20));
+    }
+    await ladeModelle(store, DIST, {
+      env: { FMT_EMBEDDING_MODEL: 'none', FMT_STUNDENLESER_DIR: 'none', FMT_PHASENTEXT_DIR: leer },
+      log: (z) => zeilen.push(z)
+    });
+    expect(store.phasentextModell).toBeNull();
+    expect(zeilen.join('\n')).toMatch(/Phasentext-Modell nicht geladen/);
+  });
 });

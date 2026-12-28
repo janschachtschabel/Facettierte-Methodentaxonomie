@@ -34,6 +34,7 @@ import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { TextmodellIndex } from './embeddings/textmodell-index.js';
 import { STUNDENLESER_SCHWELLE_STANDARD, type Stundenleser } from './embeddings/stundenleser.js';
+import type { PhasentextModell } from './embeddings/phasentextmodell.js';
 import type { TextmodellSchwelle } from './llm/textsignale.js';
 
 export interface HybridTextClassification {
@@ -72,6 +73,8 @@ export interface CatalogStore {
   stundenleser: Stundenleser | null;
   /** Minimum probability for a read Stundenmerkmal to fill a request field (FMT_STUNDENLESER_SCHWELLE). */
   stundenleserSchwelle: number;
+  /** Small model for the phase texts of the last builder step (embeddings/phasentextmodell.ts); null while missing or loading. */
+  phasentextModell: PhasentextModell | null;
   classifyText: (text: string) => HybridTextClassification;
   blocksById: Map<string, Baustein>;
   exampleRegistry: Map<string, Arrangement>;
@@ -452,6 +455,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     textmodellSchwellen: null,
     stundenleser: null,
     stundenleserSchwelle: STUNDENLESER_SCHWELLE_STANDARD,
+    phasentextModell: null,
     classifyText,
     blocksById,
     exampleRegistry,

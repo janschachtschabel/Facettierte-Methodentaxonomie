@@ -187,6 +187,10 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       embeddingsModel: store.textmodell ? store.textmodell.modelId : store.model2vec ? store.model2vec.modelId : null,
       // Local reader of the Stundenmerkmale (Kettenwahl without LLM), null while missing or loading.
       stundenleser: store.stundenleser ? store.stundenleser.modelId : null,
+      // Small model for the phase texts of the last builder step (no language model); msJePhase for the waiting estimate.
+      phasentextModell: store.phasentextModell
+        ? { bereit: true, modell: store.phasentextModell.modelId, msJePhase: store.phasentextModell.warteschlange.msJePhase }
+        : { bereit: false, modell: null, msJePhase: null },
       mcpEndpoint: '/mcp'
     };
   });

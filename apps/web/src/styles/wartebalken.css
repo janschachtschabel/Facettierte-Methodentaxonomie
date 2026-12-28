@@ -1,0 +1,29 @@
+/* Wartebalken: Fortschritt des kleinen Modells oder der KI, mit Text darunter. */
+.wartebalken {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  max-width: 520px;
+}
+.wartebalken-spur {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dA-soft);
+  overflow: hidden;
+}
+.wartebalken-fuellung {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dA);
+  transition: width 400ms ease-out;
+}
+.wartebalken-text {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dA);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wartebalken-fuellung {
+    transition: none;
+  }
+}

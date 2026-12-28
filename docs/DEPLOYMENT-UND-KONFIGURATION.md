@@ -156,6 +156,8 @@ sudo systemctl status fmt-methodendatenbank
 - Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/classify`), Szenario-Vorfilterung (`POST /api/plan`), 7 druckfertige Material-Vorlagen, die Suche nach Lernhandlung, die Prüfungen und alle neun MCP-Werkzeuge.
 - Komplexe Endpunkte (`POST /api/plan`, `POST /api/assistant/briefing`, MCP `plan_scenario` / `elaborate_plan`) liefern ein fertiges **`llmBriefing`** (`systemPrompt`, `userPrompt`, Katalogfakten, Leitplanken) mit, das der Endnutzer direkt in seinem eigenen LLM weiterverarbeitet.
 
+- **Phasentexte ohne LLM:** Mit geladenem Phasentext-Modell (`FMT_PHASENTEXT_REPO`, im Docker-Image voreingestellt) schreibt ein kleines Modell auf dem Server im letzten Baukastenschritt den Ablauf jeder Phase zum Thema und zum Material, rund 2 s je Phase auf der CPU (`POST /api/assistant/phasentexte` mit Fortschritt, `POST /api/assistant/elaborate` mit `mode: "modell"`, MCP `elaborate_plan` mit `phasentextModell: true`). Es kostet nichts je Aufruf, die Texte sind aber schlichter als die eines LLM. In der App ist es der Hauptknopf, die KI ist ein Zusatz.
+
 ### Modus B: Eigene OpenAI-kompatible KI in den App-Einstellungen (`⚙ KI-Einstellungen`)
 Auch wenn auf dem Server **kein** `LLM_API_KEY` gesetzt ist, kann jede:r Nutzer:in oben rechts über **`⚙ KI-Einstellungen`** eine eigene OpenAI-kompatible Anbindung eintragen:
 - **Vorkonfigurierte Anbieter:** OpenAI, Google Gemini, Mistral AI (EU), OpenRouter, GWDG Academic Cloud / SAIA, Groq, **Ollama (lokal)**, **LM Studio (lokal)** sowie **beliebige eigene `/v1`-Endpunkte** (z. B. Hochschul-LiteLLM, vLLM, OpenWebUI).
@@ -228,6 +230,11 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 | `LLM_TIMEOUT_MS` | Integer (ms) | `90000` | Server | Timeout für LLM-Upstream-Anfragen |
 | `LLM_CACHE_MAX` | Integer | `500` | Server | Maximale LRU-Cache-Größe für Server-LLM-Antworten |
 | `LLM_CACHE_TTL_MS` | Integer (ms) | `3600000` | Server | Cache-Lebensdauer in ms (1 Stunde) |
+| `FMT_PHASENTEXT_REPO` | Hugging-Face-Repository oder leer | lokal leer, Docker `JanSchachtschabel/fmt-phasentext-mt5-small-de` | Server | Lädt das kleine Phasentext-Modell (ONNX fp32, ca. 395 MB, ca. 0,5 GB RAM) beim Start im Hintergrund; leer: kein Download |
+| `FMT_PHASENTEXT_REVISION` | Commit oder Branch | `main` | Server | Fassung des Phasentext-Modells; jede Fassung bekommt im Volume einen eigenen Ordner |
+| `FMT_PHASENTEXT_DIR` | Pfad oder `none` | `./models/phasentext/<repo>-<fassung>` | Server | Ordner des Phasentext-Modells; `none` schaltet es ab |
+| `FMT_PHASENTEXT_TOKEN` | String | *(leer, sonst `HF_TOKEN`)* | Server | Nur für ein privates Repository |
+| `FMT_PHASENTEXT_THREADS` | Integer | Laufzeit-Standard | Server | CPU-Threads je Phase (gemessen: 4 Threads, 1,7 s je Phase) |
 | `FMT_M2V_MODEL_DIR` | Pfad oder `none` | `./models/m2v-qwen3-4b-256-edu` | Server + `download-m2v.mjs` | Speicherort für optionales Model2Vec-Modell |
 | `FMT_DATA_DIR` | Pfad | `<repo>/dist-data` | Server + `mcp:stdio` | Pfad zu den gebauten Katalog-Artefakten |
 | `FMT_WEB_DIR` | Pfad | `<repo>/apps/web/dist` | Server | Pfad zur gebauten Web-App |

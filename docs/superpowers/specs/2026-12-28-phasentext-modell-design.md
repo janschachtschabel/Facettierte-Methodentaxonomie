@@ -33,13 +33,14 @@ Der Modelltext ersetzt die Spalte „Ablauf“ (`methodProcedure`) der Phase. Le
 
 ## Schnittstelle
 
-`POST /api/assistant/phasentexte` mit derselben Nutzlast wie `/elaborate`. Antwort als NDJSON: zuerst `{ "start": { "phasen": n, "schaetzungMs": … } }`, dann je Phase `{ "phase": { "key", "nr", "von", "text", "restMs" } }`, am Ende `{ "fertig": { "dauerMs" } }`. Ohne Modell: 503 mit Hinweis, die App bleibt bei der Sofort-Fassung. `/api/meta` meldet `phasentextModell: { bereit, msJePhase }`. Limit wie die übrigen LLM-freien Rechenwege, aber höchstens eine laufende Anfrage je IP.
+`POST /api/assistant/phasentexte` mit derselben Nutzlast wie `/elaborate`. Antwort als NDJSON wie beim Material-Stream: zuerst `{ "typ": "start", "phasen", "schaetzungMs" }`, dann je Phase `{ "typ": "phase", "key", "nr", "von", "text", "restMs" }`, am Ende `{ "typ": "ende", …Ausarbeitung }` oder `{ "typ": "fehler" }`. Ohne Modell: 503 mit Hinweis, die App bleibt bei der Sofort-Fassung. Mehr als 60 wartende Phasen: ebenfalls 503 (ausgelastet). `/api/meta` meldet `phasentextModell: { bereit, modell, msJePhase }`. Limit wie die LLM-Routen (`LLM_RATE_LIMIT_PER_MIN`), weil eine Anfrage Sekunden CPU kostet; die Warteschlange rechnet über alle Anfragen eine Phase nach der anderen.
 
 MCP `elaborate_plan` und `/elaborate` nehmen `mode: "modell"` und antworten ohne Strom mit der fertigen Tabelle.
 
 ## Oberfläche
 
 - Schritt 4: Hauptknopf „Phasentexte ohne KI schreiben (ca. N s)“, wenn das Modell bereit ist. KI-Knopf schlicht daneben, nur sichtbar mit verfügbarem LLM.
+- Schritt 1: „Ablauf vorschlagen“ nutzt immer die Regeln und die lokalen Modelle, „Mit KI vorschlagen“ ist der zweite Knopf (vorher war mit verbundener KI der KI-Weg der Hauptknopf).
 - Material-Schritt: Hauptknopf „Material-Vorlage ohne KI“, KI-Material als zweiter Knopf.
 - Wartebalken (`Wartebalken.tsx`): Balken, „Phase 2 von 6 · noch etwa 7 s“, beim LLM „KI arbeitet · erfahrungsgemäß etwa 20 s“, mit `aria-live`.
 

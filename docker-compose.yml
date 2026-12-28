@@ -42,6 +42,11 @@ services:
       FMT_STUNDENLESER_REVISION: "${FMT_STUNDENLESER_REVISION-9b33c853f4d9fe1e0b596363c41157c5d8448604}"
       FMT_STUNDENLESER_TOKEN: "${FMT_STUNDENLESER_TOKEN:-}"
       FMT_STUNDENLESER_DTYPE: "${FMT_STUNDENLESER_DTYPE:-fp16}"
+      # Phasentext-Modell (mT5-small, ONNX fp32, ca. 395 MB, ca. 0,5 GB RAM): schreibt im letzten Baukastenschritt den Ablauf
+      # jeder Phase ohne LLM; wird beim ersten Start ins Volume geladen. FMT_PHASENTEXT_REPO leer setzen schaltet den Download ab.
+      FMT_PHASENTEXT_REPO: "${FMT_PHASENTEXT_REPO-JanSchachtschabel/fmt-phasentext-mt5-small-de}"
+      FMT_PHASENTEXT_REVISION: "${FMT_PHASENTEXT_REVISION-}"
+      FMT_PHASENTEXT_THREADS: "${FMT_PHASENTEXT_THREADS:-}"
       # Optional: lokales Model2Vec-Modell im Volume (/app/models/m2v-qwen3-4b-256-edu)
       FMT_M2V_MODEL_DIR: "${FMT_M2V_MODEL_DIR:-/app/models/m2v-qwen3-4b-256-edu}"
     volumes:

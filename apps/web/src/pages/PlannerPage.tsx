@@ -74,6 +74,7 @@ import { planModell, planModellHtml } from '../planner/planTabelle.js';
 import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/suchkernTeilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
+import { usePhasentextModell } from '../lib/phasentextModell.js';
 import {
   appendBlockToArrangement,
   collectUsedBlocks,
@@ -476,6 +477,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
   const [neueSpur, setNeueSpur] = useState<string | null>(null);
   const [entwurfAuf, setEntwurfAuf] = useState(false);
+  // Small model for the phase texts on the server (no KI); the planner offers it first.
+  const phasentextModell = usePhasentextModell();
   // Eine eingeschaltete Spur wird gleich geprüft (nach dem Rendern mit den neuen Gruppen).
   const [autoPruefen, setAutoPruefen] = useState(0);
   const pruefRef = useRef<(() => void) | null>(null);
@@ -2561,24 +2564,19 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
             </fieldset>
 
             <div className="bk-einstieg-aktionen">
-              {llmAvailable ? (
-                <>
-                  <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={busyAi || !canPropose} onClick={() => void runAiTranslate()}>
-                    {busyAi ? 'Vorschlag wird erstellt…' : 'Ablauf vorschlagen'}
-                  </button>
-                  <button
-                    type="button"
-                    className="bk-btn"
-                    disabled={liestText || !canPropose}
-                    onClick={() => void vorschlagen()}
-                    title="Nutzt nur die festen Regeln des Methodenkatalogs, ohne KI"
-                  >
-                    Ohne KI vorschlagen
-                  </button>
-                </>
-              ) : (
-                <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={liestText || !canPropose} onClick={() => void vorschlagen()}>
-                  {liestText ? 'Text wird gelesen…' : 'Ablauf vorschlagen'}
+              {/* Without KI is the main way; the KI is an extra button (Jan, 2026-12-28). */}
+              <button
+                type="button"
+                className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'}
+                disabled={liestText || busyAi || !canPropose}
+                onClick={() => void vorschlagen()}
+                title="Nutzt die Regeln des Methodenkatalogs und die lokalen Modelle, ohne KI"
+              >
+                {liestText ? 'Text wird gelesen…' : 'Ablauf vorschlagen'}
+              </button>
+              {llmAvailable && (
+                <button type="button" className="bk-btn" disabled={busyAi || liestText || !canPropose} onClick={() => void runAiTranslate()}>
+                  {busyAi ? 'KI erstellt den Vorschlag…' : 'Mit KI vorschlagen'}
                 </button>
               )}
               <button type="button" className="bk-btn bk-btn--klein" aria-pressed={listening} onClick={toggleDictation}>
@@ -3820,38 +3818,39 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               oben={
               <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
                 <div>
-                  <h3 id="bk-ki-titel">Feinschliff mit KI</h3>
+                  <h3 id="bk-ki-titel">{phasentextModell.bereit ? 'Phasen inhaltlich ausarbeiten' : 'Feinschliff mit KI'}</h3>
                   <p>
-                    {llmAvailable
-                      ? `Schneidet Aufgaben, Impulse und Beispiele auf ${thema ? `„${thema}“` : 'dein Thema'} zu, auch für Teilgruppen. Die Methoden bleiben dieselben.`
-                      : `Der Plan steht auch ohne KI. Verbunden ergänzt sie Aufgaben und Beispiele zu ${thema ? `„${thema}“` : 'deinem Thema'}.`}
+                    {phasentextModell.bereit
+                      ? `Ein kleines Modell schreibt den Ablauf jeder Phase zu ${thema ? `„${thema}“` : 'deinem Thema'} und zum Material, ohne KI.${llmAvailable ? ' Die KI ergänzt auf Wunsch Aufgaben und Beispiele.' : ''}`
+                      : llmAvailable
+                        ? `Schneidet Aufgaben, Impulse und Beispiele auf ${thema ? `„${thema}“` : 'dein Thema'} zu, auch für Teilgruppen. Die Methoden bleiben dieselben.`
+                        : `Der Plan steht auch ohne KI. Verbunden ergänzt sie Aufgaben und Beispiele zu ${thema ? `„${thema}“` : 'deinem Thema'}.`}
                   </p>
                 </div>
                 <div className="bk-aktionen">
-                  {llmAvailable ? (
-                    <>
-                      <button
-                        type="button"
-                        className="bk-btn bk-btn--klein"
-                        onClick={() => {
-                          setEntwurfAuf(true);
-                          requestAnimationFrame(() => document.getElementById('bk-entwurf')?.scrollIntoView?.({ block: 'start' }));
-                        }}
-                      >
-                        Phasen inhaltlich ausarbeiten
-                      </button>
-                      <button
-                        type="button"
-                        className="bk-btn bk-btn--klein"
-                        onClick={() => {
-                          setResourceTab('material');
-                          zuStation(4);
-                        }}
-                      >
-                        Material erstellen
-                      </button>
-                    </>
-                  ) : (
+                  {(phasentextModell.bereit || llmAvailable) && (
+                    <button
+                      type="button"
+                      className="bk-btn bk-btn--klein"
+                      onClick={() => {
+                        setEntwurfAuf(true);
+                        requestAnimationFrame(() => document.getElementById('bk-entwurf')?.scrollIntoView?.({ block: 'start' }));
+                      }}
+                    >
+                      Phasen inhaltlich ausarbeiten
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="bk-btn bk-btn--klein"
+                    onClick={() => {
+                      setResourceTab('material');
+                      zuStation(4);
+                    }}
+                  >
+                    Material erstellen
+                  </button>
+                  {!llmAvailable && (
                     <button type="button" className="bk-btn bk-btn--klein" onClick={() => setLlmSettingsOpen(true)}>
                       KI verbinden
                     </button>
@@ -3876,7 +3875,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               }
               material={
                 <>
-                  <Abschnitt id="bk-entwurf" titel="KI-Ausarbeitung, Entwurf und Export" zusatz="Phasen inhaltlich ausarbeiten (KI), Planungsprofil, ausführlicher Entwurf, Word, Moodle, JSON" offen={entwurfAuf}>
+                  <Abschnitt id="bk-entwurf" titel="Ausarbeitung, Entwurf und Export" zusatz="Phasen inhaltlich ausarbeiten (ohne KI oder mit KI), Planungsprofil, ausführlicher Entwurf, Word, Moodle, JSON" offen={entwurfAuf}>
                     <div className="no-print bk-aktionen" style={{ marginBottom: 'var(--s4)' }}>
                       <label>
                         <span className="bk-lbl">Planungsprofil</span>
