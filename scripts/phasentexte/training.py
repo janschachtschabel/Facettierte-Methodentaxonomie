@@ -4,9 +4,9 @@ Befehle (Einzelheiten in TRAINING.md):
   laengen    <modell> [teil]                 Tokenlängen von Eingabe und Ziel
   kuerzen    <modell> <ziel> [groesse]       Vokabular eines mT5 auf die Tokens der Daten kürzen
   trainieren <modell> <ziel> [vergleich|voll] [--epochen N] [--lr X] [--batch N] [--akku N] [--faktor 5]
-  erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N]
-  pruefen    <modell> <ordner> [validation|test] [--anzahl 300] [--material 100]
-  tempo      <modell> [--kerne 4] [--anzahl 5] [--strahlen N] [--fest TOKENS] [--sperre N, 0 = aus]
+  erzeugen   <modell> <phasen.jsonl> <texte.jsonl> [--strahlen N] [--sperre N, 0 = aus] [--wiederholung X]
+  pruefen    <modell> <ordner> [validation|test] [--anzahl 300] [--material 100] [--strahlen N] [--sperre N, 0 = aus] [--wiederholung X]
+  tempo      <modell> [--kerne 4] [--anzahl 5] [--fest TOKENS] [--strahlen N] [--sperre N, 0 = aus] [--wiederholung X]
 
 Daten: privater Datensatz JanSchachtschabel/phasentexte-eingaben (Konfiguration phasen)
 oder mit DATEN=<ordner> lokale Parquet-Dateien train/validation/test.parquet.
@@ -298,7 +298,13 @@ def befehl_trainieren(modell, ziel, art='vergleich', *args):
         json.dump(trainer.state.log_history, f, indent=1)
 
 
-def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0, sperre=4):
+def erzeugungsoptionen(args):
+    """Suchbreite, Sperre für wiederholte Wortfolgen (Tokens, 0 = aus) und Wiederholungsstrafe."""
+    return {'strahlen': option(args, '--strahlen', 1, int), 'sperre': option(args, '--sperre', 4, int),
+            'wiederholung': option(args, '--wiederholung', 1.0, float)}
+
+
+def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0, sperre=4, wiederholung=1.0):
     """fest > 0 erzwingt genau so viele Ausgabetokens (Tempo ungeübter Modelle)."""
     import torch
     laenge = {'max_new_tokens': fest, 'min_new_tokens': fest} if fest else {'max_new_tokens': MAX_AUS}
@@ -307,7 +313,8 @@ def erzeuge(m, tok, eingaben, strahlen=1, batch=16, fest=0, sperre=4):
         enc = tok([quelle(e) for e in eingaben[i:i + batch]], return_tensors='pt', padding=True,
                   truncation=True, max_length=MAX_EIN).to(m.device)
         with torch.no_grad():
-            ids = m.generate(**enc, num_beams=strahlen, no_repeat_ngram_size=sperre, **laenge)
+            ids = m.generate(**enc, num_beams=strahlen, no_repeat_ngram_size=sperre,
+                             repetition_penalty=wiederholung, **laenge)
         aus.extend(tok.batch_decode(ids, skip_special_tokens=True))
     return aus
 
@@ -319,7 +326,7 @@ def befehl_erzeugen(modell, phasen, texte, *args):
     m = AutoModelForSeq2SeqLM.from_pretrained(modell).to('cuda' if torch.cuda.is_available() else 'cpu').eval()
     with open(phasen, encoding='utf8') as f:
         zeilen = [json.loads(z) for z in f]
-    schreibe_texte(texte, [z['id'] for z in zeilen], erzeuge(m, tok, [z['eingabe'] for z in zeilen], option(args, '--strahlen', 1, int)))
+    schreibe_texte(texte, [z['id'] for z in zeilen], erzeuge(m, tok, [z['eingabe'] for z in zeilen], **erzeugungsoptionen(args)))
 
 
 def befehl_tempo(modell, *args):
@@ -332,14 +339,14 @@ def befehl_tempo(modell, *args):
     zeilen = fuers_training(lade_teil('test'))
     random.Random(SEED).shuffle(zeilen)
     eingaben = [z['eingabe'] for z in zeilen[:anzahl]]
-    strahlen, fest, sperre = option(args, '--strahlen', 1, int), option(args, '--fest', 0, int), option(args, '--sperre', 4, int)
-    erzeuge(m, tok, eingaben[:1], 1, 1, fest, sperre)
+    o, fest = erzeugungsoptionen(args), option(args, '--fest', 0, int)
+    erzeuge(m, tok, eingaben[:1], batch=1, fest=fest, **o)
     start = time.perf_counter()
-    texte = [erzeuge(m, tok, [e], strahlen, 1, fest, sperre)[0] for e in eingaben]
+    texte = [erzeuge(m, tok, [e], batch=1, fest=fest, **o)[0] for e in eingaben]
     dauer = time.perf_counter() - start
     woerter = [len(t.split()) for t in texte]
     eintoks = statistics.median(len(tok(quelle(e))['input_ids']) for e in eingaben)
-    print(json.dumps({'modell': modell, 'kerne': torch.get_num_threads(), 'sperre': sperre, 'eingabeTokens': eintoks, 'phasen': anzahl, 'sekunden': round(dauer, 2), 'jePhase': round(dauer / anzahl, 2),
+    print(json.dumps({'modell': modell, 'kerne': torch.get_num_threads(), **o, 'eingabeTokens': eintoks, 'phasen': anzahl, 'sekunden': round(dauer, 2), 'jePhase': round(dauer / anzahl, 2),
                       'woerterMedian': statistics.median(woerter)}, ensure_ascii=False))
 
 
@@ -357,7 +364,7 @@ def befehl_pruefen(modell, ziel, teil='validation', *args):
     for z in lade_teil('train'):
         for mat in z.get('material') or []:
             bekannt |= ngramme(mat.get('beschreibung') or '')
-    texte = erzeuge(m, tok, [z['eingabe'] for z in zeilen], option(args, '--strahlen', 1, int))
+    texte = erzeuge(m, tok, [z['eingabe'] for z in zeilen], **erzeugungsoptionen(args))
     phasen = [pruefzeile(z) for z in zeilen]
     funde = [maengel(x, p) for x, p in zip(texte, phasen)]
     fremd = [fremde_ngramme(x, z['eingabe'], bekannt) for x, z in zip(texte, zeilen)]
@@ -369,7 +376,7 @@ def befehl_pruefen(modell, ziel, teil='validation', *args):
     with open(os.path.join(ziel, 'funde.jsonl'), 'w', encoding='utf8') as f:
         for z, fs, fr in zip(zeilen, funde, fremd):
             f.write(json.dumps({'id': z['id'], 'funde': fs, 'fremd': fr}, ensure_ascii=False) + '\n')
-    ergebnis = dict(zusammenfassung(funde, [bool(p['material']) for p in phasen], texte, fremd), modell=modell, teil=teil)
+    ergebnis = dict(zusammenfassung(funde, [bool(p['material']) for p in phasen], texte, fremd), modell=modell, teil=teil, erzeugung=erzeugungsoptionen(args))
     with open(os.path.join(ziel, 'ergebnis.json'), 'w', encoding='utf8') as f:
         json.dump(ergebnis, f, ensure_ascii=False, indent=1)
     print(json.dumps(ergebnis, ensure_ascii=False))

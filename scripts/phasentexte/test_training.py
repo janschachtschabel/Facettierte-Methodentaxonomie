@@ -167,6 +167,15 @@ class Trainieren(unittest.TestCase):
             self.assertEqual(ergebnis.global_step, 2)
 
 
+class Erzeugung(unittest.TestCase):
+    def test_standard_ist_gierig_mit_sperre_4(self):
+        self.assertEqual(t.erzeugungsoptionen([]), {'strahlen': 1, 'sperre': 4, 'wiederholung': 1.0})
+
+    def test_optionen_aus_der_befehlszeile(self):
+        o = t.erzeugungsoptionen(['--strahlen', '4', '--sperre', '0', '--wiederholung', '1.2'])
+        self.assertEqual(o, {'strahlen': 4, 'sperre': 0, 'wiederholung': 1.2})
+
+
 class Texte(unittest.TestCase):
     def test_schreibt_texte_fuer_die_pruefung(self):
         with tempfile.TemporaryDirectory() as o:
