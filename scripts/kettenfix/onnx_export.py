@@ -32,7 +32,7 @@ tok = BertTokenizerFast.from_pretrained(quelle, do_lower_case=False) if bert els
 enc = (BertModel if bert else AutoModel).from_pretrained(quelle, attn_implementation="eager")
 h = enc.config.hidden_size
 koepfe = torch.nn.ModuleList([torch.nn.Linear(h, len(klassen[z])) for z in ZIELE])
-koepfe.load_state_dict(torch.load(os.path.join(quelle, "koepfe.pt")))
+koepfe.load_state_dict(torch.load(os.path.join(quelle, "koepfe.pt"), map_location="cpu"))
 
 
 class Export(torch.nn.Module):

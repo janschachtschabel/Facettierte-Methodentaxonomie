@@ -24,7 +24,7 @@ import {
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
-import { erkannteMerkmale, type LeseStand } from '../planner/erkannt.js';
+import { erkannteMerkmale, ladeMerkmalNamen, type LeseStand, type MerkmalName } from '../planner/erkannt.js';
 import { AnsatzVorschlaege } from '../components/baukasten/AnsatzVorschlaege.js';
 import { ErkannteMerkmale } from '../components/baukasten/ErkannteMerkmale.js';
 import { KnappeWahl } from '../components/baukasten/KnappeWahl.js';
@@ -306,6 +306,17 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [matchNotice, setMatchNotice] = useState<string | null>(null);
   /** What the last proposal was read from (choices, language model, local reader), for the control view. */
   const [leseStand, setLeseStand] = useState<LeseStand | null>(null);
+  // Names of the further features the local model reads (GET /api/elementmerkmale), loaded once a reading is there.
+  const [merkmalNamen, setMerkmalNamen] = useState<ReadonlyMap<string, MerkmalName>>(new Map());
+  const mitLesung = Boolean(leseStand?.lesung);
+  useEffect(() => {
+    if (!mitLesung || merkmalNamen.size) return;
+    let aktiv = true;
+    void ladeMerkmalNamen().then((m) => aktiv && setMerkmalNamen(m));
+    return () => {
+      aktiv = false;
+    };
+  }, [mitLesung, merkmalNamen.size]);
   // A proposal asked for by an example or the chain select: it runs once the fields of step 1 are set (next render).
   const [matchAuftrag, setMatchAuftrag] = useState<MatchAuftrag | null>(null);
   const runMatchRef = useRef<((a?: MatchAuftrag) => void) | null>(null);
@@ -1651,7 +1662,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       : [];
   // The line "Verstanden" and "Fehlt noch" read back from the last proposal (W13).
   const verstanden = matchResult ? verstandenAus(matchResult, labelOf, extractSubjectAndTopic(scenarioText).thema || undefined) : null;
-  const erkannt = matchResult && leseStand ? erkannteMerkmale(matchResult, leseStand, labelOf, bundle?.ketten ?? [], blocksById, new Set(scenarioRows.map((r) => r.methodId))) : null;
+  const erkannt = matchResult && leseStand ? erkannteMerkmale(matchResult, leseStand, labelOf, bundle?.ketten ?? [], blocksById, new Set(scenarioRows.map((r) => r.methodId)), merkmalNamen) : null;
   // Rule messages: only for methods in the arrangement (a proposal not taken or a method swapped out says nothing).
   // Method messages stand at their row in step 2; situation-level ones (no method) and those of a method in the
   // arrangement without a row of its own (e.g. in a slot) stand under "Hinweise zum Ablauf".

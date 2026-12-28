@@ -34,14 +34,33 @@ export interface SchrittGrund {
   begruendung?: MethodenBegruendung;
 }
 
+/** Name and value labels of a feature, as GET /api/elementmerkmale gives them. */
+export interface MerkmalName {
+  name: string;
+  werte: Record<string, string>;
+}
+
+/** Feature names for the further readings; an empty map when the server has none (the rows then show the ids). */
+export async function ladeMerkmalNamen(abruf: typeof fetch = fetch): Promise<ReadonlyMap<string, MerkmalName>> {
+  try {
+    const r = await abruf('/api/elementmerkmale');
+    if (!r.ok) return new Map();
+    const { merkmale = [] } = (await r.json()) as { merkmale?: Array<{ id: string; name: string; werte?: Record<string, string> }> };
+    return new Map(merkmale.map((m) => [m.id, { name: m.name, werte: m.werte ?? {} }]));
+  } catch {
+    return new Map();
+  }
+}
+
 export interface Erkannt {
   /** kontrolle: the model's own estimate, when it is sure and names another sequence. It never decides. */
   ablauf?: { label: string; grund: string; kontrolle?: string };
   ansatz: string;
   schritte: SchrittGrund[];
   merkmale: MerkmalZeile[];
-  /** Read by the model, not used for the sequence. */
+  /** Read by the model, not used for the sequence; readings without a value are only counted (ohneAngabe). */
   weitere: Array<{ feld: string; titel: string; wert: string; prozent: number; sicher: boolean }>;
+  ohneAngabe: number;
   modell?: { name: string; schwelleProzent: number };
 }
 
@@ -157,10 +176,14 @@ export function erkannteMerkmale(
   ketten: ReadonlyArray<Funktionskette>,
   blocksById: ReadonlyMap<string, Baustein>,
   /** Methods in the flow as it is now. */
-  imAblauf: ReadonlySet<string>
+  imAblauf: ReadonlySet<string>,
+  /** Names and value labels of the further features (GET /api/elementmerkmale), for the heads the vocabularies do not know. */
+  merkmalNamen: ReadonlyMap<string, MerkmalName> = new Map()
 ): Erkannt {
   const wertLabel = (feld: string, code: string) => {
     if (code === 'keine-angabe') return 'keine Angabe';
+    const eigen = merkmalNamen.get(feld)?.werte[code];
+    if (eigen) return eigen;
     if (code === 'anderes-fach') return 'anderes Fach';
     if (feld === 'fach') return code;
     if (feld === 'handlung') return handlungName(code);
@@ -199,12 +222,14 @@ export function erkannteMerkmale(
     return { feld, titel, wert: wertLabel(feld, code), herkunft, ...(gelesen && gelesen.wert !== code ? { nebenbei: `Modell: ${lesart}` } : {}) };
   });
 
-  const weitere = Object.entries(lesung?.merkmale ?? {})
-    .filter(([feld]) => !KETTENFELDER.includes(feld))
+  const ohneWert = (m: { wert: string; werte?: string[] }) => (m.werte ? !m.werte.some((w) => w !== 'keine-angabe') : m.wert === 'keine-angabe');
+  const sonst = Object.entries(lesung?.merkmale ?? {}).filter(([feld]) => !KETTENFELDER.includes(feld));
+  const weitere = sonst
+    .filter(([, m]) => !ohneWert(m))
     .map(([feld, m]) => ({
       feld,
-      titel: TITEL[feld] ?? feld,
-      wert: (m.werte?.length ? m.werte : [m.wert]).map((c) => wertLabel(feld, c)).join(', '),
+      titel: TITEL[feld] ?? merkmalNamen.get(feld)?.name ?? feld,
+      wert: (m.werte?.length ? m.werte.filter((c) => c !== 'keine-angabe') : [m.wert]).map((c) => wertLabel(feld, c)).join(', '),
       prozent: prozent(m.p),
       sicher: m.p >= lesung!.schwelle
     }))
@@ -223,6 +248,7 @@ export function erkannteMerkmale(
     schritte: schrittGruende(r, ketten, imAblauf),
     merkmale,
     weitere,
+    ohneAngabe: sonst.length - weitere.length,
     ...(lesung ? { modell: { name: lesung.modell, schwelleProzent: prozent(lesung.schwelle) } } : {})
   };
 }
