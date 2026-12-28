@@ -5,6 +5,7 @@ license: mit
 library_name: transformers
 pipeline_tag: text-generation
 base_model: deutsche-telekom/mt5-small-sum-de-mit-v1
+base_model_relation: finetune
 tags:
 - education
 - lesson-planning
