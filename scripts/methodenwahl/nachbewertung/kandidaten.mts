@@ -3,7 +3,8 @@
  *
  *   npx tsx scripts/methodenwahl/nachbewertung/kandidaten.mts <faelle.jsonl> <kandidaten.jsonl> [--oben=8] [--seed=42]
  *
- * Eingabe je Zeile (ohne Texte): fall, m {Kopf: [Werte]} mit allen gelesenen Köpfen, phasen [{nr, funktion|null}], verwendet [Kennungen].
+ * Eingabe je Zeile (ohne Texte): fall, m {Kopf: [Werte]} mit allen gelesenen Köpfen, phasen [{nr, funktion|null, verwendet?}], verwendet [Kennungen].
+ * Hat eine Phase ein eigenes Feld verwendet, gelten dort nur diese Methoden als verwendet, sonst die des ganzen Falls.
  * Ein WLO-Beitrag hat eine Phase nr 0 ohne Funktion. Je Phase: die verwendeten Methoden des Falls, die ersten --oben Methoden der App
  * (Methodenwert mit allen Köpfen und Fach wie tabellenStunde, Phasenwert der Phasenfunktion, Elementteil) und eine zufällige
  * Katalogmethode als Kontrolle, gemischt. Ohne Phasenfunktion zählt kein Phasenwert; WLO-Beiträge bekommen --oben plus zwei.
@@ -64,12 +65,13 @@ for (const f of zeilen) {
   if (!stunde) ohneWertung++;
   const grund = methoden.map((b) => (stunde ? methodenwert(D.methodenwerte, stunde, b) : 0) + elementteil(ew.gewichte, ew.profile[b.kennung], es));
   const r = zufall(f.fall);
-  const verwendet = (f.verwendet as string[]).filter((k) => kennungen.has(k));
+  const imFall = (f.verwendet as string[]).filter((k) => kennungen.has(k));
   const phasen: any[] = [];
   const kontrolle: Record<string, string> = {};
   const alle = new Set<string>();
   for (const p of f.phasen) {
     const fn = p.funktion ? [p.funktion] : [];
+    const verwendet = Array.isArray(p.verwendet) ? (p.verwendet as string[]).filter((k) => kennungen.has(k)) : imFall;
     const n = p.nr === 0 ? OBEN + 2 : OBEN;
     const rang = methoden.map((b, i) => ({ k: b.kennung, w: grund[i] + phasenwert(D.methodenwerte, fn, b.kennung) }))
       .sort((a, b) => b.w - a.w || (a.k < b.k ? -1 : 1));
