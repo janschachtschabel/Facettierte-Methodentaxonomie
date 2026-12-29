@@ -110,6 +110,15 @@ class Zusammenfassung(unittest.TestCase):
         self.assertTrue(z['gesamt'][1] < z['gesamt'][2])
         self.assertEqual(z['allein']['a'][0], 20.0)
 
+    def test_bereich_liegt_um_den_punktwert(self):
+        # Ziehungen lernen aus weniger verschiedenen Fällen und liegen im Mittel tiefer: der Bereich wird am Punktwert angelegt.
+        punkt = {'gesamt': 0.5}
+        zuege = [{'gesamt': 0.40 + i / 10000} for i in range(101)]
+        lo, hi = am.zusammenfassen(punkt, zuege, [])['gesamt'][1:]
+        self.assertLess(lo, 50.0)
+        self.assertGreater(hi, 50.0)
+        self.assertAlmostEqual(hi - 50.0, 50.0 - lo, places=1)
+
 
 if __name__ == '__main__':
     unittest.main()

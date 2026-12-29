@@ -78,7 +78,12 @@ def bewerte(X, Y, gruppen, teile, reihenfolgen=200, seed=SEED, ziehung=None):
 
 
 def bereich(punkt, zuege):
-    lo, hi = np.percentile(zuege, [2.5, 97.5]) if len(zuege) > 1 else (np.nan, np.nan)
+    """95-%-Bereich aus der Streuung der Ziehungen um ihr Mittel, angelegt am Punktwert (wie zusammenhang.bereich): Eine Ziehung enthält nur
+    rund 63 % verschiedene Fälle, ihr Modell erklärt deshalb im Mittel weniger."""
+    if len(zuege) > 1:
+        lo, hi = np.percentile(zuege, [2.5, 97.5]) - np.mean(zuege) + punkt
+    else:
+        lo = hi = np.nan
     return [round(100 * float(punkt), 2), round(100 * float(lo), 2), round(100 * float(hi), 2)]
 
 
@@ -96,6 +101,11 @@ def zusammenfassen(punkt, zuege, merkmale):
 
 
 ARBEIT = {}
+
+
+def _bereit(daten):
+    """Startet ein Arbeitsprozess neu (Windows: spawn), bekommt er die Daten hierüber."""
+    ARBEIT['daten'] = daten
 
 
 JE_TEIL = 20
@@ -124,7 +134,7 @@ def main(argv):
     stuecke = max(1, reihen // JE_TEIL)
     from concurrent.futures import ProcessPoolExecutor
     auftraege = [(None, reihen // stuecke, SEED + c) for c in range(stuecke)] + [(z, 0, SEED) for z in range(n)]
-    with ProcessPoolExecutor(int(opt.get('kerne', 3))) as pool:
+    with ProcessPoolExecutor(int(opt.get('kerne', 3)), initializer=_bereit, initargs=(ARBEIT['daten'],)) as pool:
         roh = list(pool.map(_eine, auftraege))
     punkt = roh[0][0]
     punkt['shapley'], rest = teile_zusammen(roh[:stuecke])
