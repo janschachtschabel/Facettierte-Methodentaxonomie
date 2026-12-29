@@ -167,6 +167,9 @@ for (const f of faelle) {
     basis[ziel].faelle += 1;
     if (x.treffer !== null) { basis[ziel].treffer.push(x.treffer); basis[ziel].gruppen.push(g); }
   }
+  // FAELLE_AUS=<datei>: Treffer je Fall für gepaarte Vergleiche (enthält Kennungen, nicht ins Repo).
+  if (process.env.FAELLE_AUS) fs.appendFileSync(process.env.FAELLE_AUS, JSON.stringify({ fall: f.fall, gruppe: g, ...Object.fromEntries(Object.entries(b).map(([z, x]) => [z, x.treffer])) }) + '\n');
+  if (process.env.NUR_BASIS) continue;
   const weglassen: Array<[string, string[]]> = [
     ...Object.keys(f.m).map((feld) => [feld, [feld]] as [string, string[]]),
     ...Object.entries(GRUPPEN).map(([g, fs]) => [`Gruppe: ${g}`, fs] as [string, string[]]),

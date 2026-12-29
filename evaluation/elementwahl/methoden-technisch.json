@@ -1,0 +1,60 @@
+{
+ "stand": "2026-12-29",
+ "app": "Stand 3e21e6d9 (data/methodenwerte.json und arten.methode mit allen 85 Köpfen, lückenfest)",
+ "faelle": "die 324 Prüffälle D2 mit Methodenetiketten aus WLO-Beiträgen (alle unter den 1.674 mit Sonnet-Lesung)",
+ "tabellen": "je Falte ohne ihre Fälle gelernt (scripts/methodenwahl/alle_koepfe.py --befehl=falten, fünf Falten nach Anbieter)",
+ "rechnung": "scripts/einfluss/alle_merkmale_app.mts mit FALTEN und FAELLE_AUS: Methodenwert plus Elementteil wie in der App, Fach nur in die Tabelle",
+ "leser": {
+  "bekannt": "Sonnet-Lesungen (GE-G1 bis G3, GD-E) und die Kernmerkmale der Beiträge, Fach aus den WLO-Metadaten",
+  "GeistBERT": "Dev-Modell (evaluation/elementwahl/geistbert-d2-dev.jsonl, hat D2 nicht gesehen), je Kopf der gelesene Wert bzw. die Werte, ohne keine-angabe; Kette aus dem Kopf kette"
+ },
+ "mass": {
+  "einzel": "Anteil der verwendeten Einzelmethoden unter den ersten 5 Einzelmethoden",
+  "gross": "Anteil der verwendeten Großformen unter den ersten 3 Großformen"
+ },
+ "bereich": "Mittel und 95-%-Bereich über 2.000 Ziehungen der Anbieter, Seed 42; gepaart je Fall",
+ "ziele": {
+  "einzel": {
+   "faelle": 301,
+   "anbieter": 70,
+   "bekannt": [
+    59.2,
+    49.1,
+    71.5
+   ],
+   "GeistBERT": [
+    56.9,
+    47.5,
+    67.0
+   ],
+   "GeistBERT gegen bekannt": [
+    -2.3,
+    -6.8,
+    0.7
+   ],
+   "schlechter": 27,
+   "besser": 17
+  },
+  "gross": {
+   "faelle": 44,
+   "anbieter": 20,
+   "bekannt": [
+    70.5,
+    54.0,
+    83.7
+   ],
+   "GeistBERT": [
+    69.3,
+    56.0,
+    81.1
+   ],
+   "GeistBERT gegen bekannt": [
+    -1.1,
+    -6.5,
+    7.4
+   ],
+   "schlechter": 3,
+   "besser": 3
+  }
+ }
+}
