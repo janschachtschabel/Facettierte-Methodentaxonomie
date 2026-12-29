@@ -1,0 +1,264 @@
+{
+ "kette": {
+  "lernfaelle": 2118,
+  "davon_auch_haiku": 1000,
+  "faelle": 400,
+  "strafe": 0.3,
+  "neue_spalten": 0,
+  "saetze": {
+   "Sonnet | heute": [
+    90.0,
+    87.1,
+    92.9
+   ],
+   "Sonnet | Tabelle neu": [
+    90.0,
+    87.1,
+    92.9
+   ],
+   "Sonnet | Tabelle neu und Elemente": [
+    92.2,
+    89.6,
+    94.9
+   ],
+   "Haiku | heute": [
+    87.8,
+    84.5,
+    91.0
+   ],
+   "Haiku | Tabelle neu": [
+    87.8,
+    84.5,
+    91.0
+   ],
+   "Haiku | Tabelle neu und Elemente": [
+    89.2,
+    86.2,
+    92.3
+   ],
+   "Haiku und GeistBERT | heute": [
+    91.8,
+    89.1,
+    94.4
+   ],
+   "Haiku und GeistBERT | Tabelle neu": [
+    91.8,
+    89.1,
+    94.4
+   ],
+   "Haiku und GeistBERT | Tabelle neu und Elemente": [
+    93.2,
+    90.8,
+    95.7
+   ],
+   "GeistBERT | heute": [
+    88.0,
+    84.8,
+    91.2
+   ],
+   "GeistBERT | Tabelle neu": [
+    88.0,
+    84.8,
+    91.2
+   ],
+   "GeistBERT | Tabelle neu und Elemente": [
+    89.5,
+    86.5,
+    92.5
+   ]
+  },
+  "gegen_heute": {
+   "Sonnet | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Sonnet | Tabelle neu und Elemente": [
+    2.2,
+    -0.3,
+    4.8
+   ],
+   "Sonnet | Elemente gegen Tabelle neu": [
+    2.2,
+    -0.3,
+    4.8
+   ],
+   "Haiku | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Haiku | Tabelle neu und Elemente": [
+    1.5,
+    -1.2,
+    4.2
+   ],
+   "Haiku | Elemente gegen Tabelle neu": [
+    1.5,
+    -1.2,
+    4.2
+   ],
+   "Haiku und GeistBERT | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Haiku und GeistBERT | Tabelle neu und Elemente": [
+    1.5,
+    -0.8,
+    3.8
+   ],
+   "Haiku und GeistBERT | Elemente gegen Tabelle neu": [
+    1.5,
+    -0.8,
+    3.8
+   ],
+   "GeistBERT | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "GeistBERT | Tabelle neu und Elemente": [
+    1.5,
+    -0.8,
+    3.8
+   ],
+   "GeistBERT | Elemente gegen Tabelle neu": [
+    1.5,
+    -0.8,
+    3.8
+   ]
+  }
+ },
+ "ansatz": {
+  "lernfaelle": 2118,
+  "davon_auch_haiku": 1000,
+  "faelle": 400,
+  "strafe": 0.3,
+  "neue_spalten": 0,
+  "saetze": {
+   "Sonnet | heute": [
+    99.0,
+    98.0,
+    100.0
+   ],
+   "Sonnet | Tabelle neu": [
+    99.0,
+    98.0,
+    100.0
+   ],
+   "Sonnet | Tabelle neu und Elemente": [
+    98.5,
+    97.3,
+    99.7
+   ],
+   "Haiku | heute": [
+    91.8,
+    89.1,
+    94.4
+   ],
+   "Haiku | Tabelle neu": [
+    91.8,
+    89.1,
+    94.4
+   ],
+   "Haiku | Tabelle neu und Elemente": [
+    92.0,
+    89.3,
+    94.7
+   ],
+   "Haiku und GeistBERT | heute": [
+    95.5,
+    93.5,
+    97.5
+   ],
+   "Haiku und GeistBERT | Tabelle neu": [
+    95.5,
+    93.5,
+    97.5
+   ],
+   "Haiku und GeistBERT | Tabelle neu und Elemente": [
+    94.8,
+    92.6,
+    96.9
+   ],
+   "GeistBERT | heute": [
+    93.0,
+    90.5,
+    95.5
+   ],
+   "GeistBERT | Tabelle neu": [
+    93.0,
+    90.5,
+    95.5
+   ],
+   "GeistBERT | Tabelle neu und Elemente": [
+    92.8,
+    90.2,
+    95.3
+   ]
+  },
+  "gegen_heute": {
+   "Sonnet | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Sonnet | Tabelle neu und Elemente": [
+    -0.5,
+    -1.2,
+    0.2
+   ],
+   "Sonnet | Elemente gegen Tabelle neu": [
+    -0.5,
+    -1.2,
+    0.2
+   ],
+   "Haiku | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Haiku | Tabelle neu und Elemente": [
+    0.2,
+    -1.0,
+    1.5
+   ],
+   "Haiku | Elemente gegen Tabelle neu": [
+    0.2,
+    -1.0,
+    1.5
+   ],
+   "Haiku und GeistBERT | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Haiku und GeistBERT | Tabelle neu und Elemente": [
+    -0.8,
+    -2.4,
+    0.9
+   ],
+   "Haiku und GeistBERT | Elemente gegen Tabelle neu": [
+    -0.8,
+    -2.4,
+    0.9
+   ],
+   "GeistBERT | Tabelle neu": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "GeistBERT | Tabelle neu und Elemente": [
+    -0.2,
+    -1.5,
+    1.0
+   ],
+   "GeistBERT | Elemente gegen Tabelle neu": [
+    -0.2,
+    -1.5,
+    1.0
+   ]
+  }
+ }
+}
