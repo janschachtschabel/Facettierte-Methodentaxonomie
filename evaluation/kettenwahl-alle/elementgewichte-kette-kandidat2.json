@@ -1,0 +1,330 @@
+{
+ "zielart": [
+  0.048,
+  -0.232
+ ],
+ "lernzielniveau": [
+  0.044,
+  -0.061
+ ],
+ "kompetenzbereich": [
+  0.044,
+  0.016
+ ],
+ "wissensart": [
+  0.092,
+  -0.102
+ ],
+ "lernprozess": [
+  -0.005,
+  0.026
+ ],
+ "anforderungsbereich": [
+  -0.066,
+  0.075
+ ],
+ "begleitziel": [
+  0.008,
+  -0.001
+ ],
+ "stoffumfang": [
+  -0.011,
+  0.04
+ ],
+ "komplexitaet": [
+  -0.017,
+  -0.023
+ ],
+ "sprachanforderung": [
+  0.027,
+  -0.028
+ ],
+ "zerlegbarkeit": [
+  0.047,
+  -0.019
+ ],
+ "strittigkeit": [
+  0.062,
+  0.016
+ ],
+ "entdeckbarkeit": [
+  -0.024,
+  -0.039
+ ],
+ "stundenfunktion": [
+  0.23,
+  -0.174
+ ],
+ "ausgangspunkt": [
+  0.01,
+  -0.131
+ ],
+ "anlass": [
+  0.074,
+  0.008
+ ],
+ "aufhaenger": [
+  0.11,
+  -0.089
+ ],
+ "problemfunktion": [
+  0.014,
+  -0.003
+ ],
+ "erkenntnisweg": [
+  0.095,
+  -0.074
+ ],
+ "reihenfolge": [
+  0.118,
+  -0.093
+ ],
+ "untersuchung": [
+  0.042,
+  -0.019
+ ],
+ "input": [
+  0.014,
+  -0.0
+ ],
+ "wissensquelle": [
+  0.055,
+  -0.029
+ ],
+ "aktivierung": [
+  0.018,
+  -0.002
+ ],
+ "vorlauf": [
+  0.194,
+  -0.194
+ ],
+ "erfahrungslernen": [
+  0.003,
+  -0.006
+ ],
+ "reflexion": [
+  0.023,
+  -0.003
+ ],
+ "transfer": [
+  0.028,
+  -0.057
+ ],
+ "uebung": [
+  0.006,
+  -0.009
+ ],
+ "ansatz": [
+  0.041,
+  -0.053
+ ],
+ "hauptarbeitsform": [
+  0.122,
+  -0.166
+ ],
+ "handlung": [
+  0.007,
+  -0.149
+ ],
+ "facharbeitsweise": [
+  -0.04,
+  -0.043
+ ],
+ "aktivitaet": [
+  -0.006,
+  0.034
+ ],
+ "kreativitaet": [
+  -0.039,
+  0.033
+ ],
+ "arbeitsgegenstand": [
+  0.036,
+  -0.162
+ ],
+ "ausdruck": [
+  0.032,
+  -0.048
+ ],
+ "repraesentation": [
+  0.04,
+  -0.021
+ ],
+ "diskurs": [
+  -0.003,
+  -0.036
+ ],
+ "perspektiven": [
+  -0.051,
+  0.01
+ ],
+ "weltbezug": [
+  0.061,
+  -0.111
+ ],
+ "praxis": [
+  0.041,
+  -0.033
+ ],
+ "anwendungsfeld": [
+  0.078,
+  -0.105
+ ],
+ "spielform": [
+  -0.034,
+  0.031
+ ],
+ "verfahren": [
+  0.107,
+  -0.024
+ ],
+ "anleitung": [
+  0.001,
+  -0.054
+ ],
+ "entscheidungsrecht": [
+  0.037,
+  -0.006
+ ],
+ "loesungsweg": [
+  0.009,
+  -0.011
+ ],
+ "problemstruktur": [
+  -0.033,
+  -0.002
+ ],
+ "rolle": [
+  0.023,
+  -0.014
+ ],
+ "regelung": [
+  0.01,
+  -0.025
+ ],
+ "lernwegorganisation": [
+  -0.006,
+  -0.009
+ ],
+ "sozialform": [
+  0.125,
+  -0.042
+ ],
+ "wer-mit-wem": [
+  -0.041,
+  0.018
+ ],
+ "zusammenarbeit": [
+  -0.031,
+  0.012
+ ],
+ "abhaengigkeit": [
+  -0.015,
+  -0.013
+ ],
+ "lernendenrolle": [
+  -0.029,
+  0.037
+ ],
+ "informationsverteilung": [
+  0.053,
+  -0.002
+ ],
+ "informationsfluss": [
+  0.018,
+  -0.006
+ ],
+ "gruppenbildung": [
+  0.069,
+  -0.012
+ ],
+ "zusammenfuehrung": [
+  0.007,
+  0.018
+ ],
+ "ergebnistraeger": [
+  0.046,
+  0.041
+ ],
+ "bewegungsmuster": [
+  0.037,
+  -0.018
+ ],
+ "stundenprodukt": [
+  -0.057,
+  -0.101
+ ],
+ "produktart": [
+  0.014,
+  0.054
+ ],
+ "darstellungsform": [
+  0.053,
+  -0.064
+ ],
+ "sicherung": [
+  0.073,
+  -0.04
+ ],
+ "rueckmeldung": [
+  0.059,
+  -0.011
+ ],
+ "rueckmeldeform": [
+  0.028,
+  -0.022
+ ],
+ "beurteilung": [
+  0.093,
+  -0.043
+ ],
+ "unterschied": [
+  0.047,
+  -0.033
+ ],
+ "zielstruktur": [
+  0.0,
+  -0.002
+ ],
+ "differenzierungsart": [
+  0.008,
+  0.018
+ ],
+ "zuweisung": [
+  0.017,
+  -0.003
+ ],
+ "lernstandskenntnis": [
+  0.03,
+  -0.011
+ ],
+ "unterstuetzung": [
+  0.021,
+  -0.021
+ ],
+ "heterogenitaet": [
+  0.018,
+  -0.012
+ ],
+ "vorwissen": [
+  0.021,
+  -0.052
+ ],
+ "material": [
+  0.077,
+  -0.054
+ ],
+ "bildungsstufe": [
+  0.039,
+  -0.078
+ ],
+ "fachbereich": [
+  0.081,
+  -0.035
+ ],
+ "vorliebe": [
+  0.05,
+  -0.052
+ ]
+}

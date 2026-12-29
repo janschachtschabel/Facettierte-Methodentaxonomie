@@ -48,3 +48,17 @@ Ergebnis `elementteil-zurueckgehalten.json`, passende Kette in %, gepaart, 95-%-
 | 400 D2, GeistBERT-Dev, nur die neun Kernköpfe | 86,5 | 85,5 | −1,0 (−2,8 bis +0,5) |
 
 An den Abläufen gesichert schlechter; der Elementteil ist an WLO-Stunden gelernt.
+
+## Elementteil der Kette, an allen Lernfällen gelernt (`elementgewichte-kette-kandidat2.json`)
+
+`scripts/kettenmodell/trainiere_elementteil.py kette`: dieselben 30.136 Lernfälle wie `trainiere_alle_werte.py` (ohne D2, Gewichte gold 50,
+wlo 10, Ablauf 1, Kopie mit den neun Kernköpfen), Ausgangswert die Tabelle außerhalb der Falte (C 0,01), 82 Merkmale. Strafe an Falte 0
+gewählt (`elementteil2-auswahl.json`): Ohne Elementteil trifft Falte 0 93,16 %, mit Elementteil 92,5 bis 92,8 %; gewählt wurde die stärkste
+Strafe (1000). Messung `elementteil2-zurueckgehalten.json`:
+
+| Prüfung | Tabelle | Tabelle und Elementteil | Elementteil gegen Tabelle |
+|---|---:|---:|---:|
+| 6.863 zurückgehaltene Abläufe, alle Köpfe | 92,0 | 92,2 | +0,1 (−0,2 bis +0,4) |
+| dieselben, nur die neun Kernköpfe | 88,9 | 88,6 | −0,3 (−0,6 bis +0,0) |
+| 400 D2, GeistBERT-Dev, alle Köpfe | 89,5 | 90,5 | +1,0 (+0,3 bis +2,0) |
+| 400 D2, GeistBERT-Dev, nur die neun Kernköpfe | 86,5 | 86,8 | +0,3 (+0,0 bis +0,8) |
