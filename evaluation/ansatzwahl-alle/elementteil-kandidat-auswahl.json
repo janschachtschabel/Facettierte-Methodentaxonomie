@@ -1,0 +1,37 @@
+{
+ "art": "ansatz",
+ "lernfaelle": 2118,
+ "merkmale": 82,
+ "falte_0_ohne_elementteil": 88.33,
+ "strafe": [
+  {
+   "strafe": 0.3,
+   "treffer": 87.62
+  },
+  {
+   "strafe": 1.0,
+   "treffer": 87.62
+  },
+  {
+   "strafe": 3.0,
+   "treffer": 87.85
+  },
+  {
+   "strafe": 10.0,
+   "treffer": 88.21
+  },
+  {
+   "strafe": 30.0,
+   "treffer": 88.09
+  },
+  {
+   "strafe": 100.0,
+   "treffer": 88.09
+  },
+  {
+   "strafe": 1000.0,
+   "treffer": 88.33
+  }
+ ],
+ "gewaehlt": 1000.0
+}

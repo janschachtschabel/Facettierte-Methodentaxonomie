@@ -45,3 +45,22 @@ Gegenüber: heutige Bauart ohne D2 gelernt (`ansatzwerte-heute-ohne-d2.json`, El
 
 Der Kandidat ist bei keinem Leser gesichert schlechter, auch nur mit den Kernköpfen nicht; gegen die Tabelle allein mit Haiku und GeistBERT
 gesichert besser. Damit erfüllt er die Regel. Der Kandidat hat keinen eigenen Elementteil.
+
+## Elementteil für den Kandidaten (`elementgewichte-ansatz-kandidat.json`, `messung-d2-elementteil.json`)
+
+`scripts/kettenmodell/trainiere_elementteil.py ansatz` auf `ansatzwerte-kandidat.json` als festem Ausgangswert (außerhalb der Falte), dieselben
+2.118 Lernfälle mit Kopie, 81 Merkmale. Strafe an Falte 0 gewählt: ohne Elementteil 88,33 %, mit 87,6 bis 88,3 %; gewählt 1000. An D2, gepaart:
+
+| Leser | Kandidat | Kandidat mit Elementteil | Unterschied | heute ohne D2 mit Elementteil | Kandidat mit Elementteil gegen sie |
+|---|---:|---:|---:|---:|---:|
+| Haiku | 88,0 | 88,5 | +0,5 (−0,2 bis +1,2) | 86,8 | +1,8 (−0,6 bis +4,1) |
+| Haiku und GeistBERT | 92,5 | 92,2 | −0,2 (−1,1 bis +0,6) | 91,2 | +1,0 (−1,1 bis +3,1) |
+| GeistBERT | 91,2 | 91,2 | +0,0 (−0,7 bis +0,7) | 91,0 | +0,2 (−2,0 bis +2,5) |
+| GeistBERT, nur neun Köpfe und ansatz | 87,2 | 88,0 | +0,8 (−0,1 bis +1,6) | 87,0 | +1,0 (−1,0 bis +3,0) |
+
+Der Elementteil ist nirgends gesichert schlechter und bleibt nach der Regel; er trägt wenig.
+
+## Auslieferung
+
+Wie die heutige Tabelle an allen 2.518 Fällen gelernt (mit D2): `ansatzwerte-auslieferung.json` (C 0,3, 545 Spalten, 85 Köpfe) und
+`elementgewichte-ansatz-auslieferung.json` (Strafe 1000, 81 Merkmale). An D2 lässt sich die Auslieferung nicht mehr messen.
