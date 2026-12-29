@@ -60,11 +60,11 @@
   "Regeln und Stundenleser": {
    "formen": {
     "behauptet": 18,
-    "bestaetigt": 9,
+    "bestaetigt": 10,
     "etiketten": 23,
-    "gefunden": 9,
-    "bestaetigt_prozent": 50,
-    "gefunden_prozent": 39.1
+    "gefunden": 10,
+    "bestaetigt_prozent": 55.6,
+    "gefunden_prozent": 43.5
    },
    "spannweite": {
     "behauptet": 10,

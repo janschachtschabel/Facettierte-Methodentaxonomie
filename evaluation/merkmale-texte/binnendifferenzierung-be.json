@@ -59,12 +59,12 @@
   },
   "Regeln und Stundenleser": {
    "formen": {
-    "behauptet": 83,
-    "bestaetigt": 64,
+    "behauptet": 87,
+    "bestaetigt": 75,
     "etiketten": 96,
-    "gefunden": 64,
-    "bestaetigt_prozent": 77.1,
-    "gefunden_prozent": 66.7
+    "gefunden": 75,
+    "bestaetigt_prozent": 86.2,
+    "gefunden_prozent": 78.1
    },
    "spannweite": {
     "behauptet": 136,
@@ -75,12 +75,12 @@
     "gefunden_prozent": 90.2
    },
    "dimensionen": {
-    "behauptet": 165,
-    "bestaetigt": 142,
+    "behauptet": 176,
+    "bestaetigt": 158,
     "etiketten": 178,
-    "gefunden": 142,
-    "bestaetigt_prozent": 86.1,
-    "gefunden_prozent": 79.8
+    "gefunden": 158,
+    "bestaetigt_prozent": 89.8,
+    "gefunden_prozent": 88.8
    },
    "ziel": {
     "behauptet": 58,
@@ -100,11 +100,11 @@
    },
    "grundlage": {
     "behauptet": 44,
-    "bestaetigt": 33,
+    "bestaetigt": 35,
     "etiketten": 43,
-    "gefunden": 33,
-    "bestaetigt_prozent": 75,
-    "gefunden_prozent": 76.7
+    "gefunden": 35,
+    "bestaetigt_prozent": 79.5,
+    "gefunden_prozent": 81.4
    }
   },
   "Stundenleser allein": {
