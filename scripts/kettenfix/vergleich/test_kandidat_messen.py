@@ -1,4 +1,8 @@
+import importlib.util
 import unittest
+
+if not all(importlib.util.find_spec(m) for m in ('numpy', 'scipy')):
+    raise unittest.SkipTest('numpy und scipy fehlt')
 
 from kandidat_messen import vergleiche
 
