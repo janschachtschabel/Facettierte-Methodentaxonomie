@@ -50,7 +50,7 @@ export function registriere(ctx: WerkzeugKontext) {
           .record(z.string().max(80), z.union([z.string().max(200), z.array(z.string().max(200)).max(20)]))
           .optional()
           .describe(
-            'Weitere Merkmale der Stunde, die du aus dem Text liest, unter den Namen der Elementmerkmale (Liste und Werte: describe_vocabulary feld "elementmerkmale"), z. B. {"beurteilung":"selbst"}. Ordnen Methoden und Großformen, filtern nichts'
+            'Weitere Merkmale, z. B. {"beurteilung":"selbst"}; Werte: describe_vocabulary feld "elementmerkmale". ordnet nur'
           ),
         teilgruppen,
         umfang: z.enum(['kompakt', 'voll', 'kandidaten']).optional().describe('kompakt (Standard; REST /plan antwortet ohne Angabe voll), voll oder kandidaten'),

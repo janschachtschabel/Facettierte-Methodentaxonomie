@@ -25,6 +25,29 @@ const WERT: Record<string, Record<string, string>> = {
 };
 const OHNE = 'keine-angabe';
 
+/**
+ * Genannte Merkmale (Anfragefeld merkmale, Namen und Werte am Element oder an der Stunde) unter den Namen der Stunde, wie sie die
+ * Ketten- und Ansatztabellen kennen. Steht ein Wert am Element für mehrere der Stunde („geuebt“ für „mittel“ und „hoch“), zählt
+ * jeder anteilig.
+ */
+export function alsStundenmerkmale(merkmale: Record<string, unknown> | undefined): Stundenwerte {
+  const out: Stundenwerte = {};
+  const stunde = Object.fromEntries(Object.entries(NAME).map(([s, e]) => [e, s]));
+  for (const [feld, wert] of Object.entries(merkmale ?? {})) {
+    const name = stunde[feld] ?? feld;
+    const amElement = NAME[name] ?? name;
+    const werte = [wert].flat().filter((w): w is string => typeof w === 'string' && w !== '' && w !== OHNE);
+    if (!werte.length) continue;
+    const ziel: Record<string, number> = (out[name] = {});
+    for (const w of werte) {
+      const quellen = Object.entries(WERT[amElement] ?? {}).filter(([, e]) => e === w).map(([s]) => s);
+      const alle = quellen.length ? quellen : [w];
+      for (const q of alle) ziel[q] = (ziel[q] ?? 0) + 1 / alle.length / werte.length;
+    }
+  }
+  return out;
+}
+
 /** Werte der Stunde aus Angaben (Text oder Liste je Feld) und gelesenen Verteilungen; eine Angabe geht der Lesung vor. */
 export function stundenwerte(angaben: Record<string, unknown>, verteilung: Record<string, Record<string, number>> = {}): Stundenwerte {
   const out: Stundenwerte = {};
@@ -104,6 +127,8 @@ export interface Elementwahl {
   profile: Record<string, Record<string, string[]>>;
   /** Merkmal am Element → Name und Werte mit Bezeichnung (Anfragefeld merkmale, Gründe). */
   merkmale: Record<string, { name: string; werte: Record<string, string> }>;
+  /** Dasselbe für die didaktischen Ansätze (Kennung ohne „approach.“), wenn data/elementgewichte.json sie gewichtet. */
+  ansatz?: { gewichte: Record<string, [number, number]>; profile: Record<string, Record<string, string[]>> };
 }
 
 interface ElementmerkmaleRoh {
@@ -113,15 +138,18 @@ interface ElementmerkmaleRoh {
 
 /** Gebaut aus data/elementmerkmale.json und data/elementgewichte.json (Katalogbündel, load-data). */
 export function elementwahlAus(daten: ElementmerkmaleRoh, gewichte: Elementgewichte): Elementwahl {
-  const g = gewichte.arten.methode ?? {};
-  const profile: Elementwahl['profile'] = {};
-  for (const [id, angaben] of Object.entries(daten.elemente)) {
-    if (!id.startsWith('methode:')) continue;
-    const p = Object.fromEntries(Object.entries(angaben).filter(([m, w]) => Object.hasOwn(g, m) && w.length));
-    if (Object.keys(p).length) profile[id.slice('methode:'.length)] = p;
-  }
+  const teil = (art: string) => {
+    const g = gewichte.arten[art] ?? {};
+    const profile: Elementwahl['profile'] = {};
+    for (const [id, angaben] of Object.entries(daten.elemente)) {
+      if (!id.startsWith(`${art}:`)) continue;
+      const p = Object.fromEntries(Object.entries(angaben).filter(([m, w]) => Object.hasOwn(g, m) && w.length));
+      if (Object.keys(p).length) profile[id.slice(art.length + 1)] = p;
+    }
+    return { gewichte: g, profile };
+  };
   const merkmale = Object.fromEntries(daten.merkmale.map((m) => [m.id, { name: m.name, werte: m.werte }]));
-  return { gewichte: g, profile, merkmale };
+  return { ...teil('methode'), merkmale, ...(gewichte.arten.ansatz ? { ansatz: teil('ansatz') } : {}) };
 }
 
 /** Name eines Merkmals am Element zu einem Namen an der Stunde (oder er selbst). */

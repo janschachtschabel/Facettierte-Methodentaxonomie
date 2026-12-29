@@ -177,7 +177,13 @@ def schreiben(eingang, katalog_pfad, ordner, ziel, sonnet='', befehl='schreiben'
     if befehl == 'schreiben':
         m, g = lerne_teil(W, katalog, neu, profile, el_merkmale)
         schreib(m.tabelle(mit_e(W), katalog, P), os.path.join(ziel, 'methodenwerte.json'))
-        with open(os.path.join(ziel, 'elementgewichte.json'), 'w', encoding='utf8', newline='\n') as f:
+        pfad = os.path.join(ziel, 'elementgewichte.json')
+        if os.path.exists(pfad):
+            # Die Gewichte anderer Arten (ansatz, von scripts/kettenfix/vergleich/aufsatz.py) bleiben stehen.
+            with open(pfad, encoding='utf8') as f:
+                alt = json.load(f)
+            g = {**alt, **{k: v for k, v in g.items() if k != 'arten'}, 'arten': {**alt.get('arten', {}), **g['arten']}}
+        with open(pfad, 'w', encoding='utf8', newline='\n') as f:
             json.dump(g, f, ensure_ascii=False, indent=1)
             f.write('\n')
         return

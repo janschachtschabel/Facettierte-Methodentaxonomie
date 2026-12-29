@@ -9,6 +9,8 @@
  * wiegt weniger. Die Kette, die der Leser direkt aus dem Text schätzt, zählt nicht mit, weil sie keinen Grund nennt.
  */
 
+import { alsStundenmerkmale } from './elementgewichte.js';
+
 /** Die sieben Stundenmerkmale (Anfragefelder, Schemas gleichen Namens in data/vocab.json). */
 export const STUNDENMERKMALE = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf'] as const;
 
@@ -91,12 +93,26 @@ export function merkmale(angaben: Record<string, unknown>, verteilung: Merkmalsv
     if (verteilung[m]) nimm(m, m, undefined);
     else for (const wert of [angaben[m]].flat()) nimm(m, m, wert);
   }
+  // Alle übrigen Merkmale (Stundenleser mit 85 Köpfen, Anfragefeld merkmale): Die Tabelle kennt die, die sie gewichtet;
+  // ein genannter Wert geht dem gelesenen vor. Unbekannte tragen nichts bei.
+  const schon = new Set(out.map((x) => x.feld));
+  const genannt = alsStundenmerkmale(angaben.merkmale as Record<string, unknown> | undefined);
+  for (const [feld, werte] of Object.entries({ ...verteilung, ...genannt })) {
+    if (schon.has(feld) || feld === 'handlung2') continue;
+    for (const [w, p] of Object.entries(werte)) out.push({ feld, wert: w, name: `${feld}=${w}`, p });
+  }
   return out;
 }
 
 /** Zahl der gesetzten Stundenmerkmale. */
 export function stundenmerkmaleGesetzt(angaben: Record<string, unknown>, verteilung: Merkmalsverteilung = {}): number {
   return STUNDENMERKMALE.filter((m) => verteilung[m] || (typeof angaben[m] === 'string' && angaben[m])).length;
+}
+
+/** Zusätzlicher Wert einer Spalte (etwa aus den Merkmalen des Elements) mit den Beiträgen, die ihn tragen. */
+export interface Zusatz {
+  wert: number;
+  gruende: WerteGrund[];
 }
 
 export interface Rang {
@@ -111,9 +127,15 @@ export interface Rang {
 }
 
 /** Verrechnet die Merkmale mit einer Gewichtstabelle: die erlaubten Spalten nach ihrer Summe, beste zuerst. */
-export function rangNachWerten(m: { achsen: number[]; gewichte: Record<string, number[]> }, ms: Merkmal[], erlaubt: (i: number) => boolean = () => true): Rang[] {
+export function rangNachWerten(
+  m: { achsen: number[]; gewichte: Record<string, number[]> },
+  ms: Merkmal[],
+  erlaubt: (i: number) => boolean = () => true,
+  zusatz?: (i: number) => Zusatz
+): Rang[] {
+  const dazu = m.achsen.map((_, i) => zusatz?.(i) ?? { wert: 0, gruende: [] });
   const rang = m.achsen
-    .map((achse, i) => ({ i, z: ms.reduce((s, x) => s + x.p * (m.gewichte[x.name]?.[i] ?? 0), achse) }))
+    .map((achse, i) => ({ i, z: ms.reduce((s, x) => s + x.p * (m.gewichte[x.name]?.[i] ?? 0), achse + dazu[i].wert) }))
     .filter(({ i }) => erlaubt(i))
     .sort((a, b) => b.z - a.z);
   if (!rang.length) return [];
@@ -125,6 +147,7 @@ export function rangNachWerten(m: { achsen: number[]; gewichte: Record<string, n
     p: Math.exp(z - max) / total,
     gruende: ms
       .map((x) => ({ feld: x.feld, wert: x.wert, beitrag: x.p * (m.gewichte[x.name]?.[i] ?? 0) }))
+      .concat(dazu[i].gruende)
       .filter((g) => g.beitrag > 0)
       .sort((a, b) => b.beitrag - a.beitrag)
       .filter((g, n, alle) => alle.findIndex((x) => x.feld === g.feld) === n)

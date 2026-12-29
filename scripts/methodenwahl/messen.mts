@@ -20,7 +20,7 @@ const ROOT = path.resolve(process.env.FMT_WURZEL || path.resolve(path.dirname(fi
 const zeilen = (p: string) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
 const json = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
-const planer = (werte: FmtData['methodenwerte'], elementwahl: FmtData['elementwahl'] = undefined) => {
+const planer = (werte: FmtData['methodenwerte'], elementwahl: FmtData['elementwahl'] = process.env.ELEMENTE === 'aus' ? undefined : D.elementwahl) => {
   const d = { ...D, methodenwerte: werte, elementwahl };
   const m = createMatcher(d, createValidator(d));
   return (a: MatchRequest) => {
@@ -37,6 +37,8 @@ if (befehl === 'gold') {
   const plane = planer(rest[0] === 'aus' ? undefined : json(rest[0]));
   let n = 0, exakt = 0, gut = 0, schlecht = 0;
   const rolle: Record<string, number[]> = {};
+  // GOLD_AUS=<datei.jsonl> schreibt je Schritt, ob die Wahl akzeptabel ist (für gepaarte Vergleiche).
+  const je_schritt: string[] = [];
   for (const c of json(path.join(G, 'method-gold-60-v1.0.json')).cases) {
     const { scenarioId: _s, quelle: _q, ...m } = merkmale.get(c.scenarioId) ?? {};
     const wahl = new Map(plane({ text: c.text, zieltyp: c.goldChain, ...m } as MatchRequest).teile.map((t) => [t.kettenschritt, t.baustein]));
@@ -48,8 +50,10 @@ if (befehl === 'gold') {
       gut += Number(ok);
       schlecht += Number(s.gold_unsuitable_methods.includes(w));
       (rolle[s.stepRole] ||= []).push(Number(ok));
+      je_schritt.push(JSON.stringify({ fall: c.scenarioId, schritt: s.stepId, wahl: w, ok }));
     }
   }
+  if (process.env.GOLD_AUS) fs.writeFileSync(process.env.GOLD_AUS, je_schritt.join('\n') + '\n');
   const je = Object.entries(rolle).map(([k, v]) => `${k} ${pz(v.reduce((a, b) => a + b, 0) / v.length)} (${v.length})`);
   console.log(`${n} Schritte: akzeptabel ${pz(gut / n)} %, erste Wahl des Golds ${pz(exakt / n)} %, ungeeignet ${pz(schlecht / n)} %; ${je.join(', ')}`);
 } else {

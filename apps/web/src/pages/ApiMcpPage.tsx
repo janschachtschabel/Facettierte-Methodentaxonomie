@@ -158,7 +158,7 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
     'GET /api/elementmerkmale/:element',
     <>
       Merkmale einer Methode, Großmethode, eines Ansatzes, Ablaufs, einer Hilfe oder Teilgruppe: was zum Kern gehört, was möglich ist und was eher nicht dazugehört
-      (z. B. <code>methode:abc-liste</code>, <code>ansatz:spielbasiert</code>). Von Sprachmodellen bestimmt. Die Merkmale der Methoden und Großformen ordnen auch die Wahl: Merkmale der Stunde unter diesen Namen gibt das Anfragefeld <code>merkmale</code> an. Ohne Element kommen alle Merkmale
+      (z. B. <code>methode:abc-liste</code>, <code>ansatz:spielbasiert</code>). Von Sprachmodellen bestimmt. Die Merkmale der Methoden und Großformen ordnen auch die Wahl: Merkmale der Stunde unter diesen Namen gibt das Anfragefeld <code>merkmale</code> an; sie wählen auch den Ablauf mit. Ohne Element kommen alle Merkmale
       mit Fragen und Werten; über MCP <code>get_methods</code> mit <code>umfang: "merkmale"</code>.
     </>
   ],

@@ -673,7 +673,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       feld: 'merkmale',
       typ: 'object',
       bedeutung:
-        'Weitere Merkmale der Stunde unter den Namen der Elementmerkmale (GET /api/elementmerkmale), je ein Wert oder eine Liste, z. B. {"beurteilung": "selbst", "material": ["text", "bild"]}. Ab drei gesetzten Stundenmerkmalen ordnen sie mit den Merkmalen der Methoden die Methoden und Großformen; sie filtern nichts'
+        'Weitere Merkmale der Stunde unter den Namen der Elementmerkmale (GET /api/elementmerkmale), je ein Wert oder eine Liste, z. B. {"beurteilung": "selbst", "material": ["text", "bild"]}. Ab drei gesetzten Stundenmerkmalen wählen sie den Ablauf mit (data/kettenwerte.json) und ordnen mit den Merkmalen der Methoden die Methoden und Großformen; sie filtern nichts'
     },
     {
       feld: 'planungsprofil',
@@ -4166,13 +4166,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ...Object.fromEntries(ZUSATZMERKMALE.map((m) => [m, anfrage[m]])),
         zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
         handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
-        handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
+        handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined,
+        merkmale: anfrage.merkmale
       };
       const nachMerkmalen = data.kettenwerte ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
       const werteWahl = given(anfrage.zieltyp) ? null : nachMerkmalen;
       // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
-      const grundText = ({ feld, wert }: { feld: string; wert: string }) =>
-        `${FELD_BEZEICHNUNG[feld] ?? feld} „${feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert)}“`;
+      const grundText = ({ feld, wert }: { feld: string; wert: string }) => {
+        // Merkmale, die nur der Stundenleser mit 85 Köpfen liest, tragen ihre Bezeichnung aus data/elementmerkmale.json.
+        const amElement = FELD_BEZEICHNUNG[feld] ? undefined : data.elementwahl?.merkmale[merkmalAmElement(feld)];
+        if (amElement) return `${amElement.name} „${amElement.werte[wert] ?? wert}“`;
+        return `${FELD_BEZEICHNUNG[feld] ?? feld} „${feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert)}“`;
+      };
       const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;
       if (werteWahl && werteKetteGewaehlt) {
         const traeger = werteWahl.gruende.map(grundText);
@@ -4342,7 +4347,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ? [{ ...(andere.find((k) => k.id === zweite.id) ?? { id: zweite.id, label: zweite.label }), genannt: true as const }, ...andere.filter((k) => k.id !== zweite.id)]
         : andere;
       const grossformen = grossformenFuer(a, ketten.find((k) => k.id === res.kette?.id) ?? ketten[0], geplant);
-      const ansaetze = data.ansatzwerte ? ansatzVorschlaege(data.ansatzwerte, angaben, anfrage.merkmalsverteilung, list(anfrage.ansatzfamilie).map(String), data.ansatzfamilien) : [];
+      // Merkmale der Ansätze (data/elementmerkmale.json) ordnen mit (evaluation/elementwahl/ERGEBNIS.md).
+      const ea = data.elementwahl?.ansatz;
+      const esAnsatz = ea ? elementStunde(anfrage) : undefined;
+      const ansatzZusatz =
+        ea && esAnsatz
+          ? (id: string) => {
+              const profil = ea.profile[id.replace(/^approach\./, '')];
+              return {
+                wert: elementteil(ea.gewichte, profil, esAnsatz),
+                gruende: elementGruende(ea.gewichte, profil, esAnsatz, 3).map((g) => ({ feld: g.merkmal, wert: g.wert, beitrag: g.beitrag }))
+              };
+            }
+          : undefined;
+      const ansaetze = data.ansatzwerte
+        ? ansatzVorschlaege(data.ansatzwerte, angaben, anfrage.merkmalsverteilung, list(anfrage.ansatzfamilie).map(String), data.ansatzfamilien, ansatzZusatz)
+        : [];
       return Object.assign(head, res, {
         ...(grossformen.length ? { grossformen } : {}),
         ...(ansaetze.length ? { ansatzVorschlaege: ansaetze.map((x) => ({ id: x.id, label: x.label, p: Math.round(x.p * 1000) / 1000, gruende: x.gruende.map(grundText), ...(x.genannt ? { genannt: true as const } : {}) })) } : {}),

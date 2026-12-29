@@ -85,4 +85,28 @@ describe('Wertebasierte Kettenwahl', () => {
     const r = werteKette(klein, { stundenfunktion: 'diagnose', ausgangspunkt: 'neu', sozialform: 'neu' });
     expect(r?.kette).toBe('d');
   });
+  it('übrige gelesene Merkmale zählen mit, sobald die Tabelle sie kennt', () => {
+    const t: Kettenwerte = { ...klein, gewichte: { ...klein.gewichte, 'interaktion=klasse': [0, 0, 5] } };
+    const drei = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
+    expect(werteKette(t, drei)?.kette).toBe('d');
+    const r = werteKette(t, drei, () => true, { interaktion: { klasse: 0.9, paar: 0.1 } });
+    expect(r?.kette).toBe('k');
+    expect(r!.gruende[0]).toMatchObject({ feld: 'interaktion', wert: 'klasse' });
+  });
+
+  it('genannte Merkmale (Feld merkmale) zählen mit, auch unter dem Namen und Wert am Element', () => {
+    const t: Kettenwerte = {
+      ...klein,
+      gewichte: { ...klein.gewichte, 'interaktion=klasse': [0, 0, 5], 'selbststaendigkeit=mittel': [0, 0, 4], 'selbststaendigkeit=hoch': [0, 0, 4] }
+    };
+    const drei = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
+    expect(werteKette(t, { ...drei, merkmale: { 'wer-mit-wem': 'klasse' } })?.kette).toBe('k');
+    expect(werteKette(t, { ...drei, merkmale: { interaktion: ['klasse'] } })?.kette).toBe('k');
+    // „geuebt“ am Element steht für „mittel“ und „hoch“ der Stunde: je zur Hälfte.
+    const r = werteKette(t, { ...drei, merkmale: { selbststaendigkeit: 'geuebt' } });
+    expect(r?.kette).toBe('k');
+    expect(r!.gruende[0]).toMatchObject({ feld: 'selbststaendigkeit', beitrag: 2 });
+    // Ein gelesener Wert desselben Merkmals tritt hinter dem genannten zurück.
+    expect(werteKette(t, { ...drei, merkmale: { interaktion: 'paar' } }, () => true, { interaktion: { klasse: 1 } })?.kette).toBe('d');
+  });
 });

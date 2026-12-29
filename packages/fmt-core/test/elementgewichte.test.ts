@@ -61,6 +61,13 @@ describe('elementwahlAus', () => {
     expect(e.merkmale.sozialform).toEqual({ name: 'Sozialform', werte: { gruppe: 'Gruppe', paar: 'Paar' } });
     expect(e.merkmale.material.werte).toEqual({ text: 'Text' });
     expect(e.gewichte).toBe(g.arten.methode);
+    expect(e.ansatz).toBeUndefined();
+  });
+
+  it('baut den Teil der Ansätze, wenn es Gewichte für sie gibt', () => {
+    const e = elementwahlAus(daten as never, { version: 1, arten: { ...g.arten, ansatz: { sozialform: [2, -1] } } });
+    expect(e.ansatz).toEqual({ gewichte: { sozialform: [2, -1] }, profile: { x: { sozialform: ['paar'] } } });
+    expect(e.profile).toEqual({ a: { sozialform: ['gruppe'] } });
   });
 });
 
