@@ -62,3 +62,7 @@ Strafe (1000). Messung `elementteil2-zurueckgehalten.json`:
 | dieselben, nur die neun Kernköpfe | 88,9 | 88,6 | −0,3 (−0,6 bis +0,0) |
 | 400 D2, GeistBERT-Dev, alle Köpfe | 89,5 | 90,5 | +1,0 (+0,3 bis +2,0) |
 | 400 D2, GeistBERT-Dev, nur die neun Kernköpfe | 86,5 | 86,8 | +0,3 (+0,0 bis +0,8) |
+
+Nirgends gesichert schlechter, an D2 mit allen Köpfen gesichert besser; an den Abläufen ändert er praktisch nichts. **In der App seit dem
+29.12.2026:** `arten.kette` in `data/elementgewichte.json` ist `elementgewichte-kette-kandidat2.json`. Die Kettenwahl rechnet damit die
+538 Gewichte der Tabelle (alle Köpfe) und den Elementteil mit 82 Merkmalen der Ketten. Der erste Elementteil (nur WLO) bleibt draußen.

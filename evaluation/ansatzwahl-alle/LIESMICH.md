@@ -64,3 +64,6 @@ Der Elementteil ist nirgends gesichert schlechter und bleibt nach der Regel; er 
 
 Wie die heutige Tabelle an allen 2.518 Fällen gelernt (mit D2): `ansatzwerte-auslieferung.json` (C 0,3, 545 Spalten, 85 Köpfe) und
 `elementgewichte-ansatz-auslieferung.json` (Strafe 1000, 81 Merkmale). An D2 lässt sich die Auslieferung nicht mehr messen.
+
+**In der App seit dem 29.12.2026:** `data/ansatzwerte.json` ist `ansatzwerte-auslieferung.json`, `arten.ansatz` in `data/elementgewichte.json`
+ist `elementgewichte-ansatz-auslieferung.json`. Die Ansatzwahl gewichtet damit alle 85 Köpfe des Stundenlesers und 81 Merkmale der Ansätze.
