@@ -7,6 +7,9 @@
 Leser: Haiku (neun Merkmale aus D2.jsonl und die neuen aus den GH-Lesungen), Haiku und GeistBERT (je zur Hälfte, wo beide lesen),
 GeistBERT (alle Köpfe des Dev-Modells) und GeistBERT nur mit den neun Merkmalen und dem Ansatz (lückenfest: fehlen die übrigen,
 darf der Kandidat nicht schlechter wählen). Treffer: Kette die erste Wahl, Ansatz eine der ersten zwei. Gepaart je Fall gegen heute.
+
+Beim Ansatz dürfen --sechs und --sieben fehlen: Dann sind die Prüffälle die Fälle von D2.jsonl mit Ansatzlesung (A.jsonl), Haiku- und
+GeistBERT-Lesung; passend sind erste und zweite Wahl der Ansatzlesung, wie in ansatzfaelle.
 """
 import json
 import os
@@ -14,7 +17,7 @@ import sys
 
 import numpy as np
 
-from ansatz_messen import ansatzfaelle, treffer_unter
+from ansatz_messen import ansatzfaelle, treffer_unter, wahlen
 from aufsatz import Tabelle, softmax
 from mehrere_leser import aus_geistbert, aus_llm, gemeinsam
 from merkmale_messen import FELDER, lies
@@ -40,11 +43,19 @@ def vergleiche(heute, kandidat, faelle, leser, aufgabe):
     return out
 
 
-def main(aufgabe, kandidat, ziel, heute, lesungen, sechs, sieben, haiku, geistbert, ansaetze=None):
+def ansatz_pruefaelle(faelle, A):
+    """Prüffälle des Ansatzes ohne die Merkmalsdateien: je Fall mit Ansatzlesung erste und zweite Wahl."""
+    return [{'fall': f, 'ok': set(wahlen(A[f]))} for f in faelle if f in A and wahlen(A[f])]
+
+
+def main(aufgabe, kandidat, ziel, heute, lesungen, haiku, geistbert, sechs=None, sieben=None, ansaetze=None):
     D2, H, gb = lies(lesungen, 'D2.jsonl'), zusammen(haiku), lies(geistbert)
-    faelle = lade(lesungen, sechs, sieben)
-    if aufgabe == 'ansatz':
-        faelle = ansatzfaelle(faelle, lies(ansaetze, 'A.jsonl'))
+    if aufgabe == 'ansatz' and not (sechs and sieben):
+        faelle = ansatz_pruefaelle(sorted(D2), lies(ansaetze, 'A.jsonl'))
+    else:
+        faelle = lade(lesungen, sechs, sieben)
+        if aufgabe == 'ansatz':
+            faelle = ansatzfaelle(faelle, lies(ansaetze, 'A.jsonl'))
     pruef = [d for d in faelle if d['fall'] in D2 and d['fall'] in H and d['fall'] in gb]
     koepfe = sorted({k for v in gb.values() for k in v if k != 'fall'})
     kern = [*FELDER, 'ansatz']

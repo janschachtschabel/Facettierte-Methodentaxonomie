@@ -33,3 +33,18 @@ D2: `geistbert-d2-dev.jsonl`. Keine Prüfung ist gesichert schlechter; alle drei
 
 Etiketten und Lesungen stammen von Claude-Modellen. Abläufe im Lernen und die zurückgehaltenen Abläufe sind gleich erzeugt und gleich beschriftet;
 der Gewinn bei (a) kann deshalb höher ausfallen als an echten Stunden. An D2 wurden schon viele Varianten verglichen.
+
+## Elementteil der Kette (`elementgewichte-kette-kandidat.json`) an den zurückgehaltenen Abläufen
+
+`scripts/kettenfix/vergleich/zurueckgehalten_kette.py --elemente-neu=…`: Tabelle `data/kettenwerte.json` plus Elementteil wie `elementteil`
+in `packages/fmt-core/src/elementgewichte.ts` (Profile `kette:<id>` aus `data/elementmerkmale.json`), gegen die Tabelle allein.
+Ergebnis `elementteil-zurueckgehalten.json`, passende Kette in %, gepaart, 95-%-Bereich:
+
+| Prüfung | Tabelle | Tabelle und Elementteil | Elementteil gegen Tabelle |
+|---|---:|---:|---:|
+| 6.863 zurückgehaltene Abläufe, alle Köpfe | 92,0 | 90,0 | −2,0 (−2,6 bis −1,4) |
+| dieselben, nur die neun Kernköpfe | 88,9 | 86,6 | −2,3 (−2,8 bis −1,8) |
+| 400 D2, GeistBERT-Dev, alle Köpfe | 89,5 | 91,3 | +1,8 (−0,3 bis +3,8) |
+| 400 D2, GeistBERT-Dev, nur die neun Kernköpfe | 86,5 | 85,5 | −1,0 (−2,8 bis +0,5) |
+
+An den Abläufen gesichert schlechter; der Elementteil ist an WLO-Stunden gelernt.

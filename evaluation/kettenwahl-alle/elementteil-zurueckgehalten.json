@@ -1,0 +1,112 @@
+{
+ "stand": "2026-12-29",
+ "tabelle": "data/kettenwerte.json (45ff7983)",
+ "elementteil": "evaluation/kettenwahl-alle/elementgewichte-kette-kandidat.json",
+ "profile": "data/elementmerkmale.json (kette:<id>)",
+ "leser": "GeistBERT Fassung 4 (zurückgehalten), Dev-Modell v5-geistbert-base-dev-alt2-s42 (D2)",
+ "maszstab": {
+  "zurueckgehalten": "kette_ok, training-paket-2026-12-25-2/daten-zurueckgehalten.jsonl",
+  "D2": "kette oder zweite aus evaluation/kettenfix/parameterlisten/lesungen/K.jsonl"
+ },
+ "rechnung": "Summe der Tabelle plus elementteil wie packages/fmt-core/src/elementgewichte.ts; Bereich 95 % über 4.000 Ziehungen der Fälle, Seed 42",
+ "zurueckgehalten_alle_koepfe": {
+  "faelle": 6863,
+  "koepfe": "alle",
+  "elementteil": {
+   "heute": false,
+   "neu": true
+  },
+  "zu_wenig_merkmale": 0,
+  "anders": 443,
+  "Tabelle": [
+   92.04,
+   91.39,
+   92.67
+  ],
+  "Tabelle und Elementteil": [
+   90.02,
+   89.32,
+   90.72
+  ],
+  "Elementteil gegen Tabelle": [
+   -2.03,
+   -2.64,
+   -1.43
+  ]
+ },
+ "zurueckgehalten_neun_koepfe": {
+  "faelle": 6863,
+  "koepfe": "kern",
+  "elementteil": {
+   "heute": false,
+   "neu": true
+  },
+  "zu_wenig_merkmale": 0,
+  "anders": 284,
+  "Tabelle": [
+   88.9,
+   88.14,
+   89.64
+  ],
+  "Tabelle und Elementteil": [
+   86.62,
+   85.79,
+   87.43
+  ],
+  "Elementteil gegen Tabelle": [
+   -2.27,
+   -2.75,
+   -1.81
+  ]
+ },
+ "d2_alle_koepfe": {
+  "faelle": 400,
+  "koepfe": "alle",
+  "elementteil": {
+   "heute": false,
+   "neu": true
+  },
+  "zu_wenig_merkmale": 0,
+  "anders": 17,
+  "Tabelle": [
+   89.5,
+   86.5,
+   92.5
+  ],
+  "Tabelle und Elementteil": [
+   91.25,
+   88.5,
+   94.0
+  ],
+  "Elementteil gegen Tabelle": [
+   1.75,
+   -0.25,
+   3.75
+  ]
+ },
+ "d2_neun_koepfe": {
+  "faelle": 400,
+  "koepfe": "kern",
+  "elementteil": {
+   "heute": false,
+   "neu": true
+  },
+  "zu_wenig_merkmale": 0,
+  "anders": 12,
+  "Tabelle": [
+   86.5,
+   83.0,
+   89.75
+  ],
+  "Tabelle und Elementteil": [
+   85.5,
+   81.75,
+   89.0
+  ],
+  "Elementteil gegen Tabelle": [
+   -1.0,
+   -2.75,
+   0.5
+  ]
+ }
+}
