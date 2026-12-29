@@ -7,12 +7,14 @@ Alle Werte in Prozent, Bereiche 95 % (gepaart, Bootstrap über Fälle bzw. Anbie
 
 | Elementart | ausgeliefert | Grund |
 |---|---|---|
-| Kette | **Tabelle neu**: `data/kettenwerte.json` mit Gewichten für 59 neue Merkmale und den Ansatz, die bisherigen Gewichte unverändert | an den 400 Prüffällen mit Haiku und GeistBERT +5,8 (+2,9 bis +8,6), ohne Sprachmodell +4,0 (+1,4 bis +6,6); Elemente bringen nichts dazu |
+| Kette | **heute** (`data/kettenwerte.json` unverändert) | an den 400 Prüffällen gesichert besser (Haiku und GeistBERT +5,8, +2,9 bis +8,6), aber an den 6.863 zurückgehaltenen Abläufen ohne Sprachmodell gesichert schlechter: −2,3 (−3,0 bis −1,5) |
 | Ansatz | **heute** (`data/ansatzwerte.json` unverändert) | neue Merkmale nur +1,0 (−1,1 bis +3,1), mit Elementen +1,2 (−1,1 bis +3,6): nicht gesichert |
 | Einzelmethoden, Großformen | **Tabelle neu und Elemente** (`data/methodenwerte.json`, `data/elementgewichte.json`) | Einzelmethoden unter fünf +6,7 (+5,5 bis +8,2); Großformen +4,3 (−0,8 bis +8,6); im Plan der App und am Methoden-Gold nicht gesichert anders |
 
 Die Merkmale der Elemente (`data/elementmerkmale.json`) gehen damit gewichtet in die Wahl der Methoden und Großformen ein. Bei Kette und Ansatz
-trugen sie nichts Gesichertes bei und bleiben dort Anzeige. Die neuen Merkmale der Stunde zählen in der Kettenwahl über die Tabelle.
+trugen sie nichts Gesichertes bei und bleiben dort Anzeige. Die neuen Merkmale der Stunde wählen die Kette noch nicht mit: Die an WLO-Stunden gelernten
+Gewichte verschieben die Wahl bei den künstlichen Abläufen zum Schlechteren. Der Kern liest sie schon (Anfragefeld `merkmale`, alle Köpfe des Stundenlesers),
+eine Tabelle, die sie gewichtet, wirkt also ohne Codeänderung.
 
 ## Kette und Ansatz (`kette-ansatz-aufsatz.json`)
 
@@ -27,11 +29,15 @@ Prüffällen. GeistBERT liest mit dem Dev-Modell, das diese Fälle nicht gesehen
 | **Haiku und GeistBERT** | 87,5 | **93,2** | **+5,8 (+2,9 bis +8,6)** | 91,2 | 92,2 | +1,0 (−1,1 bis +3,1) | 92,5 | +1,2 (−1,1 bis +3,6) |
 | GeistBERT (ohne Sprachmodell) | 86,8 | 90,8 | +4,0 (+1,4 bis +6,6) | 90,0 | 91,0 | +1,0 (−1,0 bis +3,0) | 91,2 | +1,2 (−0,9 bis +3,4) |
 
-Kette mit Elementen: Haiku und GeistBERT 92,8 (+5,2), ohne Sprachmodell 91,2 (+4,5); gegen Tabelle neu nicht gesichert. Die Regel nimmt die Variante mit
-dem höheren Mittel beim Hauptleser: Tabelle neu.
+Kette mit Elementen: Haiku und GeistBERT 92,8 (+5,2), ohne Sprachmodell 91,2 (+4,5); gegen Tabelle neu nicht gesichert.
 
-Rechenweg: `scripts/kettenfix/vergleich/aufsatz.py … --basis=<ausgelieferte Tabellen>`. Die App rechnet dasselbe: An den 400 Prüffällen wählt
-`werteKette` mit GeistBERTs Lesung in allen 400 Fällen dieselbe Kette wie das Skript.
+**Zurückgehaltene Abläufe** (`kette-zurueckgehalten.json`, Regel 2): 6.863 künstliche Abläufe, nie im Training, GeistBERT Fassung 4 ohne Sprachmodell,
+Maßstab die Ketten des Pakets (`kette_ok`). Heute 87,3, Tabelle neu 85,1, −2,3 (−3,0 bis −1,5), in 717 Fällen eine andere Kette. Damit scheidet
+Tabelle neu nach der Regel aus. Wahrscheinlicher Grund: Die ausgelieferte Tabelle ist zum größten Teil an künstlichen Abläufen gelernt, der Aufsatz nur an
+WLO-Stunden. Ein Aufsatz, der auch an den Trainingsabläufen lernt, ist ungemessen. Der Testsatz wurde deshalb nicht gelesen.
+
+Rechenweg: `scripts/kettenfix/vergleich/aufsatz.py … --basis=<ausgelieferte Tabellen>`, `zurueckgehalten_kette.py`. Die App rechnet dasselbe: An den
+400 Prüffällen wählte `werteKette` mit der neuen Tabelle und GeistBERTs Lesung in allen 400 Fällen dieselbe Kette wie das Skript.
 
 ## Methoden und Großformen (`methoden-bekannt.json`, `methoden-app.json`)
 
@@ -60,8 +66,8 @@ neun Schritte anders. Beides nicht gesichert anders.
 - **Methoden** wurden an WLO-Beiträgen gemessen; die Methoden der künstlichen Abläufe sind bewusst unabhängig von der FMT und taugen nicht als Maßstab.
   Der Weg ohne Sprachmodell ist bei den Methoden deshalb nur an den Prüffällen geprüft.
 - **Zurückgehaltene Abläufe**: geprüft wird nur die Kette (Etiketten der Abläufe); für den Ansatz tragen sie kein Etikett im Sinn des Registers.
+- **Testsatz**: nicht gelesen, weil keine Kette oder kein Ansatz wechselt; die Methoden hat der Testsatz nicht als Maßstab.
 
 ## Grenzen
 
-Musterlösungen, Lesungen und Elementangaben stammen von Claude-Modellen. An den 400 Prüffällen wurden schon viele Varianten verglichen. Die Bestätigung am
-Testsatz (710 Fälle) steht aus.
+Musterlösungen, Lesungen und Elementangaben stammen von Claude-Modellen. An den 400 Prüffällen wurden schon viele Varianten verglichen.

@@ -673,7 +673,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       feld: 'merkmale',
       typ: 'object',
       bedeutung:
-        'Weitere Merkmale der Stunde unter den Namen der Elementmerkmale (GET /api/elementmerkmale), je ein Wert oder eine Liste, z. B. {"beurteilung": "selbst", "material": ["text", "bild"]}. Ab drei gesetzten Stundenmerkmalen wählen sie den Ablauf mit (data/kettenwerte.json) und ordnen mit den Merkmalen der Methoden die Methoden und Großformen; sie filtern nichts'
+        'Weitere Merkmale der Stunde unter den Namen der Elementmerkmale (GET /api/elementmerkmale), je ein Wert oder eine Liste, z. B. {"beurteilung": "selbst", "material": ["text", "bild"]}. Ab drei gesetzten Stundenmerkmalen ordnen sie mit den Merkmalen der Methoden die Methoden und Großformen; sie filtern nichts'
     },
     {
       feld: 'planungsprofil',
