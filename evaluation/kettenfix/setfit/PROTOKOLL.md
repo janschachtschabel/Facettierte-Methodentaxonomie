@@ -1021,8 +1021,8 @@ nicht nachweisbar. Auf WLO-Fällen liegt der App-Weg mit GeistBERT (78,5 %) auf 
 (76,8 %) oder Sonnets Merkmalen (78,7 %) erreicht. Beide Zahlen sind wegen der verschiedenen Wege nur grob vergleichbar. Vermutlich bringt besseres
 Lesen dort allein nicht mehr viel.
 
-Die Vorhersagen für künstliche Abläufe (rund 8 MB je Lauf) liegen nur auf den Branches `messung/gpu-training-final-2026-12-25` und
-`messung/echte-texte-2026-12-25`.
+Die Vorhersagen für künstliche Abläufe (rund 8 MB je Lauf) liegen nur in den Tags `archiv/messung/gpu-training-final-2026-12-25` und
+`archiv/messung/echte-texte-2026-12-25` (bis 29.12.2026 Branches gleichen Namens ohne `archiv/`).
 
 ## Knappe Entscheidungen: beide Abläufe anbieten (26.12.2026)
 
