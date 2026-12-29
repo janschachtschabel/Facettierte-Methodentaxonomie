@@ -79,3 +79,50 @@ Adressen von Sci-Hub, LibGen, Anna's Archive, Z-Library und deren Spiegeln, auch
 verbietet `.claude/settings.json` (`permissions.deny`) WebFetch auf diese Domains und Bash-Befehle, die sie oder die
 das Paket `paper-search-mcp` enthalten. Ein Offline-Test prüft, dass diese Regeln da sind.
 
+
+### PaperPush: Einreichung gegen Venue-Vorgaben prüfen (2026-12-29)
+
+| Ordner | Quelle und Stand | Lizenz | Wofür |
+| --- | --- | --- | --- |
+| `paperpush-validate`, `paperpush-fix`, `paperpush-prepare-submission`, `paperpush-pick-venue`, `paperpush-autofill`, `paperpush-respond-to-reviewers` | https://github.com/pachterlab/paperpush (Pachter Lab, Caltech), Version 0.7.3, Commit d17a0ef | **GPL-3.0**, siehe `LICENSE-paperpush` | Manuskript gegen die Vorgaben einer Zeitschrift oder Konferenz prüfen (Wort- und Seitenlimits, Pflichtabschnitte, Abbildungen, Anonymität, Literaturangaben über Crossref, OpenAlex, DataCite, arXiv), Fehler beheben, Zeitschrift auswählen, Gutachten beantworten |
+
+Dazu kommt der MCP-Server `paperpush` in `.mcp.json`. Er und die CLI brauchen das Python-Paket auf dem Rechner, auf
+dem Claude Code läuft (Python 3.10 oder neuer):
+
+```
+pip install "paperpush[mcp,validate]==0.7.3"
+```
+
+Danach Claude Code im Repo neu starten und den Projekt-Server `paperpush` freigeben. Ohne das Paket schlägt nur
+der Start dieses Servers fehl, sonst ändert sich nichts.
+
+Geprüft vor der Übernahme: Das Wheel auf PyPI ist Datei für Datei gleich dem Git-Stand d17a0ef (150 Python-Dateien).
+Keine Schattenbibliotheken, keine Telemetrie oder Analyse-Dienste, keine eingebauten Schlüssel. Netzzugriffe nur
+für die Prüfungen (Crossref, OpenAlex, DataCite, arXiv, bioRxiv, NCBI, ORCID, OpenReview, Zenodo, OSF, Figshare,
+Hugging Face und die Links im Manuskript) und für die Konferenzliste (conferenceagent.vercel.app, ccfddl.com).
+Mit `--disable-network-checks` arbeitet es ganz ohne Netz. Opt-in und nur mit eigenem Schlüssel: Plagiats-Scan
+(Winston AI, Originality.ai), KI-Text-Scan (Pangram) und LLM-Prüfungen über Anthropic, OpenAI oder Google; diese
+senden den Manuskripttext an den jeweiligen Dienst. Portal-Zugangsdaten legt PaperPush im Schlüsselbund des
+Betriebssystems ab (`keyring`).
+
+Abweichungen von der Quelle:
+
+- Übernommen sind nur die Skills zum Prüfen und Vorbereiten, installiert mit
+  `paperpush install-skills --project . <Skills>`. Nicht übernommen: `paperpush-login`, `paperpush-submit`,
+  `paperpush-portal-debug`, `paperpush-transfer` (Portal-Login und automatisches Ausfüllen des Einreichungsportals)
+  sowie `paperpush-add-venue` und `paperpush-add-venue-validate` (für Beiträge zu PaperPush selbst).
+- Jede übernommene `SKILL.md` hat oben einen Block „Projektregeln FMT“ (Änderungshinweis im Sinne von GPL-3.0
+  Abschnitt 5a): nur prüfen und vorbereiten, keine Einreichung; die sichtbare KI-Offenlegung des Papers bleibt;
+  Urteilsprüfungen macht Claude selbst, kein `--ai` mit OpenAI oder Google und kein Plagiats- oder KI-Text-Scan
+  ohne ausdrücklichen Auftrag; Literatur zusätzlich mit `ref-verify` prüfen. Sonst unverändert.
+- `.claude/settings.json` sperrt die MCP-Werkzeuge `login`, `submit`, `submit_act`, `submit_resume`,
+  `submit_signed_in` und die Befehle `paperpush login`, `paperpush submit` und `paperpush install-skills` (Letzteres,
+  damit die Skills nicht systemweit oder ohne die Projektregeln neu geschrieben werden). Ein Offline-Test
+  (`scripts/paper/test_paperpush.py`) prüft diese Einrichtung in der CI.
+- Eine Erziehungswissenschafts- oder Bildungszeitschrift führt PaperPush nicht. Für solche Zeitschriften laufen die
+  allgemeinen Prüfungen (`--manuscript` ohne Venue, rund 130 Prüfungen), die Hausregeln von Springer Nature oder
+  Elsevier (`--publisher`), oder `paperpush-validate` legt aus den Autorenhinweisen einen vorläufigen Eintrag an.
+
+**Lizenzhinweis GPL-3.0:** Die sechs Skill-Ordner stehen unter GPL-3.0, nicht unter der Apache-2.0-Lizenz des Repos.
+Sie sind reine Anleitungen für Claude, kein Teil der App, und gelangen nicht ins Docker-Image. Wer sie weitergibt,
+gibt sie mit `LICENSE-paperpush` und unter GPL-3.0 weiter. Der Code von PaperPush liegt nicht im Repo.

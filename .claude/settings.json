@@ -53,7 +53,15 @@
       "Bash(*nexus-stc*)",
       "Bash(*wellesu*)",
       "Bash(*paper-search-mcp*)",
-      "Bash(*paper_search_mcp*)"
+      "Bash(*paper_search_mcp*)",
+      "mcp__paperpush__login",
+      "mcp__paperpush__submit",
+      "mcp__paperpush__submit_act",
+      "mcp__paperpush__submit_resume",
+      "mcp__paperpush__submit_signed_in",
+      "Bash(paperpush login*)",
+      "Bash(paperpush submit*)",
+      "Bash(*paperpush*install-skills*)"
     ]
   }
 }
