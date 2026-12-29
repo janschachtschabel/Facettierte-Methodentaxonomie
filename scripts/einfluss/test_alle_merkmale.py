@@ -1,0 +1,115 @@
+import json
+import os
+import random
+import tempfile
+import unittest
+
+import numpy as np
+
+import alle_faelle as af
+import alle_merkmale as am
+
+
+def faelle(n=600, seed=3):
+    """a bestimmt das Ziel fast ganz, b etwas, c gar nicht; d fehlt meist."""
+    r = random.Random(seed)
+    aus = []
+    for i in range(n):
+        a, b, c = r.choice('xyz'), r.choice('uv'), r.choice('pq')
+        ziel = a if r.random() < 0.9 else r.choice('xyz')
+        if b == 'u' and r.random() < 0.3:
+            ziel = 'x'
+        aus.append({'fall': f'f{i}', 'gruppe': f'g{i % 40}', 'ziel': [ziel],
+                    'm': {'a': [a], 'b': [b], 'c': [c], 'd': ['keine-angabe'] if i % 4 else ['w', 's']}})
+    return aus
+
+
+class Aufbau(unittest.TestCase):
+    def test_spalten_je_wert_ohne_keine_angabe(self):
+        X, Y, gruppen, info = am.aufbau(faelle(8))
+        self.assertEqual(info['merkmale'], ['a', 'b', 'c', 'd'])
+        d = gruppen[3]
+        self.assertEqual(len(d), 2)
+        self.assertEqual(X[0, list(d)].tolist(), [1, 1])
+        self.assertEqual(X[1, list(d)].tolist(), [0, 0])
+        self.assertEqual(info['belegt']['d'], 0.25)
+        self.assertEqual(Y.sum(1).tolist(), [1] * 8)
+
+    def test_ohne_laesst_merkmale_weg(self):
+        _, _, gruppen, info = am.aufbau(faelle(8), ohne={'c'})
+        self.assertEqual(info['merkmale'], ['a', 'b', 'd'])
+        self.assertEqual(len(gruppen), 3)
+
+    def test_falten_trennen_gruppen(self):
+        f = faelle(200)
+        teile = am.falten(f, 5)
+        self.assertEqual(len(teile), 5)
+        for lern, mess in teile:
+            self.assertFalse({f[i]['gruppe'] for i in lern} & {f[i]['gruppe'] for i in mess})
+        self.assertEqual(sorted(i for _, mess in teile for i in mess), list(range(200)))
+
+
+class Einfluss(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        f = faelle()
+        X, Y, gruppen, _ = am.aufbau(f)
+        cls.aus, cls.rest = am.bewerte(X, Y, gruppen, am.falten(f, 5), reihenfolgen=40, seed=1)
+
+    def test_rangfolge_folgt_dem_wahren_einfluss(self):
+        s = self.aus['shapley']
+        self.assertGreater(s[0], s[1])
+        self.assertGreater(s[1], abs(s[2]))
+
+    def test_merkmal_ohne_einfluss_bringt_zuletzt_nichts(self):
+        self.assertLess(abs(self.aus['zuletzt'][2]), 0.005)
+        self.assertLess(abs(self.aus['allein'][2]), 0.005)
+
+    def test_shapley_summe_ist_gesamtanteil(self):
+        self.assertAlmostEqual(float(self.aus['shapley'].sum()), self.aus['gesamt'], places=6)
+
+    def test_ziehung_gewichtet_faelle(self):
+        f = faelle(300)
+        X, Y, gruppen, _ = am.aufbau(f)
+        a, _ = am.bewerte(X, Y, gruppen, am.falten(f, 5), reihenfolgen=0, seed=1, ziehung=3)
+        b, _ = am.bewerte(X, Y, gruppen, am.falten(f, 5), reihenfolgen=0, seed=1, ziehung=3)
+        c, _ = am.bewerte(X, Y, gruppen, am.falten(f, 5), reihenfolgen=0, seed=1, ziehung=4)
+        self.assertEqual(a['gesamt'], b['gesamt'])
+        self.assertNotEqual(a['gesamt'], c['gesamt'])
+        self.assertNotIn('shapley', a)
+
+
+class Paket(unittest.TestCase):
+    def test_abläufe_ohne_kita_mit_allen_etiketten(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name, faelle in (('daten.jsonl', [{'fall': 'u-B2-1', 'labels': {'kette': 'k1', 'zielart': 'fakten', 'spielform': 'keine-angabe', 'transfer': ['a', 'b']}},
+                                                  {'fall': 'u-B1-2', 'labels': {'kette': 'k1'}}, {'fall': 'x-3', 'labels': {'kette': 'k2'}}]),
+                                 ('daten-zurueckgehalten.jsonl', [{'fall': 'u-B3-4', 'labels': {'kette': 'k2', 'vorlauf': 'keiner'}}, {'fall': 'u-B3-5', 'labels': {}}])):
+                with open(os.path.join(d, name), 'w') as f:
+                    f.writelines(json.dumps(z) + '\n' for z in faelle)
+            f = af.paketfaelle(d)
+        self.assertEqual([x['fall'] for x in f], ['u-B2-1', 'u-B3-4'])
+        self.assertEqual(f[0]['m'], {'zielart': ['fakten'], 'transfer': ['a', 'b']})
+        self.assertEqual(f[1]['ziel'], ['k2'])
+
+
+class Teile(unittest.TestCase):
+    def test_teile_mitteln_und_fehler_schrumpft(self):
+        t = [({'shapley': np.array([1.0, 3.0])}, np.array([0.2, 0.2])), ({'shapley': np.array([3.0, 5.0])}, np.array([0.2, 0.2]))]
+        w, e = am.teile_zusammen(t)
+        np.testing.assert_allclose(w, [2, 4])
+        np.testing.assert_allclose(e, [0.2 / np.sqrt(2)] * 2)
+
+
+class Zusammenfassung(unittest.TestCase):
+    def test_bereich_in_prozentpunkten(self):
+        punkt = {'gesamt': 0.5, 'allein': np.array([0.2, 0.0])}
+        zuege = [{'gesamt': 0.4 + i / 1000, 'allein': np.array([0.1, 0.01])} for i in range(100)]
+        z = am.zusammenfassen(punkt, zuege, ['a', 'b'])
+        self.assertEqual(z['gesamt'][0], 50.0)
+        self.assertTrue(z['gesamt'][1] < z['gesamt'][2])
+        self.assertEqual(z['allein']['a'][0], 20.0)
+
+
+if __name__ == '__main__':
+    unittest.main()
