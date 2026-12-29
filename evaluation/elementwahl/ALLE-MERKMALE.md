@@ -47,9 +47,10 @@ Ergebnis: nirgends schlechter, mit Haiku gesichert besser, eingebaut.
   Merkmale, dazu 14 Merkmale aus den Elementangaben. Es fehlen fach (dafür fachbereich) und die vier Köpfe der Binnendifferenzierung
   lernstandskenntnis, unterschied, zielstruktur und zuweisung, die in den Lernfällen fast nie belegt sind (unter 1 %). Die Kette geht als
   eigenes Merkmal ein.
-- **Binnendifferenzierung** (Teilgruppen und Hilfen, `lerngruppe.ts`, `teilgruppen.ts`): nutzt die sechs gelesenen Köpfe der Binnendifferenzierung
-  (differenzierungsart, heterogenitaet, lernstandskenntnis, unterschied, zielstruktur, zuweisung) noch nicht, sondern Textregeln. Offen; dafür
-  braucht es eine eigene Messung an den geschriebenen Texten zur Binnendifferenzierung.
+- **Binnendifferenzierung** (Teilgruppen und Hilfen, `lerngruppe.ts`, `teilgruppen.ts`): nutzt seit 29.12. die sechs gelesenen Köpfe
+  (differenzierungsart, heterogenitaet, unterschied, zielstruktur, zuweisung, lernstandskenntnis). Bei Art, Unterschieden und Lernstand gilt der
+  Leser, bei Ziel und Zuteilung geht der Text vor. Gemessen an D2 und 200 geschriebenen Texten: Art der Differenzierung bestätigt 90 % statt 33 %
+  mit Regeln allein, gefunden 78 % statt 6 %. Einzelheiten: [`evaluation/merkmale-texte/BINNENDIFFERENZIERUNG.md`](../merkmale-texte/BINNENDIFFERENZIERUNG.md).
 
 ## Grenzen
 

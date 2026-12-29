@@ -138,6 +138,19 @@ class Bericht(unittest.TestCase):
         self.assertEqual(ba.gruppe('spielform'), 'weitere Merkmale')
         self.assertEqual(ba.spanne([1.5, -0.25, 3.0]), '1,50 (−0,25 bis 3,00)')
 
+    def test_p_wert(self):
+        self.assertEqual(ba.p_text(0.0004), '< 0,001')
+        self.assertEqual(ba.p_text(0.0213), '0,021')
+        self.assertEqual(ba.p_text(1), '1')
+
+    def test_app_tabelle_trennt_gruppen_und_nennt_holm(self):
+        x = lambda w, p: {'belegt': 100, 'wechsel': w, 'treffer': [-1.0, -2.0, 0.0], 'schlechter': 3, 'besser': 1, 'p': p, 'p_holm': p}
+        d = {'ziele': {'kette': {'faelle': 10, 'treffer': [90.0, 85.0, 95.0], 'merkmale': {'Gruppe: Ziel (2)': x(20.0, 0.01), 'zielart': x(10.0, 0.5), 'spielform': x(0, 1)}}}}
+        md = '\n'.join(ba.app_tabelle(d))
+        self.assertIn('| Ziel (2) | 20,0 % |', md)
+        self.assertIn('| zielart | 10,0 % | −1,00 (−2,00 bis 0,00) | 0,500 |', md)
+        self.assertIn('1 Merkmale ändern die Wahl, 1 gelesene nie', md)
+
 
 if __name__ == '__main__':
     unittest.main()

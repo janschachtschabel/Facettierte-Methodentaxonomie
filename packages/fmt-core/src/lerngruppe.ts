@@ -489,11 +489,13 @@ function ergaenzeGelesenes(out: DifferenzierungsAngaben, m: GeleseneMerkmale | u
   const q = { beleg: BELEG_STUNDENLESER, quelle: 'stundenleser' as const };
   const nein = new Set((out.ausgeschlossen ?? []).map((f) => f.id));
   const formen = [...new Set(gelesen(m, 'differenzierungsart').map((w) => FORM_NACH_ART[w]).filter(Boolean))].filter((id) => !nein.has(id));
-  if (formen.length) out.formen = formen.map((id) => ({ id, ...q }));
+  // Hat der Leser ein Feld gelesen, gilt nur er: Was die Regeln dann noch hinzufügten, traf an D2 und BE nie (BINNENDIFFERENZIERUNG.md).
+  if (formen.length || m.differenzierungsart) out.formen = formen.map((id) => ({ id, ...q }));
   const dimensionen = [...new Set(gelesen(m, 'unterschied').map((w) => DIMENSION_NACH_UNTERSCHIED[w]).filter(Boolean))];
   const het = gelesen(m, 'heterogenitaet')[0];
   if (dimensionen.length || het === 'verschieden') out.spannweite = { wert: 'verschieden', dimensionen, ...q };
   else if (het === 'aehnlich') out.spannweite = { wert: 'aehnlich', dimensionen: [], ...q };
+  else if (m.heterogenitaet || m.unterschied) delete out.spannweite;
   const grundlage = gelesen(m, 'lernstandskenntnis')[0] as NonNullable<DifferenzierungsAngaben['grundlage']>['wert'] | undefined;
   if (grundlage && ['test', 'beobachtung', 'selbsteinschaetzung', 'unbekannt'].includes(grundlage)) out.grundlage = { wert: grundlage, ...q };
   const ziel = gelesen(m, 'zielstruktur')[0] as NonNullable<DifferenzierungsAngaben['ziel']>['wert'] | undefined;

@@ -58,28 +58,29 @@ def satz_tabelle(name, d, n=15):
     return zeilen + ['']
 
 
+def p_text(p):
+    return '< 0,001' if p < 0.001 else '1' if p >= 1 else f'{p:.3f}'.replace('.', ',')
+
+
 def app_tabelle(d, n=12):
     titel = {'kette': 'Kette', 'ansatz': 'Ansatz (unter den ersten zwei)', 'einzel': 'Einzelmethoden (unter den ersten fünf)',
              'gross': 'Großformen (unter den ersten drei)'}
     zeilen = []
     for ziel, v in d['ziele'].items():
-        zeilen += [f'### {titel[ziel]}', '', f'{v["faelle"]} Fälle, Treffer mit allen Merkmalen {spanne(v["treffer"])} %.', '',
-                   '| Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | belegt |', '|---|---:|---:|---:|']
-        wirksam = [(m, x) for m, x in v['merkmale'].items() if x['wechsel'] > 0]
+        gruppen = [(m.removeprefix('Gruppe: '), x) for m, x in v['merkmale'].items() if m.startswith('Gruppe: ')]
+        einzeln = [(m, x) for m, x in v['merkmale'].items() if not m.startswith('Gruppe: ')]
+        zeilen += [f'### {titel[ziel]}', '', f'{v["faelle"]} Fälle, Treffer mit allen Merkmalen {spanne(v["treffer"])} %.', '']
+        kopf = ['erste Wahl wechselt', 'Treffer (Prozentpunkte)', 'p nach Holm', 'belegt']
+        if gruppen:
+            zeilen += ['| Gruppe weggelassen | ' + ' | '.join(kopf) + ' |', '|---|---:|---:|---:|---:|']
+            zeilen += [f'| {m} | {zahl(x["wechsel"], 1)} % | {spanne(x["treffer"])} | {p_text(x["p_holm"])} | {round(x["belegt"])} % |' for m, x in gruppen]
+            zeilen.append('')
+        zeilen += ['| Merkmal weggelassen | ' + ' | '.join(kopf) + ' |', '|---|---:|---:|---:|---:|']
+        wirksam = [(m, x) for m, x in einzeln if x['wechsel'] > 0]
         for m, x in wirksam[:n]:
-            zeilen.append(f'| {m} | {zahl(x["wechsel"], 1)} % | {spanne(x["treffer"])} | {round(x["belegt"])} % |')
-        ohne = len(v['merkmale']) - len(wirksam)
-        zeilen += ['', f'{len(wirksam)} Merkmale ändern die Wahl, {ohne} gelesene Merkmale nie (die ausgelieferte Tabelle kennt sie nicht).', '']
+            zeilen.append(f'| {m} | {zahl(x["wechsel"], 1)} % | {spanne(x["treffer"])} | {p_text(x["p_holm"])} | {round(x["belegt"])} % |')
+        zeilen += ['', f'{len(wirksam)} Merkmale ändern die Wahl, {len(einzeln) - len(wirksam)} gelesene nie.', '']
     return zeilen
-
-
-# Kette an 6.863 zurückgehaltenen Abläufen, GeistBERT Fassung 4 liest, ausgelieferte Kettentabelle (seit 26.12. unverändert); gerechnet am
-# 29.12. gegen 1 Uhr auf der Workstation (Messung zu PR 175). Treffer mit allen neun Merkmalen 87,3 %; ohne jedes Merkmal 0,04 %.
-ABLAEUFE_APP = {'faelle': 6863, 'treffer': 87.3, 'merkmale': {
-    'hauptarbeitsform': {'treffer': -6.5, 'wechsel': 25.9}, 'zielart': {'treffer': -6.4, 'wechsel': 29.3},
-    'arbeitsgegenstand': {'treffer': -4.9, 'wechsel': 26.8}, 'ausgangspunkt': {'treffer': -3.3, 'wechsel': 20.3},
-    'sozialform': {'treffer': -2.6, 'wechsel': 19.9}, 'stundenprodukt': {'treffer': -2.3, 'wechsel': 13.5},
-    'vorlauf': {'treffer': -2.1, 'wechsel': 13.8}, 'stundenfunktion': {'treffer': -2.0, 'wechsel': 12.9}, 'handlung': {'treffer': -1.3, 'wechsel': 16.8}}}
 
 
 def main(ordner, ausgabe, tabellen):
@@ -95,7 +96,6 @@ def main(ordner, ausgabe, tabellen):
     p = os.path.join(ordner, 'wlo-app.json')
     if os.path.exists(p):
         aus['wirkung_in_der_app'] = json.load(open(p, encoding='utf8'))
-        aus['wirkung_in_der_app_ablaeufe_kette'] = ABLAEUFE_APP
         md += ['## Wirkung in der App', ''] + app_tabelle(aus['wirkung_in_der_app'])
     with open(ausgabe, 'w', encoding='utf8', newline='\n') as f:
         json.dump(aus, f, ensure_ascii=False, indent=1)

@@ -23,8 +23,16 @@ describe('Binnendifferenzierung aus den gelesenen Merkmalen', () => {
   it('bei Art, Unterschieden und Lernstand geht der Stundenleser vor, weil die Regeln dort öfter irren', () => {
     const a = leseDifferenzierung('Die Schwächeren bekommen Tippkarten.', { differenzierungsart: { zeit: 0.9 } });
     expect(a.formen).toMatchObject([{ id: 'zeit', quelle: 'stundenleser' }]);
+  });
+
+  it('hat der Leser Art und Unterschiede gelesen, aber nichts gefunden, fügen die Regeln dort nichts hinzu', () => {
+    // An D2 und BE trafen die Regeln in diesem Fall keine einzige Art und keine Unterschiede (evaluation/merkmale-texte/BINNENDIFFERENZIERUNG.md).
     const b = leseDifferenzierung('Die Schwächeren bekommen Tippkarten.', { differenzierungsart: { zeit: 0.3 } });
-    expect(b.formen.map((f) => f.id)).toEqual(['hilfen']);
+    expect(b.formen).toEqual([]);
+    const c = leseDifferenzierung('Die Klasse ist im Lesen sehr unterschiedlich.', { heterogenitaet: { 'keine-angabe': 0.9 }, unterschied: {} });
+    expect(c.spannweite).toBeUndefined();
+    const d = leseDifferenzierung('Die Schwächeren bekommen Tippkarten.', { zielstruktur: { gemeinsam: 0.9 } });
+    expect(d.formen.map((f) => f.id)).toEqual(['hilfen']);
   });
 
   it('was der Text ausschließt, bleibt ausgeschlossen', () => {
