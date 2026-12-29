@@ -1915,6 +1915,14 @@
       },
       "anmerkung": "Didaktischer Ansatz des Registers, der die Stunde als Ganzes prägt (26.12.2026); zählt in den Ansatzvorschlägen neben den Merkmalen zur Hälfte und wählt keine Kette.",
       "traeger": "szenario"
+    },
+    {
+      "id": "lesson.element_features",
+      "label": "Weitere Merkmale der Stunde",
+      "werttyp": "record",
+      "vokabular": null,
+      "anmerkung": "Merkmal → Wert oder Werte, unter den Namen der Elementmerkmale (data/elementmerkmale.json, 29.12.2026). Gewichtet in der Wahl der Methoden und Großformen, filtert nichts (evaluation/elementwahl/ERGEBNIS.md).",
+      "traeger": "szenario"
     }
   ],
   "anfragevertrag": [
@@ -2417,6 +2425,16 @@
         "lernziele"
       ],
       "anmerkung": "Vom Sprachmodell genannt; entscheidet nicht, sondern steht bei Abweichung als zweiter Ablauf in weitereKetten."
+    },
+    {
+      "feld": "merkmale",
+      "facette": "lesson.element_features",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode",
+        "lernziele"
+      ],
+      "anmerkung": "Weitere Merkmale unter den Namen der Elementmerkmale; ordnen Methoden und Großformen, filtern nichts."
     }
   ],
   "szenario_vorgesehen": [
@@ -2538,7 +2556,7 @@
         "methode"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal lernprozess."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal lernprozess."
     },
     {
       "id": "lesson.knowledge_type",
@@ -2548,7 +2566,7 @@
         "lernziele"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal wissensart."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal wissensart."
     },
     {
       "id": "lesson.competence_area",
@@ -2557,7 +2575,7 @@
         "lernziele"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal kompetenzbereich."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal kompetenzbereich."
     },
     {
       "id": "lesson.disciplinary_practice",
@@ -2567,7 +2585,7 @@
         "methode"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal facharbeitsweise."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal facharbeitsweise."
     },
     {
       "id": "lesson.contestedness",
@@ -2576,7 +2594,7 @@
         "lerninhalte"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal strittigkeit."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal strittigkeit."
     },
     {
       "id": "lesson.discourse",
@@ -2585,7 +2603,7 @@
         "methode"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal diskurs."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal diskurs."
     },
     {
       "id": "lesson.practice_proximity",
@@ -2595,7 +2613,7 @@
         "lernumgebung"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal praxis."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal praxis."
     },
     {
       "id": "lesson.named_procedure",
@@ -2604,7 +2622,7 @@
         "methode"
       ],
       "stand": "vorgesehen",
-      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal verfahren."
+      "anmerkung": "Kein eigenes Feld; seit 29. 12. 2026 über das Anfragefeld merkmale und die Lesung des Stundenlesers in der Methodenwahl gewichtet (evaluation/elementwahl/ERGEBNIS.md); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal verfahren."
     }
   ]
 }

@@ -27,6 +27,15 @@ describe('Vorschlag didaktischer Ansätze', () => {
     expect(ansatzVorschlaege(klein, { ...sieben, ansatz: ['uebung'] })[0].id).toBe('approach.uebend');
   });
 
+  it('ein Zusatz je Ansatz (Merkmale am Element) ordnet mit und nennt seine Gründe', () => {
+    const zusatz = (id: string) => (id === 'approach.uebend' ? { wert: 4, gruende: [{ feld: 'begleitziel', wert: 'ausdauer', beitrag: 4 }] } : { wert: 0, gruende: [] });
+    const r = ansatzVorschlaege(klein, sieben, {}, [], [], zusatz);
+    expect(r[0].id).toBe('approach.uebend');
+    expect(r[0].gruende[0]).toEqual({ feld: 'begleitziel', wert: 'ausdauer', beitrag: 4 });
+    expect(r[0].gruende.map((g) => g.feld)).toContain('stundenfunktion');
+    expect(ansatzVorschlaege(klein, sieben, {}, [], [], () => ({ wert: 0, gruende: [] }))).toEqual(ansatzVorschlaege(klein, sieben));
+  });
+
   it('schlägt nichts vor, wenn am ehesten kein Ansatz passt oder zu wenige Merkmale bekannt sind', () => {
     expect(ansatzVorschlaege(klein, { ...sieben, sozialform: 'plenum' })).toEqual([]);
     const { vorlauf: _, ...sechs } = sieben;

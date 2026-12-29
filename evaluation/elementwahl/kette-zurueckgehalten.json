@@ -1,0 +1,21 @@
+{
+    "faelle": 6863,
+    "zu_wenig_merkmale": 0,
+    "heute": [
+        87.34,
+        86.55,
+        88.12
+    ],
+    "neu": [
+        85.08,
+        84.25,
+        85.91
+    ],
+    "neu_gegen_heute": [
+        -2.26,
+        -3.02,
+        -1.5
+    ],
+    "anders": 717,
+    "etiketten": "daten-zurueckgehalten.jsonl (sha256 dd579cf2\u2026), Vorhersagen geistbert-v4-zurueckgehalten.jsonl (e1eb023f\u2026), Tabellen heute 4cce8363\u2026, neu e0401060\u2026"
+}

@@ -4,7 +4,7 @@ import type { CatalogStore } from './catalog-store.js';
 
 /**
  * Merkmale der Elemente (Methoden, Großmethoden, Ansätze, Abläufe, Hilfen, Teilgruppen) für REST und MCP.
- * Nur Anzeige: Suche und Planung lesen sie nicht. Ohne data/elementmerkmale.json gibt es sie nicht.
+ * Die Merkmale der Methoden ordnen auch die Wahl (data/elementgewichte.json, elementgewichte.ts); hier nur die Anzeige. Ohne data/elementmerkmale.json gibt es sie nicht.
  */
 
 const OHNE_DATEN = { fehler: 'Dieser Katalog enthält keine Merkmale der Elemente.' };

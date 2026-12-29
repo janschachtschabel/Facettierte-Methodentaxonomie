@@ -191,7 +191,9 @@ async function felderAusStundenleser(
   const gerundet = (p: number) => Math.round(p * 1000) / 1000;
   for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, gerundet(lesung[f].p)];
   // The approach counts for the chain only: it fills no request field, because it would also filter and rank the methods.
-  const verteilung = [...STUNDENLESER_ANFRAGEFELDER, ...ZUSATZMERKMALE].filter((f) => lesung[f]?.verteilung).map(
+  // All other heads go along as well: under the names of the element features they order methods and large forms
+  // (elementgewichte.ts), without filtering anything.
+  const verteilung = [...new Set([...STUNDENLESER_ANFRAGEFELDER, ...ZUSATZMERKMALE, ...Object.keys(lesung)])].filter((f) => lesung[f]?.verteilung).map(
     (f) => [f, Object.fromEntries(Object.entries(lesung[f].verteilung!).map(([w, p]) => [w, gerundet(p)]))] as const
   );
   // The distribution goes out once, as merkmalsverteilung.

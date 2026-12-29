@@ -1,0 +1,32 @@
+{
+ "hinweis": "Methoden im Plan der App (scripts/methodenwahl/messen.mts wlo, fünf Falten nach Anbieter, 3.123 WLO-Fälle) und am Methoden-Gold (259 Schritte, gepaart je Fall). Prozentpunkte, 95-%-Bereich.",
+ "zeilen": [
+  "neu-el gegen heute | Anteil verwendeter Methoden im Plan: n=3123 +0.03 (-0.17 bis +0.16)",
+  "neu-el gegen heute | Großform unter 3: n=663 +1.21 (-0.52 bis +2.52)",
+  "neu gegen heute | Anteil verwendeter Methoden im Plan: n=3123 -0.11 (-0.41 bis +0.26)",
+  "neu gegen heute | Großform unter 3: n=663 -0.15 (-2.27 bis +1.65)",
+  "neu-el gegen neu | Anteil verwendeter Methoden im Plan: n=3123 +0.14 (-0.18 bis +0.38)",
+  "neu-el gegen neu | Großform unter 3: n=663 +1.36 (-0.92 bis +3.70)",
+  "neu mit Elementen gegen alt: -1.9 (-4.6 bis +0.4), Schritte anders 9"
+ ],
+ "gold_akzeptabel": {
+  "alt": 64.9,
+  "alt mit Elementen": 64.5,
+  "neu ohne Elemente": 62.5,
+  "neu mit Elementen": 62.9
+ },
+ "app_falten": {
+  "heute": {
+   "verwendete im Plan": 4.6,
+   "Großform unter 3": 69.8
+  },
+  "neu": {
+   "verwendete im Plan": 4.5,
+   "Großform unter 3": 69.7
+  },
+  "neu und Elemente": {
+   "verwendete im Plan": 4.6,
+   "Großform unter 3": 71.0
+  }
+ }
+}

@@ -633,6 +633,8 @@ export interface FmtData {
   ansatzfamilien?: import('./ansatzwerte.js').Ansatzfamilie[];
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
+  /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
+  elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
   /** Fit rules (Passungsregeln). */
   regeln: Passungsregel[];
@@ -765,7 +767,7 @@ export interface ReplacementCheck {
 
 export interface MatchFieldDef {
   feld: string;
-  typ: 'string' | 'code' | 'codes' | 'integer' | 'boolean';
+  typ: 'string' | 'code' | 'codes' | 'integer' | 'boolean' | 'object';
   stufe?: number;
   bedeutung: string;
   werte?: Array<{ code: string; label: string }>;
@@ -784,6 +786,8 @@ export interface MatchRequest {
    * chose does not belong here.
    */
   merkmaleAusText?: boolean | string[];
+  /** Further lesson features under the names of the element features (data/elementmerkmale.json): {Merkmal: Wert oder Werte}. */
+  merkmale?: Record<string, string | string[]>;
   ansatz?: string | string[];
   /** Didactic approach of the register named directly (up to two ids, or keiner): counts half in ansatzVorschlaege. */
   ansatzfamilie?: string | string[];
@@ -1059,6 +1063,8 @@ export interface CatalogBundle {
   ansatzfamilien?: import('./ansatzwerte.js').Ansatzfamilie[];
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
+  /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
+  elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
   regeln: Passungsregel[];
   teilgruppen: TeilgruppenRegelsatz;

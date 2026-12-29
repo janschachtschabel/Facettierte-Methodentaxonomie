@@ -16,7 +16,9 @@ export type { ElementAngabe, Elementmerkmal, Elementmerkmale, ElementWert } from
 export { methodenMerkmale, methodenScore, modellUmordnen } from './methodenmodell.js';
 export type { Methodenmodell } from './methodenmodell.js';
 export { METHODENWERTE_FELDER, methodenmerkmaleFuerWerte, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte } from './methodenwerte.js';
-export type { Methodenwerte, MethodenwertGrund } from './methodenwerte.js';
+export type { Methodenwerte, MethodenwertGrund, StundenEintrag } from './methodenwerte.js';
+export { elementGruende, elementteil, elementwahlAus, merkmalAmElement, merkmaleFehler, stundenwerte } from './elementgewichte.js';
+export type { ElementGrund, Elementgewichte, Elementwahl, Stundenwerte } from './elementgewichte.js';
 export { mitTextsignalen, planeAblauf, planungsDaten } from './planung.js';
 export type { GeplanterAblauf, TextsignaleEingang } from './planung.js';
 export type { FeldFehler, FmtMatcher, ZahlGrenze } from './zuordnung.js';

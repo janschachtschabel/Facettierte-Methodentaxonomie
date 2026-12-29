@@ -3,7 +3,7 @@ import { resolveKennung } from './kennung.js';
 /**
  * Merkmale der Elemente (data/elementmerkmale.json, gebaut von evaluation/merkmale-elemente/einbau.py): je Methode, Großmethode,
  * Ansatz, Ablauf, Hilfe und Teilgruppe die Werte, die zum Kern gehören, möglich sind (+) oder nicht passen (-).
- * Von Sprachmodellen bestimmt, nicht von Menschen geprüft. Nur Anzeige: Suche und Planung lesen sie nicht.
+ * Von Sprachmodellen bestimmt, nicht von Menschen geprüft. Die der Methoden ordnen auch die Wahl (elementgewichte.ts).
  */
 export interface Elementmerkmal {
   id: string;

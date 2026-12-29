@@ -46,6 +46,12 @@ export function registriere(ctx: WerkzeugKontext) {
         text: text('Unterrichtsvorhaben in eigenen Worten').optional(),
         ...kernfelder,
         facetten,
+        merkmale: z
+          .record(z.string().max(80), z.union([z.string().max(200), z.array(z.string().max(200)).max(20)]))
+          .optional()
+          .describe(
+            'Weitere Merkmale, z. B. {"beurteilung":"selbst"}; Werte: describe_vocabulary feld "elementmerkmale". ordnet nur'
+          ),
         teilgruppen,
         umfang: z.enum(['kompakt', 'voll', 'kandidaten']).optional().describe('kompakt (Standard; REST /plan antwortet ohne Angabe voll), voll oder kandidaten'),
         wlo: z

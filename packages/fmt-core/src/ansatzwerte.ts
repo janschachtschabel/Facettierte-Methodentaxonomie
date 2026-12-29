@@ -8,7 +8,7 @@
  * Ohne Nennung gilt das, wenn alle neun Merkmale bekannt sind; mit sieben sind es noch 77 %, mit fünf 67 % (fehlende-merkmale.json). Der Vorschlag ändert weder Ablauf noch Methoden.
  */
 import { merkmale, rangNachWerten, stundenmerkmaleGesetzt } from './kettenwerte.js';
-import type { Merkmalsverteilung, WerteGrund } from './kettenwerte.js';
+import type { Merkmalsverteilung, WerteGrund, Zusatz } from './kettenwerte.js';
 
 export interface Ansatzwerte {
   version: number;
@@ -51,11 +51,12 @@ export function ansatzVorschlaege(
   angaben: Record<string, unknown>,
   verteilung: Merkmalsverteilung = {},
   genannt: readonly string[] = [],
-  familien: readonly Ansatzfamilie[] = []
+  familien: readonly Ansatzfamilie[] = [],
+  zusatz?: (id: string) => Zusatz
 ): AnsatzWahl[] {
   const bekannt = stundenmerkmaleGesetzt(angaben, verteilung) + ['zielart', 'handlung'].filter((f) => verteilung[f] || angaben[f]).length;
   const ausMerkmalen: AnsatzWahl[] =
-    bekannt < ANSATZ_MERKMALE_MIN ? [] : rangNachWerten(m, merkmale(angaben, verteilung)).map(({ i, p, gruende }) => ({ ...m.ansaetze[i], p, gruende }));
+    bekannt < ANSATZ_MERKMALE_MIN ? [] : rangNachWerten(m, merkmale(angaben, verteilung), undefined, zusatz && ((i) => zusatz(m.ansaetze[i].id))).map(({ i, p, gruende }) => ({ ...m.ansaetze[i], p, gruende }));
   const direkt = [...new Set(genannt)].slice(0, VORSCHLAEGE);
   const anteil = direkt.length && ausMerkmalen.length ? 0.5 : 1;
   const nachId = new Map<string, AnsatzWahl>();

@@ -3,7 +3,7 @@ import json, re
 from auswerten import HIER
 
 HINWEIS = ('Merkmale der Methoden, Großmethoden, Ansätze, Abläufe, Hilfen und Teilgruppen. Zwei Lesungen durch ein Sprachmodell, Widersprüche von einem '
-           'zweiten Sprachmodell entschieden, nicht von Menschen geprüft. Nur Anzeige, ohne Wirkung auf Suche und Planung.')
+           'zweiten Sprachmodell entschieden, nicht von Menschen geprüft. Nur Methoden und Großformen: Ihre Merkmale ordnen mit den Merkmalen der Stunde die Wahl (data/elementgewichte.json, gewichtet an ausgewerteten Unterrichtsbeispielen); sie filtern nichts.')
 ZEICHEN = 'Ohne Zeichen: gehört zum Kern. +: möglich. -: gehört eher nicht dazu.'
 
 

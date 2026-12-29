@@ -29,7 +29,7 @@ import {
   type FmtSubjectDetector,
   createSubjectDetector
 } from '@fmt/core';
-import { KennungIndex, suchkern, fmt4 } from '@fmt/core';
+import { KennungIndex, suchkern, fmt4, elementwahlAus } from '@fmt/core';
 import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { TextmodellIndex } from './embeddings/textmodell-index.js';
@@ -97,7 +97,7 @@ export interface CatalogStore {
   vokabular: fmt4.Vokabulardienst;
   /** Ablaufmuster und didaktische Ansätze mit Klartext (aus dist-data/muster.data.json). */
   muster: fmt4.MusterAnsicht;
-  /** Merkmale der Elemente (aus dist-data/elementmerkmale.data.json); nur Anzeige, fehlt ohne Datei. */
+  /** Merkmale der Elemente (aus dist-data/elementmerkmale.data.json) für die Anzeige; die Wahl nutzt bundle.elementwahl. Fehlt ohne Datei. */
   elementmerkmale?: Elementmerkmale;
 }
 
@@ -317,6 +317,11 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const mwEinstellung = process.env.FMT_METHODENWERTE;
   if (mwEinstellung === 'aus') bundle.methodenwerte = undefined;
   else if (mwEinstellung) bundle.methodenwerte = JSON.parse(fs.readFileSync(mwEinstellung, 'utf8'));
+  // FMT_ELEMENTGEWICHTE: "aus" ordnet ohne die Merkmale der Methoden, ein Dateipfad lädt andere Gewichte (Profile aus elementmerkmale.data.json).
+  const ewEinstellung = process.env.FMT_ELEMENTGEWICHTE;
+  if (ewEinstellung === 'aus') bundle.elementwahl = undefined;
+  else if (ewEinstellung)
+    bundle.elementwahl = elementwahlAus(JSON.parse(read('elementmerkmale.data.json')), JSON.parse(fs.readFileSync(ewEinstellung, 'utf8')));
 
   const data: FmtData = planungsDaten(bundle);
 
