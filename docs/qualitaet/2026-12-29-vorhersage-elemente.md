@@ -16,6 +16,8 @@ aus `data/elementmerkmale.json`. Rohzahlen: [`vorhersage-elemente.json`](../../e
 
 Treffer in Prozent, 95-%-Bereich über 4.000 Ziehungen der Fälle (Seed 42). Kette: „unter 1“ heißt, die erste Wahl der App passt, „unter 3“,
 eine der ersten drei passt. Ansatz: „unter 2“ heißt, einer der ersten zwei Vorschläge ist erste oder zweite Wahl der Ansatzlesung.
+Methoden: Anteil der in der Stunde verwendeten Einzelmethoden unter den ersten fünf Vorschlägen bzw. der verwendeten Großformen unter den
+ersten drei; dort ist der Bereich über die Anbieter gezogen (2.000 Ziehungen), weil Beiträge eines Anbieters einander ähneln.
 
 | Element | Prüfsatz | Fälle | Maß | korrekte Parameter | GeistBERT | Haiku | Haiku und GeistBERT |
 |---|---|---:|---|---:|---:|---:|---:|
@@ -25,8 +27,13 @@ eine der ersten drei passt. Ansatz: „unter 2“ heißt, einer der ersten zwei 
 | Kette | WLO-Stunden (D2) | 400 | unter 3 | 99,2 (98,2 bis 100,0) | 98,2 (96,8 bis 99,5) | 98,0 (96,5 bis 99,2) | 98,8 (97,5 bis 99,8) |
 | Ansatz | WLO-Stunden (D2) | 400 | unter 2 | 93,2 (90,8 bis 95,5) | 91,2 (88,5 bis 94,0) | 88,5 (85,5 bis 91,5) | 92,2 (89,5 bis 94,8) |
 | Ansatz | WLO-Stunden (D2) | 400 | unter 1 | 83,2 (79,8 bis 86,8) | 81,8 (78,0 bis 85,5) | 73,2 (69,0 bis 77,5) | 81,0 (77,2 bis 84,8) |
+| Einzelmethoden | WLO-Beiträge, Falten nach Anbieter | 1.674 | unter 5 | 57,8 (52,0 bis 66,0) | – | – | – |
+| Großformen | WLO-Beiträge, Falten nach Anbieter | 1.674 | unter 3 | 80,3 (73,8 bis 85,7) | – | – | – |
+| Einzelmethoden | WLO-Stunden (D2) mit Methodenetiketten | 301 | unter 5 | 59,2 (49,1 bis 71,5) | 56,9 (47,5 bis 67,0) | nicht gemessen | nicht gemessen |
+| Großformen | WLO-Stunden (D2) mit Methodenetiketten | 44 | unter 3 | 70,5 (54,0 bis 83,7) | 69,3 (56,0 bis 81,1) | nicht gemessen | nicht gemessen |
 
-Verlust durch die Erkennung (Leser gegen korrekte Parameter, gepaart je Fall, Vorzeichentest mit Holm-Korrektur über 14 Vergleiche):
+Verlust durch die Erkennung (Leser gegen korrekte Parameter, gepaart je Fall; Kette und Ansatz: Vorzeichentest mit Holm-Korrektur über 14 Vergleiche;
+Methoden: Vorzeichentest auf den Fällen, in denen sich der Anteil unterscheidet, ohne Korrektur):
 
 | Element | Prüfsatz | Maß | GeistBERT | Haiku | Haiku und GeistBERT |
 |---|---|---|---:|---:|---:|
@@ -36,6 +43,8 @@ Verlust durch die Erkennung (Leser gegen korrekte Parameter, gepaart je Fall, Vo
 | Kette | D2 | unter 3 | −1,0 (−2,5 bis +0,2), p Holm 1 | −1,2 (−2,8 bis +0,2), p Holm 1 | −0,5 (−1,8 bis +0,8), p Holm 1 |
 | Ansatz | D2 | unter 2 | −2,0 (−4,5 bis +0,5), p Holm 1 | −4,8 (−7,8 bis −1,8), p Holm 0,026 | −1,0 (−3,5 bis +1,5), p Holm 1 |
 | Ansatz | D2 | unter 1 | −1,5 (−5,2 bis +2,2), p Holm 1 | −10,0 (−14,2 bis −5,8), p Holm < 0,001 | −2,2 (−6,0 bis +1,5), p Holm 1 |
+| Einzelmethoden | D2 | unter 5 | −2,3 (−6,8 bis +0,7); 17 besser, 27 schlechter, p 0,17 | nicht gemessen | nicht gemessen |
+| Großformen | D2 | unter 3 | −1,1 (−6,5 bis +7,4); 3 besser, 3 schlechter, p 1 | nicht gemessen | nicht gemessen |
 
 ### Was das heißt
 
@@ -45,6 +54,9 @@ Verlust durch die Erkennung (Leser gegen korrekte Parameter, gepaart je Fall, Vo
   mindestens 30 Abläufen am schwächsten bestimmt sind aufgabenbasiert (76,5 %, 34 Fälle), sel-regulation (79,5 %, 39), abgleich-einzelpruefung
   (81,8 %, 351), problemloesen (83,9 %, 112) und spielbasiert (83,6 %, 55); am stärksten text-medienanalyse, experiment, quellenarbeit und
   angebot-unter-drei (99 bis 100 %). Alle Ketten und Ansätze stehen unten.
+- **Methoden:** Mit bekannten Merkmalen stehen 57,8 % der verwendeten Einzelmethoden unter den ersten fünf Vorschlägen und 80,3 % der
+  verwendeten Großformen unter den ersten drei (1.674 WLO-Beiträge). GeistBERT-Dev verliert an den 301 D2-Stunden 2,3 Punkte bei den
+  Einzelmethoden, nicht gesichert.
 - **Technisch:** GeistBERT verliert gegenüber korrekten Parametern an den Abläufen 1,1 Punkte (gesichert), an den WLO-Stunden 3,2 Punkte
   (nach Holm nicht gesichert). Haiku und GeistBERT zusammen liegen an den WLO-Stunden 1,8 Punkte (Kette) und 1,0 Punkte (Ansatz) unter
   korrekten Parametern, beides nicht gesichert. Haiku allein verliert gesichert, bei der Kette 5,8, beim Ansatz 4,8 Punkte unter zwei.
@@ -118,8 +130,24 @@ Es sind wenige Paare, weil die Passung nur bei gleicher Wertung der Matrix greif
 
 ## Methoden und Großformen
 
-Rechnet die Projektsitzung (bekannte Merkmale an 1.674 WLO-Beiträgen, technisch mit GeistBERT-Dev an den D2-Fällen mit Methodenetiketten).
-Die Zahlen kommen hierher, sobald `evaluation/elementwahl/methoden-technisch.json` vorliegt.
+Gerechnet wie die App (`data/methodenwerte.json` und `arten.methode`, alle 85 Köpfe; Methodenwert plus Elementteil, Fach nur in der Tabelle),
+mit Tabellen, die je Falte ohne ihre Fälle gelernt sind (fünf Falten nach Anbieter, `scripts/methodenwahl/alle_koepfe.py`,
+`scripts/einfluss/alle_merkmale_app.mts`). Passend sind die Methoden, die der WLO-Beitrag tatsächlich verwendet.
+
+- **Mit korrekten Parametern** (Sonnet-Lesungen G1 bis G3 und GD-E, Kernmerkmale der Beiträge, Fach aus den WLO-Metadaten), alle 1.674
+  WLO-Beiträge: Einzelmethoden unter den ersten fünf 57,8 % (52,0 bis 66,0), Großformen unter den ersten drei 80,3 % (73,8 bis 85,7).
+  Quelle: `evaluation/elementwahl/methoden-alle-koepfe-kopie.json`, Variante „alle Köpfe“.
+- **Technisch** an den 324 D2-Stunden mit Methodenetiketten (`evaluation/elementwahl/methoden-technisch.json`, Commit ee0e2f42), GeistBERT-Dev
+  gegen dieselben Fälle mit bekannten Merkmalen:
+
+| Ziel | Fälle | Anbieter | bekannte Merkmale | GeistBERT-Dev | GeistBERT gegen bekannt | besser | schlechter |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Einzelmethoden unter 5 | 301 | 70 | 59,2 (49,1 bis 71,5) | 56,9 (47,5 bis 67,0) | −2,3 (−6,8 bis +0,7) | 17 | 27 |
+| Großformen unter 3 | 44 | 20 | 70,5 (54,0 bis 83,7) | 69,3 (56,0 bis 81,1) | −1,1 (−6,5 bis +7,4) | 3 | 3 |
+
+Haiku ist für die Methoden nicht gemessen. Die Zahlen sind mit Kette und Ansatz nicht direkt vergleichbar: Gewählt wird unter den 424
+Methodenbausteinen, und passend ist nur, was der Beitrag tatsächlich verwendet, nicht jede Methode, die auch passen würde. Für Großformen
+gibt es an D2 nur 44 Fälle, der Bereich ist entsprechend weit.
 
 ## Robustheit
 
