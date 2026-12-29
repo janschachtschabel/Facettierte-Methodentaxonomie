@@ -1,7 +1,7 @@
 /**
  * Wertebasierte Kettenwahl (Kettenfix 2026-12-17, Bericht 3.10/3.11). Eine feste Gewichtstabelle (multinomiale logistische
- * Regression, data/kettenwerte.json, trainiert mit scripts/kettenmodell/trainiere_werte.py an blind gelabelten Szenarien)
- * verrechnet Zielart, Lernhandlung und die sieben Stundenmerkmale. Viele, unterschiedlich gewichtete Werte dämpfen eine
+ * Regression, data/kettenwerte.json; seit 2026-12-29 mit scripts/kettenmodell/trainiere_alle_werte.py an allen Merkmalen gelernt,
+ * evaluation/kettenwahl-alle) verrechnet Zielart, Lernhandlung, die sieben Stundenmerkmale und alle übrigen gelesenen Merkmale. Viele, unterschiedlich gewichtete Werte dämpfen eine
  * einzelne Fehlerkennung: Bei falsch gelesener Zielart wählte das Modell noch 70 % akzeptable Ketten, Zielart und Handlung
  * allein 34 %. Jeder Wert trägt einen festen Betrag bei; die tragenden Werte werden als Begründung genannt.
  *

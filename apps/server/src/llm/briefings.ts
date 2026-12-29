@@ -12,6 +12,7 @@ import {
   type Entwurf,
   computeMultiGroupSynthesis,
   frageNachUnterschied,
+  type GeleseneMerkmale,
   wunschAusText,
   teilgruppenAusText,
   isRegularGroupId,
@@ -776,18 +777,21 @@ export function subgroupsFromText(text: string, groupSize?: number): PlanGroup[]
 export function teilgruppenHinweise(
   args: Pick<ScenarioPlanArgs, 'text' | 'gruppen'>,
   geprueft: ReadonlySet<string> = new Set(),
-  mitMethoden: ReadonlySet<string> = new Set()
+  mitMethoden: ReadonlySet<string> = new Set(),
+  gelesen?: GeleseneMerkmale
 ): string[] {
   if (args.gruppen?.length) return [];
   const out: string[] = [];
-  const frage = frageNachUnterschied(args.text);
+  const frage = frageNachUnterschied(args.text, gelesen);
+  // Was nur der Stundenleser liest, steht nicht wörtlich im Text: dann ohne Zitat.
+  const stelle = frage?.quelle === 'stundenleser' ? ' (vom Stundenleser gelesen)' : ` („${frage?.beleg}“)`;
   if (frage?.art === 'wunsch') {
     out.push(
-      `Der Text nennt eine Hilfe oder ein Mindestziel („${frage.beleg}“), aber nicht, für welche Teilgruppe. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}. Dann steht die gewünschte Hilfe bei dieser Gruppe vorn (Kennzeichen wunsch).`
+      `Der Text nennt eine Hilfe oder ein Mindestziel${stelle}, aber nicht, für welche Teilgruppe. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}. Dann steht die gewünschte Hilfe bei dieser Gruppe vorn (Kennzeichen wunsch).`
     );
   } else if (frage) {
     out.push(
-      `Der Text nennt Unterschiede in der Lerngruppe („${frage.beleg}“), aber nicht, worin sie für einzelne Teilgruppen bestehen. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}.`
+      `Der Text nennt Unterschiede in der Lerngruppe${stelle}, aber nicht, worin sie für einzelne Teilgruppen bestehen. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}.`
     );
   }
   for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
@@ -1070,7 +1074,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     ohneKI: effectiveOhneKI,
     bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined),
     // Kinds of help and a minimum goal the text asks for or rules out.
-    wunsch: wunschAusText(args.text || ''),
+    wunsch: wunschAusText(args.text || '', (matched.kriterien as MatchRequest).merkmalsverteilung),
     fachbereich: planFachbereich && planFachbereich !== 'uebergreifend' ? planFachbereich : undefined,
     // The request as the matcher read it (room, time …): a parallel method must cover its needs in that frame.
     anfrage: matched.kriterien as MatchRequest,
@@ -1334,7 +1338,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       ...teilgruppenHinweise(
         args,
         new Set(fromText ? namedGroups.map((g) => g.id) : []),
-        new Set([...teilgruppenMethoden.map((t) => t.groupId), ...teilgruppenHilfen.map((h) => h.groupId)])
+        new Set([...teilgruppenMethoden.map((t) => t.groupId), ...teilgruppenHilfen.map((h) => h.groupId)]),
+        (matched.kriterien as MatchRequest).merkmalsverteilung
       )
     ],
     pflichtangaben: matched.pflichtangaben,

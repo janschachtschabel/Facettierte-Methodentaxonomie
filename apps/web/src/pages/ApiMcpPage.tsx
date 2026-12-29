@@ -149,7 +149,7 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
   [
     'GET /api/stundenmerkmale',
     <>
-      Das Merkmalsblatt für Sprachmodelle: die neun Merkmale der Ablaufwahl und der didaktische Ansatz mit allen Werten,
+      Das Merkmalsblatt für Sprachmodelle: die neun Kernmerkmale der Ablaufwahl und der didaktische Ansatz mit allen Werten,
       Erklärungen und Leseregeln (wie <code>describe_vocabulary</code> mit <code>feld: "stundenmerkmale"</code>). Das Modell liest die Werte aus
       dem Text und gibt sie mit der Anfrage mit.
     </>

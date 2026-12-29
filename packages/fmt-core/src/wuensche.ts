@@ -5,7 +5,7 @@
  * Welcher Wunsch zu welchem Bedarf und welcher Hilfe gehört, ist eine Setzung der App.
  */
 import { DIFF_MATRIX_MEASURES } from './differentiationMatrix.js';
-import { leseDifferenzierung, type Differenzierungsform } from './lerngruppe.js';
+import { leseDifferenzierung, type Differenzierungsform, type GeleseneMerkmale } from './lerngruppe.js';
 import type { Hilfe, PhasenAntwort } from './methodAdjustments.js';
 import { bedarfeAus, lernendeArbeiten, methodenHilfen, TIPPKARTEN, type Bedarf } from './methodenHilfen.js';
 import type { Baustein } from './types.js';
@@ -32,8 +32,8 @@ export const WUNSCH_LABEL: Readonly<Record<Wunsch, string>> = {
 };
 
 /** Was der Text verlangt oder ausschließt; undefined, wenn er dazu nichts sagt. */
-export function wunschAusText(text: string): Differenzierungswunsch | undefined {
-  const a = leseDifferenzierung(text);
+export function wunschAusText(text: string, gelesen?: GeleseneMerkmale): Differenzierungswunsch | undefined {
+  const a = leseDifferenzierung(text, gelesen);
   const gewuenscht: Wunsch[] = [...(a.ziel?.wert === 'mindestziel' ? ['mindestziel' as const] : []), ...a.formen.map((f) => f.id)];
   const ausgeschlossen = (a.ausgeschlossen ?? []).map((f) => f.id);
   return gewuenscht.length || ausgeschlossen.length ? { gewuenscht, ausgeschlossen } : undefined;
