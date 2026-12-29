@@ -1,0 +1,161 @@
+{
+ "stand": "2026-12-29",
+ "faelle": 400,
+ "pruefsummen": {
+  "texte": "65a61e6bd0e0539cb2c526c659d661e08639e81dface3bc89d1d861a8485b017",
+  "geistbert": "bf92e8cdf32bc30341e02cfb4177369996deac656e9a6f6fe571a6f010fa4acc",
+  "etiketten": "4b280ed13ebbee7b91256de76c401aa69d1f98e0ee421c0b553d25aa52924cb9"
+ },
+ "varianten": {
+  "Regeln im Text": {
+   "formen": {
+    "behauptet": 8,
+    "bestaetigt": 1,
+    "etiketten": 23,
+    "gefunden": 1,
+    "bestaetigt_prozent": 12.5,
+    "gefunden_prozent": 4.3
+   },
+   "spannweite": {
+    "behauptet": 0,
+    "bestaetigt": 0,
+    "etiketten": 15,
+    "gefunden": 0,
+    "bestaetigt_prozent": null,
+    "gefunden_prozent": 0
+   },
+   "dimensionen": {
+    "behauptet": 0,
+    "bestaetigt": 0,
+    "etiketten": 13,
+    "gefunden": 0,
+    "bestaetigt_prozent": null,
+    "gefunden_prozent": 0
+   },
+   "ziel": {
+    "behauptet": 2,
+    "bestaetigt": 1,
+    "etiketten": 5,
+    "gefunden": 1,
+    "bestaetigt_prozent": 50,
+    "gefunden_prozent": 20
+   },
+   "steuerung": {
+    "behauptet": 5,
+    "bestaetigt": 1,
+    "etiketten": 29,
+    "gefunden": 1,
+    "bestaetigt_prozent": 20,
+    "gefunden_prozent": 3.4
+   },
+   "grundlage": {
+    "behauptet": 0,
+    "bestaetigt": 0,
+    "etiketten": 1,
+    "gefunden": 0,
+    "bestaetigt_prozent": null,
+    "gefunden_prozent": 0
+   }
+  },
+  "Regeln und Stundenleser": {
+   "formen": {
+    "behauptet": 18,
+    "bestaetigt": 9,
+    "etiketten": 23,
+    "gefunden": 9,
+    "bestaetigt_prozent": 50,
+    "gefunden_prozent": 39.1
+   },
+   "spannweite": {
+    "behauptet": 10,
+    "bestaetigt": 8,
+    "etiketten": 15,
+    "gefunden": 8,
+    "bestaetigt_prozent": 80,
+    "gefunden_prozent": 53.3
+   },
+   "dimensionen": {
+    "behauptet": 8,
+    "bestaetigt": 7,
+    "etiketten": 13,
+    "gefunden": 7,
+    "bestaetigt_prozent": 87.5,
+    "gefunden_prozent": 53.8
+   },
+   "ziel": {
+    "behauptet": 3,
+    "bestaetigt": 2,
+    "etiketten": 5,
+    "gefunden": 2,
+    "bestaetigt_prozent": 66.7,
+    "gefunden_prozent": 40
+   },
+   "steuerung": {
+    "behauptet": 24,
+    "bestaetigt": 14,
+    "etiketten": 29,
+    "gefunden": 14,
+    "bestaetigt_prozent": 58.3,
+    "gefunden_prozent": 48.3
+   },
+   "grundlage": {
+    "behauptet": 3,
+    "bestaetigt": 1,
+    "etiketten": 1,
+    "gefunden": 1,
+    "bestaetigt_prozent": 33.3,
+    "gefunden_prozent": 100
+   }
+  },
+  "Stundenleser allein": {
+   "formen": {
+    "behauptet": 12,
+    "bestaetigt": 10,
+    "etiketten": 23,
+    "gefunden": 10,
+    "bestaetigt_prozent": 83.3,
+    "gefunden_prozent": 43.5
+   },
+   "spannweite": {
+    "behauptet": 10,
+    "bestaetigt": 8,
+    "etiketten": 15,
+    "gefunden": 8,
+    "bestaetigt_prozent": 80,
+    "gefunden_prozent": 53.3
+   },
+   "dimensionen": {
+    "behauptet": 8,
+    "bestaetigt": 7,
+    "etiketten": 13,
+    "gefunden": 7,
+    "bestaetigt_prozent": 87.5,
+    "gefunden_prozent": 53.8
+   },
+   "ziel": {
+    "behauptet": 1,
+    "bestaetigt": 1,
+    "etiketten": 5,
+    "gefunden": 1,
+    "bestaetigt_prozent": 100,
+    "gefunden_prozent": 20
+   },
+   "steuerung": {
+    "behauptet": 20,
+    "bestaetigt": 14,
+    "etiketten": 29,
+    "gefunden": 14,
+    "bestaetigt_prozent": 70,
+    "gefunden_prozent": 48.3
+   },
+   "grundlage": {
+    "behauptet": 3,
+    "bestaetigt": 1,
+    "etiketten": 1,
+    "gefunden": 1,
+    "bestaetigt_prozent": 33.3,
+    "gefunden_prozent": 100
+   }
+  }
+ }
+}
