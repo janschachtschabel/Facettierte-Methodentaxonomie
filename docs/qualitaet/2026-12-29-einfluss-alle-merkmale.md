@@ -11,7 +11,7 @@ Alle Zahlen: [`evaluation/einfluss/alle-merkmale.json`](../../evaluation/einflus
 
 1. **Vorhersagekraft bei bekannten Werten.** Wie viel der Streuung der Wahl lässt sich aus einem Merkmal vorhersagen, wenn seine Werte bekannt sind?
    Maß: Anteil der Streuung, den ein lineares Modell (eine 0/1-Spalte je Wert, Ridge) auf nicht gelernten Fällen erklärt, fünf Falten. Je Merkmal:
-   - **Shapley**: sein fairer Anteil am Erklärten, gemittelt über 200 (Großformen, Kette und Ansatz an echten Stunden: 100) zufällige Reihenfolgen,
+   - **Shapley**: sein fairer Anteil am Erklärten, gemittelt über 200 (künstliche Abläufe) bzw. 100 (echte Stunden und WLO-Beiträge) zufällige Reihenfolgen,
      in denen die Merkmale hinzukommen, je mit Umkehrung. Die Werte aller Merkmale summieren sich zum Gesamtanteil. „±“ ist der Standardfehler der Ziehung.
    - **allein**: was das Merkmal ganz allein erklärt.
    - **zuletzt hinzu**: was es noch hinzufügt, wenn alle anderen schon bekannt sind. Nahe null heißt: Die anderen Merkmale tragen dieselbe Information.
@@ -22,11 +22,12 @@ Alle Zahlen: [`evaluation/einfluss/alle-merkmale.json`](../../evaluation/einflus
    jede Merkmalsgruppe auf einmal (korrelierte Merkmale tragen sich sonst gegenseitig). Gemessen: wie oft die erste Wahl wechselt und wie sich
    die Trefferquote ändert. Bereich (95 %) über 2.000 Ziehungen nach Anbieter, Seed 42. Ob der Treffer sich ändert, prüft ein gepaarter exakter
    Test (McNemar: Fälle, die ohne das Merkmal falsch statt richtig werden, gegen die umgekehrten); die p-Werte sind nach Holm korrigiert,
-   getrennt für Merkmale und Gruppen. Kette und Ansatz mit den ausgelieferten Tabellen (Stand PR 180, alle Merkmale gewichtet); Methoden und
+   getrennt für Merkmale und Gruppen. Kette und Ansatz mit den ausgelieferten Tabellen samt Elementteil (Stand PR 181, alle 85 Köpfe gewichtet); Methoden und
    Großformen mit Tabellen, die je Falte ohne die gemessenen Fälle gelernt sind (die ausgelieferte Methodentabelle kennt diese Fälle).
 
-Die **technische Erkennung** der Merkmale (wie gut der Stundenleser einen Wert aus dem Text liest) ist ein dritter, getrennter Wert. Er steht je Kopf in der
-Modellkarte des Stundenlesers (huggingface.co/JanSchachtschabel/fmt-stundenleser-geistbert-base, Fassung 4). Hier zählen nur bekannte Werte.
+Die **technische Erkennung** der Merkmale (wie gut der Stundenleser einen Wert aus dem Text liest) ist ein dritter, getrennter Wert. Wie gut die App die Elemente
+mit korrekten Merkmalen und mit der eigenen Erkennung trifft, steht in [`2026-12-29-vorhersage-elemente.md`](2026-12-29-vorhersage-elemente.md), die Erkennung je
+Kopf auch in der Modellkarte des Stundenlesers (huggingface.co/JanSchachtschabel/fmt-stundenleser-geistbert-base, Fassung 4). Hier zählen nur bekannte Werte.
 
 ## Daten
 
@@ -34,32 +35,31 @@ Modellkarte des Stundenlesers (huggingface.co/JanSchachtschabel/fmt-stundenleser
 |---|---:|---:|---|---|
 | Künstliche Abläufe (Trainingspaket Fassung 4, ohne Kita) | 29.712 | 84 | Kette (36) | je Fall |
 | Echte Stunden, Prüffälle der Parameterlisten | 2.518 | 94 bzw. 95 | Kette (erste Wahl), Ansatz (erste Wahl) | je Fall |
-| Echte WLO-Beiträge mit Sonnet-Lesung | 1.577 bzw. 208 | 101 | verwendete Einzelmethoden bzw. Großformen | nach Anbieter |
+| Echte WLO-Beiträge mit Sonnet-Lesung | 1.577 bzw. 208 | 107 bzw. 104 | verwendete Einzelmethoden bzw. Großformen | nach Anbieter |
 
-Die echten Stunden tragen keine Bildungsstufe und kein Fach; dafür stehen die künstlichen Abläufe. Bei den Methoden sind Kette, Bildungsstufe, Fachbereich
-und Planungsprofil Merkmale, wie in der App. Den zurückgehaltenen Abläufen fehlen sechs Köpfe (differenzierungsart, heterogenitaet, lernstandskenntnis,
+Die echten Stunden tragen keine Bildungsstufe und kein Fach; dafür stehen die künstlichen Abläufe. Bei den Methoden sind Kette, Bildungsstufe, Fachbereich,
+Planungsprofil, das Fach (aus den WLO-Metadaten) und die sechs Köpfe der Binnendifferenzierung (Sonnet-Lesung GD-E) Merkmale, wie in der App. Den zurückgehaltenen Abläufen fehlen sechs Köpfe (differenzierungsart, heterogenitaet, lernstandskenntnis,
 unterschied, zielstruktur, zuweisung); die tragen nur Lernfälle. Testfälle (710) sind in keinem Satz.
 
 ## Ergebnis in Kürze
 
 Alle Prozentangaben der Vorhersagekraft sind Anteile der erklärten Streuung auf nicht gelernten Fällen; die Wirkung in der App ist in
-Prozentpunkten der Trefferquote. „Gesichert“ heißt: p nach Holm unter 0,05 und der Bereich schließt null aus.
+Prozentpunkten der Trefferquote. „Gesichert“ heißt: p nach Holm unter 0,05 und der Bereich schließt null aus. Die App rechnet bei Kette,
+Ansatz und Methoden mit allen 85 gelesenen Köpfen und dem Elementteil (Merkmale der Ketten, Ansätze und Methoden).
 
 1. **Kette.** Aus allen Merkmalen lässt sich die Kette zur Hälfte vorhersagen: 49,6 % an den künstlichen Abläufen, 54,3 % an echten Stunden.
    Am stärksten wirken Hauptarbeitsform, Arbeitsgegenstand, Zielart, Lernhandlung und Ausgangspunkt, an echten Stunden auch das genannte
    Verfahren. Die Merkmale außerhalb von Kern und Ziel tragen über Shapley rund die Hälfte des Erklärten; was jedes einzelne zuletzt noch
    hinzufügt, ist klein, weil sie sich stark überschneiden. In der App fällt die Trefferquote gesichert, wenn Hauptarbeitsform
-   (−3,7 Punkte), Arbeitsgegenstand (−2,2) oder alle weiteren Merkmale zusammen (−2,9) fehlen. Ohne Zielart wechselt die Wahl in 13 % der Fälle,
-   ohne dass der Treffer im Mittel sinkt.
+   (−3,3 Punkte), Arbeitsgegenstand (−2,2) oder alle weiteren Merkmale zusammen (−2,7) fehlen. Ohne Zielart wechselt die Wahl in 12 % der Fälle,
+   ohne dass der Treffer im Mittel gesichert sinkt.
 2. **Didaktischer Ansatz.** 39,3 % erklärt. Die Kette wirkt am stärksten, dann der direkt gelesene Ansatz und die Hauptarbeitsform. Die Merkmale
-   außerhalb von Kern und Ziel tragen die Hälfte des Erklärten. In der App ist jede Gruppe gesichert wirksam: Kern −18,2,
-   weitere Merkmale −4,7, gelesener Ansatz −2,7, Ziel −1,9; einzeln Hauptarbeitsform und Sozialform je −1,5.
-3. **Einzelmethoden.** Nur 13,5 % erklärbar; welche Methode eine Stunde nutzt, folgt aus den Merkmalen nur schwach. Am stärksten wirken die Kette,
-   Hauptarbeitsform, Verfahren, Material und Facharbeitsweise. In der App sinkt der Treffer gesichert ohne die weiteren Merkmale (−6,2), ohne
-   Rahmen (−1,6), ohne Ziel (−1,5) und ohne gelesenen Ansatz (−0,8); kein einzelnes Merkmal ist nach der Korrektur allein gesichert.
-4. **Großformen.** 34,3 % erklärt, aber an nur 208 Fällen. Der Bereich ist entsprechend weit (28,8 bis 41,3 %), und was
-   ein einzelnes Merkmal zuletzt noch hinzufügt, ist meist nicht von null zu unterscheiden. Hauptarbeitsform, Verfahren und Kette wirken am stärksten. In der App ist nur der Kern als
-   Gruppe gesichert.
+   außerhalb von Kern und Ziel tragen die Hälfte des Erklärten. In der App wirken der Kern (−7,1), die weiteren Merkmale (−7,6) und der gelesene
+   Ansatz (−1,6) gesichert. Die Tabelle gewichtet alle Köpfe; fällt eine Gruppe weg, tragen die übrigen viel davon mit.
+3. **Einzelmethoden.** Nur 13,6 % erklärbar (11,8 bis 15,1); welche Methode eine Stunde nutzt, folgt aus den Merkmalen nur schwach. Am stärksten
+   wirken Hauptarbeitsform, Kette, Verfahren, Material, Lernhandlung, Facharbeitsweise und das Fach. In der App sinkt der Treffer gesichert
+   ohne die weiteren Merkmale (−4,8), ohne Ziel (−1,8) und ohne Rahmen (−1,5); kein einzelnes Merkmal ist nach der Korrektur allein gesichert.
+4. **Großformen.** 34,0 % erklärt (28,4 bis 41,0), aber an nur 208 Fällen; was ein einzelnes Merkmal zuletzt noch hinzufügt, ist meist nicht von null zu unterscheiden. Kette, Verfahren und Hauptarbeitsform wirken am stärksten, danach Sozialform, Bewegungsmuster und Arbeitsgegenstand. In der App ist nur der Kern als Gruppe gesichert.
 5. **Seltene Merkmale.** Die sechs Merkmale der Binnendifferenzierung und weitere seltene Angaben sind in höchstens 5 % der Fälle belegt. Ihre
    Wirkung auf Kette, Ansatz und Methoden ist klein und meist nicht nachweisbar; je Satz steht die Untergrenze in einer eigenen Tabelle. Für die
    Binnendifferenzierung selbst gehen sie in die App ein (`evaluation/merkmale-texte/BINNENDIFFERENZIERUNG.md`).
@@ -443,366 +443,492 @@ Lauf: Seed 20261229, 100 Reihenfolgen, 50 Ziehungen, Glättung [5.0, 20.0, 100.0
 
 ### Einzelmethoden, echte Stunden
 
-1577 Fälle, 101 Merkmale, 213 Zielwerte. Erklärter Anteil aller Merkmale zusammen: **13,51 (11,68 bis 14,91) %**.
+1577 Fälle, 107 Merkmale, 213 Zielwerte. Erklärter Anteil aller Merkmale zusammen: **13,64 (11,78 bis 15,06) %**.
 
 | Merkmal | Shapley | allein | zuletzt hinzu | belegt |
 |---|---:|---:|---:|---:|
-| kette | 1,12 ± 0,09 | 7,99 (7,05 bis 9,21) | 0,18 (0,08 bis 0,27) | 100 % |
-| hauptarbeitsform | 0,83 ± 0,07 | 7,60 (6,57 bis 8,49) | 0,13 (0,05 bis 0,22) | 100 % |
-| verfahren | 0,74 ± 0,07 | 5,42 (4,52 bis 6,18) | 0,13 (0,04 bis 0,24) | 99 % |
-| material | 0,67 ± 0,04 | 3,94 (3,39 bis 4,60) | 0,28 (0,19 bis 0,41) | 90 % |
-| facharbeitsweise | 0,66 ± 0,06 | 5,59 (4,77 bis 6,45) | 0,15 (0,06 bis 0,23) | 97 % |
-| arbeitsgegenstand | 0,63 ± 0,07 | 5,85 (4,92 bis 6,81) | 0,05 (−0,00 bis 0,12) | 100 % |
-| ansatz | 0,55 ± 0,04 | 4,64 (4,00 bis 5,29) | 0,13 (0,06 bis 0,21) | 76 % |
-| handlung | 0,53 ± 0,05 | 5,24 (4,41 bis 6,21) | 0,06 (−0,04 bis 0,17) | 100 % |
-| ausdruck | 0,51 ± 0,05 | 3,43 (2,86 bis 4,18) | 0,07 (−0,00 bis 0,14) | 86 % |
-| darstellungsform | 0,36 ± 0,01 | 1,18 (0,82 bis 1,71) | 0,20 (0,11 bis 0,28) | 42 % |
-| produktart | 0,35 ± 0,02 | 1,94 (1,58 bis 2,43) | 0,12 (0,05 bis 0,20) | 78 % |
-| praxis | 0,35 ± 0,03 | 2,32 (1,91 bis 2,79) | 0,07 (0,02 bis 0,15) | 95 % |
-| sozialform | 0,34 ± 0,03 | 2,11 (1,72 bis 2,49) | 0,04 (−0,02 bis 0,11) | 100 % |
-| informationsverteilung | 0,31 ± 0,03 | 2,47 (1,96 bis 2,98) | 0,03 (−0,04 bis 0,10) | 94 % |
-| untersuchung | 0,30 ± 0,03 | 2,45 (1,90 bis 3,04) | 0,06 (0,00 bis 0,14) | 58 % |
-| spielform | 0,29 ± 0,02 | 1,97 (1,54 bis 2,48) | 0,05 (−0,01 bis 0,11) | 68 % |
-| lernendenrolle | 0,28 ± 0,02 | 2,15 (1,69 bis 2,62) | 0,05 (−0,00 bis 0,09) | 64 % |
-| wissensquelle | 0,27 ± 0,04 | 3,39 (2,82 bis 4,04) | −0,03 (−0,09 bis 0,03) | 86 % |
-| interaktion | 0,26 ± 0,02 | 1,46 (1,11 bis 1,86) | 0,06 (0,01 bis 0,10) | 82 % |
-| repraesentation | 0,25 ± 0,02 | 1,72 (1,32 bis 2,09) | 0,05 (0,00 bis 0,10) | 99 % |
-| fachbereich | 0,23 ± 0,03 | 2,57 (2,08 bis 3,10) | 0,00 (−0,07 bis 0,08) | 100 % |
-| ausgangspunkt | 0,21 ± 0,03 | 2,07 (1,80 bis 2,36) | 0,00 (−0,04 bis 0,05) | 100 % |
-| lernprozess | 0,21 ± 0,03 | 2,28 (1,92 bis 2,64) | −0,01 (−0,07 bis 0,05) | 100 % |
-| wer-mit-wem | 0,19 ± 0,02 | 1,22 (0,91 bis 1,61) | 0,04 (−0,01 bis 0,09) | 65 % |
-| sicherheit | 0,19 ± 0,02 | 1,42 (0,86 bis 1,99) | 0,07 (0,00 bis 0,15) | 6 % |
-| vorliebe | 0,18 ± 0,01 | 1,21 (0,79 bis 1,65) | 0,04 (0,01 bis 0,07) | 15 % |
-| arbeitsteilung | 0,17 ± 0,01 | 1,06 (0,76 bis 1,39) | −0,00 (−0,04 bis 0,04) | 63 % |
-| erfahrungslernen | 0,17 ± 0,02 | 1,61 (1,25 bis 2,00) | 0,01 (−0,05 bis 0,05) | 72 % |
-| erkenntnisweg | 0,15 ± 0,02 | 1,76 (1,43 bis 2,05) | −0,01 (−0,05 bis 0,05) | 62 % |
-| zielart | 0,15 ± 0,02 | 2,07 (1,76 bis 2,42) | 0,00 (−0,05 bis 0,06) | 100 % |
-| stundenprodukt | 0,14 ± 0,01 | 1,26 (0,95 bis 1,50) | 0,01 (−0,05 bis 0,06) | 100 % |
-| perspektiven | 0,14 ± 0,01 | 1,13 (0,87 bis 1,35) | 0,03 (−0,03 bis 0,13) | 47 % |
-| lernwegorganisation | 0,13 ± 0,01 | 1,04 (0,77 bis 1,42) | 0,01 (−0,04 bis 0,06) | 76 % |
-| aufhaenger | 0,12 ± 0,01 | 0,89 (0,65 bis 1,12) | −0,00 (−0,08 bis 0,09) | 80 % |
-| kompetenzbereich | 0,12 ± 0,03 | 1,93 (1,55 bis 2,26) | −0,01 (−0,07 bis 0,06) | 98 % |
-| lernort | 0,12 ± 0,02 | 1,45 (1,09 bis 1,85) | 0,02 (−0,04 bis 0,08) | 46 % |
-| bewegungsmuster | 0,12 ± 0,01 | 0,50 (0,35 bis 0,67) | 0,03 (−0,03 bis 0,10) | 46 % |
-| rolle | 0,11 ± 0,01 | 0,83 (0,60 bis 1,21) | 0,01 (−0,05 bis 0,08) | 78 % |
-| sozialformwechsel | 0,11 ± 0,01 | 0,87 (0,62 bis 1,25) | 0,03 (−0,02 bis 0,09) | 49 % |
-| problemstruktur | 0,10 ± 0,02 | 1,32 (1,08 bis 1,61) | −0,02 (−0,06 bis 0,01) | 99 % |
-| zusammenfuehrung | 0,10 ± 0,01 | 0,70 (0,55 bis 0,90) | −0,00 (−0,05 bis 0,05) | 30 % |
-| reihenfolge | 0,10 ± 0,01 | 1,43 (1,13 bis 1,75) | 0,00 (−0,07 bis 0,08) | 87 % |
-| sprachanforderung | 0,10 ± 0,01 | 1,13 (0,89 bis 1,43) | 0,02 (−0,04 bis 0,09) | 68 % |
-| wissensart | 0,09 ± 0,01 | 0,93 (0,70 bis 1,23) | −0,00 (−0,07 bis 0,05) | 98 % |
-| zusammenarbeit | 0,09 ± 0,01 | 0,87 (0,64 bis 1,16) | 0,01 (−0,04 bis 0,05) | 83 % |
-| abhaengigkeit | 0,09 ± 0,01 | 0,85 (0,63 bis 1,09) | 0,01 (−0,02 bis 0,06) | 71 % |
-| aktivitaet | 0,08 ± 0,01 | 0,80 (0,60 bis 1,02) | 0,01 (−0,04 bis 0,07) | 95 % |
-| strittigkeit | 0,08 ± 0,02 | 1,66 (1,38 bis 1,93) | −0,07 (−0,12 bis −0,01) | 79 % |
-| regelung | 0,06 ± 0,01 | 0,97 (0,64 bis 1,27) | −0,02 (−0,07 bis 0,03) | 63 % |
-| anleitung | 0,06 ± 0,00 | 0,39 (0,24 bis 0,60) | 0,03 (−0,01 bis 0,07) | 100 % |
-| rueckmeldung | 0,06 ± 0,00 | 0,31 (0,18 bis 0,46) | 0,04 (−0,01 bis 0,09) | 20 % |
-| zerlegbarkeit | 0,06 ± 0,01 | 0,70 (0,49 bis 0,92) | −0,02 (−0,08 bis 0,03) | 55 % |
-| komplexitaet | 0,06 ± 0,01 | 1,08 (0,84 bis 1,38) | −0,02 (−0,07 bis 0,03) | 91 % |
-| anlass | 0,05 ± 0,01 | 0,79 (0,58 bis 0,99) | −0,03 (−0,08 bis 0,03) | 100 % |
-| entdeckbarkeit | 0,05 ± 0,01 | 0,75 (0,55 bis 0,94) | −0,01 (−0,05 bis 0,04) | 59 % |
-| diskurs | 0,04 ± 0,01 | 0,91 (0,69 bis 1,20) | −0,02 (−0,07 bis 0,02) | 65 % |
-| rueckmeldeform | 0,04 ± 0,00 | 0,34 (0,21 bis 0,47) | 0,01 (−0,02 bis 0,04) | 16 % |
-| kreativitaet | 0,04 ± 0,01 | 0,78 (0,57 bis 0,98) | −0,01 (−0,05 bis 0,03) | 63 % |
-| lernzielniveau | 0,03 ± 0,01 | 1,13 (0,90 bis 1,42) | −0,06 (−0,11 bis −0,00) | 98 % |
-| weltbezug | 0,03 ± 0,01 | 0,96 (0,79 bis 1,13) | −0,01 (−0,06 bis 0,07) | 100 % |
-| loesungsweg | 0,03 ± 0,00 | 0,46 (0,29 bis 0,66) | 0,00 (−0,03 bis 0,04) | 19 % |
-| beteiligung | 0,02 ± 0,00 | 0,27 (0,13 bis 0,48) | 0,01 (−0,04 bis 0,05) | 55 % |
-| beurteilung | 0,02 ± 0,00 | 0,06 (0,03 bis 0,11) | 0,01 (−0,01 bis 0,04) | 6 % |
-| input | 0,02 ± 0,01 | 0,40 (0,26 bis 0,62) | −0,02 (−0,08 bis 0,03) | 57 % |
-| unterstuetzung | 0,02 ± 0,00 | 0,01 (−0,06 bis 0,10) | 0,01 (−0,03 bis 0,05) | 22 % |
-| oeffentlichkeit | 0,01 ± 0,01 | 0,51 (0,37 bis 0,64) | −0,01 (−0,05 bis 0,03) | 34 % |
-| sicherung | 0,01 ± 0,00 | 0,14 (0,06 bis 0,22) | −0,00 (−0,04 bis 0,03) | 19 % |
-| selbststaendigkeit | 0,01 ± 0,00 | 0,08 (0,02 bis 0,18) | 0,01 (−0,01 bis 0,02) | 3 % |
-| ergebnistraeger | 0,01 ± 0,01 | 0,55 (0,38 bis 0,73) | −0,06 (−0,10 bis −0,02) | 59 % |
-| gruppenbildung | 0,01 ± 0,01 | 0,36 (0,23 bis 0,50) | −0,00 (−0,04 bis 0,03) | 34 % |
-| anforderungsbereich | 0,01 ± 0,01 | 0,64 (0,45 bis 0,89) | −0,02 (−0,06 bis 0,02) | 95 % |
-| problemfunktion | 0,01 ± 0,00 | 0,19 (0,09 bis 0,33) | −0,01 (−0,05 bis 0,03) | 22 % |
-| aufwand | −0,00 ± 0,00 | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | 0 % |
+| hauptarbeitsform | 1,01 ± 0,13 | 7,60 (6,86 bis 8,47) | 0,12 (0,04 bis 0,21) | 100 % |
+| kette | 0,90 ± 0,10 | 7,99 (7,17 bis 8,99) | 0,16 (0,07 bis 0,25) | 100 % |
+| verfahren | 0,76 ± 0,09 | 5,42 (4,61 bis 6,25) | 0,13 (0,05 bis 0,20) | 99 % |
+| material | 0,75 ± 0,06 | 3,94 (3,42 bis 4,67) | 0,27 (0,18 bis 0,37) | 90 % |
+| handlung | 0,65 ± 0,10 | 5,24 (4,42 bis 6,24) | 0,06 (−0,03 bis 0,17) | 100 % |
+| facharbeitsweise | 0,64 ± 0,09 | 5,59 (4,86 bis 6,50) | 0,13 (0,06 bis 0,21) | 97 % |
+| ausdruck | 0,58 ± 0,06 | 3,43 (3,03 bis 4,24) | 0,07 (−0,00 bis 0,14) | 86 % |
+| ansatz | 0,55 ± 0,07 | 4,64 (4,05 bis 5,18) | 0,13 (0,06 bis 0,20) | 76 % |
+| arbeitsgegenstand | 0,51 ± 0,08 | 5,85 (4,97 bis 6,87) | 0,05 (0,00 bis 0,09) | 100 % |
+| fach | 0,42 ± 0,04 | 2,59 (2,01 bis 3,26) | 0,14 (−0,03 bis 0,27) | 91 % |
+| produktart | 0,36 ± 0,03 | 1,94 (1,66 bis 2,51) | 0,12 (0,05 bis 0,19) | 78 % |
+| darstellungsform | 0,36 ± 0,01 | 1,18 (0,82 bis 1,64) | 0,19 (0,09 bis 0,27) | 42 % |
+| informationsverteilung | 0,34 ± 0,04 | 2,47 (2,04 bis 3,24) | 0,03 (−0,03 bis 0,08) | 94 % |
+| praxis | 0,33 ± 0,05 | 2,32 (1,93 bis 2,79) | 0,07 (0,02 bis 0,15) | 95 % |
+| wissensquelle | 0,30 ± 0,06 | 3,39 (2,83 bis 4,05) | −0,02 (−0,09 bis 0,03) | 86 % |
+| repraesentation | 0,28 ± 0,03 | 1,72 (1,39 bis 2,09) | 0,05 (0,00 bis 0,10) | 99 % |
+| untersuchung | 0,27 ± 0,03 | 2,45 (1,91 bis 3,09) | 0,06 (0,01 bis 0,11) | 58 % |
+| interaktion | 0,27 ± 0,03 | 1,46 (1,12 bis 1,86) | 0,06 (0,02 bis 0,10) | 82 % |
+| spielform | 0,26 ± 0,03 | 1,97 (1,55 bis 2,40) | 0,05 (−0,01 bis 0,11) | 68 % |
+| lernendenrolle | 0,25 ± 0,03 | 2,15 (1,71 bis 2,59) | 0,05 (0,00 bis 0,08) | 64 % |
+| sozialform | 0,25 ± 0,03 | 2,11 (1,77 bis 2,50) | 0,03 (−0,03 bis 0,10) | 100 % |
+| zielart | 0,22 ± 0,04 | 2,07 (1,73 bis 2,53) | 0,00 (−0,04 bis 0,06) | 100 % |
+| lernprozess | 0,20 ± 0,04 | 2,28 (1,94 bis 2,64) | −0,02 (−0,08 bis 0,05) | 100 % |
+| wer-mit-wem | 0,19 ± 0,02 | 1,22 (0,92 bis 1,56) | 0,04 (0,00 bis 0,08) | 65 % |
+| vorliebe | 0,19 ± 0,02 | 1,21 (0,80 bis 1,63) | 0,04 (0,01 bis 0,07) | 15 % |
+| differenzierungsart | 0,16 ± 0,02 | 1,04 (0,82 bis 1,41) | 0,02 (−0,01 bis 0,06) | 25 % |
+| arbeitsteilung | 0,16 ± 0,02 | 1,06 (0,79 bis 1,36) | −0,01 (−0,04 bis 0,02) | 63 % |
+| perspektiven | 0,14 ± 0,02 | 1,13 (0,87 bis 1,36) | 0,04 (−0,02 bis 0,13) | 47 % |
+| sicherheit | 0,13 ± 0,02 | 1,42 (0,88 bis 2,05) | 0,04 (−0,01 bis 0,10) | 6 % |
+| erfahrungslernen | 0,13 ± 0,02 | 1,61 (1,23 bis 1,99) | 0,00 (−0,06 bis 0,05) | 72 % |
+| kompetenzbereich | 0,12 ± 0,04 | 1,93 (1,60 bis 2,35) | −0,00 (−0,07 bis 0,05) | 98 % |
+| stundenprodukt | 0,12 ± 0,02 | 1,26 (0,96 bis 1,49) | 0,01 (−0,04 bis 0,06) | 100 % |
+| erkenntnisweg | 0,12 ± 0,02 | 1,76 (1,44 bis 2,02) | −0,01 (−0,05 bis 0,04) | 62 % |
+| lernwegorganisation | 0,12 ± 0,02 | 1,04 (0,76 bis 1,26) | 0,01 (−0,04 bis 0,07) | 76 % |
+| ausgangspunkt | 0,12 ± 0,02 | 2,07 (1,77 bis 2,35) | 0,00 (−0,04 bis 0,04) | 100 % |
+| bewegungsmuster | 0,11 ± 0,01 | 0,50 (0,36 bis 0,64) | 0,03 (−0,04 bis 0,09) | 46 % |
+| sozialformwechsel | 0,11 ± 0,01 | 0,87 (0,66 bis 1,04) | 0,04 (−0,02 bis 0,09) | 49 % |
+| fachbereich | 0,11 ± 0,04 | 2,57 (2,04 bis 3,15) | −0,03 (−0,07 bis 0,04) | 100 % |
+| sprachanforderung | 0,11 ± 0,02 | 1,13 (0,92 bis 1,42) | 0,03 (−0,04 bis 0,09) | 68 % |
+| aufhaenger | 0,11 ± 0,01 | 0,89 (0,65 bis 1,16) | −0,01 (−0,08 bis 0,07) | 80 % |
+| strittigkeit | 0,10 ± 0,04 | 1,66 (1,37 bis 1,94) | −0,06 (−0,12 bis 0,00) | 79 % |
+| lernort | 0,10 ± 0,02 | 1,45 (1,09 bis 1,85) | 0,02 (−0,04 bis 0,08) | 46 % |
+| rolle | 0,10 ± 0,01 | 0,83 (0,58 bis 1,15) | 0,01 (−0,05 bis 0,08) | 78 % |
+| reihenfolge | 0,10 ± 0,01 | 1,43 (1,10 bis 1,69) | 0,00 (−0,06 bis 0,07) | 87 % |
+| abhaengigkeit | 0,09 ± 0,01 | 0,85 (0,63 bis 1,11) | 0,01 (−0,02 bis 0,06) | 71 % |
+| zusammenfuehrung | 0,08 ± 0,01 | 0,70 (0,54 bis 0,91) | 0,00 (−0,04 bis 0,06) | 30 % |
+| anlass | 0,07 ± 0,02 | 0,79 (0,59 bis 0,96) | −0,02 (−0,07 bis 0,03) | 100 % |
+| aktivitaet | 0,07 ± 0,01 | 0,80 (0,61 bis 1,02) | 0,01 (−0,03 bis 0,06) | 95 % |
+| zusammenarbeit | 0,07 ± 0,01 | 0,87 (0,65 bis 1,08) | 0,01 (−0,04 bis 0,05) | 83 % |
+| komplexitaet | 0,07 ± 0,02 | 1,08 (0,84 bis 1,33) | −0,01 (−0,07 bis 0,03) | 91 % |
+| wissensart | 0,06 ± 0,01 | 0,93 (0,73 bis 1,20) | 0,00 (−0,06 bis 0,06) | 98 % |
+| rueckmeldung | 0,06 ± 0,01 | 0,31 (0,18 bis 0,50) | 0,03 (−0,02 bis 0,09) | 20 % |
+| anleitung | 0,06 ± 0,01 | 0,39 (0,27 bis 0,57) | 0,03 (−0,01 bis 0,08) | 100 % |
+| regelung | 0,06 ± 0,01 | 0,97 (0,66 bis 1,22) | −0,02 (−0,05 bis 0,02) | 63 % |
+| weltbezug | 0,06 ± 0,02 | 0,96 (0,79 bis 1,20) | −0,01 (−0,06 bis 0,05) | 100 % |
+| kreativitaet | 0,05 ± 0,01 | 0,78 (0,58 bis 1,00) | −0,01 (−0,05 bis 0,04) | 63 % |
+| rueckmeldeform | 0,05 ± 0,01 | 0,34 (0,23 bis 0,45) | 0,01 (−0,02 bis 0,04) | 16 % |
+| zerlegbarkeit | 0,04 ± 0,01 | 0,70 (0,51 bis 0,92) | −0,03 (−0,08 bis 0,02) | 55 % |
+| entdeckbarkeit | 0,04 ± 0,01 | 0,75 (0,57 bis 1,02) | −0,01 (−0,04 bis 0,04) | 59 % |
+| problemstruktur | 0,04 ± 0,02 | 1,32 (1,07 bis 1,61) | −0,02 (−0,06 bis 0,01) | 99 % |
+| lernzielniveau | 0,04 ± 0,02 | 1,13 (0,93 bis 1,35) | −0,05 (−0,11 bis −0,00) | 98 % |
+| beteiligung | 0,03 ± 0,01 | 0,27 (0,13 bis 0,46) | 0,00 (−0,03 bis 0,04) | 55 % |
+| input | 0,03 ± 0,01 | 0,40 (0,26 bis 0,61) | −0,02 (−0,08 bis 0,04) | 57 % |
+| loesungsweg | 0,03 ± 0,01 | 0,46 (0,31 bis 0,62) | 0,00 (−0,03 bis 0,03) | 19 % |
+| beurteilung | 0,02 ± 0,00 | 0,06 (0,03 bis 0,10) | 0,01 (−0,00 bis 0,04) | 6 % |
+| unterstuetzung | 0,02 ± 0,00 | 0,01 (−0,06 bis 0,09) | 0,01 (−0,03 bis 0,05) | 22 % |
+| oeffentlichkeit | 0,01 ± 0,01 | 0,51 (0,37 bis 0,64) | −0,01 (−0,05 bis 0,04) | 34 % |
+| gruppenbildung | 0,01 ± 0,01 | 0,36 (0,25 bis 0,48) | −0,01 (−0,04 bis 0,03) | 34 % |
+| problemfunktion | 0,01 ± 0,00 | 0,19 (0,09 bis 0,32) | −0,01 (−0,05 bis 0,04) | 22 % |
+| selbststaendigkeit | 0,01 ± 0,00 | 0,08 (0,03 bis 0,16) | 0,00 (−0,01 bis 0,02) | 3 % |
+| sicherung | 0,01 ± 0,00 | 0,14 (0,07 bis 0,21) | −0,01 (−0,05 bis 0,03) | 19 % |
+| diskurs | 0,01 ± 0,01 | 0,91 (0,73 bis 1,13) | −0,02 (−0,06 bis 0,02) | 65 % |
+| anwendungsfeld | 0,00 ± 0,01 | 0,55 (0,38 bis 0,76) | −0,03 (−0,10 bis 0,03) | 92 % |
+| anforderungsbereich | 0,00 ± 0,01 | 0,64 (0,40 bis 0,87) | −0,02 (−0,06 bis 0,03) | 95 % |
+| aufwand | 0,00 ± 0,00 | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | 0 % |
 | motivation | −0,00 ± 0,00 | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | 0 % |
+| lernstandskenntnis | −0,00 ± 0,00 | −0,00 (−0,00 bis 0,00) | −0,00 (−0,00 bis 0,00) | 1 % |
 | personal | −0,00 ± 0,00 | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | 1 % |
-| anwendungsfeld | −0,00 ± 0,01 | 0,55 (0,38 bis 0,77) | −0,02 (−0,09 bis 0,04) | 92 % |
+| zielstruktur | −0,00 ± 0,00 | −0,00 (−0,01 bis 0,00) | −0,00 (−0,00 bis 0,01) | 1 % |
+| entscheidungsrecht | −0,00 ± 0,00 | 0,13 (0,07 bis 0,22) | −0,01 (−0,04 bis 0,03) | 97 % |
 | vorgaben | −0,00 ± 0,00 | −0,00 (−0,01 bis 0,00) | −0,00 (−0,01 bis 0,00) | 1 % |
-| vorlauf | −0,00 ± 0,00 | −0,00 (−0,01 bis 0,00) | −0,00 (−0,01 bis 0,00) | 100 % |
-| fehlvorstellungen | −0,00 ± 0,00 | −0,00 (−0,02 bis 0,02) | −0,00 (−0,01 bis 0,01) | 3 % |
+| vorlauf | −0,00 ± 0,00 | −0,00 (−0,01 bis 0,00) | −0,00 (−0,01 bis −0,00) | 100 % |
+| ergebnistraeger | −0,01 ± 0,01 | 0,55 (0,38 bis 0,73) | −0,05 (−0,08 bis −0,02) | 59 % |
+| fehlvorstellungen | −0,01 ± 0,00 | −0,00 (−0,02 bis 0,02) | −0,00 (−0,01 bis 0,01) | 3 % |
 | gruppensituation | −0,01 ± 0,00 | −0,00 (−0,02 bis 0,01) | −0,00 (−0,01 bis 0,00) | 3 % |
-| planungsprofil | −0,01 ± 0,00 | 0,03 (−0,01 bis 0,08) | −0,01 (−0,03 bis 0,02) | 96 % |
-| foerderbedarf | −0,01 ± 0,00 | −0,01 (−0,03 bis 0,01) | −0,00 (−0,01 bis 0,01) | 3 % |
-| informationsfluss | −0,01 ± 0,00 | 0,36 (0,23 bis 0,48) | −0,03 (−0,06 bis 0,01) | 27 % |
-| entscheidungsrecht | −0,01 ± 0,00 | 0,13 (0,06 bis 0,22) | −0,01 (−0,05 bis 0,02) | 97 % |
-| affektives-ziel | −0,01 ± 0,00 | 0,38 (0,28 bis 0,49) | −0,03 (−0,07 bis 0,02) | 31 % |
-| begleitziel | −0,02 ± 0,00 | 0,09 (0,03 bis 0,16) | −0,01 (−0,04 bis 0,03) | 19 % |
-| gruppengroesse | −0,02 ± 0,00 | 0,01 (−0,04 bis 0,08) | −0,01 (−0,06 bis 0,03) | 46 % |
-| heterogenitaet | −0,02 ± 0,00 | −0,01 (−0,03 bis 0,01) | −0,01 (−0,02 bis −0,00) | 4 % |
-| stoffumfang | −0,02 ± 0,01 | 0,32 (0,16 bis 0,50) | −0,05 (−0,09 bis 0,00) | 99 % |
-| aktivierung | −0,02 ± 0,00 | 0,06 (−0,04 bis 0,16) | −0,02 (−0,06 bis 0,02) | 43 % |
-| nachbereitung | −0,02 ± 0,00 | −0,01 (−0,04 bis 0,01) | −0,01 (−0,03 bis 0,01) | 5 % |
-| konzentration | −0,02 ± 0,00 | 0,04 (0,00 bis 0,09) | −0,02 (−0,03 bis 0,01) | 9 % |
-| uebung | −0,02 ± 0,01 | 0,56 (0,33 bis 0,77) | −0,05 (−0,10 bis 0,01) | 52 % |
-| reflexion | −0,03 ± 0,00 | 0,10 (0,03 bis 0,17) | −0,04 (−0,08 bis −0,00) | 26 % |
-| vorwissen | −0,03 ± 0,00 | 0,02 (−0,06 bis 0,09) | −0,02 (−0,05 bis 0,01) | 25 % |
-| phasenfolge | −0,03 ± 0,00 | 0,17 (0,06 bis 0,30) | −0,04 (−0,10 bis 0,00) | 97 % |
-| differenzierung | −0,04 ± 0,00 | 0,14 (0,02 bis 0,25) | −0,06 (−0,11 bis 0,01) | 40 % |
-| stundenfunktion | −0,05 ± 0,00 | 0,33 (0,19 bis 0,53) | −0,04 (−0,08 bis 0,01) | 100 % |
-| transfer | −0,06 ± 0,00 | 0,20 (0,07 bis 0,36) | −0,06 (−0,11 bis −0,01) | 39 % |
-| bildungsstufe | −0,07 ± 0,00 | 0,01 (−0,10 bis 0,13) | −0,06 (−0,13 bis 0,02) | 85 % |
-| granularitaet | −0,10 ± 0,00 | −0,08 (−0,23 bis 0,06) | −0,07 (−0,16 bis −0,00) | 49 % |
+| planungsprofil | −0,01 ± 0,00 | 0,03 (−0,01 bis 0,07) | −0,01 (−0,03 bis 0,02) | 96 % |
+| foerderbedarf | −0,01 ± 0,00 | −0,01 (−0,03 bis 0,01) | −0,00 (−0,01 bis 0,00) | 3 % |
+| informationsfluss | −0,01 ± 0,01 | 0,36 (0,24 bis 0,48) | −0,03 (−0,06 bis 0,02) | 27 % |
+| zuweisung | −0,01 ± 0,00 | 0,01 (−0,02 bis 0,03) | −0,01 (−0,02 bis 0,01) | 8 % |
+| unterschied | −0,01 ± 0,00 | −0,00 (−0,02 bis 0,00) | −0,01 (−0,01 bis 0,00) | 3 % |
+| aktivierung | −0,02 ± 0,00 | 0,06 (−0,04 bis 0,17) | −0,02 (−0,06 bis 0,02) | 43 % |
+| uebung | −0,02 ± 0,01 | 0,56 (0,37 bis 0,76) | −0,05 (−0,11 bis 0,00) | 52 % |
+| nachbereitung | −0,02 ± 0,00 | −0,01 (−0,05 bis 0,01) | −0,01 (−0,03 bis 0,00) | 5 % |
+| stoffumfang | −0,02 ± 0,01 | 0,32 (0,18 bis 0,56) | −0,05 (−0,08 bis 0,01) | 99 % |
+| gruppengroesse | −0,02 ± 0,00 | 0,01 (−0,04 bis 0,08) | −0,02 (−0,05 bis 0,02) | 46 % |
+| konzentration | −0,02 ± 0,00 | 0,04 (0,00 bis 0,10) | −0,01 (−0,03 bis 0,00) | 9 % |
+| begleitziel | −0,02 ± 0,00 | 0,09 (0,04 bis 0,16) | −0,01 (−0,03 bis 0,03) | 19 % |
+| affektives-ziel | −0,02 ± 0,00 | 0,38 (0,28 bis 0,49) | −0,03 (−0,07 bis 0,01) | 31 % |
+| heterogenitaet | −0,02 ± 0,00 | −0,01 (−0,03 bis 0,01) | −0,01 (−0,03 bis −0,00) | 4 % |
+| reflexion | −0,03 ± 0,00 | 0,10 (0,03 bis 0,20) | −0,04 (−0,08 bis 0,01) | 26 % |
+| vorwissen | −0,03 ± 0,00 | 0,02 (−0,04 bis 0,08) | −0,02 (−0,05 bis 0,02) | 25 % |
+| phasenfolge | −0,04 ± 0,00 | 0,17 (0,05 bis 0,30) | −0,04 (−0,10 bis 0,00) | 97 % |
+| differenzierung | −0,04 ± 0,00 | 0,14 (0,03 bis 0,24) | −0,06 (−0,10 bis 0,00) | 40 % |
+| stundenfunktion | −0,05 ± 0,01 | 0,33 (0,19 bis 0,50) | −0,04 (−0,08 bis 0,01) | 100 % |
+| transfer | −0,05 ± 0,00 | 0,20 (0,05 bis 0,31) | −0,06 (−0,11 bis −0,01) | 39 % |
+| bildungsstufe | −0,07 ± 0,00 | 0,01 (−0,09 bis 0,13) | −0,07 (−0,14 bis 0,00) | 85 % |
+| granularitaet | −0,11 ± 0,01 | −0,08 (−0,18 bis 0,05) | −0,07 (−0,14 bis 0,01) | 49 % |
 
-61 der 101 Merkmale haben einen Shapley-Wert unter 0,1.
+65 der 107 Merkmale haben einen Shapley-Wert unter 0,1.
 
 | Gruppe | Shapley zusammen | Anteil am Erklärten |
 |---|---:|---:|
-| weitere Merkmale | 8,90 | 66 % |
-| Kern der Stunde (7) | 2,10 | 16 % |
-| Kette | 1,12 | 8 % |
-| Ziel (2) | 0,68 | 5 % |
+| weitere Merkmale | 8,92 | 65 % |
+| Kern der Stunde (7) | 1,96 | 14 % |
+| Kette | 0,90 | 7 % |
+| Ziel (2) | 0,86 | 6 % |
 | Ansatz (gelesen) | 0,55 | 4 % |
-| Rahmen | 0,16 | 1 % |
+| Rahmen | 0,46 | 3 % |
 
-Seltene Merkmale (in weniger als 5 % der Fälle belegt, 9): Untergrenze des Bereichs, ob überhaupt eine Wirkung belegt ist.
+Seltene Merkmale (in weniger als 5 % der Fälle belegt, 12): Untergrenze des Bereichs, ob überhaupt eine Wirkung belegt ist.
 
 | Merkmal | belegt | allein | zuletzt hinzu | allein belegt über null |
 |---|---:|---:|---:|---:|
-| selbststaendigkeit | 3 % | 0,08 (0,02 bis 0,18) | 0,01 (−0,01 bis 0,02) | ja |
+| selbststaendigkeit | 3 % | 0,08 (0,03 bis 0,16) | 0,00 (−0,01 bis 0,02) | ja |
 | aufwand | 0 % | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | nein |
 | fehlvorstellungen | 3 % | −0,00 (−0,02 bis 0,02) | −0,00 (−0,01 bis 0,01) | nein |
 | gruppensituation | 3 % | −0,00 (−0,02 bis 0,01) | −0,00 (−0,01 bis 0,00) | nein |
+| lernstandskenntnis | 1 % | −0,00 (−0,00 bis 0,00) | −0,00 (−0,00 bis 0,00) | nein |
 | motivation | 0 % | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | nein |
 | personal | 1 % | −0,00 (−0,00 bis 0,00) | 0,00 (−0,00 bis 0,00) | nein |
+| unterschied | 3 % | −0,00 (−0,02 bis 0,00) | −0,01 (−0,01 bis 0,00) | nein |
 | vorgaben | 1 % | −0,00 (−0,01 bis 0,00) | −0,00 (−0,01 bis 0,00) | nein |
-| foerderbedarf | 3 % | −0,01 (−0,03 bis 0,01) | −0,00 (−0,01 bis 0,01) | nein |
-| heterogenitaet | 4 % | −0,01 (−0,03 bis 0,01) | −0,01 (−0,02 bis −0,00) | nein |
+| zielstruktur | 1 % | −0,00 (−0,01 bis 0,00) | −0,00 (−0,00 bis 0,01) | nein |
+| foerderbedarf | 3 % | −0,01 (−0,03 bis 0,01) | −0,00 (−0,01 bis 0,00) | nein |
+| heterogenitaet | 4 % | −0,01 (−0,03 bis 0,01) | −0,01 (−0,03 bis −0,00) | nein |
 
-Lauf: Seed 20261229, 200 Reihenfolgen, 100 Ziehungen, Glättung [5.0, 20.0, 100.0], Prüfsumme der Fälle a30c8fe7eb21954b8fb2d220daef8a4110ddab0eaf59c4767bf65059fa509790, python 3.13.18, numpy 2.5.3.
+Lauf: Seed 20261229, 100 Reihenfolgen, 50 Ziehungen, Glättung [5.0, 20.0, 100.0], Prüfsumme der Fälle f36d1d8246e35bae9e00e4a252405da92ee592d462cb8b053266209ad492b703, python 3.13.18, numpy 2.5.3.
 
 ### Großformen, echte Stunden
 
-208 Fälle, 99 Merkmale, 30 Zielwerte. Erklärter Anteil aller Merkmale zusammen: **34,32 (28,80 bis 41,27) %**.
+208 Fälle, 104 Merkmale, 30 Zielwerte. Erklärter Anteil aller Merkmale zusammen: **33,99 (28,44 bis 40,98) %**.
 
 | Merkmal | Shapley | allein | zuletzt hinzu | belegt |
 |---|---:|---:|---:|---:|
-| hauptarbeitsform | 5,06 ± 0,46 | 26,25 (19,84 bis 32,77) | 1,31 (0,82 bis 1,79) | 100 % |
-| verfahren | 4,89 ± 0,47 | 27,89 (21,84 bis 35,80) | 0,99 (0,64 bis 1,42) | 99 % |
-| kette | 3,95 ± 0,46 | 29,55 (22,22 bis 37,71) | 1,00 (0,60 bis 1,49) | 100 % |
-| bewegungsmuster | 2,30 ± 0,21 | 10,51 (7,02 bis 16,68) | 0,56 (0,24 bis 0,94) | 40 % |
-| sozialform | 2,08 ± 0,15 | 8,46 (5,01 bis 12,14) | 0,64 (0,26 bis 1,11) | 100 % |
-| handlung | 1,97 ± 0,31 | 14,06 (10,06 bis 18,61) | 0,42 (0,02 bis 0,82) | 100 % |
-| spielform | 1,81 ± 0,26 | 12,68 (8,89 bis 16,36) | 0,42 (0,07 bis 0,91) | 65 % |
-| arbeitsgegenstand | 1,79 ± 0,27 | 18,76 (13,33 bis 25,55) | 0,29 (−0,04 bis 0,75) | 100 % |
-| lernort | 1,52 ± 0,14 | 8,59 (4,22 bis 13,51) | 0,48 (0,26 bis 0,84) | 40 % |
-| lernwegorganisation | 1,21 ± 0,16 | 12,21 (7,17 bis 17,94) | 0,03 (−0,29 bis 0,42) | 84 % |
-| zielart | 1,02 ± 0,17 | 14,89 (10,17 bis 19,18) | 0,02 (−0,32 bis 0,29) | 100 % |
-| facharbeitsweise | 0,82 ± 0,20 | 12,89 (8,40 bis 16,19) | −0,12 (−0,50 bis 0,31) | 95 % |
-| ansatz | 0,82 ± 0,17 | 16,50 (12,62 bis 21,28) | 0,11 (−0,33 bis 0,45) | 87 % |
-| zusammenarbeit | 0,78 ± 0,13 | 7,35 (3,99 bis 10,34) | 0,13 (−0,07 bis 0,46) | 85 % |
-| informationsverteilung | 0,70 ± 0,07 | 5,16 (2,53 bis 8,61) | 0,24 (−0,07 bis 0,58) | 91 % |
-| weltbezug | 0,67 ± 0,08 | 5,61 (3,32 bis 7,36) | 0,27 (−0,11 bis 0,56) | 100 % |
-| vorlauf | 0,64 ± 0,02 | 1,47 (0,25 bis 4,12) | 0,38 (0,15 bis 0,73) | 100 % |
-| lernendenrolle | 0,56 ± 0,15 | 7,83 (4,36 bis 11,08) | −0,06 (−0,31 bis 0,13) | 63 % |
-| ausdruck | 0,55 ± 0,03 | 4,41 (2,13 bis 7,68) | 0,18 (−0,05 bis 0,43) | 86 % |
-| produktart | 0,54 ± 0,07 | 3,97 (1,35 bis 6,02) | 0,18 (−0,05 bis 0,55) | 78 % |
-| ausgangspunkt | 0,53 ± 0,14 | 7,50 (4,08 bis 10,63) | −0,17 (−0,39 bis 0,03) | 100 % |
-| darstellungsform | 0,49 ± 0,05 | 3,02 (1,33 bis 4,90) | 0,12 (−0,06 bis 0,31) | 38 % |
-| praxis | 0,48 ± 0,20 | 10,35 (7,50 bis 14,46) | −0,14 (−0,46 bis 0,09) | 97 % |
-| regelung | 0,45 ± 0,12 | 6,56 (3,73 bis 10,94) | 0,15 (−0,09 bis 0,45) | 70 % |
-| begleitziel | 0,41 ± 0,03 | 1,92 (0,55 bis 4,25) | 0,14 (−0,04 bis 0,37) | 23 % |
-| erfahrungslernen | 0,29 ± 0,06 | 2,94 (1,32 bis 4,81) | −0,11 (−0,41 bis 0,12) | 86 % |
-| repraesentation | 0,25 ± 0,04 | 2,96 (1,56 bis 5,13) | 0,04 (−0,26 bis 0,35) | 100 % |
-| abhaengigkeit | 0,24 ± 0,08 | 4,37 (2,29 bis 6,79) | 0,08 (−0,18 bis 0,39) | 72 % |
-| perspektiven | 0,20 ± 0,12 | 8,69 (6,46 bis 11,66) | −0,10 (−0,33 bis 0,12) | 59 % |
-| anlass | 0,20 ± 0,04 | 2,06 (0,97 bis 4,92) | 0,02 (−0,22 bis 0,31) | 100 % |
-| interaktion | 0,20 ± 0,13 | 6,86 (4,45 bis 10,33) | −0,16 (−0,30 bis −0,03) | 80 % |
-| vorliebe | 0,16 ± 0,02 | 2,90 (1,09 bis 5,27) | 0,07 (−0,02 bis 0,23) | 19 % |
-| problemfunktion | 0,14 ± 0,02 | 1,20 (0,30 bis 2,95) | −0,00 (−0,21 bis 0,29) | 29 % |
-| affektives-ziel | 0,13 ± 0,02 | 1,13 (0,12 bis 3,38) | −0,04 (−0,30 bis 0,13) | 34 % |
-| rueckmeldung | 0,13 ± 0,01 | 0,40 (0,06 bis 1,31) | 0,05 (−0,04 bis 0,15) | 16 % |
-| strittigkeit | 0,12 ± 0,11 | 6,86 (4,16 bis 11,00) | −0,15 (−0,46 bis 0,05) | 69 % |
-| diskurs | 0,11 ± 0,06 | 5,03 (2,44 bis 7,08) | 0,03 (−0,11 bis 0,17) | 76 % |
-| lernprozess | 0,11 ± 0,05 | 4,91 (2,43 bis 8,19) | −0,11 (−0,42 bis 0,08) | 100 % |
-| konzentration | 0,11 ± 0,02 | 0,81 (0,18 bis 2,69) | 0,01 (−0,06 bis 0,11) | 9 % |
-| sprachanforderung | 0,11 ± 0,04 | 3,68 (1,53 bis 5,90) | −0,05 (−0,21 bis 0,13) | 61 % |
-| personal | 0,10 ± 0,01 | 0,30 (0,09 bis 1,05) | 0,05 (0,03 bis 0,14) | 1 % |
-| wissensquelle | 0,09 ± 0,09 | 3,82 (1,76 bis 7,00) | −0,22 (−0,52 bis −0,00) | 76 % |
-| zerlegbarkeit | 0,09 ± 0,03 | 1,10 (0,30 bis 2,16) | −0,03 (−0,20 bis 0,13) | 52 % |
-| stundenprodukt | 0,09 ± 0,12 | 5,07 (2,79 bis 7,66) | −0,17 (−0,52 bis 0,11) | 100 % |
-| kompetenzbereich | 0,08 ± 0,10 | 4,07 (1,57 bis 7,21) | −0,25 (−0,48 bis −0,02) | 96 % |
-| rolle | 0,08 ± 0,06 | 4,40 (1,70 bis 7,61) | −0,01 (−0,31 bis 0,39) | 86 % |
-| zusammenfuehrung | 0,05 ± 0,03 | 1,89 (0,40 bis 3,89) | 0,01 (−0,17 bis 0,33) | 40 % |
-| rueckmeldeform | 0,05 ± 0,02 | 0,72 (−0,09 bis 2,19) | −0,03 (−0,11 bis 0,05) | 15 % |
-| wer-mit-wem | 0,04 ± 0,08 | 7,26 (3,94 bis 10,96) | −0,05 (−0,18 bis 0,09) | 68 % |
-| loesungsweg | 0,04 ± 0,01 | −0,00 (−0,27 bis 0,93) | 0,05 (−0,03 bis 0,20) | 12 % |
-| heterogenitaet | 0,04 ± 0,00 | 0,04 (−0,14 bis 0,54) | 0,04 (−0,02 bis 0,11) | 4 % |
-| stoffumfang | 0,04 ± 0,01 | 0,17 (−0,34 bis 0,68) | 0,03 (−0,26 bis 0,43) | 99 % |
-| material | 0,02 ± 0,06 | 3,02 (1,23 bis 6,19) | −0,25 (−0,59 bis 0,00) | 76 % |
-| ergebnistraeger | 0,01 ± 0,04 | 1,29 (0,47 bis 3,08) | −0,07 (−0,27 bis 0,11) | 61 % |
-| entdeckbarkeit | 0,00 ± 0,02 | 0,85 (0,05 bis 2,47) | −0,02 (−0,19 bis 0,18) | 49 % |
-| motivation | 0,00 ± 0,00 | −0,00 (−0,00 bis 0,01) | 0,00 (−0,00 bis 0,00) | 0 % |
-| selbststaendigkeit | −0,00 ± 0,00 | −0,00 (−0,02 bis 0,02) | 0,01 (−0,01 bis 0,04) | 3 % |
-| beurteilung | −0,00 ± 0,00 | −0,00 (−0,01 bis 0,01) | 0,02 (−0,00 bis 0,04) | 3 % |
-| informationsfluss | −0,00 ± 0,03 | 3,08 (0,92 bis 5,98) | −0,07 (−0,21 bis 0,04) | 32 % |
-| vorgaben | −0,00 ± 0,00 | −0,00 (−0,00 bis 0,00) | −0,00 (−0,01 bis −0,00) | 0 % |
-| foerderbedarf | −0,01 ± 0,00 | 0,03 (−0,10 bis 0,55) | −0,01 (−0,03 bis 0,01) | 2 % |
-| sicherheit | −0,01 ± 0,00 | −0,00 (−0,01 bis 0,01) | −0,00 (−0,01 bis 0,01) | 1 % |
-| arbeitsteilung | −0,02 ± 0,03 | 0,87 (0,24 bis 1,89) | −0,11 (−0,28 bis 0,14) | 64 % |
-| gruppensituation | −0,03 ± 0,00 | −0,00 (−0,02 bis 0,02) | −0,02 (−0,05 bis −0,01) | 1 % |
-| anleitung | −0,03 ± 0,01 | 0,30 (0,01 bis 0,78) | 0,03 (−0,04 bis 0,12) | 100 % |
-| kreativitaet | −0,03 ± 0,02 | 0,97 (0,25 bis 2,08) | −0,02 (−0,15 bis 0,26) | 59 % |
-| wissensart | −0,04 ± 0,03 | 1,06 (0,23 bis 2,09) | −0,05 (−0,24 bis 0,12) | 98 % |
-| stundenfunktion | −0,04 ± 0,01 | 0,30 (−0,13 bis 1,25) | −0,07 (−0,26 bis 0,07) | 100 % |
-| oeffentlichkeit | −0,06 ± 0,01 | −0,02 (−0,33 bis 0,35) | −0,00 (−0,12 bis 0,16) | 41 % |
-| differenzierung | −0,06 ± 0,01 | 0,38 (−0,06 bis 1,37) | 0,02 (−0,19 bis 0,28) | 36 % |
-| lernzielniveau | −0,07 ± 0,03 | 2,32 (0,97 bis 4,23) | −0,06 (−0,27 bis 0,16) | 99 % |
-| input | −0,07 ± 0,01 | 0,21 (−0,21 bis 1,29) | −0,02 (−0,16 bis 0,14) | 47 % |
-| unterstuetzung | −0,08 ± 0,01 | 0,07 (−0,13 bis 0,40) | 0,01 (−0,10 bis 0,13) | 18 % |
-| anforderungsbereich | −0,08 ± 0,01 | 0,82 (−0,03 bis 1,80) | −0,07 (−0,29 bis 0,17) | 91 % |
-| granularitaet | −0,08 ± 0,02 | 0,07 (−0,43 bis 0,57) | 0,04 (−0,19 bis 0,35) | 54 % |
-| nachbereitung | −0,08 ± 0,01 | −0,01 (−0,14 bis 0,13) | −0,05 (−0,12 bis 0,04) | 10 % |
-| vorwissen | −0,09 ± 0,01 | −0,02 (−0,30 bis 0,30) | −0,03 (−0,11 bis 0,05) | 21 % |
-| uebung | −0,09 ± 0,02 | 0,64 (0,18 bis 1,55) | 0,07 (−0,14 bis 0,26) | 41 % |
-| anwendungsfeld | −0,10 ± 0,05 | 3,00 (1,43 bis 5,20) | −0,12 (−0,36 bis 0,12) | 88 % |
-| beteiligung | −0,11 ± 0,01 | −0,05 (−0,33 bis 0,28) | −0,09 (−0,23 bis 0,07) | 51 % |
-| sicherung | −0,12 ± 0,01 | 0,09 (−0,35 bis 0,98) | −0,03 (−0,15 bis 0,14) | 27 % |
-| gruppenbildung | −0,12 ± 0,01 | 0,07 (−0,11 bis 0,46) | −0,03 (−0,13 bis 0,08) | 24 % |
-| untersuchung | −0,12 ± 0,03 | 1,46 (0,23 bis 2,97) | −0,15 (−0,34 bis 0,01) | 38 % |
-| reflexion | −0,12 ± 0,01 | 0,06 (−0,25 bis 0,55) | −0,02 (−0,20 bis 0,17) | 29 % |
-| transfer | −0,14 ± 0,02 | 0,64 (0,14 bis 1,50) | −0,07 (−0,32 bis 0,18) | 40 % |
-| phasenfolge | −0,15 ± 0,01 | −0,09 (−0,54 bis 0,27) | −0,08 (−0,21 bis 0,13) | 97 % |
-| aktivierung | −0,16 ± 0,01 | 0,34 (−0,07 bis 1,28) | −0,14 (−0,25 bis −0,02) | 39 % |
-| problemstruktur | −0,16 ± 0,03 | 1,66 (0,47 bis 3,69) | −0,08 (−0,39 bis 0,24) | 98 % |
-| komplexitaet | −0,16 ± 0,01 | 1,41 (0,57 bis 2,63) | −0,12 (−0,28 bis 0,04) | 91 % |
-| reihenfolge | −0,16 ± 0,03 | 0,74 (−0,15 bis 2,02) | −0,16 (−0,42 bis 0,09) | 91 % |
-| bildungsstufe | −0,18 ± 0,03 | 0,12 (−0,25 bis 0,47) | 0,09 (−0,16 bis 0,43) | 81 % |
-| sozialformwechsel | −0,20 ± 0,01 | −0,06 (−0,47 bis 0,71) | −0,11 (−0,25 bis 0,05) | 38 % |
-| fachbereich | −0,20 ± 0,03 | 1,09 (−0,21 bis 2,94) | −0,01 (−0,30 bis 0,25) | 100 % |
-| planungsprofil | −0,21 ± 0,01 | −0,12 (−0,29 bis 0,03) | −0,13 (−0,24 bis −0,02) | 91 % |
-| gruppengroesse | −0,23 ± 0,01 | −0,05 (−0,41 bis 0,34) | −0,11 (−0,29 bis 0,05) | 48 % |
-| erkenntnisweg | −0,24 ± 0,07 | 2,89 (1,01 bis 5,71) | −0,18 (−0,37 bis −0,01) | 54 % |
-| aktivitaet | −0,30 ± 0,03 | 1,65 (0,49 bis 3,31) | −0,23 (−0,46 bis −0,06) | 98 % |
-| entscheidungsrecht | −0,39 ± 0,01 | 0,04 (−0,43 bis 0,52) | −0,25 (−0,50 bis −0,04) | 93 % |
-| aufhaenger | −0,51 ± 0,03 | 0,04 (−0,60 bis 1,26) | −0,32 (−0,65 bis −0,08) | 85 % |
+| kette | 4,89 ± 0,52 | 29,55 (22,22 bis 37,71) | 0,99 (0,60 bis 1,49) | 100 % |
+| verfahren | 4,59 ± 0,48 | 27,89 (21,84 bis 35,80) | 1,00 (0,65 bis 1,44) | 99 % |
+| hauptarbeitsform | 3,99 ± 0,41 | 26,25 (19,84 bis 32,77) | 1,24 (0,76 bis 1,66) | 100 % |
+| sozialform | 2,16 ± 0,14 | 8,46 (5,01 bis 12,14) | 0,63 (0,23 bis 1,07) | 100 % |
+| bewegungsmuster | 2,00 ± 0,17 | 10,51 (7,02 bis 16,68) | 0,57 (0,25 bis 0,96) | 40 % |
+| arbeitsgegenstand | 1,91 ± 0,21 | 18,76 (13,33 bis 25,55) | 0,32 (−0,02 bis 0,68) | 100 % |
+| lernwegorganisation | 1,75 ± 0,22 | 12,21 (7,17 bis 17,94) | 0,05 (−0,31 bis 0,43) | 84 % |
+| lernort | 1,53 ± 0,15 | 8,59 (4,22 bis 13,51) | 0,51 (0,29 bis 0,87) | 40 % |
+| ansatz | 1,48 ± 0,29 | 16,50 (12,62 bis 21,28) | 0,15 (−0,27 bis 0,48) | 87 % |
+| handlung | 1,44 ± 0,20 | 14,06 (10,06 bis 18,61) | 0,41 (0,02 bis 0,87) | 100 % |
+| zielart | 1,17 ± 0,23 | 14,89 (10,17 bis 19,18) | 0,02 (−0,31 bis 0,29) | 100 % |
+| spielform | 1,17 ± 0,14 | 12,68 (8,89 bis 16,36) | 0,39 (0,03 bis 0,91) | 65 % |
+| weltbezug | 0,76 ± 0,09 | 5,61 (3,32 bis 7,36) | 0,22 (−0,10 bis 0,49) | 100 % |
+| zusammenarbeit | 0,74 ± 0,13 | 7,35 (3,99 bis 10,34) | 0,11 (−0,06 bis 0,39) | 85 % |
+| informationsverteilung | 0,70 ± 0,07 | 5,16 (2,53 bis 8,61) | 0,29 (0,01 bis 0,60) | 91 % |
+| facharbeitsweise | 0,63 ± 0,18 | 12,89 (8,40 bis 16,19) | −0,13 (−0,47 bis 0,26) | 95 % |
+| ausdruck | 0,61 ± 0,06 | 4,41 (2,13 bis 7,68) | 0,17 (−0,08 bis 0,43) | 86 % |
+| vorlauf | 0,60 ± 0,01 | 1,47 (0,25 bis 4,12) | 0,37 (0,14 bis 0,78) | 100 % |
+| praxis | 0,54 ± 0,22 | 10,35 (7,50 bis 14,46) | −0,15 (−0,46 bis 0,07) | 97 % |
+| ausgangspunkt | 0,53 ± 0,13 | 7,50 (4,08 bis 10,63) | −0,15 (−0,41 bis 0,02) | 100 % |
+| produktart | 0,52 ± 0,05 | 3,97 (1,35 bis 6,02) | 0,25 (0,02 bis 0,62) | 78 % |
+| erfahrungslernen | 0,51 ± 0,08 | 2,94 (1,32 bis 4,81) | −0,04 (−0,34 bis 0,17) | 86 % |
+| darstellungsform | 0,38 ± 0,04 | 3,02 (1,33 bis 4,90) | 0,13 (−0,02 bis 0,32) | 38 % |
+| begleitziel | 0,33 ± 0,02 | 1,92 (0,55 bis 4,25) | 0,14 (−0,04 bis 0,37) | 23 % |
+| perspektiven | 0,32 ± 0,15 | 8,69 (6,46 bis 11,66) | −0,11 (−0,34 bis 0,11) | 59 % |
+| anlass | 0,29 ± 0,04 | 2,06 (0,97 bis 4,92) | 0,06 (−0,15 bis 0,40) | 100 % |
+| regelung | 0,29 ± 0,08 | 6,56 (3,73 bis 10,94) | 0,10 (−0,13 bis 0,37) | 70 % |
+| diskurs | 0,29 ± 0,09 | 5,03 (2,44 bis 7,08) | 0,05 (−0,09 bis 0,19) | 76 % |
+| lernendenrolle | 0,28 ± 0,11 | 7,83 (4,36 bis 11,08) | −0,07 (−0,30 bis 0,11) | 63 % |
+| strittigkeit | 0,27 ± 0,14 | 6,86 (4,16 bis 11,00) | −0,17 (−0,39 bis 0,01) | 69 % |
+| abhaengigkeit | 0,25 ± 0,08 | 4,37 (2,29 bis 6,79) | 0,08 (−0,19 bis 0,34) | 72 % |
+| vorliebe | 0,22 ± 0,04 | 2,90 (1,09 bis 5,27) | 0,06 (−0,03 bis 0,19) | 19 % |
+| repraesentation | 0,21 ± 0,03 | 2,96 (1,56 bis 5,13) | 0,09 (−0,21 bis 0,40) | 100 % |
+| rolle | 0,19 ± 0,09 | 4,40 (1,70 bis 7,61) | −0,00 (−0,30 bis 0,38) | 86 % |
+| lernprozess | 0,18 ± 0,07 | 4,91 (2,43 bis 8,19) | −0,10 (−0,36 bis 0,10) | 100 % |
+| wer-mit-wem | 0,16 ± 0,11 | 7,26 (3,94 bis 10,96) | −0,06 (−0,19 bis 0,06) | 68 % |
+| sprachanforderung | 0,16 ± 0,05 | 3,68 (1,53 bis 5,90) | −0,05 (−0,22 bis 0,13) | 61 % |
+| rueckmeldung | 0,15 ± 0,01 | 0,40 (0,06 bis 1,31) | 0,07 (−0,01 bis 0,19) | 16 % |
+| affektives-ziel | 0,15 ± 0,02 | 1,13 (0,12 bis 3,38) | −0,05 (−0,30 bis 0,11) | 34 % |
+| interaktion | 0,14 ± 0,12 | 6,86 (4,45 bis 10,33) | −0,14 (−0,27 bis −0,01) | 80 % |
+| problemfunktion | 0,12 ± 0,02 | 1,20 (0,30 bis 2,95) | −0,01 (−0,26 bis 0,25) | 29 % |
+| zusammenfuehrung | 0,11 ± 0,04 | 1,89 (0,40 bis 3,89) | 0,01 (−0,17 bis 0,32) | 40 % |
+| konzentration | 0,10 ± 0,01 | 0,81 (0,18 bis 2,69) | 0,02 (−0,06 bis 0,19) | 9 % |
+| personal | 0,09 ± 0,01 | 0,30 (0,09 bis 1,05) | 0,05 (0,03 bis 0,14) | 1 % |
+| zerlegbarkeit | 0,07 ± 0,03 | 1,10 (0,30 bis 2,16) | −0,04 (−0,13 bis 0,10) | 52 % |
+| zuweisung | 0,07 ± 0,01 | 0,33 (−0,01 bis 1,25) | 0,06 (−0,02 bis 0,16) | 12 % |
+| loesungsweg | 0,05 ± 0,00 | −0,00 (−0,27 bis 0,93) | 0,06 (−0,02 bis 0,20) | 12 % |
+| informationsfluss | 0,04 ± 0,04 | 3,08 (0,92 bis 5,98) | −0,07 (−0,21 bis 0,04) | 32 % |
+| heterogenitaet | 0,04 ± 0,00 | 0,04 (−0,14 bis 0,54) | 0,03 (−0,03 bis 0,12) | 4 % |
+| rueckmeldeform | 0,04 ± 0,02 | 0,72 (−0,09 bis 2,19) | −0,02 (−0,09 bis 0,06) | 15 % |
+| wissensquelle | 0,04 ± 0,09 | 3,82 (1,76 bis 7,00) | −0,17 (−0,41 bis 0,02) | 76 % |
+| lernzielniveau | 0,03 ± 0,04 | 2,32 (0,97 bis 4,23) | −0,05 (−0,23 bis 0,16) | 99 % |
+| stoffumfang | 0,03 ± 0,01 | 0,17 (−0,34 bis 0,68) | 0,00 (−0,29 bis 0,35) | 99 % |
+| unterschied | 0,01 ± 0,00 | 0,21 (0,01 bis 1,16) | −0,00 (−0,02 bis 0,02) | 4 % |
+| arbeitsteilung | 0,00 ± 0,03 | 0,87 (0,24 bis 1,89) | −0,04 (−0,22 bis 0,18) | 64 % |
+| beurteilung | 0,00 ± 0,00 | −0,00 (−0,01 bis 0,01) | 0,02 (−0,01 bis 0,05) | 3 % |
+| motivation | 0,00 ± 0,00 | −0,00 (−0,00 bis 0,01) | 0,00 (−0,00 bis 0,01) | 0 % |
+| foerderbedarf | −0,00 ± 0,00 | 0,03 (−0,10 bis 0,55) | −0,01 (−0,03 bis 0,01) | 2 % |
+| zielstruktur | −0,00 ± 0,00 | −0,00 (−0,00 bis 0,02) | −0,00 (−0,01 bis −0,00) | 0 % |
+| selbststaendigkeit | −0,01 ± 0,00 | −0,00 (−0,02 bis 0,02) | 0,01 (−0,00 bis 0,03) | 3 % |
+| vorgaben | −0,01 ± 0,00 | −0,00 (−0,00 bis 0,00) | −0,00 (−0,01 bis −0,00) | 0 % |
+| sicherheit | −0,01 ± 0,00 | −0,00 (−0,01 bis 0,01) | −0,00 (−0,01 bis 0,00) | 1 % |
+| entdeckbarkeit | −0,01 ± 0,01 | 0,85 (0,05 bis 2,47) | −0,02 (−0,21 bis 0,15) | 49 % |
+| anleitung | −0,02 ± 0,01 | 0,30 (0,01 bis 0,78) | 0,02 (−0,05 bis 0,10) | 100 % |
+| gruppensituation | −0,03 ± 0,00 | −0,00 (−0,02 bis 0,02) | −0,02 (−0,04 bis −0,01) | 1 % |
+| ergebnistraeger | −0,03 ± 0,03 | 1,29 (0,47 bis 3,08) | −0,05 (−0,25 bis 0,10) | 61 % |
+| material | −0,04 ± 0,04 | 3,02 (1,23 bis 6,19) | −0,21 (−0,55 bis 0,03) | 76 % |
+| input | −0,04 ± 0,01 | 0,21 (−0,21 bis 1,29) | −0,01 (−0,15 bis 0,17) | 47 % |
+| anforderungsbereich | −0,04 ± 0,01 | 0,82 (−0,03 bis 1,80) | −0,04 (−0,25 bis 0,23) | 91 % |
+| anwendungsfeld | −0,04 ± 0,06 | 3,00 (1,43 bis 5,20) | −0,12 (−0,34 bis 0,11) | 88 % |
+| kreativitaet | −0,05 ± 0,02 | 0,97 (0,25 bis 2,08) | −0,01 (−0,16 bis 0,23) | 59 % |
+| stundenfunktion | −0,05 ± 0,01 | 0,30 (−0,13 bis 1,25) | −0,08 (−0,25 bis 0,08) | 100 % |
+| differenzierung | −0,06 ± 0,01 | 0,38 (−0,06 bis 1,37) | 0,02 (−0,18 bis 0,27) | 36 % |
+| reihenfolge | −0,06 ± 0,03 | 0,74 (−0,15 bis 2,02) | −0,10 (−0,35 bis 0,14) | 91 % |
+| vorwissen | −0,06 ± 0,00 | −0,02 (−0,30 bis 0,30) | −0,03 (−0,11 bis 0,06) | 21 % |
+| uebung | −0,07 ± 0,02 | 0,64 (0,18 bis 1,55) | 0,03 (−0,16 bis 0,19) | 41 % |
+| unterstuetzung | −0,07 ± 0,01 | 0,07 (−0,13 bis 0,40) | 0,01 (−0,09 bis 0,12) | 18 % |
+| untersuchung | −0,07 ± 0,03 | 1,46 (0,23 bis 2,97) | −0,12 (−0,32 bis 0,04) | 38 % |
+| oeffentlichkeit | −0,07 ± 0,01 | −0,02 (−0,33 bis 0,35) | −0,00 (−0,11 bis 0,12) | 41 % |
+| wissensart | −0,07 ± 0,03 | 1,06 (0,23 bis 2,09) | −0,07 (−0,24 bis 0,07) | 98 % |
+| differenzierungsart | −0,08 ± 0,01 | 0,39 (−0,23 bis 2,02) | −0,00 (−0,13 bis 0,24) | 38 % |
+| nachbereitung | −0,09 ± 0,01 | −0,01 (−0,14 bis 0,13) | −0,06 (−0,14 bis −0,00) | 10 % |
+| granularitaet | −0,09 ± 0,02 | 0,07 (−0,43 bis 0,57) | 0,03 (−0,18 bis 0,32) | 54 % |
+| fachbereich | −0,11 ± 0,03 | 1,09 (−0,21 bis 2,94) | −0,02 (−0,31 bis 0,21) | 100 % |
+| sicherung | −0,11 ± 0,01 | 0,09 (−0,35 bis 0,98) | −0,04 (−0,17 bis 0,07) | 27 % |
+| gruppenbildung | −0,12 ± 0,01 | 0,07 (−0,11 bis 0,46) | −0,01 (−0,12 bis 0,10) | 24 % |
+| reflexion | −0,12 ± 0,01 | 0,06 (−0,25 bis 0,55) | −0,05 (−0,22 bis 0,08) | 29 % |
+| stundenprodukt | −0,12 ± 0,06 | 5,07 (2,79 bis 7,66) | −0,16 (−0,47 bis 0,10) | 100 % |
+| beteiligung | −0,12 ± 0,01 | −0,05 (−0,33 bis 0,28) | −0,08 (−0,21 bis 0,05) | 51 % |
+| problemstruktur | −0,13 ± 0,03 | 1,66 (0,47 bis 3,69) | −0,08 (−0,29 bis 0,20) | 98 % |
+| erkenntnisweg | −0,13 ± 0,06 | 2,89 (1,01 bis 5,71) | −0,15 (−0,35 bis 0,01) | 54 % |
+| aktivierung | −0,15 ± 0,02 | 0,34 (−0,07 bis 1,28) | −0,14 (−0,25 bis −0,03) | 39 % |
+| komplexitaet | −0,16 ± 0,02 | 1,41 (0,57 bis 2,63) | −0,10 (−0,23 bis 0,08) | 91 % |
+| transfer | −0,17 ± 0,01 | 0,64 (0,14 bis 1,50) | −0,07 (−0,29 bis 0,12) | 40 % |
+| phasenfolge | −0,17 ± 0,01 | −0,09 (−0,54 bis 0,27) | −0,09 (−0,22 bis 0,01) | 97 % |
+| planungsprofil | −0,18 ± 0,01 | −0,12 (−0,29 bis 0,03) | −0,11 (−0,22 bis −0,01) | 91 % |
+| bildungsstufe | −0,19 ± 0,03 | 0,12 (−0,25 bis 0,47) | 0,04 (−0,20 bis 0,34) | 81 % |
+| kompetenzbereich | −0,20 ± 0,06 | 4,07 (1,57 bis 7,21) | −0,24 (−0,44 bis −0,01) | 96 % |
+| sozialformwechsel | −0,20 ± 0,01 | −0,06 (−0,47 bis 0,71) | −0,12 (−0,24 bis 0,04) | 38 % |
+| gruppengroesse | −0,22 ± 0,01 | −0,05 (−0,41 bis 0,34) | −0,12 (−0,28 bis 0,04) | 48 % |
+| aktivitaet | −0,22 ± 0,04 | 1,65 (0,49 bis 3,31) | −0,20 (−0,38 bis −0,02) | 98 % |
+| entscheidungsrecht | −0,37 ± 0,01 | 0,04 (−0,43 bis 0,52) | −0,25 (−0,50 bis −0,06) | 93 % |
+| aufhaenger | −0,44 ± 0,02 | 0,04 (−0,60 bis 1,26) | −0,28 (−0,58 bis −0,07) | 85 % |
+| fach | −0,56 ± 0,06 | 1,47 (0,34 bis 4,52) | −0,36 (−0,74 bis 0,03) | 93 % |
 
-59 der 99 Merkmale haben einen Shapley-Wert unter 0,1.
+62 der 104 Merkmale haben einen Shapley-Wert unter 0,1.
 
 | Gruppe | Shapley zusammen | Anteil am Erklärten |
 |---|---:|---:|
-| weitere Merkmale | 17,01 | 50 % |
-| Kern der Stunde (7) | 10,13 | 30 % |
-| Kette | 3,95 | 12 % |
-| Ziel (2) | 3,00 | 9 % |
-| Ansatz (gelesen) | 0,82 | 2 % |
-| Rahmen | −0,59 | -2 % |
+| weitere Merkmale | 17,02 | 50 % |
+| Kern der Stunde (7) | 9,02 | 27 % |
+| Kette | 4,89 | 14 % |
+| Ziel (2) | 2,62 | 8 % |
+| Ansatz (gelesen) | 1,48 | 4 % |
+| Rahmen | −1,04 | -3 % |
 
-Seltene Merkmale (in weniger als 5 % der Fälle belegt, 9): Untergrenze des Bereichs, ob überhaupt eine Wirkung belegt ist.
+Seltene Merkmale (in weniger als 5 % der Fälle belegt, 11): Untergrenze des Bereichs, ob überhaupt eine Wirkung belegt ist.
 
 | Merkmal | belegt | allein | zuletzt hinzu | allein belegt über null |
 |---|---:|---:|---:|---:|
 | personal | 1 % | 0,30 (0,09 bis 1,05) | 0,05 (0,03 bis 0,14) | ja |
-| heterogenitaet | 4 % | 0,04 (−0,14 bis 0,54) | 0,04 (−0,02 bis 0,11) | nein |
+| unterschied | 4 % | 0,21 (0,01 bis 1,16) | −0,00 (−0,02 bis 0,02) | ja |
+| heterogenitaet | 4 % | 0,04 (−0,14 bis 0,54) | 0,03 (−0,03 bis 0,12) | nein |
 | foerderbedarf | 2 % | 0,03 (−0,10 bis 0,55) | −0,01 (−0,03 bis 0,01) | nein |
-| beurteilung | 3 % | −0,00 (−0,01 bis 0,01) | 0,02 (−0,00 bis 0,04) | nein |
-| gruppensituation | 1 % | −0,00 (−0,02 bis 0,02) | −0,02 (−0,05 bis −0,01) | nein |
-| motivation | 0 % | −0,00 (−0,00 bis 0,01) | 0,00 (−0,00 bis 0,00) | nein |
-| selbststaendigkeit | 3 % | −0,00 (−0,02 bis 0,02) | 0,01 (−0,01 bis 0,04) | nein |
-| sicherheit | 1 % | −0,00 (−0,01 bis 0,01) | −0,00 (−0,01 bis 0,01) | nein |
+| beurteilung | 3 % | −0,00 (−0,01 bis 0,01) | 0,02 (−0,01 bis 0,05) | nein |
+| gruppensituation | 1 % | −0,00 (−0,02 bis 0,02) | −0,02 (−0,04 bis −0,01) | nein |
+| motivation | 0 % | −0,00 (−0,00 bis 0,01) | 0,00 (−0,00 bis 0,01) | nein |
+| selbststaendigkeit | 3 % | −0,00 (−0,02 bis 0,02) | 0,01 (−0,00 bis 0,03) | nein |
+| sicherheit | 1 % | −0,00 (−0,01 bis 0,01) | −0,00 (−0,01 bis 0,00) | nein |
 | vorgaben | 0 % | −0,00 (−0,00 bis 0,00) | −0,00 (−0,01 bis −0,00) | nein |
+| zielstruktur | 0 % | −0,00 (−0,00 bis 0,02) | −0,00 (−0,01 bis −0,00) | nein |
 
-Lauf: Seed 20261229, 100 Reihenfolgen, 50 Ziehungen, Glättung [5.0, 20.0, 100.0], Prüfsumme der Fälle 3f190bb8a77ddb5edf0ce0848ed4b632e1c6660ef85baa690e674f8989a87838, python 3.13.18, numpy 2.5.3.
+Lauf: Seed 20261229, 100 Reihenfolgen, 50 Ziehungen, Glättung [5.0, 20.0, 100.0], Prüfsumme der Fälle 5c88d500192ac3807a0f0a36fc6bbfc84aa79ab27462ee6a6952763d6188a80f, python 3.13.18, numpy 2.5.3.
 
 ## Wirkung in der App
 
 ### Kette
 
-2518 Fälle, Treffer mit allen Merkmalen 91,60 (90,50 bis 92,70) %.
+2518 Fälle, Treffer mit allen Merkmalen 91,90 (90,90 bis 93,00) %.
 
 | Gruppe weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
 |---|---:|---:|---:|---:|
-| Kern der Stunde (7) | 100,0 % | −91,60 (−92,70 bis −90,50) | < 0,001 | 100 % |
-| Ziel (2) | 13,5 % | 0,00 (−1,00 bis 0,90) | 1 | 100 % |
-| weitere Merkmale | 11,3 % | −2,90 (−3,80 bis −2,00) | < 0,001 | 100 % |
-| Ansatz (gelesen) | 1,0 % | −0,30 (−0,70 bis 0,10) | 0,453 | 71 % |
+| Kern der Stunde (7) | 100,0 % | −91,90 (−93,00 bis −90,90) | < 0,001 | 100 % |
+| Ziel (2) | 13,5 % | −0,50 (−1,40 bis 0,40) | 0,349 | 100 % |
+| weitere Merkmale | 10,4 % | −2,70 (−3,60 bis −1,90) | < 0,001 | 100 % |
+| Ansatz (gelesen) | 1,1 % | −0,30 (−0,70 bis 0,00) | 0,292 | 71 % |
 
 | Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
 |---|---:|---:|---:|---:|
-| zielart | 13,2 % | −0,50 (−1,50 bis 0,50) | 1 | 100 % |
-| hauptarbeitsform | 11,8 % | −3,70 (−4,70 bis −2,80) | < 0,001 | 100 % |
-| arbeitsgegenstand | 8,6 % | −2,20 (−3,00 bis −1,40) | < 0,001 | 100 % |
-| ausgangspunkt | 8,1 % | 0,20 (−0,50 bis 1,00) | 1 | 100 % |
-| handlung | 6,4 % | −0,70 (−1,30 bis 0,00) | 1 | 100 % |
-| stundenfunktion | 5,7 % | 0,50 (−0,20 bis 1,10) | 1 | 100 % |
-| stundenprodukt | 5,3 % | −0,30 (−0,90 bis 0,40) | 1 | 100 % |
-| sozialform | 5,2 % | −1,00 (−1,60 bis −0,30) | 0,514 | 100 % |
-| vorlauf | 3,8 % | 0,00 (−0,60 bis 0,50) | 1 | 100 % |
-| stoffumfang | 3,0 % | 0,20 (−0,30 bis 0,70) | 1 | 90 % |
-| wissensart | 2,7 % | 0,40 (−0,20 bis 1,10) | 1 | 68 % |
-| lernzielniveau | 2,3 % | 0,00 (−0,40 bis 0,30) | 1 | 95 % |
-| anlass | 2,2 % | 0,00 (−0,40 bis 0,50) | 1 | 91 % |
-| kompetenzbereich | 2,1 % | −0,20 (−0,70 bis 0,20) | 1 | 86 % |
-| lernprozess | 1,9 % | 0,10 (−0,40 bis 0,50) | 1 | 75 % |
-| facharbeitsweise | 1,8 % | −0,40 (−0,80 bis 0,00) | 1 | 92 % |
-| anleitung | 1,6 % | 0,20 (−0,20 bis 0,50) | 1 | 91 % |
-| komplexitaet | 1,6 % | 0,30 (−0,20 bis 0,90) | 1 | 60 % |
-| weltbezug | 1,5 % | 0,00 (−0,30 bis 0,30) | 1 | 100 % |
-| repraesentation | 1,4 % | −0,30 (−0,60 bis 0,00) | 1 | 97 % |
-| aktivitaet | 1,2 % | 0,40 (−0,10 bis 0,90) | 1 | 57 % |
-| anwendungsfeld | 1,2 % | −0,20 (−0,70 bis 0,30) | 1 | 67 % |
-| anforderungsbereich | 1,2 % | 0,20 (−0,30 bis 0,70) | 1 | 62 % |
-| problemstruktur | 1,1 % | 0,10 (−0,30 bis 0,60) | 1 | 58 % |
-| strittigkeit | 1,1 % | 0,10 (−0,40 bis 0,50) | 1 | 53 % |
-| sprachanforderung | 1,1 % | 0,00 (−0,70 bis 0,70) | 1 | 43 % |
-| ansatz | 1,0 % | −0,30 (−0,60 bis 0,10) | 1 | 71 % |
-| material | 1,0 % | −0,30 (−0,60 bis 0,00) | 1 | 78 % |
-| wissensquelle | 1,0 % | −0,30 (−0,70 bis 0,00) | 1 | 74 % |
-| ausdruck | 0,9 % | −0,20 (−0,50 bis 0,10) | 1 | 72 % |
-| produktart | 0,9 % | −0,40 (−0,90 bis 0,10) | 1 | 54 % |
-| erkenntnisweg | 0,8 % | −0,10 (−0,70 bis 0,30) | 1 | 54 % |
-| erfahrungslernen | 0,8 % | −0,40 (−0,80 bis 0,00) | 1 | 45 % |
-| verfahren | 0,8 % | −0,30 (−0,70 bis 0,00) | 1 | 50 % |
-| informationsverteilung | 0,8 % | −0,10 (−0,50 bis 0,30) | 1 | 48 % |
-| praxis | 0,8 % | −0,10 (−0,40 bis 0,30) | 1 | 62 % |
-| aufhaenger | 0,8 % | −0,20 (−0,80 bis 0,40) | 1 | 40 % |
-| spielform | 0,8 % | −0,10 (−0,40 bis 0,30) | 1 | 61 % |
-| wer-mit-wem | 0,7 % | 0,10 (−0,40 bis 0,60) | 1 | 56 % |
-| lernwegorganisation | 0,7 % | 0,50 (0,00 bis 1,10) | 1 | 45 % |
-| zusammenarbeit | 0,7 % | 0,30 (−0,20 bis 0,70) | 1 | 46 % |
-| aktivierung | 0,6 % | −0,40 (−0,90 bis 0,00) | 1 | 31 % |
-| input | 0,6 % | −0,40 (−1,60 bis 0,90) | 1 | 18 % |
-| reihenfolge | 0,6 % | −0,20 (−0,90 bis 0,40) | 1 | 32 % |
-| untersuchung | 0,6 % | 0,20 (−0,10 bis 0,60) | 1 | 51 % |
-| ergebnistraeger | 0,5 % | 0,10 (−0,30 bis 0,70) | 1 | 35 % |
-| perspektiven | 0,5 % | 0,00 (−1,00 bis 1,00) | 1 | 19 % |
-| kreativitaet | 0,4 % | 0,30 (−0,30 bis 1,00) | 1 | 26 % |
-| darstellungsform | 0,4 % | −0,40 (−1,20 bis 0,10) | 1 | 28 % |
-| problemfunktion | 0,4 % | 0,20 (−0,60 bis 0,90) | 1 | 22 % |
-| regelung | 0,4 % | −0,30 (−0,90 bis 0,30) | 1 | 26 % |
-| uebung | 0,3 % | 0,50 (−0,50 bis 1,40) | 1 | 18 % |
-| zerlegbarkeit | 0,3 % | −1,50 (−3,00 bis −0,30) | 1 | 13 % |
-| diskurs | 0,3 % | 0,00 (−0,40 bis 0,40) | 1 | 42 % |
-| informationsfluss | 0,3 % | 0,00 (0,00 bis 0,00) | 1 | 25 % |
-| sicherung | 0,3 % | 1,00 (−1,90 bis 3,80) | 1 | 4 % |
-| entscheidungsrecht | 0,3 % | −0,10 (−0,60 bis 0,20) | 1 | 34 % |
-| entdeckbarkeit | 0,2 % | −0,30 (−0,80 bis 0,00) | 1 | 24 % |
-| vorwissen | 0,2 % | −0,20 (−0,70 bis 0,30) | 1 | 23 % |
-| begleitziel | 0,2 % | 0,00 (−0,90 bis 0,90) | 1 | 18 % |
-| loesungsweg | 0,2 % | −0,50 (−1,20 bis 0,00) | 1 | 17 % |
-| rueckmeldung | 0,2 % | −0,60 (−1,90 bis 0,60) | 1 | 12 % |
-| vorliebe | 0,2 % | −1,40 (−3,30 bis 0,00) | 1 | 8 % |
-| lernendenrolle | 0,2 % | −0,30 (−1,00 bis 0,50) | 1 | 16 % |
-| gruppenbildung | 0,2 % | 0,20 (0,00 bis 0,60) | 1 | 19 % |
-| rolle | 0,2 % | −0,40 (−1,10 bis 0,00) | 1 | 11 % |
-| abhaengigkeit | 0,2 % | −0,20 (−0,50 bis 0,00) | 1 | 23 % |
-| zusammenfuehrung | 0,2 % | 0,20 (0,00 bis 0,60) | 1 | 19 % |
-| beurteilung | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
-| heterogenitaet | 0,1 % | −1,50 (−3,80 bis 0,00) | 1 | 5 % |
-| transfer | 0,1 % | −0,30 (−1,30 bis 0,50) | 1 | 15 % |
-| bewegungsmuster | 0,1 % | −0,40 (−1,20 bis 0,00) | 1 | 10 % |
-| reflexion | 0,1 % | 0,30 (0,00 bis 0,80) | 1 | 15 % |
-| unterstuetzung | 0,1 % | −0,60 (−1,70 bis 0,00) | 1 | 7 % |
+| zielart | 12,3 % | −0,60 (−1,60 bis 0,30) | 1 | 100 % |
+| hauptarbeitsform | 11,4 % | −3,30 (−4,20 bis −2,30) | < 0,001 | 100 % |
+| arbeitsgegenstand | 8,3 % | −2,20 (−3,00 bis −1,40) | < 0,001 | 100 % |
+| ausgangspunkt | 8,3 % | 0,60 (−0,10 bis 1,30) | 1 | 100 % |
+| handlung | 5,7 % | −0,70 (−1,30 bis −0,10) | 1 | 100 % |
+| stundenfunktion | 5,0 % | 0,80 (0,20 bis 1,40) | 0,835 | 100 % |
+| sozialform | 4,6 % | −0,70 (−1,30 bis −0,10) | 1 | 100 % |
+| stundenprodukt | 4,5 % | 0,00 (−0,60 bis 0,50) | 1 | 100 % |
+| vorlauf | 3,4 % | 0,00 (−0,40 bis 0,60) | 1 | 100 % |
+| lernzielniveau | 2,3 % | 0,00 (−0,30 bis 0,20) | 1 | 95 % |
+| wissensart | 2,3 % | 0,50 (−0,10 bis 1,10) | 1 | 68 % |
+| stoffumfang | 2,3 % | 0,40 (0,00 bis 0,90) | 1 | 90 % |
+| anlass | 1,5 % | −0,10 (−0,40 bis 0,20) | 1 | 91 % |
+| kompetenzbereich | 1,5 % | 0,00 (−0,40 bis 0,30) | 1 | 86 % |
+| weltbezug | 1,5 % | −0,20 (−0,50 bis 0,20) | 1 | 100 % |
+| anleitung | 1,4 % | 0,10 (−0,10 bis 0,40) | 1 | 91 % |
+| lernprozess | 1,3 % | 0,00 (−0,20 bis 0,30) | 1 | 75 % |
+| facharbeitsweise | 1,2 % | −0,20 (−0,50 bis 0,10) | 1 | 92 % |
+| repraesentation | 1,2 % | −0,20 (−0,50 bis 0,00) | 1 | 97 % |
+| komplexitaet | 1,2 % | 0,30 (−0,20 bis 0,70) | 1 | 60 % |
+| verfahren | 1,2 % | −0,60 (−1,10 bis −0,10) | 1 | 50 % |
+| ansatz | 1,1 % | −0,30 (−0,70 bis 0,00) | 1 | 71 % |
+| anwendungsfeld | 1,1 % | 0,10 (−0,30 bis 0,50) | 1 | 67 % |
+| praxis | 1,0 % | 0,10 (−0,30 bis 0,40) | 1 | 62 % |
+| aufhaenger | 1,0 % | −0,30 (−0,90 bis 0,30) | 1 | 40 % |
+| erkenntnisweg | 0,9 % | 0,00 (−0,40 bis 0,40) | 1 | 54 % |
+| material | 0,9 % | 0,10 (−0,20 bis 0,30) | 1 | 78 % |
+| anforderungsbereich | 0,9 % | 0,30 (−0,10 bis 0,70) | 1 | 62 % |
+| problemstruktur | 0,8 % | 0,30 (−0,10 bis 0,70) | 1 | 58 % |
+| strittigkeit | 0,8 % | −0,40 (−0,70 bis −0,10) | 1 | 53 % |
+| informationsverteilung | 0,8 % | −0,30 (−0,70 bis 0,00) | 1 | 48 % |
+| wissensquelle | 0,8 % | −0,30 (−0,50 bis 0,00) | 1 | 74 % |
+| wer-mit-wem | 0,8 % | 0,00 (−0,40 bis 0,40) | 1 | 56 % |
+| aktivitaet | 0,7 % | 0,20 (−0,10 bis 0,50) | 1 | 57 % |
+| reihenfolge | 0,7 % | −0,20 (−1,00 bis 0,40) | 1 | 32 % |
+| untersuchung | 0,6 % | 0,20 (−0,20 bis 0,50) | 1 | 51 % |
+| sprachanforderung | 0,6 % | 0,40 (0,00 bis 0,80) | 1 | 43 % |
+| ausdruck | 0,6 % | −0,20 (−0,50 bis 0,10) | 1 | 72 % |
+| produktart | 0,6 % | −0,10 (−0,40 bis 0,10) | 1 | 54 % |
+| spielform | 0,6 % | −0,10 (−0,40 bis 0,20) | 1 | 61 % |
+| ergebnistraeger | 0,6 % | −0,20 (−0,70 bis 0,20) | 1 | 35 % |
+| zusammenarbeit | 0,6 % | −0,30 (−0,80 bis 0,20) | 1 | 46 % |
+| erfahrungslernen | 0,5 % | −0,30 (−0,70 bis 0,10) | 1 | 45 % |
+| lernwegorganisation | 0,5 % | −0,20 (−0,60 bis 0,30) | 1 | 45 % |
+| kreativitaet | 0,4 % | 0,00 (−0,60 bis 0,60) | 1 | 26 % |
+| entscheidungsrecht | 0,4 % | 0,10 (−0,20 bis 0,60) | 1 | 34 % |
+| uebung | 0,3 % | 1,10 (0,20 bis 2,30) | 1 | 18 % |
+| aktivierung | 0,3 % | 0,00 (−0,40 bis 0,40) | 1 | 31 % |
+| darstellungsform | 0,3 % | −0,10 (−0,70 bis 0,30) | 1 | 28 % |
+| perspektiven | 0,3 % | 0,20 (0,00 bis 0,60) | 1 | 19 % |
+| entdeckbarkeit | 0,2 % | −0,20 (−0,50 bis 0,00) | 1 | 24 % |
+| transfer | 0,2 % | 0,30 (0,00 bis 0,80) | 1 | 15 % |
+| vorwissen | 0,2 % | 0,00 (−0,50 bis 0,50) | 1 | 23 % |
+| begleitziel | 0,2 % | −0,20 (−0,60 bis 0,00) | 1 | 18 % |
+| rueckmeldung | 0,2 % | 0,00 (−1,00 bis 1,00) | 1 | 12 % |
+| zerlegbarkeit | 0,2 % | 0,60 (0,00 bis 1,50) | 1 | 13 % |
+| diskurs | 0,2 % | −0,10 (−0,30 bis 0,00) | 1 | 42 % |
+| informationsfluss | 0,2 % | 0,00 (0,00 bis 0,00) | 1 | 25 % |
+| gruppenbildung | 0,2 % | −0,20 (−0,80 bis 0,40) | 1 | 19 % |
+| abhaengigkeit | 0,2 % | −0,40 (−0,90 bis 0,00) | 1 | 23 % |
+| zusammenfuehrung | 0,2 % | 0,00 (−0,60 bis 0,60) | 1 | 19 % |
+| beurteilung | 0,1 % | 0,80 (0,00 bis 2,30) | 1 | 5 % |
+| input | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 18 % |
+| bewegungsmuster | 0,1 % | −0,40 (−1,90 bis 0,80) | 1 | 10 % |
+| loesungsweg | 0,1 % | 0,20 (0,00 bis 0,70) | 1 | 17 % |
+| vorliebe | 0,1 % | −0,50 (−1,40 bis 0,00) | 1 | 8 % |
+| problemfunktion | 0,1 % | 0,40 (0,00 bis 0,90) | 1 | 22 % |
+| lernendenrolle | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 16 % |
+| reflexion | 0,1 % | 0,00 (−0,80 bis 0,80) | 1 | 15 % |
+| rueckmeldeform | 0,1 % | −0,80 (−2,40 bis 0,00) | 1 | 5 % |
+| sicherung | 0,1 % | −1,00 (−2,90 bis 0,00) | 1 | 4 % |
+| regelung | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 26 % |
+| unterstuetzung | 0,1 % | 0,00 (−1,70 bis 1,70) | 1 | 7 % |
 | granularitaet | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 60 % |
 | lernort | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 50 % |
 | phasenfolge | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 95 % |
 | foerderbedarf | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
 | gruppengroesse | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 56 % |
+| heterogenitaet | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
+| konzentration | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
+| vorgaben | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| affektives-ziel | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 28 % |
+| fehlvorstellungen | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| motivation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
+| arbeitsteilung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 54 % |
+| sicherheit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
+| personal | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
+| gruppensituation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
+| oeffentlichkeit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 30 % |
+| differenzierung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 36 % |
+| selbststaendigkeit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| rolle | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 11 % |
+| nachbereitung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
+| aufwand | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
+
+73 Merkmale ändern die Wahl, 21 gelesene nie.
+
+### Ansatz (unter den ersten zwei)
+
+2518 Fälle, Treffer mit allen Merkmalen 96,10 (95,40 bis 96,90) %.
+
+| Gruppe weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
+|---|---:|---:|---:|---:|
+| Kern der Stunde (7) | 28,8 % | −7,10 (−8,30 bis −6,00) | < 0,001 | 100 % |
+| weitere Merkmale | 24,3 % | −7,60 (−8,70 bis −6,60) | < 0,001 | 100 % |
+| Ziel (2) | 12,5 % | −0,60 (−1,20 bis 0,00) | 0,109 | 100 % |
+| Ansatz (gelesen) | 10,0 % | −1,60 (−2,40 bis −0,90) | < 0,001 | 71 % |
+
+| Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
+|---|---:|---:|---:|---:|
+| arbeitsgegenstand | 12,4 % | −0,80 (−1,50 bis −0,20) | 1 | 100 % |
+| hauptarbeitsform | 11,0 % | −0,80 (−1,50 bis −0,20) | 1 | 100 % |
+| sozialform | 11,0 % | −0,60 (−1,30 bis 0,00) | 1 | 100 % |
+| ansatz | 10,0 % | −1,60 (−2,40 bis −0,90) | 0,005 | 71 % |
+| handlung | 9,8 % | −0,30 (−0,90 bis 0,30) | 1 | 100 % |
+| zielart | 9,8 % | −0,10 (−0,70 bis 0,40) | 1 | 100 % |
+| ausgangspunkt | 7,8 % | 0,10 (−0,50 bis 0,70) | 1 | 100 % |
+| stundenprodukt | 7,8 % | 0,00 (−0,50 bis 0,60) | 1 | 100 % |
+| stundenfunktion | 6,7 % | −0,60 (−1,20 bis −0,10) | 1 | 100 % |
+| vorlauf | 4,7 % | −0,80 (−1,40 bis −0,30) | 0,340 | 100 % |
+| anlass | 4,6 % | −0,60 (−1,10 bis −0,10) | 1 | 91 % |
+| weltbezug | 4,3 % | −0,40 (−0,90 bis 0,00) | 1 | 100 % |
+| anforderungsbereich | 4,3 % | −0,30 (−0,80 bis 0,10) | 1 | 62 % |
+| wissensquelle | 4,3 % | −0,30 (−0,80 bis 0,20) | 1 | 74 % |
+| anleitung | 4,2 % | −0,20 (−0,70 bis 0,20) | 1 | 91 % |
+| lernzielniveau | 4,2 % | −0,10 (−0,40 bis 0,20) | 1 | 95 % |
+| wissensart | 3,8 % | −0,40 (−0,80 bis 0,20) | 1 | 68 % |
+| facharbeitsweise | 3,3 % | −0,30 (−0,70 bis 0,10) | 1 | 92 % |
+| anwendungsfeld | 3,2 % | −0,10 (−0,70 bis 0,40) | 1 | 67 % |
+| lernprozess | 3,2 % | −0,40 (−1,00 bis 0,10) | 1 | 75 % |
+| stoffumfang | 3,2 % | −0,50 (−1,00 bis 0,00) | 1 | 90 % |
+| erfahrungslernen | 2,9 % | −0,80 (−1,40 bis −0,30) | 1 | 45 % |
+| kompetenzbereich | 2,8 % | −0,20 (−0,70 bis 0,30) | 1 | 86 % |
+| komplexitaet | 2,8 % | −0,50 (−1,00 bis 0,00) | 1 | 60 % |
+| untersuchung | 2,7 % | 0,10 (−0,50 bis 0,70) | 1 | 51 % |
+| sprachanforderung | 2,7 % | −0,80 (−1,50 bis −0,30) | 1 | 43 % |
+| wer-mit-wem | 2,7 % | 0,20 (−0,40 bis 0,70) | 1 | 56 % |
+| verfahren | 2,6 % | −0,30 (−0,90 bis 0,20) | 1 | 50 % |
+| ausdruck | 2,6 % | −0,30 (−0,70 bis 0,10) | 1 | 72 % |
+| aktivitaet | 2,5 % | −0,10 (−0,60 bis 0,40) | 1 | 57 % |
+| repraesentation | 2,5 % | −0,10 (−0,40 bis 0,20) | 1 | 97 % |
+| reihenfolge | 2,3 % | −0,40 (−0,90 bis 0,00) | 1 | 32 % |
+| praxis | 2,3 % | 0,10 (−0,40 bis 0,60) | 1 | 62 % |
+| aufhaenger | 2,2 % | −0,30 (−1,00 bis 0,40) | 1 | 40 % |
+| erkenntnisweg | 2,1 % | −0,80 (−1,50 bis −0,20) | 1 | 54 % |
+| informationsverteilung | 2,1 % | −0,70 (−1,40 bis 0,00) | 1 | 48 % |
+| problemstruktur | 2,0 % | −0,30 (−0,80 bis 0,20) | 1 | 58 % |
+| material | 2,0 % | 0,10 (−0,20 bis 0,40) | 1 | 78 % |
+| strittigkeit | 1,8 % | 0,10 (−0,20 bis 0,50) | 1 | 53 % |
+| diskurs | 1,6 % | −0,10 (−0,70 bis 0,50) | 1 | 42 % |
+| aktivierung | 1,5 % | −0,30 (−0,80 bis 0,30) | 1 | 31 % |
+| spielform | 1,5 % | 0,00 (−0,30 bis 0,30) | 1 | 61 % |
+| ergebnistraeger | 1,5 % | −0,20 (−0,80 bis 0,40) | 1 | 35 % |
+| zusammenarbeit | 1,5 % | 0,10 (−0,30 bis 0,50) | 1 | 46 % |
+| entscheidungsrecht | 1,5 % | −0,10 (−0,80 bis 0,60) | 1 | 34 % |
+| produktart | 1,4 % | 0,10 (−0,30 bis 0,40) | 1 | 54 % |
+| lernwegorganisation | 1,3 % | −0,30 (−0,80 bis 0,30) | 1 | 45 % |
+| darstellungsform | 1,3 % | −0,30 (−1,00 bis 0,30) | 1 | 28 % |
+| regelung | 1,2 % | 0,00 (−0,60 bis 0,60) | 1 | 26 % |
+| uebung | 1,1 % | −0,50 (−1,40 bis 0,50) | 1 | 18 % |
+| begleitziel | 1,0 % | −1,90 (−3,20 bis −0,90) | 0,359 | 18 % |
+| problemfunktion | 1,0 % | 0,00 (0,00 bis 0,00) | 1 | 22 % |
+| zusammenfuehrung | 0,9 % | −0,40 (−1,10 bis 0,00) | 1 | 19 % |
+| loesungsweg | 0,8 % | −0,20 (−0,70 bis 0,00) | 1 | 17 % |
+| reflexion | 0,8 % | −0,30 (−1,30 bis 0,50) | 1 | 15 % |
+| abhaengigkeit | 0,8 % | −0,20 (−0,70 bis 0,40) | 1 | 23 % |
+| entdeckbarkeit | 0,7 % | −0,70 (−1,30 bis −0,20) | 1 | 24 % |
+| perspektiven | 0,7 % | −0,20 (−0,60 bis 0,00) | 1 | 19 % |
+| lernendenrolle | 0,7 % | 0,00 (0,00 bis 0,00) | 1 | 16 % |
+| vorwissen | 0,6 % | 0,20 (0,00 bis 0,50) | 1 | 23 % |
+| kreativitaet | 0,6 % | 0,10 (−0,60 bis 0,90) | 1 | 26 % |
+| zerlegbarkeit | 0,5 % | −0,30 (−1,20 bis 0,60) | 1 | 13 % |
+| informationsfluss | 0,5 % | 0,20 (0,00 bis 0,50) | 1 | 25 % |
+| gruppenbildung | 0,5 % | 0,00 (−0,60 bis 0,60) | 1 | 19 % |
+| vorliebe | 0,4 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
+| transfer | 0,3 % | −0,30 (−0,80 bis 0,00) | 1 | 15 % |
+| rolle | 0,3 % | 0,00 (−1,40 bis 1,40) | 1 | 11 % |
+| input | 0,2 % | −0,20 (−1,10 bis 0,40) | 1 | 18 % |
+| bewegungsmuster | 0,2 % | −0,40 (−1,20 bis 0,00) | 1 | 10 % |
+| unterstuetzung | 0,2 % | 0,00 (0,00 bis 0,00) | 1 | 7 % |
+| rueckmeldung | 0,1 % | −0,30 (−1,30 bis 0,00) | 1 | 12 % |
+| sicherung | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
+| granularitaet | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 60 % |
+| lernort | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 50 % |
+| phasenfolge | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 95 % |
+| beurteilung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
+| foerderbedarf | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
+| gruppengroesse | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 56 % |
+| heterogenitaet | 0,0 % | 0,00 (−2,30 bis 2,30) | 1 | 5 % |
 | konzentration | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
 | vorgaben | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
 | affektives-ziel | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 28 % |
@@ -819,355 +945,257 @@ Lauf: Seed 20261229, 100 Reihenfolgen, 50 Ziehungen, Glättung [5.0, 20.0, 100.0
 | nachbereitung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
 | aufwand | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
 
-74 Merkmale ändern die Wahl, 20 gelesene nie.
-
-### Ansatz (unter den ersten zwei)
-
-2518 Fälle, Treffer mit allen Merkmalen 96,90 (96,20 bis 97,60) %.
-
-| Gruppe weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
-|---|---:|---:|---:|---:|
-| Kern der Stunde (7) | 46,5 % | −18,20 (−19,90 bis −16,70) | < 0,001 | 100 % |
-| weitere Merkmale | 18,4 % | −4,70 (−5,60 bis −3,90) | < 0,001 | 100 % |
-| Ziel (2) | 15,5 % | −1,90 (−2,60 bis −1,20) | < 0,001 | 100 % |
-| Ansatz (gelesen) | 13,1 % | −2,70 (−3,60 bis −1,80) | < 0,001 | 71 % |
-
-| Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
-|---|---:|---:|---:|---:|
-| sozialform | 14,2 % | −1,50 (−2,30 bis −0,80) | 0,014 | 100 % |
-| ansatz | 13,1 % | −2,70 (−3,60 bis −1,90) | < 0,001 | 71 % |
-| hauptarbeitsform | 12,9 % | −1,50 (−2,10 bis −0,80) | < 0,001 | 100 % |
-| handlung | 12,2 % | −1,10 (−1,70 bis −0,40) | 0,191 | 100 % |
-| zielart | 11,4 % | −0,60 (−1,10 bis 0,00) | 1 | 100 % |
-| ausgangspunkt | 10,6 % | −0,10 (−0,60 bis 0,40) | 1 | 100 % |
-| arbeitsgegenstand | 10,4 % | −1,00 (−1,60 bis −0,40) | 0,315 | 100 % |
-| stundenprodukt | 10,3 % | −0,50 (−1,20 bis 0,10) | 1 | 100 % |
-| stundenfunktion | 8,3 % | −0,90 (−1,50 bis −0,40) | 0,161 | 100 % |
-| vorlauf | 5,1 % | −0,40 (−0,80 bis 0,00) | 1 | 100 % |
-| anlass | 4,6 % | −0,60 (−1,10 bis −0,10) | 1 | 91 % |
-| kompetenzbereich | 4,3 % | −0,40 (−0,80 bis 0,00) | 1 | 86 % |
-| wissensart | 3,8 % | −0,10 (−0,40 bis 0,10) | 1 | 68 % |
-| wissensquelle | 3,8 % | −0,30 (−0,70 bis 0,10) | 1 | 74 % |
-| stoffumfang | 3,7 % | −0,50 (−0,90 bis −0,10) | 1 | 90 % |
-| komplexitaet | 3,3 % | −0,20 (−0,70 bis 0,30) | 1 | 60 % |
-| material | 2,7 % | −0,10 (−0,50 bis 0,40) | 1 | 78 % |
-| lernprozess | 2,6 % | −0,20 (−0,50 bis 0,20) | 1 | 75 % |
-| anwendungsfeld | 2,4 % | −0,20 (−0,70 bis 0,30) | 1 | 67 % |
-| facharbeitsweise | 2,4 % | −0,40 (−0,80 bis −0,10) | 1 | 92 % |
-| erfahrungslernen | 2,4 % | −0,10 (−0,60 bis 0,40) | 1 | 45 % |
-| anforderungsbereich | 2,4 % | −0,10 (−0,60 bis 0,30) | 1 | 62 % |
-| reihenfolge | 2,1 % | 0,00 (−0,50 bis 0,60) | 1 | 32 % |
-| erkenntnisweg | 2,0 % | −0,30 (−0,70 bis 0,10) | 1 | 54 % |
-| praxis | 1,9 % | −0,30 (−0,60 bis 0,00) | 1 | 62 % |
-| spielform | 1,9 % | 0,00 (−0,30 bis 0,30) | 1 | 61 % |
-| wer-mit-wem | 1,9 % | 0,10 (−0,40 bis 0,50) | 1 | 56 % |
-| verfahren | 1,7 % | −0,20 (−0,60 bis 0,00) | 1 | 50 % |
-| sprachanforderung | 1,6 % | −0,10 (−0,60 bis 0,40) | 1 | 43 % |
-| aktivitaet | 1,5 % | −0,10 (−0,60 bis 0,30) | 1 | 57 % |
-| problemstruktur | 1,5 % | −0,20 (−0,50 bis 0,10) | 1 | 58 % |
-| ausdruck | 1,4 % | −0,30 (−0,70 bis 0,10) | 1 | 72 % |
-| produktart | 1,4 % | −0,10 (−0,40 bis 0,20) | 1 | 54 % |
-| zusammenarbeit | 1,4 % | 0,10 (0,00 bis 0,30) | 1 | 46 % |
-| informationsverteilung | 1,2 % | −0,10 (−0,50 bis 0,20) | 1 | 48 % |
-| lernwegorganisation | 1,1 % | −0,30 (−0,80 bis 0,20) | 1 | 45 % |
-| strittigkeit | 1,0 % | −0,10 (−0,50 bis 0,40) | 1 | 53 % |
-| kreativitaet | 1,0 % | −0,40 (−1,00 bis 0,10) | 1 | 26 % |
-| aufhaenger | 1,0 % | −0,50 (−1,10 bis 0,00) | 1 | 40 % |
-| ergebnistraeger | 1,0 % | −0,60 (−1,20 bis 0,00) | 1 | 35 % |
-| entscheidungsrecht | 1,0 % | −0,50 (−0,90 bis −0,10) | 1 | 34 % |
-| regelung | 1,0 % | −0,30 (−0,80 bis 0,00) | 1 | 26 % |
-| diskurs | 0,9 % | −0,20 (−0,60 bis 0,20) | 1 | 42 % |
-| untersuchung | 0,8 % | −0,40 (−0,90 bis 0,00) | 1 | 51 % |
-| begleitziel | 0,8 % | −0,90 (−2,20 bis 0,20) | 1 | 18 % |
-| darstellungsform | 0,8 % | −0,10 (−0,70 bis 0,40) | 1 | 28 % |
-| aktivierung | 0,7 % | 0,00 (−0,80 bis 0,80) | 1 | 31 % |
-| loesungsweg | 0,7 % | −0,20 (−0,70 bis 0,00) | 1 | 17 % |
-| problemfunktion | 0,7 % | 0,20 (0,00 bis 0,60) | 1 | 22 % |
-| perspektiven | 0,6 % | 0,20 (0,00 bis 0,60) | 1 | 19 % |
-| uebung | 0,5 % | −0,20 (−0,70 bis 0,00) | 1 | 18 % |
-| zerlegbarkeit | 0,5 % | −0,30 (−0,90 bis 0,00) | 1 | 13 % |
-| reflexion | 0,5 % | −0,80 (−1,80 bis 0,00) | 1 | 15 % |
-| input | 0,4 % | −0,40 (−1,30 bis 0,40) | 1 | 18 % |
-| rueckmeldung | 0,4 % | −1,00 (−2,20 bis 0,00) | 1 | 12 % |
-| lernendenrolle | 0,4 % | 0,30 (0,00 bis 0,80) | 1 | 16 % |
-| zusammenfuehrung | 0,4 % | −0,40 (−1,30 bis 0,40) | 1 | 19 % |
-| entdeckbarkeit | 0,3 % | −0,70 (−1,30 bis −0,20) | 1 | 24 % |
-| transfer | 0,3 % | −0,50 (−1,30 bis 0,00) | 1 | 15 % |
-| informationsfluss | 0,3 % | 0,00 (0,00 bis 0,00) | 1 | 25 % |
-| gruppenbildung | 0,3 % | 0,20 (0,00 bis 0,80) | 1 | 19 % |
-| rolle | 0,3 % | −0,70 (−1,80 bis 0,00) | 1 | 11 % |
-| abhaengigkeit | 0,3 % | −0,20 (−0,90 bis 0,40) | 1 | 23 % |
-| unterstuetzung | 0,2 % | −0,60 (−1,70 bis 0,00) | 1 | 7 % |
-| vorliebe | 0,1 % | 0,50 (0,00 bis 1,40) | 1 | 8 % |
-| anleitung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 91 % |
-| granularitaet | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 60 % |
-| lernort | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 50 % |
-| lernzielniveau | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 95 % |
-| phasenfolge | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 95 % |
-| repraesentation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 97 % |
-| weltbezug | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 100 % |
-| beurteilung | 0,0 % | −0,80 (−2,30 bis 0,00) | 1 | 5 % |
-| foerderbedarf | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
-| gruppengroesse | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 56 % |
-| heterogenitaet | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
-| konzentration | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
-| vorgaben | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| vorwissen | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 23 % |
-| affektives-ziel | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 28 % |
-| fehlvorstellungen | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| bewegungsmuster | 0,0 % | −0,40 (−1,20 bis 0,00) | 1 | 10 % |
-| motivation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
-| arbeitsteilung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 54 % |
-| sicherheit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
-| personal | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
-| gruppensituation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
-| oeffentlichkeit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 30 % |
-| rueckmeldeform | 0,0 % | −0,80 (−2,40 bis 0,00) | 1 | 5 % |
-| differenzierung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 36 % |
-| sicherung | 0,0 % | −1,00 (−2,90 bis 0,00) | 1 | 4 % |
-| selbststaendigkeit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| nachbereitung | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
-| aufwand | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
-
-65 Merkmale ändern die Wahl, 29 gelesene nie.
+72 Merkmale ändern die Wahl, 22 gelesene nie.
 
 ### Einzelmethoden (unter den ersten fünf)
 
-1674 Fälle, Treffer mit allen Merkmalen 57,70 (49,80 bis 67,80) %.
+1674 Fälle, Treffer mit allen Merkmalen 58,30 (50,90 bis 68,30) %.
 
 | Gruppe weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
 |---|---:|---:|---:|---:|
-| Kern der Stunde (7) | 100,0 % | −57,70 (−67,30 bis −49,40) | < 0,001 | 100 % |
-| weitere Merkmale | 55,3 % | −6,20 (−7,90 bis −4,90) | < 0,001 | 100 % |
-| Rahmen | 21,5 % | −1,60 (−2,40 bis −0,20) | 0,001 | 100 % |
-| Ziel (2) | 17,0 % | −1,50 (−2,30 bis −0,50) | 0,005 | 100 % |
-| Kette | 9,6 % | −0,30 (−1,00 bis 0,40) | 0,125 | 100 % |
-| Ansatz (gelesen) | 3,9 % | −0,80 (−1,30 bis −0,10) | 0,005 | 77 % |
+| Kern der Stunde (7) | 100,0 % | −58,30 (−68,10 bis −50,90) | < 0,001 | 100 % |
+| weitere Merkmale | 45,1 % | −4,80 (−6,40 bis −3,50) | < 0,001 | 100 % |
+| Rahmen | 29,7 % | −1,50 (−2,60 bis −0,20) | 0,007 | 100 % |
+| Ziel (2) | 21,5 % | −1,80 (−2,80 bis −0,70) | 0,002 | 100 % |
+| Kette | 18,0 % | −0,70 (−1,60 bis 0,30) | 0,157 | 100 % |
+| Ansatz (gelesen) | 3,2 % | −0,40 (−0,80 bis 0,10) | 0,405 | 77 % |
 
 | Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
 |---|---:|---:|---:|---:|
-| sozialform | 20,0 % | −0,20 (−1,10 bis 1,00) | 1 | 100 % |
-| fachbereich | 14,9 % | −0,80 (−1,40 bis −0,10) | 1 | 100 % |
-| material | 13,6 % | −1,10 (−1,90 bis −0,20) | 0,661 | 89 % |
-| repraesentation | 12,8 % | −0,50 (−1,30 bis 0,20) | 1 | 99 % |
-| hauptarbeitsform | 12,7 % | −0,30 (−1,10 bis 0,70) | 1 | 100 % |
-| arbeitsgegenstand | 12,0 % | −0,70 (−1,30 bis 0,30) | 1 | 100 % |
-| zielart | 11,8 % | −0,90 (−1,60 bis 0,00) | 1 | 100 % |
-| stundenprodukt | 11,7 % | −0,70 (−1,20 bis −0,10) | 1 | 100 % |
-| handlung | 11,6 % | −0,10 (−0,70 bis 0,60) | 1 | 100 % |
-| ausgangspunkt | 10,3 % | −0,60 (−1,10 bis −0,10) | 1 | 100 % |
-| vorlauf | 10,1 % | −0,90 (−1,50 bis −0,30) | 1 | 100 % |
-| facharbeitsweise | 9,9 % | −0,20 (−0,80 bis 0,60) | 1 | 97 % |
-| planungsprofil | 9,9 % | −0,60 (−1,30 bis 0,50) | 1 | 96 % |
-| kette | 9,6 % | −0,30 (−1,00 bis 0,40) | 1 | 100 % |
-| stundenfunktion | 9,2 % | −0,30 (−1,10 bis 0,60) | 1 | 100 % |
-| verfahren | 8,7 % | −0,20 (−1,00 bis 0,50) | 1 | 99 % |
-| bildungsstufe | 8,6 % | 0,00 (−0,60 bis 0,50) | 1 | 85 % |
-| aufhaenger | 8,5 % | −0,40 (−1,20 bis 0,80) | 1 | 80 % |
-| ausdruck | 8,4 % | −0,30 (−0,90 bis 0,40) | 1 | 86 % |
-| weltbezug | 8,1 % | 0,10 (−0,70 bis 0,90) | 1 | 100 % |
-| reihenfolge | 7,3 % | −0,20 (−1,00 bis 0,70) | 1 | 87 % |
-| stoffumfang | 7,3 % | 0,10 (−0,50 bis 0,70) | 1 | 99 % |
-| wissensquelle | 7,2 % | 0,00 (−0,70 bis 0,70) | 1 | 85 % |
-| praxis | 6,8 % | −0,30 (−0,90 bis 0,30) | 1 | 95 % |
-| aktivitaet | 6,6 % | 0,20 (−0,30 bis 0,80) | 1 | 95 % |
-| anwendungsfeld | 6,4 % | 0,20 (−0,20 bis 0,70) | 1 | 91 % |
-| lernwegorganisation | 6,2 % | −0,40 (−0,80 bis 0,20) | 1 | 76 % |
-| zusammenarbeit | 6,2 % | −0,30 (−0,90 bis 0,30) | 1 | 83 % |
-| spielform | 6,2 % | −0,10 (−0,90 bis 0,70) | 1 | 68 % |
-| komplexitaet | 6,0 % | −0,30 (−1,00 bis 0,40) | 1 | 91 % |
-| phasenfolge | 6,0 % | 0,10 (−0,40 bis 0,60) | 1 | 96 % |
-| darstellungsform | 5,9 % | −0,40 (−1,80 bis 1,30) | 1 | 42 % |
-| kompetenzbereich | 5,7 % | −0,10 (−0,70 bis 0,40) | 1 | 97 % |
-| wissensart | 5,7 % | −0,30 (−0,60 bis 0,30) | 1 | 98 % |
-| entscheidungsrecht | 5,5 % | 0,10 (−0,40 bis 0,70) | 1 | 96 % |
-| anlass | 5,3 % | 0,20 (−0,40 bis 0,70) | 1 | 100 % |
-| lernprozess | 5,3 % | 0,10 (−0,40 bis 0,50) | 1 | 100 % |
-| informationsverteilung | 5,2 % | −0,10 (−0,50 bis 0,50) | 1 | 94 % |
-| anleitung | 5,1 % | 0,00 (−0,50 bis 0,50) | 1 | 100 % |
-| produktart | 5,0 % | −0,70 (−1,30 bis 0,00) | 0,522 | 78 % |
-| sprachanforderung | 5,0 % | −0,20 (−0,90 bis 0,40) | 1 | 68 % |
-| input | 4,9 % | −0,20 (−0,90 bis 0,70) | 1 | 56 % |
-| abhaengigkeit | 4,7 % | 0,00 (−0,70 bis 0,90) | 1 | 71 % |
-| zerlegbarkeit | 4,6 % | 0,30 (−0,30 bis 1,00) | 1 | 54 % |
-| lernzielniveau | 4,5 % | −0,40 (−0,90 bis 0,00) | 1 | 98 % |
-| lernendenrolle | 4,5 % | 0,10 (−0,80 bis 0,90) | 1 | 64 % |
-| aktivierung | 4,4 % | −0,50 (−1,60 bis 0,60) | 1 | 42 % |
-| bewegungsmuster | 4,4 % | 0,50 (−0,60 bis 1,80) | 1 | 46 % |
-| anforderungsbereich | 4,2 % | −0,10 (−0,60 bis 0,40) | 1 | 95 % |
-| regelung | 4,2 % | −0,20 (−0,80 bis 0,80) | 1 | 64 % |
-| rolle | 4,2 % | 0,20 (−0,50 bis 0,80) | 1 | 79 % |
-| strittigkeit | 4,2 % | 0,20 (−0,60 bis 1,00) | 1 | 78 % |
-| erfahrungslernen | 4,2 % | −0,10 (−0,60 bis 0,60) | 1 | 73 % |
-| problemstruktur | 4,1 % | 0,00 (−0,40 bis 0,40) | 1 | 99 % |
-| perspektiven | 4,0 % | 0,60 (−0,30 bis 1,40) | 1 | 48 % |
-| beteiligung | 4,0 % | −0,30 (−0,80 bis 0,50) | 1 | 54 % |
-| kreativitaet | 3,9 % | 0,10 (−0,50 bis 0,60) | 1 | 63 % |
-| untersuchung | 3,9 % | −0,10 (−0,90 bis 0,70) | 1 | 57 % |
-| ansatz | 3,9 % | −0,80 (−1,30 bis −0,20) | 0,153 | 77 % |
-| entdeckbarkeit | 3,8 % | −0,20 (−0,70 bis 0,50) | 1 | 59 % |
-| arbeitsteilung | 3,8 % | −0,20 (−0,90 bis 0,60) | 1 | 63 % |
-| granularitaet | 3,5 % | −0,30 (−1,40 bis 0,30) | 1 | 49 % |
-| diskurs | 3,3 % | −0,40 (−1,00 bis 0,30) | 1 | 66 % |
-| sozialformwechsel | 3,1 % | 0,00 (−1,00 bis 1,10) | 1 | 48 % |
-| uebung | 3,1 % | 0,70 (−0,70 bis 1,90) | 1 | 51 % |
-| ergebnistraeger | 2,9 % | −0,20 (−0,70 bis 0,60) | 1 | 59 % |
-| oeffentlichkeit | 2,9 % | 0,10 (−1,20 bis 1,30) | 1 | 34 % |
-| differenzierung | 2,9 % | 0,00 (−1,30 bis 1,40) | 1 | 40 % |
-| reflexion | 2,5 % | 0,80 (−0,70 bis 2,40) | 1 | 26 % |
-| rueckmeldung | 2,5 % | −0,90 (−2,20 bis 0,70) | 1 | 20 % |
-| zusammenfuehrung | 2,2 % | −0,10 (−1,10 bis 1,70) | 1 | 31 % |
-| informationsfluss | 2,2 % | 0,70 (−0,30 bis 2,20) | 1 | 28 % |
-| erkenntnisweg | 2,1 % | 0,00 (−0,50 bis 0,50) | 1 | 61 % |
-| lernort | 2,1 % | 0,30 (−0,60 bis 1,30) | 1 | 46 % |
-| transfer | 1,9 % | −0,10 (−0,90 bis 0,70) | 1 | 39 % |
-| unterstuetzung | 1,6 % | −0,20 (−0,90 bis 0,40) | 1 | 22 % |
-| rueckmeldeform | 1,6 % | −0,30 (−1,70 bis 1,60) | 1 | 16 % |
-| affektives-ziel | 1,5 % | −0,20 (−0,50 bis 0,40) | 1 | 31 % |
-| sicherung | 1,5 % | −0,20 (−2,40 bis 1,50) | 1 | 19 % |
-| gruppenbildung | 1,5 % | 0,60 (−0,30 bis 1,40) | 1 | 34 % |
-| vorwissen | 1,4 % | −0,40 (−1,20 bis 0,50) | 1 | 25 % |
-| problemfunktion | 1,4 % | 0,60 (−0,60 bis 1,70) | 1 | 22 % |
-| interaktion | 1,3 % | −0,20 (−0,30 bis 0,00) | 1 | 82 % |
-| vorliebe | 1,2 % | −1,80 (−3,80 bis 0,80) | 1 | 15 % |
-| loesungsweg | 1,1 % | 0,10 (−1,40 bis 2,00) | 1 | 18 % |
-| beurteilung | 0,8 % | 0,50 (−3,80 bis 3,10) | 1 | 6 % |
-| begleitziel | 0,7 % | 0,00 (−1,10 bis 1,20) | 1 | 19 % |
-| nachbereitung | 0,7 % | 0,40 (−2,00 bis 2,20) | 1 | 6 % |
-| konzentration | 0,5 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
-| wer-mit-wem | 0,4 % | 0,00 (−0,10 bis 0,00) | 1 | 65 % |
-| heterogenitaet | 0,4 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
-| fehlvorstellungen | 0,2 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| selbststaendigkeit | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| sicherheit | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
+| sozialform | 24,6 % | −0,80 (−1,90 bis 0,40) | 1 | 100 % |
+| hauptarbeitsform | 20,7 % | −0,40 (−1,30 bis 0,70) | 1 | 100 % |
+| fachbereich | 18,8 % | −0,30 (−1,10 bis 0,50) | 1 | 100 % |
+| kette | 18,0 % | −0,70 (−1,50 bis 0,40) | 1 | 100 % |
+| stundenprodukt | 17,5 % | −0,70 (−1,70 bis 0,50) | 1 | 100 % |
+| handlung | 16,1 % | −0,50 (−1,50 bis 0,40) | 1 | 100 % |
+| arbeitsgegenstand | 15,8 % | −0,30 (−1,00 bis 0,70) | 1 | 100 % |
+| ausgangspunkt | 14,6 % | −0,50 (−1,40 bis 0,30) | 1 | 100 % |
+| planungsprofil | 14,3 % | −0,20 (−0,90 bis 0,40) | 1 | 96 % |
+| zielart | 13,6 % | −0,10 (−0,90 bis 0,50) | 1 | 100 % |
+| stundenfunktion | 13,5 % | 0,10 (−0,80 bis 1,00) | 1 | 100 % |
+| material | 13,0 % | −0,30 (−1,20 bis 0,50) | 1 | 89 % |
+| vorlauf | 11,7 % | −0,10 (−0,90 bis 0,60) | 1 | 100 % |
+| bildungsstufe | 10,6 % | −0,30 (−1,00 bis 0,60) | 1 | 85 % |
+| repraesentation | 9,1 % | −0,30 (−1,10 bis 0,60) | 1 | 99 % |
+| ausdruck | 7,8 % | 0,60 (−0,10 bis 1,30) | 1 | 86 % |
+| verfahren | 7,4 % | −0,10 (−0,50 bis 0,30) | 1 | 99 % |
+| weltbezug | 7,1 % | −0,10 (−0,60 bis 0,60) | 1 | 100 % |
+| aufhaenger | 6,9 % | −0,10 (−0,70 bis 0,70) | 1 | 80 % |
+| facharbeitsweise | 6,9 % | 0,10 (−0,50 bis 0,90) | 1 | 97 % |
+| reihenfolge | 6,7 % | −0,10 (−0,60 bis 0,40) | 1 | 87 % |
+| stoffumfang | 6,2 % | 0,30 (−0,40 bis 0,90) | 1 | 99 % |
+| praxis | 5,6 % | 0,00 (−0,40 bis 0,40) | 1 | 95 % |
+| wissensquelle | 5,6 % | −0,10 (−0,70 bis 0,50) | 1 | 85 % |
+| zusammenarbeit | 5,6 % | 0,30 (−0,20 bis 0,90) | 1 | 83 % |
+| spielform | 5,6 % | −0,40 (−1,00 bis 0,20) | 1 | 68 % |
+| lernwegorganisation | 5,4 % | 0,40 (−0,20 bis 0,90) | 1 | 76 % |
+| aktivitaet | 5,3 % | 0,30 (−0,10 bis 0,90) | 1 | 95 % |
+| kompetenzbereich | 5,1 % | 0,50 (0,10 bis 0,80) | 1 | 97 % |
+| wissensart | 5,1 % | −0,20 (−0,70 bis 0,40) | 1 | 98 % |
+| darstellungsform | 5,1 % | −0,70 (−2,30 bis 0,90) | 1 | 42 % |
+| anwendungsfeld | 5,0 % | 0,30 (−0,20 bis 0,90) | 1 | 91 % |
+| komplexitaet | 5,0 % | 0,20 (−0,30 bis 0,80) | 1 | 91 % |
+| sprachanforderung | 4,9 % | 0,20 (−0,40 bis 0,80) | 1 | 68 % |
+| phasenfolge | 4,7 % | −0,10 (−0,50 bis 0,40) | 1 | 96 % |
+| lernzielniveau | 4,4 % | 0,10 (−0,20 bis 0,50) | 1 | 98 % |
+| bewegungsmuster | 4,4 % | 0,10 (−0,80 bis 1,10) | 1 | 46 % |
+| perspektiven | 4,3 % | 0,30 (−0,30 bis 0,90) | 1 | 48 % |
+| anleitung | 4,2 % | 0,00 (−0,30 bis 0,40) | 1 | 100 % |
+| entscheidungsrecht | 4,2 % | −0,10 (−0,40 bis 0,30) | 1 | 96 % |
+| lernprozess | 4,2 % | 0,30 (0,00 bis 0,70) | 1 | 100 % |
+| anforderungsbereich | 4,1 % | −0,10 (−0,40 bis 0,40) | 1 | 95 % |
+| anlass | 4,1 % | −0,10 (−0,60 bis 0,40) | 1 | 100 % |
+| uebung | 3,9 % | 0,10 (−0,40 bis 0,90) | 1 | 51 % |
+| produktart | 3,8 % | 0,10 (−0,60 bis 0,70) | 1 | 78 % |
+| rolle | 3,8 % | −0,40 (−1,00 bis 0,10) | 1 | 79 % |
+| strittigkeit | 3,8 % | −0,10 (−0,60 bis 0,40) | 1 | 78 % |
+| input | 3,6 % | 0,10 (−0,70 bis 1,00) | 1 | 56 % |
+| lernendenrolle | 3,6 % | −0,10 (−0,60 bis 0,30) | 1 | 64 % |
+| beteiligung | 3,6 % | −0,30 (−0,90 bis 0,40) | 1 | 54 % |
+| granularitaet | 3,5 % | 0,10 (−0,50 bis 1,10) | 1 | 49 % |
+| diskurs | 3,4 % | −0,10 (−0,60 bis 0,80) | 1 | 66 % |
+| oeffentlichkeit | 3,4 % | 0,00 (−0,80 bis 1,00) | 1 | 34 % |
+| regelung | 3,2 % | 0,00 (−0,60 bis 0,50) | 1 | 64 % |
+| ansatz | 3,2 % | −0,40 (−0,80 bis 0,10) | 1 | 77 % |
+| problemstruktur | 3,1 % | 0,10 (−0,30 bis 0,60) | 1 | 99 % |
+| zerlegbarkeit | 3,1 % | 0,30 (−0,30 bis 1,00) | 1 | 54 % |
+| erfahrungslernen | 3,1 % | 0,30 (−0,10 bis 0,70) | 1 | 73 % |
+| entdeckbarkeit | 3,0 % | 0,10 (−0,40 bis 0,80) | 1 | 59 % |
+| untersuchung | 3,0 % | 0,40 (−0,20 bis 1,00) | 1 | 57 % |
+| aktivierung | 3,0 % | 0,40 (−0,60 bis 1,40) | 1 | 42 % |
+| ergebnistraeger | 2,9 % | 0,20 (−0,40 bis 1,00) | 1 | 59 % |
+| kreativitaet | 2,9 % | 0,40 (−0,20 bis 1,10) | 1 | 63 % |
+| abhaengigkeit | 2,8 % | 0,10 (−0,40 bis 0,60) | 1 | 71 % |
+| arbeitsteilung | 2,6 % | 0,50 (−0,10 bis 1,10) | 1 | 63 % |
+| informationsfluss | 2,6 % | 0,30 (−0,70 bis 1,40) | 1 | 28 % |
+| informationsverteilung | 2,6 % | 0,20 (−0,20 bis 0,70) | 1 | 94 % |
+| erkenntnisweg | 2,3 % | 0,00 (−0,70 bis 0,70) | 1 | 61 % |
+| sozialformwechsel | 2,2 % | 0,10 (−0,60 bis 1,00) | 1 | 48 % |
+| rueckmeldung | 2,2 % | −1,30 (−4,10 bis 0,40) | 1 | 20 % |
+| lernort | 2,2 % | 0,20 (−0,50 bis 1,00) | 1 | 46 % |
+| reflexion | 2,0 % | 0,10 (−0,70 bis 0,90) | 1 | 26 % |
+| fach | 1,7 % | 0,00 (−0,30 bis 0,40) | 1 | 91 % |
+| transfer | 1,7 % | 0,30 (−0,40 bis 1,00) | 1 | 39 % |
+| unterstuetzung | 1,7 % | −1,40 (−2,60 bis 0,10) | 1 | 22 % |
+| affektives-ziel | 1,4 % | −0,30 (−1,50 bis 0,30) | 1 | 31 % |
+| differenzierungsart | 1,3 % | 0,60 (−0,40 bis 1,60) | 1 | 26 % |
+| zusammenfuehrung | 1,2 % | −0,20 (−0,50 bis 0,20) | 1 | 31 % |
+| differenzierung | 1,2 % | 0,00 (−0,60 bis 0,40) | 1 | 40 % |
+| rueckmeldeform | 1,2 % | −0,80 (−3,10 bis 0,70) | 1 | 16 % |
+| gruppenbildung | 1,0 % | −0,10 (−0,60 bis 0,50) | 1 | 34 % |
+| vorliebe | 0,9 % | 0,10 (−1,10 bis 1,40) | 1 | 15 % |
+| sicherung | 0,8 % | 0,20 (−1,00 bis 1,10) | 1 | 19 % |
+| vorwissen | 0,8 % | −0,20 (−0,90 bis 0,50) | 1 | 25 % |
+| interaktion | 0,7 % | 0,10 (−0,10 bis 0,40) | 1 | 82 % |
+| problemfunktion | 0,6 % | 0,00 (−0,80 bis 1,10) | 1 | 22 % |
+| loesungsweg | 0,5 % | 0,10 (−1,20 bis 1,90) | 1 | 18 % |
+| beurteilung | 0,5 % | −2,40 (−7,70 bis 1,70) | 1 | 6 % |
+| konzentration | 0,5 % | 1,50 (−0,30 bis 4,40) | 1 | 8 % |
+| zuweisung | 0,5 % | −0,40 (−2,10 bis 1,10) | 1 | 8 % |
+| begleitziel | 0,4 % | 0,00 (0,00 bis 0,00) | 1 | 19 % |
+| nachbereitung | 0,4 % | 2,40 (−0,70 bis 8,20) | 1 | 6 % |
+| heterogenitaet | 0,4 % | 0,70 (−4,40 bis 6,90) | 1 | 4 % |
+| sicherheit | 0,4 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
+| wer-mit-wem | 0,1 % | 0,00 (−0,30 bis 0,10) | 1 | 65 % |
+| fehlvorstellungen | 0,1 % | −1,10 (−3,70 bis 0,00) | 1 | 3 % |
+| unterschied | 0,1 % | 0,90 (−2,30 bis 4,90) | 1 | 3 % |
+| zielstruktur | 0,1 % | 0,00 (−6,80 bis 7,10) | 1 | 1 % |
 | gruppengroesse | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 46 % |
-| vorgaben | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
-| foerderbedarf | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| personal | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
-| gruppensituation | 0,0 % | −2,30 (−12,50 bis 0,00) | 1 | 3 % |
-| motivation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
-| aufwand | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
-
-94 Merkmale ändern die Wahl, 7 gelesene nie.
-
-### Großformen (unter den ersten drei)
-
-1674 Fälle, Treffer mit allen Merkmalen 78,80 (73,20 bis 84,20) %.
-
-| Gruppe weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
-|---|---:|---:|---:|---:|
-| Kern der Stunde (7) | 100,0 % | −78,80 (−84,40 bis −72,80) | < 0,001 | 100 % |
-| weitere Merkmale | 62,4 % | −6,70 (−11,70 bis −0,60) | 0,100 | 100 % |
-| Rahmen | 24,0 % | −0,50 (−3,30 bis 2,40) | 1 | 100 % |
-| Ziel (2) | 22,2 % | −2,90 (−6,10 bis −0,40) | 0,262 | 100 % |
-| Kette | 13,7 % | −0,50 (−1,90 bis 0,00) | 1 | 100 % |
-| Ansatz (gelesen) | 4,5 % | −0,60 (−1,70 bis 0,00) | 1 | 77 % |
-
-| Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
-|---|---:|---:|---:|---:|
-| sozialform | 22,7 % | −6,00 (−10,40 bis −0,70) | 0,447 | 100 % |
-| fachbereich | 17,7 % | −0,20 (−2,50 bis 1,80) | 1 | 100 % |
-| handlung | 16,6 % | −2,20 (−4,30 bis −0,50) | 1 | 100 % |
-| hauptarbeitsform | 16,4 % | −2,40 (−4,90 bis 0,00) | 1 | 100 % |
-| planungsprofil | 15,9 % | 1,10 (−2,20 bis 4,70) | 1 | 96 % |
-| kette | 13,7 % | −0,50 (−1,80 bis 0,00) | 1 | 100 % |
-| material | 13,7 % | 1,60 (−0,70 bis 4,50) | 1 | 89 % |
-| stundenprodukt | 13,7 % | −1,40 (−3,60 bis 0,60) | 1 | 100 % |
-| arbeitsgegenstand | 13,0 % | 0,00 (−1,90 bis 3,90) | 1 | 100 % |
-| stundenfunktion | 13,0 % | −0,70 (−2,70 bis 2,60) | 1 | 100 % |
-| ausgangspunkt | 12,8 % | −1,90 (−4,80 bis 0,20) | 1 | 100 % |
-| repraesentation | 12,5 % | 1,70 (−0,20 bis 3,20) | 1 | 99 % |
-| vorlauf | 12,5 % | −1,20 (−3,40 bis 0,70) | 1 | 100 % |
-| zielart | 12,2 % | −1,70 (−3,60 bis 0,70) | 1 | 100 % |
-| bildungsstufe | 11,2 % | 0,30 (−0,70 bis 1,80) | 1 | 85 % |
-| aufhaenger | 10,0 % | −0,60 (−2,10 bis 0,00) | 1 | 80 % |
-| facharbeitsweise | 10,0 % | −0,80 (−3,00 bis 1,00) | 1 | 97 % |
-| ausdruck | 9,3 % | 1,70 (−1,00 bis 4,60) | 1 | 86 % |
-| weltbezug | 9,1 % | −1,20 (−2,40 bis 0,00) | 1 | 100 % |
-| praxis | 9,0 % | −1,00 (−3,40 bis 1,00) | 1 | 95 % |
-| stoffumfang | 8,7 % | −2,00 (−3,70 bis −0,50) | 1 | 99 % |
-| reihenfolge | 8,3 % | 1,10 (−0,70 bis 4,00) | 1 | 87 % |
-| entscheidungsrecht | 8,2 % | −0,50 (−2,80 bis 2,80) | 1 | 96 % |
-| anlass | 7,9 % | 0,50 (0,00 bis 1,60) | 1 | 100 % |
-| verfahren | 7,8 % | −0,50 (−1,70 bis 1,40) | 1 | 99 % |
-| lernprozess | 7,2 % | 0,00 (0,00 bis 0,00) | 1 | 100 % |
-| bewegungsmuster | 7,1 % | −1,20 (−3,70 bis 0,00) | 1 | 46 % |
-| problemstruktur | 7,0 % | 0,50 (−1,40 bis 2,40) | 1 | 99 % |
-| anwendungsfeld | 6,9 % | 0,50 (0,00 bis 1,80) | 1 | 91 % |
-| kompetenzbereich | 6,9 % | −1,00 (−2,40 bis 0,00) | 1 | 97 % |
-| aktivitaet | 6,8 % | 0,50 (−1,40 bis 3,40) | 1 | 95 % |
-| wissensquelle | 6,6 % | 0,00 (−1,40 bis 2,00) | 1 | 85 % |
-| zerlegbarkeit | 6,6 % | −1,80 (−4,30 bis 0,00) | 1 | 54 % |
-| zusammenarbeit | 6,5 % | −1,70 (−4,90 bis 0,70) | 1 | 83 % |
-| informationsverteilung | 6,5 % | 0,00 (0,00 bis 0,00) | 1 | 94 % |
-| phasenfolge | 6,3 % | −1,50 (−2,90 bis 0,00) | 1 | 96 % |
-| wissensart | 6,3 % | −0,20 (−1,90 bis 1,30) | 1 | 98 % |
-| erfahrungslernen | 6,1 % | 0,60 (0,00 bis 1,30) | 1 | 73 % |
-| lernwegorganisation | 6,0 % | −0,60 (−2,30 bis 0,00) | 1 | 76 % |
-| lernzielniveau | 5,9 % | 0,50 (0,00 bis 1,90) | 1 | 98 % |
-| spielform | 5,9 % | 0,70 (−1,60 bis 3,70) | 1 | 68 % |
-| strittigkeit | 5,7 % | 0,70 (0,00 bis 2,20) | 1 | 78 % |
-| anleitung | 5,5 % | 0,20 (−0,60 bis 1,60) | 1 | 100 % |
-| arbeitsteilung | 5,5 % | −1,10 (−3,30 bis 0,00) | 1 | 63 % |
-| entdeckbarkeit | 5,4 % | −0,50 (−1,20 bis 0,00) | 1 | 59 % |
-| produktart | 5,4 % | 0,90 (−1,70 bis 3,40) | 1 | 78 % |
-| lernendenrolle | 5,3 % | −0,80 (−1,70 bis 0,00) | 1 | 64 % |
-| anforderungsbereich | 5,1 % | −1,60 (−3,10 bis 0,00) | 1 | 95 % |
-| input | 5,1 % | 1,00 (0,00 bis 3,70) | 1 | 56 % |
-| komplexitaet | 5,0 % | −0,80 (−1,50 bis 0,00) | 1 | 91 % |
-| untersuchung | 4,9 % | 0,00 (0,00 bis 0,00) | 1 | 57 % |
-| regelung | 4,8 % | 1,40 (0,00 bis 3,30) | 1 | 64 % |
-| beteiligung | 4,8 % | 0,00 (0,00 bis 0,00) | 1 | 54 % |
-| darstellungsform | 4,7 % | 1,30 (−5,40 bis 8,90) | 1 | 42 % |
-| ansatz | 4,5 % | −0,60 (−1,80 bis 0,00) | 1 | 77 % |
-| rolle | 4,4 % | 0,60 (0,00 bis 1,70) | 1 | 79 % |
-| abhaengigkeit | 4,2 % | 0,30 (−0,80 bis 2,20) | 1 | 71 % |
-| kreativitaet | 4,2 % | 0,00 (0,00 bis 0,00) | 1 | 63 % |
-| sprachanforderung | 4,2 % | −0,80 (−2,50 bis 0,00) | 1 | 68 % |
-| erkenntnisweg | 3,3 % | 0,90 (0,00 bis 2,60) | 1 | 61 % |
-| uebung | 3,3 % | 0,00 (0,00 bis 0,00) | 1 | 51 % |
-| lernort | 3,1 % | 0,00 (0,00 bis 0,00) | 1 | 46 % |
-| ergebnistraeger | 3,0 % | 0,40 (−0,90 bis 2,60) | 1 | 59 % |
-| rueckmeldeform | 3,0 % | 0,00 (0,00 bis 0,00) | 1 | 16 % |
-| diskurs | 2,9 % | 0,60 (0,00 bis 2,20) | 1 | 66 % |
-| perspektiven | 2,9 % | 0,00 (0,00 bis 0,00) | 1 | 48 % |
-| aktivierung | 2,8 % | 1,20 (−2,90 bis 5,30) | 1 | 42 % |
-| granularitaet | 2,8 % | 2,70 (0,00 bis 5,70) | 1 | 49 % |
-| differenzierung | 2,4 % | 0,00 (0,00 bis 0,00) | 1 | 40 % |
-| sozialformwechsel | 2,3 % | 0,00 (−3,80 bis 4,30) | 1 | 48 % |
-| rueckmeldung | 2,3 % | 0,00 (0,00 bis 0,00) | 1 | 20 % |
-| loesungsweg | 2,3 % | −4,20 (−16,70 bis 0,00) | 1 | 18 % |
-| transfer | 2,2 % | 0,00 (−2,90 bis 3,80) | 1 | 39 % |
-| unterstuetzung | 2,1 % | 2,70 (0,00 bis 7,50) | 1 | 22 % |
-| oeffentlichkeit | 1,6 % | 1,20 (0,00 bis 4,70) | 1 | 34 % |
-| informationsfluss | 1,6 % | −1,50 (−3,90 bis 0,00) | 1 | 28 % |
-| problemfunktion | 1,5 % | 0,00 (0,00 bis 0,00) | 1 | 22 % |
-| reflexion | 1,4 % | 0,00 (0,00 bis 0,00) | 1 | 26 % |
-| gruppenbildung | 1,4 % | 0,00 (0,00 bis 0,00) | 1 | 34 % |
-| vorliebe | 1,4 % | −2,50 (−10,00 bis 0,00) | 1 | 15 % |
-| zusammenfuehrung | 1,3 % | 0,00 (0,00 bis 0,00) | 1 | 31 % |
-| vorwissen | 1,3 % | −2,30 (−5,70 bis 0,00) | 1 | 25 % |
-| affektives-ziel | 1,2 % | 0,00 (0,00 bis 0,00) | 1 | 31 % |
-| interaktion | 1,1 % | 0,00 (0,00 bis 0,00) | 1 | 82 % |
-| sicherung | 1,1 % | 0,00 (0,00 bis 0,00) | 1 | 19 % |
-| konzentration | 0,7 % | −5,60 (−16,70 bis 0,00) | 1 | 8 % |
-| sicherheit | 0,7 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
-| nachbereitung | 0,6 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
-| beurteilung | 0,6 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
-| begleitziel | 0,5 % | 2,10 (0,00 bis 8,30) | 1 | 19 % |
-| heterogenitaet | 0,4 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
-| wer-mit-wem | 0,2 % | −0,70 (−2,60 bis 0,00) | 1 | 65 % |
-| fehlvorstellungen | 0,2 % | – (– bis –) | 1 | 3 % |
-| selbststaendigkeit | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
-| gruppengroesse | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 46 % |
+| selbststaendigkeit | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
 | vorgaben | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
 | foerderbedarf | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
 | personal | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
 | gruppensituation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
 | motivation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
-| aufwand | 0,0 % | – (– bis –) | 1 | 0 % |
+| aufwand | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
+| lernstandskenntnis | 0,0 % | −11,10 (−20,00 bis 0,00) | 1 | 0 % |
 
-94 Merkmale ändern die Wahl, 7 gelesene nie.
+98 Merkmale ändern die Wahl, 9 gelesene nie.
+
+### Großformen (unter den ersten drei)
+
+1674 Fälle, Treffer mit allen Merkmalen 79,80 (74,60 bis 84,60) %.
+
+| Gruppe weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
+|---|---:|---:|---:|---:|
+| Kern der Stunde (7) | 100,0 % | −79,80 (−84,70 bis −74,40) | < 0,001 | 100 % |
+| weitere Merkmale | 50,2 % | −5,30 (−10,50 bis 1,50) | 0,216 | 100 % |
+| Ziel (2) | 28,0 % | −2,90 (−5,30 bis 0,00) | 0,584 | 100 % |
+| Rahmen | 27,5 % | −1,40 (−4,50 bis 1,80) | 1 | 100 % |
+| Kette | 20,5 % | 0,50 (−2,00 bis 3,40) | 1 | 100 % |
+| Ansatz (gelesen) | 3,6 % | −0,60 (−2,20 bis 0,00) | 1 | 77 % |
+
+| Merkmal weggelassen | erste Wahl wechselt | Treffer (Prozentpunkte) | p nach Holm | belegt |
+|---|---:|---:|---:|---:|
+| sozialform | 28,3 % | −4,80 (−9,30 bis 0,60) | 1 | 100 % |
+| hauptarbeitsform | 21,4 % | −2,20 (−4,80 bis 0,80) | 1 | 100 % |
+| fachbereich | 21,0 % | −2,40 (−4,50 bis −0,70) | 1 | 100 % |
+| kette | 20,5 % | 0,50 (−2,10 bis 3,30) | 1 | 100 % |
+| handlung | 20,0 % | −1,40 (−3,70 bis 0,70) | 1 | 100 % |
+| stundenprodukt | 19,8 % | −1,00 (−2,70 bis 1,90) | 1 | 100 % |
+| vorlauf | 19,5 % | −1,00 (−3,30 bis 1,90) | 1 | 100 % |
+| arbeitsgegenstand | 18,9 % | −1,90 (−4,80 bis 2,60) | 1 | 100 % |
+| ausgangspunkt | 17,9 % | 0,00 (−2,20 bis 2,50) | 1 | 100 % |
+| zielart | 17,0 % | −1,40 (−4,20 bis 1,70) | 1 | 100 % |
+| planungsprofil | 16,7 % | 0,50 (−1,50 bis 2,40) | 1 | 96 % |
+| stundenfunktion | 16,7 % | −0,70 (−2,20 bis 1,20) | 1 | 100 % |
+| bildungsstufe | 13,4 % | 1,80 (−1,80 bis 5,50) | 1 | 85 % |
+| material | 11,4 % | 0,00 (−2,00 bis 1,90) | 1 | 89 % |
+| aufhaenger | 9,1 % | 1,10 (0,00 bis 3,40) | 1 | 80 % |
+| ausdruck | 8,8 % | −1,10 (−2,50 bis 0,00) | 1 | 86 % |
+| praxis | 8,2 % | 0,00 (−1,30 bis 1,70) | 1 | 95 % |
+| repraesentation | 8,2 % | 0,50 (0,00 bis 1,50) | 1 | 99 % |
+| weltbezug | 7,9 % | 0,50 (−1,00 bis 2,70) | 1 | 100 % |
+| reihenfolge | 7,0 % | 1,10 (0,00 bis 3,40) | 1 | 87 % |
+| stoffumfang | 6,8 % | −0,50 (−1,90 bis 0,00) | 1 | 99 % |
+| verfahren | 6,3 % | 0,00 (−1,70 bis 1,50) | 1 | 99 % |
+| facharbeitsweise | 6,2 % | 0,00 (0,00 bis 0,00) | 1 | 97 % |
+| kompetenzbereich | 6,2 % | 0,50 (0,00 bis 2,00) | 1 | 97 % |
+| darstellungsform | 6,1 % | −2,50 (−7,70 bis 0,00) | 1 | 42 % |
+| anlass | 6,0 % | −0,50 (−1,60 bis 0,00) | 1 | 100 % |
+| lernwegorganisation | 5,9 % | 1,10 (0,00 bis 3,30) | 1 | 76 % |
+| lernzielniveau | 5,9 % | 0,50 (0,00 bis 2,00) | 1 | 98 % |
+| anwendungsfeld | 5,7 % | 0,50 (0,00 bis 2,20) | 1 | 91 % |
+| spielform | 5,7 % | −0,70 (−2,80 bis 0,00) | 1 | 68 % |
+| bewegungsmuster | 5,7 % | −1,20 (−3,80 bis 0,00) | 1 | 46 % |
+| aktivitaet | 5,4 % | −0,50 (−1,20 bis 0,00) | 1 | 95 % |
+| zerlegbarkeit | 5,3 % | 0,00 (0,00 bis 0,00) | 1 | 54 % |
+| wissensquelle | 5,1 % | 1,90 (0,00 bis 4,50) | 1 | 85 % |
+| zusammenarbeit | 5,1 % | 0,60 (0,00 bis 2,10) | 1 | 83 % |
+| entscheidungsrecht | 5,0 % | −0,50 (−2,60 bis 1,40) | 1 | 96 % |
+| lernendenrolle | 4,7 % | 1,50 (0,00 bis 4,50) | 1 | 64 % |
+| problemstruktur | 4,5 % | 0,50 (0,00 bis 2,00) | 1 | 99 % |
+| sprachanforderung | 4,5 % | 0,00 (0,00 bis 0,00) | 1 | 68 % |
+| informationsverteilung | 4,5 % | 0,00 (0,00 bis 0,00) | 1 | 94 % |
+| untersuchung | 4,4 % | 0,00 (0,00 bis 0,00) | 1 | 57 % |
+| strittigkeit | 4,4 % | 0,70 (0,00 bis 2,90) | 1 | 78 % |
+| entdeckbarkeit | 4,2 % | 1,00 (0,00 bis 4,00) | 1 | 59 % |
+| phasenfolge | 4,2 % | 0,00 (0,00 bis 0,00) | 1 | 96 % |
+| wissensart | 4,2 % | 0,00 (0,00 bis 0,00) | 1 | 98 % |
+| anforderungsbereich | 4,1 % | 0,50 (0,00 bis 1,90) | 1 | 95 % |
+| input | 4,1 % | 0,00 (0,00 bis 0,00) | 1 | 56 % |
+| kreativitaet | 4,1 % | −1,60 (−4,70 bis 0,00) | 1 | 63 % |
+| lernprozess | 4,1 % | 1,00 (0,00 bis 2,90) | 1 | 100 % |
+| abhaengigkeit | 3,9 % | 0,00 (0,00 bis 0,00) | 1 | 71 % |
+| komplexitaet | 3,9 % | 0,50 (0,00 bis 2,20) | 1 | 91 % |
+| produktart | 3,9 % | 0,00 (−1,90 bis 1,90) | 1 | 78 % |
+| rolle | 3,9 % | 1,10 (0,00 bis 2,70) | 1 | 79 % |
+| beteiligung | 3,9 % | 0,90 (0,00 bis 3,40) | 1 | 54 % |
+| erkenntnisweg | 3,8 % | 0,00 (0,00 bis 0,00) | 1 | 61 % |
+| ansatz | 3,6 % | −0,60 (−2,10 bis 0,00) | 1 | 77 % |
+| erfahrungslernen | 3,6 % | 0,60 (0,00 bis 2,30) | 1 | 73 % |
+| diskurs | 3,3 % | 0,00 (0,00 bis 0,00) | 1 | 66 % |
+| anleitung | 3,2 % | 0,50 (0,00 bis 1,80) | 1 | 100 % |
+| aktivierung | 3,2 % | 0,00 (0,00 bis 0,00) | 1 | 42 % |
+| arbeitsteilung | 3,1 % | −0,80 (−1,70 bis 0,00) | 1 | 63 % |
+| ergebnistraeger | 3,0 % | 0,00 (0,00 bis 0,00) | 1 | 59 % |
+| lernort | 3,0 % | 2,40 (0,00 bis 6,00) | 1 | 46 % |
+| regelung | 2,7 % | 1,40 (0,00 bis 3,70) | 1 | 64 % |
+| fach | 2,5 % | 0,00 (0,00 bis 0,00) | 1 | 91 % |
+| oeffentlichkeit | 2,4 % | 0,00 (0,00 bis 0,00) | 1 | 34 % |
+| sozialformwechsel | 2,4 % | −1,20 (−3,60 bis 0,00) | 1 | 48 % |
+| rueckmeldung | 2,4 % | −2,90 (−9,70 bis 0,00) | 1 | 20 % |
+| granularitaet | 2,3 % | 2,70 (0,00 bis 6,90) | 1 | 49 % |
+| uebung | 2,2 % | −1,20 (−3,60 bis 0,00) | 1 | 51 % |
+| informationsfluss | 2,1 % | 0,00 (0,00 bis 0,00) | 1 | 28 % |
+| perspektiven | 2,0 % | 0,80 (0,00 bis 3,60) | 1 | 48 % |
+| unterstuetzung | 1,9 % | 0,00 (0,00 bis 0,00) | 1 | 22 % |
+| rueckmeldeform | 1,9 % | −6,50 (−13,20 bis 0,00) | 1 | 16 % |
+| loesungsweg | 1,8 % | 0,00 (0,00 bis 0,00) | 1 | 18 % |
+| gruppenbildung | 1,7 % | 0,00 (0,00 bis 0,00) | 1 | 34 % |
+| transfer | 1,6 % | 0,00 (0,00 bis 0,00) | 1 | 39 % |
+| reflexion | 1,4 % | 0,00 (0,00 bis 0,00) | 1 | 26 % |
+| vorwissen | 1,4 % | 2,30 (0,00 bis 8,10) | 1 | 25 % |
+| zusammenfuehrung | 1,3 % | −1,20 (−4,80 bis 0,00) | 1 | 31 % |
+| differenzierung | 1,3 % | −1,30 (−4,30 bis 0,00) | 1 | 40 % |
+| differenzierungsart | 1,3 % | 1,30 (0,00 bis 4,40) | 1 | 26 % |
+| problemfunktion | 1,3 % | −1,70 (−5,30 bis 0,00) | 1 | 22 % |
+| interaktion | 1,0 % | 0,00 (0,00 bis 0,00) | 1 | 82 % |
+| vorliebe | 0,9 % | −2,50 (−9,10 bis 0,00) | 1 | 15 % |
+| affektives-ziel | 0,8 % | 2,90 (0,00 bis 9,10) | 1 | 31 % |
+| sicherung | 0,8 % | −1,80 (−5,90 bis 0,00) | 1 | 19 % |
+| beurteilung | 0,7 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
+| nachbereitung | 0,5 % | 0,00 (0,00 bis 0,00) | 1 | 6 % |
+| heterogenitaet | 0,5 % | 0,00 (0,00 bis 0,00) | 1 | 4 % |
+| sicherheit | 0,5 % | 0,00 (0,00 bis 0,00) | 1 | 5 % |
+| begleitziel | 0,4 % | 0,00 (0,00 bis 0,00) | 1 | 19 % |
+| zuweisung | 0,3 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
+| wer-mit-wem | 0,2 % | 0,00 (0,00 bis 0,00) | 1 | 65 % |
+| konzentration | 0,2 % | 0,00 (0,00 bis 0,00) | 1 | 8 % |
+| fehlvorstellungen | 0,1 % | – (– bis –) | 1 | 3 % |
+| selbststaendigkeit | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| unterschied | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| vorgaben | 0,1 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
+| gruppengroesse | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 46 % |
+| foerderbedarf | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| zielstruktur | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
+| personal | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 1 % |
+| gruppensituation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 3 % |
+| motivation | 0,0 % | 0,00 (0,00 bis 0,00) | 1 | 0 % |
+| aufwand | 0,0 % | – (– bis –) | 1 | 0 % |
+| lernstandskenntnis | 0,0 % | – (– bis –) | 1 | 0 % |
+
+99 Merkmale ändern die Wahl, 8 gelesene nie.
 
 ## Grenzen
 
@@ -1181,8 +1209,6 @@ Lauf: Seed 20261229, 100 Reihenfolgen, 50 Ziehungen, Glättung [5.0, 20.0, 100.0
   betroffen. Methoden und Großformen sind mit Falten-Tabellen sauber getrennt.
 - **Test je Fall, Bereich je Anbieter.** McNemar zählt Fälle, als wären sie unabhängig; Fälle desselben Anbieters sind es nicht ganz. Die Bereiche
   ziehen deshalb nach Anbieter. Wo beide nicht übereinstimmen, zählt der Bereich.
-- **Ansatz in der App ohne Elementteil.** Die Messung der Ansatzwahl nutzt die Werte-Tabelle; der Elementteil (`arten.ansatz` in
-  `data/elementgewichte.json`), den die App dazurechnet, fehlt in diesem Weg.
 - **Seltene Merkmale.** Merkmale, die in weniger als 5 % der Fälle belegt sind, haben weite Bereiche; je Satz steht ihre Untergrenze in einer
   eigenen Tabelle. „Keine belegte Wirkung“ heißt dort: mit diesen Daten nicht nachweisbar, nicht: wirkungslos.
 - **Abgenutzte Prüffälle.** An D2 wurden schon viele Varianten verglichen. Testfälle (710) sind in keinem Satz und wurden nicht gelesen.
