@@ -1,388 +1,404 @@
 {
  "version": 1,
- "hinweis": "Erzeugt von scripts/methodenwahl/elementwahl_methoden.py (arten.methode) und scripts/kettenmodell/trainiere_elementteil.py (arten.ansatz, arten.kette); nicht von Hand ändern. Je Merkmal am Element: [Passung, Widerspruch]. Messung: evaluation/elementwahl/ERGEBNIS.md, evaluation/ansatzwahl-alle/LIESMICH.md, evaluation/kettenwahl-alle.",
+ "hinweis": "Erzeugt von scripts/methodenwahl/alle_koepfe.py --befehl=schreiben (arten.methode) und scripts/kettenmodell/trainiere_elementteil.py (arten.ansatz, arten.kette); nicht von Hand ändern. Je Merkmal am Element: [Passung, Widerspruch]. Messung: evaluation/elementwahl/ERGEBNIS.md, evaluation/ansatzwahl-alle/LIESMICH.md, evaluation/kettenwahl-alle.",
  "faelle": 3123,
  "arten": {
   "methode": {
    "zielart": [
-    -0.004,
-    -0.143
+    -0.009,
+    -0.136
    ],
    "lernzielniveau": [
-    -0.309,
-    -0.132
+    -0.262,
+    -0.09
    ],
    "kompetenzbereich": [
-    -0.014,
-    0.201
+    -0.057,
+    0.183
    ],
    "wissensart": [
-    -0.171,
-    -0.202
+    -0.143,
+    -0.164
    ],
    "lernprozess": [
-    -0.007,
-    -0.126
+    -0.057,
+    -0.106
    ],
    "anforderungsbereich": [
-    0.109,
-    0.147
+    0.113,
+    0.141
    ],
    "begleitziel": [
-    0.213,
-    -0.048
+    0.244,
+    -0.058
    ],
    "stoffumfang": [
-    -0.341,
-    -0.622
+    -0.31,
+    -0.576
    ],
    "komplexitaet": [
-    0.137,
-    -0.087
+    0.082,
+    -0.079
    ],
    "sprachanforderung": [
-    0.022,
-    -0.153
+    0.027,
+    -0.105
    ],
    "zerlegbarkeit": [
-    0.181,
-    -0.292
-   ],
-   "strittigkeit": [
-    0.084,
-    0.162
-   ],
-   "entdeckbarkeit": [
-    0.258,
-    -0.161
-   ],
-   "stundenfunktion": [
-    0.017,
-    -0.073
-   ],
-   "ausgangspunkt": [
-    -0.059,
-    0.025
-   ],
-   "anlass": [
-    0.215,
-    0.146
-   ],
-   "aufhaenger": [
-    0.157,
-    -0.329
-   ],
-   "problemfunktion": [
-    0.237,
-    -0.107
-   ],
-   "erkenntnisweg": [
-    -0.08,
-    0.037
-   ],
-   "reihenfolge": [
-    0.069,
-    -0.214
-   ],
-   "untersuchung": [
-    -0.201,
+    0.073,
     -0.345
    ],
+   "strittigkeit": [
+    -0.048,
+    0.109
+   ],
+   "entdeckbarkeit": [
+    0.249,
+    -0.198
+   ],
+   "stundenfunktion": [
+    0.036,
+    -0.076
+   ],
+   "ausgangspunkt": [
+    -0.027,
+    0.057
+   ],
+   "anlass": [
+    0.159,
+    0.072
+   ],
+   "aufhaenger": [
+    0.179,
+    -0.26
+   ],
+   "problemfunktion": [
+    0.193,
+    -0.095
+   ],
+   "erkenntnisweg": [
+    -0.111,
+    0.049
+   ],
+   "reihenfolge": [
+    0.116,
+    -0.187
+   ],
+   "untersuchung": [
+    -0.229,
+    -0.32
+   ],
    "input": [
-    -0.179,
-    -0.251
+    -0.145,
+    -0.174
    ],
    "wissensquelle": [
-    0.349,
-    0.369
+    0.305,
+    0.321
    ],
    "fehlvorstellungen": [
-    0.184,
-    -0.186
+    0.152,
+    -0.126
    ],
    "aktivierung": [
-    0.294,
-    0.05
+    0.281,
+    0.101
    ],
    "vorlauf": [
-    1.063,
-    -0.836
+    1.137,
+    -0.861
    ],
    "erfahrungslernen": [
-    0.191,
-    0.309
+    0.107,
+    0.232
    ],
    "reflexion": [
-    0.125,
-    0.159
+    0.203,
+    0.192
    ],
    "transfer": [
-    0.252,
-    0.25
+    0.199,
+    0.139
    ],
    "uebung": [
-    -0.081,
-    -0.141
+    -0.094,
+    -0.086
    ],
    "ansatz": [
-    0.02,
-    -0.068
+    -0.001,
+    -0.095
    ],
    "hauptarbeitsform": [
-    0.062,
-    -0.047
+    0.039,
+    -0.026
    ],
    "handlung": [
-    0.339,
-    0.18
+    0.286,
+    0.131
    ],
    "facharbeitsweise": [
-    0.343,
-    -0.223
+    0.117,
+    -0.219
    ],
    "aktivitaet": [
-    0.031,
-    -0.101
+    -0.001,
+    -0.113
    ],
    "kreativitaet": [
-    0.08,
-    0.16
+    0.007,
+    0.089
    ],
    "arbeitsgegenstand": [
-    -0.001,
-    -0.151
+    0.113,
+    -0.055
    ],
    "ausdruck": [
-    0.335,
-    0.068
+    0.327,
+    0.119
    ],
    "repraesentation": [
-    0.864,
-    0.14
+    0.698,
+    0.114
    ],
    "diskurs": [
-    -0.091,
-    0.094
+    -0.006,
+    0.139
    ],
    "perspektiven": [
-    -0.09,
-    -0.159
+    -0.008,
+    -0.1
    ],
    "weltbezug": [
-    -0.068,
-    -0.082
+    -0.079,
+    -0.149
    ],
    "praxis": [
     -0.105,
-    -0.532
+    -0.51
    ],
    "anwendungsfeld": [
-    -0.259,
-    -0.017
+    -0.23,
+    -0.011
    ],
    "spielform": [
-    0.705,
-    -0.064
+    0.582,
+    -0.055
    ],
    "verfahren": [
-    0.64,
-    0.081
+    0.39,
+    -0.016
    ],
    "anleitung": [
-    -0.138,
-    -0.109
+    -0.109,
+    -0.06
    ],
    "entscheidungsrecht": [
-    0.232,
-    0.021
+    0.143,
+    0.0
    ],
    "loesungsweg": [
-    0.252,
-    -0.119
+    0.112,
+    -0.146
    ],
    "problemstruktur": [
-    0.125,
-    0.042
+    0.157,
+    0.066
    ],
    "rolle": [
-    0.04,
-    0.106
+    0.041,
+    0.053
    ],
    "regelung": [
-    0.087,
-    -0.028
+    0.038,
+    -0.045
    ],
    "lernwegorganisation": [
-    0.306,
-    0.404
+    0.177,
+    0.302
    ],
    "phasenfolge": [
-    0.239,
-    -0.057
+    0.269,
+    0.071
    ],
    "sozialform": [
-    0.337,
-    0.131
+    0.296,
+    0.088
    ],
    "wer-mit-wem": [
-    -0.354,
-    -0.425
+    -0.214,
+    -0.225
    ],
    "sozialformwechsel": [
-    0.104,
-    0.081
+    0.133,
+    0.033
    ],
    "zusammenarbeit": [
-    -0.192,
-    0.158
+    -0.255,
+    0.042
    ],
    "abhaengigkeit": [
-    0.221,
-    0.074
+    0.215,
+    0.07
    ],
    "lernendenrolle": [
-    0.113,
-    -0.181
-   ],
-   "arbeitsteilung": [
-    0.356,
-    0.218
-   ],
-   "informationsverteilung": [
-    0.195,
-    0.196
-   ],
-   "informationsfluss": [
-    0.468,
-    0.125
-   ],
-   "beteiligung": [
-    -0.388,
-    -0.486
-   ],
-   "gruppenbildung": [
-    0.055,
+    0.06,
     -0.162
    ],
+   "arbeitsteilung": [
+    0.209,
+    0.178
+   ],
+   "informationsverteilung": [
+    0.114,
+    0.139
+   ],
+   "informationsfluss": [
+    0.435,
+    0.034
+   ],
+   "beteiligung": [
+    -0.251,
+    -0.394
+   ],
+   "gruppenbildung": [
+    0.056,
+    -0.158
+   ],
    "zusammenfuehrung": [
-    0.107,
-    -0.051
+    0.078,
+    -0.088
    ],
    "ergebnistraeger": [
     -0.276,
-    -0.255
+    -0.212
    ],
    "bewegungsmuster": [
-    1.007,
-    0.094
+    0.863,
+    0.043
    ],
    "stundenprodukt": [
-    0.032,
+    0.053,
     0.038
    ],
    "produktart": [
-    0.151,
-    -0.098
+    0.159,
+    -0.06
    ],
    "darstellungsform": [
-    0.733,
-    -0.107
+    0.765,
+    -0.099
    ],
    "sicherung": [
-    -0.022,
-    -0.021
+    -0.027,
+    -0.023
    ],
    "oeffentlichkeit": [
-    0.16,
-    -0.058
+    0.154,
+    -0.036
    ],
    "rueckmeldung": [
-    0.524,
-    -0.261
+    0.588,
+    -0.165
    ],
    "rueckmeldeform": [
-    0.697,
-    -0.198
+    0.565,
+    -0.243
    ],
    "beurteilung": [
-    0.758,
-    -0.188
+    0.75,
+    -0.125
    ],
    "nachbereitung": [
-    -0.359,
-    0.403
+    -0.311,
+    0.302
+   ],
+   "unterschied": [
+    0.368,
+    0.059
+   ],
+   "zielstruktur": [
+    -0.296,
+    0.186
    ],
    "differenzierungsart": [
-    0.364,
-    -0.069
+    0.173,
+    -0.031
+   ],
+   "zuweisung": [
+    0.135,
+    0.219
+   ],
+   "lernstandskenntnis": [
+    0.541,
+    -0.138
    ],
    "unterstuetzung": [
-    -0.061,
-    -0.188
+    0.061,
+    -0.084
    ],
    "heterogenitaet": [
-    0.57,
-    -0.08
+    0.477,
+    -0.092
    ],
    "vorwissen": [
-    -0.023,
-    -0.083
+    -0.065,
+    -0.098
    ],
    "selbststaendigkeit": [
-    -0.126,
-    -0.128
+    -0.101,
+    -0.141
    ],
    "konzentration": [
-    0.401,
-    -0.054
+    0.348,
+    -0.056
    ],
    "motivation": [
-    -0.162,
-    -0.039
+    -0.188,
+    -0.055
    ],
    "gruppensituation": [
-    -0.081,
-    0.031
+    -0.084,
+    0.027
    ],
    "granularitaet": [
-    0.004,
-    0.132
+    -0.007,
+    0.089
    ],
    "material": [
-    0.225,
-    -0.349
+    0.319,
+    -0.263
    ],
    "lernort": [
-    -0.163,
-    -0.166
+    -0.139,
+    -0.194
    ],
    "bildungsstufe": [
-    0.037,
-    -0.512
+    0.073,
+    -0.43
    ],
    "fachbereich": [
-    -0.199,
-    -0.3
+    -0.137,
+    -0.21
    ],
    "personal": [
-    -0.024,
-    0.048
+    -0.022,
+    0.043
    ],
    "sicherheit": [
-    0.275,
-    0.404
+    0.379,
+    0.448
    ],
    "aufwand": [
-    -0.04,
-    0.046
+    -0.021,
+    0.024
    ],
    "vorgaben": [
-    0.348,
-    0.1
+    0.344,
+    0.132
    ],
    "vorliebe": [
-    0.818,
-    0.19
+    0.537,
+    0.199
    ]
   },
   "ansatz": {

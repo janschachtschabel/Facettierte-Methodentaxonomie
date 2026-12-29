@@ -2468,6 +2468,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return stundenwerte(angaben, verteilung);
   }
 
+  /**
+   * Weitere Merkmale der Stunde für die Methodentabelle: die der Elemente und dazu das gelesene Fach. Das Fach ist kein Merkmal der
+   * Elemente; die Tabelle gewichtet es so, wie der Stundenleser es liefert (OEH-Name, scripts/methodenwahl/alle_koepfe.py).
+   */
+  function tabellenStunde(a: MatchRequest, es: Stundenwerte): Stundenwerte {
+    const fach = a.merkmalsverteilung?.fach;
+    return fach && !es.fach ? { ...es, fach } : es;
+  }
+
   /** Part of a method's value from the features of the method (data/elementgewichte.json); 0 without the data. */
   const elementTeil = (b: Baustein, es: Stundenwerte) => (data.elementwahl ? elementteil(data.elementwahl.gewichte, data.elementwahl.profile[b.kennung], es) : 0);
 
@@ -2480,7 +2489,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const text = nachTabelle.map((g) =>
       g.feld === 'kette'
         ? `Ablauf „${chains.get(g.wert)?.label ?? g.wert}“`
-        : data.elementwahl?.merkmale[g.feld] && !FELD_BEZEICHNUNG[g.feld]
+        : g.feld === 'fach'
+          ? `Fach „${g.wert}“`
+          : data.elementwahl?.merkmale[g.feld] && !FELD_BEZEICHNUNG[g.feld]
           ? `${data.elementwahl.merkmale[g.feld].name} „${data.elementwahl.merkmale[g.feld].werte[g.wert] ?? g.wert}“`
           : `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${g.feld === 'handlung' ? handlungName(g.wert) : label(g.feld, g.wert)}“`
     );
@@ -2501,7 +2512,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    */
   function grossformenFuer(a: MatchRequest, kette: Funktionskette, imPlan: ReadonlySet<string>): GrossformVorschlag[] {
     const es = elementStunde(a);
-    const stunde = data.methodenwerte ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, es) : null;
+    const stunde = data.methodenwerte ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, es)) : null;
     if (!stunde) return [];
     // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
     const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
@@ -2989,7 +3000,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // den Schritt typische Methoden sowie alle, die nicht in die Zeit des Schritts passen (sie drücken sonst die
         // folgenden Schritte zusammen), eine fremde Handlung verlangen oder ohne Anlass spezialisiert sind.
         werteElemente = elementStunde(a);
-        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, werteElemente) : null;
+        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, werteElemente)) : null;
         if (werteStunde) {
           werteFest = new Set(
             reihenfolge

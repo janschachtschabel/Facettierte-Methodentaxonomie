@@ -43,10 +43,23 @@ Ergebnis: nirgends schlechter, mit Haiku gesichert besser, eingebaut.
 
 ## Andere Elemente
 
-- **Methoden und Großformen** (`data/methodenwerte.json`, `data/elementgewichte.json` seit PR 175): Die Tabelle gewichtet 80 der 85 gelesenen
-  Merkmale, dazu 14 Merkmale aus den Elementangaben. Es fehlen fach (dafür fachbereich) und die vier Köpfe der Binnendifferenzierung
-  lernstandskenntnis, unterschied, zielstruktur und zuweisung, die in den Lernfällen fast nie belegt sind (unter 1 %). Die Kette geht als
-  eigenes Merkmal ein.
+- **Methoden und Großformen** (`data/methodenwerte.json`, `arten.methode` in `data/elementgewichte.json`, seit 29.12. nachmittags): Die Tabelle
+  gewichtet alle 85 gelesenen Köpfe, also jetzt auch fach und die vier Köpfe der Binnendifferenzierung (lernstandskenntnis, unterschied,
+  zielstruktur, zuweisung aus der Sonnet-Lesung GD-E), dazu die Kette; der Elementteil nutzt 99 Merkmale der Methoden. Das Fach ist kein
+  Merkmal der Elemente und geht nur in die Tabelle (OEH-Name, wie der Stundenleser es liefert; `tabellenStunde` in `zuordnung.ts`).
+  Gelernt lückenfest: jeder Fall zusätzlich nur mit den bisherigen Feldern (`scripts/methodenwahl/alle_koepfe.py`). Gemessen an denselben
+  1.674 WLO-Beiträgen, fünf Falten nach Anbieter, gepaart, Bereich über Anbieter (`methoden-alle-koepfe-kopie.json`):
+
+  | Prüfung | heute | alle Köpfe | Unterschied |
+  |---|---:|---:|---:|
+  | Einzelmethoden unter den ersten 5, alle Köpfe gelesen | 58,6 | 57,8 | −0,8 (−2,5 bis +0,3) |
+  | Großformen unter den ersten 3, alle Köpfe gelesen | 78,6 | 80,3 | +1,7 (−0,6 bis +3,7) |
+  | Einzelmethoden, nur die bisherigen Felder gelesen | 34,8 | 52,3 | +17,4 (+14,4 bis +20,8) |
+  | Großformen, nur die bisherigen Felder gelesen | 70,7 | 73,6 | +2,9 (−0,8 bis +5,7) |
+
+  Ohne das lückenfeste Lernen (`methoden-alle-koepfe.json`) war die Tabelle mit allen Köpfen gleich gut (+0,1, −0,6 bis +0,7), mit nur den
+  bisherigen Feldern aber schlechter (−1,1, −1,8 bis −0,0). Die Abweichung kam vom Fach: 1.437 der 1.577 Fälle nennen es, und die Tabelle
+  stützte sich darauf. Lückenfest gelernt ist die Tabelle nirgends gesichert schlechter und eingebaut.
 - **Binnendifferenzierung** (Teilgruppen und Hilfen, `lerngruppe.ts`, `teilgruppen.ts`): nutzt seit 29.12. die sechs gelesenen Köpfe
   (differenzierungsart, heterogenitaet, unterschied, zielstruktur, zuweisung, lernstandskenntnis). Bei Art, Unterschieden und Lernstand gilt der
   Leser, bei Ziel und Zuteilung geht der Text vor. Gemessen an D2 und 200 geschriebenen Texten: Art der Differenzierung bestätigt 90 % statt 33 %

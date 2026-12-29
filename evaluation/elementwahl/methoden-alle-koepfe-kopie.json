@@ -1,0 +1,86 @@
+{
+ "faelle": 1674,
+ "kopie": true,
+ "weitere_merkmale": {
+  "heute": 84,
+  "alle Köpfe": 89
+ },
+ "mit_fach": 1524,
+ "mit_bd": 201,
+ "varianten": {
+  "heute": {
+   "einzelmethode unter 5": [
+    58.6,
+    52.3,
+    67.8
+   ],
+   "grossmethode unter 3": [
+    78.6,
+    72.3,
+    84.1
+   ]
+  },
+  "alle Köpfe": {
+   "einzelmethode unter 5": [
+    57.8,
+    52.0,
+    66.0
+   ],
+   "grossmethode unter 3": [
+    80.3,
+    73.8,
+    85.7
+   ]
+  },
+  "heute, nur Kern": {
+   "einzelmethode unter 5": [
+    34.8,
+    28.5,
+    43.3
+   ],
+   "grossmethode unter 3": [
+    70.7,
+    65.3,
+    77.7
+   ]
+  },
+  "alle Köpfe, nur Kern": {
+   "einzelmethode unter 5": [
+    52.3,
+    45.6,
+    61.3
+   ],
+   "grossmethode unter 3": [
+    73.6,
+    68.1,
+    79.8
+   ]
+  }
+ },
+ "gegen_heute": {
+  "alle Köpfe": {
+   "einzelmethode unter 5": [
+    -0.8,
+    -2.5,
+    0.3
+   ],
+   "grossmethode unter 3": [
+    1.7,
+    -0.6,
+    3.7
+   ]
+  },
+  "alle Köpfe, nur Kern": {
+   "einzelmethode unter 5": [
+    17.4,
+    14.4,
+    20.8
+   ],
+   "grossmethode unter 3": [
+    2.9,
+    -0.8,
+    5.7
+   ]
+  }
+ }
+}

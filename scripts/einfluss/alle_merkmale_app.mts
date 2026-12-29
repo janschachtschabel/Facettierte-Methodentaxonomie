@@ -97,7 +97,8 @@ function wahl(f: Fall, m: Record<string, string[]>): Record<string, { erste: str
   }
   const angaben = Object.fromEntries(Object.entries(m).map(([k, ws]) => [k, ws[0]]));
   const es = stundenwerte(Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'kette' && istMerkmal(k))), {});
-  const stunde = stundeFuerWerte(angaben, m.kette?.[0] ?? '', es);
+  // Wie tabellenStunde in zuordnung.ts: das Fach geht nur in die Tabelle.
+  const stunde = stundeFuerWerte(angaben, m.kette?.[0] ?? '', m.fach ? { ...es, fach: verteilung({ fach: m.fach }).fach } : es);
   if (!stunde) return null;
   const T = falteVon.get(f.fall) ?? ausgeliefert;
   if (process.env.FALTEN && T === ausgeliefert) return null;
