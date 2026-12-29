@@ -129,6 +129,11 @@ export interface Elementwahl {
   merkmale: Record<string, { name: string; werte: Record<string, string> }>;
   /** Dasselbe für die didaktischen Ansätze (Kennung ohne „approach.“), wenn data/elementgewichte.json sie gewichtet. */
   ansatz?: { gewichte: Record<string, [number, number]>; profile: Record<string, Record<string, string[]>> };
+  /**
+   * Die Hilfen (Maßnahmen der Binnendifferenzierung) mit allen ihren Merkmalen. Ohne Daten, an denen sich Gewichte lernen ließen, zählt jedes
+   * Merkmal gleich: +1 für Passung, −1 für Widerspruch (Setzung, evaluation/merkmale-texte/HILFEN.md).
+   */
+  hilfe?: { gewichte: Record<string, [number, number]>; profile: Record<string, Record<string, string[]>> };
   /** Dasselbe für die Ketten (Kennung der Kette), wenn data/elementgewichte.json sie gewichtet. */
   kette?: { gewichte: Record<string, [number, number]>; profile: Record<string, Record<string, string[]>> };
 }
@@ -155,8 +160,27 @@ export function elementwahlAus(daten: ElementmerkmaleRoh, gewichte: Elementgewic
     ...teil('methode'),
     merkmale,
     ...(gewichte.arten.ansatz ? { ansatz: teil('ansatz') } : {}),
-    ...(gewichte.arten.kette ? { kette: teil('kette') } : {})
+    ...(gewichte.arten.kette ? { kette: teil('kette') } : {}),
+    hilfe: hilfen(daten)
   };
+}
+
+function hilfen(daten: ElementmerkmaleRoh): NonNullable<Elementwahl['hilfe']> {
+  const profile: Record<string, Record<string, string[]>> = {};
+  const gewichte: Record<string, [number, number]> = {};
+  for (const [id, angaben] of Object.entries(daten.elemente)) {
+    if (!id.startsWith('hilfe:')) continue;
+    const p = Object.fromEntries(Object.entries(angaben).filter(([, w]) => w.length));
+    for (const m of Object.keys(p)) gewichte[m] = [1, -1];
+    if (Object.keys(p).length) profile[id.slice('hilfe:'.length)] = p;
+  }
+  return { gewichte, profile };
+}
+
+/** Passung einer Hilfe (Kennung der Maßnahme) zu den Merkmalen der Stunde; 0 ohne Profil. */
+export function hilfePassung(e: Elementwahl | undefined, stunde: Stundenwerte): (id: string) => number {
+  const h = e?.hilfe;
+  return (id) => (h ? elementteil(h.gewichte, h.profile[id], stunde) : 0);
 }
 
 /** Name eines Merkmals am Element zu einem Namen an der Stunde (oder er selbst). */

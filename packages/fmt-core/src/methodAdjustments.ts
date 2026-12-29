@@ -77,6 +77,8 @@ export interface MethodAdjustmentConstraints {
   anfrage?: MatchRequest;
   /** Number of teachers; with two, both methods may bind a teacher. */
   lehrende?: number;
+  /** Fit of a help (matrix measure) to the features of the lesson (hilfePassung); orders helps of equal matrix score. */
+  hilfePassung?: (id: string) => number;
 }
 
 /** What the subgroup decision reads: the table "Tausch oder Hilfe", the fit rules and the vocabularies. */
@@ -174,6 +176,7 @@ export const matrixFuer = (g: MethodAdjustmentGroup, t: TeilgruppenRegelsatz, co
     maxTechnik: constraints.maxTechnik,
     ohneInternet: constraints.ohneInternet,
     ohneKI: constraints.ohneKI,
+    passung: constraints.hilfePassung,
     limit
   });
 
@@ -612,6 +615,7 @@ export function hilfenDerEntscheidung(
     maxTechnik: constraints.maxTechnik,
     ohneInternet: constraints.ohneInternet,
     ohneKI: constraints.ohneKI,
+    passung: constraints.hilfePassung,
     limit: 50
   });
   const foerderbedarf = [...werte].some((w) => STARKER_FOERDERBEDARF.has(w));
@@ -750,6 +754,7 @@ export function proposeAdditionalPhases(
         maxTechnik: constraints.maxTechnik,
         ohneInternet: constraints.ohneInternet,
         ohneKI: constraints.ohneKI,
+        passung: constraints.hilfePassung,
         limit: 10
       })
     }));
