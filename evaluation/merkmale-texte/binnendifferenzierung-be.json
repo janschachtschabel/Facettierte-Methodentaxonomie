@@ -59,27 +59,27 @@
   },
   "Regeln und Stundenleser": {
    "formen": {
-    "behauptet": 87,
+    "behauptet": 83,
     "bestaetigt": 75,
     "etiketten": 96,
     "gefunden": 75,
-    "bestaetigt_prozent": 86.2,
+    "bestaetigt_prozent": 90.4,
     "gefunden_prozent": 78.1
    },
    "spannweite": {
-    "behauptet": 136,
+    "behauptet": 134,
     "bestaetigt": 129,
     "etiketten": 143,
     "gefunden": 129,
-    "bestaetigt_prozent": 94.9,
+    "bestaetigt_prozent": 96.3,
     "gefunden_prozent": 90.2
    },
    "dimensionen": {
-    "behauptet": 176,
+    "behauptet": 174,
     "bestaetigt": 158,
     "etiketten": 178,
     "gefunden": 158,
-    "bestaetigt_prozent": 89.8,
+    "bestaetigt_prozent": 90.8,
     "gefunden_prozent": 88.8
    },
    "ziel": {
