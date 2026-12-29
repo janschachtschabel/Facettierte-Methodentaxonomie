@@ -1,0 +1,37 @@
+{
+ "lernfaelle": 2118,
+ "herausgenommen": 400,
+ "kreuzpruefung": [
+  {
+   "C": 0.003,
+   "unter_zwei": 68.41
+  },
+  {
+   "C": 0.01,
+   "unter_zwei": 79.86
+  },
+  {
+   "C": 0.03,
+   "unter_zwei": 85.32
+  },
+  {
+   "C": 0.1,
+   "unter_zwei": 87.84
+  },
+  {
+   "C": 0.3,
+   "unter_zwei": 88.41
+  },
+  {
+   "C": 1.0,
+   "unter_zwei": 88.08
+  },
+  {
+   "C": 3.0,
+   "unter_zwei": 87.39
+  }
+ ],
+ "gewaehlt": {
+  "C": 0.3
+ }
+}

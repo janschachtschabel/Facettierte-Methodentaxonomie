@@ -1,0 +1,25 @@
+{
+ "art": "kette",
+ "lernfaelle": 30136,
+ "merkmale": 82,
+ "falte_0_ohne_elementteil": 93.16,
+ "strafe": [
+  {
+   "strafe": 1.0,
+   "treffer": 92.58
+  },
+  {
+   "strafe": 10.0,
+   "treffer": 92.6
+  },
+  {
+   "strafe": 100.0,
+   "treffer": 92.47
+  },
+  {
+   "strafe": 1000.0,
+   "treffer": 92.76
+  }
+ ],
+ "gewaehlt": 1000.0
+}

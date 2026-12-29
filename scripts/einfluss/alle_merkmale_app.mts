@@ -4,7 +4,7 @@
  *
  *   npx tsx scripts/einfluss/alle_merkmale_app.mts <app.jsonl aus alle_faelle.py> <grossformen.json> <ausgabe.json>
  *
- * Kette: Wahl von werteKette. Ansatz: die ersten zwei von rangNachWerten. Einzelmethoden und Großformen: Rang nach Methodenwert plus
+ * Kette: Wahl von werteKette, Ansatz: die ersten zwei von rangNachWerten, beide mit ihrem Elementteil (arten.kette, arten.ansatz) wie in der App. Einzelmethoden und Großformen: Rang nach Methodenwert plus
  * Elementteil unter allen Methoden (ohne Suche und Phasen der Kettenschritte), die ersten fünf bzw. drei. Gemessen je Merkmal: wie oft die
  * erste Wahl wechselt und wie sich die Trefferquote ändert (gepaart, 95-%-Bereich über 2.000 Ziehungen der Fälle bzw. Anbieter).
  */
@@ -78,19 +78,27 @@ const istMerkmal = (k: string) => Object.hasOwn(ew.merkmale, merkmalAmElement(k)
 const verteilung = (m: Record<string, string[]>) =>
   Object.fromEntries(Object.entries(m).map(([k, ws]) => [k, Object.fromEntries(ws.map((w) => [w, 1 / ws.length]))]));
 
+/** Elementteil einer Kette oder eines Ansatzes wie in zuordnung.ts (elementStunde): nur die Merkmale, die es an den Elementen gibt. */
+function zusatz(art: { gewichte: Record<string, [number, number]>; profile: Record<string, any> }, id: string, m: Record<string, string[]>) {
+  const es = stundenwerte({}, Object.fromEntries(Object.entries(verteilung(m)).filter(([k]) => istMerkmal(k))));
+  return { wert: elementteil(art.gewichte, art.profile[id], es), gruende: [] };
+}
+
 /** Erste Wahlen und Treffer eines Falls; null, wenn die App ohne Wertung wählt. */
 function wahl(f: Fall, m: Record<string, string[]>): Record<string, { erste: string; treffer: number | null }> | null {
   if (f.art === 'kette') {
-    const w = werteKette(D.kettenwerte, {}, () => true, verteilung(m));
+    const w = werteKette(D.kettenwerte, {}, () => true, verteilung(m), ew.kette && ((id: string) => zusatz(ew.kette, id, m)));
     return w ? { kette: { erste: w.kette, treffer: Number(f.ok.includes(w.kette)) } } : null;
   }
   if (f.art === 'ansatz') {
-    const ids = rangNachWerten(D.ansatzwerte, merkmale({}, verteilung(m))).slice(0, 2).map((r: any) => D.ansatzwerte.ansaetze[r.i].id.replace(/^approach\./, ''));
+    const ids = rangNachWerten(D.ansatzwerte, merkmale({}, verteilung(m)), () => true,
+      ew.ansatz && ((i: number) => zusatz(ew.ansatz, D.ansatzwerte.ansaetze[i].id.replace(/^approach\./, ''), m))).slice(0, 2).map((r: any) => D.ansatzwerte.ansaetze[r.i].id.replace(/^approach\./, ''));
     return { ansatz: { erste: ids[0], treffer: Number(ids.some((x: string) => f.ok.includes(x))) } };
   }
   const angaben = Object.fromEntries(Object.entries(m).map(([k, ws]) => [k, ws[0]]));
   const es = stundenwerte(Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'kette' && istMerkmal(k))), {});
-  const stunde = stundeFuerWerte(angaben, m.kette?.[0] ?? '', es);
+  // Wie tabellenStunde in zuordnung.ts: das Fach geht nur in die Tabelle.
+  const stunde = stundeFuerWerte(angaben, m.kette?.[0] ?? '', m.fach ? { ...es, fach: verteilung({ fach: m.fach }).fach } : es);
   if (!stunde) return null;
   const T = falteVon.get(f.fall) ?? ausgeliefert;
   if (process.env.FALTEN && T === ausgeliefert) return null;
@@ -159,6 +167,9 @@ for (const f of faelle) {
     basis[ziel].faelle += 1;
     if (x.treffer !== null) { basis[ziel].treffer.push(x.treffer); basis[ziel].gruppen.push(g); }
   }
+  // FAELLE_AUS=<datei>: Treffer je Fall für gepaarte Vergleiche (enthält Kennungen, nicht ins Repo).
+  if (process.env.FAELLE_AUS) fs.appendFileSync(process.env.FAELLE_AUS, JSON.stringify({ fall: f.fall, gruppe: g, ...Object.fromEntries(Object.entries(b).map(([z, x]) => [z, x.treffer])) }) + '\n');
+  if (process.env.NUR_BASIS) continue;
   const weglassen: Array<[string, string[]]> = [
     ...Object.keys(f.m).map((feld) => [feld, [feld]] as [string, string[]]),
     ...Object.entries(GRUPPEN).map(([g, fs]) => [`Gruppe: ${g}`, fs] as [string, string[]]),

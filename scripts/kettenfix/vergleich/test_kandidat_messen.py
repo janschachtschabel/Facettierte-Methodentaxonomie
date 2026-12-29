@@ -25,5 +25,25 @@ class Vergleich(unittest.TestCase):
         self.assertEqual(e['L']['gegen heute'][0], 50.0)
 
 
+class OhneMerkmalsdateien(unittest.TestCase):
+    def test_ansatzfaelle_aus_der_lesung(self):
+        from kandidat_messen import ansatz_pruefaelle
+        A = {'f1': {'fall': 'f1', 'm': {'erster': ['x', 1], 'zweiter': ['y', 1]}}, 'f2': {'fall': 'f2', 'm': {'erster': ['z', 1]}}, 'f3': {'fall': 'f3', 'm': {}}}
+        self.assertEqual(ansatz_pruefaelle(['f1', 'f2', 'f3', 'f4'], A), [{'fall': 'f1', 'ok': {'x', 'y'}}, {'fall': 'f2', 'ok': {'z'}}])
+
+
+class MitElementteil(unittest.TestCase):
+    def test_elementteil_hebt_den_passenden_kandidaten(self):
+        el = {'zielart': [2.0, -2.0]}
+        profile = {'a': {'zielart': ['k']}, 'b': {'zielart': ['v']}}
+        faelle = [{'fall': 'f1', 'ok': {'b'}}, {'fall': 'f2', 'ok': {'b'}}]
+        zeilen = {'f1': {'x=1': 1.0, 'zielart=v': 1.0}, 'f2': {'x=1': 1.0, 'zielart=v': 1.0}}
+        ohne = vergleiche(HEUTE, HEUTE, faelle, {'L': zeilen.get}, 'kette')
+        mit = vergleiche(HEUTE, HEUTE, faelle, {'L': zeilen.get}, 'kette', elemente=(None, el), profile=profile)
+        self.assertEqual(ohne['L']['Kandidat'][0], 0.0)
+        self.assertEqual(mit['L']['Kandidat'][0], 100.0)
+        self.assertEqual(mit['L']['heute'][0], 0.0)
+
+
 if __name__ == '__main__':
     unittest.main()

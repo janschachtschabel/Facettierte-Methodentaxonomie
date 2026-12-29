@@ -1,6 +1,6 @@
 """Baut die Fälle für alle_merkmale.py und alle_merkmale_app.mts (Ausgabe nicht ins Repo: enthält Etiketten je Fall).
 
-  python scripts/einfluss/alle_faelle.py wlo <ausgabe-ordner> <eingang mit wlo-stellen.jsonl> <ordner der Lesungen> <grossformen.json>
+  python scripts/einfluss/alle_faelle.py wlo <ausgabe-ordner> <eingang mit wlo-stellen.jsonl> <ordner der Lesungen> <grossformen.json> <fach.jsonl>
   python scripts/einfluss/alle_faelle.py paket <paket mit daten.jsonl> <ausgabe.jsonl>
 
 wlo: Stunden mit Sonnet-Lesung wie in PR 175 (Kette und Ansatz: Prüffälle der Parameterlisten mit allen gelesenen Merkmalen; Methoden: WLO-Beiträge
@@ -42,7 +42,7 @@ def paketfaelle(paket):
     return aus
 
 
-def wlo(ausgabe, eingang, ordner, grossformen):
+def wlo(ausgabe, eingang, ordner, grossformen, fachdatei):
     sys.path[:0] = [os.path.join(WURZEL, 'scripts', 'kettenfix', 'vergleich'), os.path.join(WURZEL, 'scripts', 'methodenwahl')]
     from ansatz_messen import ansatzfaelle
     from elementwahl_methoden import faelle_laden
@@ -57,7 +57,15 @@ def wlo(ausgabe, eingang, ordner, grossformen):
     k = ergaenze(alt, zusammen(sonnet), neu)
     a = ansatzfaelle(k, lies(os.path.join(WURZEL, 'evaluation', 'ansaetze', 'lesungen'), 'A.jsonl'))
     gross = set(json.load(open(grossformen, encoding='utf8')))
-    M = faelle_laden(eingang, ordner, sonnet)
+    # Methoden wie die ausgelieferte Tabelle (scripts/methodenwahl/alle_koepfe.py): dieselben Fälle, dazu die Lesung der Binnendifferenzierung
+    # (GD-E) und das Fach aus den WLO-Metadaten.
+    from alle_koepfe import fach_je_fall
+    faelle = {f['fall'] for f in faelle_laden(eingang, ordner, sonnet)}
+    fach = fach_je_fall(fachdatei)
+    M = [f for f in faelle_laden(eingang, ordner, sonnet + ',' + os.path.join(R, 'lesungen', 'GD-E.jsonl')) if f['fall'] in faelle]
+    for f in M:
+        if f['fall'] in fach:
+            f['m2']['fach'] = fach[f['fall']]
     os.makedirs(ausgabe, exist_ok=True)
     schreibe(os.path.join(ausgabe, 'kette.jsonl'), [{'fall': d['fall'], 'm': d['m'], 'ziel': [d['kette']]} for d in k])
     schreibe(os.path.join(ausgabe, 'ansatz.jsonl'), [{'fall': d['fall'], 'm': d['m'], 'ziel': [d['kette']]} for d in a])

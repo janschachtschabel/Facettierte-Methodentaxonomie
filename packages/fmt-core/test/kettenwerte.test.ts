@@ -30,6 +30,14 @@ describe('Wertebasierte Kettenwahl', () => {
     expect(r!.gruende[0]).toMatchObject({ wert: 'diagnose', beitrag: 2 });
   });
 
+  it('rechnet einen Zusatz je Kette mit (Elementteil aus den Merkmalen der Ketten) und nennt ihn als Grund', () => {
+    const angaben = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
+    const zusatz = (k: string) => (k === 'a' ? { wert: 4, gruende: [{ feld: 'material', wert: 'text', beitrag: 4 }] } : { wert: 0, gruende: [] });
+    const r = werteKette(klein, angaben, () => true, {}, zusatz);
+    expect(r?.kette).toBe('a');
+    expect(r!.gruende[0]).toMatchObject({ feld: 'material', beitrag: 4 });
+  });
+
   it('Zielart und Lernhandlung zählen mit, aber nicht zur Schwelle von drei Stundenmerkmalen', () => {
     expect(werteKette(klein, { hauptarbeitsform: 'trainieren', sozialform: 'einzeln', zielart: 'kondition', handlung: 'act.perform_movement' })).toBeNull();
     expect(werteKette(klein, { hauptarbeitsform: 'trainieren', sozialform: 'einzeln', vorlauf: 'keiner', zielart: 'kondition' })?.kette).toBe('k');

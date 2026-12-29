@@ -1,3 +1,4 @@
+import { hilfePassung, stundenwerte } from './elementgewichte.js';
 import { nurMethoden } from './eintragsart.js';
 import { wunschAusText } from './wuensche.js';
 import { alltagsGruppen, bedarfeZumWunsch, bedarfeZurAuswahl, istVerneint, leseDifferenzierung, mitZiffern, satzteilUm, BELEG_STUNDENLESER, type Bedarfsvorlage, type GeleseneMerkmale } from './lerngruppe.js';
@@ -1338,7 +1339,7 @@ export function anpassungsgruppen(
  * direct single-method adaptation (`baustein`), AND structured FMT arrangements from the Baukasten.
  */
 export function adaptScenario(
-  data: Pick<FmtData, 'bausteine' | 'ketten' | 'weiterleitungen' | 'teilgruppen' | 'regeln' | 'schemes'>,
+  data: Pick<FmtData, 'bausteine' | 'ketten' | 'weiterleitungen' | 'teilgruppen' | 'regeln' | 'schemes'> & Partial<Pick<FmtData, 'elementwahl'>>,
   input: AdaptScenarioInput
 ): AdaptScenarioResult {
   const t0 = Date.now();
@@ -1435,7 +1436,11 @@ export function adaptScenario(
     // Kinds of help the text asks for; what the reader read (merkmalsverteilung) fills what the text leaves open.
     wunsch: wunschAusText([input.scenarioText, input.lerngruppenText].filter(Boolean).join('\n'), input.anfrage?.merkmalsverteilung),
     ...(input.lehrende ? { lehrende: input.lehrende } : {}),
-    ...(input.anfrage ? { anfrage: input.anfrage } : {})
+    ...(input.anfrage ? { anfrage: input.anfrage } : {}),
+    // Merkmale der Hilfen (data/elementmerkmale.json) ordnen bei gleicher Matrixwertung nach den gelesenen Merkmalen der Stunde.
+    ...(data.elementwahl?.hilfe && input.anfrage?.merkmalsverteilung
+      ? { hilfePassung: hilfePassung(data.elementwahl, stundenwerte({}, input.anfrage.merkmalsverteilung)) }
+      : {})
   };
   const groupById = new Map(adjustmentGroups.map((g) => [g.id, g]));
   // Full list of measures per group for the helps (the ranked synthesis result keeps only twelve).

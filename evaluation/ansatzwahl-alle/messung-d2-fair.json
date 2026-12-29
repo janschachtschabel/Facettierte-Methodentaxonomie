@@ -1,0 +1,166 @@
+{
+ "stand": "2026-12-29",
+ "heute": "evaluation/ansatzwahl-alle/ansatzwerte-heute-ohne-d2.json (bb8cb53b), heutige Bauart ohne D2 gelernt",
+ "kandidat": "evaluation/ansatzwahl-alle/ansatzwerte-kandidat.json (alle 85 Köpfe, ohne Elementteil)",
+ "treffer": "einer der zwei ersten Vorschläge ist erste oder zweite Wahl der Ansatzlesung",
+ "faelle": 400,
+ "tabelle_gegen_tabelle": {
+  "aufgabe": "ansatz",
+  "faelle": 400,
+  "koepfe": 85,
+  "elementteil": {
+   "heute": false,
+   "Kandidat": false
+  },
+  "leser": {
+   "Haiku": {
+    "heute": [
+     85.5,
+     82.0,
+     89.0
+    ],
+    "Kandidat": [
+     88.0,
+     84.8,
+     91.2
+    ],
+    "gegen heute": [
+     2.5,
+     -0.3,
+     5.3
+    ]
+   },
+   "Haiku und GeistBERT": {
+    "heute": [
+     89.5,
+     86.5,
+     92.5
+    ],
+    "Kandidat": [
+     92.5,
+     89.9,
+     95.1
+    ],
+    "gegen heute": [
+     3.0,
+     0.8,
+     5.2
+    ]
+   },
+   "GeistBERT": {
+    "heute": [
+     90.0,
+     87.1,
+     92.9
+    ],
+    "Kandidat": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "gegen heute": [
+     1.2,
+     -1.0,
+     3.5
+    ]
+   },
+   "GeistBERT, nur neun Merkmale und Ansatz": {
+    "heute": [
+     88.5,
+     85.4,
+     91.6
+    ],
+    "Kandidat": [
+     87.2,
+     84.0,
+     90.5
+    ],
+    "gegen heute": [
+     -1.2,
+     -2.9,
+     0.4
+    ]
+   }
+  }
+ },
+ "heute_mit_elementteil_gegen_kandidat": {
+  "aufgabe": "ansatz",
+  "faelle": 400,
+  "koepfe": 85,
+  "elementteil": {
+   "heute": true,
+   "Kandidat": false
+  },
+  "leser": {
+   "Haiku": {
+    "heute": [
+     86.8,
+     83.4,
+     90.1
+    ],
+    "Kandidat": [
+     88.0,
+     84.8,
+     91.2
+    ],
+    "gegen heute": [
+     1.2,
+     -1.2,
+     3.7
+    ]
+   },
+   "Haiku und GeistBERT": {
+    "heute": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "Kandidat": [
+     92.5,
+     89.9,
+     95.1
+    ],
+    "gegen heute": [
+     1.2,
+     -0.8,
+     3.3
+    ]
+   },
+   "GeistBERT": {
+    "heute": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "Kandidat": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "gegen heute": [
+     0.2,
+     -2.0,
+     2.5
+    ]
+   },
+   "GeistBERT, nur neun Merkmale und Ansatz": {
+    "heute": [
+     87.0,
+     83.7,
+     90.3
+    ],
+    "Kandidat": [
+     87.2,
+     84.0,
+     90.5
+    ],
+    "gegen heute": [
+     0.2,
+     -1.6,
+     2.1
+    ]
+   }
+  },
+  "elementteil_heute": "evaluation/ansatzwahl-alle/elementgewichte-ansatz-heute-ohne-d2.json"
+ }
+}

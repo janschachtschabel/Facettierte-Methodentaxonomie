@@ -68,6 +68,8 @@ export interface MatrixRecommendation {
   ausgeschlossenDurch?: string[];
   /** Nur bei relevanz 'ausgeschlossen': die Relevanz nach Punkten allein. */
   relevanzOhneRegel?: MeasureRelevance;
+  /** Passung zu den Merkmalen der Stunde (hilfePassung), wenn übergeben; ordnet nur bei gleicher Matrixwertung. */
+  passung?: number;
 }
 
 export interface MatrixScoreResult {
@@ -231,6 +233,7 @@ export function isMeasureAllowedByConstraints(
 
 const compareRecommendations = (a: MatrixRecommendation, b: MatrixRecommendation): number =>
   b.normalizedScore - a.normalizedScore ||
+  (b.passung ?? 0) - (a.passung ?? 0) ||
   MEASURE_LEVEL_ORDER[a.meta.ebene] - MEASURE_LEVEL_ORDER[b.meta.ebene] ||
   MEASURE_EFFORT_ORDER[a.meta.aufwand] - MEASURE_EFFORT_ORDER[b.meta.aufwand] ||
   b.score - a.score ||
@@ -269,6 +272,8 @@ export interface ScoreMatrixInput {
   ohneInternet?: boolean;
   ohneKI?: boolean;
   maxAufwand?: MeasureEffort;
+  /** Passung je Maßnahme zu den Merkmalen der Stunde (hilfePassung); ordnet bei gleicher Matrixwertung. */
+  passung?: (id: string) => number;
 }
 
 /**
@@ -325,7 +330,8 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
         relevanz: 'ausgeschlossen' as const,
         meta: MEASURE_ENRICHMENT_BY_ID.get(m.id)!,
         ausgeschlossenDurch: durch,
-        relevanzOhneRegel: relevanz
+        relevanzOhneRegel: relevanz,
+        ...(input.passung ? { passung: input.passung(m.id) } : {})
       };
     }
     return {
@@ -338,7 +344,8 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
       score: raw,
       normalizedScore,
       relevanz,
-      meta: MEASURE_ENRICHMENT_BY_ID.get(m.id)!
+      meta: MEASURE_ENRICHMENT_BY_ID.get(m.id)!,
+      ...(input.passung ? { passung: input.passung(m.id) } : {})
     };
   });
   const ausgeschlossen = allScored.filter((x) => x.relevanz === 'ausgeschlossen');

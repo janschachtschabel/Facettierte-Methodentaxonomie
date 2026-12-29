@@ -143,6 +143,34 @@ class Bericht(unittest.TestCase):
         self.assertEqual(ba.p_text(0.0213), '0,021')
         self.assertEqual(ba.p_text(1), '1')
 
+    def test_seltene_merkmale_mit_untergrenze(self):
+        d = {'faelle': 100, 'zielwerte': 3, 'merkmale': ['a', 'b'], 'belegt': {'a': 1.0, 'b': 0.02}, 'seed': 7, 'reihenfolgen': 10, 'ziehungen': 5,
+             'ridge': [5, 20], 'pruefsumme': 'abc', 'software': {'python': '3.13', 'numpy': '2.5'}, 'shapley_fehler': {'a': 0.1, 'b': 0.1},
+             'anteil': {'gesamt': [10.0, 9.0, 11.0], 'shapley': {'a': 9.0, 'b': 1.0}, 'allein': {'a': [9.0, 8.0, 10.0], 'b': [0.5, -0.2, 1.0]},
+                        'zuletzt': {'a': [5.0, 4.0, 6.0], 'b': [0.1, -0.1, 0.3]}}}
+        md = '\n'.join(ba.satz_tabelle('X', d))
+        self.assertIn('| b | 2 % | 0,50 (−0,20 bis 1,00) | 0,10 (−0,10 bis 0,30) | nein |', md)
+        self.assertIn('Seed 7', md)
+        self.assertIn('Prüfsumme der Fälle abc', md)
+
+    def test_satz_tabelle_zeigt_alle_merkmale_ohne_mengen(self):
+        d = {'faelle': 10, 'zielwerte': 2, 'merkmale': [f'm{i}' for i in range(20)], 'belegt': {f'm{i}': 1.0 for i in range(20)},
+             'shapley_fehler': {f'm{i}': 0.1 for i in range(20)},
+             'anteil': {'gesamt': [10.0, 9.0, 11.0], 'menge|Kern 9': [5.0, 4.0, 6.0], 'zusatz zu|Kern 9': [5.0, 4.0, 6.0],
+                        'shapley': {f'm{i}': 0.5 for i in range(20)}, 'allein': {f'm{i}': [1.0, 0.5, 1.5] for i in range(20)},
+                        'zuletzt': {f'm{i}': [0.1, 0.0, 0.2] for i in range(20)}}}
+        md = '\n'.join(ba.satz_tabelle('X', d))
+        self.assertIn('| m19 |', md)
+        self.assertNotIn('Kern 9', md)
+        self.assertNotIn('Übrige', md)
+
+    def test_app_tabelle_zeigt_auch_merkmale_ohne_wechsel(self):
+        x = lambda w: {'belegt': 50, 'wechsel': w, 'treffer': [0.0, 0.0, 0.0], 'schlechter': 0, 'besser': 0, 'p': 1, 'p_holm': 1}
+        d = {'ziele': {'kette': {'faelle': 10, 'treffer': [90.0, 85.0, 95.0], 'merkmale': {f'm{i}': x(20 - i) for i in range(20)} | {'leer': x(0)}}}}
+        md = '\n'.join(ba.app_tabelle(d))
+        self.assertIn('| m19 |', md)
+        self.assertIn('| leer | 0,0 % |', md)
+
     def test_app_tabelle_trennt_gruppen_und_nennt_holm(self):
         x = lambda w, p: {'belegt': 100, 'wechsel': w, 'treffer': [-1.0, -2.0, 0.0], 'schlechter': 3, 'besser': 1, 'p': p, 'p_holm': p}
         d = {'ziele': {'kette': {'faelle': 10, 'treffer': [90.0, 85.0, 95.0], 'merkmale': {'Gruppe: Ziel (2)': x(20.0, 0.01), 'zielart': x(10.0, 0.5), 'spielform': x(0, 1)}}}}

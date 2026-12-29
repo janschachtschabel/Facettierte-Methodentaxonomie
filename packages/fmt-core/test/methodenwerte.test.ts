@@ -117,6 +117,20 @@ describe('Methodenwerte in der Planung', () => {
     expect(plan(ohne, anfrage).schritte!.flatMap((s) => s.begruendung?.dafuer ?? []).join()).not.toContain('ausgewerteten');
   });
 
+  it('das gelesene Fach ordnet die Methoden mit, wenn die Tabelle es gewichtet', () => {
+    // Fach ist kein Merkmal der Elemente; es geht nur in die Tabelle, so wie der Stundenleser es liefert (OEH-Name).
+    const t = data.methodenwerte!;
+    const stark = { ...t, gewichte: { ...t.gewichte, 'fach=Testfach': { 'reichweite=r4': 40 } } };
+    const d = { ...data, methodenwerte: stark };
+    const m = createMatcher(d, createValidator(d));
+    const a = { ...anfrage, text: text.replace('90', '45') };
+    const ohneFach = plan(m, a).grossformen!.map((g) => g.baustein);
+    const mitFach = plan(m, { ...a, merkmalsverteilung: { fach: { Testfach: 1 } } } as MatchRequest).grossformen!;
+    expect(mitFach.map((g) => g.baustein)).not.toEqual(ohneFach);
+    for (const g of mitFach) expect(data.bausteine.find((x) => x.kennung === g.baustein)!.reichweite).toBe('r4');
+    expect(mitFach[0].gruende).toContain('Fach „Testfach“');
+  });
+
   it('eine genannte Methode bleibt im Plan', () => {
     const a = { ...anfrage, text: `${text} Mit Fishbowl.` };
     expect(methoden(plan(mit, a))).toContain('fishbowl');

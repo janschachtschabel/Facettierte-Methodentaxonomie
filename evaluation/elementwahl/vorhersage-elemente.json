@@ -1,0 +1,3519 @@
+{
+ "tabellen": {
+  "kette": "data\\kettenwerte.json",
+  "kette_elemente": "data\\elementgewichte.json",
+  "ansatz": "evaluation\\ansatzwahl-alle\\ansatzwerte-kandidat.json",
+  "ansatz_elemente": "evaluation\\ansatzwahl-alle\\elementgewichte-ansatz-kandidat.json"
+ },
+ "kette": {
+  "zurueckgehalten": {
+   "faelle": 6863,
+   "leser": {
+    "Etiketten": {
+     "app": {
+      "unter_1": [
+       93.3,
+       92.69,
+       93.89
+      ],
+      "unter_3": [
+       99.74,
+       99.62,
+       99.85
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       93.41,
+       92.8,
+       94.0
+      ],
+      "unter_3": [
+       99.69,
+       99.56,
+       99.81
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       -0.12,
+       -0.41,
+       0.17
+      ],
+      "unter_3": [
+       0.04,
+       -0.06,
+       0.13
+      ]
+     }
+    },
+    "GeistBERT": {
+     "app": {
+      "unter_1": [
+       92.15,
+       91.51,
+       92.77
+      ],
+      "unter_3": [
+       99.23,
+       99.01,
+       99.43
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       92.04,
+       91.39,
+       92.7
+      ],
+      "unter_3": [
+       99.34,
+       99.14,
+       99.53
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       0.1,
+       -0.2,
+       0.41
+      ],
+      "unter_3": [
+       -0.12,
+       -0.22,
+       -0.03
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_1": {
+       "unterschied": [
+        -1.15,
+        -1.78,
+        -0.5
+       ],
+       "besser": 210,
+       "schlechter": 289,
+       "p": 0.0004681567091782767,
+       "p_holm": 0.00517028450849466
+      },
+      "unter_3": {
+       "unterschied": [
+        -0.51,
+        -0.73,
+        -0.31
+       ],
+       "besser": 9,
+       "schlechter": 44,
+       "p": 1.220851017613711e-06,
+       "p_holm": 1.7091914246591955e-05
+      }
+     }
+    }
+   },
+   "je_element_unter_1": {
+    "konzeptaufbau": {
+     "n": 1146,
+     "Etiketten": 96.2,
+     "GeistBERT": 94.8
+    },
+    "anwendung-sicherung-transfer": {
+     "n": 751,
+     "Etiketten": 91.9,
+     "GeistBERT": 91.2
+    },
+    "direkte-instruktion": {
+     "n": 535,
+     "Etiketten": 88.0,
+     "GeistBERT": 86.9
+    },
+    "vollstaendige-handlung": {
+     "n": 404,
+     "Etiketten": 96.8,
+     "GeistBERT": 96.8
+    },
+    "urteilsbildung": {
+     "n": 399,
+     "Etiketten": 97.7,
+     "GeistBERT": 94.7
+    },
+    "abgleich-einzelpruefung": {
+     "n": 351,
+     "Etiketten": 81.8,
+     "GeistBERT": 78.6
+    },
+    "produktion": {
+     "n": 334,
+     "Etiketten": 97.0,
+     "GeistBERT": 94.9
+    },
+    "kooperatives-lernen": {
+     "n": 314,
+     "Etiketten": 94.6,
+     "GeistBERT": 93.3
+    },
+    "experiment": {
+     "n": 292,
+     "Etiketten": 99.7,
+     "GeistBERT": 98.3
+    },
+    "fertigkeit-bewegung": {
+     "n": 259,
+     "Etiketten": 95.4,
+     "GeistBERT": 97.3
+    },
+    "angebot-unter-drei": {
+     "n": 240,
+     "Etiketten": 99.2,
+     "GeistBERT": 97.1
+    },
+    "sicherung-vor-anwendung": {
+     "n": 233,
+     "Etiketten": 87.6,
+     "GeistBERT": 88.8
+    },
+    "sprechen": {
+     "n": 219,
+     "Etiketten": 98.6,
+     "GeistBERT": 95.0
+    },
+    "text-medienanalyse": {
+     "n": 189,
+     "Etiketten": 100.0,
+     "GeistBERT": 97.9
+    },
+    "erfahrung": {
+     "n": 188,
+     "Etiketten": 86.2,
+     "GeistBERT": 87.8
+    },
+    "prozedur": {
+     "n": 153,
+     "Etiketten": 89.5,
+     "GeistBERT": 86.9
+    },
+    "quellenarbeit": {
+     "n": 151,
+     "Etiketten": 99.3,
+     "GeistBERT": 99.3
+    },
+    "rezeption": {
+     "n": 144,
+     "Etiketten": 93.1,
+     "GeistBERT": 91.0
+    },
+    "problemloesen": {
+     "n": 112,
+     "Etiketten": 83.9,
+     "GeistBERT": 87.5
+    },
+    "fuenf-e": {
+     "n": 102,
+     "Etiketten": 87.3,
+     "GeistBERT": 87.3
+    },
+    "simulation": {
+     "n": 80,
+     "Etiketten": 92.5,
+     "GeistBERT": 90.0
+    },
+    "spielbasiert": {
+     "n": 55,
+     "Etiketten": 83.6,
+     "GeistBERT": 83.6
+    },
+    "sel-regulation": {
+     "n": 39,
+     "Etiketten": 79.5,
+     "GeistBERT": 87.2
+    },
+    "aufgabenbasiert": {
+     "n": 34,
+     "Etiketten": 76.5,
+     "GeistBERT": 79.4
+    },
+    "design-zyklus": {
+     "n": 32,
+     "Etiketten": 93.8,
+     "GeistBERT": 93.8
+    },
+    "faktenwissen": {
+     "n": 25,
+     "Etiketten": 100.0,
+     "GeistBERT": 80.0
+    },
+    "projektlernen": {
+     "n": 15,
+     "Etiketten": 86.7,
+     "GeistBERT": 73.3
+    },
+    "diagnose-nachsteuerung": {
+     "n": 14,
+     "Etiketten": 64.3,
+     "GeistBERT": 71.4
+    },
+    "entscheiden": {
+     "n": 11,
+     "Etiketten": 81.8,
+     "GeistBERT": 54.5
+    },
+    "kondition-training": {
+     "n": 11,
+     "Etiketten": 90.9,
+     "GeistBERT": 100.0
+    },
+    "erkundung": {
+     "n": 8,
+     "Etiketten": 75.0,
+     "GeistBERT": 100.0
+    },
+    "pbl-siebensprung": {
+     "n": 7,
+     "Etiketten": 100.0,
+     "GeistBERT": 85.7
+    },
+    "recherche": {
+     "n": 6,
+     "Etiketten": 66.7,
+     "GeistBERT": 83.3
+    },
+    "pruefungsvorbereitung": {
+     "n": 4,
+     "Etiketten": 100.0,
+     "GeistBERT": 100.0
+    },
+    "diagnostizieren-foerdern": {
+     "n": 3,
+     "Etiketten": 66.7,
+     "GeistBERT": 66.7
+    },
+    "peer-review-feedback": {
+     "n": 3,
+     "Etiketten": 100.0,
+     "GeistBERT": 100.0
+    }
+   }
+  },
+  "d2": {
+   "faelle": 400,
+   "leser": {
+    "Etiketten": {
+     "app": {
+      "unter_1": [
+       93.75,
+       91.25,
+       96.0
+      ],
+      "unter_3": [
+       99.25,
+       98.25,
+       100.0
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       94.25,
+       92.0,
+       96.25
+      ],
+      "unter_3": [
+       99.0,
+       98.0,
+       99.75
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       -0.5,
+       -1.25,
+       0.0
+      ],
+      "unter_3": [
+       0.25,
+       0.0,
+       0.75
+      ]
+     }
+    },
+    "Haiku": {
+     "app": {
+      "unter_1": [
+       88.0,
+       84.75,
+       91.0
+      ],
+      "unter_3": [
+       98.0,
+       96.5,
+       99.25
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       87.75,
+       84.5,
+       90.75
+      ],
+      "unter_3": [
+       97.75,
+       96.25,
+       99.0
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       0.25,
+       -1.5,
+       1.75
+      ],
+      "unter_3": [
+       0.25,
+       0.0,
+       0.75
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_1": {
+       "unterschied": [
+        -5.75,
+        -8.75,
+        -2.75
+       ],
+       "besser": 9,
+       "schlechter": 32,
+       "p": 0.000430857042374555,
+       "p_holm": 0.00517028450849466
+      },
+      "unter_3": {
+       "unterschied": [
+        -1.25,
+        -2.75,
+        0.25
+       ],
+       "besser": 2,
+       "schlechter": 7,
+       "p": 0.1796875,
+       "p_holm": 1.0
+      }
+     }
+    },
+    "Haiku und GeistBERT": {
+     "app": {
+      "unter_1": [
+       92.0,
+       89.0,
+       94.5
+      ],
+      "unter_3": [
+       98.75,
+       97.5,
+       99.75
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       92.5,
+       89.75,
+       95.0
+      ],
+      "unter_3": [
+       98.5,
+       97.25,
+       99.5
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       -0.5,
+       -1.5,
+       0.5
+      ],
+      "unter_3": [
+       0.25,
+       0.0,
+       0.75
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_1": {
+       "unterschied": [
+        -1.75,
+        -4.25,
+        0.5
+       ],
+       "besser": 8,
+       "schlechter": 15,
+       "p": 0.21003961563110352,
+       "p_holm": 1.0
+      },
+      "unter_3": {
+       "unterschied": [
+        -0.5,
+        -1.75,
+        0.75
+       ],
+       "besser": 2,
+       "schlechter": 4,
+       "p": 0.6875,
+       "p_holm": 1.0
+      }
+     }
+    },
+    "GeistBERT": {
+     "app": {
+      "unter_1": [
+       90.5,
+       87.5,
+       93.25
+      ],
+      "unter_3": [
+       98.25,
+       96.75,
+       99.5
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       89.5,
+       86.5,
+       92.5
+      ],
+      "unter_3": [
+       98.5,
+       97.25,
+       99.5
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       1.0,
+       0.25,
+       2.0
+      ],
+      "unter_3": [
+       -0.25,
+       -0.75,
+       0.0
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_1": {
+       "unterschied": [
+        -3.25,
+        -6.0,
+        -0.75
+       ],
+       "besser": 7,
+       "schlechter": 20,
+       "p": 0.0191572904586792,
+       "p_holm": 0.1724156141281128
+      },
+      "unter_3": {
+       "unterschied": [
+        -1.0,
+        -2.5,
+        0.25
+       ],
+       "besser": 2,
+       "schlechter": 6,
+       "p": 0.2890625,
+       "p_holm": 1.0
+      }
+     }
+    }
+   },
+   "je_element_unter_1": {
+    "konzeptaufbau": {
+     "n": 44,
+     "Etiketten": 93.2,
+     "Haiku": 93.2,
+     "Haiku und GeistBERT": 88.6,
+     "GeistBERT": 95.5
+    },
+    "experiment": {
+     "n": 40,
+     "Etiketten": 97.5,
+     "Haiku": 97.5,
+     "Haiku und GeistBERT": 97.5,
+     "GeistBERT": 97.5
+    },
+    "urteilsbildung": {
+     "n": 37,
+     "Etiketten": 97.3,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 97.3,
+     "GeistBERT": 94.6
+    },
+    "produktion": {
+     "n": 36,
+     "Etiketten": 97.2,
+     "Haiku": 88.9,
+     "Haiku und GeistBERT": 88.9,
+     "GeistBERT": 83.3
+    },
+    "kooperatives-lernen": {
+     "n": 34,
+     "Etiketten": 91.2,
+     "Haiku": 73.5,
+     "Haiku und GeistBERT": 88.2,
+     "GeistBERT": 82.4
+    },
+    "erfahrung": {
+     "n": 25,
+     "Etiketten": 96.0,
+     "Haiku": 96.0,
+     "Haiku und GeistBERT": 92.0,
+     "GeistBERT": 92.0
+    },
+    "rezeption": {
+     "n": 25,
+     "Etiketten": 88.0,
+     "Haiku": 72.0,
+     "Haiku und GeistBERT": 92.0,
+     "GeistBERT": 92.0
+    },
+    "spielbasiert": {
+     "n": 25,
+     "Etiketten": 96.0,
+     "Haiku": 84.0,
+     "Haiku und GeistBERT": 96.0,
+     "GeistBERT": 92.0
+    },
+    "quellenarbeit": {
+     "n": 21,
+     "Etiketten": 100.0,
+     "Haiku": 90.5,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 95.2
+    },
+    "recherche": {
+     "n": 18,
+     "Etiketten": 100.0,
+     "Haiku": 94.4,
+     "Haiku und GeistBERT": 94.4,
+     "GeistBERT": 88.9
+    },
+    "simulation": {
+     "n": 16,
+     "Etiketten": 93.8,
+     "Haiku": 81.2,
+     "Haiku und GeistBERT": 93.8,
+     "GeistBERT": 93.8
+    },
+    "text-medienanalyse": {
+     "n": 15,
+     "Etiketten": 93.3,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "faktenwissen": {
+     "n": 11,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "problemloesen": {
+     "n": 11,
+     "Etiketten": 81.8,
+     "Haiku": 63.6,
+     "Haiku und GeistBERT": 72.7,
+     "GeistBERT": 63.6
+    },
+    "fuenf-e": {
+     "n": 10,
+     "Etiketten": 100.0,
+     "Haiku": 90.0,
+     "Haiku und GeistBERT": 90.0,
+     "GeistBERT": 100.0
+    },
+    "auftakt": {
+     "n": 5,
+     "Etiketten": 80.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 80.0
+    },
+    "prozedur": {
+     "n": 5,
+     "Etiketten": 100.0,
+     "Haiku": 80.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "erkundung": {
+     "n": 4,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "aufgabenbasiert": {
+     "n": 3,
+     "Etiketten": 66.7,
+     "Haiku": 33.3,
+     "Haiku und GeistBERT": 33.3,
+     "GeistBERT": 66.7
+    },
+    "sicherung-vor-anwendung": {
+     "n": 3,
+     "Etiketten": 66.7,
+     "Haiku": 66.7,
+     "Haiku und GeistBERT": 66.7,
+     "GeistBERT": 66.7
+    },
+    "anwendung-sicherung-transfer": {
+     "n": 2,
+     "Etiketten": 50.0,
+     "Haiku": 50.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 50.0
+    },
+    "design-zyklus": {
+     "n": 2,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "entscheiden": {
+     "n": 2,
+     "Etiketten": 0.0,
+     "Haiku": 0.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 0.0
+    },
+    "projektlernen": {
+     "n": 2,
+     "Etiketten": 50.0,
+     "Haiku": 50.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 50.0
+    },
+    "sprechen": {
+     "n": 2,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "fertigkeit-bewegung": {
+     "n": 1,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "vollstaendige-handlung": {
+     "n": 1,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    }
+   }
+  }
+ },
+ "ansatz": {
+  "d2": {
+   "faelle": 400,
+   "leser": {
+    "Etiketten": {
+     "app": {
+      "unter_2": [
+       93.25,
+       90.75,
+       95.5
+      ],
+      "unter_1": [
+       83.25,
+       79.75,
+       86.75
+      ]
+     },
+     "nur_tabelle": {
+      "unter_2": [
+       93.5,
+       91.0,
+       95.75
+      ],
+      "unter_1": [
+       83.0,
+       79.25,
+       86.5
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_2": [
+       -0.25,
+       -0.75,
+       0.0
+      ],
+      "unter_1": [
+       0.25,
+       -0.5,
+       1.25
+      ]
+     }
+    },
+    "Haiku": {
+     "app": {
+      "unter_2": [
+       88.5,
+       85.49,
+       91.5
+      ],
+      "unter_1": [
+       73.25,
+       69.0,
+       77.5
+      ]
+     },
+     "nur_tabelle": {
+      "unter_2": [
+       88.0,
+       84.75,
+       91.25
+      ],
+      "unter_1": [
+       72.75,
+       68.5,
+       77.0
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_2": [
+       0.5,
+       0.0,
+       1.25
+      ],
+      "unter_1": [
+       0.5,
+       -0.75,
+       1.75
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_2": {
+       "unterschied": [
+        -4.75,
+        -7.75,
+        -1.75
+       ],
+       "besser": 9,
+       "schlechter": 28,
+       "p": 0.0025632079923525453,
+       "p_holm": 0.025632079923525453
+      },
+      "unter_1": {
+       "unterschied": [
+        -10.0,
+        -14.25,
+        -5.75
+       ],
+       "besser": 21,
+       "schlechter": 61,
+       "p": 1.1296023055413022e-05,
+       "p_holm": 0.00014684829972036928
+      }
+     }
+    },
+    "Haiku und GeistBERT": {
+     "app": {
+      "unter_2": [
+       92.25,
+       89.5,
+       94.75
+      ],
+      "unter_1": [
+       81.0,
+       77.25,
+       84.75
+      ]
+     },
+     "nur_tabelle": {
+      "unter_2": [
+       92.5,
+       90.0,
+       95.0
+      ],
+      "unter_1": [
+       80.5,
+       76.75,
+       84.25
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_2": [
+       -0.25,
+       -1.0,
+       0.5
+      ],
+      "unter_1": [
+       0.5,
+       0.0,
+       1.25
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_2": {
+       "unterschied": [
+        -1.0,
+        -3.5,
+        1.5
+       ],
+       "besser": 11,
+       "schlechter": 15,
+       "p": 0.557197093963623,
+       "p_holm": 1.0
+      },
+      "unter_1": {
+       "unterschied": [
+        -2.25,
+        -6.0,
+        1.5
+       ],
+       "besser": 24,
+       "schlechter": 33,
+       "p": 0.2892437471090205,
+       "p_holm": 1.0
+      }
+     }
+    },
+    "GeistBERT": {
+     "app": {
+      "unter_2": [
+       91.25,
+       88.5,
+       94.0
+      ],
+      "unter_1": [
+       81.75,
+       78.0,
+       85.5
+      ]
+     },
+     "nur_tabelle": {
+      "unter_2": [
+       91.25,
+       88.5,
+       94.0
+      ],
+      "unter_1": [
+       80.5,
+       76.5,
+       84.25
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_2": [
+       0.0,
+       -0.75,
+       0.75
+      ],
+      "unter_1": [
+       1.25,
+       0.25,
+       2.5
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_2": {
+       "unterschied": [
+        -2.0,
+        -4.5,
+        0.5
+       ],
+       "besser": 9,
+       "schlechter": 17,
+       "p": 0.16863754391670227,
+       "p_holm": 1.0
+      },
+      "unter_1": {
+       "unterschied": [
+        -1.5,
+        -5.25,
+        2.25
+       ],
+       "besser": 28,
+       "schlechter": 34,
+       "p": 0.5257733601756501,
+       "p_holm": 1.0
+      }
+     }
+    }
+   },
+   "je_element_unter_2": {
+    "entdeckend": {
+     "n": 65,
+     "Etiketten": 96.9,
+     "Haiku": 93.8,
+     "Haiku und GeistBERT": 98.5,
+     "GeistBERT": 95.4
+    },
+    "forschend": {
+     "n": 44,
+     "Etiketten": 93.2,
+     "Haiku": 90.9,
+     "Haiku und GeistBERT": 93.2,
+     "GeistBERT": 93.2
+    },
+    "diskursiv": {
+     "n": 42,
+     "Etiketten": 97.6,
+     "Haiku": 95.2,
+     "Haiku und GeistBERT": 97.6,
+     "GeistBERT": 95.2
+    },
+    "handlungsorientiert-werkstueck": {
+     "n": 29,
+     "Etiketten": 100.0,
+     "Haiku": 89.7,
+     "Haiku und GeistBERT": 93.1,
+     "GeistBERT": 93.1
+    },
+    "kooperativ": {
+     "n": 20,
+     "Etiketten": 95.0,
+     "Haiku": 85.0,
+     "Haiku und GeistBERT": 85.0,
+     "GeistBERT": 85.0
+    },
+    "biografieorientiert": {
+     "n": 18,
+     "Etiketten": 100.0,
+     "Haiku": 94.4,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 94.4
+    },
+    "uebend": {
+     "n": 18,
+     "Etiketten": 100.0,
+     "Haiku": 94.4,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "fallbasiert": {
+     "n": 17,
+     "Etiketten": 88.2,
+     "Haiku": 82.4,
+     "Haiku und GeistBERT": 88.2,
+     "GeistBERT": 88.2
+    },
+    "fragend-entwickelnd": {
+     "n": 16,
+     "Etiketten": 100.0,
+     "Haiku": 87.5,
+     "Haiku und GeistBERT": 87.5,
+     "GeistBERT": 100.0
+    },
+    "spielbasiert": {
+     "n": 16,
+     "Etiketten": 100.0,
+     "Haiku": 87.5,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "simulationsbasiert": {
+     "n": 15,
+     "Etiketten": 100.0,
+     "Haiku": 86.7,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 93.3
+    },
+    "sinnlich-aesthetisch": {
+     "n": 15,
+     "Etiketten": 80.0,
+     "Haiku": 73.3,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "erfahrungsorientiert": {
+     "n": 12,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 91.7,
+     "GeistBERT": 91.7
+    },
+    "lernen-durch-lehren": {
+     "n": 10,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 90.0,
+     "GeistBERT": 90.0
+    },
+    "selbstgesteuert": {
+     "n": 10,
+     "Etiketten": 70.0,
+     "Haiku": 80.0,
+     "Haiku und GeistBERT": 80.0,
+     "GeistBERT": 70.0
+    },
+    "kommunikativ-sprache": {
+     "n": 8,
+     "Etiketten": 100.0,
+     "Haiku": 75.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "problemorientiert": {
+     "n": 8,
+     "Etiketten": 75.0,
+     "Haiku": 75.0,
+     "Haiku und GeistBERT": 87.5,
+     "GeistBERT": 87.5
+    },
+    "kollaborativ": {
+     "n": 7,
+     "Etiketten": 85.7,
+     "Haiku": 85.7,
+     "Haiku und GeistBERT": 85.7,
+     "GeistBERT": 85.7
+    },
+    "keiner": {
+     "n": 5,
+     "Etiketten": 80.0,
+     "Haiku": 60.0,
+     "Haiku und GeistBERT": 60.0,
+     "GeistBERT": 80.0
+    },
+    "bilingualer-sachfachunterricht": {
+     "n": 4,
+     "Etiketten": 100.0,
+     "Haiku": 75.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 75.0
+    },
+    "direkte-instruktion": {
+     "n": 4,
+     "Etiketten": 50.0,
+     "Haiku": 75.0,
+     "Haiku und GeistBERT": 75.0,
+     "GeistBERT": 50.0
+    },
+    "individualisiert": {
+     "n": 4,
+     "Etiketten": 75.0,
+     "Haiku": 75.0,
+     "Haiku und GeistBERT": 75.0,
+     "GeistBERT": 75.0
+    },
+    "arbeitsprozessorientiert": {
+     "n": 2,
+     "Etiketten": 50.0,
+     "Haiku": 50.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 50.0
+    },
+    "aufgabenbasiert": {
+     "n": 2,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 50.0
+    },
+    "kontrastbildung": {
+     "n": 2,
+     "Etiketten": 50.0,
+     "Haiku": 50.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 0.0
+    },
+    "konzeptwechsel-konflikt": {
+     "n": 2,
+     "Etiketten": 50.0,
+     "Haiku": 50.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 50.0
+    },
+    "projektorientiert": {
+     "n": 2,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 50.0,
+     "GeistBERT": 100.0
+    },
+    "offener-unterricht": {
+     "n": 1,
+     "Etiketten": 100.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "reflexiv": {
+     "n": 1,
+     "Etiketten": 0.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 100.0,
+     "GeistBERT": 100.0
+    },
+    "situationsorientiert": {
+     "n": 1,
+     "Etiketten": 0.0,
+     "Haiku": 100.0,
+     "Haiku und GeistBERT": 0.0,
+     "GeistBERT": 0.0
+    }
+   }
+  }
+ },
+ "vergleiche_holm": 14,
+ "robustheit": {
+  "kette_zurueckgehalten": {
+   "faelle": 6863,
+   "leser": {
+    "Etiketten, nur neun Kernköpfe": {
+     "app": {
+      "unter_1": [
+       89.9,
+       89.17,
+       90.6
+      ],
+      "unter_3": [
+       98.98,
+       98.75,
+       99.21
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       90.09,
+       89.38,
+       90.78
+      ],
+      "unter_3": [
+       99.15,
+       98.94,
+       99.36
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       -0.19,
+       -0.47,
+       0.07
+      ],
+      "unter_3": [
+       -0.17,
+       -0.28,
+       -0.09
+      ]
+     }
+    },
+    "GeistBERT, nur neun Kernköpfe": {
+     "app": {
+      "unter_1": [
+       88.59,
+       87.82,
+       89.32
+      ],
+      "unter_3": [
+       98.48,
+       98.19,
+       98.78
+      ]
+     },
+     "nur_tabelle": {
+      "unter_1": [
+       88.9,
+       88.14,
+       89.6
+      ],
+      "unter_3": [
+       98.67,
+       98.4,
+       98.95
+      ]
+     },
+     "elementteil_gegen_tabelle": {
+      "unter_1": [
+       -0.31,
+       -0.66,
+       0.04
+      ],
+      "unter_3": [
+       -0.19,
+       -0.32,
+       -0.07
+      ]
+     },
+     "gegen_etiketten": {
+      "unter_1": {
+       "unterschied": [
+        -1.31,
+        -2.03,
+        -0.6
+       ],
+       "besser": 267,
+       "schlechter": 357,
+       "p": 0.00035909034301933164
+      },
+      "unter_3": {
+       "unterschied": [
+        -0.5,
+        -0.83,
+        -0.19
+       ],
+       "besser": 43,
+       "schlechter": 77,
+       "p": 0.002446856762814159
+      }
+     }
+    }
+   },
+   "je_element_unter_1": {
+    "konzeptaufbau": {
+     "n": 1146,
+     "Etiketten, nur neun Kernköpfe": 94.5,
+     "GeistBERT, nur neun Kernköpfe": 94.6
+    },
+    "anwendung-sicherung-transfer": {
+     "n": 751,
+     "Etiketten, nur neun Kernköpfe": 85.4,
+     "GeistBERT, nur neun Kernköpfe": 86.2
+    },
+    "direkte-instruktion": {
+     "n": 535,
+     "Etiketten, nur neun Kernköpfe": 84.3,
+     "GeistBERT, nur neun Kernköpfe": 81.1
+    },
+    "vollstaendige-handlung": {
+     "n": 404,
+     "Etiketten, nur neun Kernköpfe": 95.0,
+     "GeistBERT, nur neun Kernköpfe": 94.1
+    },
+    "urteilsbildung": {
+     "n": 399,
+     "Etiketten, nur neun Kernköpfe": 95.7,
+     "GeistBERT, nur neun Kernköpfe": 94.0
+    },
+    "abgleich-einzelpruefung": {
+     "n": 351,
+     "Etiketten, nur neun Kernköpfe": 71.8,
+     "GeistBERT, nur neun Kernköpfe": 69.2
+    },
+    "produktion": {
+     "n": 334,
+     "Etiketten, nur neun Kernköpfe": 97.0,
+     "GeistBERT, nur neun Kernköpfe": 96.1
+    },
+    "kooperatives-lernen": {
+     "n": 314,
+     "Etiketten, nur neun Kernköpfe": 90.1,
+     "GeistBERT, nur neun Kernköpfe": 89.5
+    },
+    "experiment": {
+     "n": 292,
+     "Etiketten, nur neun Kernköpfe": 99.7,
+     "GeistBERT, nur neun Kernköpfe": 98.6
+    },
+    "fertigkeit-bewegung": {
+     "n": 259,
+     "Etiketten, nur neun Kernköpfe": 97.3,
+     "GeistBERT, nur neun Kernköpfe": 93.8
+    },
+    "angebot-unter-drei": {
+     "n": 240,
+     "Etiketten, nur neun Kernköpfe": 93.8,
+     "GeistBERT, nur neun Kernköpfe": 94.6
+    },
+    "sicherung-vor-anwendung": {
+     "n": 233,
+     "Etiketten, nur neun Kernköpfe": 64.8,
+     "GeistBERT, nur neun Kernköpfe": 63.9
+    },
+    "sprechen": {
+     "n": 219,
+     "Etiketten, nur neun Kernköpfe": 99.1,
+     "GeistBERT, nur neun Kernköpfe": 96.3
+    },
+    "text-medienanalyse": {
+     "n": 189,
+     "Etiketten, nur neun Kernköpfe": 98.9,
+     "GeistBERT, nur neun Kernköpfe": 96.3
+    },
+    "erfahrung": {
+     "n": 188,
+     "Etiketten, nur neun Kernköpfe": 85.6,
+     "GeistBERT, nur neun Kernköpfe": 86.7
+    },
+    "prozedur": {
+     "n": 153,
+     "Etiketten, nur neun Kernköpfe": 92.2,
+     "GeistBERT, nur neun Kernköpfe": 87.6
+    },
+    "quellenarbeit": {
+     "n": 151,
+     "Etiketten, nur neun Kernköpfe": 100.0,
+     "GeistBERT, nur neun Kernköpfe": 99.3
+    },
+    "rezeption": {
+     "n": 144,
+     "Etiketten, nur neun Kernköpfe": 93.8,
+     "GeistBERT, nur neun Kernköpfe": 91.0
+    },
+    "problemloesen": {
+     "n": 112,
+     "Etiketten, nur neun Kernköpfe": 75.9,
+     "GeistBERT, nur neun Kernköpfe": 76.8
+    },
+    "fuenf-e": {
+     "n": 102,
+     "Etiketten, nur neun Kernköpfe": 86.3,
+     "GeistBERT, nur neun Kernköpfe": 80.4
+    },
+    "simulation": {
+     "n": 80,
+     "Etiketten, nur neun Kernköpfe": 96.2,
+     "GeistBERT, nur neun Kernköpfe": 88.8
+    },
+    "spielbasiert": {
+     "n": 55,
+     "Etiketten, nur neun Kernköpfe": 87.3,
+     "GeistBERT, nur neun Kernköpfe": 78.2
+    },
+    "sel-regulation": {
+     "n": 39,
+     "Etiketten, nur neun Kernköpfe": 69.2,
+     "GeistBERT, nur neun Kernköpfe": 69.2
+    },
+    "aufgabenbasiert": {
+     "n": 34,
+     "Etiketten, nur neun Kernköpfe": 73.5,
+     "GeistBERT, nur neun Kernköpfe": 73.5
+    },
+    "design-zyklus": {
+     "n": 32,
+     "Etiketten, nur neun Kernköpfe": 75.0,
+     "GeistBERT, nur neun Kernköpfe": 71.9
+    },
+    "faktenwissen": {
+     "n": 25,
+     "Etiketten, nur neun Kernköpfe": 96.0,
+     "GeistBERT, nur neun Kernköpfe": 80.0
+    },
+    "projektlernen": {
+     "n": 15,
+     "Etiketten, nur neun Kernköpfe": 66.7,
+     "GeistBERT, nur neun Kernköpfe": 60.0
+    },
+    "diagnose-nachsteuerung": {
+     "n": 14,
+     "Etiketten, nur neun Kernköpfe": 64.3,
+     "GeistBERT, nur neun Kernköpfe": 57.1
+    },
+    "entscheiden": {
+     "n": 11,
+     "Etiketten, nur neun Kernköpfe": 54.5,
+     "GeistBERT, nur neun Kernköpfe": 45.5
+    },
+    "kondition-training": {
+     "n": 11,
+     "Etiketten, nur neun Kernköpfe": 90.9,
+     "GeistBERT, nur neun Kernköpfe": 100.0
+    },
+    "erkundung": {
+     "n": 8,
+     "Etiketten, nur neun Kernköpfe": 50.0,
+     "GeistBERT, nur neun Kernköpfe": 87.5
+    },
+    "pbl-siebensprung": {
+     "n": 7,
+     "Etiketten, nur neun Kernköpfe": 100.0,
+     "GeistBERT, nur neun Kernköpfe": 85.7
+    },
+    "recherche": {
+     "n": 6,
+     "Etiketten, nur neun Kernköpfe": 83.3,
+     "GeistBERT, nur neun Kernköpfe": 83.3
+    },
+    "pruefungsvorbereitung": {
+     "n": 4,
+     "Etiketten, nur neun Kernköpfe": 100.0,
+     "GeistBERT, nur neun Kernköpfe": 100.0
+    },
+    "diagnostizieren-foerdern": {
+     "n": 3,
+     "Etiketten, nur neun Kernköpfe": 100.0,
+     "GeistBERT, nur neun Kernköpfe": 66.7
+    },
+    "peer-review-feedback": {
+     "n": 3,
+     "Etiketten, nur neun Kernköpfe": 100.0,
+     "GeistBERT, nur neun Kernköpfe": 100.0
+    }
+   }
+  }
+ },
+ "erkennung": {
+  "zurueckgehalten": {
+   "abhaengigkeit": {
+    "faelle": 1016,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 41.9,
+    "GeistBERT": {
+     "angabe": 61.6,
+     "gleich": 59.2,
+     "gleich_unter_angaben": 96.0
+    }
+   },
+   "aktivierung": {
+    "faelle": 1861,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 93.9,
+    "GeistBERT": {
+     "angabe": 89.9,
+     "gleich": 89.9,
+     "gleich_unter_angaben": 100.0
+    }
+   },
+   "aktivitaet": {
+    "faelle": 4608,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 67.4,
+    "GeistBERT": {
+     "angabe": 88.0,
+     "gleich": 85.6,
+     "gleich_unter_angaben": 97.3
+    }
+   },
+   "anforderungsbereich": {
+    "faelle": 5254,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 56.2,
+    "GeistBERT": {
+     "angabe": 94.0,
+     "gleich": 86.1,
+     "gleich_unter_angaben": 91.6
+    }
+   },
+   "anlass": {
+    "faelle": 6331,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 67.0,
+    "GeistBERT": {
+     "angabe": 95.7,
+     "gleich": 87.1,
+     "gleich_unter_angaben": 91.0
+    }
+   },
+   "anleitung": {
+    "faelle": 6762,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 75.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 92.7,
+     "gleich_unter_angaben": 92.7
+    }
+   },
+   "ansatz": {
+    "faelle": 4575,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 28.4,
+    "GeistBERT": {
+     "angabe": 89.4,
+     "gleich": 75.9,
+     "gleich_unter_angaben": 84.8
+    }
+   },
+   "anwendungsfeld": {
+    "faelle": 4875,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 37.2,
+    "GeistBERT": {
+     "angabe": 87.3,
+     "gleich": 82.4,
+     "gleich_unter_angaben": 94.5
+    }
+   },
+   "arbeitsgegenstand": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 27.7,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 87.9,
+     "gleich_unter_angaben": 87.9
+    }
+   },
+   "aufhaenger": {
+    "faelle": 3029,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 56.2,
+    "GeistBERT": {
+     "angabe": 85.3,
+     "gleich": 82.5,
+     "gleich_unter_angaben": 96.7
+    }
+   },
+   "ausdruck": {
+    "faelle": 5171,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 24.9,
+    "GeistBERT": {
+     "angabe": 93.1,
+     "gleich": 72.3,
+     "gleich_unter_angaben": 77.6
+    }
+   },
+   "ausgangspunkt": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 38.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 87.1,
+     "gleich_unter_angaben": 87.1
+    }
+   },
+   "begleitziel": {
+    "faelle": 1432,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 30.7,
+    "GeistBERT": {
+     "angabe": 47.0,
+     "gleich": 32.5,
+     "gleich_unter_angaben": 69.2
+    }
+   },
+   "beurteilung": {
+    "faelle": 650,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 50.5,
+    "GeistBERT": {
+     "angabe": 65.7,
+     "gleich": 58.2,
+     "gleich_unter_angaben": 88.5
+    }
+   },
+   "bewegungsmuster": {
+    "faelle": 794,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 40.7,
+    "GeistBERT": {
+     "angabe": 84.6,
+     "gleich": 80.5,
+     "gleich_unter_angaben": 95.1
+    }
+   },
+   "bildungsstufe": {
+    "faelle": 5894,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 17.4,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 99.9,
+     "gleich_unter_angaben": 99.9
+    }
+   },
+   "darstellungsform": {
+    "faelle": 1609,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 40.3,
+    "GeistBERT": {
+     "angabe": 76.8,
+     "gleich": 70.5,
+     "gleich_unter_angaben": 91.8
+    }
+   },
+   "diskurs": {
+    "faelle": 2516,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 51.1,
+    "GeistBERT": {
+     "angabe": 79.8,
+     "gleich": 76.1,
+     "gleich_unter_angaben": 95.3
+    }
+   },
+   "entdeckbarkeit": {
+    "faelle": 1458,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 51.3,
+    "GeistBERT": {
+     "angabe": 61.4,
+     "gleich": 61.0,
+     "gleich_unter_angaben": 99.4
+    }
+   },
+   "entscheidungsrecht": {
+    "faelle": 3544,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 89.8,
+    "GeistBERT": {
+     "angabe": 69.6,
+     "gleich": 68.3,
+     "gleich_unter_angaben": 98.1
+    }
+   },
+   "erfahrungslernen": {
+    "faelle": 3102,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 66.6,
+    "GeistBERT": {
+     "angabe": 77.9,
+     "gleich": 72.6,
+     "gleich_unter_angaben": 93.2
+    }
+   },
+   "ergebnistraeger": {
+    "faelle": 2626,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 56.5,
+    "GeistBERT": {
+     "angabe": 82.6,
+     "gleich": 80.9,
+     "gleich_unter_angaben": 98.0
+    }
+   },
+   "erkenntnisweg": {
+    "faelle": 3070,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 29.3,
+    "GeistBERT": {
+     "angabe": 80.4,
+     "gleich": 76.1,
+     "gleich_unter_angaben": 94.6
+    }
+   },
+   "fach": {
+    "faelle": 6863,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 34.3,
+    "GeistBERT": {
+     "angabe": 96.6,
+     "gleich": 91.0,
+     "gleich_unter_angaben": 94.1
+    }
+   },
+   "facharbeitsweise": {
+    "faelle": 6316,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 10.0,
+    "GeistBERT": {
+     "angabe": 93.2,
+     "gleich": 70.4,
+     "gleich_unter_angaben": 75.5
+    }
+   },
+   "fachbereich": {
+    "faelle": 5345,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 28.9,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 97.1,
+     "gleich_unter_angaben": 97.1
+    }
+   },
+   "gruppenbildung": {
+    "faelle": 820,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 55.2,
+    "GeistBERT": {
+     "angabe": 17.0,
+     "gleich": 16.0,
+     "gleich_unter_angaben": 94.2
+    }
+   },
+   "handlung": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 21.7,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 73.7,
+     "gleich_unter_angaben": 73.7
+    }
+   },
+   "hauptarbeitsform": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 38.5,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 84.5,
+     "gleich_unter_angaben": 84.5
+    }
+   },
+   "informationsfluss": {
+    "faelle": 981,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 83.4,
+    "GeistBERT": {
+     "angabe": 43.9,
+     "gleich": 43.6,
+     "gleich_unter_angaben": 99.3
+    }
+   },
+   "informationsverteilung": {
+    "faelle": 3887,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 52.6,
+    "GeistBERT": {
+     "angabe": 87.0,
+     "gleich": 83.0,
+     "gleich_unter_angaben": 95.3
+    }
+   },
+   "input": {
+    "faelle": 1359,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 81.0,
+    "GeistBERT": {
+     "angabe": 75.1,
+     "gleich": 74.6,
+     "gleich_unter_angaben": 99.4
+    }
+   },
+   "kette": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 16.7,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 72.0,
+     "gleich_unter_angaben": 72.0
+    }
+   },
+   "kompetenzbereich": {
+    "faelle": 6130,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 36.1,
+    "GeistBERT": {
+     "angabe": 93.8,
+     "gleich": 85.4,
+     "gleich_unter_angaben": 91.1
+    }
+   },
+   "komplexitaet": {
+    "faelle": 5030,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 54.2,
+    "GeistBERT": {
+     "angabe": 89.4,
+     "gleich": 79.8,
+     "gleich_unter_angaben": 89.2
+    }
+   },
+   "kreativitaet": {
+    "faelle": 1896,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 47.9,
+    "GeistBERT": {
+     "angabe": 73.9,
+     "gleich": 68.4,
+     "gleich_unter_angaben": 92.4
+    }
+   },
+   "lernendenrolle": {
+    "faelle": 1076,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 34.1,
+    "GeistBERT": {
+     "angabe": 76.1,
+     "gleich": 67.8,
+     "gleich_unter_angaben": 89.1
+    }
+   },
+   "lernprozess": {
+    "faelle": 5192,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 36.5,
+    "GeistBERT": {
+     "angabe": 89.3,
+     "gleich": 84.7,
+     "gleich_unter_angaben": 94.8
+    }
+   },
+   "lernwegorganisation": {
+    "faelle": 4320,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 77.3,
+    "GeistBERT": {
+     "angabe": 89.2,
+     "gleich": 86.5,
+     "gleich_unter_angaben": 96.9
+    }
+   },
+   "lernzielniveau": {
+    "faelle": 6763,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 34.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 85.3,
+     "gleich_unter_angaben": 85.3
+    }
+   },
+   "loesungsweg": {
+    "faelle": 1459,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 77.9,
+    "GeistBERT": {
+     "angabe": 55.4,
+     "gleich": 54.5,
+     "gleich_unter_angaben": 98.3
+    }
+   },
+   "material": {
+    "faelle": 4749,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 28.5,
+    "GeistBERT": {
+     "angabe": 89.7,
+     "gleich": 75.8,
+     "gleich_unter_angaben": 84.5
+    }
+   },
+   "perspektiven": {
+    "faelle": 1169,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 53.7,
+    "GeistBERT": {
+     "angabe": 74.8,
+     "gleich": 73.1,
+     "gleich_unter_angaben": 97.8
+    }
+   },
+   "planungsprofil": {
+    "faelle": 5894,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 50.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 99.6,
+     "gleich_unter_angaben": 99.6
+    }
+   },
+   "praxis": {
+    "faelle": 5084,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 51.9,
+    "GeistBERT": {
+     "angabe": 90.9,
+     "gleich": 85.8,
+     "gleich_unter_angaben": 94.4
+    }
+   },
+   "problemfunktion": {
+    "faelle": 2608,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 52.3,
+    "GeistBERT": {
+     "angabe": 71.2,
+     "gleich": 65.5,
+     "gleich_unter_angaben": 92.0
+    }
+   },
+   "problemstruktur": {
+    "faelle": 4185,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 44.1,
+    "GeistBERT": {
+     "angabe": 85.4,
+     "gleich": 82.7,
+     "gleich_unter_angaben": 96.9
+    }
+   },
+   "produktart": {
+    "faelle": 4492,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 28.5,
+    "GeistBERT": {
+     "angabe": 88.1,
+     "gleich": 81.4,
+     "gleich_unter_angaben": 92.4
+    }
+   },
+   "reflexion": {
+    "faelle": 966,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 68.9,
+    "GeistBERT": {
+     "angabe": 50.9,
+     "gleich": 47.8,
+     "gleich_unter_angaben": 93.9
+    }
+   },
+   "regelung": {
+    "faelle": 1498,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 61.0,
+    "GeistBERT": {
+     "angabe": 33.2,
+     "gleich": 31.8,
+     "gleich_unter_angaben": 96.0
+    }
+   },
+   "reihenfolge": {
+    "faelle": 2875,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 67.5,
+    "GeistBERT": {
+     "angabe": 85.6,
+     "gleich": 83.9,
+     "gleich_unter_angaben": 98.0
+    }
+   },
+   "repraesentation": {
+    "faelle": 6846,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 50.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 85.9,
+     "gleich_unter_angaben": 85.9
+    }
+   },
+   "rolle": {
+    "faelle": 524,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 31.7,
+    "GeistBERT": {
+     "angabe": 48.1,
+     "gleich": 42.9,
+     "gleich_unter_angaben": 89.3
+    }
+   },
+   "rueckmeldeform": {
+    "faelle": 176,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 40.3,
+    "GeistBERT": {
+     "angabe": 46.0,
+     "gleich": 44.3,
+     "gleich_unter_angaben": 96.3
+    }
+   },
+   "rueckmeldung": {
+    "faelle": 865,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 55.7,
+    "GeistBERT": {
+     "angabe": 73.4,
+     "gleich": 68.6,
+     "gleich_unter_angaben": 93.4
+    }
+   },
+   "sicherung": {
+    "faelle": 729,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 34.8,
+    "GeistBERT": {
+     "angabe": 64.3,
+     "gleich": 55.1,
+     "gleich_unter_angaben": 85.7
+    }
+   },
+   "sozialform": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 30.4,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 94.5,
+     "gleich_unter_angaben": 94.5
+    }
+   },
+   "spielform": {
+    "faelle": 3898,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 82.8,
+    "GeistBERT": {
+     "angabe": 75.9,
+     "gleich": 74.6,
+     "gleich_unter_angaben": 98.3
+    }
+   },
+   "sprachanforderung": {
+    "faelle": 4346,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 34.9,
+    "GeistBERT": {
+     "angabe": 85.3,
+     "gleich": 72.2,
+     "gleich_unter_angaben": 84.7
+    }
+   },
+   "stoffumfang": {
+    "faelle": 6539,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 57.0,
+    "GeistBERT": {
+     "angabe": 97.8,
+     "gleich": 81.1,
+     "gleich_unter_angaben": 82.9
+    }
+   },
+   "strittigkeit": {
+    "faelle": 3596,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 71.9,
+    "GeistBERT": {
+     "angabe": 79.0,
+     "gleich": 76.9,
+     "gleich_unter_angaben": 97.4
+    }
+   },
+   "stundenfunktion": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 94.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 97.7,
+     "gleich_unter_angaben": 97.7
+    }
+   },
+   "stundenprodukt": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 29.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 84.8,
+     "gleich_unter_angaben": 84.8
+    }
+   },
+   "transfer": {
+    "faelle": 1510,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 59.9,
+    "GeistBERT": {
+     "angabe": 57.5,
+     "gleich": 46.5,
+     "gleich_unter_angaben": 80.8
+    }
+   },
+   "uebung": {
+    "faelle": 2493,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 54.4,
+    "GeistBERT": {
+     "angabe": 82.8,
+     "gleich": 73.2,
+     "gleich_unter_angaben": 88.5
+    }
+   },
+   "unterstuetzung": {
+    "faelle": 387,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 80.6,
+    "GeistBERT": {
+     "angabe": 40.3,
+     "gleich": 36.4,
+     "gleich_unter_angaben": 90.4
+    }
+   },
+   "untersuchung": {
+    "faelle": 3760,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 74.8,
+    "GeistBERT": {
+     "angabe": 72.0,
+     "gleich": 70.9,
+     "gleich_unter_angaben": 98.4
+    }
+   },
+   "verfahren": {
+    "faelle": 3727,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 38.6,
+    "GeistBERT": {
+     "angabe": 64.2,
+     "gleich": 59.4,
+     "gleich_unter_angaben": 92.5
+    }
+   },
+   "vorlauf": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 99.9,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 100.0,
+     "gleich_unter_angaben": 100.0
+    }
+   },
+   "vorliebe": {
+    "faelle": 261,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 37.5,
+    "GeistBERT": {
+     "angabe": 70.5,
+     "gleich": 62.5,
+     "gleich_unter_angaben": 88.6
+    }
+   },
+   "vorwissen": {
+    "faelle": 2478,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 67.3,
+    "GeistBERT": {
+     "angabe": 94.1,
+     "gleich": 89.6,
+     "gleich_unter_angaben": 95.3
+    }
+   },
+   "weltbezug": {
+    "faelle": 6862,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 58.8,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 81.7,
+     "gleich_unter_angaben": 81.7
+    }
+   },
+   "wer-mit-wem": {
+    "faelle": 5489,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 76.2,
+    "GeistBERT": {
+     "angabe": 94.8,
+     "gleich": 91.8,
+     "gleich_unter_angaben": 96.9
+    }
+   },
+   "wissensart": {
+    "faelle": 5558,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 50.6,
+    "GeistBERT": {
+     "angabe": 91.5,
+     "gleich": 84.2,
+     "gleich_unter_angaben": 92.0
+    }
+   },
+   "wissensquelle": {
+    "faelle": 4252,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 19.4,
+    "GeistBERT": {
+     "angabe": 87.7,
+     "gleich": 59.3,
+     "gleich_unter_angaben": 67.6
+    }
+   },
+   "zerlegbarkeit": {
+    "faelle": 1232,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 53.0,
+    "GeistBERT": {
+     "angabe": 53.8,
+     "gleich": 52.6,
+     "gleich_unter_angaben": 97.7
+    }
+   },
+   "zielart": {
+    "faelle": 6863,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 33.1,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 84.9,
+     "gleich_unter_angaben": 84.9
+    }
+   },
+   "zusammenarbeit": {
+    "faelle": 5022,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 82.5,
+    "GeistBERT": {
+     "angabe": 90.0,
+     "gleich": 87.9,
+     "gleich_unter_angaben": 97.7
+    }
+   },
+   "zusammenfuehrung": {
+    "faelle": 1256,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 35.9,
+    "GeistBERT": {
+     "angabe": 77.2,
+     "gleich": 69.4,
+     "gleich_unter_angaben": 89.9
+    }
+   }
+  },
+  "d2": {
+   "abhaengigkeit": {
+    "faelle": 106,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 71.7,
+    "GeistBERT": {
+     "angabe": 78.3,
+     "gleich": 75.5,
+     "gleich_unter_angaben": 96.4
+    },
+    "Haiku": {
+     "angabe": 54.7,
+     "gleich": 52.8,
+     "gleich_unter_angaben": 96.6
+    }
+   },
+   "aktivierung": {
+    "faelle": 136,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 96.3,
+    "GeistBERT": {
+     "angabe": 83.8,
+     "gleich": 83.8,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 68.4,
+     "gleich": 66.2,
+     "gleich_unter_angaben": 96.8
+    }
+   },
+   "aktivitaet": {
+    "faelle": 253,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 50.6,
+    "GeistBERT": {
+     "angabe": 87.4,
+     "gleich": 83.0,
+     "gleich_unter_angaben": 95.0
+    },
+    "Haiku": {
+     "angabe": 98.4,
+     "gleich": 81.0,
+     "gleich_unter_angaben": 82.3
+    }
+   },
+   "anforderungsbereich": {
+    "faelle": 276,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 51.1,
+    "GeistBERT": {
+     "angabe": 87.7,
+     "gleich": 80.8,
+     "gleich_unter_angaben": 92.1
+    },
+    "Haiku": {
+     "angabe": 96.4,
+     "gleich": 86.2,
+     "gleich_unter_angaben": 89.5
+    }
+   },
+   "anlass": {
+    "faelle": 356,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 68.0,
+    "GeistBERT": {
+     "angabe": 97.5,
+     "gleich": 83.7,
+     "gleich_unter_angaben": 85.9
+    },
+    "Haiku": {
+     "angabe": 89.3,
+     "gleich": 69.7,
+     "gleich_unter_angaben": 78.0
+    }
+   },
+   "anleitung": {
+    "faelle": 399,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 89.2,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 93.7,
+     "gleich_unter_angaben": 93.7
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "ansatz": {
+    "faelle": 297,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 20.5,
+    "GeistBERT": {
+     "angabe": 90.6,
+     "gleich": 68.4,
+     "gleich_unter_angaben": 75.5
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "anwendungsfeld": {
+    "faelle": 271,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 49.8,
+    "GeistBERT": {
+     "angabe": 81.2,
+     "gleich": 73.1,
+     "gleich_unter_angaben": 90.0
+    },
+    "Haiku": {
+     "angabe": 73.1,
+     "gleich": 65.7,
+     "gleich_unter_angaben": 89.9
+    }
+   },
+   "arbeitsgegenstand": {
+    "faelle": 352,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 22.7,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 86.9,
+     "gleich_unter_angaben": 86.9
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 88.1,
+     "gleich_unter_angaben": 88.1
+    }
+   },
+   "aufhaenger": {
+    "faelle": 176,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 44.9,
+    "GeistBERT": {
+     "angabe": 85.2,
+     "gleich": 79.0,
+     "gleich_unter_angaben": 92.7
+    },
+    "Haiku": {
+     "angabe": 76.1,
+     "gleich": 65.9,
+     "gleich_unter_angaben": 86.6
+    }
+   },
+   "ausdruck": {
+    "faelle": 304,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 27.3,
+    "GeistBERT": {
+     "angabe": 94.1,
+     "gleich": 69.7,
+     "gleich_unter_angaben": 74.1
+    },
+    "Haiku": {
+     "angabe": 96.7,
+     "gleich": 68.4,
+     "gleich_unter_angaben": 70.7
+    }
+   },
+   "ausgangspunkt": {
+    "faelle": 354,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 47.5,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 87.6,
+     "gleich_unter_angaben": 87.6
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 83.6,
+     "gleich_unter_angaben": 83.6
+    }
+   },
+   "begleitziel": {
+    "faelle": 70,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 48.6,
+    "GeistBERT": {
+     "angabe": 50.0,
+     "gleich": 40.0,
+     "gleich_unter_angaben": 80.0
+    },
+    "Haiku": {
+     "angabe": 75.7,
+     "gleich": 45.7,
+     "gleich_unter_angaben": 60.4
+    }
+   },
+   "beurteilung": {
+    "faelle": 13,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 30.8,
+    "GeistBERT": {
+     "angabe": 23.1,
+     "gleich": 7.7,
+     "gleich_unter_angaben": 33.3
+    },
+    "Haiku": {
+     "angabe": 61.5,
+     "gleich": 53.8,
+     "gleich_unter_angaben": 87.5
+    }
+   },
+   "bewegungsmuster": {
+    "faelle": 34,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 38.2,
+    "GeistBERT": {
+     "angabe": 61.8,
+     "gleich": 55.9,
+     "gleich_unter_angaben": 90.5
+    },
+    "Haiku": {
+     "angabe": 73.5,
+     "gleich": 70.6,
+     "gleich_unter_angaben": 96.0
+    }
+   },
+   "bildungsstufe": {
+    "faelle": 345,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 69.3,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 96.2,
+     "gleich_unter_angaben": 96.2
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "darstellungsform": {
+    "faelle": 123,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 30.1,
+    "GeistBERT": {
+     "angabe": 77.2,
+     "gleich": 62.6,
+     "gleich_unter_angaben": 81.1
+    },
+    "Haiku": {
+     "angabe": 81.3,
+     "gleich": 69.9,
+     "gleich_unter_angaben": 86.0
+    }
+   },
+   "differenzierungsart": {
+    "faelle": 106,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 55.7,
+    "GeistBERT": {
+     "angabe": 72.6,
+     "gleich": 67.9,
+     "gleich_unter_angaben": 93.5
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "diskurs": {
+    "faelle": 182,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 42.3,
+    "GeistBERT": {
+     "angabe": 89.6,
+     "gleich": 86.3,
+     "gleich_unter_angaben": 96.3
+    },
+    "Haiku": {
+     "angabe": 89.0,
+     "gleich": 82.4,
+     "gleich_unter_angaben": 92.6
+    }
+   },
+   "entdeckbarkeit": {
+    "faelle": 86,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 77.9,
+    "GeistBERT": {
+     "angabe": 59.3,
+     "gleich": 59.3,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 74.4,
+     "gleich": 73.3,
+     "gleich_unter_angaben": 98.4
+    }
+   },
+   "entscheidungsrecht": {
+    "faelle": 146,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 71.9,
+    "GeistBERT": {
+     "angabe": 69.9,
+     "gleich": 62.3,
+     "gleich_unter_angaben": 89.2
+    },
+    "Haiku": {
+     "angabe": 38.4,
+     "gleich": 26.7,
+     "gleich_unter_angaben": 69.6
+    }
+   },
+   "erfahrungslernen": {
+    "faelle": 179,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 53.6,
+    "GeistBERT": {
+     "angabe": 73.7,
+     "gleich": 72.1,
+     "gleich_unter_angaben": 97.7
+    },
+    "Haiku": {
+     "angabe": 77.1,
+     "gleich": 70.4,
+     "gleich_unter_angaben": 91.3
+    }
+   },
+   "ergebnistraeger": {
+    "faelle": 159,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 49.7,
+    "GeistBERT": {
+     "angabe": 79.9,
+     "gleich": 78.0,
+     "gleich_unter_angaben": 97.6
+    },
+    "Haiku": {
+     "angabe": 82.4,
+     "gleich": 79.9,
+     "gleich_unter_angaben": 96.9
+    }
+   },
+   "erkenntnisweg": {
+    "faelle": 224,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 36.6,
+    "GeistBERT": {
+     "angabe": 76.3,
+     "gleich": 67.9,
+     "gleich_unter_angaben": 88.9
+    },
+    "Haiku": {
+     "angabe": 91.5,
+     "gleich": 77.2,
+     "gleich_unter_angaben": 84.4
+    }
+   },
+   "fach": {
+    "faelle": 365,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 21.9,
+    "GeistBERT": {
+     "angabe": 97.8,
+     "gleich": 56.4,
+     "gleich_unter_angaben": 57.7
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "facharbeitsweise": {
+    "faelle": 376,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 14.6,
+    "GeistBERT": {
+     "angabe": 95.7,
+     "gleich": 69.4,
+     "gleich_unter_angaben": 72.5
+    },
+    "Haiku": {
+     "angabe": 94.9,
+     "gleich": 55.6,
+     "gleich_unter_angaben": 58.5
+    }
+   },
+   "fachbereich": {
+    "faelle": 399,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 51.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 93.0,
+     "gleich_unter_angaben": 93.0
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "gruppenbildung": {
+    "faelle": 95,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 70.5,
+    "GeistBERT": {
+     "angabe": 61.1,
+     "gleich": 60.0,
+     "gleich_unter_angaben": 98.3
+    },
+    "Haiku": {
+     "angabe": 35.8,
+     "gleich": 34.7,
+     "gleich_unter_angaben": 97.1
+    }
+   },
+   "handlung": {
+    "faelle": 290,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 14.5,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 76.9,
+     "gleich_unter_angaben": 76.9
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 75.5,
+     "gleich_unter_angaben": 75.5
+    }
+   },
+   "hauptarbeitsform": {
+    "faelle": 351,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 15.4,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 85.8,
+     "gleich_unter_angaben": 85.8
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 88.9,
+     "gleich_unter_angaben": 88.9
+    }
+   },
+   "heterogenitaet": {
+    "faelle": 8,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 100.0,
+    "GeistBERT": {
+     "angabe": 50.0,
+     "gleich": 50.0,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "informationsfluss": {
+    "faelle": 118,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 61.0,
+    "GeistBERT": {
+     "angabe": 57.6,
+     "gleich": 55.9,
+     "gleich_unter_angaben": 97.1
+    },
+    "Haiku": {
+     "angabe": 41.5,
+     "gleich": 37.3,
+     "gleich_unter_angaben": 89.8
+    }
+   },
+   "informationsverteilung": {
+    "faelle": 204,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 41.2,
+    "GeistBERT": {
+     "angabe": 75.0,
+     "gleich": 69.1,
+     "gleich_unter_angaben": 92.2
+    },
+    "Haiku": {
+     "angabe": 55.9,
+     "gleich": 46.1,
+     "gleich_unter_angaben": 82.5
+    }
+   },
+   "input": {
+    "faelle": 64,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 54.7,
+    "GeistBERT": {
+     "angabe": 43.8,
+     "gleich": 43.8,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 56.2,
+     "gleich": 51.6,
+     "gleich_unter_angaben": 91.7
+    }
+   },
+   "kette": {
+    "faelle": 400,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 16.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 76.5,
+     "gleich_unter_angaben": 76.5
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "kompetenzbereich": {
+    "faelle": 352,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 37.2,
+    "GeistBERT": {
+     "angabe": 92.3,
+     "gleich": 81.8,
+     "gleich_unter_angaben": 88.6
+    },
+    "Haiku": {
+     "angabe": 99.4,
+     "gleich": 81.2,
+     "gleich_unter_angaben": 81.7
+    }
+   },
+   "komplexitaet": {
+    "faelle": 264,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 70.5,
+    "GeistBERT": {
+     "angabe": 81.8,
+     "gleich": 76.1,
+     "gleich_unter_angaben": 93.1
+    },
+    "Haiku": {
+     "angabe": 73.9,
+     "gleich": 58.3,
+     "gleich_unter_angaben": 79.0
+    }
+   },
+   "kreativitaet": {
+    "faelle": 103,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 62.1,
+    "GeistBERT": {
+     "angabe": 62.1,
+     "gleich": 59.2,
+     "gleich_unter_angaben": 95.3
+    },
+    "Haiku": {
+     "angabe": 82.5,
+     "gleich": 74.8,
+     "gleich_unter_angaben": 90.6
+    }
+   },
+   "lernendenrolle": {
+    "faelle": 74,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 33.8,
+    "GeistBERT": {
+     "angabe": 68.9,
+     "gleich": 64.9,
+     "gleich_unter_angaben": 94.1
+    },
+    "Haiku": {
+     "angabe": 62.2,
+     "gleich": 47.3,
+     "gleich_unter_angaben": 76.1
+    }
+   },
+   "lernprozess": {
+    "faelle": 305,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 37.0,
+    "GeistBERT": {
+     "angabe": 88.5,
+     "gleich": 81.3,
+     "gleich_unter_angaben": 91.9
+    },
+    "Haiku": {
+     "angabe": 99.0,
+     "gleich": 82.3,
+     "gleich_unter_angaben": 83.1
+    }
+   },
+   "lernstandskenntnis": {
+    "faelle": 1,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 100.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 100.0,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "lernwegorganisation": {
+    "faelle": 191,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 69.6,
+    "GeistBERT": {
+     "angabe": 79.6,
+     "gleich": 70.7,
+     "gleich_unter_angaben": 88.8
+    },
+    "Haiku": {
+     "angabe": 76.4,
+     "gleich": 52.9,
+     "gleich_unter_angaben": 69.2
+    }
+   },
+   "lernzielniveau": {
+    "faelle": 390,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 29.5,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 80.8,
+     "gleich_unter_angaben": 80.8
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "loesungsweg": {
+    "faelle": 68,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 64.7,
+    "GeistBERT": {
+     "angabe": 47.1,
+     "gleich": 45.6,
+     "gleich_unter_angaben": 96.9
+    },
+    "Haiku": {
+     "angabe": 60.3,
+     "gleich": 51.5,
+     "gleich_unter_angaben": 85.4
+    }
+   },
+   "material": {
+    "faelle": 323,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 18.0,
+    "GeistBERT": {
+     "angabe": 92.9,
+     "gleich": 74.0,
+     "gleich_unter_angaben": 79.7
+    },
+    "Haiku": {
+     "angabe": 95.0,
+     "gleich": 74.9,
+     "gleich_unter_angaben": 78.8
+    }
+   },
+   "perspektiven": {
+    "faelle": 86,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 57.0,
+    "GeistBERT": {
+     "angabe": 72.1,
+     "gleich": 68.6,
+     "gleich_unter_angaben": 95.2
+    },
+    "Haiku": {
+     "angabe": 93.0,
+     "gleich": 88.4,
+     "gleich_unter_angaben": 95.0
+    }
+   },
+   "planungsprofil": {
+    "faelle": 382,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 95.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 99.2,
+     "gleich_unter_angaben": 99.2
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "praxis": {
+    "faelle": 255,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 54.5,
+    "GeistBERT": {
+     "angabe": 86.3,
+     "gleich": 82.7,
+     "gleich_unter_angaben": 95.9
+    },
+    "Haiku": {
+     "angabe": 75.7,
+     "gleich": 68.6,
+     "gleich_unter_angaben": 90.7
+    }
+   },
+   "problemfunktion": {
+    "faelle": 77,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 58.4,
+    "GeistBERT": {
+     "angabe": 48.1,
+     "gleich": 44.2,
+     "gleich_unter_angaben": 91.9
+    },
+    "Haiku": {
+     "angabe": 62.3,
+     "gleich": 54.5,
+     "gleich_unter_angaben": 87.5
+    }
+   },
+   "problemstruktur": {
+    "faelle": 249,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 49.8,
+    "GeistBERT": {
+     "angabe": 82.7,
+     "gleich": 77.5,
+     "gleich_unter_angaben": 93.7
+    },
+    "Haiku": {
+     "angabe": 77.9,
+     "gleich": 65.5,
+     "gleich_unter_angaben": 84.0
+    }
+   },
+   "produktart": {
+    "faelle": 228,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 22.8,
+    "GeistBERT": {
+     "angabe": 85.1,
+     "gleich": 74.1,
+     "gleich_unter_angaben": 87.1
+    },
+    "Haiku": {
+     "angabe": 86.0,
+     "gleich": 77.2,
+     "gleich_unter_angaben": 89.8
+    }
+   },
+   "reflexion": {
+    "faelle": 62,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 46.8,
+    "GeistBERT": {
+     "angabe": 43.5,
+     "gleich": 29.0,
+     "gleich_unter_angaben": 66.7
+    },
+    "Haiku": {
+     "angabe": 51.6,
+     "gleich": 38.7,
+     "gleich_unter_angaben": 75.0
+    }
+   },
+   "regelung": {
+    "faelle": 116,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 57.8,
+    "GeistBERT": {
+     "angabe": 56.0,
+     "gleich": 50.9,
+     "gleich_unter_angaben": 90.8
+    },
+    "Haiku": {
+     "angabe": 49.1,
+     "gleich": 35.3,
+     "gleich_unter_angaben": 71.9
+    }
+   },
+   "reihenfolge": {
+    "faelle": 125,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 46.4,
+    "GeistBERT": {
+     "angabe": 64.8,
+     "gleich": 60.8,
+     "gleich_unter_angaben": 93.8
+    },
+    "Haiku": {
+     "angabe": 75.2,
+     "gleich": 65.6,
+     "gleich_unter_angaben": 87.2
+    }
+   },
+   "repraesentation": {
+    "faelle": 394,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 40.6,
+    "GeistBERT": {
+     "angabe": 99.5,
+     "gleich": 84.0,
+     "gleich_unter_angaben": 84.4
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "rolle": {
+    "faelle": 46,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 56.5,
+    "GeistBERT": {
+     "angabe": 47.8,
+     "gleich": 43.5,
+     "gleich_unter_angaben": 90.9
+    },
+    "Haiku": {
+     "angabe": 45.7,
+     "gleich": 39.1,
+     "gleich_unter_angaben": 85.7
+    }
+   },
+   "rueckmeldeform": {
+    "faelle": 17,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 64.7,
+    "GeistBERT": {
+     "angabe": 23.5,
+     "gleich": 23.5,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 41.2,
+     "gleich": 35.3,
+     "gleich_unter_angaben": 85.7
+    }
+   },
+   "rueckmeldung": {
+    "faelle": 45,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 60.0,
+    "GeistBERT": {
+     "angabe": 35.6,
+     "gleich": 28.9,
+     "gleich_unter_angaben": 81.2
+    },
+    "Haiku": {
+     "angabe": 46.7,
+     "gleich": 44.4,
+     "gleich_unter_angaben": 95.2
+    }
+   },
+   "sicherung": {
+    "faelle": 15,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 80.0,
+    "GeistBERT": {
+     "angabe": 26.7,
+     "gleich": 26.7,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 13.3,
+     "gleich": 6.7,
+     "gleich_unter_angaben": 50.0
+    }
+   },
+   "sozialform": {
+    "faelle": 285,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 29.5,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 96.8,
+     "gleich_unter_angaben": 96.8
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 96.1,
+     "gleich_unter_angaben": 96.1
+    }
+   },
+   "spielform": {
+    "faelle": 264,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 74.6,
+    "GeistBERT": {
+     "angabe": 85.6,
+     "gleich": 80.3,
+     "gleich_unter_angaben": 93.8
+    },
+    "Haiku": {
+     "angabe": 36.0,
+     "gleich": 33.3,
+     "gleich_unter_angaben": 92.6
+    }
+   },
+   "sprachanforderung": {
+    "faelle": 175,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 38.9,
+    "GeistBERT": {
+     "angabe": 68.0,
+     "gleich": 55.4,
+     "gleich_unter_angaben": 81.5
+    },
+    "Haiku": {
+     "angabe": 73.1,
+     "gleich": 57.7,
+     "gleich_unter_angaben": 78.9
+    }
+   },
+   "stoffumfang": {
+    "faelle": 358,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 56.1,
+    "GeistBERT": {
+     "angabe": 96.6,
+     "gleich": 80.2,
+     "gleich_unter_angaben": 82.9
+    },
+    "Haiku": {
+     "angabe": 87.7,
+     "gleich": 67.9,
+     "gleich_unter_angaben": 77.4
+    }
+   },
+   "strittigkeit": {
+    "faelle": 223,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 49.8,
+    "GeistBERT": {
+     "angabe": 84.3,
+     "gleich": 80.7,
+     "gleich_unter_angaben": 95.7
+    },
+    "Haiku": {
+     "angabe": 62.3,
+     "gleich": 57.8,
+     "gleich_unter_angaben": 92.8
+    }
+   },
+   "stundenfunktion": {
+    "faelle": 322,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 78.9,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 89.8,
+     "gleich_unter_angaben": 89.8
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 92.9,
+     "gleich_unter_angaben": 92.9
+    }
+   },
+   "stundenprodukt": {
+    "faelle": 272,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 30.5,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 84.6,
+     "gleich_unter_angaben": 84.6
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 84.9,
+     "gleich_unter_angaben": 84.9
+    }
+   },
+   "transfer": {
+    "faelle": 57,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 63.2,
+    "GeistBERT": {
+     "angabe": 45.6,
+     "gleich": 38.6,
+     "gleich_unter_angaben": 84.6
+    },
+    "Haiku": {
+     "angabe": 54.4,
+     "gleich": 42.1,
+     "gleich_unter_angaben": 77.4
+    }
+   },
+   "uebung": {
+    "faelle": 59,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 49.2,
+    "GeistBERT": {
+     "angabe": 66.1,
+     "gleich": 59.3,
+     "gleich_unter_angaben": 89.7
+    },
+    "Haiku": {
+     "angabe": 69.5,
+     "gleich": 55.9,
+     "gleich_unter_angaben": 80.5
+    }
+   },
+   "unterschied": {
+    "faelle": 15,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 33.3,
+    "GeistBERT": {
+     "angabe": 46.7,
+     "gleich": 46.7,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "unterstuetzung": {
+    "faelle": 25,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 96.0,
+    "GeistBERT": {
+     "angabe": 60.0,
+     "gleich": 60.0,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 84.0,
+     "gleich": 84.0,
+     "gleich_unter_angaben": 100.0
+    }
+   },
+   "untersuchung": {
+    "faelle": 207,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 57.0,
+    "GeistBERT": {
+     "angabe": 70.0,
+     "gleich": 67.6,
+     "gleich_unter_angaben": 96.6
+    },
+    "Haiku": {
+     "angabe": 63.8,
+     "gleich": 56.5,
+     "gleich_unter_angaben": 88.6
+    }
+   },
+   "verfahren": {
+    "faelle": 208,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 42.8,
+    "GeistBERT": {
+     "angabe": 60.1,
+     "gleich": 53.8,
+     "gleich_unter_angaben": 89.6
+    },
+    "Haiku": {
+     "angabe": 42.8,
+     "gleich": 33.2,
+     "gleich_unter_angaben": 77.5
+    }
+   },
+   "vorlauf": {
+    "faelle": 398,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 100.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 99.7,
+     "gleich_unter_angaben": 99.7
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 99.5,
+     "gleich_unter_angaben": 99.5
+    }
+   },
+   "vorliebe": {
+    "faelle": 38,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 63.2,
+    "GeistBERT": {
+     "angabe": 65.8,
+     "gleich": 63.2,
+     "gleich_unter_angaben": 96.0
+    },
+    "Haiku": {
+     "angabe": 50.0,
+     "gleich": 50.0,
+     "gleich_unter_angaben": 100.0
+    }
+   },
+   "vorwissen": {
+    "faelle": 92,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 70.7,
+    "GeistBERT": {
+     "angabe": 82.6,
+     "gleich": 68.5,
+     "gleich_unter_angaben": 82.9
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "weltbezug": {
+    "faelle": 400,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 44.0,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 72.5,
+     "gleich_unter_angaben": 72.5
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "wer-mit-wem": {
+    "faelle": 258,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 45.7,
+    "GeistBERT": {
+     "angabe": 93.4,
+     "gleich": 89.9,
+     "gleich_unter_angaben": 96.3
+    },
+    "Haiku": {
+     "angabe": 96.9,
+     "gleich": 88.4,
+     "gleich_unter_angaben": 91.2
+    }
+   },
+   "wissensart": {
+    "faelle": 266,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 64.7,
+    "GeistBERT": {
+     "angabe": 86.8,
+     "gleich": 82.7,
+     "gleich_unter_angaben": 95.2
+    },
+    "Haiku": {
+     "angabe": 98.1,
+     "gleich": 88.7,
+     "gleich_unter_angaben": 90.4
+    }
+   },
+   "wissensquelle": {
+    "faelle": 331,
+    "mehrere_werte": true,
+    "mehrheitsklasse": 27.8,
+    "GeistBERT": {
+     "angabe": 94.6,
+     "gleich": 65.3,
+     "gleich_unter_angaben": 69.0
+    },
+    "Haiku": {
+     "angabe": 96.7,
+     "gleich": 60.4,
+     "gleich_unter_angaben": 62.5
+    }
+   },
+   "zerlegbarkeit": {
+    "faelle": 59,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 78.0,
+    "GeistBERT": {
+     "angabe": 62.7,
+     "gleich": 61.0,
+     "gleich_unter_angaben": 97.3
+    },
+    "Haiku": {
+     "angabe": 62.7,
+     "gleich": 62.7,
+     "gleich_unter_angaben": 100.0
+    }
+   },
+   "zielart": {
+    "faelle": 346,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 39.6,
+    "GeistBERT": {
+     "angabe": 100.0,
+     "gleich": 85.8,
+     "gleich_unter_angaben": 85.8
+    },
+    "Haiku": {
+     "angabe": 100.0,
+     "gleich": 86.7,
+     "gleich_unter_angaben": 86.7
+    }
+   },
+   "zielstruktur": {
+    "faelle": 5,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 80.0,
+    "GeistBERT": {
+     "angabe": 20.0,
+     "gleich": 20.0,
+     "gleich_unter_angaben": 100.0
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   },
+   "zusammenarbeit": {
+    "faelle": 219,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 55.3,
+    "GeistBERT": {
+     "angabe": 83.6,
+     "gleich": 80.4,
+     "gleich_unter_angaben": 96.2
+    },
+    "Haiku": {
+     "angabe": 91.8,
+     "gleich": 85.8,
+     "gleich_unter_angaben": 93.5
+    }
+   },
+   "zusammenfuehrung": {
+    "faelle": 84,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 39.3,
+    "GeistBERT": {
+     "angabe": 73.8,
+     "gleich": 64.3,
+     "gleich_unter_angaben": 87.1
+    },
+    "Haiku": {
+     "angabe": 85.7,
+     "gleich": 75.0,
+     "gleich_unter_angaben": 87.5
+    }
+   },
+   "zuweisung": {
+    "faelle": 43,
+    "mehrere_werte": false,
+    "mehrheitsklasse": 60.5,
+    "GeistBERT": {
+     "angabe": 72.1,
+     "gleich": 67.4,
+     "gleich_unter_angaben": 93.5
+    },
+    "Haiku": {
+     "angabe": 0.0,
+     "gleich": 0.0,
+     "gleich_unter_angaben": null
+    }
+   }
+  }
+ }
+}

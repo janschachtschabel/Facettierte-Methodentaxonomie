@@ -159,15 +159,17 @@ export function rangNachWerten(
  * Kette aus den Werten, oder null, wenn weniger als drei Stundenmerkmale gesetzt sind oder keine Kette erlaubt ist.
  * @param verteilung gelesene Merkmale; sie gehen dem einzelnen Wert in `angaben` vor.
  * @param erlaubt schließt Ketten aus (z. B. nicht im Katalog); ihre Wahrscheinlichkeit wird unter den übrigen verteilt.
+ * @param zusatz Elementteil je Kette aus ihren Merkmalen (data/elementgewichte.json, arten.kette), wenn gewichtet.
  */
 export function werteKette(
   m: Kettenwerte,
   angaben: Record<string, unknown>,
   erlaubt: (id: string) => boolean = () => true,
-  verteilung: Merkmalsverteilung = {}
+  verteilung: Merkmalsverteilung = {},
+  zusatz?: (kette: string) => Zusatz
 ): WerteWahl | null {
   if (stundenmerkmaleGesetzt(angaben, verteilung) < STUNDENMERKMALE_MIN) return null;
-  const rang = rangNachWerten(m, merkmale(angaben, verteilung), (i) => erlaubt(m.ketten[i]));
+  const rang = rangNachWerten(m, merkmale(angaben, verteilung), (i) => erlaubt(m.ketten[i]), zusatz && ((i) => zusatz(m.ketten[i])));
   if (!rang.length) return null;
   const ergebnis = ({ i, p, gruende }: Rang): WerteKette => ({ kette: m.ketten[i], p, gruende });
   return {

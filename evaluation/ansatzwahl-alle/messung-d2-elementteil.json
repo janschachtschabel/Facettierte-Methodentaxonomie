@@ -1,0 +1,193 @@
+{
+ "stand": "2026-12-29",
+ "tabelle": "evaluation/ansatzwahl-alle/ansatzwerte-kandidat.json",
+ "elementteil": "evaluation/ansatzwahl-alle/elementgewichte-ansatz-kandidat.json (2.118 Lernfälle ohne D2, Strafe 1000)",
+ "kandidat_gegen_kandidat_mit_elementteil": {
+  "aufgabe": "ansatz",
+  "faelle": 400,
+  "koepfe": 85,
+  "elementteil": {
+   "heute": false,
+   "Kandidat": true
+  },
+  "leser": {
+   "Haiku": {
+    "heute": [
+     88.0,
+     84.8,
+     91.2
+    ],
+    "Kandidat": [
+     88.5,
+     85.4,
+     91.6
+    ],
+    "gegen heute": [
+     0.5,
+     -0.2,
+     1.2
+    ]
+   },
+   "Haiku und GeistBERT": {
+    "heute": [
+     92.5,
+     89.9,
+     95.1
+    ],
+    "Kandidat": [
+     92.2,
+     89.6,
+     94.9
+    ],
+    "gegen heute": [
+     -0.2,
+     -1.1,
+     0.6
+    ]
+   },
+   "GeistBERT": {
+    "heute": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "Kandidat": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "gegen heute": [
+     0.0,
+     -0.7,
+     0.7
+    ]
+   },
+   "GeistBERT, nur neun Merkmale und Ansatz": {
+    "heute": [
+     87.2,
+     84.0,
+     90.5
+    ],
+    "Kandidat": [
+     88.0,
+     84.8,
+     91.2
+    ],
+    "gegen heute": [
+     0.8,
+     -0.1,
+     1.6
+    ]
+   }
+  }
+ },
+ "heute_ohne_d2_mit_elementteil_gegen_kandidat_mit_elementteil": {
+  "aufgabe": "ansatz",
+  "faelle": 400,
+  "koepfe": 85,
+  "elementteil": {
+   "heute": true,
+   "Kandidat": true
+  },
+  "leser": {
+   "Haiku": {
+    "heute": [
+     86.8,
+     83.4,
+     90.1
+    ],
+    "Kandidat": [
+     88.5,
+     85.4,
+     91.6
+    ],
+    "gegen heute": [
+     1.8,
+     -0.6,
+     4.1
+    ]
+   },
+   "Haiku und GeistBERT": {
+    "heute": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "Kandidat": [
+     92.2,
+     89.6,
+     94.9
+    ],
+    "gegen heute": [
+     1.0,
+     -1.1,
+     3.1
+    ]
+   },
+   "GeistBERT": {
+    "heute": [
+     91.0,
+     88.2,
+     93.8
+    ],
+    "Kandidat": [
+     91.2,
+     88.5,
+     94.0
+    ],
+    "gegen heute": [
+     0.2,
+     -2.0,
+     2.5
+    ]
+   },
+   "GeistBERT, nur neun Merkmale und Ansatz": {
+    "heute": [
+     87.0,
+     83.7,
+     90.3
+    ],
+    "Kandidat": [
+     88.0,
+     84.8,
+     91.2
+    ],
+    "gegen heute": [
+     1.0,
+     -1.0,
+     3.0
+    ]
+   }
+  }
+ },
+ "auslieferung": {
+  "tabelle": "evaluation/ansatzwahl-alle/ansatzwerte-auslieferung.json (alle 2.518 Fälle, C 0,3)",
+  "elementteil": "evaluation/ansatzwahl-alle/elementgewichte-ansatz-auslieferung.json (alle 2.518 Fälle, Strafe 1000)",
+  "kreuzpruefung_tabelle": {
+   "lernfaelle": 2518,
+   "herausgenommen": 0,
+   "kreuzpruefung": [
+    {
+     "C": 0.3,
+     "unter_zwei": 88.74
+    }
+   ],
+   "gewaehlt": {
+    "C": 0.3
+   }
+  },
+  "elementteil_lauf": {
+   "art": "ansatz",
+   "lernfaelle": 2518,
+   "merkmale": 82,
+   "falte_0_ohne_elementteil": 87.9,
+   "strafe": [
+    {
+     "strafe": 1000.0,
+     "treffer": 87.9
+    }
+   ],
+   "gewaehlt": 1000.0
+  }
+ }
+}

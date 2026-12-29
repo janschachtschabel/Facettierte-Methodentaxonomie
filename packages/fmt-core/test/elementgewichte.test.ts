@@ -69,6 +69,13 @@ describe('elementwahlAus', () => {
     expect(e.ansatz).toEqual({ gewichte: { sozialform: [2, -1] }, profile: { x: { sozialform: ['paar'] } } });
     expect(e.profile).toEqual({ a: { sozialform: ['gruppe'] } });
   });
+
+  it('baut den Teil der Ketten, wenn es Gewichte für sie gibt', () => {
+    const d = { ...daten, elemente: { ...daten.elemente, 'kette:k1': { sozialform: ['gruppe'] } } };
+    expect(elementwahlAus(d as never, g).kette).toBeUndefined();
+    const e = elementwahlAus(d as never, { version: 1, arten: { ...g.arten, kette: { sozialform: [1, 0] } } });
+    expect(e.kette).toEqual({ gewichte: { sozialform: [1, 0] }, profile: { k1: { sozialform: ['gruppe'] } } });
+  });
 });
 
 describe('merkmaleFehler', () => {
