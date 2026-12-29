@@ -129,6 +129,8 @@ export interface Elementwahl {
   merkmale: Record<string, { name: string; werte: Record<string, string> }>;
   /** Dasselbe für die didaktischen Ansätze (Kennung ohne „approach.“), wenn data/elementgewichte.json sie gewichtet. */
   ansatz?: { gewichte: Record<string, [number, number]>; profile: Record<string, Record<string, string[]>> };
+  /** Dasselbe für die Ketten (Kennung der Kette), wenn data/elementgewichte.json sie gewichtet. */
+  kette?: { gewichte: Record<string, [number, number]>; profile: Record<string, Record<string, string[]>> };
 }
 
 interface ElementmerkmaleRoh {
@@ -149,7 +151,12 @@ export function elementwahlAus(daten: ElementmerkmaleRoh, gewichte: Elementgewic
     return { gewichte: g, profile };
   };
   const merkmale = Object.fromEntries(daten.merkmale.map((m) => [m.id, { name: m.name, werte: m.werte }]));
-  return { ...teil('methode'), merkmale, ...(gewichte.arten.ansatz ? { ansatz: teil('ansatz') } : {}) };
+  return {
+    ...teil('methode'),
+    merkmale,
+    ...(gewichte.arten.ansatz ? { ansatz: teil('ansatz') } : {}),
+    ...(gewichte.arten.kette ? { kette: teil('kette') } : {})
+  };
 }
 
 /** Name eines Merkmals am Element zu einem Namen an der Stunde (oder er selbst). */

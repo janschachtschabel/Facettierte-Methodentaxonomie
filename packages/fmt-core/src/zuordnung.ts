@@ -4169,7 +4169,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined,
         merkmale: anfrage.merkmale
       };
-      const nachMerkmalen = data.kettenwerte ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
+      // Merkmale der Ketten (data/elementmerkmale.json) rechnen mit, wenn data/elementgewichte.json sie gewichtet (arten.kette).
+      const ek = data.elementwahl?.kette;
+      const esKette = ek ? elementStunde(anfrage) : undefined;
+      const ketteZusatz =
+        ek && esKette
+          ? (id: string) => ({
+              wert: elementteil(ek.gewichte, ek.profile[id], esKette),
+              gruende: elementGruende(ek.gewichte, ek.profile[id], esKette, 3).map((g) => ({ feld: g.merkmal, wert: g.wert, beitrag: g.beitrag }))
+            })
+          : undefined;
+      const nachMerkmalen = data.kettenwerte ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung, ketteZusatz) : null;
       const werteWahl = given(anfrage.zieltyp) ? null : nachMerkmalen;
       // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
       const grundText = ({ feld, wert }: { feld: string; wert: string }) => {
