@@ -28,24 +28,29 @@ Etiketten, die die Variante behauptet. Die Texte bleiben auf der Workstation; hi
 - BE: 200 eigens geschriebene Texte zur Binnendifferenzierung. BE diente bei der Wahl der Epoche des Dev-Modells, ist also nicht ganz unabhängig.
 - Prüfsummen und Zählungen: [`binnendifferenzierung-d2.json`](binnendifferenzierung-d2.json), [`binnendifferenzierung-be.json`](binnendifferenzierung-be.json).
 
-Bestätigt % / gefunden %, „Regeln und Stundenleser“ mit dem Vorrang von Commit ce95446f:
+Bestätigt % / gefunden %, Stand der App (Commit 81533995, Messung 8fbf8856):
 
 | Feld | D2 Regeln | D2 Regeln und Leser | D2 Leser allein | BE Regeln | BE Regeln und Leser | BE Leser allein |
 |---|---|---|---|---|---|---|
-| formen | 12,5 / 4,3 | 55,6 / 43,5 | 83,3 / 43,5 | 33,3 / 6,3 | 86,2 / 78,1 | 90,4 / 78,1 |
-| spannweite | – / 0 | 80,0 / 53,3 | 80,0 / 53,3 | 88,2 / 10,5 | 94,9 / 90,2 | 96,3 / 90,2 |
-| dimensionen | – / 0 | 87,5 / 53,8 | 87,5 / 53,8 | 56,3 / 5,1 | 89,8 / 88,8 | 90,8 / 88,8 |
+| formen | 12,5 / 4,3 | 83,3 / 43,5 | 83,3 / 43,5 | 33,3 / 6,3 | 90,4 / 78,1 | 90,4 / 78,1 |
+| spannweite | – / 0 | 80,0 / 53,3 | 80,0 / 53,3 | 88,2 / 10,5 | 96,3 / 90,2 | 96,3 / 90,2 |
+| dimensionen | – / 0 | 87,5 / 53,8 | 87,5 / 53,8 | 56,3 / 5,1 | 90,8 / 88,8 | 90,8 / 88,8 |
 | ziel | 50,0 / 20,0 | 66,7 / 40,0 | 100 / 20,0 | 91,3 / 34,4 | 94,8 / 90,2 | 96,4 / 86,9 |
 | steuerung | 20,0 / 3,4 | 58,3 / 48,3 | 70,0 / 48,3 | 100 / 45,5 | 93,2 / 93,2 | 92,9 / 88,6 |
 | grundlage | – / 0 | 33,3 / 100 | 33,3 / 100 | 63,6 / 16,3 | 79,5 / 81,4 | 79,5 / 81,4 |
 
-Die erste Messung (Commit e8b40059, Text ging überall vor) lag bei formen an BE bei 77,1 / 66,7 und bei dimensionen bei 86,1 / 79,8: Die Regeln
-überschrieben dort richtige Lesungen. Deshalb geht der Leser bei Art, Unterschieden und Lernstand vor.
+So kam es zu diesem Stand, in drei Messungen mit denselben Dateien:
 
-**Letzter Schritt (danach).** Auch mit Vorrang fügten die Regeln bei formen, spannweite und dimensionen noch Angaben hinzu, wo der Leser das Feld
-gelesen, aber nichts gefunden hatte: an D2 6 Formen, an BE 4 Formen, 2 Spannweiten und 2 Dimensionen. Keine davon trägt ein Etikett. Seitdem gilt
-dort nur der Leser, sobald er das Feld gelesen hat; ohne Lesung (etwa eine API-Anfrage ohne `merkmalsverteilung`) bleiben die Regeln. Damit fällt
-„Regeln und Leser“ bei diesen drei Feldern auf „Leser allein“; bei ziel und steuerung findet die Kombination mehr als der Leser allein und bleibt.
+1. Commit e8b40059, der Text ging überall vor: formen an BE 77,1 / 66,7, dimensionen 86,1 / 79,8. Die Regeln überschrieben richtige Lesungen.
+2. Commit ce95446f, der Leser geht bei Art, Unterschieden und Lernstand vor: formen an BE 86,2 / 78,1, an D2 55,6 / 43,5. Die Regeln fügten noch
+   Angaben hinzu, wo der Leser das Feld gelesen, aber nichts gefunden hatte: an D2 6 Formen, an BE 4 Formen, 2 Spannweiten und 2 Dimensionen.
+   Keine davon trägt ein Etikett.
+3. Commit 81533995: Hat der Leser ein solches Feld gelesen, gilt nur er. Ohne Lesung (etwa eine API-Anfrage ohne `merkmalsverteilung`) bleiben
+   die Regeln. Bei formen, spannweite und dimensionen ist „Regeln und Leser“ jetzt gleich „Leser allein“, gefunden wird gleich viel.
+
+Bei ziel und steuerung finden Regeln und Leser zusammen mehr als der Leser allein (BE: ziel 90,2 statt 86,9 %, steuerung 93,2 statt 88,6 %),
+deshalb geht dort der Text vor. An D2 ist die Genauigkeit dafür geringer (ziel 66,7 statt 100, steuerung 58,3 statt 70,0), bei nur 5 bzw. 29
+Etiketten.
 
 ## Grenzen
 
