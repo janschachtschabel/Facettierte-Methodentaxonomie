@@ -41,7 +41,8 @@ Quelle wie oben, Stand 739ccaef (geschärfte Aufträge, Werte und `auswerten.py`
 ohne Werkzeuge. Durchgang 2 (`voll-*-2`): zweit-E.jsonl (100) und zweit-H.jsonl (40), Seed 762. Durchgang 1 (`voll-*-1`): aus
 elemente.jsonl 545 Methoden, Ketten und Ansätze (E1 bis E4) und 239 Hilfen und Teilgruppen (H), Seed 761. Eine ungültige Antwort wurde
 einmal wiederholt und danach so übernommen; fehlte dann noch eine Antwort ganz, folgte ein weiterer Versuch. VH (`haiku-*`): die 140
-Elemente von Durchgang 2 mit claude-haiku-5-5, sonst gleich, Seed 763.
+Elemente von Durchgang 2 mit claude-haiku-5-5, sonst gleich, Seed 763. V3 (`voll-*-3`): die Elemente aus elemente.jsonl, die nicht in Durchgang 2
+waren (445 für E1 bis E4, 199 für H), ein zweites Mal wie Durchgang 1, Seed 764.
 
 | Datei | Zeilen | fehlen | erste Antwort ungültig | Zeilen mit Verstößen | Aufrufe | Tokens (davon Ausgabe) | Wochenkontingent danach | SHA-256 |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -55,16 +56,35 @@ Elemente von Durchgang 2 mit claude-haiku-5-5, sonst gleich, Seed 763.
 | voll-E3-1.jsonl | 545 | 0 | 2 | 0 | 70 | 991346 (357950) | 63 % | `54df058552e9a92501cc06350c64320e5a4a52bce02b54628777d2aad9ce4641` |
 | voll-E4-1.jsonl | 545 | 0 | 8 | 0 | 70 | 893413 (300384) | 64 % | `12a50e47d59ab49b44c9ab0d92463497d4eaf1e16d7c10962aeebd8aaeecacf0` |
 | voll-H-1.jsonl | 239 | 0 | 3 | 0 | 31 | 445261 (167973) | 64 % | `494a7370d2cb50766e7901eb095b171e5700aecaec8e5552675ea485ccbb7602` |
+| voll-E1-3.jsonl | 445 | 0 | 0 | 0 | 56 | 948688 (333428) | 65 % | `09d28ab8a211ff5791cb3bb995b39817dcf0cc20e323f5a9c67533d2a41d85be` |
+| voll-E2-3.jsonl | 445 | 0 | 34 | 0 | 61 | 926787 (256975) | 65 % | `342e53548fff73e71a13ebeeb01a1c4385b6f28d25e10f712d4f945e1784921f` |
+| voll-E3-3.jsonl | 445 | 0 | 1 | 0 | 57 | 812856 (294759) | 65 % | `b1d075b28d7cf503075f085a4dcf98ee0ee0391ffd53ef1691e41cf587827c2d` |
+| voll-E4-3.jsonl | 445 | 0 | 0 | 0 | 56 | 718825 (241457) | 65 % | `59f9e7702a9996bff09637341c2b2f24ffb4ecfa98e0fc727b10f92be6d1d4f4` |
+| voll-H-3.jsonl | 199 | 0 | 4 | 0 | 26 | 373121 (140257) | 65 % | `94e4fcb2f24b6d25b2d261c9aef8d562ea391dab37c9f1a6a8f086dd309c353d` |
 | haiku-E1.jsonl | 100 | 0 | 6 | 0 | 14 | 350769 (201641) | 64 % | `d9417f29051440946b91e499c7e9f956a495be4ab95050a1711c1a33cabde723` |
 | haiku-E2.jsonl | 100 | 0 | 4 | 0 | 14 | 301844 (152931) | 64 % | `c1ccf96f1d6a6573b93955f9f5d0e6be4210c1d3141c79b02078f9b6f226e418` |
 | haiku-E3.jsonl | 100 | 0 | 4 | 0 | 14 | 295347 (172533) | 64 % | `1fe962fafd2ff78e9481289aaeb46ac1f9d247021cdb523e34eeeea541acc67f` |
 | haiku-E4.jsonl | 100 | 0 | 6 | 2 | 14 | 238455 (123695) | 64 % | `3d2292df90f344667c542d5a86d2e0793bb43b4bfbd245c74a98cf31d0e10810` |
 | haiku-H.jsonl | 40 | 0 | 0 | 0 | 5 | 91470 (47022) | 64 % | `1630543abb7cb2175db50745a4ae83ee8da4e46ee419d94796692a4354f8359c` |
 
-Zusammen 438 Aufrufe, 6793303 Tokens (davon Ausgabe 2537285).
+Zusammen 694 Aufrufe, 10573580 Tokens (davon Ausgabe 3804161).
 
 ### Übernommene Verstöße
 
-- voll-E2-1 methode:kollegiale-fallberatung: lernwegorganisation: unbekannter Wert runds
+- voll-E2-1 methode:kollegiale-fallberatung: lernwegorganisation: unbekannter Wert runds (später in der Datei berichtigt:
+  nur noch `runden`, darum weicht ihre SHA-256 heute von der Tabelle ab, jetzt `1440fec20e9c27eebff6c63ef22f7bdb5c7fc66b3fd353579e1a868c14cf79a6`)
 - haiku-E4 ansatz:mehrsprachig: unterschied: unbekannter Wert sprache
 - haiku-E4 methode:ki-textfeedback: hilfefunktion: unbekannter Wert rueckmeldung
+
+## Urteile zu den strittigen Angaben
+
+Stand 0e647f54: S-AUFTRAG.md als Systemanweisung, Eingang strittig.jsonl, Opus 5.6 ohne Werkzeuge, Aufwand medium, 15 Elemente je Aufruf,
+gemischt (urteil-1: alle 482 Elemente, Seed 931; urteil-2: die 60 aus strittig-zweit.txt, Seed 932). Geprüft mit endstand.py; gemeldete
+Elemente höchstens zweimal neu gefragt.
+
+| Datei | Zeilen | Elemente mit Verstoß am Ende | Angaben | offene Angaben | verworfene Antworten | Aufrufe | Tokens Eingabe | davon aus dem Cache | Tokens Ausgabe | SHA-256 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| urteil-1.jsonl | 482 | 0 | 1556 | 0 | 0 | 33 | 613562 | 21870 | 51320 | `86a815ce2c6376e028a7c8f25cdaf5a32706ef20c61e9e66103bc738211bae07` |
+| urteil-2.jsonl | 60 | 0 | 194 | 0 | 0 | 4 | 76510 | 2916 | 6313 | `6c21d2950e11fc88ec327cbf8f99f7544b3f65b48262269a096c7c1cf1c3df5c` |
+
+Offen geblieben: nichts.
