@@ -15,7 +15,7 @@ export const PRO_SEITE_MAX = 100;
 const WEITERE: Record<string, string> = {
   differenzierung: 'Lernvoraussetzungen, Schnellprofile, Personas und Handlungsebenen der Differenzierung (suche = Oberkategorie)',
   katalog: 'Ketten mit Schritten, Passungsregeln, Planungsprofile, W-Felder, Teilgruppen-Tabelle, Zahl der Methoden',
-  stundenmerkmale: 'Merkmalsblatt: neun Merkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln',
+  stundenmerkmale: 'Merkmalsblatt: neun Kernmerkmale der Ablaufwahl und didaktischer Ansatz (die übrigen unter elementmerkmale) mit allen Werten, Erklärungen und Leseregeln',
   elementmerkmale: 'Merkmale der Methoden, Ansätze, Abläufe, Hilfen und Teilgruppen mit ihren Fragen (suche = Merkmal, dann mit Werten)',
   suchvertrag: 'Angaben der Suche nach Lernhandlung (search_methods modus lernhandlung) mit Werten und Beispiel'
 };

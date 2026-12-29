@@ -2,7 +2,7 @@
 
 Anlass: Die ausgelieferte Tabelle `data/kettenwerte.json` gewichtet nur neun Merkmale (ausgangspunkt, arbeitsgegenstand, hauptarbeitsform,
 stundenprodukt, stundenfunktion, sozialform, vorlauf, zielart, handlung). `kettenwerte-kandidat.json` gewichtet alle Köpfe des Stundenlesers
-(538 Spalten „kopf=wert“, dieselben 38 Ketten). `data/kettenwerte.json` ist noch nicht ersetzt.
+(538 Spalten „kopf=wert“, dieselben 38 Ketten). Seit 29.12. ist er als `data/kettenwerte.json` eingebaut (Messung mit allen Lesern: `evaluation/elementwahl/ALLE-MERKMALE.md`).
 
 ## Lernen (`scripts/kettenmodell/trainiere_alle_werte.py`)
 
@@ -26,8 +26,8 @@ Passende Kette in %, gepaart, 95-%-Bereich (Bootstrap über Fälle). Heute = `da
 
 Maßstab bei (a) und (b): `kette_ok` der zurückgehaltenen Abläufe (`training-paket-2026-12-25-2/daten-zurueckgehalten.jsonl`, dd579cf2…;
 im 85er-Paket gleich). Vorhersagen: `geistbert-v4-zurueckgehalten.jsonl` (e1eb023f…), für (b) dieselben auf die neun Köpfe gekürzt (e68a9fcd…);
-D2: `geistbert-d2-dev.jsonl`. Keine Prüfung ist gesichert schlechter; alle drei sind gesichert besser. Die Messung mit Haiku und GeistBERT an den
-400 steht noch aus. Testsatz nicht gelesen.
+D2: `geistbert-d2-dev.jsonl`. Keine Prüfung ist gesichert schlechter; alle drei sind gesichert besser. Mit Haiku und GeistBERT an den 400: +5,0 (+2,1 bis +7,9),
+`messung-d2-leser.json`. Testsatz nicht gelesen.
 
 ## Grenzen
 

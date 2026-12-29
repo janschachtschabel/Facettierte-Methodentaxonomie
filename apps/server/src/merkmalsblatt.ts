@@ -7,7 +7,7 @@ import type { CatalogStore } from './catalog-store.js';
  * mit denen gemessen wurde (evaluation/kettenfix/llm, evaluation/ansaetze/A-AUFTRAG.md).
  */
 
-/** Die neun Merkmale der Ablaufwahl, dazu der didaktische Ansatz des Registers und die direkt genannte Kette. */
+/** Die neun Kernmerkmale der Ablaufwahl (die übrigen gehen über das Feld merkmale ein), dazu der didaktische Ansatz des Registers und die direkt genannte Kette. */
 export const MERKMALSBLATT_FELDER = [
   'ausgangspunkt',
   'arbeitsgegenstand',
@@ -90,7 +90,7 @@ export function merkmalsblatt(store: CatalogStore): Merkmalsblatt {
   return {
     hinweis:
       'Merkmale einer Stunde mit allen möglichen Werten. Lies sie aus dem Text und gib sie bei plan_scenario in facetten, bei REST als Felder der Anfrage mit. ' +
-      'Die ersten neun wählen den Ablauf; ansatzfamilie zählt bei ansatzVorschlaege neben den Merkmalen zur Hälfte und ändert den Ablauf nicht. ' +
+      'Die ersten neun sind der Kern der Ablaufwahl; alle übrigen Merkmale (Feld merkmale, Werte unter describe_vocabulary feld elementmerkmale) gehen gewichtet in Ablauf- und Ansatzwahl ein. ansatzfamilie zählt bei ansatzVorschlaege neben den Merkmalen zur Hälfte und ändert den Ablauf nicht. ' +
       'kettennennung ist deine eigene Einschätzung des Ablaufs: Weicht sie von der Wahl aus den Merkmalen ab, steht sie in weitereKetten vorn (genannt: true).',
     regeln: MERKMALSBLATT_REGELN,
     merkmale

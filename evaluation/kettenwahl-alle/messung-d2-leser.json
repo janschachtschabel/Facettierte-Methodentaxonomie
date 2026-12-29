@@ -1,0 +1,75 @@
+{
+ "aufgabe": "kette",
+ "faelle": 400,
+ "koepfe": 85,
+ "leser": {
+  "Haiku": {
+   "heute": [
+    83.0,
+    79.3,
+    86.7
+   ],
+   "Kandidat": [
+    87.8,
+    84.5,
+    91.0
+   ],
+   "gegen heute": [
+    4.8,
+    1.3,
+    8.2
+   ]
+  },
+  "Haiku und GeistBERT": {
+   "heute": [
+    87.5,
+    84.3,
+    90.7
+   ],
+   "Kandidat": [
+    92.5,
+    89.9,
+    95.1
+   ],
+   "gegen heute": [
+    5.0,
+    2.1,
+    7.9
+   ]
+  },
+  "GeistBERT": {
+   "heute": [
+    86.8,
+    83.4,
+    90.1
+   ],
+   "Kandidat": [
+    89.5,
+    86.5,
+    92.5
+   ],
+   "gegen heute": [
+    2.8,
+    0.6,
+    4.9
+   ]
+  },
+  "GeistBERT, nur neun Merkmale und Ansatz": {
+   "heute": [
+    86.8,
+    83.4,
+    90.1
+   ],
+   "Kandidat": [
+    87.0,
+    83.7,
+    90.3
+   ],
+   "gegen heute": [
+    0.2,
+    -1.8,
+    2.3
+   ]
+  }
+ }
+}

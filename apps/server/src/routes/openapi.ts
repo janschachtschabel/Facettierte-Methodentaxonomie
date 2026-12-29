@@ -209,7 +209,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
           parameters: [abfrage('herkunft', '1: Register wie gespeichert, mit Herkunftsfeldern (legacy)')]
         })
       },
-      '/api/stundenmerkmale': { get: kurz('Merkmalsblatt für Sprachmodelle: neun Merkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln') },
+      '/api/stundenmerkmale': { get: kurz('Merkmalsblatt für Sprachmodelle: neun Kernmerkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln') },
       '/api/elementmerkmale': { get: kurz('Merkmale der Elemente mit Fragen und Werten, dazu die Kennungen aller Elemente mit Angaben (von Sprachmodellen bestimmt; die Merkmale der Methoden ordnen auch die Wahl, Anfragefeld merkmale)') },
       '/api/elementmerkmale/{element}': {
         get: kurz('Merkmale eines Elements: was zum Kern gehört, möglich ist oder eher nicht dazugehört (z. B. methode:abc-liste, ansatz:spielbasiert; Methoden auch ohne Vorsilbe)', {

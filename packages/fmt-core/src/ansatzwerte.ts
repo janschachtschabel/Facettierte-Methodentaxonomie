@@ -1,6 +1,7 @@
 /**
  * Welcher didaktische Ansatz passt zur Stunde? Eine Gewichtstabelle (data/ansatzwerte.json, scripts/kettenmodell/
- * trainiere_ansatzwerte.py) verrechnet die neun Merkmale der Kettenwahl und das Ansatzfeld, wie bei der Kette. Gemessen am
+ * trainiere_ansatzwerte.py, seit 2026-12-29 mit den Gewichten aller übrigen Merkmale aus aufsatz.py, evaluation/elementwahl/ALLE-MERKMALE.md)
+ * verrechnet alle Merkmale, wie bei der Kette. Gemessen am
  * 26.12.2026 (evaluation/ansaetze/ERGEBNIS.md): Der erste Vorschlag passt in rund drei Vierteln der Fälle, einer von zweien
  * in 86 %. Deshalb nennt die App zwei.
  * Nennt ein Sprachmodell den Ansatz zusätzlich direkt (Anfragefeld ansatzfamilie), zählen Nennung und Merkmale je zur Hälfte:
