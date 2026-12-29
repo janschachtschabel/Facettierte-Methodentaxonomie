@@ -30,3 +30,18 @@ der Kandidat hat sie nie gesehen. Dieselbe Bauart wie heute, ohne D2 gelernt, er
 (88,0, 92,5, 91,2), aber nicht gepaart. Für eine Entscheidung fehlt die gepaarte Messung gegen eine ohne D2 gelernte Tabelle heutiger Bauart.
 
 An den zurückgehaltenen Abläufen lässt sich der Ansatz nicht messen: Sie haben kein Ansatzetikett. Testsatz nicht gelesen.
+
+## Faire Messung an D2 (`messung-d2-fair.json`)
+
+Gegenüber: heutige Bauart ohne D2 gelernt (`ansatzwerte-heute-ohne-d2.json`, Elementteil `elementgewichte-ansatz-heute-ohne-d2.json`).
+`kandidat_messen.py` rechnet den Elementteil jetzt wahlweise mit (`--elemente-heute`, `--elemente-kandidat`). Gepaart, 95-%-Bereich.
+
+| Leser | heute (Tabelle) | heute mit Elementteil | Kandidat (85 Köpfe) | gegen heute (Tabelle) | gegen heute mit Elementteil |
+|---|---:|---:|---:|---:|---:|
+| Haiku | 85,5 | 86,8 | 88,0 | +2,5 (−0,3 bis +5,3) | +1,2 (−1,2 bis +3,7) |
+| Haiku und GeistBERT | 89,5 | 91,2 | 92,5 | +3,0 (+0,8 bis +5,2) | +1,2 (−0,8 bis +3,3) |
+| GeistBERT | 90,0 | 91,0 | 91,2 | +1,2 (−1,0 bis +3,5) | +0,2 (−2,0 bis +2,5) |
+| GeistBERT, nur neun Köpfe und ansatz | 88,5 | 87,0 | 87,2 | −1,2 (−2,9 bis +0,4) | +0,2 (−1,6 bis +2,1) |
+
+Der Kandidat ist bei keinem Leser gesichert schlechter, auch nur mit den Kernköpfen nicht; gegen die Tabelle allein mit Haiku und GeistBERT
+gesichert besser. Damit erfüllt er die Regel. Der Kandidat hat keinen eigenen Elementteil.

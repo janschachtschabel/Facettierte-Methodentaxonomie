@@ -10,6 +10,10 @@ darf der Kandidat nicht schlechter wählen). Treffer: Kette die erste Wahl, Ansa
 
 Beim Ansatz dürfen --sechs und --sieben fehlen: Dann sind die Prüffälle die Fälle von D2.jsonl mit Ansatzlesung (A.jsonl), Haiku- und
 GeistBERT-Lesung; passend sind erste und zweite Wahl der Ansatzlesung, wie in ansatzfaelle.
+
+--elemente-heute / --elemente-kandidat: Elementteil zur jeweiligen Tabelle ({merkmal: [Passung, Widerspruch]} oder data/elementgewichte.json
+mit arten.<aufgabe>), wie elementteil in packages/fmt-core/src/elementgewichte.ts zur Summe addiert; Profile kette:/ansatz:<id> aus
+data/elementmerkmale.json.
 """
 import json
 import os
@@ -23,21 +27,39 @@ from mehrere_leser import aus_geistbert, aus_llm, gemeinsam
 from merkmale_messen import FELDER, lies
 from neue_merkmale_kette import zusammen
 from parameter_messen import bereich, gewinn, lade
+from zurueckgehalten_kette import WURZEL, elementteil, stundenwerte
 
 
-def wahl(tab, zeile):
-    return dict(zip(tab.kandidaten, softmax(tab.z(zeile)[None, :])[0]))
+def wahl(tab, zeile, elemente=None, profile=None):
+    z = tab.z(zeile)
+    if elemente:
+        sw = stundenwerte(zeile)
+        z = z + np.array([elementteil(elemente, (profile or {}).get(k), sw) for k in tab.kandidaten])
+    return dict(zip(tab.kandidaten, softmax(z[None, :])[0]))
 
 
-def vergleiche(heute, kandidat, faelle, leser, aufgabe):
+def elementdatei(pfad, aufgabe):
+    with open(pfad, encoding='utf8') as f:
+        d = json.load(f)
+    return d['arten'][aufgabe] if 'arten' in d else d
+
+
+def elementprofile(aufgabe, pfad=None):
+    with open(pfad or os.path.join(WURZEL, 'data', 'elementmerkmale.json'), encoding='utf8') as f:
+        d = json.load(f)
+    v = f'{aufgabe}:'
+    return {k[len(v):]: p for k, p in d['elemente'].items() if k.startswith(v)}
+
+
+def vergleiche(heute, kandidat, faelle, leser, aufgabe, elemente=(None, None), profile=None):
     """Je Leser: Treffer heute und mit dem Kandidaten [Wert, 2,5 %, 97,5 %] und der gepaarte Unterschied in Prozentpunkten."""
     t_heute, t_neu = Tabelle(heute, aufgabe), Tabelle(kandidat, aufgabe)
     k = 1 if aufgabe == 'kette' else 2
     out = {}
     for name, lies_fall in leser.items():
         r = {}
-        for v, tab in (('heute', t_heute), ('Kandidat', t_neu)):
-            r[v] = [(0.0, treffer_unter(wahl(tab, lies_fall(d['fall'])), d['ok'], k)) for d in faelle]
+        for v, tab, el in (('heute', t_heute, elemente[0]), ('Kandidat', t_neu, elemente[1])):
+            r[v] = [(0.0, treffer_unter(wahl(tab, lies_fall(d['fall']), el, profile), d['ok'], k)) for d in faelle]
         out[name] = {v: [round(100 * y, 1) for y in bereich([t[1] for t in x])] for v, x in r.items()}
         out[name]['gegen heute'] = [round(y, 1) for y in gewinn(r['Kandidat'], r['heute'])['passend']]
     return out
@@ -48,7 +70,8 @@ def ansatz_pruefaelle(faelle, A):
     return [{'fall': f, 'ok': set(wahlen(A[f]))} for f in faelle if f in A and wahlen(A[f])]
 
 
-def main(aufgabe, kandidat, ziel, heute, lesungen, haiku, geistbert, sechs=None, sieben=None, ansaetze=None):
+def main(aufgabe, kandidat, ziel, heute, lesungen, haiku, geistbert, sechs=None, sieben=None, ansaetze=None, elemente_heute=None,
+         elemente_kandidat=None):
     D2, H, gb = lies(lesungen, 'D2.jsonl'), zusammen(haiku), lies(geistbert)
     if aufgabe == 'ansatz' and not (sechs and sieben):
         faelle = ansatz_pruefaelle(sorted(D2), lies(ansaetze, 'A.jsonl'))
@@ -70,7 +93,10 @@ def main(aufgabe, kandidat, ziel, heute, lesungen, haiku, geistbert, sechs=None,
         t_heute = json.load(f)
     with open(kandidat, encoding='utf8') as f:
         t_neu = json.load(f)
-    e = {'aufgabe': aufgabe, 'faelle': len(pruef), 'koepfe': len(koepfe), 'leser': vergleiche(t_heute, t_neu, pruef, leser, aufgabe)}
+    el = tuple(elementdatei(p, aufgabe) if p else None for p in (elemente_heute, elemente_kandidat))
+    profile = elementprofile(aufgabe) if any(el) else None
+    e = {'aufgabe': aufgabe, 'faelle': len(pruef), 'koepfe': len(koepfe), 'elementteil': {'heute': bool(el[0]), 'Kandidat': bool(el[1])},
+         'leser': vergleiche(t_heute, t_neu, pruef, leser, aufgabe, el, profile)}
     for n, x in e['leser'].items():
         print(f'{n:40}', 'heute %.1f (%.1f bis %.1f)' % tuple(x['heute']), '| Kandidat %.1f (%.1f bis %.1f)' % tuple(x['Kandidat']),
               '| %+.1f (%+.1f bis %+.1f)' % tuple(x['gegen heute']), flush=True)
@@ -85,4 +111,4 @@ if __name__ == '__main__':
     argv = [a for a in sys.argv[1:] if not a.startswith('--')]
     if len(argv) != 3 or argv[0] not in ('kette', 'ansatz'):
         sys.exit(__doc__)
-    main(*argv, **schalter)
+    main(*argv, **{k.replace('-', '_'): v for k, v in schalter.items()})
