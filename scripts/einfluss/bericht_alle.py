@@ -36,7 +36,14 @@ def satz_tabelle(name, d, n=15):
     a, f = d['anteil'], d['shapley_fehler']
     zeilen = [f'### {name}', '', f'{d["faelle"]} Fälle, {len(d["merkmale"])} Merkmale, {d["zielwerte"]} Zielwerte. Erklärter Anteil aller Merkmale zusammen: '
               f'**{spanne(a["gesamt"])} %**.', '',
-              '| Merkmal | Shapley | allein | zuletzt hinzu | belegt |', '|---|---:|---:|---:|---:|']
+              ]
+    mengen = [m.removeprefix('menge|') for m in a if m.startswith('menge|')]
+    if mengen:
+        zeilen += ['| Merkmale | erklärter Anteil | alle übrigen fügen hinzu |', '|---|---:|---:|']
+        zeilen += [f'| {m} | {spanne(a["menge|" + m])} | {spanne(a["zusatz zu|" + m])} |' for m in mengen]
+        zeilen.append(f'| alle {len(d["merkmale"])} | {spanne(a["gesamt"])} | |')
+        zeilen.append('')
+    zeilen += ['| Merkmal | Shapley | allein | zuletzt hinzu | belegt |', '|---|---:|---:|---:|---:|']
     for m, s in sorted(a['shapley'].items(), key=lambda x: -x[1])[:n]:
         zeilen.append(f'| {m} | {zahl(s)} ± {zahl(f[m])} | {spanne(a["allein"][m])} | {spanne(a["zuletzt"][m])} | {round(100 * d["belegt"][m])} % |')
     summe = {}
@@ -66,6 +73,15 @@ def app_tabelle(d, n=12):
     return zeilen
 
 
+# Kette an 6.863 zurückgehaltenen Abläufen, GeistBERT Fassung 4 liest, ausgelieferte Kettentabelle (seit 26.12. unverändert); gerechnet am
+# 29.12. gegen 1 Uhr auf der Workstation (Messung zu PR 175). Treffer mit allen neun Merkmalen 87,3 %; ohne jedes Merkmal 0,04 %.
+ABLAEUFE_APP = {'faelle': 6863, 'treffer': 87.3, 'merkmale': {
+    'hauptarbeitsform': {'treffer': -6.5, 'wechsel': 25.9}, 'zielart': {'treffer': -6.4, 'wechsel': 29.3},
+    'arbeitsgegenstand': {'treffer': -4.9, 'wechsel': 26.8}, 'ausgangspunkt': {'treffer': -3.3, 'wechsel': 20.3},
+    'sozialform': {'treffer': -2.6, 'wechsel': 19.9}, 'stundenprodukt': {'treffer': -2.3, 'wechsel': 13.5},
+    'vorlauf': {'treffer': -2.1, 'wechsel': 13.8}, 'stundenfunktion': {'treffer': -2.0, 'wechsel': 12.9}, 'handlung': {'treffer': -1.3, 'wechsel': 16.8}}}
+
+
 def main(ordner, ausgabe, tabellen):
     aus, md = {'stand': '2026-12-29', 'messplan': 'docs/superpowers/plans/2026-12-29-einfluss-alle-merkmale.md', 'vorhersagekraft': {}}, []
     for ziel, datei, name in SAETZE:
@@ -79,6 +95,7 @@ def main(ordner, ausgabe, tabellen):
     p = os.path.join(ordner, 'wlo-app.json')
     if os.path.exists(p):
         aus['wirkung_in_der_app'] = json.load(open(p, encoding='utf8'))
+        aus['wirkung_in_der_app_ablaeufe_kette'] = ABLAEUFE_APP
         md += ['## Wirkung in der App', ''] + app_tabelle(aus['wirkung_in_der_app'])
     with open(ausgabe, 'w', encoding='utf8', newline='\n') as f:
         json.dump(aus, f, ensure_ascii=False, indent=1)

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "hinweis": "Erzeugt von scripts/methodenwahl/elementwahl_methoden.py; nicht von Hand ändern. Je Merkmal am Element: [Passung, Widerspruch]. Messung: evaluation/elementwahl/ERGEBNIS.md.",
+ "hinweis": "Erzeugt von scripts/methodenwahl/elementwahl_methoden.py; nicht von Hand ändern. Je Merkmal am Element: [Passung, Widerspruch]. Messung: evaluation/elementwahl/ERGEBNIS.md. Ansätze (arten.ansatz): scripts/kettenfix/vergleich/aufsatz.py --schreiben, evaluation/elementwahl/ALLE-MERKMALE.md.",
  "faelle": 3123,
  "arten": {
   "methode": {
@@ -383,6 +383,284 @@
    "vorliebe": [
     0.818,
     0.19
+   ]
+  },
+  "ansatz": {
+   "zielart": [
+    -0.339,
+    0.007
+   ],
+   "kompetenzbereich": [
+    0.073,
+    -0.073
+   ],
+   "wissensart": [
+    0.274,
+    0.181
+   ],
+   "lernprozess": [
+    0.239,
+    0.109
+   ],
+   "anforderungsbereich": [
+    -0.085,
+    -0.113
+   ],
+   "begleitziel": [
+    0.654,
+    -0.115
+   ],
+   "stoffumfang": [
+    0.033,
+    -0.339
+   ],
+   "komplexitaet": [
+    0.216,
+    0.149
+   ],
+   "sprachanforderung": [
+    0.08,
+    0.202
+   ],
+   "zerlegbarkeit": [
+    0.708,
+    -0.125
+   ],
+   "strittigkeit": [
+    0.081,
+    -0.062
+   ],
+   "entdeckbarkeit": [
+    -0.079,
+    -0.035
+   ],
+   "stundenfunktion": [
+    -0.052,
+    -0.191
+   ],
+   "ausgangspunkt": [
+    -0.044,
+    -0.017
+   ],
+   "anlass": [
+    0.2,
+    -0.099
+   ],
+   "aufhaenger": [
+    0.228,
+    -0.151
+   ],
+   "problemfunktion": [
+    0.171,
+    0.045
+   ],
+   "erkenntnisweg": [
+    0.352,
+    -0.114
+   ],
+   "reihenfolge": [
+    -0.027,
+    0.017
+   ],
+   "untersuchung": [
+    -0.062,
+    -0.031
+   ],
+   "input": [
+    0.141,
+    0.175
+   ],
+   "wissensquelle": [
+    0.249,
+    0.041
+   ],
+   "aktivierung": [
+    0.01,
+    0.427
+   ],
+   "vorlauf": [
+    -0.139,
+    -0.702
+   ],
+   "erfahrungslernen": [
+    0.209,
+    0.008
+   ],
+   "reflexion": [
+    0.293,
+    0.206
+   ],
+   "transfer": [
+    0.277,
+    -0.097
+   ],
+   "uebung": [
+    0.045,
+    -0.138
+   ],
+   "ansatz": [
+    0.066,
+    0.003
+   ],
+   "hauptarbeitsform": [
+    -0.273,
+    -0.182
+   ],
+   "handlung": [
+    -0.188,
+    -0.102
+   ],
+   "facharbeitsweise": [
+    0.12,
+    -0.142
+   ],
+   "aktivitaet": [
+    0.016,
+    -0.314
+   ],
+   "kreativitaet": [
+    0.143,
+    -0.095
+   ],
+   "arbeitsgegenstand": [
+    -0.25,
+    0.001
+   ],
+   "ausdruck": [
+    0.038,
+    -0.305
+   ],
+   "diskurs": [
+    0.075,
+    -0.016
+   ],
+   "perspektiven": [
+    -0.036,
+    -0.265
+   ],
+   "praxis": [
+    0.329,
+    -0.306
+   ],
+   "anwendungsfeld": [
+    0.394,
+    -0.419
+   ],
+   "spielform": [
+    -0.023,
+    -0.088
+   ],
+   "verfahren": [
+    0.394,
+    0.053
+   ],
+   "entscheidungsrecht": [
+    0.277,
+    0.005
+   ],
+   "loesungsweg": [
+    0.089,
+    -0.233
+   ],
+   "problemstruktur": [
+    0.006,
+    -0.021
+   ],
+   "rolle": [
+    0.441,
+    0.063
+   ],
+   "regelung": [
+    0.025,
+    0.056
+   ],
+   "lernwegorganisation": [
+    0.125,
+    -0.366
+   ],
+   "sozialform": [
+    -0.301,
+    0.007
+   ],
+   "wer-mit-wem": [
+    0.311,
+    0.021
+   ],
+   "zusammenarbeit": [
+    -0.184,
+    -0.051
+   ],
+   "abhaengigkeit": [
+    -0.119,
+    -0.186
+   ],
+   "lernendenrolle": [
+    -0.076,
+    -0.124
+   ],
+   "informationsverteilung": [
+    -0.193,
+    -0.167
+   ],
+   "informationsfluss": [
+    0.169,
+    0.061
+   ],
+   "gruppenbildung": [
+    0.303,
+    -0.173
+   ],
+   "zusammenfuehrung": [
+    0.3,
+    0.264
+   ],
+   "ergebnistraeger": [
+    0.266,
+    -0.354
+   ],
+   "bewegungsmuster": [
+    0.01,
+    -0.172
+   ],
+   "stundenprodukt": [
+    -0.02,
+    -0.002
+   ],
+   "produktart": [
+    -0.137,
+    0.124
+   ],
+   "darstellungsform": [
+    0.317,
+    0.193
+   ],
+   "sicherung": [
+    0.132,
+    -0.152
+   ],
+   "rueckmeldung": [
+    0.48,
+    -0.175
+   ],
+   "rueckmeldeform": [
+    0.317,
+    -0.067
+   ],
+   "beurteilung": [
+    0.296,
+    -0.196
+   ],
+   "unterstuetzung": [
+    0.376,
+    -0.188
+   ],
+   "material": [
+    0.194,
+    0.134
+   ],
+   "vorliebe": [
+    0.472,
+    0.066
    ]
   }
  }

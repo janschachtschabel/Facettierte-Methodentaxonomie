@@ -19,6 +19,16 @@ const { loadFmtData } = await imp('load-data.ts');
 const { merkmale, rangNachWerten, werteKette } = await imp('kettenwerte.ts');
 const { elementteil, merkmalAmElement, stundenwerte } = await imp('elementgewichte.ts');
 const { methodenmerkmaleFuerWerte, methodenwert, stundeFuerWerte } = await imp('methodenwerte.ts');
+const { holm, mcnemar } = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), 'statistik.mts')).href);
+/** Gruppen, die zusammen weggelassen werden (wie bericht_alle.py); alle übrigen Merkmale bilden „weitere Merkmale“. */
+const GRUPPEN: Record<string, string[]> = {
+  'Kern der Stunde (7)': ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf'],
+  'Ziel (2)': ['zielart', 'handlung'],
+  'Rahmen': ['bildungsstufe', 'fach', 'fachbereich', 'planungsprofil'],
+  'Kette': ['kette', 'ablaufkette'],
+  'Ansatz (gelesen)': ['ansatz']
+};
+const benannt = new Set(Object.values(GRUPPEN).flat());
 
 type Fall = { fall: string; gruppe?: string; art: 'kette' | 'ansatz' | 'methoden'; m: Record<string, string[]>; ok: string[] };
 const [eingang, grossDatei, aus] = process.argv.slice(2);
@@ -149,8 +159,14 @@ for (const f of faelle) {
     basis[ziel].faelle += 1;
     if (x.treffer !== null) { basis[ziel].treffer.push(x.treffer); basis[ziel].gruppen.push(g); }
   }
-  for (const feld of Object.keys(f.m)) {
-    const { [feld]: _weg, ...ohne } = f.m;
+  const weglassen: Array<[string, string[]]> = [
+    ...Object.keys(f.m).map((feld) => [feld, [feld]] as [string, string[]]),
+    ...Object.entries(GRUPPEN).map(([g, fs]) => [`Gruppe: ${g}`, fs] as [string, string[]]),
+    ['Gruppe: weitere Merkmale', Object.keys(f.m).filter((k) => !benannt.has(k))]
+  ];
+  for (const [feld, felder] of weglassen) {
+    if (!felder.some((k) => k in f.m)) continue;
+    const ohne = Object.fromEntries(Object.entries(f.m).filter(([k]) => !felder.includes(k)));
     const o = wahl(f, ohne);
     for (const [ziel, x] of Object.entries(b)) {
       const y = o?.[ziel];
@@ -162,12 +178,18 @@ for (const f of faelle) {
 }
 for (const [ziel, felder] of Object.entries(roh)) {
   const n = basis[ziel].faelle;
+  // Gepaarter Vorzeichentest je Merkmal (bei Treffern 0/1 der exakte McNemar-Test), Holm-korrigiert über die Merkmale eines Ziels
+  // und getrennt über die Gruppen. Er rechnet je Fall, nicht je Anbieter; der Bereich der Ziehungen berücksichtigt die Anbieter.
+  const p = Object.fromEntries(Object.entries(felder).map(([feld, r]) => [feld, mcnemar(r.diff.filter((d) => d < 0).length, r.diff.filter((d) => d > 0).length)]));
+  const teil = (gr: boolean) => Object.fromEntries(Object.entries(p).filter(([k]) => k.startsWith('Gruppe: ') === gr));
+  const ph = { ...holm(teil(false)), ...holm(teil(true)) };
   ergebnis[ziel] = {
     faelle: n,
     treffer: bereich(basis[ziel].treffer, basis[ziel].gruppen),
     merkmale: Object.fromEntries(
       Object.entries(felder)
-        .map(([feld, r]) => [feld, { belegt: Math.round((1000 * r.wechsel.length) / n) / 10, wechsel: Math.round((1000 * r.wechsel.reduce((a, b) => a + b, 0)) / n) / 10, treffer: bereich(r.diff, r.gruppen) }] as const)
+        .map(([feld, r]) => [feld, { belegt: Math.round((1000 * r.wechsel.length) / n) / 10, wechsel: Math.round((1000 * r.wechsel.reduce((a, b) => a + b, 0)) / n) / 10, treffer: bereich(r.diff, r.gruppen),
+          schlechter: r.diff.filter((d) => d < 0).length, besser: r.diff.filter((d) => d > 0).length, p: p[feld], p_holm: ph[feld] }] as const)
         .sort((a, b) => b[1].wechsel - a[1].wechsel)
     )
   };
@@ -177,6 +199,8 @@ fs.writeFileSync(
   aus,
   JSON.stringify({ stand: '2026-12-29', messplan: 'docs/superpowers/plans/2026-12-29-einfluss-alle-merkmale.md', pruefsumme: hash(eingang),
     hinweis: 'wechsel: Anteil aller Fälle in Prozent, in denen die erste Wahl ohne das Merkmal anders ausfällt (Fälle ohne das Merkmal zählen als 0); treffer: Änderung der Trefferquote in Prozentpunkten [Wert, 2,5 %, 97,5 %]',
+    test: 'p: zweiseitiger exakter Vorzeichentest je Fall (McNemar bei Treffern 0/1) über schlechter (Treffer nur mit dem Merkmal) und besser; p_holm: Holm-korrigiert über die Merkmale eines Ziels, getrennt über die Gruppen. Gruppe: alle Merkmale der Gruppe zugleich weggelassen.',
+    seed: 42, ziehungen: 2000, software: { node: process.version },
     tabellen: process.env.FALTEN ? 'Methoden je Falte ohne ihre Fälle gelernt (fünf Falten nach Anbieter); Kette und Ansatz ausgeliefert' : 'ausgeliefert (data/)',
     ziele: ergebnis }, null, 1) + '\n'
 );
