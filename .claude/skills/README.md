@@ -31,7 +31,7 @@ Modell); der Stand ist unten festgehalten.
 
 | Ordner | Quelle und Stand | Lizenz | Wofür |
 | --- | --- | --- | --- |
-| `academic-paper` | https://github.com/Imbad0202/academic-research-skills (ARS v3.24.5, Commit c9b13b7, Skill-Version 3.3.1), von Cheng-I Wu | **CC BY-NC 4.0**, siehe `LICENSE-academic-research-skills` | Gliederung (`plan`, `outline-only`), Literaturreview (`lit-review`), Abstract, Zitierprüfung (`citation-check`), KI-Offenlegung (`disclosure`), Umgang mit Gutachten (`revision-coach`, `rebuttal-audit`) |
+| `academic-paper` | https://github.com/Imbad0202/academic-research-skills (ARS v3.24.5, Commit c9b13b7, Skill-Version 3.3.1), von Cheng-I Wu | **CC BY-NC 4.0**, siehe `LICENSE-academic-research-skills` | ganzer Entwurf (`full`), Gliederung (`plan`, `outline-only`), Literaturreview (`lit-review`), Abstract, Zitierprüfung (`citation-check`), KI-Offenlegung (`disclosure`), Umgang mit Gutachten (`revision-coach`, `rebuttal-audit`) |
 | `academic-paper-reviewer` | wie oben, Skill-Version 1.11.1 | **CC BY-NC 4.0** | simulierte Begutachtung des eigenen Entwurfs (Herausgeber, Methodik, Fach, Perspektive, Devil's Advocate) |
 | `ref-verify` | https://github.com/Moonweave-Research/ref-verify (v1.3.3, Commit e713815) | MIT, siehe `LICENSE-ref-verify` | deterministische Prüfung von DOIs, Literaturlisten (BibTeX, RIS, Text) und Aussagen gegen Abstracts über Crossref, OpenAlex, Semantic Scholar, PubMed; erkennt in Crossref markierte Rückzüge |
 | `literatur-suche` | Eigenbau des Projekts (erweitert 2026-12-11) | Apache-2.0 wie das Repo | Suche in OpenAlex, Crossref, DNB (Bücher mit ISBN/URN), ERIC, Semantic Scholar, arXiv, DOAJ, CORE; Suchprotokoll; legale Open-Access-Volltexte zu einer DOI (`volltext.py`) |
@@ -40,8 +40,10 @@ Abweichungen von den Quellen:
 
 - ARS: Nur die Skill-Ordner `academic-paper` und `academic-paper-reviewer` sind übernommen, unverändert bis auf einen
   Block „Projektregeln FMT“ oben in der jeweiligen `SKILL.md` (Änderung im Sinne von CC BY-NC 4.0 Abschnitt 3(a)(1)(B)).
-  Er schließt den Modus `full` (ganzes Paper schreiben) aus, verbietet Umschreiben gegen KI-Erkennung, verlangt
-  die Offenlegung der KI-Nutzung und die Prüfung jeder Quelle. Nicht übernommen: `deep-research`, `academic-pipeline`,
+  Er macht die sichtbare Offenlegung der KI-Nutzung zur festen Bedingung jeder Fassung (Hinweis auf der ersten Seite
+  und Abschnitt „Einsatz von KI-Werkzeugen“) und verlangt die Prüfung jeder Quelle. Seit 2026-12-29 (Jan) sind alle
+  Modi freigegeben, auch `full`, dazu ein de-AI-Schritt, der nur die Sprache glättet, Inhalte und Quellen unverändert
+  lässt und die Offenlegung nie berührt. Nicht übernommen: `deep-research`, `academic-pipeline`,
   `sr-screener`, die Ordner `shared/`, `scripts/`, `hooks/` und die Slash-Befehle (so auch die Projekt-Installation
   laut ARS-Anleitung, Methode 1). Cross-Model-Prüfung, die Manuskripte an OpenAI oder Google sendet, ist damit aus.
 - ref-verify: `SKILL.md`, `src/` und Lizenz übernommen, unverändert bis auf einen Projekthinweis oben in der
@@ -54,8 +56,8 @@ und gelangen nicht ins Docker-Image. Wer das Repo kommerziell nachnutzt, muss di
 
 Bewusst nicht übernommen (siehe Bericht im Projekt): `paper-search-mcp` (Sci-Hub-Download ist als Werkzeug fest
 eingebaut, rund 14 000 Zeilen Code, Schwerpunkt Biomedizin und Informatik), Zotero-MCP (lohnt nur mit Jans
-Zotero-Bibliothek), K-Dense-Sammlung (biomedizinisch, verlangt KI-Abbildungen), Skills mit „de-AI“-Umschreiben oder
-Ghostwriting-Modus.
+Zotero-Bibliothek), K-Dense-Sammlung (biomedizinisch, verlangt KI-Abbildungen), fremde Skills mit „de-AI“-Umschreiben
+oder Ghostwriting-Modus (der de-AI-Schritt ist stattdessen als Projektregel im Skill `academic-paper` beschrieben).
 
 ### Erweiterung `literatur-suche` (2026-12-11)
 
