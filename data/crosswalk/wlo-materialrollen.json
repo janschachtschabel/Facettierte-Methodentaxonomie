@@ -2,8 +2,8 @@
   "titel": "Materialrollen der Methoden als WLO-Inhaltstypen",
   "beschreibung": "Welche Arten von Lernmaterial eine Methode braucht, ausgedrückt in den Inhaltstypen von WirLernenOnline (OEH-Vokabular new_lrt_aggregated). Die WLO-Suche sortiert Treffer dieser Typen nach vorn, schließt andere aber nicht aus. Nur Methoden mit inhaltlich vorzubereitendem Lernmaterial; Methoden ohne Eintrag suchen ohne Vorrang. Reihenfolge = Gewicht, höchstens vier Typen. „ohneVorschlag“ nennt Methoden, für die die automatischen Materialvorschläge keinen WLO-Inhalt suchen, mit Grund; „mehrere“ nennt Methoden, die mehrere Materialien nebeneinander brauchen (höchstens zwei Vorschläge je Phase statt eines).",
   "status": "freigegeben",
-  "stand": "2026-12-27",
-  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10.",
+  "stand": "2026-12-29",
+  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10. Ergänzt am 2026-12-29: Rollen für 52 Methoden mit Themenmaterial, vier weitere ohne Vorschlag, abgeleitet aus ihrer Materialangabe.",
   "vokabular": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/",
   "inhaltstypen": {
     "arbeitsblatt": {
@@ -116,6 +116,11 @@
     }
   },
   "methoden": {
+    "ablaufkarten": [
+      "arbeitsblatt",
+      "bild",
+      "lernspiel"
+    ],
     "abrufquiz": [
       "quiz",
       "uebung",
@@ -146,9 +151,42 @@
       "artikel",
       "quelle"
     ],
+    "aussagen-pruefen": [
+      "artikel",
+      "quelle",
+      "daten",
+      "arbeitsblatt"
+    ],
+    "bedingung-veraendern": [
+      "experiment",
+      "interaktiv",
+      "modell"
+    ],
+    "begruenden-nach-schema": [
+      "fallstudie",
+      "quelle",
+      "artikel"
+    ],
     "bestimmungsuebung": [
       "arbeitsblatt",
       "bild"
+    ],
+    "bewegungslied-geschichte": [
+      "audio",
+      "buch"
+    ],
+    "bibliolog": [
+      "buch",
+      "artikel"
+    ],
+    "bild-leitfrage": [
+      "bild",
+      "quelle"
+    ],
+    "bildkarten-zuordnung": [
+      "bild",
+      "lernspiel",
+      "arbeitsblatt"
     ],
     "black-box-experiment": [
       "experiment"
@@ -176,10 +214,20 @@
     "chorsprechen": [
       "audio"
     ],
+    "codierendes-lesen": [
+      "artikel",
+      "buch",
+      "arbeitsblatt"
+    ],
     "cognitive-apprenticeship": [
       "arbeitsblatt",
       "uebung",
       "video"
+    ],
+    "comic-fotostory": [
+      "artikel",
+      "buch",
+      "bild"
     ],
     "computerunterstuetztes-lernen": [
       "interaktiv",
@@ -221,6 +269,11 @@
     "demonstrationsexperiment": [
       "experiment",
       "video"
+    ],
+    "diagramm-auswerten": [
+      "daten",
+      "bild",
+      "arbeitsblatt"
     ],
     "dialogisches-lernen": [
       "arbeitsblatt"
@@ -265,6 +318,16 @@
     "entry-ticket": [
       "quiz"
     ],
+    "entscheidungsmatrix": [
+      "daten",
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "epochenunterricht": [
+      "kurs",
+      "arbeitsblatt",
+      "buch"
+    ],
     "erfindungsaufgabe": [
       "arbeitsblatt",
       "daten"
@@ -279,6 +342,15 @@
     "experiment": [
       "experiment",
       "arbeitsblatt"
+    ],
+    "experteninterview": [
+      "artikel",
+      "video",
+      "quelle"
+    ],
+    "fall-in-etappen": [
+      "fallstudie",
+      "quelle"
     ],
     "fall-simulation-osce": [
       "fallstudie"
@@ -353,6 +425,11 @@
       "fallstudie",
       "quelle"
     ],
+    "global-selektiv-lesen": [
+      "artikel",
+      "buch",
+      "arbeitsblatt"
+    ],
     "gradual-release": [
       "arbeitsblatt",
       "uebung",
@@ -386,6 +463,11 @@
       "experiment",
       "arbeitsblatt"
     ],
+    "hoeren-hoerauftraege": [
+      "audio",
+      "video",
+      "noten"
+    ],
     "impulsreferat": [
       "praesentation",
       "bild",
@@ -395,6 +477,15 @@
       "arbeitsblatt",
       "uebung",
       "entdeckend"
+    ],
+    "informationsluecke": [
+      "arbeitsblatt",
+      "bild"
+    ],
+    "input-anwendungs-wechsel": [
+      "arbeitsblatt",
+      "uebung",
+      "video"
     ],
     "just-in-time-teaching": [
       "video",
@@ -409,6 +500,15 @@
     "karteikarten-leitner": [
       "uebung",
       "interaktiv"
+    ],
+    "karten-auswerten": [
+      "bild",
+      "daten",
+      "interaktiv"
+    ],
+    "ki-simulationsdialog": [
+      "quelle",
+      "artikel"
     ],
     "klanggeschichte": [
       "artikel",
@@ -425,14 +525,33 @@
     "kompetenzraster-diagnose": [
       "quiz"
     ],
+    "kontrastvergleich": [
+      "bild",
+      "artikel",
+      "arbeitsblatt"
+    ],
     "kooperatives-skript": [
       "artikel",
       "arbeitsblatt"
+    ],
+    "kreatives-schreiben": [
+      "bild",
+      "artikel"
+    ],
+    "kriterien-kartensortierung": [
+      "arbeitsblatt",
+      "fallstudie",
+      "interaktiv"
     ],
     "kriteriengeleitete-beobachtung": [
       "video",
       "bild",
       "experiment"
+    ],
+    "kriterienurteil": [
+      "artikel",
+      "quelle",
+      "daten"
     ],
     "laborfuehrerschein": [
       "experiment",
@@ -460,6 +579,11 @@
       "uebung",
       "video"
     ],
+    "lehrkunst": [
+      "quelle",
+      "buch",
+      "experiment"
+    ],
     "leittextmethode": [
       "arbeitsblatt",
       "artikel",
@@ -481,6 +605,16 @@
       "artikel",
       "arbeitsblatt",
       "video"
+    ],
+    "lernende-erstellen-aufgaben": [
+      "nachschlagewerk",
+      "artikel",
+      "buch"
+    ],
+    "lernfeld-curriculum": [
+      "fallstudie",
+      "projekt",
+      "arbeitsblatt"
     ],
     "lernplakat": [
       "bild",
@@ -522,9 +656,22 @@
     "live-abstimmung": [
       "quiz"
     ],
+    "loesung-selbst-pruefen": [
+      "uebung",
+      "arbeitsblatt"
+    ],
     "loesungsbeispiele": [
       "arbeitsblatt",
       "uebung"
+    ],
+    "loesungsschema": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "lueckentext": [
+      "arbeitsblatt",
+      "uebung",
+      "interaktiv"
     ],
     "mastery-learning-bloom": [
       "quiz",
@@ -568,7 +715,16 @@
       "quiz",
       "interaktiv"
     ],
+    "musik-bewegung-hoeren": [
+      "audio",
+      "noten"
+    ],
     "mystery-methode": [
+      "arbeitsblatt"
+    ],
+    "nachsteuern-lernstand": [
+      "quiz",
+      "uebung",
       "arbeitsblatt"
     ],
     "numbered-heads-together": [
@@ -579,6 +735,11 @@
       "uebung",
       "arbeitsblatt",
       "tool"
+    ],
+    "parallelgruppen-synthese": [
+      "arbeitsblatt",
+      "artikel",
+      "quelle"
     ],
     "parlamentssimulation": [
       "rollenspiel",
@@ -592,6 +753,10 @@
       "arbeitsblatt",
       "artikel"
     ],
+    "partneruebung-rollenwechsel": [
+      "uebung",
+      "arbeitsblatt"
+    ],
     "pecha-kucha": [
       "bild"
     ],
@@ -602,6 +767,10 @@
     "peer-tutoring": [
       "uebung",
       "arbeitsblatt"
+    ],
+    "persona": [
+      "daten",
+      "artikel"
     ],
     "planspiel": [
       "rollenspiel",
@@ -616,6 +785,11 @@
       "artikel",
       "quelle",
       "video"
+    ],
+    "praxistraining-schamfrei": [
+      "arbeitsblatt",
+      "bild",
+      "wortliste"
     ],
     "pro-contra-debatte": [
       "artikel",
@@ -639,6 +813,11 @@
       "projekt",
       "recherche"
     ],
+    "quelleninterpretation": [
+      "quelle",
+      "artikel",
+      "bild"
+    ],
     "quellenkritik-faktencheck": [
       "quelle",
       "artikel",
@@ -649,9 +828,18 @@
       "artikel",
       "nachschlagewerk"
     ],
+    "referenz-selbstabgleich": [
+      "uebung",
+      "arbeitsblatt"
+    ],
     "reziprokes-lesen": [
       "artikel",
       "arbeitsblatt"
+    ],
+    "rollenskript-leitfaden": [
+      "rollenspiel",
+      "arbeitsblatt",
+      "wortliste"
     ],
     "rollenspiel": [
       "rollenspiel",
@@ -660,6 +848,11 @@
     "rosenshine-daily-review": [
       "quiz",
       "uebung"
+    ],
+    "saetze-bauen": [
+      "wortliste",
+      "arbeitsblatt",
+      "lernspiel"
     ],
     "satzmuster-redemittel": [
       "arbeitsblatt",
@@ -694,6 +887,11 @@
     "simulation-globale": [
       "rollenspiel"
     ],
+    "soll-ist-folgerung": [
+      "daten",
+      "experiment",
+      "arbeitsblatt"
+    ],
     "sos-modell": [
       "artikel",
       "arbeitsblatt"
@@ -721,9 +919,29 @@
       "experiment",
       "lernspiel"
     ],
+    "stationsrotation-getaktet": [
+      "arbeitsblatt",
+      "uebung",
+      "interaktiv",
+      "video"
+    ],
+    "storyline-methode": [
+      "quelle",
+      "artikel",
+      "bild"
+    ],
+    "storytelling": [
+      "buch",
+      "audio",
+      "video"
+    ],
     "strukturierte-kontroverse": [
       "artikel",
       "quelle",
+      "arbeitsblatt"
+    ],
+    "strukturierte-uebergabe": [
+      "fallstudie",
       "arbeitsblatt"
     ],
     "stummer-impuls": [
@@ -752,6 +970,10 @@
     "training-sozialer-fertigkeiten": [
       "rollenspiel"
     ],
+    "transferaufgabe": [
+      "uebung",
+      "arbeitsblatt"
+    ],
     "uebung-variation": [
       "uebung",
       "arbeitsblatt"
@@ -760,6 +982,11 @@
       "experiment",
       "video",
       "interaktiv"
+    ],
+    "vermutungen-sammeln": [
+      "experiment",
+      "bild",
+      "video"
     ],
     "verschachteltes-ueben": [
       "uebung",
@@ -774,6 +1001,11 @@
     ],
     "vier-stufen-methode": [
       "video"
+    ],
+    "virtuelle-ortserkundung": [
+      "webseite",
+      "interaktiv",
+      "tool"
     ],
     "vokabeltest-kurzkontrolle": [
       "quiz",
@@ -796,6 +1028,10 @@
       "praesentation",
       "video"
     ],
+    "wandzeitung": [
+      "bild",
+      "artikel"
+    ],
     "webquest": [
       "recherche",
       "webseite"
@@ -804,9 +1040,19 @@
       "arbeitsblatt",
       "uebung"
     ],
+    "wirkungskette": [
+      "artikel",
+      "bild",
+      "fallstudie"
+    ],
     "wochenplanarbeit": [
       "arbeitsblatt",
       "uebung"
+    ],
+    "zeitstrahl": [
+      "quelle",
+      "bild",
+      "interaktiv"
     ]
   },
   "ohneVorschlag": {
@@ -817,14 +1063,17 @@
     "eduscrum": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
     "egg-race": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "erotematik": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "figurenimpuls": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "forumtheater": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
     "freiday-genius-hour": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
     "gespraechskreis": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
     "gestaltungsaufgabe-gruppen": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "godly-play": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "hoeren-und-handeln": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "kartierung": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "klassenrat": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
     "kraftfeldanalyse": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "menschenmodell": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "netzplantechnik-projekt": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
     "open-space": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
     "pantomime-ratespiel": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
@@ -841,6 +1090,7 @@
     "teil-ganz-ueben": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "tps": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
     "umfrage": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "waldpaedagogik": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
     "wenn-dann-planung": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
     "woerterwiese": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
     "wortwolke": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
