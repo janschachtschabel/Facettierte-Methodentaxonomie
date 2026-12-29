@@ -478,32 +478,34 @@ function gelesen(m: GeleseneMerkmale | undefined, feld: string): string[] {
     .map(([w]) => w);
 }
 
-/** Ergänzt, was der Text nicht sagt, um die gelesenen Merkmale; was im Text steht, geht vor. */
+/**
+ * Ergänzt die Angaben aus dem Text um die gelesenen Merkmale. Bei Zielstruktur und Zuteilung geht der Text vor; bei Art der
+ * Differenzierung, Unterschieden und Kenntnis des Lernstands der Stundenleser, weil die Regeln dort öfter falsche Werte setzen
+ * (an 200 geschriebenen Texten bestätigt: Art 33 gegen 90 %, Unterschiede 56 gegen 91 %, Lernstand 64 gegen 80 %). Was der Text
+ * ausschließt („ohne Tippkarten“), bleibt ausgeschlossen.
+ */
 function ergaenzeGelesenes(out: DifferenzierungsAngaben, m: GeleseneMerkmale | undefined): DifferenzierungsAngaben {
   if (!m) return out;
   const q = { beleg: BELEG_STUNDENLESER, quelle: 'stundenleser' as const };
-  if (!out.formen.length) {
-    const nein = new Set((out.ausgeschlossen ?? []).map((f) => f.id));
-    for (const id of new Set(gelesen(m, 'differenzierungsart').map((w) => FORM_NACH_ART[w]).filter(Boolean))) if (!nein.has(id)) out.formen.push({ id, ...q });
-  }
-  if (!out.spannweite) {
-    const dimensionen = [...new Set(gelesen(m, 'unterschied').map((w) => DIMENSION_NACH_UNTERSCHIED[w]).filter(Boolean))];
-    const het = gelesen(m, 'heterogenitaet')[0];
-    if (dimensionen.length || het === 'verschieden') out.spannweite = { wert: 'verschieden', dimensionen, ...q };
-    else if (het === 'aehnlich') out.spannweite = { wert: 'aehnlich', dimensionen: [], ...q };
-  }
+  const nein = new Set((out.ausgeschlossen ?? []).map((f) => f.id));
+  const formen = [...new Set(gelesen(m, 'differenzierungsart').map((w) => FORM_NACH_ART[w]).filter(Boolean))].filter((id) => !nein.has(id));
+  if (formen.length) out.formen = formen.map((id) => ({ id, ...q }));
+  const dimensionen = [...new Set(gelesen(m, 'unterschied').map((w) => DIMENSION_NACH_UNTERSCHIED[w]).filter(Boolean))];
+  const het = gelesen(m, 'heterogenitaet')[0];
+  if (dimensionen.length || het === 'verschieden') out.spannweite = { wert: 'verschieden', dimensionen, ...q };
+  else if (het === 'aehnlich') out.spannweite = { wert: 'aehnlich', dimensionen: [], ...q };
+  const grundlage = gelesen(m, 'lernstandskenntnis')[0] as NonNullable<DifferenzierungsAngaben['grundlage']>['wert'] | undefined;
+  if (grundlage && ['test', 'beobachtung', 'selbsteinschaetzung', 'unbekannt'].includes(grundlage)) out.grundlage = { wert: grundlage, ...q };
   const ziel = gelesen(m, 'zielstruktur')[0] as NonNullable<DifferenzierungsAngaben['ziel']>['wert'] | undefined;
   if (!out.ziel && ziel && ['gemeinsam', 'mindestziel', 'zieldifferent'].includes(ziel)) out.ziel = { wert: ziel, ...q };
   const steuerung = gelesen(m, 'zuweisung')[0];
   if (!out.steuerung && (steuerung === 'lehrkraft' || steuerung === 'lernende')) out.steuerung = { wert: steuerung, ...q };
-  const grundlage = gelesen(m, 'lernstandskenntnis')[0] as NonNullable<DifferenzierungsAngaben['grundlage']>['wert'] | undefined;
-  if (!out.grundlage && grundlage && ['test', 'beobachtung', 'selbsteinschaetzung', 'unbekannt'].includes(grundlage)) out.grundlage = { wert: grundlage, ...q };
   return out;
 }
 
 /**
  * Was der Text über die Differenzierung sagt; nichts gesagt heißt Feld fehlt. Mit `gelesen` (Stundenleser) füllen die sechs
- * Merkmale der Binnendifferenzierung, was der Text nicht ausdrücklich sagt.
+ * Merkmale der Binnendifferenzierung mit (ergaenzeGelesenes).
  */
 export function leseDifferenzierung(text: string, gelesen?: GeleseneMerkmale): DifferenzierungsAngaben {
   return ergaenzeGelesenes(leseDifferenzierungImText(text), gelesen);

@@ -13,10 +13,23 @@ describe('Binnendifferenzierung aus den gelesenen Merkmalen', () => {
     expect(a.ziel).toMatchObject({ wert: 'mindestziel', quelle: 'stundenleser' });
   });
 
-  it('der Text geht vor', () => {
+  it('bei Zielstruktur und Zuteilung geht der Text vor', () => {
+    const a = leseDifferenzierung('Alle sollen am Ende das Gleiche können. Ich teile die Gruppen ein.', { zielstruktur: { zieldifferent: 0.9 }, zuweisung: { lernende: 0.9 } });
+    expect(a.ziel).toMatchObject({ wert: 'gemeinsam' });
+    expect(a.ziel!.quelle).toBeUndefined();
+    expect(a.steuerung).toMatchObject({ wert: 'lehrkraft' });
+  });
+
+  it('bei Art, Unterschieden und Lernstand geht der Stundenleser vor, weil die Regeln dort öfter irren', () => {
     const a = leseDifferenzierung('Die Schwächeren bekommen Tippkarten.', { differenzierungsart: { zeit: 0.9 } });
-    expect(a.formen.map((f) => f.id)).toEqual(['hilfen']);
-    expect(a.formen[0].quelle).toBeUndefined();
+    expect(a.formen).toMatchObject([{ id: 'zeit', quelle: 'stundenleser' }]);
+    const b = leseDifferenzierung('Die Schwächeren bekommen Tippkarten.', { differenzierungsart: { zeit: 0.3 } });
+    expect(b.formen.map((f) => f.id)).toEqual(['hilfen']);
+  });
+
+  it('was der Text ausschließt, bleibt ausgeschlossen', () => {
+    const a = leseDifferenzierung('Bitte ohne Tippkarten.', { differenzierungsart: { hilfen: 0.9, niveaus: 0.8 } });
+    expect(a.formen.map((f) => f.id)).toEqual(['niveaus']);
   });
 
   it('übersetzt die Werte des Lesers in die der App und lässt unbekannte weg', () => {
