@@ -1,0 +1,136 @@
+{
+ "lernfaelle": 30136,
+ "herausgenommen": 400,
+ "gewichte": {
+  "gold": 50.0,
+  "wlo": 10.0
+ },
+ "kreuzpruefung": [
+  {
+   "C": 0.001,
+   "ablauf": 0.3,
+   "mass": 90.16,
+   "je_herkunft": {
+    "gold": 90.62,
+    "wlo": 90.39,
+    "ablauf": 87.87
+   }
+  },
+  {
+   "C": 0.001,
+   "ablauf": 1.0,
+   "mass": 90.09,
+   "je_herkunft": {
+    "gold": 89.66,
+    "wlo": 90.51,
+    "ablauf": 90.99
+   }
+  },
+  {
+   "C": 0.001,
+   "ablauf": 3.0,
+   "mass": 89.17,
+   "je_herkunft": {
+    "gold": 87.98,
+    "wlo": 90.29,
+    "ablauf": 91.84
+   }
+  },
+  {
+   "C": 0.003,
+   "ablauf": 0.3,
+   "mass": 92.05,
+   "je_herkunft": {
+    "gold": 92.38,
+    "wlo": 92.84,
+    "ablauf": 89.19
+   }
+  },
+  {
+   "C": 0.003,
+   "ablauf": 1.0,
+   "mass": 92.15,
+   "je_herkunft": {
+    "gold": 91.79,
+    "wlo": 93.15,
+    "ablauf": 91.68
+   }
+  },
+  {
+   "C": 0.003,
+   "ablauf": 3.0,
+   "mass": 91.21,
+   "je_herkunft": {
+    "gold": 89.96,
+    "wlo": 93.24,
+    "ablauf": 92.38
+   }
+  },
+  {
+   "C": 0.01,
+   "ablauf": 0.3,
+   "mass": 92.67,
+   "je_herkunft": {
+    "gold": 92.6,
+    "wlo": 94.13,
+    "ablauf": 90.11
+   }
+  },
+  {
+   "C": 0.01,
+   "ablauf": 1.0,
+   "mass": 92.87,
+   "je_herkunft": {
+    "gold": 92.38,
+    "wlo": 94.38,
+    "ablauf": 91.94
+   }
+  },
+  {
+   "C": 0.01,
+   "ablauf": 3.0,
+   "mass": 91.7,
+   "je_herkunft": {
+    "gold": 90.18,
+    "wlo": 94.44,
+    "ablauf": 92.61
+   }
+  },
+  {
+   "C": 0.03,
+   "ablauf": 0.3,
+   "mass": 92.46,
+   "je_herkunft": {
+    "gold": 91.94,
+    "wlo": 94.59,
+    "ablauf": 90.44
+   }
+  },
+  {
+   "C": 0.03,
+   "ablauf": 1.0,
+   "mass": 92.48,
+   "je_herkunft": {
+    "gold": 91.42,
+    "wlo": 94.9,
+    "ablauf": 92.06
+   }
+  },
+  {
+   "C": 0.03,
+   "ablauf": 3.0,
+   "mass": 91.95,
+   "je_herkunft": {
+    "gold": 90.47,
+    "wlo": 94.75,
+    "ablauf": 92.57
+   }
+  }
+ ],
+ "gewaehlt": {
+  "C": 0.01,
+  "ablauf": 1.0
+ },
+ "spalten": 538,
+ "ketten": 38
+}
