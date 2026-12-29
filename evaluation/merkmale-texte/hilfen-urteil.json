@@ -1,0 +1,57 @@
+{
+ "stand": "2026-12-29",
+ "messplan": "evaluation/merkmale-texte/HILFEN.md (5e9d9230)",
+ "richter": "Opus 5.5, blind (Liste mit Passung erst nach allen Urteilen aufgedeckt), je Paar Text, Teilgruppe, Listen A und B mit je drei Hilfen",
+ "frage": "Welche drei Hilfen passen besser zu dieser Stunde und dieser Teilgruppe?",
+ "stichprobe": "keine (weniger als 150 Paare je Satz)",
+ "saetze": {
+  "be": {
+   "name": "BE, 200 geschriebene Texte, GeistBERT-Dev v5-geistbert-base-dev-alt2-s42",
+   "paare": 9,
+   "siege_mit_passung": 7,
+   "siege_ohne_passung": 1,
+   "gleich": 1,
+   "vorzeichentest_p_zweiseitig": 0.0703,
+   "pruefsumme_paare": "9bf0ba3c07e62cd18a0b91d193981738658d19677b19a5d058ec6391abae3ce2",
+   "zusammenfassung": {
+    "stand": "2026-12-29",
+    "faelle": 200,
+    "mit_teilgruppe": 9,
+    "anders": 9,
+    "anzahl": 3,
+    "pruefsummen": {
+     "texte": "7f7180e2a8b5101b6f2d4c0a5fab2c5eac866347c1886a2ddd5d2df37993ac20",
+     "geistbert": "e89db0aa84ffb80008d506e573098c71735ae10f693021e02babbfedfa310ac6"
+    }
+   }
+  },
+  "d2": {
+   "name": "D2, 400 Prüffälle, geistbert-d2-dev.jsonl",
+   "paare": 3,
+   "siege_mit_passung": 3,
+   "siege_ohne_passung": 0,
+   "gleich": 0,
+   "vorzeichentest_p_zweiseitig": 0.25,
+   "pruefsumme_paare": "b72ad9671202ebf2e571738098b4a823255c6c2bd6c496f57f3eccfca7cd2b46",
+   "zusammenfassung": {
+    "stand": "2026-12-29",
+    "faelle": 400,
+    "mit_teilgruppe": 4,
+    "anders": 3,
+    "anzahl": 3,
+    "pruefsummen": {
+     "texte": "65a61e6bd0e0539cb2c526c659d661e08639e81dface3bc89d1d861a8485b017",
+     "geistbert": "bf92e8cdf32bc30341e02cfb4177369996deac656e9a6f6fe571a6f010fa4acc"
+    }
+   }
+  }
+ },
+ "zusammen": {
+  "paare": 12,
+  "siege_mit_passung": 10,
+  "siege_ohne_passung": 1,
+  "gleich": 1,
+  "vorzeichentest_p_zweiseitig": 0.0117
+ },
+ "regel": "Passung bleibt eingebaut, wenn sie im Vorzeichentest nicht gesichert verliert: verliert nicht."
+}
