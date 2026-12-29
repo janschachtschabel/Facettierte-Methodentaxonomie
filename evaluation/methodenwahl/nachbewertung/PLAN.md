@@ -34,7 +34,7 @@ Je Ablauf und Phase, in einem Aufruf je Stapel von zehn Abläufen:
 
 Kandidaten je Phase, in gemischter Reihenfolge (Seed 42), damit die verwendete Methode nicht auffällt:
 
-1. die in der Phase verwendeten Methoden (Zuordnung mit Passung ab 6 oder sichere Zuordnung),
+1. die in der Phase verwendeten Methoden (Zuordnung mit Passung ab 6 oder sichere Zuordnung; ohne Phasennummer gelten sie für alle Phasen des Ablaufs),
 2. die ersten acht Einzelmethoden und Großformen der App für diese Stunde und Phase (Methodenwert mit allen Köpfen, Phasenwert
    und Elementteil wie `nachMethodenwert`),
 3. eine zufällige Katalogmethode als Kontrolle.
