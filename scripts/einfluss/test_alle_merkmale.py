@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 
 import alle_faelle as af
+import bericht_alle as ba
 import alle_merkmale as am
 
 
@@ -101,6 +102,17 @@ class Teile(unittest.TestCase):
         np.testing.assert_allclose(e, [0.2 / np.sqrt(2)] * 2)
 
 
+class Mengen(unittest.TestCase):
+    def test_anteil_einer_menge_und_zusatz_der_uebrigen(self):
+        f = faelle()
+        X, Y, gruppen, info = am.aufbau(f)
+        mengen = am.mengen(info['merkmale'], {'nur a': ['a'], 'a und fremd': ['a', 'gibt-es-nicht']})
+        self.assertEqual(mengen, {'nur a': [0]})  # gleiche Menge wie die vorige fällt weg
+        aus, _ = am.bewerte(X, Y, gruppen, am.falten(f, 5), reihenfolgen=0, mengen=mengen)
+        self.assertAlmostEqual(aus['menge|nur a'], aus['allein'][0])
+        self.assertAlmostEqual(aus['zusatz zu|nur a'], aus['gesamt'] - aus['allein'][0])
+
+
 class Zusammenfassung(unittest.TestCase):
     def test_bereich_in_prozentpunkten(self):
         punkt = {'gesamt': 0.5, 'allein': np.array([0.2, 0.0])}
@@ -118,6 +130,13 @@ class Zusammenfassung(unittest.TestCase):
         self.assertLess(lo, 50.0)
         self.assertGreater(hi, 50.0)
         self.assertAlmostEqual(hi - 50.0, 50.0 - lo, places=1)
+
+
+class Bericht(unittest.TestCase):
+    def test_gruppen_und_zahlen(self):
+        self.assertEqual(ba.gruppe('sozialform'), 'Kern der Stunde (7)')
+        self.assertEqual(ba.gruppe('spielform'), 'weitere Merkmale')
+        self.assertEqual(ba.spanne([1.5, -0.25, 3.0]), '1,50 (−0,25 bis 3,00)')
 
 
 if __name__ == '__main__':

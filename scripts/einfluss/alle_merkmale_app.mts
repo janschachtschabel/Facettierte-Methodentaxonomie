@@ -26,32 +26,43 @@ const D: any = loadFmtData(path.join(ROOT, 'data'));
 const faelle: Fall[] = fs.readFileSync(eingang, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
 const gross = new Set<string>(JSON.parse(fs.readFileSync(grossDatei, 'utf8')));
 const methoden = D.bausteine.filter((b: any) => b.eintragsart !== 'hilfe');
+const ew = D.elementwahl;
 const einzelIx = methoden.map((_: any, i: number) => i).filter((i: number) => !gross.has(methoden[i].kennung));
 const grossIx = methoden.map((_: any, i: number) => i).filter((i: number) => gross.has(methoden[i].kennung));
 const kennungen = new Set<string>(methoden.map((b: any) => b.kennung));
 const mm: string[][] = methoden.map(methodenmerkmaleFuerWerte);
-const grund = Float64Array.from(methoden, (b: any) => D.methodenwerte.grund[b.kennung] ?? D.methodenwerte.grundNeu);
-/** Je Eintrag „feld=wert“ der Tabelle: Beitrag zu jeder Methode bei Gewicht 1 (wie methodenwert). */
-const eintraege = new Map<string, Float64Array | null>();
-function eintragVektor(k: string): Float64Array | null {
-  if (!eintraege.has(k)) {
-    const zeile = D.methodenwerte.gewichte[k];
-    eintraege.set(k, zeile ? Float64Array.from(mm, (ms) => ms.reduce((a, m) => a + (zeile[m] ?? 0), 0)) : null);
+/** Methodentabelle und Elementgewichte mit ihren Zwischenwerten; mit FALTEN=<Ordner> je Falte die ohne ihre Fälle gelernten (werte-i.json, elementgewichte-i.json). */
+type Tafel = { t: any; gew: Record<string, [number, number]>; grund: Float64Array; eintraege: Map<string, Float64Array | null>; elemente: Map<string, Float64Array> };
+const tafel = (t: any, gew: Record<string, [number, number]>): Tafel => ({
+  t, gew, grund: Float64Array.from(methoden, (b: any) => t.grund[b.kennung] ?? t.grundNeu), eintraege: new Map(), elemente: new Map()
+});
+const ausgeliefert = tafel(D.methodenwerte, ew.gewichte);
+const falteVon = new Map<string, Tafel>();
+if (process.env.FALTEN) {
+  const lies = (n: string) => JSON.parse(fs.readFileSync(path.join(process.env.FALTEN!, n), 'utf8'));
+  for (let i = 0; i < 5; i++) {
+    const x = tafel(lies(`werte-${i}.json`), lies(`elementgewichte-${i}.json`).arten.methode);
+    for (const z of fs.readFileSync(path.join(process.env.FALTEN, `faelle-${i}.jsonl`), 'utf8').split('\n').filter(Boolean)) falteVon.set(JSON.parse(z).fall, x);
   }
-  return eintraege.get(k)!;
+}
+/** Je Eintrag „feld=wert“ der Tabelle: Beitrag zu jeder Methode bei Gewicht 1 (wie methodenwert). */
+function eintragVektor(T: Tafel, k: string): Float64Array | null {
+  if (!T.eintraege.has(k)) {
+    const zeile = T.t.gewichte[k];
+    T.eintraege.set(k, zeile ? Float64Array.from(mm, (ms) => ms.reduce((a, m) => a + (zeile[m] ?? 0), 0)) : null);
+  }
+  return T.eintraege.get(k)!;
 }
 /** Je Elementmerkmal und Werten der Stunde: Elementteil jeder Methode (wie elementteil, ein Merkmal). */
-const elemente = new Map<string, Float64Array>();
-function elementVektor(j: string, werte: Record<string, number>): Float64Array {
+function elementVektor(T: Tafel, j: string, werte: Record<string, number>): Float64Array {
   const schluessel = j + JSON.stringify(Object.entries(werte).sort());
-  if (!elemente.has(schluessel)) {
-    const g = ew.gewichte[j] ? { [j]: ew.gewichte[j] } : {};
-    elemente.set(schluessel, Float64Array.from(methoden, (b: any) => elementteil(g, ew.profile[b.kennung], { [j]: werte })));
+  if (!T.elemente.has(schluessel)) {
+    const g = T.gew[j] ? { [j]: T.gew[j] } : {};
+    T.elemente.set(schluessel, Float64Array.from(methoden, (b: any) => elementteil(g, ew.profile[b.kennung], { [j]: werte })));
   }
-  return elemente.get(schluessel)!;
+  return T.elemente.get(schluessel)!;
 }
 let aufrufe = 0;
-const ew = D.elementwahl;
 const istMerkmal = (k: string) => Object.hasOwn(ew.merkmale, merkmalAmElement(k));
 
 const verteilung = (m: Record<string, string[]>) =>
@@ -71,19 +82,21 @@ function wahl(f: Fall, m: Record<string, string[]>): Record<string, { erste: str
   const es = stundenwerte(Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'kette' && istMerkmal(k))), {});
   const stunde = stundeFuerWerte(angaben, m.kette?.[0] ?? '', es);
   if (!stunde) return null;
-  const wert = new Float64Array(grund);
+  const T = falteVon.get(f.fall) ?? ausgeliefert;
+  if (process.env.FALTEN && T === ausgeliefert) return null;
+  const wert = new Float64Array(T.grund);
   for (const x of stunde) {
     const [k, g] = typeof x === 'string' ? [x, 1] : x;
-    const v = eintragVektor(k);
+    const v = eintragVektor(T, k);
     if (v) for (let i = 0; i < wert.length; i++) wert[i] += g * v[i];
   }
   for (const [j, werte] of Object.entries<Record<string, number>>(es)) {
-    const v = elementVektor(j, werte);
+    const v = elementVektor(T, j, werte);
     for (let i = 0; i < wert.length; i++) wert[i] += v[i];
   }
   if (aufrufe++ % 250 === 0) {
     methoden.forEach((b: any, i: number) => {
-      const w = methodenwert(D.methodenwerte, stunde, b) + elementteil(ew.gewichte, ew.profile[b.kennung], es);
+      const w = methodenwert(T.t, stunde, b) + elementteil(T.gew, ew.profile[b.kennung], es);
       if (Math.abs(w - wert[i]) > 1e-9) throw new Error(`Abweichung ${b.kennung}: ${w} gegen ${wert[i]}`);
     });
   }
@@ -164,5 +177,6 @@ fs.writeFileSync(
   aus,
   JSON.stringify({ stand: '2026-12-29', messplan: 'docs/superpowers/plans/2026-12-29-einfluss-alle-merkmale.md', pruefsumme: hash(eingang),
     hinweis: 'wechsel: Anteil aller Fälle in Prozent, in denen die erste Wahl ohne das Merkmal anders ausfällt (Fälle ohne das Merkmal zählen als 0); treffer: Änderung der Trefferquote in Prozentpunkten [Wert, 2,5 %, 97,5 %]',
+    tabellen: process.env.FALTEN ? 'Methoden je Falte ohne ihre Fälle gelernt (fünf Falten nach Anbieter); Kette und Ansatz ausgeliefert' : 'ausgeliefert (data/)',
     ziele: ergebnis }, null, 1) + '\n'
 );
