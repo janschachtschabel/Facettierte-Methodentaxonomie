@@ -143,6 +143,16 @@ class Bericht(unittest.TestCase):
         self.assertEqual(ba.p_text(0.0213), '0,021')
         self.assertEqual(ba.p_text(1), '1')
 
+    def test_seltene_merkmale_mit_untergrenze(self):
+        d = {'faelle': 100, 'zielwerte': 3, 'merkmale': ['a', 'b'], 'belegt': {'a': 1.0, 'b': 0.02}, 'seed': 7, 'reihenfolgen': 10, 'ziehungen': 5,
+             'ridge': [5, 20], 'pruefsumme': 'abc', 'software': {'python': '3.13', 'numpy': '2.5'}, 'shapley_fehler': {'a': 0.1, 'b': 0.1},
+             'anteil': {'gesamt': [10.0, 9.0, 11.0], 'shapley': {'a': 9.0, 'b': 1.0}, 'allein': {'a': [9.0, 8.0, 10.0], 'b': [0.5, -0.2, 1.0]},
+                        'zuletzt': {'a': [5.0, 4.0, 6.0], 'b': [0.1, -0.1, 0.3]}}}
+        md = '\n'.join(ba.satz_tabelle('X', d))
+        self.assertIn('| b | 2 % | 0,50 (−0,20 bis 1,00) | 0,10 (−0,10 bis 0,30) | nein |', md)
+        self.assertIn('Seed 7', md)
+        self.assertIn('Prüfsumme der Fälle abc', md)
+
     def test_app_tabelle_trennt_gruppen_und_nennt_holm(self):
         x = lambda w, p: {'belegt': 100, 'wechsel': w, 'treffer': [-1.0, -2.0, 0.0], 'schlechter': 3, 'besser': 1, 'p': p, 'p_holm': p}
         d = {'ziele': {'kette': {'faelle': 10, 'treffer': [90.0, 85.0, 95.0], 'merkmale': {'Gruppe: Ziel (2)': x(20.0, 0.01), 'zielart': x(10.0, 0.5), 'spielform': x(0, 1)}}}}

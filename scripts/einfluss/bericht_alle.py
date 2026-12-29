@@ -55,6 +55,15 @@ def satz_tabelle(name, d, n=15):
                '| Gruppe | Shapley zusammen | Anteil am Erklärten |', '|---|---:|---:|']
     for g, s in sorted(summe.items(), key=lambda x: -x[1]):
         zeilen.append(f'| {g} | {zahl(s)} | {round(100 * s / a["gesamt"][0])} % |')
+    selten = sorted((m for m in d['merkmale'] if d['belegt'][m] < 0.05), key=lambda m: -a['allein'][m][0])
+    if selten:
+        zeilen += ['', f'Seltene Merkmale (in weniger als 5 % der Fälle belegt, {len(selten)}): Untergrenze des Bereichs, ob überhaupt eine Wirkung belegt ist.', '',
+                   '| Merkmal | belegt | allein | zuletzt hinzu | allein belegt über null |', '|---|---:|---:|---:|---:|']
+        zeilen += [f'| {m} | {round(100 * d["belegt"][m])} % | {spanne(a["allein"][m])} | {spanne(a["zuletzt"][m])} | {"ja" if a["allein"][m][1] > 0 else "nein"} |'
+                   for m in selten]
+    sw = ', '.join(f'{k} {v}' for k, v in d.get('software', {}).items())
+    zeilen += ['', f'Lauf: Seed {d.get("seed")}, {d.get("reihenfolgen")} Reihenfolgen, {d.get("ziehungen")} Ziehungen, Glättung {d.get("ridge")}, '
+               f'Prüfsumme der Fälle {d.get("pruefsumme")}, {sw}.']
     return zeilen + ['']
 
 
