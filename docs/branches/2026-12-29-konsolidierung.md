@@ -6,6 +6,11 @@ in `main` gleich, weiterentwickelt oder fehlend sind. Ergebnis: 81 Branches sind
 4 Branches tragen Rohdaten, auf die `main` verweist, und 5 sind ältere Testbranches, deren Ideen geprüft und teils
 übernommen sind. Code fehlt in `main` nirgends.
 
+**Erledigt am 29.12.2026:** Jan hat die Bereinigung freigegeben. Die neun Branches der Gruppen E und F liegen als Tags
+`archiv/<branch>` vor, 89 Branches sind gelöscht (jeweils nur, wenn sie noch auf dem geprüften Stand standen). Übrig sind
+`main` und die zwei Branches unter „Noch in Arbeit“. Einen archivierten Branch holt man so zurück:
+`git push origin refs/tags/archiv/<name>:refs/heads/<name>`.
+
 Hinweis zum Löschen: GitHub behält den Stand jedes Pull Requests unter `refs/pull/<Nummer>/head`, auch wenn der Branch
 gelöscht wird. Bei den Gruppen B und C geht also nichts verloren. Bei den Gruppen E und F ist der Branch der einzige
 Ort der Commits; vor dem Löschen sollten sie als Tag `archiv/<branch>` gesichert werden.

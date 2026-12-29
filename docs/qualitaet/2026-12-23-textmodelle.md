@@ -9,7 +9,7 @@ gekürztes E5-small, das von Arctic m v2.0 gelernt hat.
 - 770 Gold-Szenarien (`evaluation/kettenfix`): 300er-Satz (q), WLO (w), Prüfsatz (p), Frischsatz (f), mit Sollwerten der
   Anfrageparameter und passenden Ketten. Kein LLM, nur Zählen.
 - Vektoren mit dem Encoder des Servers auf Jans PC aufgenommen (`scripts/textmodell/aufnahme.mts`), Auswertung ohne Modell
-  (`vergleich.mts`, `schwellen.mts`, `planwirkung.mts`). Aufnahmen: Branch `claude/textmodell-aufnahme-pc`.
+  (`vergleich.mts`, `schwellen.mts`, `planwirkung.mts`). Aufnahmen: Tag `archiv/claude/textmodell-aufnahme-pc` (vorher Branch gleichen Namens).
 - Schwellen gewählt auf q und w, geprüft auf p und f. Die Goldwerte stammen von einem LLM (Fable), nicht von Lehrkräften.
 - Planwirkung mit nachgespieltem Stundenleser, wie im Docker-Image. Seine Vorhersagen für q und w kommen aus der
   Kreuzvalidierung. Ohne ihn wären die Zahlen der Kettenwahl geschönt, weil das Kettenmodell auf denselben Fällen trainiert ist.

@@ -338,7 +338,7 @@ Unterstützungsfunktion (support.function) und Feedbackebene tragen nichts: Info
 
 ### 4.3 Reranker und Embedding-Modelle
 
-Aufnahme auf Jans PC (CPU, ONNX, 4 Threads; Rohdaten auf Branch `claude/modellmessung-pc`, `evaluation/modell-messung/`, Protokoll `AUFNAHME-PC.md`). Die Modellscores ordnen die ersten K Kandidaten der Engine um (Rangsumme, Gewicht 1). Engine allein: Acc-1 62,5 %.
+Aufnahme auf Jans PC (CPU, ONNX, 4 Threads; Rohdaten im Tag `archiv/claude/modellmessung-pc`, `evaluation/modell-messung/`, Protokoll `AUFNAHME-PC.md`). Die Modellscores ordnen die ersten K Kandidaten der Engine um (Rangsumme, Gewicht 1). Engine allein: Acc-1 62,5 %.
 
 | Modell | Acc-1 allein | mit Engine, K = 3 | K = 5 | Zeit |
 |---|---:|---:|---:|---:|
