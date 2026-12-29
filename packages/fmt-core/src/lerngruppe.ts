@@ -378,13 +378,14 @@ export const mitZiffern = (text: string): string =>
 
 export type Unterschiedsdimension = 'vorwissen' | 'leistung' | 'tempo' | 'sprache' | 'lesen' | 'selbststaendigkeit' | 'interesse' | 'motivation' | 'alter';
 export type Differenzierungsform = 'niveaus' | 'hilfen' | 'sprachhilfen' | 'zusatz' | 'umfang' | 'zeit' | 'wahl' | 'gruppen' | 'material';
-interface Angabe<T extends string> { wert: T; beleg: string }
+/** quelle „stundenleser“: nicht im Text belegt, sondern vom Stundenleser gelesen (Wahrscheinlichkeit über der Schwelle). */
+interface Angabe<T extends string> { wert: T; beleg: string; quelle?: 'stundenleser' }
 
 export interface DifferenzierungsAngaben {
   /** Wie weit die Lernenden auseinanderliegen; dimensionen leer heißt: Unterschied genannt, aber nicht worin. */
   spannweite?: Angabe<'aehnlich' | 'verschieden'> & { dimensionen: Unterschiedsdimension[] };
   ziel?: Angabe<'gemeinsam' | 'mindestziel' | 'zieldifferent'>;
-  formen: Array<{ id: Differenzierungsform; beleg: string }>;
+  formen: Array<{ id: Differenzierungsform; beleg: string; quelle?: 'stundenleser' }>;
   /** Ausdrücklich nicht gewollt („ohne Tippkarten“); fehlt, wenn der Text nichts ausschließt. */
   ausgeschlossen?: Array<{ id: Differenzierungsform; beleg: string }>;
   steuerung?: Angabe<'lehrkraft' | 'lernende'>;
@@ -449,8 +450,66 @@ const angabe = <T extends string>(saetze: Array<{ roh: string; satz: string }>, 
   return undefined;
 };
 
-/** Was der Text über die Differenzierung sagt; nichts gesagt heißt Feld fehlt. */
-export function leseDifferenzierung(text: string): DifferenzierungsAngaben {
+/** Gelesene Merkmale je Wert mit Wahrscheinlichkeit (Stundenleser, Feld merkmalsverteilung der Anfrage). */
+export type GeleseneMerkmale = Record<string, Record<string, number>>;
+
+/** Beleg einer Angabe, die nicht im Text steht, sondern gelesen ist. */
+export const BELEG_STUNDENLESER = 'vom Stundenleser aus dem Text gelesen';
+/**
+ * Schwellen und Werte der sechs Merkmale der Binnendifferenzierung (Köpfe des Stundenlesers) in den Werten der App. Gemessen an
+ * 400 echten Stunden (evaluation/merkmale-texte/BINNENDIFFERENZIERUNG.md): die Art der Differenzierung bestätigt die Lesung in
+ * 91 % der Fälle ab 0,5, die Zuteilung in 74 % erst ab 0,7. Werte ohne Gegenstück in der App bleiben weg.
+ */
+const SCHWELLE: Record<string, number> = { zuweisung: 0.7 };
+const FORM_NACH_ART: Record<string, Differenzierungsform> = {
+  niveaus: 'niveaus', hilfen: 'hilfen', umfang: 'umfang', zeit: 'zeit', sprache: 'sprachhilfen', gruppen: 'gruppen', lernweg: 'wahl', zugang: 'material', zusatz: 'zusatz'
+};
+const DIMENSION_NACH_UNTERSCHIED: Record<string, Unterschiedsdimension> = {
+  grundlagen: 'vorwissen', leistung: 'leistung', unterforderung: 'leistung', 'tempo-langsam': 'tempo', 'tempo-schnell': 'tempo', 'deutsch-gering': 'sprache',
+  fachsprache: 'sprache', lesen: 'lesen', selbststaendigkeit: 'selbststaendigkeit', konzentration: 'selbststaendigkeit', motivation: 'motivation',
+  interesse: 'interesse', alter: 'alter'
+};
+
+function gelesen(m: GeleseneMerkmale | undefined, feld: string): string[] {
+  const s = SCHWELLE[feld] ?? 0.5;
+  return Object.entries(m?.[feld] ?? {})
+    .filter(([w, p]) => p >= s && w !== 'keine-angabe')
+    .sort((a, b) => b[1] - a[1])
+    .map(([w]) => w);
+}
+
+/** Ergänzt, was der Text nicht sagt, um die gelesenen Merkmale; was im Text steht, geht vor. */
+function ergaenzeGelesenes(out: DifferenzierungsAngaben, m: GeleseneMerkmale | undefined): DifferenzierungsAngaben {
+  if (!m) return out;
+  const q = { beleg: BELEG_STUNDENLESER, quelle: 'stundenleser' as const };
+  if (!out.formen.length) {
+    const nein = new Set((out.ausgeschlossen ?? []).map((f) => f.id));
+    for (const id of new Set(gelesen(m, 'differenzierungsart').map((w) => FORM_NACH_ART[w]).filter(Boolean))) if (!nein.has(id)) out.formen.push({ id, ...q });
+  }
+  if (!out.spannweite) {
+    const dimensionen = [...new Set(gelesen(m, 'unterschied').map((w) => DIMENSION_NACH_UNTERSCHIED[w]).filter(Boolean))];
+    const het = gelesen(m, 'heterogenitaet')[0];
+    if (dimensionen.length || het === 'verschieden') out.spannweite = { wert: 'verschieden', dimensionen, ...q };
+    else if (het === 'aehnlich') out.spannweite = { wert: 'aehnlich', dimensionen: [], ...q };
+  }
+  const ziel = gelesen(m, 'zielstruktur')[0] as NonNullable<DifferenzierungsAngaben['ziel']>['wert'] | undefined;
+  if (!out.ziel && ziel && ['gemeinsam', 'mindestziel', 'zieldifferent'].includes(ziel)) out.ziel = { wert: ziel, ...q };
+  const steuerung = gelesen(m, 'zuweisung')[0];
+  if (!out.steuerung && (steuerung === 'lehrkraft' || steuerung === 'lernende')) out.steuerung = { wert: steuerung, ...q };
+  const grundlage = gelesen(m, 'lernstandskenntnis')[0] as NonNullable<DifferenzierungsAngaben['grundlage']>['wert'] | undefined;
+  if (!out.grundlage && grundlage && ['test', 'beobachtung', 'selbsteinschaetzung', 'unbekannt'].includes(grundlage)) out.grundlage = { wert: grundlage, ...q };
+  return out;
+}
+
+/**
+ * Was der Text über die Differenzierung sagt; nichts gesagt heißt Feld fehlt. Mit `gelesen` (Stundenleser) füllen die sechs
+ * Merkmale der Binnendifferenzierung, was der Text nicht ausdrücklich sagt.
+ */
+export function leseDifferenzierung(text: string, gelesen?: GeleseneMerkmale): DifferenzierungsAngaben {
+  return ergaenzeGelesenes(leseDifferenzierungImText(text), gelesen);
+}
+
+function leseDifferenzierungImText(text: string): DifferenzierungsAngaben {
   const saetze = (text || '')
     .split(SATZENDE)
     .map((s) => s.trim().replace(/[.!?]+$/, ''))

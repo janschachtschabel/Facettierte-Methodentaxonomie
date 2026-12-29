@@ -1,6 +1,6 @@
 import { nurMethoden } from './eintragsart.js';
 import { wunschAusText } from './wuensche.js';
-import { alltagsGruppen, bedarfeZumWunsch, bedarfeZurAuswahl, istVerneint, leseDifferenzierung, mitZiffern, satzteilUm, type Bedarfsvorlage } from './lerngruppe.js';
+import { alltagsGruppen, bedarfeZumWunsch, bedarfeZurAuswahl, istVerneint, leseDifferenzierung, mitZiffern, satzteilUm, BELEG_STUNDENLESER, type Bedarfsvorlage, type GeleseneMerkmale } from './lerngruppe.js';
 import {
   DEFAULT_CLASSROOM_LEVELS,
   DIFF_MATRIX_MEASURES,
@@ -803,12 +803,17 @@ export function teilgruppenAusText(text: string): AdaptGroupInput[] {
  * Der Text nennt Unterschiede („sehr heterogen“) oder einen Wunsch („Tippkarten“), aber keine Teilgruppe: Textstelle und
  * passende Bedarfe für die Rückfrage, worin sich die Lernenden unterscheiden bzw. für wen der Wunsch gilt. Sonst null.
  */
-export function frageNachUnterschied(text: string): { art: 'unterschied' | 'wunsch'; beleg: string; vorschlaege: Bedarfsvorlage[] } | null {
-  const angaben = leseDifferenzierung(text);
+export function frageNachUnterschied(
+  text: string,
+  gelesen?: GeleseneMerkmale
+): { art: 'unterschied' | 'wunsch'; beleg: string; vorschlaege: Bedarfsvorlage[]; quelle?: 'stundenleser' } | null {
+  const angaben = leseDifferenzierung(text, gelesen);
   const unterschiede = bedarfeZurAuswahl(angaben);
   const wunsch = unterschiede.length ? null : bedarfeZumWunsch(angaben);
   if ((!unterschiede.length && !wunsch) || teilgruppenAusText(text).length) return null;
-  return wunsch ? { art: 'wunsch', ...wunsch } : { art: 'unterschied', beleg: angaben.spannweite!.beleg, vorschlaege: unterschiede };
+  const ausLeser = (q?: 'stundenleser') => (q ? { quelle: q } : {});
+  if (wunsch) return { art: 'wunsch', ...wunsch, ...ausLeser(wunsch.beleg === BELEG_STUNDENLESER ? 'stundenleser' : undefined) };
+  return { art: 'unterschied', beleg: angaben.spannweite!.beleg, vorschlaege: unterschiede, ...ausLeser(angaben.spannweite!.quelle) };
 }
 
 /** A part of the group named by a quantifier ("zwei", "einige", "ein Kind", "3 Lernende"). */
@@ -1427,7 +1432,8 @@ export function adaptScenario(
     ohneKI,
     bildungsstufe: input.bildungsstufe || input.arrangement?.kontext?.bildungsstufe || undefined,
     fachbereich: input.fachbereich,
-    wunsch: wunschAusText([input.scenarioText, input.lerngruppenText].filter(Boolean).join('\n')),
+    // Kinds of help the text asks for; what the reader read (merkmalsverteilung) fills what the text leaves open.
+    wunsch: wunschAusText([input.scenarioText, input.lerngruppenText].filter(Boolean).join('\n'), input.anfrage?.merkmalsverteilung),
     ...(input.lehrende ? { lehrende: input.lehrende } : {}),
     ...(input.anfrage ? { anfrage: input.anfrage } : {})
   };
