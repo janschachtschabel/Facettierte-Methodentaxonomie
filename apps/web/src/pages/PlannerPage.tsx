@@ -457,6 +457,9 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   // Signals of the server for the current text (verb rules, text model when loaded), fetched shortly after typing stops;
   // a proposal uses them only while the text is the same. Without a server the Baukasten works as before.
   const textsignaleRef = useRef<Textsignale | null>(null);
+  // Lesung des Stundenlesers zum Text, für die Binnendifferenzierung (wie im Briefing für API und MCP); gilt nur für ihren Text.
+  const [lesungFuerText, setLesungFuerText] = useState<{ text: string; merkmale: Record<string, Record<string, number>> } | null>(null);
+  const lesung = lesungFuerText?.text === scenarioText ? lesungFuerText.merkmale : undefined;
   const signalAbrufRef = useRef<{ key: string; lauf: Promise<Textsignale | null> } | null>(null);
   const [liestText, setLiestText] = useState(false);
   /** Asks the server once per text and subject; a second caller (the button) gets the running request. */
@@ -466,6 +469,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       const lauf = holeTextsignale(text, fachFeld, (url, init) => fetch(url, init)).then((sig) => {
         if (signalAbrufRef.current?.key === key) {
           if (sig) textsignaleRef.current = sig;
+          if (sig?.merkmalsverteilung) setLesungFuerText({ text, merkmale: sig.merkmalsverteilung });
           else signalAbrufRef.current = null;
         }
         return sig;
@@ -954,7 +958,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       ohneKI,
       bildungsstufe: arrangement.kontext?.bildungsstufe || undefined,
       fachbereich: planFachbereich,
-      wunsch: wunschAusText(scenarioText)
+      wunsch: wunschAusText(scenarioText, lesung)
     },
     matchResult?.kriterien
   );
@@ -3523,6 +3527,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
             )}
             <TeilgruppenAusText
               text={scenarioText}
+              gelesen={lesung}
               groups={groups}
               onHinzufuegen={(g) =>
                 setGroups((alt) => [...(alt.some((x) => x.focus === 'regel') ? alt : [STANDARD_LEARNER_GROUPS[0]]).map((x) => (x.id === 'regel' ? { ...x, label: 'Regelgruppe' } : x)), g])

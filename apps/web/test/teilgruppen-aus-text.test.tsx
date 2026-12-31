@@ -30,6 +30,20 @@ describe('TeilgruppenAusText', () => {
     expect(screen.getByText(/„Vier Kinder brauchen mehr Zeit“/)).toBeTruthy();
   });
 
+  it('nutzt die Lesung des Stundenlesers: fragt nach, auch wenn die Regeln den Unterschied nicht finden', () => {
+    const text = 'Die Kinder lernen nicht alle gleich schnell.';
+    render(<TeilgruppenAusText text={text} groups={[regel]} onHinzufuegen={() => {}} />);
+    expect(screen.queryByText(/Worin unterscheiden sich/)).toBeNull();
+    cleanup();
+    render(<TeilgruppenAusText text={text} groups={[regel]} onHinzufuegen={() => {}} gelesen={{ unterschied: { 'tempo-langsam': 0.9 } }} />);
+    expect(screen.getByText(/Worin unterscheiden sich/)).toBeTruthy();
+  });
+
+  it('nutzt die Lesung des Stundenlesers für genannte Hilfen', () => {
+    render(<TeilgruppenAusText text="Bitte mit Unterstützung." groups={[regel]} onHinzufuegen={() => {}} gelesen={{ differenzierungsart: { hilfen: 0.9 } }} />);
+    expect(screen.getByText(/Du wünschst dir/)).toBeTruthy();
+  });
+
   it('fragt bei „heterogen“ nach und fügt nur auf Klick hinzu', () => {
     const add = vi.fn();
     render(<TeilgruppenAusText text="Die Klasse ist sehr heterogen." groups={[regel]} onHinzufuegen={add} />);
