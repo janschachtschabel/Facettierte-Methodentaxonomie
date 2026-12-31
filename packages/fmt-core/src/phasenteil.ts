@@ -28,19 +28,28 @@ export function stelleImPlan(index: number, anzahl: number): Stelle {
 
 /**
  * Gelernter Teil für eine Methode in einem Schritt. Jede Lernfunktion zählt mit 1/n (beim Lernen hatte jede Phase genau eine),
- * die Stelle mit 1. Eine Methode ohne Eintrag nimmt ihre Merkmale für die Werte.
+ * die Stelle mit 1, weitere Angaben des Schritts (etwa „sf=partner“ für eine gewählte Sozialform) je mit 1. Eine Methode ohne
+ * Eintrag nimmt ihre Merkmale für die Werte.
  */
-export function phasenteilWert(pt: Phasenteil, funktionen: readonly string[], stelle: string, b: Baustein): number {
+export function phasenteilWert(pt: Phasenteil, funktionen: readonly string[], stelle: string, b: Baustein, weitere: readonly string[] = []): number {
   const merkmale = pt.methodenmerkmale[b.kennung] ?? methodenmerkmaleFuerWerte(b);
   const zeile = (angabe: string) => {
     const z = pt.angaben[angabe];
     return z ? merkmale.reduce((s, m) => s + (z[m] ?? 0), 0) : 0;
   };
   const f = funktionen.length ? funktionen.reduce((s, x) => s + zeile(`funktion=${x}`), 0) / funktionen.length : 0;
-  return f + zeile(`stelle=${stelle}`);
+  return f + zeile(`stelle=${stelle}`) + weitere.reduce((s, x) => s + zeile(x), 0);
 }
 
 /** Wert einer Methode mit Phasenteil: β · Stundenwert + γ · Phasenwert + gelernter Teil. */
-export function wertMitPhase(pt: Phasenteil, stundenwert: number, phasenwert: number, funktionen: readonly string[], stelle: string, b: Baustein): number {
-  return pt.beta_stundenwert * stundenwert + pt.gamma_phasenwert * phasenwert + phasenteilWert(pt, funktionen, stelle, b);
+export function wertMitPhase(
+  pt: Phasenteil,
+  stundenwert: number,
+  phasenwert: number,
+  funktionen: readonly string[],
+  stelle: string,
+  b: Baustein,
+  weitere: readonly string[] = []
+): number {
+  return pt.beta_stundenwert * stundenwert + pt.gamma_phasenwert * phasenwert + phasenteilWert(pt, funktionen, stelle, b, weitere);
 }

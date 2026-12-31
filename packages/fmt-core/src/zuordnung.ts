@@ -123,6 +123,24 @@ export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean;
   phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an'
 };
 
+/** Sozialformen, die ein Schritt im Baukasten frei bekommen kann (Werte der Nachbewertung je Phase, 2026-12-31). */
+export const SOZIALFORMEN_SCHRITT = ['einzeln', 'partner', 'gruppen-gleich', 'gruppen-arbeitsteilig', 'stationen', 'plenum'] as const;
+const INTERAKTION_JE_SOZIALFORM: Record<string, readonly string[]> = {
+  einzeln: ['einzel'],
+  partner: ['partner'],
+  'gruppen-gleich': ['kleingruppe-kooperativ', 'kleingruppe-unstrukturiert'],
+  'gruppen-arbeitsteilig': ['kleingruppe-kooperativ', 'kleingruppe-unstrukturiert'],
+  // Stationen: Lernende arbeiten allein, zu zweit oder in Gruppen, aber nicht im Plenum.
+  stationen: ['einzel', 'partner', 'kleingruppe-kooperativ', 'kleingruppe-unstrukturiert'],
+  plenum: ['plenum-lehrergeleitet', 'plenum-lernendengeleitet']
+};
+
+/** Ob eine Methode in der gewählten Sozialform läuft (nach ihrer Interaktion). */
+export function passtSozialform(b: Baustein, sozialform: string): boolean {
+  const ziel = INTERAKTION_JE_SOZIALFORM[sozialform];
+  return Boolean(ziel && (b.interaktion || []).some((i) => ziel.includes(i)));
+}
+
 export const messHaken: {
   umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
 } = {};
@@ -692,6 +710,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         'Weitere Merkmale der Stunde unter den Namen der Elementmerkmale (GET /api/elementmerkmale), je ein Wert oder eine Liste, z. B. {"beurteilung": "selbst", "material": ["text", "bild"]}. Ab drei gesetzten Stundenmerkmalen ordnen sie mit den Merkmalen der Methoden die Methoden und Großformen; sie filtern nichts'
     },
     {
+      feld: 'sozialformSchritt',
+      typ: 'object',
+      bedeutung:
+        'Sozialform einzelner Schritte, frei gewählt: Kennung des Kettenschritts → einzeln, partner, gruppen-gleich, gruppen-arbeitsteilig, stationen oder plenum, z. B. {"erarbeitung": "partner"}. Der Schritt nimmt dann eine Methode in dieser Form, wenn eine passt; Schritte, die die Kette nicht hat, zählen nicht'
+    },
+    {
       feld: 'planungsprofil',
       typ: 'code',
       stufe: 4,
@@ -738,6 +762,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   function pruefeFeld(key: string, wert: unknown): FeldFehler | null {
     const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
     if (!f) return null;
+    if (key === 'sozialformSchritt') {
+      const ok =
+        wert && typeof wert === 'object' && !Array.isArray(wert) && Object.values(wert).every((v) => (SOZIALFORMEN_SCHRITT as readonly unknown[]).includes(v));
+      return ok ? null : { fehler: `Feld „sozialformSchritt“: erwartet wird ein Objekt Schritt → ${SOZIALFORMEN_SCHRITT.join(', ')}.` };
+    }
     if (f.typ === 'object') {
       const fehler = data.elementwahl
         ? merkmaleFehler(data.elementwahl, wert)
@@ -2493,6 +2522,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return fach && !es.fach ? { ...es, fach } : es;
   }
 
+  /**
+   * Gelernter Phasenteil für die Schrittwahl (FMT_PHASENTEIL=an): mit frei gewählter Sozialform die Tabelle, die sie kennt,
+   * sonst die ohne; undefined, wenn er aus ist oder die Tabelle fehlt.
+   */
+  function phaseFuerWerte(sozialform: string | undefined, stelle: string) {
+    if (!schrittwahl.phasenteil) return undefined;
+    if (sozialform && data.phasenteilSf) return { teil: data.phasenteilSf, stelle, weitere: [`sf=${sozialform}`] };
+    return data.phasenteil ? { teil: data.phasenteil, stelle } : undefined;
+  }
+
   /** Part of a method's value from the features of the method (data/elementgewichte.json); 0 without the data. */
   const elementTeil = (b: Baustein, es: Stundenwerte) => (data.elementwahl ? elementteil(data.elementwahl.gewichte, data.elementwahl.profile[b.kennung], es) : 0);
 
@@ -3044,9 +3083,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             0,
             reihenfolge.length,
             ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
-              schrittwahl.phasenteil && data.phasenteil ? { teil: data.phasenteil, stelle: stelleImPlan(idx, steps.length) } : undefined)
+              phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length)))
           );
         }
+      }
+      // Frei gewählte Sozialform des Schritts: Methoden in dieser Form zuerst, genannte bleiben an ihrem Platz.
+      const sfWahl = a.sozialformSchritt?.[step.id];
+      if (sfWahl) {
+        const frei = reihenfolge.filter((b) => !currentMentions.has(b.kennung));
+        const geordnet = [...frei.filter((b) => passtSozialform(b, sfWahl)), ...frei.filter((b) => !passtSozialform(b, sfWahl))];
+        let j = 0;
+        reihenfolge.splice(0, reihenfolge.length, ...reihenfolge.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++])));
       }
       const versuche = [true, false].flatMap((neu) =>
         [true, false].flatMap((imZeitrahmen) =>

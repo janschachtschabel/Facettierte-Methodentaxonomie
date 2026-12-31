@@ -239,6 +239,28 @@ const seitenleiste = (props: Partial<Parameters<typeof Seitenleiste>[0]> = {}) =
 };
 
 describe('Seitenleiste', () => {
+  it('bietet je Phase eine freiwillige Sozialform an, in beiden Ansichten', () => {
+    for (const nurKlasse of [true, false]) {
+      const onWahl = vi.fn();
+      seitenleiste({ nurKlasse, sozialform: { wert: '', onWahl } });
+      const wahl = screen.getByRole('combobox', { name: 'Sozialform dieser Phase' }) as HTMLSelectElement;
+      expect([...wahl.options].map((o) => o.textContent)).toEqual([
+        'frei (Vorschlag)',
+        'Einzelarbeit',
+        'Partnerarbeit',
+        'Gruppenarbeit',
+        'Gruppen arbeitsteilig',
+        'Stationen',
+        'Plenum'
+      ]);
+      fireEvent.change(wahl, { target: { value: 'partner' } });
+      expect(onWahl).toHaveBeenCalledWith('partner');
+      cleanup();
+    }
+    seitenleiste();
+    expect(screen.queryByRole('combobox', { name: 'Sozialform dieser Phase' })).toBeNull();
+  });
+
   it('ist ein aside mit Überschrift und zeigt den Ablauf nach Rollen; je Schritt die handelnde Rolle', () => {
     seitenleiste();
     const aside = screen.getByRole('complementary', { name: 'Methode step-1' });

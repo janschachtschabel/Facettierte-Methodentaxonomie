@@ -70,6 +70,7 @@ import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
+import { methodeFuerSozialform, schrittIdFuer, SOZIALFORM_LABEL } from '../planner/sozialformSchritt.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
 import { planModell, planModellHtml } from '../planner/planTabelle.js';
@@ -488,6 +489,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const schmal = useSchmal();
   const [alternativen, setAlternativen] = useState<Zusammenstellung[] | null>(null);
   const [tauschFuer, setTauschFuer] = useState<string | null>(null);
+  // Freiwillige Sozialform je Phase (Kettenschritt → Sozialform), geht in jede Anfrage an den Kern mit.
+  const [sozialformJeSchritt, setSozialformJeSchritt] = useState<Record<string, string>>({});
   // Der letzte Tausch über „Methode tauschen“: zurücknehmbar, solange der Ablauf genau der nach dem Tausch ist.
   const [letzterTausch, setLetzterTausch] = useState<{ vorher: Arrangement; nachher: Arrangement; text: string } | null>(null);
   const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
@@ -1170,6 +1173,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (fbFeld) req.fachbereich = fbFeld;
     // "Mehr Angaben" are explicit choices of the teacher: they win over the text and over a completion.
     Object.assign(req, mehrAngabenInAnfrage(mehr));
+    if (Object.keys(sozialformJeSchritt).length) req.sozialformSchritt = sozialformJeSchritt;
     return mitSignalen ? mitTextsignalen(req, textsignaleRef.current, ausText) : req;
   };
 
@@ -2038,6 +2042,45 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     fokusAufPhase();
   };
 
+  /** Sozialform der gewählten Phase: der Kern plant mit ihr, nur diese Phase bekommt seine Methode. */
+  const sozialformFuer = (row: typeof ausgewaehlteRow) => {
+    const m = row ? /^step-(\d+)$/.exec(row.key) : null;
+    if (!m || !tauschPfad(row)) return null;
+    const id = schrittIdFuer(matchResult, Number(m[1]), getMainSequence(arrangement).seq.teile.length);
+    return id ? { id, index: Number(m[1]) } : null;
+  };
+  const sozialformWaehlen = (wert: string) => {
+    const ort = sozialformFuer(ausgewaehlteRow);
+    const pfad = tauschPfad(ausgewaehlteRow);
+    if (!ort || !pfad || !ausgewaehlteRow || !matcher) return;
+    const wahl = { ...sozialformJeSchritt };
+    if (wert) wahl[ort.id] = wert;
+    else delete wahl[ort.id];
+    setSozialformJeSchritt(wahl);
+    if (!wert) {
+      setMatchNotice(`Sozialform in Phase ${ausgewaehlteRow.orderLabel} wieder frei; die Methode bleibt.`);
+      return;
+    }
+    const label = SOZIALFORM_LABEL[wert] ?? wert;
+    const b = methodeFuerSozialform(matcher, { ...buildStructuredMatchRequest(), sozialformSchritt: wahl }, wahl, ort.id, blocksById);
+    if (!b) {
+      setMatchNotice(`Für Phase ${ausgewaehlteRow.orderLabel} passt keine Methode in ${label}; die Methode bleibt.`);
+      return;
+    }
+    if (b.kennung === ausgewaehlteRow.methodId) {
+      setMatchNotice(`${ausgewaehlteRow.methodName} läuft schon in ${label}.`);
+      return;
+    }
+    const dauer = Math.max(b.dauerMin, Math.min(b.dauerMax, ausgewaehlteRow.durationMin));
+    const nachher = replaceNodeAtPath(arrangement, pfad, b.kennung, dauer);
+    setArrangement(nachher);
+    setLetzterTausch({ vorher: arrangement, nachher, text: `${ausgewaehlteRow.methodName} wieder in Phase ${ausgewaehlteRow.orderLabel}` });
+    setMatchNotice(`${b.name} statt ${ausgewaehlteRow.methodName} in Phase ${ausgewaehlteRow.orderLabel}, weil du ${label} gewählt hast, ${dauer} Minuten.`);
+    spurenNeuPruefen();
+    fokusAufPhase();
+  };
+  const sozialformOrt = sozialformFuer(ausgewaehlteRow);
+
   /** Rückweg für den letzten Tausch, bis zur nächsten Änderung des Ablaufs (dann ist der Ablauf ein anderer). */
   const tauschRueckweg = letzterTausch && letzterTausch.nachher === arrangement ? letzterTausch : null;
   const tauschZuruecknehmen = () => {
@@ -2357,6 +2400,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       tausch={tauschZustand}
       onTauschOeffnen={() => setTauschFuer((t) => (t === ausgewaehlteRow?.key ? null : (ausgewaehlteRow?.key ?? null)))}
       onTauschen={tausche}
+      sozialform={sozialformOrt ? { wert: sozialformJeSchritt[sozialformOrt.id] ?? '', onWahl: sozialformWaehlen } : undefined}
       onUebernehmen={abweichungUebernehmen}
       onNichtUebernehmen={abweichungAblehnen}
       onZuruecknehmen={abweichungZuruecknehmen}

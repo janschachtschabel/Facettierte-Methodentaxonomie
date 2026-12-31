@@ -232,7 +232,8 @@ export const SZENARIO_FACETTEN = [
   { id: 'lesson.social_form', label: 'Sozialform der Hauptarbeit', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'sozialform' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
   { id: 'lesson.pre_phase', label: 'Vorlauf vor der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'vorlauf' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
   { id: 'lesson.approach_family', label: 'Ansatzfamilie der Stunde', werttyp: 'code', vokabular: { quelle: 'ansatzregister' }, anmerkung: 'Didaktischer Ansatz des Registers, der die Stunde als Ganzes prägt (26.12.2026); zählt in den Ansatzvorschlägen neben den Merkmalen zur Hälfte und wählt keine Kette.' },
-  { id: 'lesson.element_features', label: 'Weitere Merkmale der Stunde', werttyp: 'record', vokabular: null, anmerkung: 'Merkmal → Wert oder Werte, unter den Namen der Elementmerkmale (data/elementmerkmale.json, 29.12.2026). Gewichtet in der Wahl der Methoden und Großformen, filtert nichts (evaluation/elementwahl/ERGEBNIS.md).' }
+  { id: 'lesson.element_features', label: 'Weitere Merkmale der Stunde', werttyp: 'record', vokabular: null, anmerkung: 'Merkmal → Wert oder Werte, unter den Namen der Elementmerkmale (data/elementmerkmale.json, 29.12.2026). Gewichtet in der Wahl der Methoden und Großformen, filtert nichts (evaluation/elementwahl/ERGEBNIS.md).' },
+  { id: 'step.social_form', label: 'Sozialform einzelner Schritte', werttyp: 'record', vokabular: null, anmerkung: 'Kettenschritt → einzeln, partner, gruppen-gleich, gruppen-arbeitsteilig, stationen oder plenum, frei gewählt im Baukasten (31.12.2026). Der Schritt nimmt eine Methode in dieser Form, wenn eine passt (evaluation/methodenwahl/verbesserung/ERGEBNIS.md).' }
 ];
 
 /**
@@ -297,7 +298,8 @@ export const ANFRAGEVERTRAG = [
   { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] },
   { feld: 'ansatzfamilie', facette: 'lesson.approach_family', traeger: 'szenario', w_felder: ['methode'] },
   { feld: 'kettennennung', facette: 'objective.chain', traeger: 'lernziel', w_felder: ['lernziele'], anmerkung: 'Vom Sprachmodell genannt; entscheidet nicht, sondern steht bei Abweichung als zweiter Ablauf in weitereKetten.' },
-  { feld: 'merkmale', facette: 'lesson.element_features', traeger: 'szenario', w_felder: ['methode', 'lernziele'], anmerkung: 'Weitere Merkmale unter den Namen der Elementmerkmale; ordnen Methoden und Großformen, filtern nichts.' }
+  { feld: 'merkmale', facette: 'lesson.element_features', traeger: 'szenario', w_felder: ['methode', 'lernziele'], anmerkung: 'Weitere Merkmale unter den Namen der Elementmerkmale; ordnen Methoden und Großformen, filtern nichts.' },
+  { feld: 'sozialformSchritt', facette: 'step.social_form', traeger: 'szenario', w_felder: ['methode'], anmerkung: 'Frei gewählte Sozialform einzelner Schritte; Methoden in dieser Form zuerst, genannte bleiben.' }
 ];
 
 /**

@@ -5,6 +5,7 @@
  * Methoden, die in den Rahmen dieser Phase gehen.
  */
 import type { ReactNode } from 'react';
+import { SOZIALFORM_LABEL } from '../../planner/sozialformSchritt.js';
 import { Link } from 'react-router-dom';
 import { suchkern, type Baustein } from '@fmt/core';
 import { useSuchdaten } from '../../data/SuchdatenContext.js';
@@ -35,6 +36,9 @@ export interface TauschZustand {
   kandidaten: TauschKandidat[] | null;
 }
 
+/** Freiwillige Sozialform je Phase (Jan, 2026-12-31): Werte wie im Kern (SOZIALFORMEN_SCHRITT), leer heißt frei. */
+const SOZIALFORM_OPTIONEN: Array<[string, string]> = [['', 'frei (Vorschlag)'], ...Object.entries(SOZIALFORM_LABEL)];
+
 export function Seitenleiste({
   row,
   block,
@@ -54,7 +58,8 @@ export function Seitenleiste({
   onTeilgruppen,
   klassenLabel,
   teilgruppenZuerst,
-  nurKlasse
+  nurKlasse,
+  sozialform
 }: {
   row: ScenarioPhaseRow | null;
   block?: Baustein;
@@ -67,6 +72,8 @@ export function Seitenleiste({
   tausch: TauschZustand;
   onTauschOeffnen: () => void;
   onTauschen: (k: TauschKandidat) => void;
+  /** Freiwillige Sozialform dieser Phase (leer: frei); ohne Angabe gibt es die Wahl nicht (etwa ohne Vorschlag des Kerns). */
+  sozialform?: { wert: string; onWahl: (wert: string) => void };
   onUebernehmen: (z: SpurZelle, g: LearnerGroup) => void;
   onNichtUebernehmen: (z: SpurZelle, g: LearnerGroup) => void;
   onZuruecknehmen: (z: SpurZelle, g: LearnerGroup) => void;
@@ -279,6 +286,19 @@ export function Seitenleiste({
               </div>
   ) : null;
 
+  const sozialformWahl = sozialform ? (
+    <label className="bk-klein bk-seite-sozialform">
+      <span className="muted">Sozialform dieser Phase</span>{' '}
+      <select value={sozialform.wert} onChange={(e) => sozialform.onWahl(e.target.value)}>
+        {SOZIALFORM_OPTIONEN.map(([wert, label]) => (
+          <option key={wert} value={wert}>
+            {label}
+          </option>
+        ))}
+      </select>
+    </label>
+  ) : null;
+
   const tauschTeil = (
       <section aria-labelledby="bk-seite-tausch">
         <h3 id="bk-seite-tausch">Andere Methode</h3>
@@ -286,6 +306,7 @@ export function Seitenleiste({
           <p className="bk-klein muted">{tausch.nichtHier}</p>
         ) : (
           <>
+            {sozialformWahl}
             <button type="button" className="bk-btn bk-btn--klein" aria-expanded={tausch.offen} onClick={onTauschOeffnen}>
               Methode tauschen
             </button>
@@ -328,6 +349,7 @@ export function Seitenleiste({
           </div>
         </section>
         {tausch.nichtHier ? <p className="bk-klein muted bk-seite-voll">{tausch.nichtHier}</p> : null}
+        {sozialformWahl ? <div className="bk-seite-voll">{sozialformWahl}</div> : null}
         {tausch.offen && tausch.kandidaten ? <div className="bk-seite-voll">{tauschListe}</div> : null}
         {ablaufTeil}
         {b3 && (

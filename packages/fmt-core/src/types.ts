@@ -635,6 +635,8 @@ export interface FmtData {
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   /** Learned part per phase: learning function and position of the step × method feature (data/phasenteil.json, 2026-12-31). */
   phasenteil?: import('./phasenteil.js').Phasenteil;
+  /** The same learned with a social form per phase (data/entwurf/phasenteil-sf.json): for steps with a chosen social form. */
+  phasenteilSf?: import('./phasenteil.js').Phasenteil;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
@@ -790,6 +792,8 @@ export interface MatchRequest {
   merkmaleAusText?: boolean | string[];
   /** Further lesson features under the names of the element features (data/elementmerkmale.json): {Merkmal: Wert oder Werte}. */
   merkmale?: Record<string, string | string[]>;
+  /** Social form chosen for single steps of the chain (step id → einzeln, partner, gruppen-gleich, gruppen-arbeitsteilig, stationen, plenum). */
+  sozialformSchritt?: Record<string, string>;
   ansatz?: string | string[];
   /** Didactic approach of the register named directly (up to two ids, or keiner): counts half in ansatzVorschlaege. */
   ansatzfamilie?: string | string[];
@@ -1067,6 +1071,8 @@ export interface CatalogBundle {
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   /** Learned part per phase: learning function and position of the step × method feature (data/phasenteil.json, 2026-12-31). */
   phasenteil?: import('./phasenteil.js').Phasenteil;
+  /** The same learned with a social form per phase (data/entwurf/phasenteil-sf.json): for steps with a chosen social form. */
+  phasenteilSf?: import('./phasenteil.js').Phasenteil;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
