@@ -23,7 +23,12 @@ const argv = process.argv.slice(2);
 const opt = Object.fromEntries(argv.filter((a) => a.startsWith('--')).map((a) => a.slice(2).split('=')));
 const [ordner, daten, aus] = argv.filter((a) => !a.startsWith('--'));
 const SAETZE = (opt.satz ?? 'wlo,zurueck').split(',');
-const VARIANTEN = ['heute', 'v1', 'v2', 'v3'] as const;
+// --phase: Phasenteil aus (ohne) gegen an (mit), Schrittwahl wie ausgeliefert; sonst die Arten der Schrittwahl.
+const VARIANTEN: readonly string[] = opt.phase ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
+const setze = (v: string) => {
+  if (v === 'ohne' || v === 'mit') schrittwahl.phasenteil = v === 'mit';
+  else schrittwahl.art = v as any;
+};
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
 const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
 const em = json(path.join(ROOT, 'data/elementmerkmale.json'));
@@ -112,7 +117,7 @@ if (SAETZE.includes('wlo')) {
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(0, n)) {
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
-        schrittwahl.art = v;
+        setze(v);
         const { plan, minuten } = planen(m, c);
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
@@ -138,7 +143,7 @@ if (SAETZE.includes('zurueck')) {
     const c = teilen(f.m);
     const verwendet = new Set<string>(f.verwendet ?? []);
     for (const v of VARIANTEN) {
-      schrittwahl.art = v;
+      setze(v);
       const { plan, minuten } = planen(m, c);
       const u = urteil.get(f.fall) ?? {};
       const beurteilt = plan.filter((k) => k in u);

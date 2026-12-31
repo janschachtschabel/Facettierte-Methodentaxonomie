@@ -42,3 +42,21 @@ Zweiter Schalter `FMT_WERTE_GELESEN=an`: Die Verteilung zählt für die Mindestz
 ihrem Gewicht (Rangfolge zur Stunde und Schritte). Gemessen wird er mit und ohne die beste Schrittwahl, mit Eingängen wie in der
 App: gesetzte Werte nur über der Schwelle des Stundenlesers, dazu die Verteilung. Gleiche Regel wie oben; zusätzlich darf die
 Rangfolge zur Stunde (unter 5, WLO und D2) nicht gesichert schlechter werden.
+
+## Phasenteil B-ohne (31.12., 15:10, vor der Rechnung)
+
+Anlass: Phasenteil B-ohne aus `../verbesserung/ERGEBNIS.md` (B und C), eingebaut in PR 192 (`packages/fmt-core/src/phasenteil.ts`,
+Schalter `FMT_PHASENTEIL=an`, Standard aus). Gemessen am Stand main 9239a68a (Schrittwahl v3 Standard):
+
+- **Varianten:** ohne (`FMT_PHASENTEIL` aus) gegen mit (`an`); sonst alles wie ausgeliefert.
+- **Maße 1 bis 4** wie oben, mit denselben Fällen und Eingängen (`messen.mts --phase`, `auswerten.py --phase`).
+- **Eingänge wie in der App** an D2 (`messen_leser.mts … phase`), dabei jeweils gelesen aus und an.
+- **Maß 5:** `vitest` für @fmt/core und @fmt/server mit `FMT_PHASENTEIL=an`. Fehler werden gegen den Lauf ohne gelistet, nicht geändert.
+
+**Regel:** Der Phasenteil wird Standard, wenn
+
+- der Plan an WLO die verwendete Methode gesichert öfter trifft (Maß 1) **oder** die Planschritte an den zurückgehaltenen Abläufen gesichert öfter gut passen (Maß 2 dort),
+- kein Maß an WLO, D2 oder den zurückgehaltenen Abläufen gesichert schlechter wird (Maße 1, 2 und 4, Rangfolge zur Stunde),
+- und Maß 5 hält.
+
+Sonst bleibt er aus.
