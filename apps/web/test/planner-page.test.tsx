@@ -1015,15 +1015,64 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
       propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
       await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
       zuSchritt(5);
-      fireEvent.click(await screen.findByRole('button', { name: 'Phasen inhaltlich ausarbeiten' }));
+      fireEvent.click(screen.getByText('Ausarbeitung, Entwurf und Export'));
       const knopf = await screen.findByRole('button', { name: /^Phasentexte ohne KI schreiben \(ca\. \d+ s\)$/ });
       expect(knopf.className).toContain('btn-primary');
       fireEvent.click(knopf);
-      expect(await screen.findByText(/^Kleines Modell schreibt Phase 2 von \d+ · noch etwa 4 s$/)).toBeTruthy();
+      expect((await screen.findAllByText(/^Kleines Modell schreibt Phase 2 von \d+ · noch etwa 4 s$/)).length).toBeGreaterThan(0);
       ende();
       await waitFor(() => expect(document.body.textContent).toContain('Phasentexte vom kleinen Modell geschrieben'));
       expect(document.body.textContent).toMatch(/Modelltext für step-0/);
       expect(urls.some((u) => u.includes('/api/assistant/elaborate') || u.includes('/translate'))).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      vergissPhasentextModell();
+    }
+  });
+
+  it('Schritt 5: erst die Texte ohne KI (großer erster Knopf mit Zeit, kein Autostart), dann der Druck; wahlweise nur methodisch', async () => {
+    vergissPhasentextModell();
+    const urls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init?: { body?: string }) => {
+        urls.push(url);
+        if (url === '/api/meta') return { ok: true, status: 200, json: async () => ({ phasentextModell: { bereit: true, modell: 'probe', msJePhase: 2000 } }) };
+        if (url === '/api/assistant/phasentexte') {
+          const phasen = JSON.parse(init?.body || '{}').phasen as Array<{ key: string }>;
+          const tabelle = phasen.map((p) => ({ key: p.key, methodProcedure: `Modelltext für ${p.key}`, teacherAction: `Lehrkraft zum Thema ${p.key}`, learnerAction: `Lernende zum Thema ${p.key}` }));
+          const zeilen = [`{"typ":"start","phasen":${phasen.length},"schaetzungMs":1000}`, JSON.stringify({ typ: 'ende', quelle: 'modell', ausarbeitung: '# Entwurf', thematischeTabelle: tabelle, meta: { dauerMs: 3000 } })];
+          return new Response(zeilen.join('\n') + '\n', { status: 200 });
+        }
+        return { ok: true, status: 200, json: async () => ({}) };
+      })
+    );
+    try {
+      renderPlanner();
+      propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
+      await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
+      zuSchritt(5);
+      const knopf = await screen.findByRole('button', { name: /^Texte zum Thema schreiben \(ohne KI, ca\. \d+ s\)$/ });
+      expect(knopf.className).toContain('bk-btn--haupt');
+      // The first button of the step: before every print button.
+      const kurz = screen.getByRole('button', { name: 'Kurzfassung drucken' });
+      expect(knopf.compareDocumentPosition(kurz) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(kurz.className).not.toContain('bk-btn--haupt');
+      // No start on entering the step (Jan, 31.12.).
+      await new Promise((r) => setTimeout(r, 20));
+      expect(urls).not.toContain('/api/assistant/phasentexte');
+      expect(screen.queryByLabelText('Nur methodische Info zeigen')).toBeNull();
+      fireEvent.click(knopf);
+      const plan = screen.getByRole('region', { name: 'Wer macht was in welcher Phase' });
+      await waitFor(() => expect(plan.textContent).toContain('Modelltext für step-0'));
+      expect(plan.textContent).toContain('Lehrkraft zum Thema step-0');
+      expect(screen.getByRole('button', { name: 'Kurzfassung drucken' }).className).toContain('bk-btn--haupt');
+      expect(screen.getByRole('button', { name: /^Texte zum Thema neu schreiben/ }).className).not.toContain('bk-btn--haupt');
+      fireEvent.click(screen.getByLabelText('Nur methodische Info zeigen'));
+      const methodisch = screen.getByRole('region', { name: 'Wer macht was in welcher Phase' });
+      expect(methodisch.textContent).not.toContain('Modelltext für step-0');
+      expect(methodisch.textContent).not.toContain('Lehrkraft zum Thema step-0');
+      expect(urls.some((u) => u.includes('/api/assistant/elaborate'))).toBe(false);
     } finally {
       vi.unstubAllGlobals();
       vergissPhasentextModell();

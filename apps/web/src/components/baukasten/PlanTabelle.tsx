@@ -70,6 +70,7 @@ function Womit({ z, anlagen }: { z: PlanZeile; anlagen: Anlage[] }) {
 
 export function PlanTabelle({ modell, begriffe, schmal, onTeilgruppen }: Props) {
   const lernendeKopf = `${begriffe.lernende === 'Lernende' ? 'Lerngruppe' : begriffe.lernende} (alle)`;
+  const mitAblauf = modell.zeilen.some((z) => z.ablauf);
   const zellen = (z: PlanZeile, g: PlanGruppe): ReactNode =>
     (z.gruppen[g.id] || []).map((e, i) => <Eintrag key={i} e={e} onTeilgruppen={onTeilgruppen} />);
 
@@ -87,6 +88,7 @@ export function PlanTabelle({ modell, begriffe, schmal, onTeilgruppen }: Props) 
                 {z.zeit} · {z.nr} · <span data-katalogtext>{z.phaseLabel}</span>
               </p>
               <h4 data-katalogtext>{z.methode}</h4>
+              {z.ablauf && <p className="bk-pt-ablauf">{z.ablauf}</p>}
               <dl>
                 <dt>{begriffe.lehrende}</dt>
                 <dd data-katalogtext>{z.lehrkraft || '–'}</dd>
@@ -118,6 +120,11 @@ export function PlanTabelle({ modell, begriffe, schmal, onTeilgruppen }: Props) 
                 <th scope="col" className="bk-pt-fix bk-pt-phase">
                   Phase und Methode
                 </th>
+                {mitAblauf && (
+                  <th scope="col" className="bk-pt-ablaufkopf">
+                    Ablauf zum Thema
+                  </th>
+                )}
                 <th scope="col">{begriffe.lehrende}</th>
                 <th scope="col">{lernendeKopf}</th>
                 {modell.gruppen.map((g) => (
@@ -138,6 +145,7 @@ export function PlanTabelle({ modell, begriffe, schmal, onTeilgruppen }: Props) 
                       {z.nr} · <span data-katalogtext>{z.phaseLabel}</span>
                     </span>
                   </th>
+                  {mitAblauf && <td className="bk-pt-ablauf">{z.ablauf || <span className="muted">–</span>}</td>}
                   <td data-katalogtext>{z.lehrkraft}</td>
                   <td data-katalogtext>{z.lernende}</td>
                   {modell.gruppen.map((g) => (

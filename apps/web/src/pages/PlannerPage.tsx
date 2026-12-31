@@ -77,6 +77,9 @@ import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/suchkernTeilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectMaterial, runDirectTranslate } from '../lib/directLlm.js';
 import { usePhasentextModell } from '../lib/phasentextModell.js';
+import { usePhasentextLauf } from '../lib/phasentextLauf.js';
+import { baueAusarbeitungsPayload } from '../planner/ausarbeitungPayload.js';
+import { Wartebalken, sekundenText } from '../components/Wartebalken.js';
 import {
   appendBlockToArrangement,
   collectUsedBlocks,
@@ -409,6 +412,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [generatedMaterials, setGeneratedMaterials] = useState<GeneratedMaterialItem[]>([]);
   const [thematicRows, setThematicRows] = useState<ThematicPhaseRow[] | null>(null);
   const [elaboration, setElaboration] = useState<string | null>(null);
+  /** Letzter Schritt: Plan und Druck ohne die Texte zum Thema, nur was die Methoden vorsehen (Jan, 31.12.). */
+  const [nurMethodisch, setNurMethodisch] = useState(false);
+  const texteZumThema = !nurMethodisch && thematicRows?.length ? thematicRows : null;
+  const ausarbeitungZumThema = nurMethodisch ? null : elaboration;
 
   const [savedScenarios, setSavedScenarios] = useState<SavedScenario[]>(() => loadSavedScenarios());
   const [activeSavedId, setActiveSavedId] = useState<string | null>(null);
@@ -496,6 +503,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [entwurfAuf, setEntwurfAuf] = useState(false);
   // Small model for the phase texts on the server (no KI); the planner offers it first.
   const phasentextModell = usePhasentextModell();
+  // Ein Lauf des kleinen Modells, geteilt vom ersten Knopf im letzten Schritt und vom Entwurfsstudio.
+  const phasentextLauf = usePhasentextLauf({ onTabelle: setThematicRows, onText: setElaboration, onOhneModell: phasentextModell.nichtBereit });
   // Eine eingeschaltete Spur wird gleich geprüft (nach dem Rendern mit den neuen Gruppen).
   const [autoPruefen, setAutoPruefen] = useState(0);
   const pruefRef = useRef<(() => void) | null>(null);
@@ -1454,10 +1463,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
 
   const handlePrintPdf = () => {
-    const effThematic = thematicRows?.length ? mitAktuellemMaterial(thematicRows, scenarioRows) : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
+    const effThematic = texteZumThema ? mitAktuellemMaterial(texteZumThema, scenarioRows) : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
     const effNarrative =
-      elaboration && elaboration.trim()
-        ? elaboration
+      ausarbeitungZumThema && ausarbeitungZumThema.trim()
+        ? ausarbeitungZumThema
         : buildStructuredLessonText(arrangement, scenarioRows, effThematic, groups, {
             fach,
             thema,
@@ -1506,7 +1515,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
 
   const handlePrintOnePage = () => {
-    const effThematic = thematicRows?.length ? mitAktuellemMaterial(thematicRows, scenarioRows) : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
+    const effThematic = texteZumThema ? mitAktuellemMaterial(texteZumThema, scenarioRows) : buildDefaultThematicRows(scenarioRows, groups, fach, thema);
     const html = exportArrangementOnePageSheet(arrangement, blocksById, validation, {
       fach,
       thema,
@@ -2126,8 +2135,36 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     blocksById,
     oerByStep,
     generatedMaterials,
-    begriffe
+    begriffe,
+    ...(texteZumThema
+      ? { themaTexte: new Map(texteZumThema.map((t) => [t.key, { ablauf: t.methodProcedure, lehrkraft: t.teacherAction, lernende: t.learnerAction }])) }
+      : {})
   });
+  /** Erster Knopf im letzten Schritt: die Texte zum Thema vom kleinen Modell, ohne KI. */
+  const schreibeTexteOhneKi = () => {
+    setNurMethodisch(false);
+    void phasentextLauf.starte(
+      baueAusarbeitungsPayload({
+        arrangement,
+        thema,
+        fach,
+        didaktischerAnsatz: didaktischerAnsatzLabel,
+        lernziele,
+        problemstellung,
+        hinweise,
+        groups,
+        scenarioRows,
+        generatedMaterials,
+        lehrendeZeile,
+        exportProfil,
+        maxTechnik: maxTechnik || undefined,
+        ohneInternet,
+        ohneKI,
+        entwurfMeta
+      }),
+      phasentextModell.schaetzungMs(scenarioRows.length)
+    );
+  };
   const planSpalten = { lehrende: begriffe.lehrende, lernende: `${begriffe.lernende === 'Lernende' ? 'Lerngruppe' : begriffe.lernende} (alle)` };
   rollenFuerDruck.current = () => ({
     ...(() => {
@@ -3891,19 +3928,32 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               spalten={verlaufSpalten || { lehrende: `Tätigkeit ${begriffe.lehrende}`, lernende: `Tätigkeit ${begriffe.lernende}` }}
               gruppenZeilen={gruppenZeilen}
               oben={
+              <>
               <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
                 <div>
-                  <h3 id="bk-ki-titel">{phasentextModell.bereit ? 'Phasen inhaltlich ausarbeiten' : 'Feinschliff mit KI'}</h3>
+                  <h3 id="bk-ki-titel">{phasentextModell.bereit ? 'Phasen zum Thema ausformulieren' : 'Feinschliff mit KI'}</h3>
                   <p>
                     {phasentextModell.bereit
-                      ? `Ein kleines Modell schreibt den Ablauf jeder Phase zu ${thema ? `„${thema}“` : 'deinem Thema'} und zum Material, ohne KI.${llmAvailable ? ' Die KI ergänzt auf Wunsch Aufgaben und Beispiele.' : ''}`
+                      ? `Ein kleines Modell schreibt den Ablauf jeder Phase zu ${thema ? `„${thema}“` : 'deinem Thema'} und zum Material, ohne KI. Danach druckst du den Plan.${llmAvailable ? ' Die KI ergänzt auf Wunsch Aufgaben und Beispiele.' : ''}`
                       : llmAvailable
                         ? `Schneidet Aufgaben, Impulse und Beispiele auf ${thema ? `„${thema}“` : 'dein Thema'} zu, auch für Teilgruppen. Die Methoden bleiben dieselben.`
                         : `Der Plan steht auch ohne KI. Verbunden ergänzt sie Aufgaben und Beispiele zu ${thema ? `„${thema}“` : 'deinem Thema'}.`}
                   </p>
                 </div>
                 <div className="bk-aktionen">
-                  {(phasentextModell.bereit || llmAvailable) && (
+                  {phasentextModell.bereit && (
+                    <button
+                      type="button"
+                      className={`bk-btn${thematicRows?.length ? ' bk-btn--klein' : ' bk-btn--haupt bk-btn--gross'}`}
+                      disabled={phasentextLauf.laeuft}
+                      onClick={schreibeTexteOhneKi}
+                    >
+                      {phasentextLauf.laeuft
+                        ? 'Kleines Modell schreibt…'
+                        : `Texte zum Thema ${thematicRows?.length ? 'neu ' : ''}schreiben (ohne KI, ca. ${sekundenText(phasentextModell.schaetzungMs(scenarioRows.length))})`}
+                    </button>
+                  )}
+                  {(llmAvailable || !phasentextModell.bereit) && (llmAvailable || phasentextModell.bereit) && (
                     <button
                       type="button"
                       className="bk-btn bk-btn--klein"
@@ -3912,7 +3962,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                         requestAnimationFrame(() => document.getElementById('bk-entwurf')?.scrollIntoView?.({ block: 'start' }));
                       }}
                     >
-                      Phasen inhaltlich ausarbeiten
+                      {phasentextModell.bereit ? 'Mit KI ausarbeiten' : 'Phasen inhaltlich ausarbeiten'}
                     </button>
                   )}
                   <button
@@ -3931,7 +3981,34 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                     </button>
                   )}
                 </div>
+                {phasentextLauf.stand && (
+                  <Wartebalken art="modell" fertig={phasentextLauf.stand.fertig} gesamt={phasentextLauf.stand.gesamt} restMs={phasentextLauf.stand.restMs} />
+                )}
+                {phasentextLauf.fehler && (
+                  <p className="bk-hinweis bk-klein" role="alert">
+                    {phasentextLauf.fehler}
+                  </p>
+                )}
+                {phasentextLauf.status && !phasentextLauf.fehler && !phasentextLauf.laeuft && (
+                  <p className="bk-klein" role="status">
+                    {phasentextLauf.status}
+                  </p>
+                )}
               </section>
+              {thematicRows?.length ? (
+                <div className="bk-ansicht no-print">
+                  <label className="bk-ansicht-wahl">
+                    <input type="checkbox" checked={nurMethodisch} onChange={(e) => setNurMethodisch(e.target.checked)} />
+                    <span>Nur methodische Info zeigen</span>
+                  </label>
+                  <span className="muted bk-klein">
+                    {nurMethodisch
+                      ? 'Plan und Druck zeigen, was die Methoden vorsehen, ohne die Texte zum Thema.'
+                      : 'Plan und Druck zeigen die Texte zum Thema. Angehakt nur, was die Methoden vorsehen.'}
+                  </span>
+                </div>
+              ) : null}
+              </>
               }
               plan={
                 <>
@@ -3970,14 +4047,14 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                         })()}
                       </span>
                     </div>
-                    <ScenarioStudioPanel mode="export" activeResourceTab={resourceTab} {...studioProps} focusedStepKey={focusedStepKey} />
+                    <ScenarioStudioPanel mode="export" activeResourceTab={resourceTab} {...studioProps} focusedStepKey={focusedStepKey} modellLauf={phasentextLauf} />
                   </Abschnitt>
                 </>
               }
             />
             {schrittFuss({
               zurueck: 4,
-              neben: <DruckKnoepfe onKurz={handlePrintOnePage} onVoll={handlePrintPdf} />
+              neben: <DruckKnoepfe onKurz={handlePrintOnePage} onVoll={handlePrintPdf} haupt={!phasentextModell.bereit || Boolean(thematicRows?.length)} />
             })}
           </section>
         )}
