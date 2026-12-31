@@ -184,3 +184,52 @@ Die Schrittzahlen von „passt gut“ sind kleiner, weil nur beurteilte Schritte
   - Er hebt „passt gut“ der zugeordneten Phase. So gemessen ist er an der Phase sogar besser, je Plan über alle Phasen aber nicht (Maß 2 oben).
   - Er senkt „verwendet“ gesichert.
   - Er wählt passende, aber weniger typische Methoden. Das ist Ursache 2 der Fehlersuche unten.
+
+## Fehlersuche am Phasenteil (31.12., Stand main fca116d5)
+
+Plan: `PLAN.md`, Abschnitt „Fehlersuche am Phasenteil“. Zahlen: `messung.json`, Schlüssel `fehlersuche_phasenteil`, und `fehlersuche/`.
+
+**Wahl von λ an 1.000 Trainingsabläufen** (`fehlersuche/lambda-wahl-training.json`):
+- A: λ = 1,0
+- B: λ = 0,05
+- C: λ = 0,1
+
+Für B und C erfüllt nur ein sehr kleines λ die Bedingung „passt gut nicht unter ohne“:
+- B mit λ = 1,0: passt gut −1,3 (−2,5 bis −0,1), gesichert schlechter
+- Stummer Impuls bei B mit λ = 1,0: in 55 % statt 39 % der Pläne
+
+**Messung, gepaart gegen ohne (2.000 Ziehungen):**
+
+| Maß | ohne | A (λ 1,0) | B (λ 0,05) | C (λ 0,1) |
+|---|---:|---:|---:|---:|
+| WLO Maß 1 | 8,7 % | 7,9 % (−0,8; −1,5 bis 0,0) | 8,8 % (+0,1) | 8,7 % (0,0) |
+| WLO Maß 2 (passt gut) | 28,2 % | 30,8 % (−0,3 je Fall; −2,5 bis 2,0) | 28,0 % | 28,2 % |
+| D2 Maß 1 | 7,5 % | 6,0 % (−1,5; −3,5 bis 0,7) | 7,5 % | 7,5 % |
+| Lesereingänge D2, Plan (gelesen an) | 5,0 % | 3,7 % (**−1,3**; −3,2 bis −0,3) | 5,0 % | 5,0 % |
+| Maß 4, zurückgehaltene Abläufe | 12,0 % | 12,3 % (**+0,3**; 0,2 bis 0,4) | 12,0 % | 12,0 % |
+| Maß 2, zurückgehaltene Abläufe | 57,9 % | 59,0 % (**+1,1**; 0,8 bis 1,4) | 57,8 % (−0,1) | 57,8 % |
+| Deckung, zurückgehaltene Abläufe | 41,8 % | 40,7 % | 41,8 % | 41,8 % |
+| Stummer Impuls, WLO | 14,9 % | 20,1 % | 15,8 % | 15,2 % |
+| Verschiedene Methoden, WLO | 124 | 121 | 126 | 125 |
+| Pläne gleich ohne, WLO | 100 % | 55,5 % | 96,5 % | 98,9 % |
+
+**Ursachen:**
+- **Ursache 1 (Gewicht des Stundenwerts) trägt den größten Teil des Schadens.**
+  - Mit vollem Stundenwert (A) schrumpft der Verlust deutlich:
+    - WLO Maß 1: von −4,0 auf −0,8, nicht mehr gesichert
+    - Maß 4: von −4,3 auf +0,3, gesichert besser
+    - Maß 2 an den zurückgehaltenen Abläufen: von −3,2 auf +1,1, gesichert besser
+- **Ursache 2 (Ziel „passt gut“) trifft teilweise zu, aber anders als vermutet.**
+  - Fast alles Nutzbare im Phasenteil ist die Konstante je Methode, also eine allgemeine Güte der Methode.
+  - Was nach Abzug dieser Konstante bleibt, die Abweichung je Funktion und Stelle, hilft nicht:
+    - B und C mit kleinem λ: wirkungslos
+    - mit größerem λ: passt gut sinkt, und der stumme Impuls wird überall gewählt
+  - Auch bei A geht dieselbe Methode wie im echten Ablauf zurück (WLO, Lesereingänge). Der Phasenteil wählt also passende, aber weniger typische Methoden, wie bei der Sozialform-Messung.
+- **Ursache 3 (Zahl der Merkmale) ist widerlegt.**
+  - Das Mittel des Phasenteils je Methode und die Zahl ihrer Merkmale hängen negativ zusammen: Pearson −0,35, Spearman −0,37 (`fehlersuche/ursache3.json`).
+
+**Regel:** Keine Variante erfüllt sie.
+- A ist an den zurückgehaltenen Abläufen gesichert besser, an den Lesereingängen D2 aber gesichert schlechter.
+- B und C ändern bei ihrem λ fast nichts.
+- Der Phasenteil bleibt aus. Die Entscheidung liegt bei Jan.
+- Eine Lernung mit dem Ziel „verwendet“ (D) prüft als Nächstes, ob sich die Abweichung von den echten Abläufen beheben lässt.
