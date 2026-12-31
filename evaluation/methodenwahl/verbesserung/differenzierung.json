@@ -1,0 +1,306 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/verbesserung/PLAN.md (D)",
+ "pruefsummen": {
+  "BD": {
+   "texte": "12dd2228fd074393731f2a4c48d922bac5aab5ae3e2eab434e702179a616e162",
+   "etiketten": "c4ff412732a96b5382ad7fbba3ef7eeced499f2c591c3d38755552bc947e2328"
+  },
+  "BE": {
+   "texte": "7f7180e2a8b5101b6f2d4c0a5fab2c5eac866347c1886a2ddd5d2df37993ac20",
+   "etiketten": "e55445a05db074f77e70ed44f05e4e11a415f97a6f21b109b95aa355df047b79"
+  }
+ },
+ "saetze": {
+  "BD": {
+   "texte": 1600,
+   "etikett": {
+    "unterschied": 1052,
+    "art_der_differenzierung": 575,
+    "irgendein_kopf": 1423
+   },
+   "Regeln allein (Weboberfläche heute)": {
+    "felder": {
+     "formen": {
+      "behauptet": 164,
+      "bestaetigt": 58,
+      "etiketten": 690,
+      "gefunden": 58,
+      "bestaetigt_prozent": 35.4,
+      "gefunden_prozent": 8.4
+     },
+     "spannweite": {
+      "behauptet": 153,
+      "bestaetigt": 148,
+      "etiketten": 1176,
+      "gefunden": 148,
+      "bestaetigt_prozent": 96.7,
+      "gefunden_prozent": 12.6
+     },
+     "dimensionen": {
+      "behauptet": 123,
+      "bestaetigt": 94,
+      "etiketten": 1403,
+      "gefunden": 94,
+      "bestaetigt_prozent": 76.4,
+      "gefunden_prozent": 6.7
+     },
+     "ziel": {
+      "behauptet": 174,
+      "bestaetigt": 160,
+      "etiketten": 444,
+      "gefunden": 160,
+      "bestaetigt_prozent": 92,
+      "gefunden_prozent": 36
+     },
+     "steuerung": {
+      "behauptet": 114,
+      "bestaetigt": 109,
+      "etiketten": 364,
+      "gefunden": 109,
+      "bestaetigt_prozent": 95.6,
+      "gefunden_prozent": 29.9
+     },
+     "grundlage": {
+      "behauptet": 86,
+      "bestaetigt": 42,
+      "etiketten": 340,
+      "gefunden": 42,
+      "bestaetigt_prozent": 48.8,
+      "gefunden_prozent": 12.4
+     }
+    },
+    "bei_etikett_unterschied": {
+     "texte": 1052,
+     "teilgruppe_erkannt": 619,
+     "rueckfrage_ohne_teilgruppe": 88,
+     "nichts": 345,
+     "prozent": {
+      "teilgruppe": 58.8,
+      "rueckfrage": 8.4,
+      "nichts": 32.8
+     }
+    },
+    "bei_etikett_art": {
+     "texte": 575,
+     "wunsch_erkannt": 121,
+     "prozent": 21
+    }
+   },
+   "Regeln und Etikett als Lesung": {
+    "felder": {
+     "formen": {
+      "behauptet": 709,
+      "bestaetigt": 690,
+      "etiketten": 690,
+      "gefunden": 690,
+      "bestaetigt_prozent": 97.3,
+      "gefunden_prozent": 100
+     },
+     "spannweite": {
+      "behauptet": 1086,
+      "bestaetigt": 1082,
+      "etiketten": 1176,
+      "gefunden": 1082,
+      "bestaetigt_prozent": 99.6,
+      "gefunden_prozent": 92
+     },
+     "dimensionen": {
+      "behauptet": 1407,
+      "bestaetigt": 1403,
+      "etiketten": 1403,
+      "gefunden": 1403,
+      "bestaetigt_prozent": 99.7,
+      "gefunden_prozent": 100
+     },
+     "ziel": {
+      "behauptet": 449,
+      "bestaetigt": 435,
+      "etiketten": 444,
+      "gefunden": 435,
+      "bestaetigt_prozent": 96.9,
+      "gefunden_prozent": 98
+     },
+     "steuerung": {
+      "behauptet": 369,
+      "bestaetigt": 364,
+      "etiketten": 364,
+      "gefunden": 364,
+      "bestaetigt_prozent": 98.6,
+      "gefunden_prozent": 100
+     },
+     "grundlage": {
+      "behauptet": 341,
+      "bestaetigt": 340,
+      "etiketten": 340,
+      "gefunden": 340,
+      "bestaetigt_prozent": 99.7,
+      "gefunden_prozent": 100
+     }
+    },
+    "bei_etikett_unterschied": {
+     "texte": 1052,
+     "teilgruppe_erkannt": 619,
+     "rueckfrage_ohne_teilgruppe": 412,
+     "nichts": 21,
+     "prozent": {
+      "teilgruppe": 58.8,
+      "rueckfrage": 39.2,
+      "nichts": 2
+     }
+    },
+    "bei_etikett_art": {
+     "texte": 575,
+     "wunsch_erkannt": 575,
+     "prozent": 100
+    }
+   },
+   "teilgruppe_ohne_etikett_unterschied": 28
+  },
+  "BE": {
+   "texte": 200,
+   "etikett": {
+    "unterschied": 127,
+    "art_der_differenzierung": 74,
+    "irgendein_kopf": 179
+   },
+   "Regeln allein (Weboberfläche heute)": {
+    "felder": {
+     "formen": {
+      "behauptet": 18,
+      "bestaetigt": 6,
+      "etiketten": 96,
+      "gefunden": 6,
+      "bestaetigt_prozent": 33.3,
+      "gefunden_prozent": 6.3
+     },
+     "spannweite": {
+      "behauptet": 17,
+      "bestaetigt": 15,
+      "etiketten": 143,
+      "gefunden": 15,
+      "bestaetigt_prozent": 88.2,
+      "gefunden_prozent": 10.5
+     },
+     "dimensionen": {
+      "behauptet": 16,
+      "bestaetigt": 9,
+      "etiketten": 178,
+      "gefunden": 9,
+      "bestaetigt_prozent": 56.3,
+      "gefunden_prozent": 5.1
+     },
+     "ziel": {
+      "behauptet": 23,
+      "bestaetigt": 21,
+      "etiketten": 61,
+      "gefunden": 21,
+      "bestaetigt_prozent": 91.3,
+      "gefunden_prozent": 34.4
+     },
+     "steuerung": {
+      "behauptet": 20,
+      "bestaetigt": 20,
+      "etiketten": 44,
+      "gefunden": 20,
+      "bestaetigt_prozent": 100,
+      "gefunden_prozent": 45.5
+     },
+     "grundlage": {
+      "behauptet": 11,
+      "bestaetigt": 7,
+      "etiketten": 43,
+      "gefunden": 7,
+      "bestaetigt_prozent": 63.6,
+      "gefunden_prozent": 16.3
+     }
+    },
+    "bei_etikett_unterschied": {
+     "texte": 127,
+     "teilgruppe_erkannt": 79,
+     "rueckfrage_ohne_teilgruppe": 9,
+     "nichts": 39,
+     "prozent": {
+      "teilgruppe": 62.2,
+      "rueckfrage": 7.1,
+      "nichts": 30.7
+     }
+    },
+    "bei_etikett_art": {
+     "texte": 74,
+     "wunsch_erkannt": 15,
+     "prozent": 20.3
+    }
+   },
+   "Regeln und Etikett als Lesung": {
+    "felder": {
+     "formen": {
+      "behauptet": 97,
+      "bestaetigt": 96,
+      "etiketten": 96,
+      "gefunden": 96,
+      "bestaetigt_prozent": 99,
+      "gefunden_prozent": 100
+     },
+     "spannweite": {
+      "behauptet": 133,
+      "bestaetigt": 131,
+      "etiketten": 143,
+      "gefunden": 131,
+      "bestaetigt_prozent": 98.5,
+      "gefunden_prozent": 91.6
+     },
+     "dimensionen": {
+      "behauptet": 180,
+      "bestaetigt": 178,
+      "etiketten": 178,
+      "gefunden": 178,
+      "bestaetigt_prozent": 98.9,
+      "gefunden_prozent": 100
+     },
+     "ziel": {
+      "behauptet": 63,
+      "bestaetigt": 61,
+      "etiketten": 61,
+      "gefunden": 61,
+      "bestaetigt_prozent": 96.8,
+      "gefunden_prozent": 100
+     },
+     "steuerung": {
+      "behauptet": 44,
+      "bestaetigt": 44,
+      "etiketten": 44,
+      "gefunden": 44,
+      "bestaetigt_prozent": 100,
+      "gefunden_prozent": 100
+     },
+     "grundlage": {
+      "behauptet": 43,
+      "bestaetigt": 43,
+      "etiketten": 43,
+      "gefunden": 43,
+      "bestaetigt_prozent": 100,
+      "gefunden_prozent": 100
+     }
+    },
+    "bei_etikett_unterschied": {
+     "texte": 127,
+     "teilgruppe_erkannt": 79,
+     "rueckfrage_ohne_teilgruppe": 45,
+     "nichts": 3,
+     "prozent": {
+      "teilgruppe": 62.2,
+      "rueckfrage": 35.4,
+      "nichts": 2.4
+     }
+    },
+    "bei_etikett_art": {
+     "texte": 74,
+     "wunsch_erkannt": 74,
+     "prozent": 100
+    }
+   },
+   "teilgruppe_ohne_etikett_unterschied": 5
+  }
+ }
+}
