@@ -60,3 +60,32 @@ Schalter `FMT_PHASENTEIL=an`, Standard aus). Gemessen am Stand main 9239a68a (Sc
 - und Maß 5 hält.
 
 Sonst bleibt er aus.
+
+## Sozialform je Schritt (31.12., 16:20, vor der Rechnung)
+
+Anlass: Feld `sozialformSchritt` aus PR 194 (main fca116d5).
+- Ein Schritt mit gewählter Form nimmt zuerst Methoden mit passender Interaktion.
+- Mit `FMT_PHASENTEIL=an` rechnet er dazu mit `data/entwurf/phasenteil-sf.json`.
+
+Skripte: `sozialform_faelle.py`, `messen_sf.mts`.
+
+**Fälle:**
+- 6.860 zurückgehaltene Abläufe mit der ausgelieferten Tabelle.
+- WLO-Beiträge mit Phasen aus der Gliederung, mit der Tabelle der Falte ohne den Fall.
+
+**Zuordnung Schritt → Phase:** Zuerst wird ohne Wahl geplant. Schritt i von n gehört zur Phase round(i·(P−1)/(n−1)) des Ablaufs mit P Phasen. Ein einzelner Schritt gehört zur ersten Phase.
+
+**Varianten**, je mit `FMT_PHASENTEIL` aus und an:
+- **keine:** ohne Wahl.
+- **urteil:** Sozialform der Phase aus dem Urteil der Nachbewertung, als Wahl einer Lehrkraft.
+  - Diese Variante ist zirkulär, weil die Form im Urteil die verwendete Methode beschreibt. Sie ist eine **Obergrenze**.
+- **regel:** Sozialform nach Wortregeln aus dem Text der Phase, nur wo die Regeln etwas finden.
+  - Auch der Text beschreibt die Phase, wie sie stattfand. Diese Variante ist deshalb ebenfalls eher eine Obergrenze.
+
+**Maße** je Schritt, gepaart gegen keine/aus, Bereich über Abläufe bzw. Anbieter:
+- (a) Die Methode des Schritts ist im Urteil der Phase „passt gut“, unter den beurteilten.
+- (b) Die Methode des Schritts ist in der Phase verwendet. Bei WLO zählt der Beitrag, weil die Gliederung je Phase keine verwendeten Methoden kennt.
+
+Gezählt wird an den Schritten mit gesetzter Form und an allen Schritten.
+
+**Regel:** Die Wahl ist für die Lehrkraft gedacht und bleibt freiwillig. Gemeldet wird, ob sie in den Schritten mit gesetzter Form gesichert besser ist. Für den Phasenteil gilt die Regel wie oben: an nur, wenn gesichert besser und nirgends gesichert schlechter.
