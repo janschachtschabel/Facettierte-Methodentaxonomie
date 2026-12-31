@@ -24,7 +24,8 @@ import { MAX_TEXT_CHARS, tooLongMessage } from './routes/validation.js';
 export type EingabeFehler = FeldFehler;
 
 /** Kinds of material the template and the briefing know (REST /assistant/material, MCP elaborate_plan (material)). */
-export const MATERIAL_TYPEN = ['arbeitsblatt', 'infoblatt', 'quiz', 'checkliste', 'versuchsanleitung', 'diskussionskarten', 'glossar'] as const;
+/** vorlage: leere Vorlage, die die Methode braucht (Beobachtungsbogen, Feedbackkarten, Gesprächsleitfaden), zum Thema; ohne Inhalte, die die Lernenden selbst erarbeiten. */
+export const MATERIAL_TYPEN = ['arbeitsblatt', 'infoblatt', 'quiz', 'checkliste', 'versuchsanleitung', 'diskussionskarten', 'glossar', 'vorlage'] as const;
 
 /** Message for a draft request without a valid arrangement (REST /assistant/elaborate, MCP elaborate_plan). */
 export const ARRANGEMENT_FEHLER = 'Bitte ein gültiges FMT-Arrangement (typ: "Arrangement") übergeben.';

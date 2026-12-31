@@ -20,6 +20,7 @@ import {
   waehlePlanungsprofil,
   suchkern,
   pruefeAblauf,
+  brauchtVorlage,
   wunschAusText
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -57,7 +58,7 @@ import { Schrittleiste, type Station, type StationId } from '../components/bauka
 import { WeiterLeiste } from '../components/baukasten/WeiterLeiste.js';
 import { StandMelden, type BaukastenStand } from '../planner/BaukastenStand.js';
 import { MaterialSchritt, type MaterialPhase } from '../components/baukasten/MaterialSchritt.js';
-import { useAutoMaterial } from '../components/baukasten/autoMaterial.js';
+import { useAutoMaterial, type VorlagenWeg } from '../components/baukasten/autoMaterial.js';
 import { AnlagenListe, PlanTabelle } from '../components/baukasten/PlanTabelle.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { Seitenleiste, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
@@ -74,7 +75,7 @@ import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
 import { planModell, planModellHtml } from '../planner/planTabelle.js';
 import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/suchkernTeilgruppen.js';
-import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
+import { buildServerByokHeaders, isUserLlmConfigured, runDirectMaterial, runDirectTranslate } from '../lib/directLlm.js';
 import { usePhasentextModell } from '../lib/phasentextModell.js';
 import {
   appendBlockToArrangement,
@@ -857,7 +858,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   }, [step, suchkernSprung]);
 
   // „Automatisch zuordnen“ im Schritt Material; vor der frühen Rückgabe, damit die Zahl der Hooks gleich bleibt.
+  // Leere Vorlagen von der KI gibt es nur mit hinterlegtem Sprachmodell; gesetzt wird der Weg weiter unten.
+  const vorlagenRef = useRef<VorlagenWeg | null>(null);
   const autoMaterial = useAutoMaterial({
+    vorlagen: vorlagenRef,
     scenarioRows,
     thema,
     fach,
@@ -1760,6 +1764,42 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     !mehr.planungsprofil && angaben?.planungsprofilGewaehlt && bundle?.planungsprofile?.profile?.length
       ? waehlePlanungsprofil(bundle.planungsprofile.profile, { bildungsstufe: arrangement.kontext?.bildungsstufe, text: scenarioText })
       : null;
+  vorlagenRef.current = llmAvailable
+    ? {
+        braucht: (row) => Boolean(row.block && brauchtVorlage(bundle, row.block.kennung)),
+        hat: (row) => generatedMaterials.some((m) => m.stepKey === row.key && m.materialType !== 'hilfe'),
+        erzeuge: async (row) => {
+          const payload = {
+            baustein: row.methodId,
+            phaseLabel: row.phaseLabel,
+            dauerMin: row.durationMin,
+            fach,
+            thema,
+            bildungsstufe: arrangement.kontext?.bildungsstufe ? labelOf('bildungsstufe', arrangement.kontext.bildungsstufe) : undefined,
+            materialTyp: 'vorlage',
+            mode: 'ki'
+          };
+          let json: { fehler?: string; material?: string };
+          if (byok.enabled && byok.directBrowser) json = await runDirectMaterial(byok, payload);
+          else {
+            const res = await fetch('/api/assistant/material', { method: 'POST', headers: byokHeaders(), body: JSON.stringify(payload) });
+            json = await res.json();
+            if (!res.ok) throw new Error(json.fehler || 'Vorlage fehlgeschlagen.');
+          }
+          if (json.fehler || !json.material) throw new Error(json.fehler || 'Vorlage fehlgeschlagen.');
+          return {
+            id: `mat-${Date.now()}-${row.key}`,
+            stepKey: row.key,
+            title: `${row.methodName} – Vorlage`,
+            materialType: 'vorlage',
+            content: String(json.material),
+            createdAt: new Date().toISOString(),
+            herkunft: 'ki'
+          };
+        },
+        onNeu: (items) => setGeneratedMaterials((prev) => [...prev, ...items])
+      }
+    : null;
   const entwurfMeta: EntwurfMeta = {
     planungsprofile: bundle?.planungsprofile,
     planungsprofil: mehr.planungsprofil || profilAbgeleitet?.profil.id || angaben?.planungsprofil,
@@ -3726,6 +3766,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               <p className="muted bk-measure">Material, das du einer Phase zuordnest, steht im Szenario als Anlage des Plans.</p>
             </div>
             <MaterialSchritt
+              mitVorlagen={llmAvailable}
               phasen={materialPhasen}
               aktiv={materialAktiv}
               art={resourceTab === 'material' ? 'material' : 'oer'}

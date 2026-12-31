@@ -41,6 +41,8 @@ interface Props {
   schmal: boolean;
   /** „Automatisch zuordnen“ (useAutoMaterial). */
   auto: { laeuft: boolean; ergebnis: AutoErgebnisDaten | null; fehler: string | null; starte: () => void };
+  /** Ein Sprachmodell ist hinterlegt: Phasen, die eine Vorlage brauchen, bekommen sie von der KI. */
+  mitVorlagen?: boolean;
   onUebernehmen: (stepKey: string, item: OerResource) => void;
 }
 
@@ -49,7 +51,7 @@ const WEGE: Array<{ art: MaterialArt; titel: string; zusatz: string }> = [
   { art: 'material', titel: 'Selbst erstellen', zusatz: 'Vorlage ohne KI oder mit KI, für die gewählte Phase' }
 ];
 
-export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMaterials, gruppeVon, onWahl, onOerEntfernen, onMaterialEntfernen, panel, schmal, auto, onUebernehmen }: Props) {
+export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMaterials, gruppeVon, onWahl, onOerEntfernen, onMaterialEntfernen, panel, schmal, auto, mitVorlagen, onUebernehmen }: Props) {
   const aktivePhase = phasen.find((p) => p.key === aktiv) ?? null;
   const seite = aktivePhase ? (
     <aside className="bk-mat-seite" aria-labelledby="bk-mat-seite-titel">
@@ -72,8 +74,8 @@ export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMateri
       <button type="button" className="bk-mat-weg bk-mat-weg--auto" disabled={auto.laeuft || !phasen.length} onClick={() => auto.starte()}>
         <ListPlus className="ikon" size={18} strokeWidth={1.5} aria-hidden />
         <span>
-          <strong>{auto.laeuft ? 'Ordnet Material zu …' : 'Automatisch zuordnen'}</strong>
-          <small>Für alle leeren Phasen auf einmal, je Phase höchstens zwei</small>
+          <strong>{auto.laeuft ? (mitVorlagen ? 'Ordnet zu und erstellt Vorlagen …' : 'Ordnet Material zu …') : 'Automatisch zuordnen'}</strong>
+          <small>Für alle leeren Phasen auf einmal, je Phase höchstens zwei{mitVorlagen ? '; Vorlagen wie Beobachtungsbögen erstellt die KI' : ''}</small>
         </span>
       </button>
       {WEGE.map((w) => (

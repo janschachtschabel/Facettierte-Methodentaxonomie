@@ -8,6 +8,10 @@ function useSystematik(): SystematikMerkmale | null | 'fehler' {
   const [d, setD] = useState<SystematikMerkmale | null | 'fehler'>(null);
   useEffect(() => {
     let aktiv = true;
+    if (typeof fetch !== 'function') {
+      setD('fehler');
+      return;
+    }
     fetch('/api/systematik/merkmale')
       .then(async (r) => {
         const j = r.ok ? ((await r.json()) as Partial<SystematikMerkmale>) : null;

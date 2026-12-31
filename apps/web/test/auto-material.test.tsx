@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, waitFor, cleanup, fireEvent } from '@testing-library/react';
-import { AutoErgebnis, useAutoMaterial } from '../src/components/baukasten/autoMaterial.js';
+import { AutoErgebnis, useAutoMaterial, type VorlagenWeg } from '../src/components/baukasten/autoMaterial.js';
 import type { OerResource, ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
 
 /** „Automatisch zuordnen“ im Schritt Material (früher der Knopf „Material für alle Phasen vorschlagen“ in der WLO-Suche). */
@@ -12,9 +12,9 @@ afterEach(() => {
 const zeile = (key: string, methodId: string) => ({ key, methodId, methodName: methodId, orderLabel: key, oerResources: [] }) as unknown as ScenarioPhaseRow;
 const m = (id: string) => ({ id, title: id, wwwurl: `https://example.org/${id}` });
 
-function Harness(props: { rows: ScenarioPhaseRow[]; oerByStep?: Record<string, OerResource[]>; onChange: (n: Record<string, OerResource[]>) => void; thema?: string }) {
+function Harness(props: { rows: ScenarioPhaseRow[]; oerByStep?: Record<string, OerResource[]>; onChange: (n: Record<string, OerResource[]>) => void; thema?: string; vorlagen?: VorlagenWeg }) {
   const oer = props.oerByStep ?? {};
-  const auto = useAutoMaterial({ scenarioRows: props.rows, thema: props.thema ?? 'Photosynthese', fach: '', bildungsstufe: 'sek1', oerByStep: oer, onOerByStepChange: props.onChange });
+  const auto = useAutoMaterial({ scenarioRows: props.rows, thema: props.thema ?? 'Photosynthese', fach: '', bildungsstufe: 'sek1', oerByStep: oer, onOerByStepChange: props.onChange, vorlagen: { current: props.vorlagen ?? null } });
   return (
     <>
       <button type="button" onClick={() => void auto.starte()}>
@@ -112,5 +112,38 @@ describe('Automatisch zuordnen', () => {
     fireEvent.click(knopf());
     await screen.findByText(/Trage zuerst im Schritt Vorhaben ein Thema ein/);
     expect(bodies).toHaveLength(0);
+  });
+
+  it('mit Sprachmodell: Phasen, die eine Vorlage brauchen, bekommen eine leere Vorlage von der KI statt einer WLO-Suche', async () => {
+    const bodies = vorschlaege({ ok: true, body: { phasen: [{ key: 's0', material: [m('video')] }] } });
+    const onChange = vi.fn();
+    const onNeu = vi.fn();
+    const erzeuge = vi.fn(async (row: ScenarioPhaseRow) => ({ id: `v-${row.key}`, stepKey: row.key, title: 'Vorlage', materialType: 'vorlage', content: '#', createdAt: '', herkunft: 'ki' as const }));
+    const rows = [zeile('s0', 'erklaervideo'), zeile('s1', 'fishbowl'), zeile('s2', 'kugellager')];
+    const weg: VorlagenWeg = { braucht: (r) => r.methodId !== 'erklaervideo', hat: (r) => r.key === 's2', erzeuge, onNeu };
+    render(<Harness rows={rows} onChange={onChange} vorlagen={weg} />);
+    fireEvent.click(knopf());
+    await waitFor(() => expect(onNeu).toHaveBeenCalledTimes(1));
+    expect(bodies[0].phasen).toEqual([{ key: 's0', methode: 'erklaervideo' }]);
+    expect(erzeuge).toHaveBeenCalledTimes(1);
+    expect(onNeu.mock.calls[0][0].map((x: { stepKey: string }) => x.stepKey)).toEqual(['s1']);
+    expect(await screen.findByText(/Eine Phase hat eine leere Vorlage zum Thema von der KI bekommen/)).toBeTruthy();
+  });
+
+  it('ohne Sprachmodell gibt es keine Vorlage: alle leeren Phasen gehen an die WLO-Auswahl', async () => {
+    const bodies = vorschlaege({ ok: true, body: { phasen: [] } });
+    render(<Harness rows={[zeile('s0', 'fishbowl')]} onChange={vi.fn()} />);
+    fireEvent.click(knopf());
+    await waitFor(() => expect(bodies.length).toBe(1));
+    expect(bodies[0].phasen).toEqual([{ key: 's0', methode: 'fishbowl' }]);
+  });
+
+  it('scheitert eine Vorlage, sagt das Ergebnis es', async () => {
+    vorschlaege({ ok: true, body: { phasen: [] } });
+    const weg: VorlagenWeg = { braucht: () => true, hat: () => false, erzeuge: async () => Promise.reject(new Error('x')), onNeu: vi.fn() };
+    render(<Harness rows={[zeile('s0', 'fishbowl')]} onChange={vi.fn()} vorlagen={weg} />);
+    fireEvent.click(knopf());
+    expect(await screen.findByText(/Eine Vorlage konnte die KI gerade nicht erstellen./)).toBeTruthy();
+    expect(weg.onNeu).not.toHaveBeenCalled();
   });
 });

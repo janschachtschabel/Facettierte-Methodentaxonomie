@@ -162,7 +162,8 @@ export const MATERIAL_TYPES: MaterialTypeOption[] = [
   { id: 'checkliste', label: 'Schritt-für-Schritt-Checkliste / Leittext', description: 'Prozedurale Handlungsanleitung zur Selbstkontrolle' },
   { id: 'versuchsanleitung', label: 'Beobachtungs- / Versuchsanleitung', description: 'Vorhersage-, Durchführungs- und Auswertungsbogen' },
   { id: 'diskussionskarten', label: 'Diskussions- & Impulskarten', description: 'Rollen-, Leitfragen- oder Pro/Contra-Karten für Austauschphasen' },
-  { id: 'glossar', label: 'Fachbegriffs-Glossar & Satzstarter', description: 'Sprachsensible Begriffsübersicht mit Formulierungshilfen' }
+  { id: 'glossar', label: 'Fachbegriffs-Glossar & Satzstarter', description: 'Sprachsensible Begriffsübersicht mit Formulierungshilfen' },
+  { id: 'vorlage', label: 'Leere Vorlage zur Methode', description: 'Beobachtungsbogen, Feedback- oder Rollenkarten, Gesprächsleitfaden zum Thema, ohne Lösungen' }
 ];
 
 export const STANDARD_LEARNER_GROUPS: LearnerGroup[] = [

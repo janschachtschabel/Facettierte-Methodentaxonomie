@@ -595,6 +595,29 @@ export function buildDifferentiateBriefing(store: CatalogStore, body: Differenti
   };
 }
 
+/** Auftrag an das Sprachmodell für Material zur Methode. */
+export const MATERIAL_SYSTEM =
+  'Du erstellst direkt im Unterricht einsetzbares, druckfertiges Lehrmaterial (klares deutsches Markdown) auf Basis einer konkreten FMT-Unterrichtsmethode.\n' +
+  'STRUKTUR:\n' +
+  '1. **Kopfzeile** (Titel, Fach, Thema, Methode, Zeitrahmen)\n' +
+  '2. **Klare Arbeitsaufträge / Inhalt** – exakt passend zur gewählten FMT-Methode und deren Durchführungsschritten\n' +
+  '3. **Binnendifferenzierung** – sofern Lerngruppen und Matrix-Maßnahmen übergeben wurden, kennzeichne Hilfen (★ Basis / Satzstarter) und Erweiterungen (★★★ Vertiefung)\n' +
+  '4. **Erwartungshorizont / Lehrkraft-Hinweise** (kurze Musterlösungen & typische Fehlvorstellungen)\n' +
+  'Erfinde keine falschen Quellen-URLs.';
+
+/**
+ * Auftrag für eine leere Vorlage (materialTyp vorlage): für Methoden, die kein Themenmaterial aus WLO brauchen, aber eine Vorlage
+ * (Beobachtungsbogen, Feedbackkarten, Gesprächsleitfaden); die Inhalte erarbeiten die Lernenden selbst (Jan, 31.12.2026).
+ */
+export const VORLAGE_SYSTEM =
+  'Du erstellst eine leere, druckfertige Vorlage (klares deutsches Markdown), die eine konkrete FMT-Unterrichtsmethode braucht, etwa Beobachtungsbogen, Feedback- oder Rollenkarten, Gesprächsleitfaden oder Protokollbogen.\n' +
+  'Richte dich nach dem Feld material und den Durchführungsschritten der Methode und beziehe Leitfragen, Kriterien und Beispiele auf das Thema.\n' +
+  'STRUKTUR:\n' +
+  '1. **Kopfzeile** (Titel der Vorlage, Fach, Thema, Methode, Zeitrahmen)\n' +
+  '2. **Die Vorlage selbst** mit Feldern, Linien oder Tabellen zum Ausfüllen; je Karte oder Rolle ein eigener Block\n' +
+  '3. **Kurzer Hinweis für die Lehrkraft** (wie viele Exemplare, wann im Ablauf, worauf achten)\n' +
+  'Lass leer, was die Lernenden selbst erarbeiten: keine Musterlösungen, keine fertigen Antworten, keine erfundenen Quellen-URLs.';
+
 export function buildMaterialBriefing(store: CatalogStore, body: MaterialPayload) {
   const methodId = (body.baustein || '').trim();
   const block = store.blocksById.get(methodId);
@@ -603,14 +626,7 @@ export function buildMaterialBriefing(store: CatalogStore, body: MaterialPayload
   }
   const materialTyp = body.materialTyp || 'arbeitsblatt';
 
-  const systemPrompt =
-    'Du erstellst direkt im Unterricht einsetzbares, druckfertiges Lehrmaterial (klares deutsches Markdown) auf Basis einer konkreten FMT-Unterrichtsmethode.\n' +
-    'STRUKTUR:\n' +
-    '1. **Kopfzeile** (Titel, Fach, Thema, Methode, Zeitrahmen)\n' +
-    '2. **Klare Arbeitsaufträge / Inhalt** – exakt passend zur gewählten FMT-Methode und deren Durchführungsschritten\n' +
-    '3. **Binnendifferenzierung** – sofern Lerngruppen und Matrix-Maßnahmen übergeben wurden, kennzeichne Hilfen (★ Basis / Satzstarter) und Erweiterungen (★★★ Vertiefung)\n' +
-    '4. **Erwartungshorizont / Lehrkraft-Hinweise** (kurze Musterlösungen & typische Fehlvorstellungen)\n' +
-    'Erfinde keine falschen Quellen-URLs.';
+  const systemPrompt = materialTyp === 'vorlage' ? VORLAGE_SYSTEM : MATERIAL_SYSTEM;
 
   const methodenFakten = {
     kennung: block.kennung,

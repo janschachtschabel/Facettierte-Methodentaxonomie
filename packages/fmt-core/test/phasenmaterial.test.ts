@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
-import { brauchtThemenmaterial, materialAnzahl, gehoertZumThema, suchthema, themennaehe, waehlePhasenmaterial, type PhasenmaterialTreffer } from '../src/phasenmaterial.js';
+import { brauchtThemenmaterial, brauchtVorlage, materialAnzahl, gehoertZumThema, suchthema, themennaehe, waehlePhasenmaterial, type PhasenmaterialTreffer } from '../src/phasenmaterial.js';
 
 /** Automatische Materialauswahl je Phase (Jan, 27.12.2026): nur wo es Sinn hat, in der Regel eines, höchstens zwei. */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -30,6 +30,18 @@ describe('brauchtThemenmaterial', () => {
     expect(brauchtThemenmaterial(D, 'gibt-es-nicht')).toBe(false);
     expect(brauchtThemenmaterial(D, 'constructor')).toBe(false);
     expect(brauchtThemenmaterial({ ...D, weiterleitungen: { alt: 'stationenlernen' } }, 'alt')).toBe(true);
+  });
+});
+
+describe('brauchtVorlage', () => {
+  it('ja, wenn die Methode Vorbereitetes braucht, aber kein Material zum Thema (Beobachtungsbogen, Karten, Leitfaden)', () => {
+    for (const k of ['fishbowl', 'kugellager', 'abc-liste', 'schreibkonferenz']) expect(brauchtVorlage(D, k), k).toBe(true);
+  });
+  it('nein bei Themenmaterial, Standardausstattung, ohne Material und bei unbekannter Kennung', () => {
+    for (const k of ['stationenlernen', 'gruppenpuzzle', 'lehrervortrag', 'marshmallow-challenge', 'stilleuebung', 'gibt-es-nicht']) expect(brauchtVorlage(D, k), k).toBe(false);
+    const n = D.bausteine.filter((b) => brauchtVorlage(D, b.kennung)).length;
+    expect(n).toBeGreaterThan(40);
+    expect(n).toBeLessThan(200);
   });
 });
 
