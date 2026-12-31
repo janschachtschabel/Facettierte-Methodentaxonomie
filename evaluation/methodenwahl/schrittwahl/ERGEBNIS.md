@@ -278,3 +278,41 @@ Plan: `PLAN.md`, Abschnitt „Ideen testen“. Zahlen: `fehlersuche/verlust.json
   - D2 mit den Eingängen der App: im Mittel 6,3 gesetzte Stundenmerkmale, mindestens 3
 - Eine Trennung des Maßes 1 nach erreicht und nicht erreicht entfällt, weil es keine nicht erreichten Anfragen gibt.
 - Die Methodenwerte wirken also überall. Ihr Spielraum ist durch die Regeln begrenzt, nicht durch fehlende Eingänge.
+
+## Fehlersuche am Phasenteil, D: neu gelernt mit dem Ziel „verwendet“ (31.12., Stand main fca116d5)
+
+Plan: `PLAN.md`, „D: Wahl des Gewichts“, mit der dort vermerkten Abweichung bei der Wahl von c.
+
+**Gelernt** an den Kandidaten, die die App je Schritt ordnet: 10.856 Schritte aus den Trainingsabläufen 1.001 bis 9.000.
+- Stundenwert und Phasenwert bleiben fest (β = γ = 1).
+- Die Tabelle hat das Format von `data/phasenteil.json`: `fehlersuche/phasenteil-d-0.01.json`. Die App rechnet sie mit `FMT_PHASENTEIL=an` ohne Codeänderung.
+
+**Messung, gepaart gegen ohne:**
+
+| Maß | ohne | D (c 0,01) | D (c 0,1) |
+|---|---:|---:|---:|
+| WLO Maß 1 | 8,7 % | 8,2 % (−0,5; −1,1 bis 0,2) | 8,3 % (−0,4; −1,0 bis 0,4) |
+| WLO Maß 2 (passt gut) | 28,2 % | 31,9 % (+1,9; 0,0 bis 3,5) | 32,2 % (**+1,6**; 0,4 bis 2,5) |
+| D2 Maß 1 | 7,5 % | 6,9 % (−0,6; −1,8 bis 0,6) | 6,4 % (−1,1; −2,0 bis 0,0) |
+| Lesereingänge D2, gelesen aus | 4,8 % | 4,3 % (−0,5; −1,4 bis 0,3) | 3,5 % (**−1,3**; −2,7 bis −0,4) |
+| Lesereingänge D2, gelesen an | 5,0 % | 4,3 % (−0,7; −1,2 bis 0,0) | 3,9 % (**−1,2**; −2,3 bis −0,2) |
+| Maß 4, zurückgehaltene Abläufe | 12,0 % | 14,4 % (**+2,3**; 2,1 bis 2,5) | 14,0 % (**+2,0**) |
+| Maß 2, zurückgehaltene Abläufe | 57,9 % | 59,8 % (**+1,9**; 1,3 bis 2,4) | 59,7 % (**+1,8**) |
+| Stummer Impuls, WLO | 14,9 % | 7,3 % | 8,0 % |
+| Verschiedene Methoden, WLO | 124 | 124 | 131 |
+| Pläne gleich ohne, WLO | 100 % | 46,1 % | 53,1 % |
+
+**Befund:**
+- **D mit c = 0,01 erfüllt die Regel formal.**
+  - Gesichert besser: Maß 2 und Maß 4 an den zurückgehaltenen Abläufen.
+  - Nirgends gesichert schlechter.
+  - Die Lesereingänge D2 (gelesen an) liegen mit −0,7 (−1,2 bis 0,0) genau an der Grenze. Es ändern sich nur 5 Fälle, davon 4 zum Schlechteren.
+- **D mit c = 0,1** ist an den Lesereingängen gesichert schlechter.
+- **Einschränkungen:**
+  - c = 0,01 ist nicht nach der Regel für A bis C gewählt (siehe PLAN.md).
+  - An den echten Beiträgen (WLO, D2, Lesereingänge) liegt Maß 1 im Punktwert überall leicht unter ohne. Gesichert besser wird es nur an den synthetischen Abläufen, an denen gelernt wurde (andere Fälle, gleicher Erzeuger).
+  - Das passt zur Vermutung, dass „verwendet“ in den synthetischen Abläufen auch Gewohnheiten des Erzeugers trägt.
+- **Was D sicher bringt:**
+  - Der stumme Impuls halbiert sich (WLO 14,9 → 7,3 %).
+  - „Passt gut“ an WLO steigt um etwa 2 Punkte.
+- **Entscheidung:** offen, Jan entscheidet.

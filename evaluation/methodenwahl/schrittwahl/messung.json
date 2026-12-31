@@ -1761,6 +1761,355 @@
     }
    }
   },
-  "entscheidung": "keine Variante erfüllt die Regel; A 1,0 an den zurückgehaltenen Abläufen gesichert besser (Maß 4 +0,3, Maß 2 +1,1), an Lesereingängen D2 gesichert schlechter (-1,3), WLO Maß 1 -0,8 [-1,5; 0,0]; B und C bei gewähltem λ wirkungslos. Phasenteil bleibt aus, Jan entscheidet."
+  "entscheidung": "keine Variante erfüllt die Regel; A 1,0 an den zurückgehaltenen Abläufen gesichert besser (Maß 4 +0,3, Maß 2 +1,1), an Lesereingängen D2 gesichert schlechter (-1,3), WLO Maß 1 -0,8 [-1,5; 0,0]; B und C bei gewähltem λ wirkungslos. Phasenteil bleibt aus, Jan entscheidet.",
+  "d": {
+   "tabelle": "fehlersuche/phasenteil-d-0.01.json",
+   "lernen": "fehlersuche/d-lernen.json",
+   "wahl_training": "fehlersuche/d-wahl-training.json",
+   "messung": {
+    "stand": "2026-12-31",
+    "messplan": "evaluation/methodenwahl/schrittwahl/PLAN.md",
+    "bereich": "[Wert, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42",
+    "saetze": {
+     "wlo": {
+      "faelle": 1675,
+      "varianten": {
+       "ohne": {
+        "mass1_verwendete_einzelmethode_im_plan": [
+         8.7,
+         6.4,
+         10.4
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         28.2,
+         23.0,
+         31.8
+        ],
+        "mass2_deckung_beurteilt": 19.4,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 35.3,
+         "partnerarbeit": 30.1,
+         "stummer-impuls": 14.9
+        },
+        "mass3_verschiedene_methoden": 124,
+        "minuten_mittel": 48.8,
+        "plan_gleich_heute": 100.0
+       },
+       "D0.01": {
+        "mass1_verwendete_einzelmethode_im_plan": [
+         8.2,
+         6.3,
+         9.6
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         31.9,
+         24.7,
+         37.3
+        ],
+        "mass2_deckung_beurteilt": 16.3,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 36.6,
+         "partnerarbeit": 49.5,
+         "stummer-impuls": 7.3
+        },
+        "mass3_verschiedene_methoden": 124,
+        "minuten_mittel": 48.7,
+        "plan_gleich_heute": 46.1,
+        "mass1_gegen_heute": [
+         -0.5,
+         -1.1,
+         0.2
+        ],
+        "mass2_gegen_heute_je_fall": [
+         1.9,
+         0.0,
+         3.5
+        ],
+        "mass2_faelle_gepaart": 844
+       },
+       "D0.1": {
+        "mass1_verwendete_einzelmethode_im_plan": [
+         8.3,
+         6.5,
+         9.7
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         32.2,
+         26.2,
+         36.3
+        ],
+        "mass2_deckung_beurteilt": 16.6,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 36.5,
+         "partnerarbeit": 49.2,
+         "stummer-impuls": 8.0
+        },
+        "mass3_verschiedene_methoden": 131,
+        "minuten_mittel": 48.7,
+        "plan_gleich_heute": 53.1,
+        "mass1_gegen_heute": [
+         -0.4,
+         -1.0,
+         0.4
+        ],
+        "mass2_gegen_heute_je_fall": [
+         1.6,
+         0.4,
+         2.5
+        ],
+        "mass2_faelle_gepaart": 884
+       }
+      }
+     },
+     "d2": {
+      "faelle": 325,
+      "varianten": {
+       "ohne": {
+        "mass1_verwendete_einzelmethode_im_plan": [
+         7.5,
+         3.4,
+         10.7
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         25.7,
+         19.9,
+         29.8
+        ],
+        "mass2_deckung_beurteilt": 20.5,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 32.0,
+         "partnerarbeit": 29.8,
+         "stummer-impuls": 18.2
+        },
+        "mass3_verschiedene_methoden": 93,
+        "minuten_mittel": 49.0,
+        "plan_gleich_heute": 100.0
+       },
+       "D0.01": {
+        "mass1_verwendete_einzelmethode_im_plan": [
+         6.9,
+         3.5,
+         9.3
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         30.4,
+         22.8,
+         35.5
+        ],
+        "mass2_deckung_beurteilt": 16.0,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 32.9,
+         "partnerarbeit": 54.5,
+         "stummer-impuls": 6.8
+        },
+        "mass3_verschiedene_methoden": 89,
+        "minuten_mittel": 48.8,
+        "plan_gleich_heute": 40.9,
+        "mass1_gegen_heute": [
+         -0.6,
+         -1.8,
+         0.6
+        ],
+        "mass2_gegen_heute_je_fall": [
+         3.0,
+         -1.3,
+         6.1
+        ],
+        "mass2_faelle_gepaart": 168
+       },
+       "D0.1": {
+        "mass1_verwendete_einzelmethode_im_plan": [
+         6.4,
+         3.1,
+         8.9
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         28.9,
+         22.1,
+         34.2
+        ],
+        "mass2_deckung_beurteilt": 16.8,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 33.2,
+         "partnerarbeit": 52.6,
+         "stummer-impuls": 7.4
+        },
+        "mass3_verschiedene_methoden": 92,
+        "minuten_mittel": 48.9,
+        "plan_gleich_heute": 47.7,
+        "mass1_gegen_heute": [
+         -1.1,
+         -2.0,
+         0.0
+        ],
+        "mass2_gegen_heute_je_fall": [
+         1.8,
+         -2.1,
+         4.7
+        ],
+        "mass2_faelle_gepaart": 176
+       }
+      }
+     },
+     "zurueck": {
+      "faelle": 6863,
+      "varianten": {
+       "ohne": {
+        "mass4_planschritte_im_ablauf": [
+         12.0,
+         11.7,
+         12.4
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         57.9,
+         57.1,
+         58.6
+        ],
+        "mass2_deckung_beurteilt": 41.8,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 41.6,
+         "partnerarbeit": 30.0,
+         "stummer-impuls": 19.2
+        },
+        "mass3_verschiedene_methoden": 136,
+        "minuten_mittel": 49.1,
+        "plan_gleich_heute": 100.0
+       },
+       "D0.01": {
+        "mass4_planschritte_im_ablauf": [
+         14.4,
+         14.0,
+         14.7
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         59.8,
+         59.0,
+         60.6
+        ],
+        "mass2_deckung_beurteilt": 41.5,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 42.6,
+         "partnerarbeit": 54.8,
+         "stummer-impuls": 15.5
+        },
+        "mass3_verschiedene_methoden": 132,
+        "minuten_mittel": 49.0,
+        "plan_gleich_heute": 38.5,
+        "mass4_gegen_heute": [
+         2.3,
+         2.1,
+         2.5
+        ],
+        "mass2_gegen_heute_je_fall": [
+         1.9,
+         1.3,
+         2.4
+        ],
+        "mass2_faelle_gepaart": 5988
+       },
+       "D0.1": {
+        "mass4_planschritte_im_ablauf": [
+         14.0,
+         13.7,
+         14.4
+        ],
+        "mass2_passt_gut_unter_beurteilten": [
+         59.7,
+         58.9,
+         60.5
+        ],
+        "mass2_deckung_beurteilt": 41.8,
+        "mass3_anteil_plaene_mit": {
+         "blitz-anwendung": 42.2,
+         "partnerarbeit": 55.4,
+         "stummer-impuls": 15.6
+        },
+        "mass3_verschiedene_methoden": 135,
+        "minuten_mittel": 49.0,
+        "plan_gleich_heute": 48.5,
+        "mass4_gegen_heute": [
+         2.0,
+         1.8,
+         2.2
+        ],
+        "mass2_gegen_heute_je_fall": [
+         1.8,
+         1.4,
+         2.3
+        ],
+        "mass2_faelle_gepaart": 6032
+       }
+      }
+     }
+    }
+   },
+   "lesereingaenge_d2": {
+    "D-0.01": {
+     "gelesen_aus": {
+      "faelle": 303,
+      "ohne": 4.8,
+      "mit": 4.3,
+      "gegen": [
+       -0.5,
+       -1.42,
+       0.31
+      ],
+      "passt_gut_gepaart": [
+       128,
+       32.0,
+       32.8
+      ]
+     },
+     "gelesen_an": {
+      "faelle": 303,
+      "ohne": 5.0,
+      "mit": 4.3,
+      "gegen": [
+       -0.66,
+       -1.19,
+       0.0
+      ],
+      "passt_gut_gepaart": [
+       128,
+       31.6,
+       32.8
+      ]
+     }
+    },
+    "D-0.1": {
+     "gelesen_aus": {
+      "faelle": 303,
+      "ohne": 4.8,
+      "mit": 3.5,
+      "gegen": [
+       -1.32,
+       -2.68,
+       -0.4
+      ],
+      "passt_gut_gepaart": [
+       128,
+       32.0,
+       31.2
+      ]
+     },
+     "gelesen_an": {
+      "faelle": 303,
+      "ohne": 5.0,
+      "mit": 3.9,
+      "gegen": [
+       -1.16,
+       -2.31,
+       -0.23
+      ],
+      "passt_gut_gepaart": [
+       128,
+       31.6,
+       31.1
+      ]
+     }
+    }
+   },
+   "entscheidung": "D c=0,01 erfüllt die Regel formal (Maß 2 zurückgehalten +1,9 und Maß 4 +2,3 gesichert, nirgends gesichert schlechter; Lesereingänge gelesen an -0,66 [-1,19; 0,0] an der Grenze, 4 von 5 geänderten Fällen schlechter). Abweichung bei der Wahl von c (PLAN.md). An WLO und D2 Maß 1 im Punktwert überall leicht unter ohne. Jan entscheidet."
+  }
  }
 }
