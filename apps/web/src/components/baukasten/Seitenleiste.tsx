@@ -73,7 +73,7 @@ export function Seitenleiste({
   onTauschOeffnen: () => void;
   onTauschen: (k: TauschKandidat) => void;
   /** Freiwillige Sozialform dieser Phase (leer: frei); ohne Angabe gibt es die Wahl nicht (etwa ohne Vorschlag des Kerns). */
-  sozialform?: { wert: string; onWahl: (wert: string) => void };
+  sozialform?: { wert: string; onWahl: (wert: string) => void; /** Formen, die Anzahl und Raum laut Eingabe zulassen; die übrigen bekommen nur einen Hinweis. */ moeglich?: readonly string[]; /** Erkannte Anzahl und Raum, für den Hinweis. */ rahmen?: string };
   onUebernehmen: (z: SpurZelle, g: LearnerGroup) => void;
   onNichtUebernehmen: (z: SpurZelle, g: LearnerGroup) => void;
   onZuruecknehmen: (z: SpurZelle, g: LearnerGroup) => void;
@@ -290,11 +290,23 @@ export function Seitenleiste({
     <label className="bk-klein bk-seite-sozialform">
       <span className="muted">Sozialform dieser Phase</span>{' '}
       <select value={sozialform.wert} onChange={(e) => sozialform.onWahl(e.target.value)}>
-        {SOZIALFORM_OPTIONEN.map(([wert, label]) => (
-          <option key={wert} value={wert}>
-            {label}
-          </option>
-        ))}
+        {SOZIALFORM_OPTIONEN.map(([wert, label]) => {
+          // Nur ein Hinweis, keine Sperre: Anzahl und Raum können falsch gelesen sein, die Wahl der Lehrkraft gilt.
+          const eherNicht = wert !== '' && sozialform.moeglich != null && !sozialform.moeglich.includes(wert);
+          return (
+            <option
+              key={wert}
+              value={wert}
+              title={
+                eherNicht
+                  ? `Laut Eingabe${sozialform.rahmen ? ` (erkannt: ${sozialform.rahmen})` : ''} gibt es für diese Phase keine Methode in dieser Form. Du kannst sie trotzdem wählen.`
+                  : undefined
+              }
+            >
+              {eherNicht ? `${label} (laut Eingabe eher nicht)` : label}
+            </option>
+          );
+        })}
       </select>
     </label>
   ) : null;

@@ -45,3 +45,25 @@ describe('Sozialform je Schritt (freiwillige Wahl im Baukasten, 31.12.)', () => 
     expect(plan({ text, ...merkmale, sozialformSchritt: { gibtsnicht: 'partner' } }).schritte!.map((s) => s.baustein)).toEqual(vorher);
   });
 });
+
+describe('Mögliche Sozialformen je Schritt (Rahmen aus Anzahl und Raum, 31.12.)', () => {
+  it('jeder Schritt nennt die Formen, für die eine Methode unter seinen Kandidaten da ist', () => {
+    for (const s of plan({ text, ...merkmale }).schritte!) {
+      expect(s.sozialformen, s.schritt).toBeDefined();
+      for (const f of s.sozialformen!) expect(SOZIALFORMEN_SCHRITT).toContain(f);
+      expect(s.sozialformen!.some((f) => passtSozialform(byId.get(s.baustein)!, f))).toBe(true);
+    }
+  });
+
+  it('bei zwei Lernenden gibt es keine Gruppenformen, und eine gewählte Form nimmt eine Methode, die zur Größe passt', () => {
+    const r = plan({ text, ...merkmale, gruppe: 2 } as MatchRequest);
+    for (const s of r.schritte!) {
+      expect(s.sozialformen).not.toContain('gruppen-arbeitsteilig');
+      expect(s.sozialformen).not.toContain('gruppen-gleich');
+    }
+    const id = r.schritte![0].schritt;
+    const mit = plan({ text, ...merkmale, gruppe: 2, sozialformSchritt: { [id]: 'partner' } } as MatchRequest);
+    const b = byId.get(mit.schritte![0].baustein)!;
+    expect((b.gruppeMin ?? 1) <= 2 && (b.gruppeMax == null || b.gruppeMax >= 2)).toBe(true);
+  });
+});

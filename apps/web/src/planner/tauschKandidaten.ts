@@ -61,3 +61,9 @@ export function rangfolgeFuer(ergebnis: MatchResult | null, index: number, phase
   if (!ergebnis || ergebnis.modus !== 'ablauf' || !ergebnis.schritte || ergebnis.schritte.length !== phasenImAblauf) return [];
   return ergebnis.schritte[index]?.rangfolge ?? [];
 }
+
+/** Sozialformen, die Anzahl und Raum für diese Phase zulassen; undefined, wenn der Ablauf nicht mehr zum Vorschlag passt. */
+export function sozialformenFuer(ergebnis: MatchResult | null, index: number, phasenImAblauf: number): string[] | undefined {
+  if (!ergebnis || ergebnis.modus !== 'ablauf' || !ergebnis.schritte || ergebnis.schritte.length !== phasenImAblauf) return undefined;
+  return ergebnis.schritte[index]?.sozialformen;
+}
