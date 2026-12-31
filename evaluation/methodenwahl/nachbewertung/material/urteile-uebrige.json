@@ -1,0 +1,994 @@
+{
+ "hinweis": "Urteil je Methode (Sonnet 5.5, Anweisung scripts/methodenwahl/nachbewertung/lauf/anweisung-material.md); gegen: Gegenlesung Opus 5.5 an 40 Methoden.",
+ "methoden": {
+  "abc-liste": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Lernenden erzeugen die Begriffe selbst; nötig ist nur eine leere ABC-Vorlage bzw. Papier, kein inhaltliches Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die ABC-Liste braucht nur Papier oder eine leere ABC-Vorlage, und die Begriffe stammen aus dem Vorwissen der Lernenden, daher ist kein vorbereitetes Themenmaterial nötig."
+   }
+  },
+  "aesthetische-forschung": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode arbeitet mit selbst gewählten Fragen, eigenen Fundstücken und allgemeinem Gestaltungsmaterial, sodass kein vorbereitetes Themenmaterial nötig ist."
+  },
+  "agile-retrospektive": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Retrospektive braucht nur Standardausstattung wie Karten, Post-its oder ein Whiteboard, und die Inhalte kommen von den Lernenden selbst."
+  },
+  "ampelabfrage": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Standardausstattung wie Ampelkarten oder die Hand, das Feedback kommt von den Lernenden selbst und es ist kein Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Ampel- und Fingerabfrage braucht nur Ampelkarten oder Handzeichen als allgemeine Ausstattung und kein inhaltliches Themenmaterial."
+   }
+  },
+  "anfangs-abschlussritual": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Ritual braucht nur ein vereinbartes Lied, Spruch oder Zeichen der Gruppe selbst und kein themenbezogenes Lernmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Das Ritual lebt von einem vereinbarten, gleichbleibenden Lied, Spruch oder Zeichen und braucht kein inhaltliches Lernmaterial zum Stundenthema."
+   }
+  },
+  "aufwaermen": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Aufwärmen braucht nur Standardausstattung wie Markierungen und ggf. Musik, kein inhaltliches Themenmaterial, und fast alle gut passenden Phasen hatten kein Material."
+  },
+  "autogrammjagd": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Suchraster ist eine allgemeine Vorlage, die die Lehrkraft selbst mit Aussagen zum Thema füllt, und die inhaltlichen Antworten kommen von den Lernenden."
+  },
+  "barcamp": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Barcamp braucht nur ein leeres Sessionraster, Moderationskarten und Stifte, die Inhalte der Sessions kommen von den Lernenden selbst."
+  },
+  "belehrbarer-ki-agent": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "tool",
+    "arbeitsblatt",
+    "interaktiv"
+   ],
+   "grund": "Die Methode braucht vorzubereitende Werkzeuge (KI-Agent mit Rollen-Prompt) und Fachinhalte zum Stundenthema, die die Lernenden dem Agenten erklären, etwa als Arbeitsblatt oder interaktives Medium."
+  },
+  "bewegungsparcours-primar": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Parcours braucht nur Ausstattung wie Hütchen, Seile, Matten oder Fahrräder und kein inhaltliches Themenmaterial, und in 443 von 519 Phasen wurde kein Material gebraucht."
+  },
+  "bewegungspause": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Bewegungspause braucht nur Ausstattung wie Musik oder eine Übungskarte und kein inhaltliches Themenmaterial zur Stunde; die Zählung zeigt dies mit 70 von 72 Phasen ohne Material."
+  },
+  "bisoziation": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "bild"
+   ],
+   "grund": "Die Methode braucht vorbereitete Zufallsbilder als Impuls für ungewohnte Assoziationen, die sich gut als Bildmaterial aus WLO finden lassen.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Zufallswörter oder Bildkarten sollen gerade nichts mit dem Stundenthema zu tun haben, und die Ideen kommen von den Lernenden selbst, sodass außer Karten und allgemeiner Ausstattung kein themenbezogenes Lernmaterial nötig ist."
+   }
+  },
+  "brain-dump": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode kommt mit einem leeren Blatt aus, da die Lernenden den Inhalt selbst aus dem Gedächtnis abrufen, und die Zählung zeigt überwiegend kein Material."
+  },
+  "brainwriting-635": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine leere 6-3-5-Vorlage und Stifte; die Ideen kommen von den Lernenden selbst, daher ist kein Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur eine leere 6-3-5-Vorlage und Stifte, die Ideen stammen von den Lernenden selbst, sodass kein thematisches Lernmaterial aus WLO nötig ist."
+   }
+  },
+  "buddy-book": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Lernenden falten das Buch aus einem leeren A4-Blatt und füllen es selbst mit eigenen Worten, sodass nur allgemeine Ausstattung und kein vorbereitetes Themenmaterial nötig ist.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Das Buddy Book braucht nur Papier, Schere und Stifte, und die Lernenden fassen die Inhalte selbst in eigenen Worten zusammen, sodass man kein Themenmaterial vorbereitet mitbringen muss."
+   }
+  },
+  "clustering-schreiben": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Beim Clustering entstehen die Assoziationen durch die Lernenden selbst auf einem leeren Blatt, es genügen Papier und Stift und kein vorbereitetes Themenmaterial."
+  },
+  "cocktail-party": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Cocktail-Party lebt vom freien Gespräch der Lernenden und braucht nur optionale Impuls- oder Rollenkarten als leere Vorlage bzw. allgemeine Ausstattung, kein inhaltliches Themenmaterial."
+  },
+  "collective-notebook": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Notizbuch ist nur ein Werkzeug mit Leitfrage, die Inhalte entstehen durch die Lernenden selbst, daher ist kein vorbereitetes Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur ein leeres Notizbuch bzw. geteiltes Dokument mit einer Leitfrage, während die Inhalte von den Lernenden selbst stammen."
+   }
+  },
+  "cool-down-auswertung": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine leere Belastungsskala als Vorlage und kein inhaltliches Themenmaterial; die Zählung bestätigt dies, da 321 von 332 Phasen kein Material hatten."
+  },
+  "dauer-intervallmethode": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Ausstattung wie Stoppuhr, Markierungen und Pulsuhren und kein inhaltliches Themenmaterial, das man vorbereitet mitbringt."
+  },
+  "daumen-feedback-primar": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode kommt mit Handzeichen oder allgemeinen Smiley-Kärtchen aus und braucht kein inhaltliches Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode kommt mit Handzeichen oder allgemeinen Smiley-Kärtchen aus und braucht kein inhaltliches Lernmaterial zum Stundenthema."
+   }
+  },
+  "debriefing-deroling": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Debriefing braucht nur Standardausstattung wie Flipchart oder Pinnwand und einen Beobachtungsleitfaden, die Inhalte stammen aus der Reflexion der Lernenden selbst und nicht aus vorbereitetem Themenmaterial."
+  },
+  "differenzielles-lernen": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Sportgeräte und Variationskarten als allgemeine Ausstattung, aber kein inhaltliches Themenmaterial aus WLO."
+  },
+  "drei-schritt-interview": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur selbst formulierte Leitfragen und Notizkarten als Struktur, die Inhalte kommen von den Lernenden im Gespräch, daher ist kein Themenmaterial aus WLO nötig."
+  },
+  "dual-praxismodul": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Material ist nur eine leere Vorlage (Beobachtungs- und Reflexionsbogen) für eine Praxisphase an einem realen Lernort, es braucht kein themenbezogenes Lernmaterial."
+  },
+  "e-portfolio-kurs": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das E-Portfolio braucht nur eine Plattform und Kriterienvorlagen, die Inhalte stammen von den Lernenden selbst, also ist kein Themenmaterial aus WLO nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Das E-Portfolio braucht nur eine Plattform als Werkzeug und Kriterien als Vorlage, während die Inhalte von den Lernenden selbst stammen."
+   }
+  },
+  "ecriture-automatique": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode kommt mit Papier und Stift aus, die Texte entstehen bei den Lernenden selbst und es wird kein vorbereitetes Themenmaterial benötigt."
+  },
+  "ergebnissicherung-plenum": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode arbeitet mit den Ergebnissen der Lernenden und Standardausstattung wie der Tafel, sodass kein vorbereitetes Themenmaterial nötig ist.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode arbeitet mit den Ergebnissen der Lernenden aus der vorangegangenen Phase und braucht darüber hinaus nur eine Tafel, also kein vorbereitetes Themenmaterial."
+   }
+  },
+  "erlebnispaedagogik": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Ausstattung wie Seile und Matten und lebt von Handlung, Kommunikation und Auswertung in der Gruppe, nicht von vorbereitetem Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Kooperationsaufgabe braucht nur allgemeine Ausstattung wie Seile und Matten, und das Lernen entsteht aus dem gemeinsamen Handeln und der Auswertung, nicht aus Themenmaterial."
+   }
+  },
+  "eselsbruecken-mnemonik": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Lernenden erfinden ihre Eselsbrücken selbst und die Methode braucht laut Auszeichnung kein besonderes Material, daher ist vorbereitetes Themenmaterial nicht nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Lernenden entwickeln ihre Merkhilfen selbst zu bereits bekanntem Merkstoff, sodass die Methode ohne vorbereitetes Themenmaterial auskommt."
+   }
+  },
+  "exkursionsfuehrung-rezeptiv": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Inhalt kommt von der Fachperson vor Ort am Lernort; nötig ist höchstens ein leerer Beobachtungsbogen als Vorlage, kein Themenmaterial."
+  },
+  "expose-peer-review": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Material (Exposés/Entwürfe) stammt von den Lernenden selbst als Lernprodukt, und der Kriterienleitfaden ist eine allgemeine, themenunabhängige Hilfe, sodass kein WLO-Themenmaterial nötig ist.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Gegenstand des Reviews sind die Exposés und Entwürfe der Teilnehmenden selbst, und der Kriterienleitfaden ist eine allgemeine Vorlage, sodass kein themenbezogenes WLO-Material benötigt wird."
+   }
+  },
+  "feynman-methode": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Lernenden erklären das Konzept aus dem Gedächtnis selbst und brauchen nur Papier und Stift; die Lücken werden in ohnehin vorhandenen Unterlagen geklärt, sodass kein zusätzliches Themenmaterial nötig ist."
+  },
+  "fishbowl": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Fishbowl-Diskussion braucht nur Stühle und Beobachtungskarten als allgemeine Ausstattung, die Inhalte kommen aus dem Gespräch der Lernenden, und in 68 von 79 Phasen wurde kein Material gebraucht."
+  },
+  "forscherkiste-primar": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Experimentiermaterial kommt als Ausstattung aus der vorbereiteten Forscherkiste (Wasserwanne, Kabel, Batterien), und die Ergebnisse halten die Kinder selbst fest, sodass kein Themenmaterial aus WLO nötig ist."
+  },
+  "fragenzirkel": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Papier und Stifte, die Fragen und Leitfragen kommen von den Lernenden selbst, daher ist kein vorbereitetes Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur Papier und Stifte, und die Fragen entstehen aus den Interessen der Lernenden selbst, sodass kein vorbereitetes Themenmaterial nötig ist."
+   }
+  },
+  "freewriting": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Freewriting braucht nur Papier, Stift und einen offenen Schreibimpuls; das inhaltliche Material entsteht durch die Lernenden selbst, daher ist kein WLO-Themenmaterial nötig."
+  },
+  "freinet-druckerei": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Texte entstehen von den Lernenden selbst, und benötigt werden nur Schreibmaterial und Vervielfältigungsmöglichkeiten, also allgemeine Ausstattung statt Themenmaterial."
+  },
+  "fuenf-e-zyklus": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "experiment",
+    "video",
+    "arbeitsblatt",
+    "quiz"
+   ],
+   "grund": "Der 5E-Zyklus braucht vorbereitetes Themenmaterial für Phänomen und Erkundung (Experiment, Video), Konzeptklärung (Arbeitsblatt) und formative Prüfung (Quiz)."
+  },
+  "fuenf-finger-feedback": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Fünf-Finger-Feedback braucht nur eine leere Handumriss-Vorlage und Stifte, die Inhalte stammen von den Lernenden selbst, also ist kein Themenmaterial nötig."
+  },
+  "galeriemethode": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Lernenden erstellen die Skizzen selbst und benötigen nur Standardausstattung wie Zeichenblätter und Klebeband, also kein vorbereitetes Themenmaterial."
+  },
+  "gruppen-karussell": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Inhalte entstehen als Plakate der Lernenden selbst, und die Methode braucht nur allgemeine Ausstattung wie Timer und Haftnotizen, also kein vorbereitetes Themenmaterial."
+  },
+  "herausforderung-projekt": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur einen leeren Planungsbogen als Vorlage; die Inhalte (Route, Budget, Vorhaben) erarbeiten die Lernenden selbst, daher ist kein Themenmaterial nötig."
+  },
+  "jenaplan-kreis": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Jenaplan-Rhythmisierung ist eine reine Strukturmethode (Gesprächskreis, Arbeit, Spiel, Feier), die kein besonderes Material und kein vorbereitetes Themenmaterial benötigt.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Jenaplan-Rhythmisierung ist eine übergeordnete Tages- und Wochenstruktur, die selbst kein besonderes Material braucht; Themenmaterial gehört zu den einzelnen Arbeitsphasen, nicht zur Methode."
+   }
+  },
+  "jeux-dramatiques": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Ausdrucksspiel braucht nur Tücher, Stühle und Requisiten als allgemeine Ausstattung und lebt vom eigenen Erleben der Lernenden, daher ist kein Themenmaterial aus WLO nötig."
+  },
+  "juniorfirma-schuelerfirma": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Projekt- und Kalkulationsvorlagen sowie ein Protokollbuch als leere Vorlagen, die Inhalte entwickeln die Lernenden selbst, daher ist kein Themenmaterial nötig."
+  },
+  "kanban-lernboard": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Kanban-Board braucht nur Standardausstattung wie Plakat, Haftnotizen und Stifte, die Inhalte stammen von den Lernenden selbst."
+  },
+  "ki-chat": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Endgerät und KI-Chat als Werkzeuge, aber kein vorbereitetes inhaltliches Themenmaterial aus WLO."
+  },
+  "ki-lernbegleiter-adaptiv": {
+   "bedarf": "speziell",
+   "sinnvoll": true,
+   "typen": [
+    "tool",
+    "uebung",
+    "interaktiv",
+    "quiz"
+   ],
+   "grund": "Die Methode braucht einen KI-Tutor als Werkzeug sowie Übungsaufgaben zum Stundenthema und einen Mastery-Check (Test) ohne KI, der thematisch passendes Material voraussetzt."
+  },
+  "ki-prompt-werkstatt": {
+   "bedarf": "speziell",
+   "sinnvoll": true,
+   "typen": [
+    "arbeitsblatt",
+    "tool",
+    "handout"
+   ],
+   "grund": "Die Methode braucht ein Prüfraster für KI-Ausgaben (als Arbeitsblatt oder Handout) sowie ein Sprachmodell als Werkzeug, während das Fachthema selbst durch die Lernenden eingebracht wird."
+  },
+  "ki-textfeedback": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Material kommt von den Lernenden selbst (eigener Textentwurf), dazu kommen eine Vorlage mit Kriterienraster/Prompt und ein Endgerät als Werkzeug, aber kein inhaltliches Themenmaterial aus WLO."
+  },
+  "ki-tutor": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Material ist ein KI-Werkzeug mit Leitplanken, das die Lehrkraft selbst einrichtet; Aufgabe und Kursmaterial kommen aus dem eigenen Unterricht, daher braucht es keine zusätzlichen Inhalte aus WLO."
+  },
+  "kj-methode": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Moderationskarten und Pinnwand, und die Inhalte (Einzelbeobachtungen) kommen von den Lernenden selbst."
+  },
+  "klassendiskussion": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Diskussion lebt von den Beiträgen der Lernenden und braucht nur allgemeine Ausstattung (Redeliste, Regelkarte, Tafel), kein inhaltliches Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Diskussion lebt von den Positionen der Lernenden und braucht nur allgemeine Ausstattung wie Redeliste, Regelkarte und Tafel, kein vorbereitetes Themenmaterial."
+   }
+  },
+  "klassenspaziergang": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Klassenspaziergang lebt vom Austausch der Lernenden; die Impulskarten sind eine allgemeine Vorlage und brauchen kein vorbereitetes Themenmaterial, die meisten Phasen der Zählung kamen ohne Material aus.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Der Klassenspaziergang lebt vom Austausch der Lernenden zu einem kurzen Impuls, der höchstens als selbst formulierte Frage- oder Aufgabenkarte vorbereitet wird, sodass kein Themenmaterial aus WLO nötig ist."
+   }
+  },
+  "kofferpacken": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode lebt vom Gedächtnis und den Beiträgen der Lernenden selbst und braucht kein vorbereitetes Themenmaterial, höchstens optionale leere Wortkarten."
+  },
+  "kollegiale-fallberatung": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine allgemeine Ablaufkarte mit Phasen und Rollen als Vorlage; das inhaltliche Material liefern die Lernenden mit ihren eigenen Fällen."
+  },
+  "kwl-methode": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur ein leeres K-W-L-Raster als Vorlage, die inhaltlichen Einträge stammen von den Lernenden selbst.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die K-W-L-Methode braucht nur ein leeres dreispaltiges Raster, das die Lernenden mit eigenem Vorwissen, eigenen Fragen und eigenem Gelernten füllen, sodass kein Themenmaterial aus WLO nötig ist."
+   }
+  },
+  "lernentwicklungsgespraech": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Gesprächsleitfaden und Zielvereinbarungsbogen sind leere Vorlagen, und die Arbeitsproben bringen die Lernenden selbst mit, daher ist kein Themenmaterial aus WLO nötig."
+  },
+  "lernportfolio": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Lernportfolio braucht nur Werkzeuge (Ordner, E-Portfolio-Plattform) und eine Kriterienvorlage, die Inhalte stammen aus den Arbeitsprodukten der Lernenden selbst, daher ist kein Themenmaterial nötig."
+  },
+  "lernprodukt-galerie": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die ausgestellten Produkte stammen von den Lernenden selbst, und Feedback-Karten sowie Kriterienliste sind allgemeine Ausstattung bzw. leere Vorlagen, sodass kein Themenmaterial aus WLO nötig ist."
+  },
+  "lernvertrag": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Lernvertrag braucht nur eine leere Vorlage, die Inhalte (Ziele, Schritte, Zeitplan) entstehen gemeinsam mit den Lernenden, nicht aus Themenmaterial."
+  },
+  "loci-methode": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Loci-Methode braucht kein vorbereitetes Themenmaterial, da die Lernenden eine bekannte Route und eigene Bilder im Kopf nutzen und die Lerninhalte aus der Stunde selbst stammen."
+  },
+  "markt-der-moeglichkeiten": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Standardausstattung (Plakate, Tische, Feedback-Karten), die Inhalte der Stände erarbeiten die Lernenden selbst."
+  },
+  "marshmallow-challenge": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur allgemeine Ausstattung (Spaghetti, Klebeband, Schnur, Marshmallow) und kein inhaltliches Themenmaterial aus WLO.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur einfache Bastelausstattung wie Spaghetti, Klebeband, Schnur und Marshmallows, aber kein inhaltliches Lernmaterial zum Thema der Stunde."
+   }
+  },
+  "mathekonferenz": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "arbeitsblatt",
+    "entdeckend"
+   ],
+   "grund": "Die Mathekonferenz braucht eine ergiebige Aufgabe zum Stundenthema, an der die Kinder zuerst einzeln eigene Lösungswege entwickeln, während Protokoll, Leitfaden und Anmeldeliste nur Vorlagen sind."
+  },
+  "meldekette": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Meldekette ist ein Gespräch unter den Lernenden, das nur einen Impuls und höchstens einen Ball braucht, also kein vorbereitetes Themenmaterial."
+  },
+  "methode-66": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine Karteikarte als Standardausstattung, die Ergebnisse und Inhalte kommen von den Lernenden selbst."
+  },
+  "methodische-uebungsreihe": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht vor allem Geräte als Ausstattung und eine Stufenkarte als Vorlage, kein inhaltliches Themenmaterial, und in den meisten Abläufen (994 von 1293) wurde ohnehin kein Material zugeordnet."
+  },
+  "microteaching": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Material besteht nur aus einer Vorlage (Kriterienbogen) und allgemeiner Ausstattung (Videoaufnahme), die Inhalte der Kurzsequenz kommen von den Lernenden selbst, daher ist kein Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Microteaching braucht nur einen leeren Kriterienbogen und ggf. eine Kamera, die Lehrinhalte der Kurzsequenz bringen die Lernenden selbst mit."
+   }
+  },
+  "mind-mapping": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Mind Mapping braucht nur Papier und Stifte oder ein Mindmap-Tool; die Inhalte entstehen bei den Lernenden selbst, und in 214 von 241 Phasen wurde kein Material gebraucht."
+  },
+  "morphologischer-kasten": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur ein leeres Parameter-Raster als Vorlage; die Inhalte (Parameter und Ausprägungen) erarbeiten die Lernenden selbst, daher ist kein Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur ein leeres Parameter-Raster, und Parameter sowie Ausprägungen erarbeiten die Lernenden selbst, sodass kein vorbereitetes Themenmaterial nötig ist."
+   }
+  },
+  "nominal-group-technique": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Karten und Punkte als Standardausstattung, die Ideen stammen von den Lernenden selbst."
+  },
+  "one-minute-paper": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das One-Minute-Paper braucht nur Karteikarten oder ein Kurzformular als Werkzeug, die Inhalte stammen von den Lernenden selbst, kein Themenmaterial nötig."
+  },
+  "osborn-checkliste": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Osborn-Checkliste ist eine allgemeine Kreativitätsvorlage mit Fragen, die unabhängig vom Stundenthema ist und kein inhaltliches Themenmaterial braucht."
+  },
+  "papiercomputer": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine leere Matrix-Vorlage und Rechenhilfsmittel; die Einflussgrößen erarbeiten die Lernenden selbst, daher ist kein vorbereitetes Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur eine leere Matrix-Vorlage und einen Taschenrechner oder ein Tabellenblatt, die Einflussgrößen und Bewertungen erarbeiten die Lernenden selbst."
+   }
+  },
+  "pinnwandmoderation": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Standardausstattung (Karten, Pinnwand, Stifte), und die Inhalte stammen von den Lernenden selbst."
+  },
+  "podcast-produktion": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "audio",
+    "tool",
+    "arbeitsblatt"
+   ],
+   "grund": "Die Lernenden brauchen für Recherche und Vorbild fachliche Hörbeispiele (Audio) sowie Aufnahme- und Schnitt-Tools, ergänzend ein Arbeitsblatt als Skript- und Recherchehilfe zum Stundenthema.",
+   "gegen": {
+    "sinnvoll": true,
+    "typen": [
+     "audio",
+     "recherche",
+     "artikel",
+     "tool"
+    ],
+    "grund": "Für die Recherchephase brauchen die Gruppen fachliche Quellen zum Stundenthema, und themenbezogene Beispiel-Podcasts dienen als Vorbild für die eigene Produktion; das Aufnahmegerät und die leere Skriptvorlage allein wären dagegen kein Themenmaterial."
+   }
+  },
+  "poe-hoersaalexperiment": {
+   "bedarf": "speziell",
+   "sinnvoll": true,
+   "typen": [
+    "experiment",
+    "video",
+    "quiz"
+   ],
+   "grund": "Die Methode braucht einen themenspezifischen Demonstrationsversuch samt Vorhersagefrage, wofür Experimentanleitungen, ersatzweise Versuchsvideos und Quizfragen als Abstimmgrundlage passen."
+  },
+  "pomodoro-lernzyklus": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur einen Timer als Standardausstattung und keine inhaltlichen Lernmaterialien zum Stundenthema."
+  },
+  "positionslinie": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Positionslinie braucht nur Pol-Karten oder Kreppband als Ausstattung und lebt von den Standpunkten der Lernenden im Gespräch, weshalb auch 726 von 785 Phasen kein Material hatten."
+  },
+  "poster-session": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Lernenden gestalten ihre Poster selbst anhand einer Vorlage und eines Kriterienbogens, es wird kein vorbereitetes Themenmaterial benötigt.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Poster-Session präsentiert eigene Untersuchungsergebnisse der Lernenden und braucht nur Posterpapier, eine leere Strukturvorlage und einen Kriterienbogen, aber kein vorbereitetes Themenmaterial."
+   }
+  },
+  "produktives-lernen": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Benötigt wird nur eine leere Vorlage (Praxislerntagebuch, Reflexionsbogen), während die Inhalte aus den Praxiserfahrungen der Lernenden selbst kommen und kein Themenmaterial nötig ist."
+  },
+  "provokationstechnik": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Provokationstechnik braucht kein vorbereitetes Themenmaterial, da die Gegenthese und die Ideen aus dem Gespräch der Lernenden selbst entstehen.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Provokationstechnik ist eine reine Denk- und Gesprächsmethode, deren Gegenthesen die Lernenden selbst formulieren und untersuchen, sodass kein vorbereitetes Themenmaterial nötig ist."
+   }
+  },
+  "punktabfrage": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Punktabfrage braucht nur Klebepunkte und Tafel oder Plakat, die Optionen kommen von den Lernenden selbst, daher ist kein Themenmaterial nötig."
+  },
+  "reverse-brainstorming": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Moderationskarten als Standardausstattung, die Ideen kommen von den Lernenden selbst, daher ist kein Themenmaterial nötig."
+  },
+  "schneeball-verfahren": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Leitfrage, Papier und Stift, und die Inhalte entstehen aus den Ideen der Lernenden selbst, weshalb kein vorbereitetes Themenmaterial nötig ist.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode verdichtet die eigenen Ideen der Lernenden zu einer Leitfrage und braucht dafür nur Papier und Stift, kein vorbereitetes Themenmaterial."
+   }
+  },
+  "schreibgespraech": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Schreibgespräch braucht nur Standardausstattung (Papierbögen, Stifte); die Inhalte kommen von den Lernenden selbst, und die Leitfrage lässt sich ohne vorbereitetes Themenmaterial formulieren."
+  },
+  "schreibkonferenz": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Texte stammen von den Lernenden selbst, die Kriterienkarte ist eine allgemeine Vorlage, daher braucht die Methode kein inhaltliches Themenmaterial aus WLO."
+  },
+  "schuelercoaching": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Coaching braucht nur eine leere Gesprächsleitfaden- bzw. Zielkarten-Vorlage und lebt vom Gespräch, also keinem inhaltlichen Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Das Coaching ist ein Gespräch über Lernstand und Strategien der Lernenden und braucht nur einen leeren Gesprächsleitfaden bzw. eine Zielkarte, kein Themenmaterial zum Stundeninhalt."
+   }
+  },
+  "sechs-denkhuete": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "fallstudie",
+    "arbeitsblatt",
+    "artikel",
+    "bild"
+   ],
+   "grund": "Die Sechs Denkhüte brauchen einen inhaltlichen Fall oder eine Entscheidungssituation zum Stundenthema, den die Gruppe aus den sechs Perspektiven analysiert; die Rollenkarten selbst sind nur eine Vorlage."
+  },
+  "sketchnotes": {
+   "bedarf": "speziell",
+   "sinnvoll": true,
+   "typen": [
+    "artikel",
+    "video",
+    "bild"
+   ],
+   "grund": "Sketchnotes brauchen einen Vortrag oder Text zum Thema als inhaltliche Grundlage, den die Lernenden visuell verarbeiten, und dafür eignen sich Videos, Artikel und Bilder aus WLO.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur Papier, Stifte oder ein Tablet; der Inhalt stammt aus dem vorangehenden Vortrag oder Text, und die Lernenden gestalten die Sketchnote selbst."
+   }
+  },
+  "sokratisches-gespraech": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Sokratische Gespräch lebt vom gemeinsamen Nachfragen im Stuhlkreis und braucht nur allgemeine Ausstattung (Stuhlkreis, Flipchart); in 15 von 18 Phasen wurde kein Material gebraucht."
+  },
+  "spielform-zielspiel": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Zielspiel braucht nur Sportausstattung wie Bälle, Hütchen und Leibchen, aber kein inhaltliches Themenmaterial, und die Zählung zeigt überwiegend 'keins'."
+  },
+  "sprachvergleich": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine Tafel oder Karte mit der Ausgangsform, die die Lehrkraft selbst beschriftet, und das inhaltliche Material kommt von den Lernenden und ihren Sprachen.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur Tafel oder Karte mit einer selbst gewählten Ausgangsform, die Entsprechungen liefern die Lernenden aus ihren eigenen Sprachkenntnissen."
+   }
+  },
+  "stationstraining-bewegung": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Ausstattung wie Sportgeräte und Timer sowie Stationskarten als Vorlage, und in 254 von 307 Phasen wurde kein Themenmaterial gebraucht."
+  },
+  "stilleuebung": {
+   "bedarf": "speziell",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Stilleübung braucht nur Ausstattung wie eine Klangschale und läuft angeleitet ohne inhaltliches Themenmaterial, was auch die Zählung bestätigt (503 von 596 Phasen ohne Material)."
+  },
+  "studio-pinup-kritik": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das gezeigte Material sind die eigenen Entwürfe und Modelle der Lernenden (Herkunft Lernprodukt), die Methode braucht daher kein vorbereitetes Themenmaterial aus WLO."
+  },
+  "supervision-gruppe": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode lebt von den Situationen und Erfahrungen der Teilnehmenden und braucht nur eine allgemeine Ablauf- und Rollenkarte als Vorlage, kein inhaltliches Themenmaterial."
+  },
+  "survey-feedback": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Fragebogen betrifft Verständnis, Tempo oder Lernklima der Gruppe und ist eine selbst zu erstellende Vorlage ohne fachlichen Themeninhalt, daher ist kein Themenmaterial aus WLO nötig."
+  },
+  "switch-rollentausch": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur selbst erstellte Rollen- oder Situationskarten als Standardausstattung, und die Inhalte des Dialogs entstehen improvisiert bei den Lernenden, sodass kein vorbereitetes Themenmaterial nötig ist."
+  },
+  "synektik": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine leere Ablaufkarte mit Analogiefragen als Vorlage, die Analogien entwickeln die Lernenden selbst, daher ist kein Themenmaterial aus WLO nötig."
+  },
+  "tafelbild-entwicklung": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Tafelbild entsteht gemeinsam im Unterrichtsgespräch aus den Schülerbeiträgen und braucht nur die Tafel als Standardausstattung, kein vorbereitetes Themenmaterial."
+  },
+  "tandem-lernen": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": true,
+   "typen": [
+    "arbeitsblatt",
+    "handout",
+    "wortliste"
+   ],
+   "grund": "Die Gesprächs- und Aufgabenkarten für das Tandem müssen themenbezogen vorbereitet werden, daher passen Arbeitsblätter, Handouts und Wortlisten als Gesprächsanlass und Wortschatzhilfe.",
+   "gegen": {
+    "sinnvoll": true,
+    "typen": [
+     "rollenspiel",
+     "bild",
+     "wortliste",
+     "handout"
+    ],
+    "grund": "Thematische Gesprächs- und Aufgabenkarten, etwa Rollenspielszenarien, Bildimpulse oder Wortschatz zum Stundenthema, geben dem Tandem einen inhaltlichen Anlass zum authentischen Sprechen und lassen sich vorbereitet mitbringen."
+   }
+  },
+  "textlupe": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Material besteht aus den Schülertexten der Lernenden selbst und einem Feedbackbogen als Vorlage, also braucht die Methode kein inhaltliches Themenmaterial aus WLO."
+  },
+  "thinking-at-the-edge": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode arbeitet mit einer leeren Schrittkarte mit Reflexionsfragen und dem impliziten Wissen der Lernenden selbst, daher ist kein inhaltliches Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode arbeitet mit dem eigenen impliziten Verständnis der Lernenden und braucht nur eine allgemeine Schrittkarte mit Reflexionsfragen als Vorlage, kein thematisches Lernmaterial."
+   }
+  },
+  "unangeleitete-gruppenarbeit": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Standardausstattung (Plakat, leeres Blatt), die Gruppen organisieren sich und ihre Inhalte selbst, daher ist kein vorbereitetes Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": true,
+    "typen": [
+     "arbeitsblatt",
+     "artikel",
+     "recherche",
+     "fallstudie"
+    ],
+    "grund": "Die offene Gruppenarbeit braucht einen thematischen Arbeitsauftrag mit inhaltlichem Material zum Stundenthema, etwa Arbeitsblätter oder Sachtexte, das die Lehrkraft vorbereitet mitbringt."
+   }
+  },
+  "ursache-wirkungs-diagramm": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine leere Fischgräten-Vorlage; die Ursachen sammeln die Lernenden selbst, sodass kein themenspezifisches Material nötig ist.",
+   "gegen": {
+    "sinnvoll": true,
+    "typen": [
+     "fallstudie",
+     "daten",
+     "arbeitsblatt"
+    ],
+    "grund": "Die Fischgräte selbst ist nur eine leere Vorlage, aber die Ursachenanalyse braucht ein inhaltlich vorbereitetes Problem zum Stundenthema, das Fallstudien oder Daten liefern können."
+   }
+  },
+  "vergleichende-instruktion": {
+   "bedarf": "keins",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Material besteht aus den Lösungen der Lernenden selbst (Lernprodukt), die Methode braucht also kein vorbereitetes Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode arbeitet mit den Lösungen der Lernenden aus der vorangegangenen Generierungsphase, die kanonische Lösung führt die Lehrkraft selbst ein, sodass kein vorbereitetes Themenmaterial aus WLO nötig ist."
+   }
+  },
+  "vier-ecken-methode": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Thesen-Schilder als leere Vorlage, die Argumente kommen von den Lernenden, und in 106 von 124 Phasen wurde ohnehin kein Material benötigt."
+  },
+  "vorfuehrung-rueckmeldung": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur eine Kriterienkarte als leere Vorlage und allgemeine Ausstattung; der Inhalt der Vorführung kommt von den Lernenden selbst.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Vorführung zeigt das von den Lernenden selbst Geübte und braucht nur eine leere Kriterienkarte sowie gegebenenfalls allgemeine Ausstattung wie Requisiten oder Werkzeug, aber kein vorbereitetes Themenmaterial."
+   }
+  },
+  "votum-ei": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das Votum-Ei braucht nur Plakat oder Tafel und Klebepunkte als Standardausstattung, und die Rückmeldungen stammen von den Lernenden selbst, daher ist kein Themenmaterial nötig."
+  },
+  "walt-disney-methode": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur allgemeine Rollenkarten und Plakate als Vorlage, die Ideen kommen von den Lernenden selbst, also ist kein Themenmaterial nötig.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode arbeitet mit einer Projektidee der Lernenden und braucht nur Rollenkarten als Vorlage sowie Plakate oder Moderationskarten als allgemeine Ausstattung, aber kein thematisches Lernmaterial."
+   }
+  },
+  "wiki-kollaboration": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das wiki braucht nur ein Werkzeug (Wiki/LMS) sowie eine Artikelvorlage und ein Kriterienraster, die Inhalte entstehen durch die Lernenden selbst, daher ist kein Themenmaterial aus WLO nötig."
+  },
+  "wirbelgruppe": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Wirbelgruppe braucht nur Notizkarten und Stifte, die Inhalte entstehen durch die Diskussion der Lernenden; ein Fallproblem lässt sich frei wählen, ist aber kein methodenspezifisch nötiges Themenmaterial.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Wirbelgruppe ist eine Diskussionsmethode, die nur Standardausstattung wie Notizkarten und Stifte braucht; die Inhalte entstehen aus den Argumenten der Lernenden, und ein Impuls zur Diskussionsfrage kann in der vorangehenden Phase bereitgestellt werden."
+   }
+  },
+  "world-cafe": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Das World Café lebt von Leitfragen, Stiften und Papier-Tischdecken sowie den Gedanken der Lernenden selbst, daher ist kein vorbereitetes Themenmaterial aus WLO nötig."
+  },
+  "zickzack-dialog": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Zickzack-Dialog braucht nur Impulskarten oder ein Satzstarter-Plakat als leere Vorlage, die Lehrkraft und Lernende selbst gestalten, und die Zählung zeigt überwiegend keine Materialart.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur Impulskarten oder ein Satzstarter-Plakat als selbst erstellte Vorlage mit Redemitteln, die Inhalte entstehen im Dialog der Lernenden, und auch die Zählung weist überwiegend auf kein Material hin."
+   }
+  },
+  "zielscheiben-feedback": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Standardausstattung (Flipchart, Klebepunkte, Stifte), und das Feedback kommt von den Lernenden selbst, also kein themenbezogenes Material aus WLO.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Das Zielscheiben-Feedback braucht nur Standardausstattung wie Flipchart und Klebepunkte, und die Rückmeldungen kommen von den Lernenden selbst, sodass kein thematisches Lernmaterial nötig ist."
+   }
+  },
+  "zielsetzung-planungsbogen": {
+   "bedarf": "vorzubereiten",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Der Planungsbogen ist eine leere Vorlage ohne Themenbezug, die Inhalte kommen von den Lernenden selbst, daher braucht es kein Themenmaterial aus WLO.",
+   "gegen": {
+    "sinnvoll": false,
+    "typen": [],
+    "grund": "Die Methode braucht nur einen leeren Planungsbogen als Vorlage, den die Lernenden selbst mit ihren Zielen und Schritten füllen, nicht aber inhaltliches Material zum Stundenthema."
+   }
+  },
+  "zukunftskonferenz": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Methode braucht nur Standardausstattung wie Wandflächen, Moderationskarten und Stifte, die Inhalte kommen von den Teilnehmenden selbst."
+  },
+  "zukunftswerkstatt": {
+   "bedarf": "standardausstattung",
+   "sinnvoll": false,
+   "typen": [],
+   "grund": "Die Zukunftswerkstatt braucht nur Standardausstattung wie Moderationswand, Karten und Klebepunkte, und die Inhalte (Probleme, Utopien, Projektpläne) entstehen bei den Lernenden selbst."
+  }
+ }
+}
