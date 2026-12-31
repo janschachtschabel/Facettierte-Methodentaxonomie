@@ -141,6 +141,25 @@ Die Testfälle (`scripts/wlo-praxis/daten/auswertung-auswahl.csv`, Teil test) we
 - Damit gilt die ursprüngliche Regel: Einbau, wenn an WLO-Phasen oder an den zurückgehaltenen Phasen gesichert besser und nirgends gesichert schlechter.
 - D2-Beiträge mit Ablauf werden getrennt ausgewiesen.
 
+## Sozial- und Arbeitsform je Schritt (Ergänzung 31.12.2026, 13:00, vor der Rechnung)
+
+Frage Jan (12:54, 12:56): Bringt es mehr, wenn die Sozial- und Arbeitsform einer Phase bekannt ist, und lässt sie sich ohne Sprachmodell gewinnen?
+
+**(a) Lesung aus dem Text ohne Sprachmodell.**
+- Regeln auf Wörter der Sozialform: Einzelarbeit, Partnerarbeit, zu zweit, Gruppenarbeit, Kleingruppe, arbeitsteilig, Expertengruppe, Stationen, Lernzirkel, Plenum, Klassengespräch, Unterrichtsgespräch, Sitzkreis.
+- Gezählt wird, wie oft eine Eingabe solche Angaben zu einer Phase macht: die Kurzanfrage der zurückgehaltenen Abläufe und die Anfrage der WLO-Beiträge.
+- Treffergenauigkeit der Regeln: an den Phasentexten der zurückgehaltenen Abläufe gegen die Sozialform im Urteil der Nachbewertung, als Anteil gleich und je Wert.
+- Die Arbeitsform hat zu viele Werte für Wortregeln. Sie wird nur als Obergrenze gemessen.
+
+**(b) Wahl je Schritt, simuliert.** Wie B (`phasen_b.py`, nur Kandidaten der App), dazu je Phase eine Angabe zur Sozialform:
+- **b-sf-regel:** Sozialform aus den Regeln auf den Phasentext, nur wo die Regeln etwas finden. Die Quelle ist der Text des Ablaufs, nicht das Urteil. Die Angabe beschreibt aber, was in der Phase geschah, und ist deshalb nur teils unabhängig von der verwendeten Methode.
+- **b-sf:** Sozialform aus dem Urteil. Obergrenze, weil sie zum großen Teil die verwendete Methode beschreibt.
+- **b-sfaf:** Sozial- und Arbeitsform aus dem Urteil. Obergrenze.
+- Gegen B-ohne und B0 gepaart, Bereich über Abläufe.
+- **Kennzeichnung:** Gemessen wird an den Phasen mit Angabe und an allen Phasen. Zur Vorhersage aus den Merkmalen der Stunde (B2) wird die Treffergenauigkeit für Sozial- und Arbeitsform mit angegeben.
+
+Ergebnis als Abschnitt in `ERGEBNIS.md`. Für einen Einbau gilt dieselbe Regel wie für B.
+
 ## D. Binnendifferenzierung aus der Eingabe (nur Zählungen)
 
 **Texte:**
