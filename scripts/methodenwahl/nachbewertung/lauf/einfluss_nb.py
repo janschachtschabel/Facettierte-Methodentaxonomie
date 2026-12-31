@@ -6,6 +6,11 @@
   python einfluss_nb.py phasen <ziel lf|sf|af|ma> <ausgabe.json> [--ohne-phase] [--reihenfolgen=100] [--ziehungen=50] [--kerne=2]
       dieselben Maße je Phase der künstlichen Trainingsabläufe (274.623 Phasen, Falten je Ablauf); baut die Wertespalten je Ablauf
       einmal und wiederholt sie je Phase, statt eine Zeile je Phase zu schreiben.
+  python einfluss_nb.py falten <ordner>
+      je Falte der Messung (T.falten wie messen_nb.py) die Tabelle abl+wlo ohne die Fälle der Falte samt Elementteil:
+      werte-i.json, elementgewichte-i.json, faelle-i.jsonl (Eingang FALTEN= für scripts/einfluss/alle_merkmale_app.mts)
+  python einfluss_nb.py app <ausgabe-ordner>
+      app-passt.jsonl und app-verwendet.jsonl: die 1.675 WLO-Fälle als Methodenfälle für alle_merkmale_app.mts, dazu grossformen.json
 
 Merkmale: WLO wie in messen_nb.py (Lesungen, Kernfelder, Fach, fehlende Köpfe aus dem Trainingspaket), unter den Namen der Lesungen;
 Abläufe: Etiketten des Trainingspakets (85 Köpfe samt Kette und Fach). Zielgrößen aus den Urteilen der Nachbewertung.
@@ -146,6 +151,58 @@ def phasen(ziel, ausgabe, opt):
     print(ausgabe, len(zeilen_phase), 'Phasen', 'gesamt', aus['anteil']['gesamt'])
 
 
+def falten_schreiben(ordner):
+    """Wie die Faltenschleife in messen_nb.main für abl+wlo; Tabelle wie tabellen_nb.py (Phasenteil aus data/)."""
+    import tabellen_nb as TB
+    os.makedirs(ordner, exist_ok=True)
+    katalog = json.load(open(os.path.join(M.E, 'katalog.json'), encoding='utf8'))
+    ed = json.load(open(os.path.join(M.W, 'data/elementmerkmale.json'), encoding='utf8'))
+    profile, el_merkmale = ed['elemente'], [m['id'] for m in ed['merkmale']]
+    phasen_teil = json.load(open(os.path.join(M.W, 'data/methodenwerte.json'), encoding='utf8'))['phasen']
+    A = EM.faelle_laden(M.E, M.ORDNER, M.HEUTE)
+    fa = {f['fall'] for f in A}
+    B = AK.mit_fach([f for f in EM.faelle_laden(M.E, M.ORDNER, M.HEUTE + ',' + M.DAZU) if f['fall'] in fa], AK.fach_je_fall(os.path.join(M.E, 'fach.jsonl')))
+    ordnung = {f['fall']: i for i, f in enumerate(A)}
+    B.sort(key=lambda f: ordnung[f['fall']])
+    M.mit_paket(B)
+    uw = {d['fall']: {k: int(v) for k, v in d['phasen'][0]['u'].items()} for d in M.zeilen(os.path.join(M.D, 'urteile-wlo.jsonl'))}
+    for f in B:
+        f['urteil'] = uw.get(f['fall'])
+    ort = T.falten(B)
+    AB = M.ablaeufe_laden(M.NM6 + 'daten.jsonl', 'faelle.jsonl', 'urteile.jsonl')
+    AB_ziel = AK.mit_kopie(M.ziel_setzen(AB, 'passt'))
+    neu = sorted(({k for f in B for k in f['e']} | {k for f in AB for k in f['e']}) - set(T.FELDER))
+    for i in range(5):
+        lern, pruef = [f for f, o in zip(B, ort) if o != i], [f for f, o in zip(B, ort) if o == i]
+        wl = AK.mit_kopie(M.ziel_setzen(lern, 'passt'))
+        m = M.bau(AB_ziel + wl, katalog, neu)
+        ortw = T.falten(wl, 3)
+        grund = np.zeros((len(wl), len(m.methoden)), np.float32)
+        for j in range(3):
+            mj = M.bau(AB_ziel + [f for f, o in zip(wl, ortw) if o != j], katalog, neu)
+            w = mj.werte(EM.mit_e([f for f, o in zip(wl, ortw) if o == j]))
+            ixj = {k: c for c, k in enumerate(mj.methoden)}
+            grund[ortw == j] = np.stack([w[:, ixj[k]] if k in ixj else w.min(1) for k in m.methoden], 1)
+        u = M.elementteil(wl, wl, m.methoden, profile, el_merkmale, grund)
+        t = m.tabelle(EM.mit_e(AB_ziel + wl), katalog, phasen_teil)
+        json.dump(t, open(os.path.join(ordner, f'werte-{i}.json'), 'w', encoding='utf8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+        json.dump({'arten': {'methode': TB.gewichte(u, el_merkmale)}}, open(os.path.join(ordner, f'elementgewichte-{i}.json'), 'w', encoding='utf8', newline='\n'),
+                  ensure_ascii=False, indent=1)
+        schreibe(os.path.join(ordner, f'faelle-{i}.jsonl'), [{'fall': f['fall']} for f in pruef])
+        M.log('Falte', i, len(t['gewichte']), 'Einträge')
+
+
+def app_faelle(ordner):
+    os.makedirs(ordner, exist_ok=True)
+    katalog = json.load(open(os.path.join(M.E, 'katalog.json'), encoding='utf8'))
+    json.dump(sorted(k for k, v in katalog.items() if v['reichweite'] in T.GROSS), open(os.path.join(ordner, 'grossformen.json'), 'w', encoding='utf8'))
+    W = wlo_faelle()
+    uw = {d['fall']: d['phasen'][0] for d in M.zeilen(os.path.join(M.D, 'urteile-wlo.jsonl'))}
+    zeile = lambda f, ok: {'fall': f['fall'], 'gruppe': f['gruppe'], 'art': 'methoden', 'm': f['m'], 'ok': ok}
+    schreibe(os.path.join(ordner, 'app-passt.jsonl'), [zeile(f, sorted(k for k, u in uw[f['fall']]['u'].items() if int(u) == 2)) for f in W if f['fall'] in uw])
+    schreibe(os.path.join(ordner, 'app-verwendet.jsonl'), [zeile(f, f['methoden']) for f in W])
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf8')
     a = sys.argv[1:]
@@ -153,5 +210,9 @@ if __name__ == '__main__':
     a = [x for x in a if not x.startswith('--')]
     if a[0] == 'faelle':
         faelle(a[1])
+    elif a[0] == 'falten':
+        falten_schreiben(a[1])
+    elif a[0] == 'app':
+        app_faelle(a[1])
     else:
         phasen(a[1], a[2], opt)
