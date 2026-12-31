@@ -16,6 +16,7 @@ import {
   type Begriffsaufloesung,
   type CatalogBundle,
   type Elementmerkmale,
+  type EinflussAuszug,
   type FmtData,
   type FmtMatcher,
   type FmtSearch,
@@ -99,6 +100,8 @@ export interface CatalogStore {
   muster: fmt4.MusterAnsicht;
   /** Merkmale der Elemente (aus dist-data/elementmerkmale.data.json) für die Anzeige; die Wahl nutzt bundle.elementwahl. Fehlt ohne Datei. */
   elementmerkmale?: Elementmerkmale;
+  /** Auszug der Einflussmessung (aus dist-data/einfluss.data.json) für die Systematik-Seite. Fehlt ohne Datei. */
+  einfluss?: EinflussAuszug;
 }
 
 export interface SuchkernStore {
@@ -483,6 +486,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
       methodeName: (kennung) => blocksById.get(kennung)?.name
     }),
     ...(fs.existsSync(path.join(distDataDir, 'elementmerkmale.data.json')) ? { elementmerkmale: JSON.parse(read('elementmerkmale.data.json')) as Elementmerkmale } : {}),
+    ...(fs.existsSync(path.join(distDataDir, 'einfluss.data.json')) ? { einfluss: JSON.parse(read('einfluss.data.json')) as EinflussAuszug } : {}),
     bausteineJsonld,
     beispieleJsonld
   };

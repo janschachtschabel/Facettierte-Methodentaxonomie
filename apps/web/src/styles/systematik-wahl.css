@@ -1,0 +1,294 @@
+/* Systematik: Wie der Baukasten wählt (Ablauf, Zusammenhang, alle Merkmale) */
+.wahl-grafiken {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  margin: 18px 0 8px;
+  align-items: start;
+}
+.wahl-ablauf,
+.wahl-zusammenhang {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.wahl-titel {
+  font: 600 15px/1.3 var(--display);
+  margin-bottom: 12px;
+}
+.wahl-schritte {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.wahl-schritt {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-left: 4px solid var(--rule);
+  margin-left: 6px;
+}
+.wahl-schritt + .wahl-schritt {
+  margin-top: 14px;
+}
+.wahl-schritt + .wahl-schritt::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -14px;
+  width: 4px;
+  height: 14px;
+  background: var(--rule);
+}
+.wahl-schritt + .wahl-schritt::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: -6px;
+  border: 7px solid transparent;
+  border-top-color: var(--ink-2);
+  border-bottom: 0;
+}
+.wahl-schritt--stunde { border-left-color: var(--dA); }
+.wahl-schritt--kette { border-left-color: var(--dB); }
+.wahl-schritt--ansatz { border-left-color: var(--dB); }
+.wahl-schritt--methode { border-left-color: var(--dC); }
+.wahl-schritt--teilgruppen { border-left-color: var(--group); }
+.wahl-schritt--material,
+.wahl-schritt--texte { border-left-color: var(--dD); }
+.wahl-schritt-titel {
+  font: 600 15px/1.35 var(--display);
+}
+.wahl-schritt-zahl {
+  grid-row: span 2;
+  text-align: right;
+  font: 600 22px/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.wahl-schritt-zahl span {
+  display: block;
+  font: 500 12px/1.3 var(--display);
+  color: var(--ink-2);
+}
+.wahl-schritt-text {
+  grid-column: 1;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.wahl-schritt-stark {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font: 500 13px/1.4 var(--display);
+  color: var(--ink);
+}
+.wahl-zus-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.wahl-zus-liste li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.wahl-knoten {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--dA-soft);
+  font: 600 14px/1.4 var(--display);
+  white-space: nowrap;
+}
+.wahl-verb {
+  font: 500 13px/1.4 var(--display);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.wahl-h3 {
+  margin-top: 28px;
+}
+.wahl-steuerung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  margin: 12px 0;
+}
+.wahl-steuerung label {
+  display: grid;
+  gap: 4px;
+  font: 500 13px/1.4 var(--display);
+  color: var(--ink-2);
+}
+.wahl-steuerung input,
+.wahl-steuerung select {
+  font: 400 15px/1.4 var(--text);
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 240px;
+}
+.wahl-anzahl {
+  margin: 0 0 8px;
+  font: 500 13px/1.4 var(--display);
+  color: var(--ink-2);
+}
+.wahl-gruppe {
+  border-top: 1px solid var(--rule);
+}
+.wahl-gruppe > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.wahl-gruppe-name {
+  font: 600 16px/1.3 var(--display);
+}
+.wahl-tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.wahl-tabelle th {
+  text-align: left;
+  font: 600 12px/1.3 var(--display);
+  color: var(--ink-2);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.wahl-tabelle td {
+  padding: 8px;
+  border-bottom: 1px solid var(--grid);
+  vertical-align: top;
+}
+.wahl-tabelle td:first-child {
+  width: 34%;
+}
+.wahl-frage {
+  display: block;
+  color: var(--ink-2);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.wahl-marken {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.wahl-marken li {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font: 500 12px/1.6 var(--display);
+  white-space: nowrap;
+}
+.wahl-marken--wirkt li {
+  background: var(--dC-soft);
+}
+.wahl-balken {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 200px;
+}
+.wahl-balken li {
+  display: grid;
+  grid-template-columns: 118px minmax(40px, 1fr) 46px;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px/1.4 var(--display);
+}
+.wahl-balken-name {
+  color: var(--ink-2);
+}
+.wahl-balken-spur {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--grid);
+  overflow: hidden;
+}
+.wahl-balken-spur span {
+  display: block;
+  height: 100%;
+  background: var(--dA);
+  border-radius: 4px;
+}
+.wahl-balken-wert {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 980px) {
+  .wahl-grafiken {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .wahl-tabelle thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .wahl-tabelle,
+  .wahl-tabelle tbody,
+  .wahl-tabelle tr,
+  .wahl-tabelle td {
+    display: block;
+    width: 100%;
+  }
+  .wahl-tabelle td:first-child {
+    width: 100%;
+  }
+  .wahl-tabelle tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wahl-tabelle td {
+    border: 0;
+    padding: 3px 0;
+  }
+  .wahl-tabelle td:not(:first-child)::before {
+    content: attr(data-titel);
+    display: block;
+    font: 600 12px/1.3 var(--display);
+    color: var(--ink-2);
+  }
+  .wahl-zus-liste li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .wahl-zus-liste .wahl-ziel {
+    grid-column: 1 / -1;
+  }
+  .wahl-steuerung input,
+  .wahl-steuerung select {
+    min-width: 0;
+    width: 100%;
+  }
+  .wahl-steuerung label {
+    width: 100%;
+  }
+}

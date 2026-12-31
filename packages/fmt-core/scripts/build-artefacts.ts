@@ -949,6 +949,9 @@ export function buildAllArtefacts(rootDir: string) {
   // Merkmale der Elemente (GET /api/elementmerkmale, MCP, Infoseiten): eigene Datei, weil sie das Katalogbündel der Web-App stark vergrößern würde.
   const elementmerkmale = path.join(dataDir, 'elementmerkmale.json');
   if (fs.existsSync(elementmerkmale)) write('elementmerkmale.data.json', JSON.stringify(JSON.parse(fs.readFileSync(elementmerkmale, 'utf8'))));
+  // Auszug der Einflussmessung (scripts/einfluss/auszug.mjs) für die Systematik-Seite (GET /api/systematik/merkmale).
+  const einfluss = path.join(dataDir, 'einfluss-auszug.json');
+  if (fs.existsSync(einfluss)) write('einfluss.data.json', JSON.stringify(JSON.parse(fs.readFileSync(einfluss, 'utf8'))));
   // Crosswalk vocabularies with labels, altLabels and definitions for the server's text model index (FMT_EMBEDDING_CROSSWALKS).
   write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 + fmt4Vokabulare.size };

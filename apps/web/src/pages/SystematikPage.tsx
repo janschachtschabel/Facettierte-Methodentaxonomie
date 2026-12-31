@@ -26,6 +26,7 @@ import {
 import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
 import { MaterialEntwurfAbschnitt, SkosVerzeichnis } from '../components/systematik/MaterialEntwurf.js';
 import { PflegeAbschnitt } from '../components/systematik/PflegeAbschnitt.js';
+import { WahlInhalt } from '../components/systematik/WahlAbschnitt.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -49,6 +50,7 @@ const zahl = (n: number) => n.toLocaleString('de-DE');
  */
 export const ABSCHNITTE: Array<[string, string]> = [
   ['gesamtbild', 'Das Gesamtbild'],
+  ['wahl', 'Wie der Baukasten wählt'],
   ['w-felder', 'Neun W-Felder'],
   ['aussage', 'Anatomie einer Aussage'],
   ['evidenz', 'Evidenzgrade'],
@@ -439,6 +441,11 @@ export function SystematikPage() {
             </ul>
           </div>
         </div>
+      </Abschnitt>
+
+      {/* Wie der Baukasten wählt: Merkmale der Stunde und der Elemente in jeder Wahl (31.12.2026) */}
+      <Abschnitt id="wahl" titel="Wie der Baukasten wählt">
+        <WahlInhalt />
       </Abschnitt>
 
       {/* 2 W-Felder */}

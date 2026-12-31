@@ -211,6 +211,9 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       },
       '/api/stundenmerkmale': { get: kurz('Merkmalsblatt für Sprachmodelle: neun Kernmerkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln') },
       '/api/elementmerkmale': { get: kurz('Merkmale der Elemente mit Fragen und Werten, dazu die Kennungen aller Elemente mit Angaben (von Sprachmodellen bestimmt; die Merkmale der Methoden ordnen auch die Wahl, Anfragefeld merkmale)') },
+      '/api/systematik/merkmale': {
+        get: kurz('Alle Parameter der Wahl: je Merkmal Frage, Gruppe, ob die Stunde es hat, Belegung je Elementart, in welcher Wahl es wirkt (Tabelle oder Elementteil) und der gemessene Einfluss (Anteil der Fälle, in denen die erste Wahl ohne das Merkmal wechselt)')
+      },
       '/api/elementmerkmale/{element}': {
         get: kurz('Merkmale eines Elements: was zum Kern gehört, möglich ist oder eher nicht dazugehört (z. B. methode:abc-liste, ansatz:spielbasiert; Methoden auch ohne Vorsilbe)', {
           parameters: [pfadParameter('element')],

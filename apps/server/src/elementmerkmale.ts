@@ -1,5 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { elementAngaben, elementKennung, type ElementAngabe } from '@fmt/core';
+import { elementAngaben, elementKennung, systematikMerkmale, type ElementAngabe, type SystematikMerkmale } from '@fmt/core';
 import type { CatalogStore } from './catalog-store.js';
 
 /**
@@ -37,7 +37,23 @@ export function merkmalsliste(store: CatalogStore, suche?: string) {
   return { hinweis: `${daten.hinweis} Angaben zu einem Element: get_methods mit umfang "merkmale". Mit suche kommen die Werte dazu.`, merkmale };
 }
 
+/** Alle Parameter der Wahl: Merkmal, Belegung je Elementart, wo es wirkt, gemessener Einfluss (Systematik-Seite). */
+export function systematikZu(store: CatalogStore): SystematikMerkmale {
+  const b = store.bundle;
+  return systematikMerkmale({
+    elementmerkmale: store.elementmerkmale,
+    kettenwerte: b.kettenwerte,
+    ansatzwerte: b.ansatzwerte,
+    methodenwerte: b.methodenwerte,
+    elementwahl: b.elementwahl,
+    einfluss: store.einfluss
+  });
+}
+
 export function registriereElementmerkmale(app: FastifyInstance, store: CatalogStore): void {
+  // Einmal gerechnet: die Daten ändern sich erst mit dem nächsten Start.
+  let systematik: SystematikMerkmale | undefined;
+  app.get('/api/systematik/merkmale', async () => (systematik ??= systematikZu(store)));
   app.get('/api/elementmerkmale', async (_req, reply) => {
     const daten = store.elementmerkmale;
     if (!daten) return reply.code(404).send(OHNE_DATEN);

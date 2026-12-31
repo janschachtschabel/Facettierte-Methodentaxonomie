@@ -29,6 +29,7 @@ export type { Bedarfsvorlage, DifferenzierungsAngaben, Differenzierungsform, Gel
 export * from './wuensche.js';
 export * from './methodAdjustments.js';
 export * from './methodenHilfen.js';
+export * from './systematikMerkmale.js';
 export * from './semantic.js';
 export { createMentionDetector } from './mentions.js';
 export type { FmtMentionDetector, MethodMention } from './mentions.js';
