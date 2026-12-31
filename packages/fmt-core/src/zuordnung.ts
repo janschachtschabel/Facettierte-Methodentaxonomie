@@ -3201,10 +3201,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             const inner = x.inhalt as EinsatzNode;
             return { slot: x.slotKennung, baustein: inner.baustein, name: blocks.get(inner.baustein)!.name };
           }),
-        alternativen: cands
-          .filter((b) => b.kennung !== chosen!.baustein)
-          .slice(0, 3)
-          .map((b) => b.name),
+        // In der Ordnung, in der der Schritt gewählt hat (Methodenwerte, Sozialform), nicht in der Regelreihenfolge (31.12.).
+        alternativen: folge.slice(platz + 1, platz + 4).map((b) => b.name),
+        rangfolge: folge.slice(platz + 1, platz + 11).map((b) => b.kennung),
         begruendung
       });
     });

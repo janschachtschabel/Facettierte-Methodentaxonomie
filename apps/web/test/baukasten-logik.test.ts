@@ -285,6 +285,18 @@ describe('Tauschkandidaten: nur, was in den Rahmen der Phase geht', () => {
     expect(r.every((x) => x.dauerMin === 20)).toBe(true);
   });
 
+  it('mit der Rangfolge des Plans: deren Ordnung zuerst, der Rest nach Zusageklasse (31.12.)', () => {
+    const r = tauschKandidaten(['gleich', 'konflikt', 'gestuetzt', 'ohnemax'].map((k) => kand(k)), {
+      aktuell,
+      blocksById: blocks,
+      dauerMin: 20,
+      klassengroesse: 26,
+      klasseVon: (k) => klasse[k],
+      rangfolge: ['ohnemax', 'konflikt', 'gleich']
+    });
+    expect(r.map((x) => x.baustein)).toEqual(['ohnemax', 'gleich', 'gestuetzt']);
+  });
+
   it('Dauer wird eingepasst; nichts, wenn nichts in den Rahmen geht', () => {
     expect(tauschKandidaten([kand('gleich')], { aktuell, blocksById: blocks, dauerMin: 34 })[0].dauerMin).toBe(30);
     expect(tauschKandidaten([kand('anders'), kand('zulang')], { aktuell, blocksById: blocks, dauerMin: 20 })).toEqual([]);

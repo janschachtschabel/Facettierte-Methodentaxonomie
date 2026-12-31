@@ -900,7 +900,10 @@ export interface AblaufSchrittResult {
   baustein: string;
   name: string;
   slots: Array<{ slot: string; baustein: string; name: string }>;
+  /** Names of the next three candidates in the order the step chose by. */
   alternativen: string[];
+  /** Ids of up to ten candidates after the chosen one, in the order the step chose by (for „Methode tauschen“). */
+  rangfolge?: string[];
   /** Why this method was chosen; missing for a named method placed outside the chain's steps. */
   begruendung?: MethodenBegruendung;
 }
