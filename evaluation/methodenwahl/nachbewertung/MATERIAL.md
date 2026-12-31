@@ -225,6 +225,46 @@ Gemessen mit denselben Maßen, Sätzen und Einheiten, gepaart gegen heute:
 
 Die ausgelieferte Fassung ist überall gesichert besser als heute, nirgends schlechter. Gegenüber kombi-rollen liegt sie an WLO etwas tiefer, weil die drei Methoden dort meist Material haben: brainstorming „keins“ 6 %, videoprojekt 2 %. An den zurückgehaltenen Abläufen ist sie bei b_app leicht höher.
 
+## Übrige Methoden: Messplan (vor der Rechnung)
+
+Auftrag Jan (31.12.2026, 10:00): die übrigen Methoden mit Materialrollen ergänzen, wo es Sinn hat. Grundlage ist die ausgelieferte Datei (main a7e52b8e, 258 Methoden mit Rollen).
+
+**Welche Methoden:**
+- Die 127 Methoden aus `data/entwurf/materialauszeichnung.json` ohne Rollen und ohne Eintrag in `ohneVorschlag`.
+- Nicht angefasst werden die Methoden, die Tests als „ohne Rolle“ bzw. „kein Themenmaterial“ festhalten: blitzlicht, brainstorming, murmelgruppe, tps, kugellager, videoprojekt, museumsgang, lehrervortrag, aktives-zuhoeren, klassenrat und partnerabgleich.
+- Bestehende Rollen, `ohneVorschlag` und `mehrere` bleiben unverändert.
+
+**Urteil je Methode:**
+- Aufruf `claude -p --model claude-sonnet-5-5 --effort low`, ohne Werkzeuge, höchstens vier Aufrufe zugleich, eine Methode je Aufruf.
+- Eingang:
+  - Name, Kurzbeschreibung, Durchführung und Materialangabe aus `data/bausteine/`,
+  - Bedarf und Herkunft aus der Materialauszeichnung,
+  - alle 27 Inhaltstypen aus `wlo-materialrollen.json` (Kennung und Bezeichnung),
+  - die Zählung der beurteilten Materialarten dieser Methode in den Phasen der Trainingsabläufe mit Urteil 2, auch unter der Mindestzahl, sofern vorhanden.
+- Frage: Ist Themenmaterial aus WLO für diese Methode sinnvoll, ja oder nein mit kurzem Grund? Wenn ja: ein bis vier Inhaltstypen in Reihenfolge.
+- Antwort als JSON; ungültige Antworten werden bis zu dreimal neu gestellt.
+
+**Gegenlesung:** 40 zufällige Methoden (Seed 42) urteilt `claude-opus-5-5` blind mit derselben Anweisung. Berichtet werden:
+- Übereinstimmung bei ja/nein (Anteil und Kappa),
+- bei beiderseits „ja“ Übereinstimmung der ersten Rolle und Überlappung der Rollen.
+
+**Kandidat:**
+- Rollen nur für „ja“, sonst wie die ausgelieferte Datei.
+- Methoden mit Bedarf „standardausstattung“ oder „keins“ bekommen in der App auch mit Rollen kein Material (`brauchtThemenmaterial`). Ihre Rollen zählen nur, wenn sich der Bedarf ändert; berichtet wird das getrennt.
+
+**Messen:**
+- Wie oben a1, a2 und b_app, gepaart gegen die ausgelieferte Datei, an den zurückgehaltenen Abläufen und an WLO.
+- Dazu dieselben Maße nur an den Einheiten der neu belegten Methoden.
+
+**Regel:**
+- Einbau, wenn nirgends gesichert schlechter.
+- Sonst nur die Methoden, deren eigene Einheiten bei keinem Maß schlechter sind. Diese Auswahl wird als nachträglich gekennzeichnet.
+
+**Ergebnis:**
+- `material/wlo-materialrollen-uebrige.json` im gleichen Format, mit einem Zusatz in `quelle`.
+- `material/urteile-uebrige.json` je Methode: Kennung, ja/nein, Typen und Grund, keine Fall-Texte.
+- Zahlen hier und in `material/messung-material-uebrige.json`.
+
 ## Grenzen
 
 - Die Materialart je Phase ist ein Modellurteil (Sonnet 5.5). Die Gegenlesung durch Opus 5.5 ergab bei der Materialart die schwächste Übereinstimmung der vier Phasenfelder: Kappa 0,61 an Abläufen und 0,56 an WLO.
