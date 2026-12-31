@@ -28,6 +28,7 @@ from sozialform import sozialform  # noqa: E402
 
 VARIANTEN = next((x[12:].split(',') for x in sys.argv if x.startswith('--varianten=')), ['b0', 'b-ohne', 'b1', 'b2', 'c1'])
 OHNE_VERWENDET = '--ohne-verwendet' in sys.argv
+MIT_KONTROLLE = '--mit-kontrolle' in sys.argv  # die zufällige Kontrollmethode je Phase mitlernen (breiterer Bereich des Stundenwerts)
 NUR_SAETZE = next((x[7:].split(',') for x in sys.argv if x.startswith('--saetze=')), None)  # nur die Kandidaten der App (ohne die im Ablauf verwendeten Methoden, die kandidaten.mts dazunimmt)
 
 
@@ -50,7 +51,7 @@ def phasen(faelle, urteile, kand, gruppe=None):
                 continue
             i = nrs.index(p['nr'])
             kontrolle = K.get(f['fall'], {}).get(str(p['nr']))
-            u = {k: int(v) for k, v in p['u'].items() if k != kontrolle and not (OHNE_VERWENDET and k in ve[p['nr']])}
+            u = {k: int(v) for k, v in p['u'].items() if (MIT_KONTROLLE or k != kontrolle) and not (OHNE_VERWENDET and k in ve[p['nr']])}
             aus.append({'fall': f['fall'], 'gruppe': (gruppe or {}).get(f['fall'], f['fall']), 'm': f['m'], 'funktion': fx[p['nr']],
                         'stelle': 'erste' if i == 0 else 'letzte' if i == len(nrs) - 1 else 'mitte', 'lf': p.get('lf'), 'sf': p.get('sf'),
                         'af': p.get('af'), 'u': u, 'art': f.get('art'), 'sf_regel': sozialform(TX.get(f['fall'], {}).get(p['nr']))})
@@ -393,7 +394,7 @@ def exportieren(ordner, aus, art='b-ohne', lam=1e-4):
     th = pt.fit(X, lam)
     Wm = th[2:].reshape(len(vok), len(mm))
     inv = {j: x for x, j in vok.items()}
-    out = {'stand': '2026-12-31', 'variante': art, 'lambda': lam, 'ohne_verwendet': OHNE_VERWENDET, 'beta_stundenwert': float(th[0]),
+    out = {'stand': '2026-12-31', 'variante': art, 'lambda': lam, 'ohne_verwendet': OHNE_VERWENDET, 'mit_kontrolle': MIT_KONTROLLE, 'beta_stundenwert': float(th[0]),
            'gamma_phasenwert': float(th[1]),
            'angaben': {inv[i]: {mm[j]: round(float(Wm[i, j]), 5) for j in range(len(mm)) if abs(Wm[i, j]) >= 1e-4} for i in range(len(vok))},
            'methodenmerkmale': {k: [x for x in kat[k]['merkmale'] if x in set(mm)] for k in kat}}
