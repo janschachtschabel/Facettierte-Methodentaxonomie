@@ -76,3 +76,10 @@ describe('WLO-Materialrollen aus der Nachbewertung je Phase (31.12.)', () => {
     for (const k of Object.keys(rollen.ohneVorschlag)) expect(rollen.methoden[k], k).toBeUndefined();
   });
 });
+
+describe('WLO-Materialrollen der übrigen Methoden (31.12.)', () => {
+  it('geben Methoden mit Themenmaterial nach Urteil eine Rolle', () => {
+    expect(wloInhaltstypenFuerMethode(D, 'podcast-produktion')).toEqual(['audio', 'tool', 'arbeitsblatt']);
+    expect(wloInhaltstypenFuerMethode(D, 'fuenf-e-zyklus')[0]).toBe('experiment');
+  });
+});

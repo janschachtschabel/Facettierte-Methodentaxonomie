@@ -3,7 +3,7 @@
   "beschreibung": "Welche Arten von Lernmaterial eine Methode braucht, ausgedrückt in den Inhaltstypen von WirLernenOnline (OEH-Vokabular new_lrt_aggregated). Die WLO-Suche sortiert Treffer dieser Typen nach vorn, schließt andere aber nicht aus. Nur Methoden mit inhaltlich vorzubereitendem Lernmaterial; Methoden ohne Eintrag suchen ohne Vorrang. Reihenfolge = Gewicht, höchstens vier Typen. „ohneVorschlag“ nennt Methoden, für die die automatischen Materialvorschläge keinen WLO-Inhalt suchen, mit Grund; „mehrere“ nennt Methoden, die mehrere Materialien nebeneinander brauchen (höchstens zwei Vorschläge je Phase statt eines).",
   "status": "freigegeben",
   "stand": "2026-12-31",
-  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10. Ergänzt am 2026-12-29: Rollen für 52 Methoden mit Themenmaterial, vier weitere ohne Vorschlag, abgeleitet aus ihrer Materialangabe. Ergänzt am 2026-12-31 aus der Nachbewertung je Phase (Variante kombi-rollen, evaluation/methodenwahl/nachbewertung/MATERIAL.md): Materialart der Phasen, in denen die Methode als gut passend beurteilt ist, an 27.815 künstlichen Abläufen, ab 20 Phasen je Methode. Ausgenommen nach der kuratierten Regel (Methoden ohne vorzubereitendes Lernmaterial): brainstorming, murmelgruppe, videoprojekt.",
+  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10. Ergänzt am 2026-12-29: Rollen für 52 Methoden mit Themenmaterial, vier weitere ohne Vorschlag, abgeleitet aus ihrer Materialangabe. Ergänzt am 2026-12-31 aus der Nachbewertung je Phase (Variante kombi-rollen, evaluation/methodenwahl/nachbewertung/MATERIAL.md): Materialart der Phasen, in denen die Methode als gut passend beurteilt ist, an 27.815 künstlichen Abläufen, ab 20 Phasen je Methode. Ausgenommen nach der kuratierten Regel (Methoden ohne vorzubereitendes Lernmaterial): brainstorming, murmelgruppe, videoprojekt. Ergänzt am 2026-12-31: Rollen für 11 weitere Methoden nach Urteil eines Sprachmodells über Beschreibung, Materialangabe und die beurteilten Materialarten der Nachbewertung (evaluation/methodenwahl/nachbewertung/MATERIAL.md).",
   "vokabular": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/",
   "inhaltstypen": {
     "arbeitsblatt": {
@@ -176,6 +176,11 @@
       "artikel",
       "arbeitsblatt"
     ],
+    "belehrbarer-ki-agent": [
+      "tool",
+      "arbeitsblatt",
+      "interaktiv"
+    ],
     "beobachtungsbogen": [
       "arbeitsblatt"
     ],
@@ -204,6 +209,9 @@
       "bild",
       "lernspiel",
       "arbeitsblatt"
+    ],
+    "bisoziation": [
+      "bild"
     ],
     "black-box-experiment": [
       "experiment"
@@ -456,6 +464,12 @@
     "freispiel-primar": [
       "lernspiel"
     ],
+    "fuenf-e-zyklus": [
+      "experiment",
+      "video",
+      "arbeitsblatt",
+      "quiz"
+    ],
     "gamification": [
       "lernspiel",
       "interaktiv",
@@ -585,6 +599,17 @@
       "bild",
       "daten",
       "interaktiv"
+    ],
+    "ki-lernbegleiter-adaptiv": [
+      "tool",
+      "uebung",
+      "interaktiv",
+      "quiz"
+    ],
+    "ki-prompt-werkstatt": [
+      "arbeitsblatt",
+      "tool",
+      "handout"
     ],
     "ki-simulationsdialog": [
       "quelle",
@@ -805,6 +830,10 @@
     "materialarbeit-enaktiv": [
       "modell"
     ],
+    "mathekonferenz": [
+      "arbeitsblatt",
+      "entdeckend"
+    ],
     "messreihe-auswertung": [
       "experiment",
       "daten",
@@ -931,10 +960,20 @@
       "tool",
       "arbeitsblatt"
     ],
+    "podcast-produktion": [
+      "audio",
+      "tool",
+      "arbeitsblatt"
+    ],
     "podiumsdiskussion": [
       "artikel",
       "quelle",
       "video"
+    ],
+    "poe-hoersaalexperiment": [
+      "experiment",
+      "video",
+      "quiz"
     ],
     "praxistraining-schamfrei": [
       "arbeitsblatt",
@@ -1049,6 +1088,12 @@
     "schuelerlabor-frei": [
       "experiment"
     ],
+    "sechs-denkhuete": [
+      "fallstudie",
+      "arbeitsblatt",
+      "artikel",
+      "bild"
+    ],
     "selbstevaluation-bogen": [
       "arbeitsblatt"
     ],
@@ -1069,6 +1114,11 @@
     ],
     "sinneserkundung": [
       "modell"
+    ],
+    "sketchnotes": [
+      "artikel",
+      "video",
+      "bild"
     ],
     "soll-ist-folgerung": [
       "daten",
@@ -1173,6 +1223,11 @@
       "arbeitsblatt",
       "wortliste",
       "handout"
+    ],
+    "tandem-lernen": [
+      "arbeitsblatt",
+      "handout",
+      "wortliste"
     ],
     "team-based-learning": [
       "quiz",
