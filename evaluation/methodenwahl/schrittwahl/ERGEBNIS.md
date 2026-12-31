@@ -414,3 +414,32 @@ Zahlen: `fehlersuche/alternativen.json`.
 - Ohne die Spezialregel steigt der Anteil spezialisierter Methoden je Schritt von 11 auf 28 % (WLO) bzw. 14 auf 34 % (zurück).
 - Die Regel kam aus echten Fehlgriffen (11.12.). Rund drei Viertel der Methoden im Plan haben kein Urteil.
 - Eine Gegenprobe beurteilt die neu gewählten Methoden ohne Urteil nach.
+
+### Gegenprobe zur Spezialregel (31.12.)
+
+**Ablauf:** Sonnet 5.5 beurteilt mit derselben Anweisung wie die Nachbewertung (`scripts/methodenwahl/nachbewertung/anweisung.md`) die Methoden ohne Urteil in den Plänen der Stufe ×1,5 + „spezialisiert“ aus.
+- Fälle: 130 WLO und 130 zurückgehaltene Abläufe, zufällig unter denen mit einer neu gewählten spezialisierten Methode (Seed 42). 257 Fälle beurteilt.
+- Kandidaten je Fall, gemischt:
+  - neu gewählte spezialisierte Methoden
+  - übrige Methoden ohne Urteil
+  - bis zu zwei Methoden mit Urteil aus dem Hauptlauf als Anker
+- Prüffälle D2 sind nur markiert. Testfälle sind nicht dabei.
+- Zahlen: `fehlersuche/gegenprobe-spezialregel.json`. Skript: `scripts/methodenwahl/schrittwahl/auswerten_gegenprobe.py`.
+
+| | neue spezialisierte: passt gut | übrige ohne Urteil: passt gut | Unterschied (95 %) | neue spezialisierte: passt nicht | übrige: passt nicht |
+|---|---:|---:|---|---:|---:|
+| WLO | 28,1 % (146) | 14,0 % (307) | +14,1 (1,4 bis 27,8) | 46,6 % | 51,5 % |
+| zurück | 46,5 % (142) | 46,1 % (219) | +0,4 (−10,2 bis 10,7) | 21,1 % | 19,2 % |
+| beide | 37,2 % (288) | 27,4 % (526) | +9,8 (1,2 bis 18,2) | 34,0 % | 38,0 % |
+
+- **Anker:** 73 % bekommen dasselbe Urteil wie im Hauptlauf. Methoden mit Urteil passen weit öfter (WLO 61 %, zurück 85 % „passt gut“) als alle ohne Urteil. Das war zu erwarten, weil die Kandidaten der Nachbewertung die ersten acht der App waren.
+- **Ergebnis:** Die neu gewählten spezialisierten Methoden passen nicht schlechter als die übrigen Methoden ohne Urteil, an WLO sogar besser. Die Lockerung ist gedeckt.
+- **Häufigste Fehlgriffe** („passt nicht“ / beurteilt):
+
+  | Methode | passt nicht | beurteilt | vor allem in |
+  |---|---:|---:|---|
+  | soll-ist-folgerung | 26 | 67 | Chemie 14, Physik 6 |
+  | ablaufkarten | 22 | 29 | Religion 6, Physik 5 |
+  | referenz-selbstabgleich | 9 | 24 | |
+
+  „schreiben-mit-schreibrahmen“, Anlass der Regel am 11.12., war nur 1 von 7 Mal ein Fehlgriff.

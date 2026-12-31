@@ -1,0 +1,181 @@
+{
+ "stand": "2026-12-31",
+ "satz": "WLO, Sozialform des Beitrags (Nachbewertung), 1.674 Fälle",
+ "verteilung": {
+  "gruppengroesse": {
+   "klasse": {
+    "faelle": 767,
+    "gruppen-gleich": 35.3,
+    "partner": 10.2,
+    "einzeln": 18.9,
+    "plenum": 25.0,
+    "gruppen-arbeitsteilig": 9.5,
+    "stationen": 1.0
+   },
+   "(leer)": {
+    "faelle": 896,
+    "gruppen-arbeitsteilig": 9.5,
+    "einzeln": 28.9,
+    "partner": 10.7,
+    "plenum": 13.8,
+    "gruppen-gleich": 36.3,
+    "stationen": 0.8
+   },
+   "klein": {
+    "faelle": 4,
+    "gruppen-gleich": 75.0,
+    "plenum": 25.0
+   },
+   "einzeln": {
+    "faelle": 5,
+    "einzeln": 100.0
+   },
+   "gross": {
+    "faelle": 2,
+    "plenum": 50.0,
+    "gruppen-gleich": 50.0
+   }
+  },
+  "lernort": {
+   "(leer)": {
+    "faelle": 905,
+    "gruppen-gleich": 34.1,
+    "gruppen-arbeitsteilig": 12.9,
+    "partner": 9.6,
+    "einzeln": 24.5,
+    "plenum": 17.9,
+    "stationen": 0.9
+   },
+   "klassenraum": {
+    "faelle": 330,
+    "einzeln": 14.8,
+    "gruppen-gleich": 29.1,
+    "plenum": 37.6,
+    "gruppen-arbeitsteilig": 8.2,
+    "stationen": 1.5,
+    "partner": 8.8
+   },
+   "fachraum": {
+    "faelle": 330,
+    "partner": 16.4,
+    "gruppen-gleich": 43.9,
+    "gruppen-arbeitsteilig": 3.0,
+    "einzeln": 29.1,
+    "plenum": 7.3,
+    "stationen": 0.3
+   },
+   "online": {
+    "faelle": 29,
+    "einzeln": 82.8,
+    "gruppen-arbeitsteilig": 10.3,
+    "gruppen-gleich": 3.4,
+    "plenum": 3.4
+   },
+   "aussen": {
+    "faelle": 61,
+    "gruppen-gleich": 60.7,
+    "einzeln": 26.2,
+    "gruppen-arbeitsteilig": 1.6,
+    "plenum": 6.6,
+    "partner": 4.9
+   },
+   "bewegungsraum": {
+    "faelle": 19,
+    "gruppen-gleich": 63.2,
+    "einzeln": 10.5,
+    "stationen": 5.3,
+    "plenum": 15.8,
+    "partner": 5.3
+   }
+  }
+ },
+ "erklaert": {
+  "gruppengroesse": {
+   "allein": [
+    0.99,
+    0.46,
+    1.59
+   ],
+   "zuletzt_hinzu": [
+    -0.0,
+    -0.06,
+    0.07
+   ],
+   "shapley": 0.06
+  },
+  "lernort": {
+   "allein": [
+    2.83,
+    1.63,
+    4.17
+   ],
+   "zuletzt_hinzu": [
+    -0.03,
+    -0.1,
+    0.07
+   ],
+   "shapley": 0.04
+  },
+  "gruppenbildung": {
+   "allein": [
+    14.12,
+    12.27,
+    16.83
+   ],
+   "zuletzt_hinzu": [
+    -0.02,
+    -0.06,
+    0.04
+   ],
+   "shapley": 1.49
+  }
+ },
+ "erklaert_gesamt": [
+  65.58,
+  63.64,
+  68.1
+ ],
+ "lesung_uebereinstimmung": {
+  "gruppengroesse": {
+   "sonnet_haiku": {
+    "faelle": 400,
+    "gesetzt_a": 52.25,
+    "gesetzt_b": 76.75,
+    "beide_gesetzt": 162,
+    "gleich_wenn_beide": 36.41975308641975,
+    "kappa": 0.03575864548604303
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 60.5,
+    "gesetzt_b": 65.0,
+    "beide_gesetzt": 98,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.45517582961862296
+   }
+  },
+  "lernort": {
+   "sonnet_haiku": {
+    "faelle": 400,
+    "gesetzt_a": 43.5,
+    "gesetzt_b": 52.0,
+    "beide_gesetzt": 103,
+    "gleich_wenn_beide": 86.40776699029126,
+    "kappa": 0.2544999754769729
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 52.5,
+    "gesetzt_b": 52.0,
+    "beide_gesetzt": 78,
+    "gleich_wenn_beide": 96.15384615384616,
+    "kappa": 0.5760947730971575
+   }
+  }
+ },
+ "faelle_mit_moeglichem_hinweis": {
+  "anzahl": 36,
+  "anteil": 2.2,
+  "regel": "gruppengroesse einzeln/klein oder lernort online"
+ }
+}

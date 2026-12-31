@@ -1,0 +1,242 @@
+{
+ "faelle_beurteilt": 257,
+ "faelle": 260,
+ "wlo": {
+  "spez_neu": {
+   "methoden": 146,
+   "passt_gut": 28.1,
+   "passt_nicht": 46.6
+  },
+  "spez_alt": {
+   "methoden": 24,
+   "passt_gut": 16.7,
+   "passt_nicht": 41.7
+  },
+  "rest": {
+   "methoden": 307,
+   "passt_gut": 14.0,
+   "passt_nicht": 51.5
+  },
+  "anker": {
+   "methoden": 127,
+   "passt_gut": 61.4,
+   "passt_nicht": 11.8
+  },
+  "spez_neu_minus_rest": [
+   14.1,
+   1.4,
+   27.8
+  ],
+  "anker_gleich": 75.6
+ },
+ "zurueck": {
+  "spez_neu": {
+   "methoden": 142,
+   "passt_gut": 46.5,
+   "passt_nicht": 21.1
+  },
+  "spez_alt": {
+   "methoden": 21,
+   "passt_gut": 52.4,
+   "passt_nicht": 9.5
+  },
+  "rest": {
+   "methoden": 219,
+   "passt_gut": 46.1,
+   "passt_nicht": 19.2
+  },
+  "anker": {
+   "methoden": 204,
+   "passt_gut": 84.8,
+   "passt_nicht": 2.9
+  },
+  "spez_neu_minus_rest": [
+   0.4,
+   -10.2,
+   10.7
+  ],
+  "anker_gleich": 72.1
+ },
+ "beide": {
+  "spez_neu": {
+   "methoden": 288,
+   "passt_gut": 37.2,
+   "passt_nicht": 34.0
+  },
+  "spez_alt": {
+   "methoden": 45,
+   "passt_gut": 33.3,
+   "passt_nicht": 26.7
+  },
+  "rest": {
+   "methoden": 526,
+   "passt_gut": 27.4,
+   "passt_nicht": 38.0
+  },
+  "anker": {
+   "methoden": 331,
+   "passt_gut": 75.8,
+   "passt_nicht": 6.3
+  },
+  "spez_neu_minus_rest": [
+   9.8,
+   1.2,
+   18.2
+  ],
+  "anker_gleich": 73.4
+ },
+ "fehlgriffe_methode": [
+  [
+   "soll-ist-folgerung",
+   26,
+   67
+  ],
+  [
+   "ablaufkarten",
+   22,
+   29
+  ],
+  [
+   "referenz-selbstabgleich",
+   9,
+   24
+  ],
+  [
+   "ergebnissicherung-plenum",
+   6,
+   56
+  ],
+  [
+   "lehrfilm-rezeption",
+   5,
+   5
+  ],
+  [
+   "kontrastvergleich",
+   4,
+   13
+  ],
+  [
+   "codierendes-lesen",
+   4,
+   14
+  ],
+  [
+   "gedankenexperiment",
+   3,
+   3
+  ],
+  [
+   "debriefing-deroling",
+   3,
+   7
+  ],
+  [
+   "quelleninterpretation",
+   2,
+   4
+  ],
+  [
+   "hoeren-hoerauftraege",
+   2,
+   4
+  ],
+  [
+   "rollenskript-leitfaden",
+   2,
+   4
+  ],
+  [
+   "loci-methode",
+   1,
+   1
+  ],
+  [
+   "schreiben-mit-schreibrahmen",
+   1,
+   7
+  ],
+  [
+   "versuchsplanung",
+   1,
+   1
+  ]
+ ],
+ "fehlgriffe_methode_fach": [
+  [
+   "soll-ist-folgerung",
+   "Chemie",
+   14
+  ],
+  [
+   "ablaufkarten",
+   "Religion",
+   6
+  ],
+  [
+   "soll-ist-folgerung",
+   "Physik",
+   6
+  ],
+  [
+   "ablaufkarten",
+   "Physik",
+   5
+  ],
+  [
+   "ablaufkarten",
+   "Chemie",
+   3
+  ],
+  [
+   "ergebnissicherung-plenum",
+   "Geschichte",
+   3
+  ],
+  [
+   "soll-ist-folgerung",
+   "Mathematik",
+   3
+  ],
+  [
+   "ergebnissicherung-plenum",
+   "keine Angabe",
+   2
+  ],
+  [
+   "kontrastvergleich",
+   "Deutsch",
+   2
+  ],
+  [
+   "ablaufkarten",
+   "Sachunterricht",
+   2
+  ],
+  [
+   "lehrfilm-rezeption",
+   "Kunst",
+   2
+  ],
+  [
+   "quelleninterpretation",
+   "Nachhaltigkeit",
+   2
+  ],
+  [
+   "referenz-selbstabgleich",
+   "Geschichte",
+   2
+  ],
+  [
+   "debriefing-deroling",
+   "Religion",
+   2
+  ],
+  [
+   "ablaufkarten",
+   "Mathematik",
+   2
+  ]
+ ]
+}
