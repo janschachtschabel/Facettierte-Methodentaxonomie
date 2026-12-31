@@ -10,6 +10,13 @@ import sys
 import numpy as np
 
 VAR = ['ohne', 'mit'] if '--phase' in sys.argv else ['heute', 'v1', 'v2', 'v3']
+if '--tafeln' in sys.argv:  # Varianten aus der Datei, „ohne“ zuerst
+    _v = []
+    for _z in open(sys.argv[1], encoding='utf8'):
+        _x = json.loads(_z)['v']
+        if _x not in _v:
+            _v.append(_x)
+    VAR = ['ohne'] + [x for x in _v if x != 'ohne']
 BASIS = VAR[0]
 HAEUFIG = ['blitz-anwendung', 'partnerarbeit', 'stummer-impuls']
 
