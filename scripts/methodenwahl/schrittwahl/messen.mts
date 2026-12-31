@@ -25,7 +25,7 @@ const [ordner, daten, aus] = argv.filter((a) => !a.startsWith('--'));
 const SAETZE = (opt.satz ?? 'wlo,zurueck').split(',');
 // --phase: Phasenteil aus (ohne) gegen an (mit), Schrittwahl wie ausgeliefert; sonst die Arten der Schrittwahl.
 // --tafeln=name=datei,…: Phasenteil aus (ohne) gegen je eine Tabelle des Phasenteils (an).
-const TAFELN: Record<string, any> = opt.tafeln ? Object.fromEntries(String(opt.tafeln).split(',').map((x) => { const [k, p] = x.split(':'); return [k, JSON.parse(fs.readFileSync(p, 'utf8'))]; })) : {};
+const TAFELN: Record<string, any> = opt.tafeln ? Object.fromEntries(String(opt.tafeln).split(',').map((x) => { const i = x.indexOf(':'); return [x.slice(0, i), JSON.parse(fs.readFileSync(x.slice(i + 1), 'utf8'))]; })) : {};
 const VARIANTEN: readonly string[] = opt.tafeln ? ['ohne', ...Object.keys(TAFELN)] : 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
 const setze = (v: string) => {
   if (v === 'ohne' || v === 'mit' || v in TAFELN) schrittwahl.phasenteil = v !== 'ohne';
@@ -33,7 +33,7 @@ const setze = (v: string) => {
 };
 /** Je Variante ein Matcher; bei --tafeln mit der Tabelle der Variante. */
 const matcherJe = (d: FmtData) => Object.fromEntries(VARIANTEN.map((v) => { const x = v in TAFELN ? { ...d, phasenteil: TAFELN[v] } : d; return [v, createMatcher(x, createValidator(x))]; }));
-const ab = opt.ab ? Number(opt.ab) : 0;
+const abw = opt.ab ? Number(opt.ab) : 0;
 const abz = opt.abz ? Number(opt.abz) : 0;
 const nz = opt.nz ? Number(opt.nz) : undefined;
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
@@ -121,7 +121,7 @@ if (SAETZE.includes('wlo')) {
     const elementwahl = elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`)));
     const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl };
     const M = matcherJe(d);
-    for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(ab, ab + n)) {
+    for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(abw, abw + n)) {
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
         setze(v);
