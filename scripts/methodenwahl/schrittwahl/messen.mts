@@ -16,6 +16,12 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
 import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
 
+// FMT_MESS_REGEL=S2 / X / S1.5X: dieselbe Lockerung wie --regeln für alle Varianten des Laufs (lokale Messpunkte in zuordnung.ts).
+if (process.env.FMT_MESS_REGEL) {
+  const r = process.env.FMT_MESS_REGEL, m = /^S([\d.]+)/.exec(r);
+  (globalThis as any).__fmtSchrittFaktor = m ? Number(m[1]) : undefined;
+  (globalThis as any).__fmtOhneSpezial = r.includes('X');
+}
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const zeilen = (p: string) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
 const json = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
