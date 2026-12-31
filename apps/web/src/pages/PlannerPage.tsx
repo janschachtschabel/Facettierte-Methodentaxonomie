@@ -2458,8 +2458,11 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
           ? {
               wert: sozialformJeSchritt[sozialformOrt.id] ?? '',
               onWahl: sozialformWaehlen,
-              moeglich: sozialformenFuer(matchResult, sozialformOrt.index, getMainSequence(arrangement).seq.teile.length),
-              rahmen: [classSize ? `${classSize} Lernende` : '', raumCode ? labelOf('raumtyp', raumCode) : ''].filter(Boolean).join(', ') || undefined
+              // Hinweis nur zu selbst eingegebener Anzahl oder selbst gewähltem Raum, nie zu aus dem Text gelesenen.
+              moeglich: sozialformenFuer(matchResult, sozialformOrt.index, getMainSequence(arrangement).seq.teile.length, {
+                eingegeben: Boolean(Number(gruppeSize) || raum)
+              }),
+              rahmen: [Number(gruppeSize) ? `${Number(gruppeSize)} Lernende` : '', raum ? labelOf('raumtyp', raum) : ''].filter(Boolean).join(', ') || undefined
             }
           : undefined
       }
