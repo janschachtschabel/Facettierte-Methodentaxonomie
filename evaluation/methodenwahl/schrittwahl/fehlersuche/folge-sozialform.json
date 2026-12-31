@@ -1,0 +1,113 @@
+{
+ "stand": "2026-12-31",
+ "ablaeufe": 8000,
+ "uebergaenge": 61981,
+ "formen": [
+  "einzeln",
+  "partner",
+  "gruppen-gleich",
+  "gruppen-arbeitsteilig",
+  "stationen",
+  "plenum"
+ ],
+ "zaehlung": {
+  "einzeln": {
+   "einzeln": 2679,
+   "partner": 1859,
+   "gruppen-gleich": 340,
+   "gruppen-arbeitsteilig": 28,
+   "stationen": 5,
+   "plenum": 3265
+  },
+  "partner": {
+   "einzeln": 1917,
+   "partner": 2533,
+   "gruppen-gleich": 519,
+   "gruppen-arbeitsteilig": 56,
+   "stationen": 10,
+   "plenum": 5029
+  },
+  "gruppen-gleich": {
+   "einzeln": 550,
+   "partner": 270,
+   "gruppen-gleich": 3515,
+   "gruppen-arbeitsteilig": 17,
+   "stationen": 21,
+   "plenum": 2610
+  },
+  "gruppen-arbeitsteilig": {
+   "einzeln": 10,
+   "partner": 8,
+   "gruppen-gleich": 18,
+   "gruppen-arbeitsteilig": 408,
+   "stationen": 0,
+   "plenum": 307
+  },
+  "stationen": {
+   "einzeln": 13,
+   "partner": 15,
+   "gruppen-gleich": 32,
+   "gruppen-arbeitsteilig": 0,
+   "stationen": 176,
+   "plenum": 84
+  },
+  "plenum": {
+   "einzeln": 5293,
+   "partner": 5192,
+   "gruppen-gleich": 2704,
+   "gruppen-arbeitsteilig": 239,
+   "stationen": 109,
+   "plenum": 22150
+  }
+ },
+ "pmi": {
+  "einzeln": {
+   "einzeln": 0.663,
+   "partner": 0.3553,
+   "gruppen-gleich": -1.0151,
+   "gruppen-arbeitsteilig": -1.2265,
+   "stationen": -1.9578,
+   "plenum": -0.3014
+  },
+  "partner": {
+   "einzeln": 0.1208,
+   "partner": 0.4569,
+   "gruppen-gleich": -0.8007,
+   "gruppen-arbeitsteilig": -0.7583,
+   "stationen": -1.5593,
+   "plenum": -0.0771
+  },
+  "gruppen-gleich": {
+   "einzeln": -0.7613,
+   "partner": -1.4134,
+   "gruppen-gleich": 1.4757,
+   "gruppen-arbeitsteilig": -1.5458,
+   "stationen": -0.5009,
+   "plenum": -0.3676
+  },
+  "gruppen-arbeitsteilig": {
+   "einzeln": -2.4524,
+   "partner": -2.5955,
+   "gruppen-gleich": -1.5222,
+   "gruppen-arbeitsteilig": 3.8003,
+   "stationen": -1.3692,
+   "plenum": -0.2823
+  },
+  "stationen": {
+   "einzeln": -1.3688,
+   "partner": -1.1777,
+   "gruppen-gleich": -0.1276,
+   "gruppen-arbeitsteilig": -1.371,
+   "stationen": 4.6494,
+   "plenum": -0.7273
+  },
+  "plenum": {
+   "einzeln": -0.1293,
+   "partner": -0.091,
+   "gruppen-gleich": -0.4171,
+   "gruppen-arbeitsteilig": -0.5861,
+   "stationen": -0.5221,
+   "plenum": 0.1399
+  }
+ }
+}
