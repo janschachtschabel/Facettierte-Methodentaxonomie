@@ -1,0 +1,68 @@
+{
+ "A-1.0": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 4.8,
+   "mit": 3.7,
+   "gegen": [
+    -1.2,
+    -3.0,
+    0.0
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 5.0,
+   "mit": 3.7,
+   "gegen": [
+    -1.3,
+    -3.2,
+    -0.3
+   ]
+  }
+ },
+ "B-0.05": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 4.8,
+   "mit": 4.8,
+   "gegen": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 5.0,
+   "mit": 5.0,
+   "gegen": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "C-0.1": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 4.8,
+   "mit": 4.8,
+   "gegen": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 5.0,
+   "mit": 5.0,
+   "gegen": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

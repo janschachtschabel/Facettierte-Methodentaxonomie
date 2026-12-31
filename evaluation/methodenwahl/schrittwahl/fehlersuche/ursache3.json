@@ -1,0 +1,46 @@
+{
+ "methoden": 419,
+ "merkmale_je_methode": {
+  "mittel": 38.0,
+  "min": 20,
+  "max": 52
+ },
+ "pearson_mittel_phasenteil_merkmale": -0.348,
+ "spearman_mittel_phasenteil_merkmale": -0.368,
+ "spearman_streuung_phasenteil_merkmale": 0.095,
+ "mittel_phasenteil_gegen_streuung_ueber_funktionen": 0.9,
+ "groesste_mittel": [
+  [
+   3.42,
+   "gespraechskreis"
+  ],
+  [
+   3.32,
+   "materialarbeit-enaktiv"
+  ],
+  [
+   3.24,
+   "reflexionsprompt"
+  ],
+  [
+   3.24,
+   "gefuehlskarten"
+  ],
+  [
+   3.2,
+   "lehrgespraech"
+  ],
+  [
+   3.08,
+   "silben-rhythmus-klatschen"
+  ],
+  [
+   3.06,
+   "dialogisches-lernen"
+  ],
+  [
+   3.06,
+   "begriffe-verkoerpern"
+  ]
+ ]
+}
