@@ -1,6 +1,7 @@
 """Materialrollen aus der Nachbewertung (Messplan evaluation/methodenwahl/nachbewertung/MATERIAL.md).
 
-  python material_nb.py <ausgabe-ordner>   -> messung-material.json, wlo-materialrollen.json (Kandidat), wlo-materialrollen-neu.json
+  python material_nb.py <ausgabe-ordner> [<ausgelieferte Rollendatei>]
+      -> messung-material.json und wlo-materialrollen-<variante>.json; mit der ausgelieferten Datei zusätzlich deren Messung
 
 Lernen an den Trainingsabläufen (Materialart der Phasen, in denen eine Methode mit 2 beurteilt ist), Messen an den zurückgehaltenen
 Abläufen und an den WLO-Beiträgen. Nur Zählungen.
@@ -115,7 +116,7 @@ def messen(datei, einheiten, auszeichnung):
     return {m: {f: sum(v[m]) / len(v[m]) for f, v in je.items() if v[m]} for m in ('a1', 'a2', 'b', 'b_app')}
 
 
-def main(ordner):
+def main(ordner, ausgeliefert=None):
     os.makedirs(ordner, exist_ok=True)
     heute = json.load(open(os.path.join(M.W, 'data/crosswalk/wlo-materialrollen.json'), encoding='utf8'))
     g = lernen()
@@ -126,6 +127,9 @@ def main(ordner):
     # Nachtrag (nach Sicht der Zahlen, Vorgabe der Koordination): nur Methoden mit heutigen Rollen bekommen Arten dazu.
     V['kombi-erweitern'] = variante(heute, g, 'kombi', ohne_ergaenzen=False, nur_vorhandene=True)
     auszeichnung = json.load(open(os.path.join(M.W, 'data/entwurf/materialauszeichnung.json'), encoding='utf8'))['methoden']
+    if ausgeliefert:
+        # Die in data/ eingebaute Fassung (Commit 68e42e74: kombi-rollen ohne Rollen für brainstorming, murmelgruppe, videoprojekt).
+        V['ausgeliefert'] = json.load(open(ausgeliefert, encoding='utf8'))
     VARIANTEN = [v for v in V if v != 'heute']
     gruppe_wlo = {f['fall']: f['gruppe'] for f in T.wlo(M.E)}
     saetze = {'zurueckgehalten': (phasen_einheiten('faelle-zurueck.jsonl', 'urteile-zurueck.jsonl'), None),
@@ -180,6 +184,8 @@ def main(ordner):
         json.dump(aus, f, ensure_ascii=False, indent=1)
         f.write('\n')
     for v in VARIANTEN:
+        if v == 'ausgeliefert':
+            continue
         d = copy.deepcopy(V[v])
         d['stand'] = '2026-12-31'
         d['quelle'] = heute['quelle'] + (f' Ergänzt am 2026-12-31 aus der Nachbewertung je Phase (Variante {v}, '
@@ -197,4 +203,4 @@ def main(ordner):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf8')
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

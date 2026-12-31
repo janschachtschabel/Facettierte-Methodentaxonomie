@@ -206,6 +206,25 @@ Bei einigen dieser Methoden ist „keins“ in den Abläufen häufig, etwa brain
 
 Insgesamt überwiegt der Gewinn auch an den Abläufen. Einzelne Methoden lassen sich bei Bedarf über `ohneVorschlag` zurücknehmen; das ist nicht gemessen.
 
+## Ausgelieferte Fassung
+
+Eingebaut ist kombi-rollen mit einer Abweichung: brainstorming, murmelgruppe und videoprojekt bleiben ohne Rolle. Bestehende Tests halten sie als kuratierte Methoden ohne vorzubereitendes Themenmaterial fest.
+- Fassung: `data/crosswalk/wlo-materialrollen.json` im Commit 68e42e74.
+- 258 Methoden mit Rollen; `ohneVorschlag` und `mehrere` wie heute.
+
+Gemessen mit denselben Maßen, Sätzen und Einheiten, gepaart gegen heute:
+
+| Satz | Maß | heute | ausgeliefert | kombi-rollen (zum Vergleich) |
+|---|---|---:|---|---|
+| zurückgehalten | a1 Rollentreffer | 44,7 | **+27,3 (+26,6 bis +28,0)** | +27,5 |
+| zurückgehalten | a2 erste Rolle | 34,0 | **+6,7 (+6,3 bis +7,1)** | +6,9 |
+| zurückgehalten | b_app wie in der App | 67,6 | **+2,5 (+2,2 bis +2,8)** | +2,2 |
+| WLO | a1 Rollentreffer | 59,5 | **+8,5 (+7,1 bis +9,8)** | +9,7 |
+| WLO | a2 erste Rolle | 47,4 | **+4,0 (+3,2 bis +4,8)** | +4,8 |
+| WLO | b_app wie in der App | 73,1 | **+4,9 (+3,9 bis +6,2)** | +7,2 |
+
+Die ausgelieferte Fassung ist überall gesichert besser als heute, nirgends schlechter. Gegenüber kombi-rollen liegt sie an WLO etwas tiefer, weil die drei Methoden dort meist Material haben: brainstorming „keins“ 6 %, videoprojekt 2 %. An den zurückgehaltenen Abläufen ist sie bei b_app leicht höher.
+
 ## Grenzen
 
 - Die Materialart je Phase ist ein Modellurteil (Sonnet 5.5). Die Gegenlesung durch Opus 5.5 ergab bei der Materialart die schwächste Übereinstimmung der vier Phasenfelder: Kappa 0,61 an Abläufen und 0,56 an WLO.

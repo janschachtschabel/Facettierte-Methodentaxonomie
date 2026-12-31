@@ -46,6 +46,12 @@
      63.8,
      65.5
     ],
+    "ausgeliefert | a1": [
+     6279,
+     72.0,
+     71.2,
+     72.7
+    ],
     "heute | a2": [
      6279,
      34.0,
@@ -76,6 +82,12 @@
      33.2,
      34.8
     ],
+    "ausgeliefert | a2": [
+     6279,
+     40.7,
+     39.8,
+     41.5
+    ],
     "heute | b": [
      6767,
      63.6,
@@ -101,6 +113,12 @@
      64.3
     ],
     "kombi-erweitern | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ],
+    "ausgeliefert | b": [
      6767,
      63.6,
      63.0,
@@ -135,6 +153,12 @@
      67.6,
      67.0,
      68.3
+    ],
+    "ausgeliefert | b_app": [
+     6767,
+     70.1,
+     69.5,
+     70.7
     ]
    },
    "gegen_heute": {
@@ -162,6 +186,12 @@
      19.4,
      20.6
     ],
+    "ausgeliefert | a1": [
+     6279,
+     27.3,
+     26.6,
+     28.0
+    ],
     "neu | a2": [
      6279,
      26.2,
@@ -186,6 +216,12 @@
      0.0,
      0.0
     ],
+    "ausgeliefert | a2": [
+     6279,
+     6.7,
+     6.3,
+     7.1
+    ],
     "neu | b": [
      6767,
      10.7,
@@ -205,6 +241,12 @@
      0.0
     ],
     "kombi-erweitern | b": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | b": [
      6767,
      0.0,
      0.0,
@@ -233,6 +275,12 @@
      0.0,
      0.0,
      0.0
+    ],
+    "ausgeliefert | b_app": [
+     6767,
+     2.5,
+     2.2,
+     2.8
     ]
    }
   },
@@ -271,6 +319,12 @@
      58.6,
      70.1
     ],
+    "ausgeliefert | a1": [
+     2761,
+     68.0,
+     63.4,
+     74.2
+    ],
     "heute | a2": [
      2761,
      47.4,
@@ -301,6 +355,12 @@
      42.4,
      55.2
     ],
+    "ausgeliefert | a2": [
+     2761,
+     51.4,
+     46.7,
+     58.6
+    ],
     "heute | b": [
      2899,
      90.9,
@@ -326,6 +386,12 @@
      94.2
     ],
     "kombi-erweitern | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ],
+    "ausgeliefert | b": [
      2899,
      90.9,
      87.1,
@@ -360,6 +426,12 @@
      73.1,
      68.6,
      78.2
+    ],
+    "ausgeliefert | b_app": [
+     2899,
+     78.0,
+     73.3,
+     82.9
     ]
    },
    "gegen_heute": {
@@ -387,6 +459,12 @@
      3.1,
      5.0
     ],
+    "ausgeliefert | a1": [
+     2761,
+     8.5,
+     7.1,
+     9.8
+    ],
     "neu | a2": [
      2761,
      2.9,
@@ -411,6 +489,12 @@
      0.0,
      0.0
     ],
+    "ausgeliefert | a2": [
+     2761,
+     4.0,
+     3.2,
+     4.8
+    ],
     "neu | b": [
      2899,
      -9.6,
@@ -430,6 +514,12 @@
      0.0
     ],
     "kombi-erweitern | b": [
+     2899,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | b": [
      2899,
      0.0,
      0.0,
@@ -458,6 +548,12 @@
      0.0,
      0.0,
      0.0
+    ],
+    "ausgeliefert | b_app": [
+     2899,
+     4.9,
+     3.9,
+     6.2
     ]
    }
   }
@@ -621,6 +717,14 @@
    "ohneVorschlag_neu": [],
    "ohneVorschlag_entfallen": [],
    "methoden_mit_rollen": 217
+  },
+  "ausgeliefert": {
+   "rollen_geaendert": 113,
+   "rollen_neu": 41,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 258
   }
  },
  "nachtraeglich": {
@@ -1120,7 +1224,8 @@
     "wlo | kombi | b"
    ],
    "kombi-rollen": [],
-   "kombi-erweitern": []
+   "kombi-erweitern": [],
+   "ausgeliefert": []
   },
   "gesichert_besser": {
    "neu": [
@@ -1152,6 +1257,14 @@
    "kombi-erweitern": [
     "zurueckgehalten | kombi-erweitern | a1",
     "wlo | kombi-erweitern | a1"
+   ],
+   "ausgeliefert": [
+    "zurueckgehalten | ausgeliefert | a1",
+    "zurueckgehalten | ausgeliefert | a2",
+    "zurueckgehalten | ausgeliefert | b_app",
+    "wlo | ausgeliefert | a1",
+    "wlo | ausgeliefert | a2",
+    "wlo | ausgeliefert | b_app"
    ]
   }
  }
