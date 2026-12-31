@@ -1,0 +1,102 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/verbesserung/PLAN.md (Sozial- und Arbeitsform je Schritt, a)",
+ "regeln": [
+  [
+   "stationen",
+   "\\b(stationen\\w*|lernzirkel|stationenlernen|stationsarbeit)\\b"
+  ],
+  [
+   "gruppen-arbeitsteilig",
+   "\\b(arbeitsteilig\\w*|expertengruppe\\w*|gruppenpuzzle)\\b"
+  ],
+  [
+   "gruppen-gleich",
+   "\\b(gruppenarbeit|kleingruppe\\w*|in gruppen|gruppen von|tischgruppe\\w*|gruppenweise)\\b"
+  ],
+  [
+   "partner",
+   "\\b(partnerarbeit|zu zweit|in paaren|paarweise|tandem\\w*|mit (dem|der|einem|einer) (partner|partnerin|sitznachbar\\w*|lernpartner\\w*)|partner\\w*)\\b"
+  ],
+  [
+   "einzeln",
+   "\\b(einzelarbeit|in stillarbeit|stillarbeit|jede[rs]? für sich|allein|selbstständig|selbständig|individuell)\\b"
+  ],
+  [
+   "plenum",
+   "\\b(plenum|klassengespräch|unterrichtsgespräch|sitzkreis|stuhlkreis|im kreis|mit der ganzen klasse|gesamte[nm]? klasse|lehrervortrag|vor der klasse)\\b"
+  ]
+ ],
+ "eingaben": {
+  "zurueckgehaltene Abläufe (Kurzanfrage)": {
+   "eingaben": 6863,
+   "mit_sozialform": 57.8
+  },
+  "WLO (Anfrage)": {
+   "eingaben": 3124,
+   "mit_sozialform": 41.4
+  }
+ },
+ "phasentexte_zurueck": {
+  "phasen": 67792,
+  "mit_angabe": 28.2,
+  "gegen_urteil": 19023,
+  "gleich": 80.2,
+  "je_wert": {
+   "partner": {
+    "gleich": 76.4,
+    "n": 9547
+   },
+   "plenum": {
+    "gleich": 88.6,
+    "n": 2709
+   },
+   "gruppen-gleich": {
+    "gleich": 78.3,
+    "n": 2322
+   },
+   "einzeln": {
+    "gleich": 88.1,
+    "n": 3829
+   },
+   "gruppen-arbeitsteilig": {
+    "gleich": 85.8,
+    "n": 337
+   },
+   "stationen": {
+    "gleich": 27.6,
+    "n": 279
+   }
+  },
+  "haeufigste_verwechslungen": [
+   [
+    "partner statt plenum",
+    1387
+   ],
+   [
+    "partner statt einzeln",
+    773
+   ],
+   [
+    "gruppen-gleich statt gruppen-arbeitsteilig",
+    382
+   ],
+   [
+    "einzeln statt plenum",
+    300
+   ],
+   [
+    "plenum statt partner",
+    139
+   ],
+   [
+    "plenum statt gruppen-gleich",
+    92
+   ],
+   [
+    "einzeln statt partner",
+    92
+   ]
+  ]
+ }
+}

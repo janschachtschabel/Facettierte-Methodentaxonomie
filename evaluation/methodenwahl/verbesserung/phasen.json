@@ -1,0 +1,486 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/verbesserung/PLAN.md (B, C)",
+ "lern_phasen": 80000,
+ "hinweis": "Je Phase mit Urteil 2 und mehr als drei Kandidaten: unter_3 = Anteil der mit 2 beurteilten Kandidaten unter den ersten drei (geteilt durch min(3, Zahl der 2)), erste = erster Kandidat mit 2; [Wert, 2,5 %, 97,5 %], Ziehung über Abläufe (2000). Gelernt an 80.000 Phasen der Trainingsabläufe, gemessen an den zurückgehaltenen. b0: Stundenwert und Phasenwert der Tabelle; b-ohne: dazu Lernfunktion und Stelle der Phase × Methodenmerkmal; b1: dazu lf/sf/af aus dem Urteil (Orakel); b2: dazu vorhergesagte Sozial- und Arbeitsform; c1: Lernfunktion × Kernmerkmal der Stunde × Methodenmerkmal.",
+ "saetze": {
+  "nur_kandidaten_der_app": {
+   "zurueck | Stundenwert wlo": {
+    "b0": {
+     "phasen": 33671,
+     "unter_3": [
+      69.3,
+      68.7,
+      69.8
+     ],
+     "erste": [
+      43.8,
+      43.2,
+      44.5
+     ]
+    },
+    "b-ohne": {
+     "phasen": 33671,
+     "unter_3": [
+      86.0,
+      85.6,
+      86.4
+     ],
+     "erste": [
+      61.6,
+      61.0,
+      62.2
+     ],
+     "gegen_b0_unter_3": [
+      16.8,
+      16.2,
+      17.4
+     ],
+     "gegen_b0_erste": [
+      17.8,
+      17.1,
+      18.5
+     ]
+    },
+    "b1": {
+     "phasen": 33671,
+     "unter_3": [
+      92.6,
+      92.3,
+      92.9
+     ],
+     "erste": [
+      73.2,
+      72.7,
+      73.7
+     ],
+     "gegen_b0_unter_3": [
+      23.3,
+      22.8,
+      23.9
+     ],
+     "gegen_b0_erste": [
+      29.4,
+      28.7,
+      30.1
+     ]
+    },
+    "b2": {
+     "phasen": 33671,
+     "unter_3": [
+      87.4,
+      86.9,
+      87.8
+     ],
+     "erste": [
+      63.8,
+      63.2,
+      64.4
+     ],
+     "gegen_b0_unter_3": [
+      18.1,
+      17.5,
+      18.7
+     ],
+     "gegen_b0_erste": [
+      19.9,
+      19.3,
+      20.7
+     ]
+    },
+    "c1": {
+     "phasen": 33671,
+     "unter_3": [
+      88.2,
+      87.8,
+      88.6
+     ],
+     "erste": [
+      65.2,
+      64.6,
+      65.8
+     ],
+     "gegen_b0_unter_3": [
+      19.0,
+      18.4,
+      19.6
+     ],
+     "gegen_b0_erste": [
+      21.4,
+      20.7,
+      22.1
+     ]
+    }
+   },
+   "zurueck | Stundenwert data": {
+    "b0": {
+     "phasen": 33671,
+     "unter_3": [
+      75.5,
+      74.9,
+      76.0
+     ],
+     "erste": [
+      50.8,
+      50.1,
+      51.4
+     ]
+    },
+    "b-ohne": {
+     "phasen": 33671,
+     "unter_3": [
+      86.5,
+      86.1,
+      86.9
+     ],
+     "erste": [
+      62.1,
+      61.5,
+      62.7
+     ],
+     "gegen_b0_unter_3": [
+      11.1,
+      10.6,
+      11.6
+     ],
+     "gegen_b0_erste": [
+      11.3,
+      10.7,
+      12.0
+     ]
+    },
+    "b1": {
+     "phasen": 33671,
+     "unter_3": [
+      92.8,
+      92.5,
+      93.1
+     ],
+     "erste": [
+      74.2,
+      73.6,
+      74.8
+     ],
+     "gegen_b0_unter_3": [
+      17.4,
+      16.9,
+      17.9
+     ],
+     "gegen_b0_erste": [
+      23.4,
+      22.8,
+      24.1
+     ]
+    },
+    "b2": {
+     "phasen": 33671,
+     "unter_3": [
+      87.7,
+      87.3,
+      88.1
+     ],
+     "erste": [
+      64.1,
+      63.5,
+      64.7
+     ],
+     "gegen_b0_unter_3": [
+      12.2,
+      11.7,
+      12.7
+     ],
+     "gegen_b0_erste": [
+      13.4,
+      12.7,
+      14.0
+     ]
+    },
+    "c1": {
+     "phasen": 33671,
+     "unter_3": [
+      88.5,
+      88.1,
+      88.9
+     ],
+     "erste": [
+      65.3,
+      64.7,
+      65.9
+     ],
+     "gegen_b0_unter_3": [
+      13.0,
+      12.5,
+      13.6
+     ],
+     "gegen_b0_erste": [
+      14.5,
+      13.9,
+      15.2
+     ]
+    }
+   }
+  },
+  "mit_verwendeten_methoden": {
+   "zurueck | Stundenwert wlo": {
+    "b0": {
+     "phasen": 55240,
+     "unter_3": [
+      63.9,
+      63.5,
+      64.4
+     ],
+     "erste": [
+      46.5,
+      46.0,
+      47.0
+     ]
+    },
+    "b-ohne": {
+     "phasen": 55240,
+     "unter_3": [
+      84.2,
+      83.8,
+      84.5
+     ],
+     "erste": [
+      63.9,
+      63.4,
+      64.4
+     ],
+     "gegen_b0_unter_3": [
+      20.2,
+      19.8,
+      20.7
+     ],
+     "gegen_b0_erste": [
+      17.5,
+      16.9,
+      18.0
+     ]
+    },
+    "b1": {
+     "phasen": 55240,
+     "unter_3": [
+      91.7,
+      91.5,
+      91.9
+     ],
+     "erste": [
+      78.8,
+      78.4,
+      79.2
+     ],
+     "gegen_b0_unter_3": [
+      27.8,
+      27.4,
+      28.2
+     ],
+     "gegen_b0_erste": [
+      32.4,
+      31.9,
+      32.9
+     ]
+    },
+    "b2": {
+     "phasen": 55240,
+     "unter_3": [
+      86.0,
+      85.7,
+      86.3
+     ],
+     "erste": [
+      67.4,
+      66.9,
+      67.8
+     ],
+     "gegen_b0_unter_3": [
+      22.1,
+      21.6,
+      22.5
+     ],
+     "gegen_b0_erste": [
+      20.9,
+      20.4,
+      21.4
+     ]
+    },
+    "c1": {
+     "phasen": 55240,
+     "unter_3": [
+      87.8,
+      87.5,
+      88.1
+     ],
+     "erste": [
+      70.3,
+      69.8,
+      70.7
+     ],
+     "gegen_b0_unter_3": [
+      23.9,
+      23.5,
+      24.4
+     ],
+     "gegen_b0_erste": [
+      23.8,
+      23.3,
+      24.4
+     ]
+    }
+   },
+   "zurueck | Stundenwert data": {
+    "b0": {
+     "phasen": 55240,
+     "unter_3": [
+      60.5,
+      60.1,
+      61.0
+     ],
+     "erste": [
+      41.8,
+      41.4,
+      42.3
+     ]
+    },
+    "b-ohne": {
+     "phasen": 55240,
+     "unter_3": [
+      83.8,
+      83.4,
+      84.1
+     ],
+     "erste": [
+      62.9,
+      62.4,
+      63.4
+     ],
+     "gegen_b0_unter_3": [
+      23.3,
+      22.8,
+      23.7
+     ],
+     "gegen_b0_erste": [
+      21.1,
+      20.5,
+      21.6
+     ]
+    },
+    "b1": {
+     "phasen": 55240,
+     "unter_3": [
+      91.6,
+      91.4,
+      91.8
+     ],
+     "erste": [
+      78.7,
+      78.3,
+      79.1
+     ],
+     "gegen_b0_unter_3": [
+      31.1,
+      30.6,
+      31.6
+     ],
+     "gegen_b0_erste": [
+      36.9,
+      36.4,
+      37.4
+     ]
+    },
+    "b2": {
+     "phasen": 55240,
+     "unter_3": [
+      85.4,
+      85.1,
+      85.8
+     ],
+     "erste": [
+      66.0,
+      65.5,
+      66.4
+     ],
+     "gegen_b0_unter_3": [
+      25.0,
+      24.5,
+      25.4
+     ],
+     "gegen_b0_erste": [
+      24.1,
+      23.6,
+      24.7
+     ]
+    },
+    "c1": {
+     "phasen": 55240,
+     "unter_3": [
+      87.6,
+      87.3,
+      87.9
+     ],
+     "erste": [
+      69.8,
+      69.3,
+      70.2
+     ],
+     "gegen_b0_unter_3": [
+      27.2,
+      26.7,
+      27.6
+     ],
+     "gegen_b0_erste": [
+      27.9,
+      27.4,
+      28.5
+     ]
+    }
+   }
+  }
+ },
+ "lambda": {
+  "nur_kandidaten_der_app": {
+   "b0": {
+    "lambda": null,
+    "angaben": 13
+   },
+   "b-ohne": {
+    "lambda": 0.0001,
+    "angaben": 13
+   },
+   "b1": {
+    "lambda": 0.0001,
+    "angaben": 43
+   },
+   "b2": {
+    "lambda": 0.0001,
+    "angaben": 34
+   },
+   "c1": {
+    "lambda": 0.001,
+    "angaben": 835
+   }
+  },
+  "mit_verwendeten_methoden": {
+   "b0": {
+    "lambda": null,
+    "angaben": 13
+   },
+   "b-ohne": {
+    "lambda": 0.0001,
+    "angaben": 13
+   },
+   "b1": {
+    "lambda": 0.0001,
+    "angaben": 43
+   },
+   "b2": {
+    "lambda": 0.0001,
+    "angaben": 34
+   },
+   "c1": {
+    "lambda": 0.0001,
+    "angaben": 835
+   }
+  }
+ }
+}
