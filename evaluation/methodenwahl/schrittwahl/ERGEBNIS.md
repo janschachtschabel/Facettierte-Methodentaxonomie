@@ -143,3 +143,44 @@ Plan: `PLAN.md`, Abschnitt „Phasenteil B-ohne“. Zahlen: `messung.json`, Schl
 - Der Phasenteil lernte, welche der ersten 8 Methoden nach Stundenwert Sonnet als „passt gut“ beurteilt. Darunter trennt der Stundenwert kaum, β ist klein. Der Teil zu Lernfunktion und Stelle bevorzugt dann allgemein passende Methoden, im Einstieg etwa den stummen Impuls.
 - Im Plan sinkt dadurch die Vielfalt. Häufiger stehen Methoden im Plan, die in der Nachbewertung nicht beurteilt sind (Deckung 42 → 32 %).
 - Der Gewinn an den Phasen (unter 3, `../verbesserung/ERGEBNIS.md`) zählt jede gut passende Methode unter den ersten 3. Der Plan nimmt nur eine je Schritt, und die soll die Vielfalt der Stunde erhalten. Das Maß an den Phasen sagt deshalb wenig über den Plan.
+
+## Sozialform je Schritt (31.12., Stand main fca116d5)
+
+Plan: `PLAN.md`, Abschnitt „Sozialform je Schritt“. Zahlen: `messung.json`, Schlüssel `sozialform_je_schritt`.
+
+**Gemessen** wird je Schritt an der zugeordneten Phase, gepaart gegen „ohne Wahl, Phasenteil aus“, an den Schritten mit gesetzter Form:
+- „passt gut“: Urteil dieser Phase, unter den beurteilten
+- „verwendet“: Methode in der Phase verwendet, bei WLO im Beitrag
+
+**Zurückgehaltene Abläufe (6.860):**
+
+| Variante | Schritte mit Form | verwendet | passt gut |
+|---|---:|---:|---:|
+| Form aus dem Urteil (Obergrenze), Phasenteil aus | 98,7 % | 6,4 → 7,6 % (**+1,3**; 1,1 bis 1,4) | 49,9 → 56,4 % (**+6,5**; 5,8 bis 7,1) |
+| Form aus dem Urteil, Phasenteil an | 98,7 % | 6,4 → 6,3 % (−0,1; −0,4 bis 0,2) | 50,5 → 59,3 % (**+8,7**; 7,6 bis 9,8) |
+| Form nach Regeln aus dem Phasentext, Phasenteil aus | 38,8 % | 9,1 → 12,7 % (**+3,7**; 3,1 bis 4,2) | 62,9 → 69,7 % (**+6,8**; 5,6 bis 8,0) |
+| Form nach Regeln, Phasenteil an | 38,8 % | 9,1 → 10,3 % (+1,2; 0,5 bis 1,9) | 62,3 → 70,6 % (**+8,2**; 6,5 bis 10,0) |
+| ohne Wahl, Phasenteil an (alle Schritte) | 100 % | 6,3 → 4,4 % (**−2,0**; −2,2 bis −1,7) | 48,5 → 50,4 % (+1,9; 1,1 bis 2,7) |
+
+**WLO-Beiträge mit Phasen (1.142):**
+
+| Variante | Schritte mit Form | verwendet | passt gut |
+|---|---:|---:|---:|
+| Form aus dem Urteil, Phasenteil aus | 99,3 % | 3,2 → 3,0 % (−0,2; −0,6 bis 0,3) | 25,0 → 31,8 % (**+6,8**; 4,9 bis 9,5) |
+| Form aus dem Urteil, Phasenteil an | 99,3 % | 3,2 → 1,8 % (**−1,4**) | 24,8 → 34,2 % (**+9,3**) |
+| Form nach Regeln, Phasenteil aus | 47,6 % | 5,0 → 4,3 % (−0,7; −1,3 bis 0,2) | 30,6 → 33,3 % (+2,7; 0,0 bis 4,7) |
+| Form nach Regeln, Phasenteil an | 47,6 % | 5,0 → 3,4 % (**−1,6**) | 31,2 → 38,4 % (**+7,2**) |
+| ohne Wahl, Phasenteil an | 100 % | 3,2 → 1,7 % (**−1,5**) | 23,0 → 25,8 % (+2,8; 1,0 bis 4,8) |
+
+Die Schrittzahlen von „passt gut“ sind kleiner, weil nur beurteilte Schritte zählen: 4.951 bzw. 805 gepaarte Fälle bei der Form aus dem Urteil.
+
+**Folgerung:**
+- **Die gewählte Sozialform hilft in ihrem Schritt.**
+  - Ohne Phasenteil passt die Methode gesichert öfter zur Phase: +6,5 bis +6,8 Punkte.
+  - An den Abläufen ist sie auch öfter die verwendete.
+  - Die Form aus dem Urteil ist zirkulär, also eine Obergrenze. Die Regel-Lesung aus dem Text liegt in derselben Größe, an ihren Schritten (39 % bzw. 48 %).
+- **Die freiwillige Wahl im Baukasten lohnt sich.** Sie bleibt, wie eingebaut, mit dem Phasenteil aus.
+- **Der Phasenteil zeigt dasselbe Muster wie oben.**
+  - Er hebt „passt gut“ der zugeordneten Phase. So gemessen ist er an der Phase sogar besser, je Plan über alle Phasen aber nicht (Maß 2 oben).
+  - Er senkt „verwendet“ gesichert.
+  - Er wählt passende, aber weniger typische Methoden. Das ist Ursache 2 der Fehlersuche unten.
