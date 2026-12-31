@@ -24,7 +24,7 @@ const opt = Object.fromEntries(argv.filter((a) => a.startsWith('--')).map((a) =>
 const [ordner, daten, aus] = argv.filter((a) => !a.startsWith('--'));
 const SAETZE = (opt.satz ?? 'wlo,zurueck').split(',');
 // --phase: Phasenteil aus (ohne) gegen an (mit), Schrittwahl wie ausgeliefert; sonst die Arten der Schrittwahl.
-const VARIANTEN: readonly string[] = opt.phase ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
+const VARIANTEN: readonly string[] = 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
 const setze = (v: string) => {
   if (v === 'ohne' || v === 'mit') schrittwahl.phasenteil = v === 'mit';
   else schrittwahl.art = v as any;

@@ -13,6 +13,23 @@ REGELN = [  # Reihenfolge: das Spezifischere zuerst
     ('plenum', r'\b(plenum|klassengespräch|unterrichtsgespräch|sitzkreis|stuhlkreis|im kreis|mit der ganzen klasse|gesamte[nm]? klasse|lehrervortrag|vor der klasse)\b'),
 ]
 R = [(w, re.compile(p, re.I)) for w, p in REGELN]
+# Phasenwörter: eine Sozialform gilt als einer Phase zugeordnet, wenn ein Phasenwort im selben Satz steht.
+PHASENWORT = re.compile(r'\b(einstieg\w*|einführung|hinführung|motivation|problematisierung|erarbeitung\w*|arbeitsphase\w*|hauptteil|übung\w*|übungsphase|anwendung\w*|'
+                        r'vertiefung\w*|sicherung\w*|ergebnissicherung|auswertung\w*|präsentation\w*|reflexion\w*|abschluss\w*|ausstieg|schluss|wiederholung\w*|'
+                        r'phase\w*|zu beginn|am anfang|am ende|zum schluss|danach|anschließend|zunächst|dann)\b', re.I)
+ZEITWORT = {'zu beginn', 'am anfang', 'am ende', 'zum schluss', 'danach', 'anschließend', 'zunächst', 'dann', 'schluss'}
+SATZ = re.compile(r'(?<=[.!?;:])\s+|\n+')
+
+
+def zuordnungen(text):
+    """Sätze, in denen ein Phasenwort und eine Sozialform stehen: [(phasenwort, sozialform)]."""
+    out = []
+    for satz in SATZ.split(text or ''):
+        w = PHASENWORT.search(satz)
+        f = sozialform(satz)
+        if w and f:
+            out.append((w.group(0).lower(), f))
+    return out
 
 
 def sozialform(text):
@@ -50,7 +67,13 @@ def main(aus):
     ein = {}
     for name, datei in (('zurueckgehaltene Abläufe (Kurzanfrage)', 'texte-zurueck.jsonl'), ('WLO (Anfrage)', 'texte-wlo.jsonl')):
         K = [anfrage(d['kopf']) for d in zeilen(D + datei)]
-        ein[name] = {'eingaben': len(K), 'mit_sozialform': round(100 * sum(bool(sozialform(x)) for x in K) / len(K), 1)}
+        Z = [zuordnungen(x) for x in K]
+        ein[name] = {'eingaben': len(K), 'mit_sozialform': round(100 * sum(bool(sozialform(x)) for x in K) / len(K), 1),
+                     'mit_sozialform_einer_phase': round(100 * sum(bool(z) for z in Z) / len(K), 1),
+                     'mit_sozialform_einer_benannten_phase': round(100 * sum(any(a not in ZEITWORT for a, _ in z) for z in Z) / len(K), 1),
+                     'zwei_oder_mehr_phasen': round(100 * sum(len({a for a, _ in z}) >= 2 for z in Z) / len(K), 1),
+                     'zuordnungen_je_eingabe_mit': round(sum(len(z) for z in Z) / max(1, sum(bool(z) for z in Z)), 2),
+                     'haeufigste_phasenwoerter': collections.Counter(a for z in Z for a, _ in z).most_common(10)}
     erg = {'stand': '2026-12-31', 'messplan': 'evaluation/methodenwahl/verbesserung/PLAN.md (Sozial- und Arbeitsform je Schritt, a)',
            'regeln': REGELN, 'eingaben': ein,
            'phasentexte_zurueck': {'phasen': alle, 'mit_angabe': round(100 * gefunden / alle, 1), 'gegen_urteil': n,

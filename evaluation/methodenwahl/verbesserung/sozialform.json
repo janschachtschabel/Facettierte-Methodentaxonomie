@@ -30,11 +30,103 @@
  "eingaben": {
   "zurueckgehaltene Abläufe (Kurzanfrage)": {
    "eingaben": 6863,
-   "mit_sozialform": 57.8
+   "mit_sozialform": 57.8,
+   "mit_sozialform_einer_phase": 26.5,
+   "mit_sozialform_einer_benannten_phase": 2.2,
+   "zwei_oder_mehr_phasen": 0.3,
+   "zuordnungen_je_eingabe_mit": 1.01,
+   "haeufigste_phasenwoerter": [
+    [
+     "dann",
+     926
+    ],
+    [
+     "am ende",
+     351
+    ],
+    [
+     "danach",
+     334
+    ],
+    [
+     "schluss",
+     33
+    ],
+    [
+     "einführung",
+     32
+    ],
+    [
+     "zum schluss",
+     22
+    ],
+    [
+     "anschließend",
+     15
+    ],
+    [
+     "übungen",
+     13
+    ],
+    [
+     "sicherung",
+     11
+    ],
+    [
+     "erarbeitung",
+     9
+    ]
+   ]
   },
   "WLO (Anfrage)": {
    "eingaben": 3124,
-   "mit_sozialform": 41.4
+   "mit_sozialform": 41.4,
+   "mit_sozialform_einer_phase": 15.7,
+   "mit_sozialform_einer_benannten_phase": 2.1,
+   "zwei_oder_mehr_phasen": 0.1,
+   "zuordnungen_je_eingabe_mit": 1.0,
+   "haeufigste_phasenwoerter": [
+    [
+     "dann",
+     182
+    ],
+    [
+     "am ende",
+     107
+    ],
+    [
+     "danach",
+     90
+    ],
+    [
+     "übungen",
+     22
+    ],
+    [
+     "einstieg",
+     15
+    ],
+    [
+     "zum schluss",
+     14
+    ],
+    [
+     "schluss",
+     11
+    ],
+    [
+     "zunächst",
+     9
+    ],
+    [
+     "anschließend",
+     9
+    ],
+    [
+     "wiederholung",
+     5
+    ]
+   ]
   }
  },
  "phasentexte_zurueck": {
