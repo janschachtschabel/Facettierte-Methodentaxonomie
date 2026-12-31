@@ -140,6 +140,7 @@ import {
   DIFF_HANDOFF_KEY,
   exportScenarioProjectJson,
   importScenarioProjectJson,
+  bereinigeSozialformSchritt,
   bereinigeSubgroupMethods,
   clearActivePlannerDraft,
   GEFAEHRLICHE_SCHLUESSEL,
@@ -569,6 +570,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       }
     }
     setSubgroupMethods(entscheidungen);
+    setSozialformJeSchritt(draft.sozialformSchritt ?? {});
     setAutoAdjustments([]);
     setAdjustedFor(null);
     setPruefung(null);
@@ -704,9 +706,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       thematicRows,
       elaboration,
       aiDiffByStep,
-      subgroupMethods
+      subgroupMethods,
+      ...(Object.keys(sozialformJeSchritt).length ? { sozialformSchritt: sozialformJeSchritt } : {})
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods, sozialformJeSchritt]);
 
   useEffect(() => {
     if (matchAuftrag) void vorschlagenRef.current?.(matchAuftrag);
@@ -1564,6 +1567,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     aiDiffByStep,
     oerByStep,
     subgroupMethods,
+    sozialformSchritt: Object.keys(sozialformJeSchritt).length ? sozialformJeSchritt : undefined,
     generatedMaterials,
     thematicRows,
     elaboration,
@@ -1624,6 +1628,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (p.aiDiffByStep) setAiDiffByStep(p.aiDiffByStep);
     if (p.oerByStep) setOerByStep(p.oerByStep);
     setSubgroupMethods(bereinigeSubgroupMethods(p.subgroupMethods));
+    setSozialformJeSchritt(bereinigeSozialformSchritt(p.sozialformSchritt));
     setAutoAdjustments([]);
     setAdjustedFor(null);
     setPruefung(null);

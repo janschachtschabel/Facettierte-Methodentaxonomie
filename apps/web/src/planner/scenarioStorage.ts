@@ -1,4 +1,4 @@
-import { GESPERRTE_MATRIX_KATEGORIEN, REGEL_LAGE_FELDER, regelLageAus, type Arrangement, type Begleitstrang, type MatchRequest, type MatchResult, type Regelmeldung, type RegelSituation } from '@fmt/core';
+import { GESPERRTE_MATRIX_KATEGORIEN, REGEL_LAGE_FELDER, SOZIALFORMEN_SCHRITT, regelLageAus, type Arrangement, type Begleitstrang, type MatchRequest, type MatchResult, type Regelmeldung, type RegelSituation } from '@fmt/core';
 import { importArrangementJson } from './arrangementOps.js';
 import type { AddedPhase } from './extraPhases.js';
 import { MEHR_ANGABEN_CODEFELDER, type CodeFeld, type MehrAngaben } from './mehrAngaben.js';
@@ -51,6 +51,8 @@ export interface ActivePlannerDraft {
   kiAusgelassen?: true;
   /** Entscheidungen aus Schritt 3: je Phase und Teilgruppe die gewählte Methode. */
   subgroupMethods?: SubgroupMethodMap;
+  /** Frei gewählte Sozialform je Kettenschritt (Schritt 3, seit 31.12.). */
+  sozialformSchritt?: Record<string, string>;
 }
 
 /** Material-Arten, die eine Zuordnung der Lehrkraft sind, wenn `herkunft` fehlt (ältere Entwürfe). */
@@ -130,6 +132,17 @@ export function bereinigeSubgroupMethods(raw: unknown): SubgroupMethodMap {
   return aus as SubgroupMethodMap;
 }
 
+/** Sozialform je Kettenschritt aus dem Speicher: nur bekannte Formen unter harmlosen Schlüsseln. */
+export function bereinigeSozialformSchritt(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const formen: ReadonlySet<string> = new Set(SOZIALFORMEN_SCHRITT);
+  const aus: Record<string, string> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!GEFAEHRLICHE_SCHLUESSEL.has(k) && typeof v === 'string' && formen.has(v)) aus[k] = v;
+  }
+  return aus;
+}
+
 export function loadActivePlannerDraft(): ActivePlannerDraft | null {
   try {
     if (typeof window === 'undefined' || !window.sessionStorage) return null;
@@ -149,6 +162,7 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
       aiDiffByStep,
       kiAusgelassen,
       subgroupMethods,
+      sozialformSchritt,
       ...rest
     } = parsed;
     return {
@@ -173,7 +187,8 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
       ...(typeof elaboration === 'string' ? { elaboration } : {}),
       ...(istObjekt(aiDiffByStep) ? { aiDiffByStep } : {}),
       ...(kiAusgelassen === true ? { kiAusgelassen } : {}),
-      ...(istObjekt(subgroupMethods) ? { subgroupMethods: bereinigeSubgroupMethods(subgroupMethods) } : {})
+      ...(istObjekt(subgroupMethods) ? { subgroupMethods: bereinigeSubgroupMethods(subgroupMethods) } : {}),
+      ...(istObjekt(sozialformSchritt) ? { sozialformSchritt: bereinigeSozialformSchritt(sozialformSchritt) } : {})
     };
   } catch {
     return null;
@@ -216,6 +231,8 @@ export interface SavedScenario {
   aiDiffByStep: Record<string, StepDiffSuggestion[]>;
   oerByStep: Record<string, OerResource[]>;
   subgroupMethods?: SubgroupMethodMap;
+  /** Frei gewählte Sozialform je Kettenschritt. */
+  sozialformSchritt?: Record<string, string>;
   generatedMaterials?: GeneratedMaterialItem[];
   thematicRows?: ThematicPhaseRow[] | null;
   elaboration: string | null;
@@ -674,6 +691,7 @@ export function importScenarioProjectJson(
           parsed.subgroupMethods && typeof parsed.subgroupMethods === 'object' && !Array.isArray(parsed.subgroupMethods)
             ? bereinigeSubgroupMethods(parsed.subgroupMethods)
             : undefined,
+        sozialformSchritt: parsed.sozialformSchritt === undefined ? undefined : bereinigeSozialformSchritt(parsed.sozialformSchritt),
         generatedMaterials: Array.isArray(parsed.generatedMaterials)
           ? (parsed.generatedMaterials as GeneratedMaterialItem[])
           : undefined,
