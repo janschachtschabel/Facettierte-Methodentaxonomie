@@ -1,0 +1,1271 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/nachbewertung/MATERIAL.md",
+ "mindestzahl": 20,
+ "methoden_gelernt": 229,
+ "methoden_unter_mindestzahl": 140,
+ "maße": {
+  "a1": "Rollentreffer (Materialart unter den Rollen)",
+  "a2": "erste Rolle trifft",
+  "b": "Material ja/nein stimmt (nur ohneVorschlag)",
+  "b_app": "Material ja/nein stimmt wie in der App (brauchtThemenmaterial)"
+ },
+ "saetze": {
+  "zurueckgehalten": {
+   "einheiten": 32157,
+   "faelle": 6767,
+   "gruppen": 6767,
+   "werte": {
+    "heute | a1": [
+     6279,
+     44.7,
+     43.8,
+     45.5
+    ],
+    "neu | a1": [
+     6279,
+     70.2,
+     69.4,
+     70.9
+    ],
+    "kombi | a1": [
+     6279,
+     71.2,
+     70.4,
+     72.0
+    ],
+    "kombi-rollen | a1": [
+     6279,
+     72.2,
+     71.4,
+     72.9
+    ],
+    "kombi-erweitern | a1": [
+     6279,
+     64.7,
+     63.8,
+     65.5
+    ],
+    "ausgeliefert | a1": [
+     6279,
+     72.0,
+     71.2,
+     72.7
+    ],
+    "heute | a2": [
+     6279,
+     34.0,
+     33.2,
+     34.8
+    ],
+    "neu | a2": [
+     6279,
+     60.2,
+     59.4,
+     61.1
+    ],
+    "kombi | a2": [
+     6279,
+     39.9,
+     39.1,
+     40.7
+    ],
+    "kombi-rollen | a2": [
+     6279,
+     40.9,
+     40.0,
+     41.7
+    ],
+    "kombi-erweitern | a2": [
+     6279,
+     34.0,
+     33.2,
+     34.8
+    ],
+    "ausgeliefert | a2": [
+     6279,
+     40.7,
+     39.8,
+     41.5
+    ],
+    "heute | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ],
+    "neu | b": [
+     6767,
+     74.4,
+     73.8,
+     74.9
+    ],
+    "kombi | b": [
+     6767,
+     71.4,
+     70.8,
+     72.0
+    ],
+    "kombi-rollen | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ],
+    "kombi-erweitern | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ],
+    "ausgeliefert | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ],
+    "heute | b_app": [
+     6767,
+     67.6,
+     67.0,
+     68.3
+    ],
+    "neu | b_app": [
+     6767,
+     72.4,
+     71.8,
+     73.0
+    ],
+    "kombi | b_app": [
+     6767,
+     70.3,
+     69.7,
+     70.9
+    ],
+    "kombi-rollen | b_app": [
+     6767,
+     69.9,
+     69.3,
+     70.5
+    ],
+    "kombi-erweitern | b_app": [
+     6767,
+     67.6,
+     67.0,
+     68.3
+    ],
+    "ausgeliefert | b_app": [
+     6767,
+     70.1,
+     69.5,
+     70.7
+    ]
+   },
+   "gegen_heute": {
+    "neu | a1": [
+     6279,
+     25.5,
+     24.6,
+     26.3
+    ],
+    "kombi | a1": [
+     6279,
+     26.5,
+     25.9,
+     27.2
+    ],
+    "kombi-rollen | a1": [
+     6279,
+     27.5,
+     26.8,
+     28.2
+    ],
+    "kombi-erweitern | a1": [
+     6279,
+     20.0,
+     19.4,
+     20.6
+    ],
+    "ausgeliefert | a1": [
+     6279,
+     27.3,
+     26.6,
+     28.0
+    ],
+    "neu | a2": [
+     6279,
+     26.2,
+     25.3,
+     27.2
+    ],
+    "kombi | a2": [
+     6279,
+     5.9,
+     5.5,
+     6.3
+    ],
+    "kombi-rollen | a2": [
+     6279,
+     6.9,
+     6.4,
+     7.3
+    ],
+    "kombi-erweitern | a2": [
+     6279,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | a2": [
+     6279,
+     6.7,
+     6.3,
+     7.1
+    ],
+    "neu | b": [
+     6767,
+     10.7,
+     10.1,
+     11.4
+    ],
+    "kombi | b": [
+     6767,
+     7.8,
+     7.3,
+     8.3
+    ],
+    "kombi-rollen | b": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kombi-erweitern | b": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | b": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "neu | b_app": [
+     6767,
+     4.7,
+     4.4,
+     5.1
+    ],
+    "kombi | b_app": [
+     6767,
+     2.7,
+     2.4,
+     3.0
+    ],
+    "kombi-rollen | b_app": [
+     6767,
+     2.2,
+     1.9,
+     2.6
+    ],
+    "kombi-erweitern | b_app": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | b_app": [
+     6767,
+     2.5,
+     2.2,
+     2.8
+    ]
+   }
+  },
+  "wlo": {
+   "einheiten": 3962,
+   "faelle": 2899,
+   "gruppen": 336,
+   "werte": {
+    "heute | a1": [
+     2761,
+     59.5,
+     54.3,
+     66.5
+    ],
+    "neu | a1": [
+     2761,
+     63.9,
+     58.3,
+     70.5
+    ],
+    "kombi | a1": [
+     2761,
+     68.7,
+     64.2,
+     74.5
+    ],
+    "kombi-rollen | a1": [
+     2761,
+     69.2,
+     64.9,
+     75.1
+    ],
+    "kombi-erweitern | a1": [
+     2761,
+     63.6,
+     58.6,
+     70.1
+    ],
+    "ausgeliefert | a1": [
+     2761,
+     68.0,
+     63.4,
+     74.2
+    ],
+    "heute | a2": [
+     2761,
+     47.4,
+     42.4,
+     55.2
+    ],
+    "neu | a2": [
+     2761,
+     50.4,
+     45.6,
+     56.3
+    ],
+    "kombi | a2": [
+     2761,
+     51.7,
+     47.0,
+     58.8
+    ],
+    "kombi-rollen | a2": [
+     2761,
+     52.2,
+     47.7,
+     59.2
+    ],
+    "kombi-erweitern | a2": [
+     2761,
+     47.4,
+     42.4,
+     55.2
+    ],
+    "ausgeliefert | a2": [
+     2761,
+     51.4,
+     46.7,
+     58.6
+    ],
+    "heute | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ],
+    "neu | b": [
+     2899,
+     81.3,
+     76.0,
+     86.8
+    ],
+    "kombi | b": [
+     2899,
+     84.2,
+     80.0,
+     88.8
+    ],
+    "kombi-rollen | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ],
+    "kombi-erweitern | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ],
+    "ausgeliefert | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ],
+    "heute | b_app": [
+     2899,
+     73.1,
+     68.6,
+     78.2
+    ],
+    "neu | b_app": [
+     2899,
+     77.4,
+     72.1,
+     82.8
+    ],
+    "kombi | b_app": [
+     2899,
+     79.3,
+     74.8,
+     84.1
+    ],
+    "kombi-rollen | b_app": [
+     2899,
+     80.3,
+     75.7,
+     84.9
+    ],
+    "kombi-erweitern | b_app": [
+     2899,
+     73.1,
+     68.6,
+     78.2
+    ],
+    "ausgeliefert | b_app": [
+     2899,
+     78.0,
+     73.3,
+     82.9
+    ]
+   },
+   "gegen_heute": {
+    "neu | a1": [
+     2761,
+     4.4,
+     2.4,
+     6.9
+    ],
+    "kombi | a1": [
+     2761,
+     9.2,
+     7.6,
+     10.5
+    ],
+    "kombi-rollen | a1": [
+     2761,
+     9.7,
+     8.1,
+     11.1
+    ],
+    "kombi-erweitern | a1": [
+     2761,
+     4.1,
+     3.1,
+     5.0
+    ],
+    "ausgeliefert | a1": [
+     2761,
+     8.5,
+     7.1,
+     9.8
+    ],
+    "neu | a2": [
+     2761,
+     2.9,
+     0.1,
+     4.8
+    ],
+    "kombi | a2": [
+     2761,
+     4.3,
+     3.4,
+     5.2
+    ],
+    "kombi-rollen | a2": [
+     2761,
+     4.8,
+     3.8,
+     5.8
+    ],
+    "kombi-erweitern | a2": [
+     2761,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | a2": [
+     2761,
+     4.0,
+     3.2,
+     4.8
+    ],
+    "neu | b": [
+     2899,
+     -9.6,
+     -11.7,
+     -6.1
+    ],
+    "kombi | b": [
+     2899,
+     -6.6,
+     -7.9,
+     -4.5
+    ],
+    "kombi-rollen | b": [
+     2899,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kombi-erweitern | b": [
+     2899,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | b": [
+     2899,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "neu | b_app": [
+     2899,
+     4.3,
+     2.7,
+     6.9
+    ],
+    "kombi | b_app": [
+     2899,
+     6.2,
+     4.9,
+     7.8
+    ],
+    "kombi-rollen | b_app": [
+     2899,
+     7.2,
+     5.7,
+     8.9
+    ],
+    "kombi-erweitern | b_app": [
+     2899,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ausgeliefert | b_app": [
+     2899,
+     4.9,
+     3.9,
+     6.2
+    ]
+   }
+  }
+ },
+ "aenderungen": {
+  "neu": {
+   "rollen_geaendert": 163,
+   "rollen_neu": 39,
+   "rollen_entfallen": 18,
+   "ohneVorschlag_neu": [
+    "ampelabfrage",
+    "ampelspiel",
+    "anfangs-abschlussritual",
+    "aufwaermen",
+    "bewegungslied-geschichte",
+    "bewegungsparcours-primar",
+    "bewegungspause",
+    "bewegungsspiel-signal",
+    "blitzlicht",
+    "brainstorming",
+    "cool-down-auswertung",
+    "dauer-intervallmethode",
+    "daumen-feedback-primar",
+    "debriefing-deroling",
+    "demonstration-nachmachen",
+    "elevator-pitch",
+    "ergebnissicherung-plenum",
+    "erlebnispaedagogik",
+    "exkursion",
+    "fantasiereise",
+    "fishbowl",
+    "freewriting",
+    "freiarbeit",
+    "freispiel-primar",
+    "gebundene-musik-rhythmus",
+    "gedankenexperiment",
+    "getaktete-ergebnisrunde",
+    "handlungsbegleitendes-sprechen",
+    "jeux-dramatiques",
+    "klanggeschichte",
+    "klassendiskussion",
+    "klassenmusizieren",
+    "kugellager",
+    "lehrgespraech",
+    "lernprodukt-galerie",
+    "lerntagebuch",
+    "live-abstimmung",
+    "makerspace-tueftelwerkstatt",
+    "mastery-learning-bloom",
+    "meldekette",
+    "methodische-uebungsreihe",
+    "mind-mapping",
+    "murmelgruppe",
+    "museumsgang",
+    "nachsteuern-lernstand",
+    "one-minute-paper",
+    "parlamentssimulation",
+    "pinnwandmoderation",
+    "podiumsdiskussion",
+    "positionslinie",
+    "pro-contra-debatte",
+    "punktabfrage",
+    "redestabrunde",
+    "reflexionsprompt",
+    "sinneserkundung",
+    "soziometrie-aufstellung",
+    "spielform-zielspiel",
+    "sportmotorischer-test",
+    "standbild",
+    "stationstraining-bewegung",
+    "stegreiftheater",
+    "stilleuebung",
+    "strukturierte-gruppenreflexion",
+    "strukturierte-kontroverse",
+    "studio-pinup-kritik",
+    "tafelbild-entwicklung",
+    "vergleichende-instruktion",
+    "vier-ecken-methode",
+    "vorfuehrung-rueckmeldung"
+   ],
+   "ohneVorschlag_entfallen": [
+    "arbeitsplan-freigabe",
+    "gestaltungsaufgabe-gruppen",
+    "godly-play",
+    "hoeren-und-handeln",
+    "menschenmodell",
+    "pantomime-ratespiel",
+    "partnerabgleich",
+    "praxisauftrag-arbeitsplatz",
+    "revision-zweitversuch",
+    "silben-rhythmus-klatschen",
+    "stoerungssuche",
+    "teach-back",
+    "wenn-dann-planung"
+   ],
+   "methoden_mit_rollen": 238
+  },
+  "kombi": {
+   "rollen_geaendert": 107,
+   "rollen_neu": 35,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [
+    "ampelabfrage",
+    "anfangs-abschlussritual",
+    "aufwaermen",
+    "bewegungsparcours-primar",
+    "bewegungspause",
+    "bewegungsspiel-signal",
+    "blitzlicht",
+    "brainstorming",
+    "cool-down-auswertung",
+    "dauer-intervallmethode",
+    "daumen-feedback-primar",
+    "debriefing-deroling",
+    "ergebnissicherung-plenum",
+    "erlebnispaedagogik",
+    "fishbowl",
+    "freewriting",
+    "handlungsbegleitendes-sprechen",
+    "jeux-dramatiques",
+    "klassendiskussion",
+    "kugellager",
+    "lernprodukt-galerie",
+    "meldekette",
+    "methodische-uebungsreihe",
+    "mind-mapping",
+    "murmelgruppe",
+    "one-minute-paper",
+    "pinnwandmoderation",
+    "positionslinie",
+    "punktabfrage",
+    "redestabrunde",
+    "reflexionsprompt",
+    "soziometrie-aufstellung",
+    "spielform-zielspiel",
+    "stationstraining-bewegung",
+    "stegreiftheater",
+    "stilleuebung",
+    "strukturierte-gruppenreflexion",
+    "studio-pinup-kritik",
+    "tafelbild-entwicklung",
+    "vergleichende-instruktion",
+    "vier-ecken-methode",
+    "vorfuehrung-rueckmeldung"
+   ],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 252
+  },
+  "kombi-rollen": {
+   "rollen_geaendert": 116,
+   "rollen_neu": 44,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 261
+  },
+  "kombi-erweitern": {
+   "rollen_geaendert": 72,
+   "rollen_neu": 0,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 217
+  },
+  "ausgeliefert": {
+   "rollen_geaendert": 113,
+   "rollen_neu": 41,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 258
+  }
+ },
+ "nachtraeglich": {
+  "kombi-rollen": "nicht im Messplan: kombi mit ohneVorschlag wie heute",
+  "kombi-erweitern": "nicht im Messplan: wie kombi-rollen, nur Methoden mit heutigen Rollen",
+  "b_app": "nicht im Messplan: Material ja/nein wie brauchtThemenmaterial"
+ },
+ "kippen_kombi_rollen": {
+  "beobachtungsbogen": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    139,
+    20.9
+   ],
+   "wlo": [
+    2,
+    0.0
+   ],
+   "lernen": [
+    856,
+    30.4
+   ]
+  },
+  "brainstorming": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    128,
+    87.5
+   ],
+   "wlo": [
+    47,
+    6.4
+   ],
+   "lernen": [
+    3316,
+    78.4
+   ]
+  },
+  "concept-mapping": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    1,
+    100.0
+   ],
+   "wlo": [
+    17,
+    11.8
+   ],
+   "lernen": [
+    31,
+    29.0
+   ]
+  },
+  "design-thinking": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    3,
+    0.0
+   ],
+   "lernen": [
+    136,
+    23.5
+   ]
+  },
+  "exkursion": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    63,
+    1.6
+   ],
+   "lernen": [
+    31,
+    58.1
+   ]
+  },
+  "feldprotokoll-kartierung": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    4,
+    0.0
+   ],
+   "lernen": [
+    23,
+    4.3
+   ]
+  },
+  "gefuehlskarten": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    4,
+    25.0
+   ],
+   "wlo": [
+    5,
+    0.0
+   ],
+   "lernen": [
+    174,
+    31.6
+   ]
+  },
+  "interaktives-whiteboard": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    14,
+    0.0
+   ],
+   "lernen": [
+    39,
+    38.5
+   ]
+  },
+  "kompetenzraster-checkliste": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    2,
+    0.0
+   ],
+   "lernen": [
+    37,
+    32.4
+   ]
+  },
+  "kriteriales-rubric": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    13,
+    38.5
+   ],
+   "wlo": [
+    2,
+    0.0
+   ],
+   "lernen": [
+    99,
+    35.4
+   ]
+  },
+  "lerntagebuch": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    15,
+    13.3
+   ],
+   "lernen": [
+    95,
+    57.9
+   ]
+  },
+  "live-coding-uebung": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    2,
+    0.0
+   ],
+   "wlo": [
+    32,
+    0.0
+   ],
+   "lernen": [
+    215,
+    16.7
+   ]
+  },
+  "makerspace-tueftelwerkstatt": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    5,
+    20.0
+   ],
+   "lernen": [
+    329,
+    54.7
+   ]
+  },
+  "materialarbeit-enaktiv": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    194,
+    14.9
+   ],
+   "wlo": [
+    4,
+    0.0
+   ],
+   "lernen": [
+    1460,
+    18.8
+   ]
+  },
+  "peer-assessment": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    96,
+    39.6
+   ],
+   "wlo": [
+    2,
+    0.0
+   ],
+   "lernen": [
+    1267,
+    34.1
+   ]
+  },
+  "peer-feedback-rubric": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    463,
+    27.9
+   ],
+   "wlo": [
+    17,
+    0.0
+   ],
+   "lernen": [
+    2466,
+    30.6
+   ]
+  },
+  "praxisunterweisung-visuell": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    2,
+    50.0
+   ],
+   "wlo": [
+    0,
+    null
+   ],
+   "lernen": [
+    31,
+    35.5
+   ]
+  },
+  "pruefen-mit-checkliste": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    488,
+    8.8
+   ],
+   "wlo": [
+    3,
+    0.0
+   ],
+   "lernen": [
+    1936,
+    12.3
+   ]
+  },
+  "reflexionsprompt": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    94,
+    72.3
+   ],
+   "wlo": [
+    5,
+    0.0
+   ],
+   "lernen": [
+    488,
+    73.8
+   ]
+  },
+  "schaetzen-nachmessen": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    6,
+    66.7
+   ],
+   "wlo": [
+    4,
+    0.0
+   ],
+   "lernen": [
+    157,
+    29.9
+   ]
+  },
+  "selbstevaluation-bogen": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    9,
+    11.1
+   ],
+   "wlo": [
+    5,
+    0.0
+   ],
+   "lernen": [
+    288,
+    46.5
+   ]
+  },
+  "sinneserkundung": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    23,
+    73.9
+   ],
+   "wlo": [
+    10,
+    70.0
+   ],
+   "lernen": [
+    1179,
+    58.4
+   ]
+  },
+  "sportmotorischer-test": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    1,
+    0.0
+   ],
+   "lernen": [
+    20,
+    50.0
+   ]
+  },
+  "stegreiftheater": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    4,
+    100.0
+   ],
+   "lernen": [
+    32,
+    65.6
+   ]
+  },
+  "stop-motion-erklaerfilm": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    18,
+    0.0
+   ],
+   "lernen": [
+    27,
+    11.1
+   ]
+  },
+  "strukturierte-gruppenreflexion": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    3,
+    100.0
+   ],
+   "wlo": [
+    2,
+    100.0
+   ],
+   "lernen": [
+    36,
+    75.0
+   ]
+  },
+  "strukturlegetechnik": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    13,
+    0.0
+   ],
+   "wlo": [
+    3,
+    0.0
+   ],
+   "lernen": [
+    62,
+    3.2
+   ]
+  },
+  "tafelabschrift-abschreiben": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    3,
+    0.0
+   ],
+   "lernen": [
+    70,
+    47.1
+   ]
+  },
+  "transferauftrag-variation": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    12,
+    25.0
+   ],
+   "wlo": [
+    0,
+    null
+   ],
+   "lernen": [
+    201,
+    22.4
+   ]
+  },
+  "videoprojekt": {
+   "heute": false,
+   "kombi-rollen": true,
+   "zurueckgehalten": [
+    0,
+    null
+   ],
+   "wlo": [
+    47,
+    2.1
+   ],
+   "lernen": [
+    80,
+    38.8
+   ]
+  }
+ },
+ "kippen_kombi_erweitern": [],
+ "regel": {
+  "gesichert_schlechter": {
+   "neu": [
+    "wlo | neu | b"
+   ],
+   "kombi": [
+    "wlo | kombi | b"
+   ],
+   "kombi-rollen": [],
+   "kombi-erweitern": [],
+   "ausgeliefert": []
+  },
+  "gesichert_besser": {
+   "neu": [
+    "zurueckgehalten | neu | a1",
+    "zurueckgehalten | neu | a2",
+    "zurueckgehalten | neu | b",
+    "zurueckgehalten | neu | b_app",
+    "wlo | neu | a1",
+    "wlo | neu | a2",
+    "wlo | neu | b_app"
+   ],
+   "kombi": [
+    "zurueckgehalten | kombi | a1",
+    "zurueckgehalten | kombi | a2",
+    "zurueckgehalten | kombi | b",
+    "zurueckgehalten | kombi | b_app",
+    "wlo | kombi | a1",
+    "wlo | kombi | a2",
+    "wlo | kombi | b_app"
+   ],
+   "kombi-rollen": [
+    "zurueckgehalten | kombi-rollen | a1",
+    "zurueckgehalten | kombi-rollen | a2",
+    "zurueckgehalten | kombi-rollen | b_app",
+    "wlo | kombi-rollen | a1",
+    "wlo | kombi-rollen | a2",
+    "wlo | kombi-rollen | b_app"
+   ],
+   "kombi-erweitern": [
+    "zurueckgehalten | kombi-erweitern | a1",
+    "wlo | kombi-erweitern | a1"
+   ],
+   "ausgeliefert": [
+    "zurueckgehalten | ausgeliefert | a1",
+    "zurueckgehalten | ausgeliefert | a2",
+    "zurueckgehalten | ausgeliefert | b_app",
+    "wlo | ausgeliefert | a1",
+    "wlo | ausgeliefert | a2",
+    "wlo | ausgeliefert | b_app"
+   ]
+  }
+ }
+}

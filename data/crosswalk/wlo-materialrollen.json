@@ -2,8 +2,8 @@
   "titel": "Materialrollen der Methoden als WLO-Inhaltstypen",
   "beschreibung": "Welche Arten von Lernmaterial eine Methode braucht, ausgedrückt in den Inhaltstypen von WirLernenOnline (OEH-Vokabular new_lrt_aggregated). Die WLO-Suche sortiert Treffer dieser Typen nach vorn, schließt andere aber nicht aus. Nur Methoden mit inhaltlich vorzubereitendem Lernmaterial; Methoden ohne Eintrag suchen ohne Vorrang. Reihenfolge = Gewicht, höchstens vier Typen. „ohneVorschlag“ nennt Methoden, für die die automatischen Materialvorschläge keinen WLO-Inhalt suchen, mit Grund; „mehrere“ nennt Methoden, die mehrere Materialien nebeneinander brauchen (höchstens zwei Vorschläge je Phase statt eines).",
   "status": "freigegeben",
-  "stand": "2026-12-29",
-  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10. Ergänzt am 2026-12-29: Rollen für 52 Methoden mit Themenmaterial, vier weitere ohne Vorschlag, abgeleitet aus ihrer Materialangabe.",
+  "stand": "2026-12-31",
+  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10. Ergänzt am 2026-12-29: Rollen für 52 Methoden mit Themenmaterial, vier weitere ohne Vorschlag, abgeleitet aus ihrer Materialangabe. Ergänzt am 2026-12-31 aus der Nachbewertung je Phase (Variante kombi-rollen, evaluation/methodenwahl/nachbewertung/MATERIAL.md): Materialart der Phasen, in denen die Methode als gut passend beurteilt ist, an 27.815 künstlichen Abläufen, ab 20 Phasen je Methode. Ausgenommen nach der kuratierten Regel (Methoden ohne vorzubereitendes Lernmaterial): brainstorming, murmelgruppe, videoprojekt.",
   "vokabular": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/",
   "inhaltstypen": {
     "arbeitsblatt": {
@@ -119,12 +119,14 @@
     "ablaufkarten": [
       "arbeitsblatt",
       "bild",
-      "lernspiel"
+      "lernspiel",
+      "uebung"
     ],
     "abrufquiz": [
       "quiz",
       "uebung",
-      "interaktiv"
+      "interaktiv",
+      "arbeitsblatt"
     ],
     "advance-organizer": [
       "bild",
@@ -136,10 +138,13 @@
       "video"
     ],
     "ampelspiel": [
-      "quiz"
+      "quiz",
+      "bild"
     ],
     "analogiebildung": [
-      "bild"
+      "bild",
+      "arbeitsblatt",
+      "modell"
     ],
     "ankerfall": [
       "fallstudie",
@@ -149,7 +154,9 @@
     ],
     "argumentationsmap": [
       "artikel",
-      "quelle"
+      "quelle",
+      "arbeitsblatt",
+      "handout"
     ],
     "aussagen-pruefen": [
       "artikel",
@@ -160,20 +167,30 @@
     "bedingung-veraendern": [
       "experiment",
       "interaktiv",
-      "modell"
+      "modell",
+      "arbeitsblatt"
     ],
     "begruenden-nach-schema": [
       "fallstudie",
       "quelle",
-      "artikel"
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "beobachtungsbogen": [
+      "arbeitsblatt"
     ],
     "bestimmungsuebung": [
       "arbeitsblatt",
-      "bild"
+      "bild",
+      "experiment",
+      "modell"
     ],
     "bewegungslied-geschichte": [
       "audio",
       "buch"
+    ],
+    "bewegungsspiel-signal": [
+      "bild"
     ],
     "bibliolog": [
       "buch",
@@ -198,7 +215,8 @@
     ],
     "blitz-anwendung": [
       "uebung",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "british-parliamentary-debate": [
       "artikel",
@@ -206,23 +224,28 @@
     ],
     "case-based-learning": [
       "fallstudie",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "daten"
     ],
     "catwoe-analyse": [
       "fallstudie"
     ],
     "chorsprechen": [
-      "audio"
+      "audio",
+      "bild",
+      "wortliste"
     ],
     "codierendes-lesen": [
       "artikel",
       "buch",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "quelle"
     ],
     "cognitive-apprenticeship": [
       "arbeitsblatt",
       "uebung",
-      "video"
+      "video",
+      "modell"
     ],
     "comic-fotostory": [
       "artikel",
@@ -236,6 +259,10 @@
     ],
     "concept-cartoon": [
       "bild"
+    ],
+    "concept-mapping": [
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "cooperatives-offenes-lernen": [
       "arbeitsblatt",
@@ -251,12 +278,14 @@
     ],
     "darstellungswechsel": [
       "arbeitsblatt",
-      "uebung"
+      "uebung",
+      "bild"
     ],
     "deduktives-erlaeutern": [
       "video",
       "praesentation",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "handout"
     ],
     "deliberation": [
       "artikel",
@@ -270,6 +299,10 @@
       "experiment",
       "video"
     ],
+    "design-thinking": [
+      "modell",
+      "arbeitsblatt"
+    ],
     "diagramm-auswerten": [
       "daten",
       "bild",
@@ -280,7 +313,8 @@
     ],
     "digitale-messwerterfassung": [
       "experiment",
-      "tool"
+      "tool",
+      "arbeitsblatt"
     ],
     "diktat-klassisch": [
       "artikel",
@@ -298,7 +332,9 @@
       "arbeitsblatt"
     ],
     "drei-stufen-lektion": [
-      "bild"
+      "bild",
+      "wortliste",
+      "modell"
     ],
     "dynamische-urteilsbildung": [
       "artikel",
@@ -309,6 +345,9 @@
       "arbeitsblatt",
       "uebung"
     ],
+    "elevator-pitch": [
+      "praesentation"
+    ],
     "entdeckendes-lernen": [
       "entdeckend",
       "experiment",
@@ -316,12 +355,14 @@
       "arbeitsblatt"
     ],
     "entry-ticket": [
-      "quiz"
+      "quiz",
+      "arbeitsblatt"
     ],
     "entscheidungsmatrix": [
       "daten",
       "artikel",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "epochenunterricht": [
       "kurs",
@@ -334,10 +375,16 @@
     ],
     "erklaervideo": [
       "video",
-      "interaktiv"
+      "interaktiv",
+      "arbeitsblatt",
+      "bild"
     ],
     "exit-ticket": [
-      "quiz"
+      "quiz",
+      "arbeitsblatt"
+    ],
+    "exkursion": [
+      "arbeitsblatt"
     ],
     "experiment": [
       "experiment",
@@ -350,10 +397,13 @@
     ],
     "fall-in-etappen": [
       "fallstudie",
-      "quelle"
+      "quelle",
+      "arbeitsblatt"
     ],
     "fall-simulation-osce": [
-      "fallstudie"
+      "fallstudie",
+      "rollenspiel",
+      "arbeitsblatt"
     ],
     "fallstudie": [
       "fallstudie",
@@ -368,6 +418,10 @@
     "fehleranalyse": [
       "arbeitsblatt",
       "uebung"
+    ],
+    "feldprotokoll-kartierung": [
+      "arbeitsblatt",
+      "bild"
     ],
     "flashcard-spaced-repetition": [
       "uebung",
@@ -414,6 +468,10 @@
     ],
     "gedankenexperiment": [
       "artikel",
+      "bild",
+      "arbeitsblatt"
+    ],
+    "gefuehlskarten": [
       "bild"
     ],
     "gemeinschaftliche-wissenskonstruktion": [
@@ -424,6 +482,9 @@
       "rollenspiel",
       "fallstudie",
       "quelle"
+    ],
+    "getaktete-ergebnisrunde": [
+      "praesentation"
     ],
     "global-selektiv-lesen": [
       "artikel",
@@ -437,7 +498,13 @@
     ],
     "gruppenarbeit-klassisch": [
       "arbeitsblatt",
-      "artikel"
+      "artikel",
+      "fallstudie",
+      "quelle"
+    ],
+    "gruppenbildung-zufall": [
+      "fallstudie",
+      "arbeitsblatt"
     ],
     "gruppenpuzzle": [
       "arbeitsblatt",
@@ -455,9 +522,14 @@
       "lernspiel",
       "uebung"
     ],
+    "handlungsbegleitendes-sprechen": [
+      "modell"
+    ],
     "handlungsorientiertes-projekt": [
       "projekt",
-      "recherche"
+      "recherche",
+      "arbeitsblatt",
+      "modell"
     ],
     "heimexperiment": [
       "experiment",
@@ -466,7 +538,8 @@
     "hoeren-hoerauftraege": [
       "audio",
       "video",
-      "noten"
+      "noten",
+      "arbeitsblatt"
     ],
     "impulsreferat": [
       "praesentation",
@@ -480,12 +553,18 @@
     ],
     "informationsluecke": [
       "arbeitsblatt",
-      "bild"
+      "bild",
+      "rollenspiel"
     ],
     "input-anwendungs-wechsel": [
       "arbeitsblatt",
       "uebung",
-      "video"
+      "video",
+      "praesentation"
+    ],
+    "interaktives-whiteboard": [
+      "tool",
+      "arbeitsblatt"
     ],
     "just-in-time-teaching": [
       "video",
@@ -495,7 +574,8 @@
     ],
     "karikatur-bildanalyse": [
       "bild",
-      "quelle"
+      "quelle",
+      "arbeitsblatt"
     ],
     "karteikarten-leitner": [
       "uebung",
@@ -512,7 +592,11 @@
     ],
     "klanggeschichte": [
       "artikel",
-      "audio"
+      "audio",
+      "bild"
+    ],
+    "klassen-glossar": [
+      "bild"
     ],
     "klassenarbeit-summativ": [
       "quiz",
@@ -522,8 +606,13 @@
       "noten",
       "audio"
     ],
+    "kompetenzraster-checkliste": [
+      "arbeitsblatt",
+      "handout"
+    ],
     "kompetenzraster-diagnose": [
-      "quiz"
+      "quiz",
+      "arbeitsblatt"
     ],
     "kontrastvergleich": [
       "bild",
@@ -534,36 +623,53 @@
       "artikel",
       "arbeitsblatt"
     ],
+    "korrektives-feedback": [
+      "bild"
+    ],
     "kreatives-schreiben": [
       "bild",
-      "artikel"
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "kriteriales-rubric": [
+      "arbeitsblatt",
+      "handout"
     ],
     "kriterien-kartensortierung": [
       "arbeitsblatt",
       "fallstudie",
-      "interaktiv"
+      "interaktiv",
+      "bild"
     ],
     "kriteriengeleitete-beobachtung": [
       "video",
       "bild",
-      "experiment"
+      "experiment",
+      "arbeitsblatt"
     ],
     "kriterienurteil": [
       "artikel",
       "quelle",
-      "daten"
+      "daten",
+      "arbeitsblatt"
     ],
     "laborfuehrerschein": [
       "experiment",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "modell"
     ],
     "laufdiktat": [
       "artikel",
       "arbeitsblatt"
     ],
+    "lautes-denken": [
+      "arbeitsblatt"
+    ],
     "lautleseverfahren": [
       "artikel",
-      "buch"
+      "buch",
+      "arbeitsblatt",
+      "wortliste"
     ],
     "lehrervortrag": [
       "praesentation",
@@ -579,6 +685,9 @@
       "uebung",
       "video"
     ],
+    "lehrgespraech": [
+      "bild"
+    ],
     "lehrkunst": [
       "quelle",
       "buch",
@@ -587,7 +696,8 @@
     "leittextmethode": [
       "arbeitsblatt",
       "artikel",
-      "recherche"
+      "recherche",
+      "handout"
     ],
     "lern-bingo": [
       "lernspiel",
@@ -599,7 +709,8 @@
       "quiz"
     ],
     "lernen-am-modell": [
-      "video"
+      "video",
+      "arbeitsblatt"
     ],
     "lernen-durch-lehren": [
       "artikel",
@@ -619,7 +730,8 @@
     "lernplakat": [
       "bild",
       "daten",
-      "artikel"
+      "artikel",
+      "arbeitsblatt"
     ],
     "lernpodcast-hoeren": [
       "audio",
@@ -627,7 +739,11 @@
     ],
     "lernspiel": [
       "lernspiel",
-      "interaktiv"
+      "interaktiv",
+      "bild"
+    ],
+    "lerntagebuch": [
+      "arbeitsblatt"
     ],
     "lerntempo-duett": [
       "arbeitsblatt",
@@ -656,6 +772,10 @@
     "live-abstimmung": [
       "quiz"
     ],
+    "live-coding-uebung": [
+      "tool",
+      "arbeitsblatt"
+    ],
     "loesung-selbst-pruefen": [
       "uebung",
       "arbeitsblatt"
@@ -666,21 +786,29 @@
     ],
     "loesungsschema": [
       "uebung",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "lueckentext": [
       "arbeitsblatt",
       "uebung",
       "interaktiv"
     ],
+    "makerspace-tueftelwerkstatt": [
+      "modell"
+    ],
     "mastery-learning-bloom": [
       "quiz",
       "uebung",
       "arbeitsblatt"
     ],
+    "materialarbeit-enaktiv": [
+      "modell"
+    ],
     "messreihe-auswertung": [
       "experiment",
-      "daten"
+      "daten",
+      "arbeitsblatt"
     ],
     "microlearning-impuls": [
       "video",
@@ -698,11 +826,14 @@
     ],
     "modellbildung": [
       "experiment",
-      "bild"
+      "bild",
+      "arbeitsblatt",
+      "modell"
     ],
     "modellexperiment": [
       "experiment",
-      "modell"
+      "modell",
+      "arbeitsblatt"
     ],
     "mooc-kursformat": [
       "kurs",
@@ -713,14 +844,21 @@
     ],
     "multiple-choice-test": [
       "quiz",
-      "interaktiv"
+      "interaktiv",
+      "arbeitsblatt"
+    ],
+    "museumsgang": [
+      "bild",
+      "praesentation"
     ],
     "musik-bewegung-hoeren": [
       "audio",
-      "noten"
+      "noten",
+      "bild"
     ],
     "mystery-methode": [
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "nachsteuern-lernstand": [
       "quiz",
@@ -739,7 +877,8 @@
     "parallelgruppen-synthese": [
       "arbeitsblatt",
       "artikel",
-      "quelle"
+      "quelle",
+      "fallstudie"
     ],
     "parlamentssimulation": [
       "rollenspiel",
@@ -755,10 +894,17 @@
     ],
     "partneruebung-rollenwechsel": [
       "uebung",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "bild"
     ],
     "pecha-kucha": [
       "bild"
+    ],
+    "peer-assessment": [
+      "arbeitsblatt"
+    ],
+    "peer-feedback-rubric": [
+      "arbeitsblatt"
     ],
     "peer-instruction": [
       "quiz",
@@ -772,6 +918,9 @@
       "daten",
       "artikel"
     ],
+    "placemat": [
+      "fallstudie"
+    ],
     "planspiel": [
       "rollenspiel",
       "lernspiel",
@@ -779,7 +928,8 @@
     ],
     "planspiel-simulation-computer": [
       "interaktiv",
-      "tool"
+      "tool",
+      "arbeitsblatt"
     ],
     "podiumsdiskussion": [
       "artikel",
@@ -790,6 +940,10 @@
       "arbeitsblatt",
       "bild",
       "wortliste"
+    ],
+    "praxisunterweisung-visuell": [
+      "bild",
+      "handout"
     ],
     "pro-contra-debatte": [
       "artikel",
@@ -813,23 +967,36 @@
       "projekt",
       "recherche"
     ],
+    "pruefen-mit-checkliste": [
+      "arbeitsblatt",
+      "handout"
+    ],
     "quelleninterpretation": [
       "quelle",
       "artikel",
-      "bild"
+      "bild",
+      "arbeitsblatt"
     ],
     "quellenkritik-faktencheck": [
       "quelle",
       "artikel",
-      "webseite"
+      "webseite",
+      "arbeitsblatt"
+    ],
+    "redestabrunde": [
+      "bild"
     ],
     "referat": [
       "recherche",
       "artikel",
-      "nachschlagewerk"
+      "nachschlagewerk",
+      "praesentation"
     ],
     "referenz-selbstabgleich": [
       "uebung",
+      "arbeitsblatt"
+    ],
+    "reflexionsprompt": [
       "arbeitsblatt"
     ],
     "reziprokes-lesen": [
@@ -839,7 +1006,8 @@
     "rollenskript-leitfaden": [
       "rollenspiel",
       "arbeitsblatt",
-      "wortliste"
+      "wortliste",
+      "handout"
     ],
     "rollenspiel": [
       "rollenspiel",
@@ -852,7 +1020,8 @@
     "saetze-bauen": [
       "wortliste",
       "arbeitsblatt",
-      "lernspiel"
+      "lernspiel",
+      "bild"
     ],
     "satzmuster-redemittel": [
       "arbeitsblatt",
@@ -862,15 +1031,26 @@
       "arbeitsblatt",
       "uebung"
     ],
+    "schaetzen-nachmessen": [
+      "modell",
+      "experiment",
+      "arbeitsblatt"
+    ],
     "schnitzeljagd": [
-      "lernspiel"
+      "lernspiel",
+      "bild",
+      "modell"
     ],
     "schreiben-mit-schreibrahmen": [
       "arbeitsblatt",
-      "artikel"
+      "artikel",
+      "wortliste"
     ],
     "schuelerlabor-frei": [
       "experiment"
+    ],
+    "selbstevaluation-bogen": [
+      "arbeitsblatt"
     ],
     "selbstorganisiertes-lernen": [
       "arbeitsblatt",
@@ -887,21 +1067,33 @@
     "simulation-globale": [
       "rollenspiel"
     ],
+    "sinneserkundung": [
+      "modell"
+    ],
     "soll-ist-folgerung": [
       "daten",
       "experiment",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "sos-modell": [
       "artikel",
       "arbeitsblatt"
     ],
+    "soziometrie-aufstellung": [
+      "bild"
+    ],
     "spiral-wiederholung": [
       "uebung",
       "quiz"
     ],
+    "sportmotorischer-test": [
+      "arbeitsblatt"
+    ],
     "sq3r-lesemethode": [
-      "artikel"
+      "artikel",
+      "arbeitsblatt",
+      "quelle"
     ],
     "standbild": [
       "artikel",
@@ -925,6 +1117,13 @@
       "interaktiv",
       "video"
     ],
+    "stegreiftheater": [
+      "bild"
+    ],
+    "stop-motion-erklaerfilm": [
+      "tool",
+      "modell"
+    ],
     "storyline-methode": [
       "quelle",
       "artikel",
@@ -933,7 +1132,11 @@
     "storytelling": [
       "buch",
       "audio",
-      "video"
+      "video",
+      "bild"
+    ],
+    "strukturierte-gruppenreflexion": [
+      "arbeitsblatt"
     ],
     "strukturierte-kontroverse": [
       "artikel",
@@ -942,7 +1145,14 @@
     ],
     "strukturierte-uebergabe": [
       "fallstudie",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "rollenspiel"
+    ],
+    "strukturlegetechnik": [
+      "arbeitsblatt",
+      "bild",
+      "modell",
+      "uebung"
     ],
     "stummer-impuls": [
       "bild"
@@ -959,20 +1169,33 @@
       "artikel",
       "buch"
     ],
+    "tafelabschrift-abschreiben": [
+      "arbeitsblatt",
+      "wortliste",
+      "handout"
+    ],
     "team-based-learning": [
       "quiz",
       "artikel",
       "fallstudie"
     ],
     "text-exzerpieren": [
-      "artikel"
+      "artikel",
+      "arbeitsblatt",
+      "quelle"
     ],
     "training-sozialer-fertigkeiten": [
-      "rollenspiel"
+      "rollenspiel",
+      "bild"
     ],
     "transferaufgabe": [
       "uebung",
-      "arbeitsblatt"
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "transferauftrag-variation": [
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "uebung-variation": [
       "uebung",
@@ -981,7 +1204,8 @@
     "vbe": [
       "experiment",
       "video",
-      "interaktiv"
+      "interaktiv",
+      "arbeitsblatt"
     ],
     "vermutungen-sammeln": [
       "experiment",
@@ -993,14 +1217,19 @@
       "arbeitsblatt"
     ],
     "versuchsplanung": [
-      "experiment"
+      "experiment",
+      "arbeitsblatt",
+      "fallstudie"
     ],
     "versuchsprotokoll": [
       "experiment",
       "arbeitsblatt"
     ],
     "vier-stufen-methode": [
-      "video"
+      "video",
+      "modell",
+      "handout",
+      "arbeitsblatt"
     ],
     "virtuelle-ortserkundung": [
       "webseite",
@@ -1014,11 +1243,13 @@
     "vorhersage-aufgabe": [
       "experiment",
       "bild",
-      "video"
+      "video",
+      "arbeitsblatt"
     ],
     "vorlesen-lesung": [
       "buch",
-      "artikel"
+      "artikel",
+      "bild"
     ],
     "vorlesung-klassisch": [
       "praesentation",
@@ -1043,7 +1274,8 @@
     "wirkungskette": [
       "artikel",
       "bild",
-      "fallstudie"
+      "fallstudie",
+      "arbeitsblatt"
     ],
     "wochenplanarbeit": [
       "arbeitsblatt",

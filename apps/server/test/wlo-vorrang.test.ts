@@ -253,7 +253,8 @@ describe('REST und MCP: Parameter methode', () => {
     const res = await app.inject({ method: 'POST', url: '/api/v1/oer/wlo-search', payload: { query: 'Methodenthema REST', methode: 'erklaervideo' } });
     expect(res.statusCode).toBe(200);
     expect(aufrufe.some((b) => lrtWerte(b).includes(WLO_INHALTSTYP_URI.video))).toBe(true);
-    expect(res.json().vorrang.inhaltstypen).toEqual(['Video', 'Interaktives Medium']);
+    expect(res.json().vorrang.inhaltstypen.slice(0, 2)).toEqual(['Video', 'Interaktives Medium']);
+    expect(res.json().vorrang.inhaltstypen).toContain('Arbeitsblatt');
   });
 
   it('REST: Methode ohne Rolle oder unbekannt – Suche ohne Vorrang, kein Fehler', async () => {
