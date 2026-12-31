@@ -6,6 +6,7 @@ import { ArtSymbol } from '../ArtSymbol.js';
 import { Kachel, KachelListe } from '../Kachel.js';
 import { KeineTreffer, trifftSuche } from '../ArtSuche.js';
 import { Seitenpanel } from '../Seitenpanel.js';
+import { ElementMerkmale } from '../ElementMerkmale.js';
 import { GRUNDLAGE_TEXT, grundlageKurz } from '../suchkern/systematik/Ablaufplanung.js';
 import { auspraegungText } from './matrixRechnung.js';
 
@@ -75,6 +76,9 @@ export function TeilgruppenRegeln({ suche }: { suche: string }) {
               <li key={w}>{w}</li>
             ))}
           </ul>
+          {gewaehlt.auspraegungen.map((a) => (
+            <ElementMerkmale key={a} element={`teilgruppe:${a}`} titel={`Merkmale: ${auspraegungText(a).ganz}`} />
+          ))}
         </Seitenpanel>
       )}
     </>

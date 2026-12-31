@@ -606,6 +606,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
           personaId?: string;
           matrixValues?: Record<string, string>;
           genannt?: string[];
+          beleg?: string;
           ohneSchrift?: Array<'lesen' | 'schreiben'>;
           ohneBewegung?: boolean;
         }>;
@@ -629,6 +630,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
             personaId: g.personaId,
             matrixValues: g.matrixValues || {},
             ...(Array.isArray(g.genannt) ? { genannt: g.genannt } : {}),
+            ...(typeof g.beleg === 'string' && g.beleg ? { beleg: g.beleg } : {}),
             ...(g.ohneSchrift?.length ? { ohneSchrift: g.ohneSchrift } : {}),
             ...(g.ohneBewegung ? { ohneBewegung: true } : {})
           })),

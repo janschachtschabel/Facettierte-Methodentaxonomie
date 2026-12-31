@@ -23,7 +23,16 @@ async function lade(element: string): Promise<ElementAngabe[]> {
  * Weitere Merkmale eines Elements (GET /api/elementmerkmale/:element), zugeklappt und nach Gruppen geordnet. Gezeigt wird,
  * wozu sich das Element festlegt; `ohneFacetten` lässt weg, was die Seite schon an anderer Stelle nennt. Nur Anzeige.
  */
-export function ElementMerkmale({ element, ohneFacetten, id }: { element: string; ohneFacetten?: ReadonlySet<string>; id?: string }) {
+/** Was die Angaben dieser Art bewirken (elementgewichte.ts: Methoden, Großformen, Ansätze, Ketten; adaptScenario.ts: Hilfen). */
+export function wirkungDerMerkmale(element: string): string {
+  const art = element.split(':')[0];
+  if (art === 'methode' || art === 'ansatz' || art === 'kette')
+    return 'In der Planung zählen sie gewichtet mit: Passen sie zu den Merkmalen der Stunde, rückt der Eintrag nach vorn; widersprechen sie, rückt er zurück.';
+  if (art === 'hilfe') return 'In der Planung ordnen sie Hilfen mit gleichem Matrixwert nach den Merkmalen der Stunde.';
+  return 'Auf Suche und Planung wirken sie nicht.';
+}
+
+export function ElementMerkmale({ element, ohneFacetten, id, titel }: { element: string; ohneFacetten?: ReadonlySet<string>; id?: string; titel?: string }) {
   const [geladen, setGeladen] = useState<{ element: string; merkmale: ElementAngabe[] } | null>(null);
   useEffect(() => {
     let aktiv = true;
@@ -41,9 +50,9 @@ export function ElementMerkmale({ element, ohneFacetten, id }: { element: string
   for (const m of sichtbar) gruppen.set(m.gruppe, [...(gruppen.get(m.gruppe) ?? []), m]);
   return (
     <section id={id} style={{ marginTop: 28 }}>
-      <Klappe kopf={<h2>Weitere Merkmale</h2>} kurz={`${sichtbar.length} Angaben zu Ablauf, Zusammenarbeit und Rahmen, von Sprachmodellen bestimmt`}>
+      <Klappe kopf={titel ? <h3>{titel}</h3> : <h2>Weitere Merkmale</h2>} kurz={`${sichtbar.length} Angaben zu Ablauf, Zusammenarbeit und Rahmen, von Sprachmodellen bestimmt`}>
         <p className="muted">
-          Zwei Sprachmodelle haben diese Angaben bestimmt, sie sind noch nicht von Menschen geprüft. Auf Suche und Planung wirken sie nicht. Was bei diesem Eintrag nicht
+          Zwei Sprachmodelle haben diese Angaben bestimmt, sie sind noch nicht von Menschen geprüft. {wirkungDerMerkmale(element)} Was bei diesem Eintrag nicht
           vorkommt oder offen ist, fehlt hier.
         </p>
         <div className="profil-felder">

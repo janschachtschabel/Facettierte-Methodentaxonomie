@@ -58,3 +58,13 @@ describe('ElementMerkmale', () => {
     expect(container.innerHTML).toBe('');
   });
 });
+
+describe('Wirkung der Elementmerkmale', () => {
+  it('sagt je Art, ob die Angaben in die Planung eingehen', async () => {
+    const { wirkungDerMerkmale } = await import('../src/components/ElementMerkmale.js');
+    expect(wirkungDerMerkmale('methode:tps')).toMatch(/gewichtet/);
+    expect(wirkungDerMerkmale('kette:x')).toMatch(/gewichtet/);
+    expect(wirkungDerMerkmale('hilfe:x')).toMatch(/ordnen sie Hilfen/);
+    expect(wirkungDerMerkmale('teilgruppe:x')).toBe('Auf Suche und Planung wirken sie nicht.');
+  });
+});

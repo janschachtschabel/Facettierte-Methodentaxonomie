@@ -55,6 +55,11 @@ const AUSPRAEGUNG_JE_ID = new Map(
   MERKMAL_GRUPPEN.flatMap((g) => g.merkmale.flatMap((m) => m.auspraegungen.map((a) => [a.id, { ...a, merkmal: m }] as const)))
 );
 
+/** Die Werte einer Teilgruppe (Merkmal → Ausprägung) als Auswahl der Matrix; Werte, die die Matrix nicht führt, fallen weg. */
+export function auswahlAus(werte: Readonly<Record<string, string>> | undefined): Record<string, string> {
+  return Object.fromEntries(Object.entries(werte || {}).filter(([k, v]) => MERKMAL_JE_ID.has(k) && AUSPRAEGUNG_JE_ID.has(v)));
+}
+
 /** Lernvoraussetzung hinter einer Ausprägung: „Sprachkompetenz“ und „Sprachkompetenz: gering“; Unbekanntes als Kennung. */
 export function auspraegungText(id: string): { merkmal: string; ganz: string } {
   const a = AUSPRAEGUNG_JE_ID.get(id);
