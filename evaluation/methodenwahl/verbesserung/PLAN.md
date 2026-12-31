@@ -99,6 +99,38 @@ Paarweise Kreuzungen aller 85 Köpfe sind zu viele für die Daten. Ohne Glättun
 - WLO und D2 tragen keine Urteile je Phase. Dort wird nur geprüft, dass nichts schlechter wird. Der Auftrag nannte „an WLO oder D2 gesichert besser“, das ist mit diesen Daten nicht messbar und wird so berichtet.
 - Die App-Wirkung (Einflusstabellen) wird erst danach am dann gültigen Stand gerechnet.
 
+## WLO je Phase (Ergänzung 31.12.2026, 11:20, vor dem Lauf)
+
+Auftrag Jan (über den Projektassistenten, 10:56 und 10:57): die WLO-Beiträge je Phase nachbewerten, damit B und C auch an echten Stunden geprüft werden, für alle 3.124 Beiträge mit Nachbewertung.
+
+**Vorprüfung:**
+- Die gekürzten Texte (4.000 Zeichen) zeigen bei 196 der 1.675 Messfälle mehrere Phasen.
+- Die Volltexte aus `fmt-wlo-praxis/.superpowers/wlo-praxis/texte*.jsonl` zeigen es bei 595, mit zwei Phasen bei 866. Gezählt sind Phasenwörter, Zeitangaben und Verlaufspläne.
+- Probe an 30 zufälligen Messfällen (Seed 42): Sonnet und Opus finden bei 18 von 30 einen Ablauf, im Mittel 6 Phasen, und sind sich bei allen 30 einig. Bei 97 % der Phasen nennt der Text eine Methode oder Tätigkeit.
+- Hochgerechnet sind das rund 1.000 Messfälle mit Ablauf.
+- Kosten der Probe: rund 8.000 Eingabetokens je Text.
+
+**Ablauf:**
+1. **Gliedern:** `scripts/methodenwahl/verbesserung/wlo_phasen.py gliedern`, mit Sonnet 5.5, Aufwand low, Volltext bis 40.000 Zeichen.
+   - Ausgabe je Phase: Lernfunktion (neun Werte wie bei den Abläufen) und ein kurzer Text nahe am Wortlaut.
+   - Höchstens zwölf Phasen; bei mehreren Stunden die erste ausführlich beschriebene.
+2. **Eingänge:** `wlo_phasen.py bauen` übernimmt nur Beiträge mit Ablauf und mindestens zwei Phasen.
+   - Merkmale und verwendete Methoden je Beitrag kommen aus `faelle-wlo.jsonl`. Verwendete Methoden je Phase sind nicht bekannt, sie gelten für jede Phase.
+3. **Kandidaten** mit `kandidaten.mts` wie bei den Abläufen: Sie kommen aus der ausgelieferten Tabelle (Stand d3122b03) mit dem Phasenwert der gegliederten Funktion, dazu eine Kontrolle je Phase.
+4. **Urteil** je Phase mit `urteile.py` und derselben Anweisung wie bei den Abläufen (lf, sf, af, ma, „passt“ 0/1/2 je Kandidat).
+   - Sonnet 5.5, bis 9 Aufrufe zugleich, Halt bei 99 % des Wochenkontingents, CPU-Last 50.
+5. **Probe zuerst:** Schritte 1 bis 4 an denselben 30 Messfällen. Opus 5.5 urteilt blind über dieselben Eingaben.
+   - Berichtet werden Übereinstimmung und gewichtetes Kappa je Feld, wie `gegenlesung.py`.
+   - Der volle Lauf folgt, wenn die Übereinstimmung bei „passt“ nicht deutlich unter der Gegenlesung der Abläufe liegt.
+
+Die Testfälle (`scripts/wlo-praxis/daten/auswertung-auswahl.csv`, Teil test) werden nicht gelesen. Die Volltexte werden nur für die 3.124 Beiträge der Nachbewertung geöffnet. Alle Texte, Gliederungen und Urteile liegen im privaten Datenordner. Ins Repo kommen nur Zählungen.
+
+**Verwendung in B und C:**
+- Die WLO-Phasen kommen als zweiter Messsatz hinzu: Phasen mit Urteil 2 und mehr als drei Kandidaten, Bereich über Anbieter.
+- Gelernt wird nicht an WLO.
+- Damit gilt die ursprüngliche Regel: Einbau, wenn an WLO-Phasen oder an den zurückgehaltenen Phasen gesichert besser und nirgends gesichert schlechter.
+- D2-Beiträge mit Ablauf werden getrennt ausgewiesen.
+
 ## D. Binnendifferenzierung aus der Eingabe (nur Zählungen)
 
 **Texte:**
