@@ -20,11 +20,19 @@ describe('Kontakt und Datensparsamkeit', () => {
     await app.close();
   });
 
-  it('gibt die Impressums-Adresse nur zerlegt auf Anfrage heraus', async () => {
+  it('gibt die Angaben des Impressums nur zerlegt auf Anfrage heraus', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/v1/kontakt/adresse' });
-    expect(res.json()).toEqual({ teile: ['info', 'schachtschabel.net'] });
+    const body = res.json();
+    expect(body.teile).toEqual(['Jan', 'Schachtschabel.net']);
+    expect(body.telefon.join(' ')).toBe('0171 / 70 71 803');
+    expect(body.anschrift).toEqual([['Steubenstraße', '34'], ['99423', 'Weimar'], ['Deutschland']]);
     expect(res.headers['x-robots-tag']).toContain('noindex');
     expect(res.headers['cache-control']).toBe('no-store');
+  });
+
+  it('Umgebungsvariablen ersetzen die Angaben des Impressums', () => {
+    const c = loadConfig({ FMT_IMPRESSUM_EMAIL: 'a@b.de', FMT_IMPRESSUM_TELEFON: '030 123', FMT_IMPRESSUM_ANSCHRIFT: 'Weg 1|10115 Berlin' });
+    expect(c.impressum).toEqual({ email: ['a', 'b.de'], telefon: ['030', '123'], anschrift: [['Weg', '1'], ['10115', 'Berlin']] });
   });
 
   it('der Server verschickt keine E-Mails', async () => {
@@ -84,7 +92,7 @@ describe('Kontakt und Datensparsamkeit', () => {
     expect((await app.inject({ method: 'GET', url: '/api/v1/oer/vorschau?u=' + encodeURIComponent(other(3)) })).statusCode).toBe(404);
   });
 
-  it('die Adresse steht nicht im Quelltext der Web-App', () => {
+  it('Anschrift, E-Mail und Telefon stehen nicht im Quelltext der Web-App', () => {
     const files: string[] = [];
     const walk = (d: string) => {
       for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -95,6 +103,9 @@ describe('Kontakt und Datensparsamkeit', () => {
     };
     walk(path.join(ROOT, 'apps', 'web', 'src'));
     files.push(path.join(ROOT, 'apps', 'web', 'index.html'));
-    for (const f of files) expect(fs.readFileSync(f, 'utf8')).not.toContain('schachtschabel.net');
+    for (const f of files) {
+      const text = fs.readFileSync(f, 'utf8').toLowerCase();
+      for (const teil of ['schachtschabel.net', 'steuben', '99423', '0171', '70 71']) expect(text, `${f}: ${teil}`).not.toContain(teil);
+    }
   });
 });

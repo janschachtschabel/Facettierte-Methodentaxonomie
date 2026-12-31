@@ -116,7 +116,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   setWloAreaLookup((fachbereich) => oehDisciplinesForFachbereich(store.bundle.faecher, fachbereich).map((f) => f.uri));
   registerOerRoutes(app, config, (kennung) => wloInhaltstypenFuerMethode(store.data, kennung));
   registerPhasenmaterialRoute(app, config, store);
-  registerContactRoutes(app);
+  registerContactRoutes(app, config.impressum);
   registerMcpHttpRoutes(app, store, config);
   registriereAliasse(app);
 

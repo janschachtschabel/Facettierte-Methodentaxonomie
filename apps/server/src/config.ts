@@ -17,10 +17,41 @@ export interface ServerConfig {
   llmCacheTtlMs: number;
   /** Per-IP limit per minute for the compute endpoints without LLM (match, plan, adapt …). */
   apiRateLimitPerMin: number;
+  /** Angaben des Impressums, zerlegt; ohne Angabe die Vorgaben (IMPRESSUM_VORGABE). */
+  impressum?: Impressum;
 }
 
-/** Address of the legal notice. Only the server knows it; the web app asks for it when a page needs it. */
-export const DEFAULT_CONTACT_TO = ['info', 'schachtschabel.net'].join('@');
+/** Anschrift (Zeilen aus Teilen), E-Mail (Name, Domain) und Telefon (Teile), so wie die Web-App sie zusammensetzt. */
+export interface Impressum {
+  email: [string, string];
+  telefon: string[];
+  anschrift: string[][];
+}
+
+/**
+ * Angaben des Impressums. Nur der Server kennt sie; die Web-App fragt sie ab, wenn eine Seite sie braucht, und setzt sie
+ * erst im Browser zusammen. Auch hier stehen sie zerlegt, damit Adresssammler sie im öffentlichen Quelltext nicht finden.
+ * FMT_IMPRESSUM_EMAIL, FMT_IMPRESSUM_TELEFON und FMT_IMPRESSUM_ANSCHRIFT (Zeilen mit | getrennt) ersetzen sie.
+ */
+export const IMPRESSUM_VORGABE: Impressum = {
+  email: ['Jan', ['Schachtschabel', 'net'].join('.')],
+  telefon: [['01', '71'].join(''), '/', ['70', '71', ['8', '03'].join('')].join(' ')].join(' ').split(' '),
+  anschrift: [[['Steuben', 'straße'].join(''), ['3', '4'].join('')], [['994', '23'].join(''), 'Weimar'], ['Deutschland']]
+};
+
+const zerlege = (text: string) => text.trim().split(/\s+/).filter(Boolean);
+
+function impressumAus(env: NodeJS.ProcessEnv): Impressum {
+  const email = (env.FMT_IMPRESSUM_EMAIL || '').trim();
+  const at = email.indexOf('@');
+  return {
+    email: at > 0 ? [email.slice(0, at), email.slice(at + 1)] : IMPRESSUM_VORGABE.email,
+    telefon: env.FMT_IMPRESSUM_TELEFON?.trim() ? zerlege(env.FMT_IMPRESSUM_TELEFON) : IMPRESSUM_VORGABE.telefon,
+    anschrift: env.FMT_IMPRESSUM_ANSCHRIFT?.trim()
+      ? env.FMT_IMPRESSUM_ANSCHRIFT.split('|').map(zerlege).filter((z) => z.length)
+      : IMPRESSUM_VORGABE.anschrift
+  };
+}
 
 const HOSTNAME_RE =
   /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
@@ -103,6 +134,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     llmTimeoutMs: Number(env.LLM_TIMEOUT_MS) || 90000,
     llmCacheMax: Number(env.LLM_CACHE_MAX) || 500,
     llmCacheTtlMs: Number(env.LLM_CACHE_TTL_MS) || 3600000,
-    apiRateLimitPerMin: positiveInt(env.API_RATE_LIMIT_PER_MIN, 300)
+    apiRateLimitPerMin: positiveInt(env.API_RATE_LIMIT_PER_MIN, 300),
+    impressum: impressumAus(env)
   };
 }

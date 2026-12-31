@@ -21,20 +21,23 @@ const json = (body: unknown, status = 200) =>
 const withRouter = (el: React.ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe('Impressum & Kontakt', () => {
-  it('zeigt Name, Anschrift und die vom Server geladene E-Mail als Text ohne mailto-Link', async () => {
-    const fetchMock = vi.fn(() => json({ teile: ['info', 'example.org'] }));
+  it('zeigt Name, Anschrift, E-Mail und Telefon vom Server als Text ohne mailto- und tel-Link', async () => {
+    const fetchMock = vi.fn(() => json({ teile: ['info', 'example.org'], telefon: ['030', '/', '12 34'], anschrift: [['Musterweg', '1'], ['10115', 'Berlin'], ['Deutschland']] }));
     vi.stubGlobal('fetch', fetchMock);
     const { container } = withRouter(<ImpressumPage />);
-    expect(screen.getByText(/Steubenstr\. 34/)).toBeTruthy();
+    expect(container.textContent).toContain('Jan Schachtschabel');
     await waitFor(() => expect(container.textContent).toContain('info@example.org'));
+    expect(container.textContent).toContain('Musterweg 1');
+    expect(container.textContent).toContain('10115 Berlin');
+    expect(container.textContent).toContain('Telefon: 030 / 12 34');
     expect(fetchMock).toHaveBeenCalledWith('/api/contact/address');
-    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(container.querySelector('a[href^="mailto:"], a[href^="tel:"]')).toBeNull();
   });
 
-  it('zeigt bei nicht erreichbarem Server eine ausgeschriebene Adresse und sperrt das Formular', async () => {
+  it('meldet bei nicht erreichbarem Server, dass die Angaben fehlen, und sperrt das Formular', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
     const { container } = withRouter(<ImpressumPage />);
-    await waitFor(() => expect(container.textContent).toContain('info (at) schachtschabel (Punkt) net'));
+    await waitFor(() => expect(container.textContent).toContain('konnte gerade nicht geladen werden'));
     expect((screen.getByRole('button', { name: 'Im E-Mail-Programm öffnen' }) as HTMLButtonElement).disabled).toBe(true);
   });
 

@@ -1,7 +1,7 @@
 import { APP_NAME } from '../appName.js';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { EmailAddress, useContactAddress, usePageTitle } from '../components/LegalShared.js';
+import { Anschrift, EmailAddress, Telefon, useContactAddress, usePageTitle } from '../components/LegalShared.js';
 
 /** Mail programs cut long mailto links; the message stays well below that. */
 const LIMITS = { name: 120, betreff: 150, nachricht: 800 };
@@ -49,7 +49,7 @@ function ContactForm({ address }: { address: string | null | undefined }) {
       </label>
       {address === null && (
         <div className="msg msg-err" role="status">
-          Die Adresse konnte gerade nicht geladen werden. Bitte schreibe an die oben ausgeschriebene Adresse.
+          Die Adresse konnte gerade nicht geladen werden. Bitte lade die Seite neu.
         </div>
       )}
       {opened && (
@@ -68,7 +68,7 @@ function ContactForm({ address }: { address: string | null | undefined }) {
 }
 
 export function ImpressumPage() {
-  const { address } = useContactAddress();
+  const { address, kontakt } = useContactAddress();
   usePageTitle('Impressum & Kontakt');
 
   return (
@@ -79,18 +79,17 @@ export function ImpressumPage() {
       <address>
         Jan Schachtschabel
         <br />
-        Steubenstr. 34
-        <br />
-        99423 Weimar
-        <br />
-        Deutschland
+        <Anschrift kontakt={kontakt} />
       </address>
 
       <h2 style={{ marginTop: 24 }}>Kontakt</h2>
       <p>
         E-Mail: <EmailAddress address={address} />
         <br />
-        oder über das Kontaktformular unten.
+        Telefon: <Telefon kontakt={kontakt} />
+      </p>
+      <p className="muted" style={{ fontSize: 14 }}>
+        Du kannst auch das Kontaktformular unten nutzen; es öffnet dein E-Mail-Programm.
       </p>
 
       <h2 style={{ marginTop: 24 }}>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>

@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
-import { EmailAddress, useContactAddress, usePageTitle } from '../components/LegalShared.js';
+import { Anschrift, EmailAddress, useContactAddress, usePageTitle } from '../components/LegalShared.js';
 
 const STAND = '26. November 2026';
 
 export function DatenschutzPage() {
-  const { address } = useContactAddress();
+  const { address, kontakt } = useContactAddress();
   const { meta } = useCatalog();
   usePageTitle('Datenschutzerklärung');
   const serverKi = meta?.llmConfigured;
@@ -17,7 +17,7 @@ export function DatenschutzPage() {
 
       <h2>1. Verantwortlicher</h2>
       <p>
-        Jan Schachtschabel, Steubenstr. 34, 99423 Weimar, Deutschland
+        Jan Schachtschabel, <Anschrift kontakt={kontakt} einzeilig />
         <br />
         E-Mail: <EmailAddress address={address} />
       </p>
