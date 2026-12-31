@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createMatcher, createValidator, elementwahlAus, type FmtData, type MatchRequest } from '../../../packages/fmt-core/src/index.js';
 import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
-import { schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
+import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { methodenwert, stundeFuerWerte } from '../../../packages/fmt-core/src/methodenwerte.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -35,6 +35,16 @@ const urteil = new Map<string, Record<string, number>>(
   zeilen(path.join(daten, 'urteile-wlo.jsonl')).map((d) => [d.fall, Object.fromEntries(Object.entries(d.phasen[0].u).map(([k, v]) => [k, Number(v)]))])
 );
 const out: string[] = [];
+const FOLGE = process.env.FMT_MESS_FOLGE ? (() => { const x = process.env.FMT_MESS_FOLGE!; const i = x.lastIndexOf(':'); return { pmi: JSON.parse(fs.readFileSync(x.slice(0, i), 'utf8')), l: Number(x.slice(i + 1)) }; })() : null;
+const formen = (b: any) => (FOLGE!.pmi.formen as string[]).filter((f) => passtSozialform(b, f));
+const folgeTerm = (p: any, b: any) => {
+  if (!p) return 0;
+  const fp = formen(p), fb = formen(b);
+  if (!fp.length || !fb.length) return 0;
+  let s = 0;
+  for (const x of fp) for (const y of fb) s += FOLGE!.pmi.pmi[x][y];
+  return (FOLGE!.l * s) / (fp.length * fb.length);
+};
 const zahl = { ohne_lesung: 0, gesetzt: 0, felder: 0 };
 for (let f = 0; f < 5; f++) {
   const t = json(path.join(ordner, `werte-${f}.json`));
@@ -66,7 +76,9 @@ for (let f = 0; f < 5; f++) {
     const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
     for (const art of beste === 'phase' ? ['ohne', 'mit'] : ['heute', beste]) {
       for (const gelesen of [false, true]) {
-        if (beste === 'phase') schrittwahl.phasenteil = art === 'mit';
+        // FMT_MESS_FOLGE=<pmi.json>:<λ>: „mit“ ist der Term „vorheriger Schritt“ (lokaler Messpunkt), nicht der Phasenteil.
+        if (beste === 'phase' && process.env.FMT_MESS_FOLGE) (globalThis as any).__fmtFolge = art === 'mit' ? folgeTerm : undefined;
+        else if (beste === 'phase') schrittwahl.phasenteil = art === 'mit';
         else schrittwahl.art = art as any;
         schrittwahl.gelesen = gelesen;
         const r: any = m.zuordnen(a);

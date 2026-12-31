@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createMatcher, createValidator, elementwahlAus, type FmtData, type MatchRequest } from '../../../packages/fmt-core/src/index.js';
 import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
-import { schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
+import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -26,8 +26,29 @@ const SAETZE = (opt.satz ?? 'wlo,zurueck').split(',');
 // --phase: Phasenteil aus (ohne) gegen an (mit), Schrittwahl wie ausgeliefert; sonst die Arten der Schrittwahl.
 // --tafeln=name=datei,…: Phasenteil aus (ohne) gegen je eine Tabelle des Phasenteils (an).
 const TAFELN: Record<string, any> = opt.tafeln ? Object.fromEntries(String(opt.tafeln).split(',').map((x) => { const i = x.indexOf(':'); return [x.slice(0, i), JSON.parse(fs.readFileSync(x.slice(i + 1), 'utf8'))]; })) : {};
-const VARIANTEN: readonly string[] = opt.tafeln ? ['ohne', ...Object.keys(TAFELN)] : 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
+// --folge=<pmi.json>:<λ,…>: Term „vorheriger Schritt“ (Abfolge der Sozialformen) über einen lokalen Messpunkt in zuordnung.ts
+// (globalThis.__fmtFolge, nicht Teil der App); Varianten ohne und F<λ>.
+const FOLGE = opt.folge ? (() => { const i = String(opt.folge).lastIndexOf(':'); return { pmi: JSON.parse(fs.readFileSync(String(opt.folge).slice(0, i), 'utf8')), l: String(opt.folge).slice(i + 1).split(',') }; })() : null;
+// --regeln=S1.5,S2,S99,X,S1.5X: Lockerung über lokale Messpunkte in zuordnung.ts (Schrittzeit-Faktor S…, X = „spezialisiert ohne Anlass“ aus).
+const REGELN = opt.regeln ? String(opt.regeln).split(',') : null;
+const VARIANTEN: readonly string[] = REGELN ? ['ohne', ...REGELN] : FOLGE ? ['ohne', ...FOLGE.l.map((l) => 'F' + l)] : opt.tafeln ? ['ohne', ...Object.keys(TAFELN)] : 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
+const formen = (b: any) => (FOLGE?.pmi.formen as string[]).filter((f) => passtSozialform(b, f));
+const folgeTerm = (lam: number) => (p: any, b: any) => {
+  if (!p) return 0;
+  const fp = formen(p), fb = formen(b);
+  if (!fp.length || !fb.length) return 0;
+  let s = 0;
+  for (const x of fp) for (const y of fb) s += FOLGE!.pmi.pmi[x][y];
+  return (lam * s) / (fp.length * fb.length);
+};
 const setze = (v: string) => {
+  if (REGELN) {
+    const m = /^S([\d.]+)/.exec(v);
+    (globalThis as any).__fmtSchrittFaktor = v !== 'ohne' && m ? Number(m[1]) : undefined;
+    (globalThis as any).__fmtOhneSpezial = v !== 'ohne' && v.includes('X');
+    return;
+  }
+  if (FOLGE) { (globalThis as any).__fmtFolge = v === 'ohne' ? undefined : folgeTerm(Number(v.slice(1))); return; }
   if (v === 'ohne' || v === 'mit' || v in TAFELN) schrittwahl.phasenteil = v !== 'ohne';
   else schrittwahl.art = v as any;
 };

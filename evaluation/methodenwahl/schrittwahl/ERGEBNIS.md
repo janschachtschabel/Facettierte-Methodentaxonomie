@@ -233,3 +233,142 @@ Für B und C erfüllt nur ein sehr kleines λ die Bedingung „passt gut nicht u
 - B und C ändern bei ihrem λ fast nichts.
 - Der Phasenteil bleibt aus. Die Entscheidung liegt bei Jan.
 - Eine Lernung mit dem Ziel „verwendet“ (D) prüft als Nächstes, ob sich die Abweichung von den echten Abläufen beheben lässt.
+
+## Ideen testen, Punkte 1 und 2: Verlustanalyse und Reichweite (31.12., Stand main fca116d5)
+
+Plan: `PLAN.md`, Abschnitt „Ideen testen“. Zahlen: `fehlersuche/verlust.json`.
+
+**Gemessen:**
+- Schrittwahl wie ausgeliefert, mit lokalem Messpunkt, nicht committet.
+- Je verwendete Methode zählt der beste Stand über alle Schritte des Plans.
+
+| Stand der verwendeten Methode | WLO (2.364) | davon D2 (467) | Training (4.882) |
+|---|---:|---:|---:|
+| gewählt (Maß 1 bzw. 4) | 8,7 % | 7,5 % | 9,6 % |
+| vor der gewählten verworfen | 7,4 % | 7,1 % | 5,7 % |
+| nach der gewählten, frei, Platz 2 bis 5 | 7,0 % | 7,1 % | 12,3 % |
+| nach der gewählten, frei, Platz 6 bis 15 | 3,6 % | 4,3 % | 7,2 % |
+| nach der gewählten, frei, ab Platz 16 | 0,8 % | 0,4 % | 1,0 % |
+| **zurückgestellt durch eine Regel** | **67,5 %** | **69,2 %** | **33,6 %** |
+| in keinem Schritt Kandidat, Lernfunktion passt zu einem Schritt | 4,1 % | 3,9 % | 24,8 % |
+| in keinem Schritt Kandidat, Lernfunktion passt nicht | 0,8 % | 0,6 % | 5,7 % |
+
+**Gründe der Zurückstellung.** Mehrfachnennung je zurückgestellter Methode; an WLO steht dahinter der Anteil, der allein an diesem Grund hängt.
+
+| Grund | WLO | allein, WLO | Training |
+|---|---:|---:|---:|
+| Mindestdauer länger als die Zeit des Schritts (Schrittzeit) | 78,3 % | 23,9 % | 55,2 % (allein 39,2 %) |
+| spezialisiert ohne Anlass | 30,1 % | 9,0 % | 42,0 % (allein 29,4 %) |
+| vom Kontext zurückgestellt | 31,3 % | | 15,2 % |
+| passt nicht in die verbleibende Stundenzeit | 26,8 % | | 5,5 % |
+| Technik, fremdes Fach, Raum, Handlung, Warnung | je 4 bis 8 % | | je unter 10 % |
+
+- **Mindestdauer:** Der Median der wegen Schrittzeit zurückgestellten Methoden liegt an WLO bei 20 Minuten, an den Trainingsabläufen bei 10 Minuten.
+
+**Folgerungen:**
+- **Die Ordnung der Kandidaten ist nicht der Engpass.**
+  - Nach der gewählten Methode stehen frei nur 11 % (WLO) bzw. 21 % (Training) der verwendeten Methoden.
+  - Zwei Drittel der an WLO verwendeten Methoden stellt eine harte Regel zurück. Allen voran steht die Schrittzeit, dann „spezialisiert ohne Anlass“.
+- Das erklärt, warum Gewichtungen (Phasenteil A bis D, Abfolge) nur um wenige Punkte ausschlagen.
+- Je Schritt steht an WLO nur in 13,7 % der Schritte überhaupt eine verwendete Methode unter den ersten 15 der Versuchsfolge, im Training in 24,3 %.
+
+**Punkt 2, Reichweite der Methodenwerte:**
+- `stundeFuerWerte` ist in 100 % der Anfragen nicht null.
+  - WLO mit vollen Merkmalen: aus dem Messpunkt
+  - D2 mit den Eingängen der App: im Mittel 6,3 gesetzte Stundenmerkmale, mindestens 3
+- Eine Trennung des Maßes 1 nach erreicht und nicht erreicht entfällt, weil es keine nicht erreichten Anfragen gibt.
+- Die Methodenwerte wirken also überall. Ihr Spielraum ist durch die Regeln begrenzt, nicht durch fehlende Eingänge.
+
+## Fehlersuche am Phasenteil, D: neu gelernt mit dem Ziel „verwendet“ (31.12., Stand main fca116d5)
+
+Plan: `PLAN.md`, „D: Wahl des Gewichts“, mit der dort vermerkten Abweichung bei der Wahl von c.
+
+**Gelernt** an den Kandidaten, die die App je Schritt ordnet: 10.856 Schritte aus den Trainingsabläufen 1.001 bis 9.000.
+- Stundenwert und Phasenwert bleiben fest (β = γ = 1).
+- Die Tabelle hat das Format von `data/phasenteil.json`: `fehlersuche/phasenteil-d-0.01.json`. Die App rechnet sie mit `FMT_PHASENTEIL=an` ohne Codeänderung.
+
+**Messung, gepaart gegen ohne:**
+
+| Maß | ohne | D (c 0,01) | D (c 0,1) |
+|---|---:|---:|---:|
+| WLO Maß 1 | 8,7 % | 8,2 % (−0,5; −1,1 bis 0,2) | 8,3 % (−0,4; −1,0 bis 0,4) |
+| WLO Maß 2 (passt gut) | 28,2 % | 31,9 % (+1,9; 0,0 bis 3,5) | 32,2 % (**+1,6**; 0,4 bis 2,5) |
+| D2 Maß 1 | 7,5 % | 6,9 % (−0,6; −1,8 bis 0,6) | 6,4 % (−1,1; −2,0 bis 0,0) |
+| Lesereingänge D2, gelesen aus | 4,8 % | 4,3 % (−0,5; −1,4 bis 0,3) | 3,5 % (**−1,3**; −2,7 bis −0,4) |
+| Lesereingänge D2, gelesen an | 5,0 % | 4,3 % (−0,7; −1,2 bis 0,0) | 3,9 % (**−1,2**; −2,3 bis −0,2) |
+| Maß 4, zurückgehaltene Abläufe | 12,0 % | 14,4 % (**+2,3**; 2,1 bis 2,5) | 14,0 % (**+2,0**) |
+| Maß 2, zurückgehaltene Abläufe | 57,9 % | 59,8 % (**+1,9**; 1,3 bis 2,4) | 59,7 % (**+1,8**) |
+| Stummer Impuls, WLO | 14,9 % | 7,3 % | 8,0 % |
+| Verschiedene Methoden, WLO | 124 | 124 | 131 |
+| Pläne gleich ohne, WLO | 100 % | 46,1 % | 53,1 % |
+
+**Befund:**
+- **D mit c = 0,01 erfüllt die Regel formal.**
+  - Gesichert besser: Maß 2 und Maß 4 an den zurückgehaltenen Abläufen.
+  - Nirgends gesichert schlechter.
+  - Die Lesereingänge D2 (gelesen an) liegen mit −0,7 (−1,2 bis 0,0) genau an der Grenze. Es ändern sich nur 5 Fälle, davon 4 zum Schlechteren.
+- **D mit c = 0,1** ist an den Lesereingängen gesichert schlechter.
+- **Einschränkungen:**
+  - c = 0,01 ist nicht nach der Regel für A bis C gewählt (siehe PLAN.md).
+  - An den echten Beiträgen (WLO, D2, Lesereingänge) liegt Maß 1 im Punktwert überall leicht unter ohne. Gesichert besser wird es nur an den synthetischen Abläufen, an denen gelernt wurde (andere Fälle, gleicher Erzeuger).
+  - Das passt zur Vermutung, dass „verwendet“ in den synthetischen Abläufen auch Gewohnheiten des Erzeugers trägt.
+- **Was D sicher bringt:**
+  - Der stumme Impuls halbiert sich (WLO 14,9 → 7,3 %).
+  - „Passt gut“ an WLO steigt um etwa 2 Punkte.
+- **Entscheidung:** offen, Jan entscheidet.
+
+## Ideen testen, Punkt 3: Abfolge zwischen Schritten (31.12., Stand main fca116d5)
+
+**Gezählt** wurde an 8.000 Trainingsabläufen, welche Sozialform auf welche folgt (`fehlersuche/folge-sozialform.json`).
+- Am häufigsten bleibt die Form gleich.
+  - PMI auf der Diagonale: Stationen 4,6, arbeitsteilige Gruppen 3,8, gleiche Gruppen 1,5
+  - Nach Einzelarbeit folgt eher Partnerarbeit (0,36) als Gruppenarbeit (−1,0).
+- **Getestet** als Zusatz zum Wert: λ · PMI(Sozialform der vorigen Methode → Sozialform der Kandidatin), über einen lokalen Messpunkt.
+- **Wahl von λ** an den Trainingsabläufen 1 bis 1.000 (`fehlersuche/folge-wahl-training.json`):
+  - λ = 1, mit Maß 4 +0,02 und passt gut +0,04
+  - λ = 8: Maß 4 −0,3, gesichert schlechter
+
+| Maß | ohne | Abfolge (λ 1) |
+|---|---:|---:|
+| WLO Maß 1 | 8,7 % | 8,6 % (0,0; −0,2 bis 0,2) |
+| D2 Maß 1 | 7,5 % | 7,5 % (0,0) |
+| Lesereingänge D2 | 5,0 % | 5,0 % (kein Fall geändert) |
+| Maß 4, zurückgehaltene Abläufe | 12,0 % | 12,0 % (0,0; −0,1 bis 0,0) |
+| Maß 2, zurückgehaltene Abläufe | 57,9 % | 57,9 % (0,0) |
+| Pläne gleich ohne, WLO | 100 % | 91,0 % |
+
+**Befund:**
+- Die Abfolge der Sozialformen trägt nichts bei. Kein Maß bewegt sich.
+- In den Abläufen bedeutet „gleiche Form folgt“ oft eine Tätigkeit über zwei Phasen. In der App ist das eine einzige Methode.
+- Nicht übernehmen.
+
+## Ideen testen, Punkt 4: Alternativen je Schritt, vorher gegen nachher (31.12.)
+
+**Verglichen** werden zwei Stände:
+- vorher: main 6d8c2e43, Alternativen aus der Regelreihenfolge
+- nachher: main 48097a7a, PR 198, Alternativen in der Ordnung der Wahl
+
+**Gemessen:**
+- Je Schritt die gewählte Methode und die 3 Alternativen, wie die App sie ausgibt.
+- Urteile wie bei Maß 2: das beste Urteil der Methode im Fall.
+- Nicht beurteilte zählen getrennt, kein Sprachmodell wurde nachgefragt.
+- Anteil der Schritte je Fall, gepaart, 2.000 Ziehungen.
+
+Zahlen: `fehlersuche/alternativen.json`.
+
+| Maß je Schritt | WLO vorher | WLO nachher | zurückgehaltene vorher | zurückgehaltene nachher |
+|---|---:|---:|---:|---:|
+| mindestens eine „passt gut“ unter Wahl + 3 Alternativen | 9,6 % | 11,5 % (**+1,9**; 0,9 bis 3,0) | 40,9 % | 45,6 % (**+4,7**; 4,3 bis 5,2) |
+| dasselbe, nur Schritte mit mindestens einer beurteilten der vier | 32,2 % (1.966) | 35,4 % (2.167) | 63,7 % (20.224) | 68,4 % (20.832) |
+| keine der vier beurteilt | 71,5 % | 68,4 % (−3,1) | 35,5 % | 32,9 % (−2,5) |
+| beurteilte unter den vier, im Mittel | 0,34 | 0,44 | 0,93 | 1,15 |
+| im Beitrag verwendete Einzelmethode unter den vier | 5,0 % | 6,2 % (**+1,2**; 0,7 bis 1,7) | – | – |
+| Wahl selbst passt gut (unverändert) | 5,9 % | 5,9 % | 26,6 % | 26,6 % |
+
+**Befund:**
+- Die neuen Alternativen sind gesichert besser.
+  - Öfter ist eine gut passende Methode dabei.
+  - An WLO ist auch öfter die tatsächlich verwendete dabei.
+- Ein Teil des Zuwachses kommt daher, dass die neuen Alternativen öfter beurteilt sind. Sie stammen aus derselben Ordnung wie die Kandidaten der Nachbewertung.
+- Auch unter den Schritten mit Urteil steigt der Anteil, um 3,2 bzw. 4,7 Punkte.
+- Die Wahl selbst ändert PR 198 nicht.
