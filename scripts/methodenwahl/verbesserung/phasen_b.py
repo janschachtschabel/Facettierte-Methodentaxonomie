@@ -22,14 +22,21 @@ zeilen = lambda p: [json.loads(z) for z in open(p, encoding='utf8') if z.strip()
 KERN = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung']
 ART_TEILE = {'hauptsatz (stunde, reihe-stunde)': {'stunde', 'reihe-stunde'}, 'reihe': {'reihe'}, 'aktivitaet': {'aktivitaet'}, 'methode': {'methode'}}
 SAETZE = {'train': ('faelle.jsonl', 'urteile.jsonl', 'kandidaten.jsonl'), 'zurueck': ('faelle-zurueck.jsonl', 'urteile-zurueck.jsonl', 'kandidaten-zurueck.jsonl')}
+TEXTE = {'faelle.jsonl': 'texte.jsonl', 'faelle-zurueck.jsonl': 'texte-zurueck.jsonl'}
+from sozialform import sozialform  # noqa: E402
 
 
-OHNE_VERWENDET = '--ohne-verwendet' in sys.argv  # nur die Kandidaten der App (ohne die im Ablauf verwendeten Methoden, die kandidaten.mts dazunimmt)
+VARIANTEN = next((x[12:].split(',') for x in sys.argv if x.startswith('--varianten=')), ['b0', 'b-ohne', 'b1', 'b2', 'c1'])
+OHNE_VERWENDET = '--ohne-verwendet' in sys.argv
+NUR_SAETZE = next((x[7:].split(',') for x in sys.argv if x.startswith('--saetze=')), None)  # nur die Kandidaten der App (ohne die im Ablauf verwendeten Methoden, die kandidaten.mts dazunimmt)
 
 
 def phasen(faelle, urteile, kand, gruppe=None):
-    """Je Phase: fall, gruppe, m, funktion, stelle, lf/sf/af, Kandidaten ohne Kontrolle mit Urteil."""
+    """Je Phase: fall, gruppe, m, funktion, stelle, lf/sf/af, Sozialform nach Regeln auf den Phasentext, Kandidaten ohne Kontrolle mit Urteil."""
     U = {d['fall']: d for d in zeilen(urteile)}
+    tdatei = TEXTE.get(os.path.basename(faelle), faelle.replace('-faelle.jsonl', '-texte.jsonl'))
+    tdatei = tdatei if os.path.isabs(tdatei) else D + tdatei
+    TX = {d['fall']: {p['nr']: p.get('text') for p in d['phasen']} for d in zeilen(tdatei)} if os.path.exists(tdatei) else {}
     K = {d['fall']: d.get('kontrolle', {}) for d in zeilen(kand)}
     aus = []
     for f in zeilen(faelle):
@@ -46,7 +53,7 @@ def phasen(faelle, urteile, kand, gruppe=None):
             u = {k: int(v) for k, v in p['u'].items() if k != kontrolle and not (OHNE_VERWENDET and k in ve[p['nr']])}
             aus.append({'fall': f['fall'], 'gruppe': (gruppe or {}).get(f['fall'], f['fall']), 'm': f['m'], 'funktion': fx[p['nr']],
                         'stelle': 'erste' if i == 0 else 'letzte' if i == len(nrs) - 1 else 'mitte', 'lf': p.get('lf'), 'sf': p.get('sf'),
-                        'af': p.get('af'), 'u': u, 'art': f.get('art')})
+                        'af': p.get('af'), 'u': u, 'art': f.get('art'), 'sf_regel': sozialform(TX.get(f['fall'], {}).get(p['nr']))})
     return aus
 
 
@@ -127,8 +134,10 @@ def angaben(P, art, vorh=None):
     aus = []
     for i, p in enumerate(P):
         a = {f'funktion={p["funktion"]}': 1.0, f'stelle={p["stelle"]}': 1.0}
-        if art == 'b1':
-            for feld in ('lf', 'sf', 'af'):
+        if art == 'b-sf-regel' and p.get('sf_regel'):
+            a[f'sf={p["sf_regel"]}'] = 1.0
+        if art in ('b1', 'b-sf', 'b-sfaf'):
+            for feld in {'b1': ('lf', 'sf', 'af'), 'b-sf': ('sf',), 'b-sfaf': ('sf', 'af')}[art]:
                 if p.get(feld):
                     a[f'{feld}={p[feld]}'] = 1.0
         if V:
@@ -266,7 +275,7 @@ def rechnen(ordner, aus, wlo=None):
         gr = {d['fall']: d.get('gruppe', d['fall']) for d in zeilen(D + 'einfluss/app/app-verwendet.jsonl')}
         d2 = {d['fall'] for d in zeilen(D + 'faelle-wlo.jsonl') if d.get('d2')}
         WP = phasen(wlo + '-faelle.jsonl', wlo + '-urteile.jsonl', wlo + '-kandidaten.jsonl', gr)
-        saetze['wlo-phasen'] = (WP, {'wlo': 'werte-wlophasen-wlo.jsonl', 'data': 'werte-wlophasen-data.jsonl'})
+        saetze['wlo-phasen'] = (WP, {'wlo': 'werte-wlophasen-wlo.jsonl', 'data': 'werte-wlophasen-data.jsonl', 'falten': 'werte-wlophasen-falten.jsonl'})
     methoden = sorted({k for P in [T] + [s[0] for s in saetze.values()] for p in P for k in p['u']})
     pt = Phasenteil(methoden, mm, kat)
     LT = stundenwerte(os.path.join(ordner, 'werte-train-wlo.jsonl'))
@@ -276,11 +285,20 @@ def rechnen(ordner, aus, wlo=None):
     r.shuffle(faelle)
     wahl = set(faelle[:len(faelle) // 5])
     vorh = Vorhersage(T)
+    VZ = vorh.verteilung(Z)
+    erg_vorh = {}
+    for feld, (kl, pr) in VZ.items():
+        wahr = [p[feld] or 'keine-angabe' for p in Z]
+        oben = kl[pr.argmax(1)]
+        mehr = collections.Counter(p[feld] or 'keine-angabe' for p in T).most_common(1)[0][0]
+        erg_vorh[feld] = {'treffer': round(100 * float(np.mean([a == b for a, b in zip(oben, wahr)])), 1),
+                          'haeufigster_wert': mehr, 'treffer_haeufigster': round(100 * float(np.mean([w == mehr for w in wahr])), 1)}
+    print('Vorhersage an den zurückgehaltenen Phasen', erg_vorh, flush=True)
     T_lern = r.sample(T, min(80000, len(T)))
     erg = {'stand': '2026-12-31', 'messplan': 'evaluation/methodenwahl/verbesserung/PLAN.md (B, C)', 'lern_phasen': len(T_lern), 'varianten': {}}
     PWf = lambda P: [{k: pw(k, p['funktion']) for k in p['u']} for p in P]
     modelle = {}
-    for art in ('b0', 'b-ohne', 'b1', 'b2', 'c1'):
+    for art in VARIANTEN:
         A = angaben(T_lern, art, vorh)
         L = [LT[p['fall']] for p in T_lern]
         vok, X = pt.bau(T_lern, A, L, PWf(T_lern))
@@ -306,6 +324,8 @@ def rechnen(ordner, aus, wlo=None):
         print(art, 'gelernt, lam', lam, len(vok), 'Angaben', flush=True)
     for satz, (P, werte) in saetze.items():
         for stunde, datei in werte.items():
+            if not os.path.exists(os.path.join(ordner, datei)) or (NUR_SAETZE and satz not in NUR_SAETZE):
+                continue
             L0 = stundenwerte(os.path.join(ordner, datei))
             Pm = [p for p in P if L0.get(p['fall'])]
             gruppen = {}
@@ -338,12 +358,48 @@ def rechnen(ordner, aus, wlo=None):
                             y['gegen_b0_unter_3'] = bereich({i: m[i][0] - je['b0'][i][0] for i in ii if i in je['b0']}, gruppen)
                             y['gegen_b0_erste'] = bereich({i: m[i][1] - je['b0'][i][1] for i in ii if i in je['b0']}, gruppen)
                         x[teil] = y
+                mit = [i for i in m if Pm[i].get('sf_regel')]
+                if mit:
+                    x['phasen_mit_regel_angabe'] = {'phasen': len(mit), 'unter_3': bereich({i: m[i][0] for i in mit}, gruppen)}
+                    if art != 'b0':
+                        x['phasen_mit_regel_angabe']['gegen_b0_unter_3'] = bereich({i: m[i][0] - je['b0'][i][0] for i in mit if i in je['b0']}, gruppen)
+                        if 'b-ohne' in je and art != 'b-ohne':
+                            x['phasen_mit_regel_angabe']['gegen_b_ohne_unter_3'] = bereich({i: m[i][0] - je['b-ohne'][i][0] for i in mit if i in je['b-ohne']}, gruppen)
+                    if 'b-ohne' in je and art not in ('b0', 'b-ohne'):
+                        x['gegen_b_ohne_unter_3'] = bereich({i: m[i][0] - je['b-ohne'][i][0] for i in m if i in je['b-ohne']}, gruppen)
                 erg['varianten'][schluessel] = x
                 print(schluessel, x, flush=True)
     erg['lambda'] = {a: v[2] for a, v in modelle.items()}
+    erg['vorhersage_sf_af'] = erg_vorh
     with open(aus, 'w', encoding='utf8', newline='\n') as f:
         json.dump(erg, f, ensure_ascii=False, indent=1)
         f.write('\n')
+
+
+
+def exportieren(ordner, aus, art='b-ohne', lam=1e-4):
+    """Lernt eine Variante an den Trainingsphasen und schreibt den Phasenteil als Tabelle (Angabe × Methodenmerkmal) für die App-Messung."""
+    kat, mm = merkmale_methoden()
+    pw = phasenwert_tab()
+    T = phasen(*(D + x for x in SAETZE['train']))
+    LT = stundenwerte(os.path.join(ordner, 'werte-train-wlo.jsonl'))
+    T = [p for p in T if LT.get(p['fall'])]
+    methoden = sorted({k for p in T for k in p['u']})
+    pt = Phasenteil(methoden, mm, kat)
+    r = random.Random(42)
+    vorh = Vorhersage(T) if art in ('b2', 'c1') else None
+    T_lern = r.sample(T, min(80000, len(T)))
+    vok, X = pt.bau(T_lern, angaben(T_lern, art, vorh), [LT[p['fall']] for p in T_lern], [{k: pw(k, p['funktion']) for k in p['u']} for p in T_lern])
+    th = pt.fit(X, lam)
+    Wm = th[2:].reshape(len(vok), len(mm))
+    inv = {j: x for x, j in vok.items()}
+    out = {'stand': '2026-12-31', 'variante': art, 'lambda': lam, 'ohne_verwendet': OHNE_VERWENDET, 'beta_stundenwert': float(th[0]),
+           'gamma_phasenwert': float(th[1]),
+           'angaben': {inv[i]: {mm[j]: round(float(Wm[i, j]), 5) for j in range(len(mm)) if abs(Wm[i, j]) >= 1e-4} for i in range(len(vok))},
+           'methodenmerkmale': {k: [x for x in kat[k]['merkmale'] if x in set(mm)] for k in kat}}
+    with open(aus, 'w', encoding='utf8', newline='\n') as f:
+        json.dump(out, f, ensure_ascii=False)
+    print('geschrieben', aus, len(vok), 'Angaben', 'beta', th[0], 'gamma', th[1])
 
 
 if __name__ == '__main__':
@@ -352,5 +408,7 @@ if __name__ == '__main__':
     o = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--') and '=' in x)
     if a[0] == 'eingaben':
         eingaben(a[1], o.get('wlo'))
+    elif a[0] == 'exportieren':
+        exportieren(a[1], a[2], o.get('art', 'b-ohne'), float(o.get('lam', 1e-4)))
     else:
         rechnen(a[1], a[2], o.get('wlo'))

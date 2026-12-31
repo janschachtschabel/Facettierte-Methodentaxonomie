@@ -31,6 +31,11 @@ Die 912 Nichttreffer bei WLO verteilen sich so:
 
 ### A2. Treffer im Plan der App
 
+> **Berichtigung (31.12., nach der Schrittwahl-Messung):** Diese Messung lief ohne Methodenwerte.
+> - Die Stundenmerkmale standen in den Fällen nur unter `merkmale` oder als Listen. Die App braucht mindestens drei als einzelnen Wert, sonst ordnet sie ohne Methodenwerte.
+> - Mit richtigen Eingängen steht die verwendete Einzelmethode bei heute in 6,3 % der Pläne, bei der Schrittwahl v3 in 8,7 % (`../schrittwahl/ERGEBNIS.md`).
+> - Die Gegenproben unten zeigen weiterhin, wie viel eine Umordnung höchstens bringt. Sie sind aber ebenfalls ohne Methodenwerte gerechnet.
+
 - Gemessen mit `messen.mts wlo`, Tabellen der Falten und denselben Merkmalen.
 - Werte, die die App als Anfrage ablehnt, sind entfernt; die Zählung steht in `fehler.json`.
 - Gezählt ist der Anteil der verwendeten Einzelmethoden, die im fertigen Plan stehen. Es sind 1.578 Beiträge mit 2.364 verwendeten Einzelmethoden.
@@ -77,7 +82,88 @@ Zahlen: `phasen.json`. Skript: `phasen_b.py`.
 **Folgerung:**
 - Den größten Teil bringt schon der gelernte Teil aus Lernfunktion und Stelle × Methodenmerkmal. Ihn kennt die App je Schritt, ein Sprachmodell braucht er nicht.
 - Vorhergesagte Sozial- und Arbeitsform und die Wechselwirkungen mit den Kernmerkmalen (C1) bringen 1 bis 2 Punkte mehr.
-- Die Prüfung an WLO-Phasen folgt nach dem Urteilslauf. Die Wirkung im Plan der App wird wie in A2 gemessen.
+
+### B und C an WLO-Phasen
+
+**Daten:**
+- Alle 3.885 WLO-Beiträge mit Merkmalen sind von Sonnet in Phasen gegliedert worden.
+- 2.332 davon haben einen Ablauf mit mindestens zwei Phasen. 2.289 sind beurteilt, mit 13.954 Phasen, wie bei den Abläufen.
+- Gelernt ist an den Trainingsabläufen, gemessen an den WLO-Phasen. Nur Kandidaten der App, ohne die verwendeten Methoden: 9.356 Phasen.
+- Der Hauptsatz sind Stunden und Stunden aus Reihen: 5.118 Phasen aus 1.076 Beiträgen.
+- Mit „falten“ ist der Stundenwert aus der Faltentabelle ohne den Beitrag gerechnet. Das sind 4.985 Phasen, weil die Faltentabelle nur die ausgewerteten Beiträge kennt.
+
+| Variante, Hauptsatz | Stundenwert wlo-passt: unter 3 | data | falten |
+|---|---:|---:|---:|
+| B0 | 52,7 % | 52,1 % | 52,9 % |
+| B-ohne | 62,4 % (+9,7) | 60,5 % (+8,4) | 60,6 % (+7,7) |
+| B2 | 62,4 % (+9,7) | 61,5 % (+9,4) | 61,9 % (+9,0) |
+| C1 | 62,6 % (+9,9) | 61,2 % (+9,1) | 61,5 % (+8,6) |
+
+- Der gelernte Teil trägt auch an echten Stunden. B-ohne bringt gegen B0 gesichert +8 bis +10 Punkte unter 3.
+- B2 und C1 bringen an WLO gegen B-ohne höchstens gut 1 Punkt mehr.
+- An WLO liegt die Trefferquote tiefer als an den Abläufen. Ein Grund: Die WLO-Phasen sind aus freiem Text gegliedert, und ihre Methoden sind oft frei benannt.
+- Reihen und Aktivitäten stehen getrennt in `phasen-wlo.json`.
+
+**Vorschlag für die App:** B-ohne (`phasenteil-b-ohne.json`, 13 Phasenangaben, β 0,18, γ 0,25).
+- Er braucht nur, was die App je Schritt kennt: Lernfunktion und Stelle.
+- Der Einbau gehört zu `zuordnung.ts`. Gemessen wird danach wie in der Schrittwahl.
+
+## Sozial- und Arbeitsform je Schritt
+
+Plan: `PLAN.md`, Abschnitt „Sozial- und Arbeitsform je Schritt“. Zahlen: `sozialform.json`, `phasen-wlo.json`. Skripte: `sozialform.py`, `phasen_b.py`.
+
+### (a) Lesung aus dem Text ohne Sprachmodell
+
+| | Anteil |
+|---|---:|
+| Kurzanfragen der zurückgehaltenen Abläufe mit einer Angabe zur Sozialform (6.863) | 57,8 % |
+| Anfragen der WLO-Beiträge mit einer Angabe (3.124) | 41,4 % |
+| Phasentexte der zurückgehaltenen Abläufe mit einer Angabe (67.792) | 28,2 % |
+| Phasentexte an WLO mit einer Angabe (9.356) | 28,8 % |
+| davon gleich der Sozialform im Urteil (19.023 Phasen mit Urteil) | **80,2 %** |
+
+- Die Anfrage nennt eine Sozialform oft für die Stunde und nicht für einen Schritt. Die Zahl oben zählt jede Angabe.
+- Genauigkeit je Wert:
+
+  | Wert | gleich |
+  |---|---:|
+  | Plenum | 88,6 % |
+  | einzeln | 88,1 % |
+  | arbeitsteilige Gruppen | 85,8 % |
+  | gleiche Gruppen | 78,3 % |
+  | Partner | 76,4 % |
+  | Stationen | 27,6 % |
+
+- Die häufigste Verwechslung ist „Partner statt Plenum“ (1.387-mal). Sie entsteht, wenn der Text Partner nennt, die Phase aber im Plenum endet.
+- Die Arbeitsform lässt sich mit Wortregeln nicht lesen. Sie ist nur als Obergrenze gemessen.
+- Aus den Merkmalen der Stunde sagt das gelernte Modell die Sozialform der Phase in 69,8 % richtig voraus. Der häufigste Wert allein trifft 47,7 %. Bei der Arbeitsform sind es 60,3 % gegen 25,2 %.
+
+### (b) Wahl je Schritt, simuliert
+
+Phasen-Lernteil wie B-ohne, dazu je Phase eine Angabe zur Sozialform. Nur Kandidaten der App. Gezeigt ist unter 3, mit dem Stundenwert der ausgelieferten Tabelle bei den Abläufen und dem der Faltentabelle bei WLO.
+
+| Variante | Abläufe, alle Phasen | Abläufe, Phasen mit Regelangabe (9.101) | WLO, alle Phasen | WLO, mit Regelangabe (1.391) |
+|---|---:|---:|---:|---:|
+| B-ohne | 86,5 % | 87,4 % | 60,7 % | 62,4 % |
+| b-sf-regel: Sozialform nach Regeln, wo gefunden | 87,5 % (+0,9) | 90,2 % (+2,8) | 62,5 % (+1,8) | 66,8 % (+4,4) |
+| b-sf: Sozialform aus dem Urteil (Obergrenze) | 89,7 % (+3,2) | 91,2 % (+3,8) | 68,2 % (+7,5) | 69,3 % (+6,9) |
+| b-sfaf: Sozial- und Arbeitsform aus dem Urteil (Obergrenze) | 92,4 % (+5,9) | 93,0 % (+5,6) | 74,0 % (+13,4) | 75,8 % (+13,4) |
+
+Die Werte in Klammern stehen gegen B-ohne. Alle Zuwächse sind gesichert, die Bereiche stehen in `phasen-wlo.json`.
+
+**Zirkularität:**
+- **b-sf-regel** nimmt die Angabe aus dem Text der Phase, nicht aus dem Urteil. Der Text beschreibt aber, was in der Phase geschah, auch mit der verwendeten Methode. Die Zahl ist darum eher eine Obergrenze dafür, was eine Angabe der Lehrkraft vorab bringt.
+- **b-sf und b-sfaf** nehmen die Formen aus dem Urteil. Dieses beschreibt zum großen Teil die verwendete Methode. Das sind Obergrenzen.
+
+**Folgerung:**
+- **Wo es wirkt:** Nennt die Eingabe für einen Schritt die Sozialform, trifft die Wahl dort bis zu 3 (Abläufe) und 4 (WLO) Punkte öfter.
+- **Über alle Schritte** bleibt es bei rund 1 bis 2 Punkten, weil nur gut ein Viertel der Phasentexte eine Sozialform nennt.
+- **Die Arbeitsform** bringt als Obergrenze noch einmal so viel. Aus dem Text lässt sie sich ohne Sprachmodell aber nicht gewinnen.
+- **Fürs Paper:** Die Organisation einer Phase (Sozial- und Arbeitsform) entscheidet viel über die passende Methode. Aus den Merkmalen der Stunde lässt sie sich nur zum Teil vorhersagen.
+- **Für die App:**
+  - eine Wahl der Sozialform je Schritt, freiwillig
+  - die Lesung nach Regeln, wenn die Eingabe eine Form für einen Schritt nennt
+  - beides ohne Sprachmodell
 
 ## D. Binnendifferenzierung aus der Eingabe
 
