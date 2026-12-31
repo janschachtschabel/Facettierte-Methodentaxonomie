@@ -114,3 +114,32 @@ Keiner der Fehler ist geändert worden.
 - **Wenig Urteile für Maß 2.** Nur 16 bis 19 % der Planmethoden an WLO und D2 sind in der Nachbewertung beurteilt. Maß 2 ist dort deshalb ungenau.
 - **WLO ohne Lesung.** An WLO gibt es keine Ausgaben des Stundenlesers. Merkmale und verwendete Methoden kommen dort aus derselben Lesung durch Sonnet.
 - **Kleine absolute Werte.** Auch mit v3 steht die verwendete Einzelmethode nur in 8,7 % der WLO-Pläne. Die Fehleranalyse (A) zeigt den Grund: In 82 % der Nichttreffer steht eine andere Methode unter den ersten 5, die ebenfalls gut passt.
+
+## Phasenteil B-ohne (31.12., Stand main 9239a68a)
+
+Plan: `PLAN.md`, Abschnitt „Phasenteil B-ohne“. Zahlen: `messung.json`, Schlüssel `phasenteil`. Ohne = `FMT_PHASENTEIL` aus, mit = an, Schrittwahl v3.
+
+| | ohne | mit | Unterschied |
+|---|---:|---:|---:|
+| Maß 1 WLO: verwendete Einzelmethode im Plan | 8,7 % | 4,7 % | **−4,0 (−5,3 bis −2,5)** |
+| Maß 1 D2 | 7,5 % | 3,4 % | **−4,1 (−6,5 bis −1,6)** |
+| Maß 2 WLO: passt gut, je Fall | 28,2 % | 28,9 % | −1,2 (−4,1 bis 2,0) |
+| Maß 4 zurückgehaltene Abläufe: Planschritte im Ablauf | 12,0 % | 7,7 % | **−4,3 (−4,6 bis −4,1)** |
+| Maß 2 dort: passt gut, je Ablauf | 57,9 % | 54,0 % | **−3,2 (−3,9 bis −2,5)** |
+| Deckung (beurteilt), zurückgehalten | 41,8 % | 32,4 % | |
+| verschiedene Methoden (WLO) | 124 | 100 | |
+| Pläne mit stummem Impuls (WLO) | 14,9 % | 37,9 % | |
+| D2 mit Eingängen wie in der App: Plan | 4,7 % | 1,9 % | **−2,8 (−3,9 bis −1,4)** |
+
+**Entscheidung: Der Phasenteil bleibt aus.**
+- Die Regel ist nicht erfüllt. Er ist überall gesichert schlechter, Maß 5 ist deshalb nicht mehr gerechnet.
+- Die Planzeit ist gleich (48,7 statt 48,8 min).
+
+**Gegenproben:**
+- **Nur die ersten 8 Kandidaten umordnen**, nach Stundenwert und Phasenwert, wie in der Nachbewertung. Lokal gerechnet und nicht eingecheckt. Ergebnis fast gleich: Maß 1 WLO −3,7, Maß 4 −4,2, passt gut an den zurückgehaltenen Abläufen −3,0.
+- **Mit den zufälligen Kontrollmethoden nachgelernt:** β sinkt von 0,18 auf 0,14.
+
+**Warum die Messung an den Phasen nicht trägt:**
+- Der Phasenteil lernte, welche der ersten 8 Methoden nach Stundenwert Sonnet als „passt gut“ beurteilt. Darunter trennt der Stundenwert kaum, β ist klein. Der Teil zu Lernfunktion und Stelle bevorzugt dann allgemein passende Methoden, im Einstieg etwa den stummen Impuls.
+- Im Plan sinkt dadurch die Vielfalt. Häufiger stehen Methoden im Plan, die in der Nachbewertung nicht beurteilt sind (Deckung 42 → 32 %).
+- Der Gewinn an den Phasen (unter 3, `../verbesserung/ERGEBNIS.md`) zählt jede gut passende Methode unter den ersten 3. Der Plan nimmt nur eine je Schritt, und die soll die Vielfalt der Stunde erhalten. Das Maß an den Phasen sagt deshalb wenig über den Plan.
