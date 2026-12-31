@@ -5,6 +5,7 @@
  * die Verteilung als merkmalsverteilung. Bildungsstufe, Fachbereich und Kette wie im Fall; keine weiteren Merkmale.
  *
  *   npx tsx scripts/methodenwahl/schrittwahl/messen_leser.mts <falten-a2> <daten> <ausgabe.jsonl> <beste Schrittwahl>
+ *   … <ausgabe.jsonl> phase   Phasenteil aus/an (art ohne/mit), Schrittwahl wie ausgeliefert, gelesen aus/an
  *
  * Varianten: Schrittwahl heute und beste, jeweils gelesen aus und an. Je Fall: Plan, Treffer im Plan, Platz der verwendeten
  * Einzelmethoden in der Rangfolge zur Stunde (Methodenwert mit der Tabelle der Falte; ohne Rangfolge, wenn die App keine bildet).
@@ -61,9 +62,10 @@ for (let f = 0; f < 5; f++) {
       merkmalsverteilung: verteilung
     } as MatchRequest;
     const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
-    for (const art of ['heute', beste] as const) {
+    for (const art of beste === 'phase' ? ['ohne', 'mit'] : ['heute', beste]) {
       for (const gelesen of [false, true]) {
-        schrittwahl.art = art as any;
+        if (beste === 'phase') schrittwahl.phasenteil = art === 'mit';
+        else schrittwahl.art = art as any;
         schrittwahl.gelesen = gelesen;
         const r: any = m.zuordnen(a);
         const plan = (r.arrangement?.ablauf?.teile || []).filter((x: any) => x.baustein).map((x: any) => x.baustein as string);

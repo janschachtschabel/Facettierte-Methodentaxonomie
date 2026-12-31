@@ -83,6 +83,8 @@ export function loadFmtData(dataDir: string): FmtData {
   const methodenwerte = fs.existsSync(path.join(dataDir, 'methodenwerte.json')) ? readJson<Methodenwerte>('methodenwerte.json') : undefined;
   // Merkmale je Phase (2026-12-31): gelernter Teil aus Lernfunktion und Stelle des Schritts; ohne Datei nicht.
   const phasenteil = fs.existsSync(path.join(dataDir, 'phasenteil.json')) ? readJson<Phasenteil>('phasenteil.json') : undefined;
+  // Derselbe Teil mit einer Sozialform je Phase, für Schritte mit frei gewählter Sozialform (Entwurf, 2026-12-31).
+  const phasenteilSf = fs.existsSync(path.join(dataDir, 'entwurf/phasenteil-sf.json')) ? readJson<Phasenteil>('entwurf/phasenteil-sf.json') : undefined;
   // Merkmale der Methoden in der Wahl (2026-12-28): Gewichte je Merkmal und die Profile der Methoden; ohne eine der Dateien nicht.
   const elementwahl =
     fs.existsSync(path.join(dataDir, 'elementgewichte.json')) && fs.existsSync(path.join(dataDir, 'elementmerkmale.json'))
@@ -109,6 +111,7 @@ export function loadFmtData(dataDir: string): FmtData {
     ansatzfamilien,
     methodenwerte,
     phasenteil,
+    phasenteilSf,
     elementwahl,
     regeln,
     teilgruppen,

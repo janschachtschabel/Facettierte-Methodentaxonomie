@@ -123,6 +123,18 @@ Plan: `PLAN.md`, Abschnitt „Sozial- und Arbeitsform je Schritt“. Zahlen: `so
 | davon gleich der Sozialform im Urteil (19.023 Phasen mit Urteil) | **80,2 %** |
 
 - Die Anfrage nennt eine Sozialform oft für die Stunde und nicht für einen Schritt. Die Zahl oben zählt jede Angabe.
+- **Mit Bezug auf eine Phase** (Nachtrag 31.12., 15:00): Phasenwort und Sozialform stehen im selben Satz.
+
+  | | Kurzanfragen (6.863) | WLO-Anfragen (3.124) |
+  |---|---:|---:|
+  | Sozialform mit einem Zeit- oder Phasenwort im Satz („dann in Partnerarbeit …“, „am Ende im Plenum“) | 26,5 % | 15,7 % |
+  | davon mit benannter Phase („Erarbeitung in Gruppen“, „Einstieg im Plenum“) | 2,2 % | 2,1 % |
+  | Sozialformen für zwei oder mehr Phasen | 0,3 % | 0,1 % |
+
+  - Die häufigsten Wörter sind „dann“, „am Ende“ und „danach“. Benannte Phasen wie Einstieg, Erarbeitung oder Sicherung kommen selten vor.
+  - Eine Zeitangabe ordnet den Satz keinem bestimmten Schritt zu, nur ungefähr einer Stelle.
+  - Eine Lesung nach Regeln aus der Anfrage trifft damit nur einen kleinen Teil der Schritte.
+- Die Tabelle der Variante b-sf-regel mit den Zeilen `sf=…` liegt als Entwurf in `data/entwurf/phasenteil-sf.json`: β 0,168, γ 0,242, 19 Angaben.
 - Genauigkeit je Wert:
 
   | Wert | gleich |
@@ -162,8 +174,8 @@ Die Werte in Klammern stehen gegen B-ohne. Alle Zuwächse sind gesichert, die Be
 - **Fürs Paper:** Die Organisation einer Phase (Sozial- und Arbeitsform) entscheidet viel über die passende Methode. Aus den Merkmalen der Stunde lässt sie sich nur zum Teil vorhersagen.
 - **Für die App:**
   - eine Wahl der Sozialform je Schritt, freiwillig
-  - die Lesung nach Regeln, wenn die Eingabe eine Form für einen Schritt nennt
-  - beides ohne Sprachmodell
+  - die Lesung nach Regeln aus der Anfrage lohnt kaum: Nur rund 2 % der Anfragen nennen eine Sozialform für eine benannte Phase.
+  - Lohnend ist die Wahl durch die Lehrkraft im Baukasten, ohne Sprachmodell.
 
 ## D. Binnendifferenzierung aus der Eingabe
 

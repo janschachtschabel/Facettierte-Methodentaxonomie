@@ -9,7 +9,8 @@ import sys
 
 import numpy as np
 
-VAR = ['heute', 'v1', 'v2', 'v3']
+VAR = ['ohne', 'mit'] if '--phase' in sys.argv else ['heute', 'v1', 'v2', 'v3']
+BASIS = VAR[0]
 HAEUFIG = ['blitz-anwendung', 'partnerarbeit', 'stummer-impuls']
 
 
@@ -37,10 +38,10 @@ def main(ein, aus):
     erg = {'stand': '2026-12-31', 'messplan': 'evaluation/methodenwahl/schrittwahl/PLAN.md', 'bereich': '[Wert, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42', 'saetze': {}}
     for satz, teil in (('wlo', lambda d: True), ('d2', lambda d: d.get('d2')), ('zurueck', lambda d: True)):
         quelle = 'zurueck' if satz == 'zurueck' else 'wlo'
-        F = [v for (s, _), v in R.items() if s == quelle and len(v) == 4 and teil(v['heute'])]
+        F = [v for (s, _), v in R.items() if s == quelle and len(v) == len(VAR) and teil(v[BASIS])]
         if not F:
             continue
-        gr = [f['heute']['gruppe'] for f in F]
+        gr = [f[BASIS]['gruppe'] for f in F]
         x = {'faelle': len(F), 'varianten': {}}
         for v in VAR:
             y = {}
@@ -58,9 +59,9 @@ def main(ein, aus):
             y['mass3_anteil_plaene_mit'] = {k: round(100 * zahl[k] / len(F), 1) for k in HAEUFIG}
             y['mass3_verschiedene_methoden'] = len(zahl)
             y['minuten_mittel'] = round(float(np.mean([f[v]['minuten'] for f in F])), 1)
-            y['plan_gleich_heute'] = round(100 * np.mean([f[v]['plan'] == f['heute']['plan'] for f in F]), 1)
-            if v != 'heute':
-                h = 'heute'
+            y['plan_gleich_heute'] = round(100 * np.mean([f[v]['plan'] == f[BASIS]['plan'] for f in F]), 1)
+            if v != BASIS:
+                h = BASIS
                 if quelle == 'wlo':
                     # gepaart: Differenz der Treffer je Fall, Nenner die verwendeten Einzelmethoden
                     y['mass1_gegen_heute'] = bereich(np.array([f[v]['im_plan'] - f[h]['im_plan'] for f in F], float), n, gr)

@@ -1923,6 +1923,14 @@
       "vokabular": null,
       "anmerkung": "Merkmal → Wert oder Werte, unter den Namen der Elementmerkmale (data/elementmerkmale.json, 29.12.2026). Gewichtet in der Wahl der Methoden und Großformen, filtert nichts (evaluation/elementwahl/ERGEBNIS.md).",
       "traeger": "szenario"
+    },
+    {
+      "id": "step.social_form",
+      "label": "Sozialform einzelner Schritte",
+      "werttyp": "record",
+      "vokabular": null,
+      "anmerkung": "Kettenschritt → einzeln, partner, gruppen-gleich, gruppen-arbeitsteilig, stationen oder plenum, frei gewählt im Baukasten (31.12.2026). Der Schritt nimmt eine Methode in dieser Form, wenn eine passt (evaluation/methodenwahl/verbesserung/ERGEBNIS.md).",
+      "traeger": "szenario"
     }
   ],
   "anfragevertrag": [
@@ -2435,6 +2443,15 @@
         "lernziele"
       ],
       "anmerkung": "Weitere Merkmale unter den Namen der Elementmerkmale; ordnen Methoden und Großformen, filtern nichts."
+    },
+    {
+      "feld": "sozialformSchritt",
+      "facette": "step.social_form",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode"
+      ],
+      "anmerkung": "Frei gewählte Sozialform einzelner Schritte; Methoden in dieser Form zuerst, genannte bleiben."
     }
   ],
   "szenario_vorgesehen": [
