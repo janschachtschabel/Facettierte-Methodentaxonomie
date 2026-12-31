@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { ArtKopf } from '../components/ArtKopf.js';
@@ -27,6 +27,7 @@ import {
   type TopFilter
 } from '../components/matrix/matrixRechnung.js';
 import { exportMarkdownToPrintableHtml } from '../planner/arrangementOps.js';
+import { holeTextsignale } from '../planner/textsignale.js';
 import { DIFF_HANDOFF_KEY, loadActivePlannerDraft, printHtmlDocument } from '../planner/scenarioStorage.js';
 import '../styles/matrix.css';
 
@@ -74,9 +75,25 @@ export function DifferentiationPage() {
   const [suche, setSuche] = useState('');
   const [altOffen, setAltOffen] = useState(ausBaukasten);
   const [klasse, setKlasse] = useState('');
+  // Lesung des Stundenlesers zur Beschreibung der Klasse, wie im Baukasten; ohne Server bleibt es bei den Textregeln.
+  const [lesung, setLesung] = useState<{ text: string; merkmale: Record<string, Record<string, number>> } | null>(null);
+  useEffect(() => {
+    if (!klasse.trim() || typeof fetch !== 'function') return;
+    const abbruch = new AbortController();
+    const warte = setTimeout(() => {
+      void holeTextsignale(klasse, '', (url, init) => fetch(url, init), abbruch.signal).then((sig) => {
+        if (sig?.merkmalsverteilung) setLesung({ text: klasse, merkmale: sig.merkmalsverteilung });
+      });
+    }, 400);
+    return () => {
+      clearTimeout(warte);
+      abbruch.abort();
+    };
+  }, [klasse]);
+  const gelesen = lesung?.text === klasse ? lesung.merkmale : undefined;
   const [gezeigt, setGezeigt] = useState<{ id: string; werte: MatrixAuswahl } | null>(null);
   const bausteine = useCatalog().bundle?.bausteine ?? [];
-  const ohneHilfen = useMemo(() => ausgeschlosseneHilfen(wunschAusText(klasse)), [klasse]);
+  const ohneHilfen = useMemo(() => ausgeschlosseneHilfen(wunschAusText(klasse, gelesen)), [klasse, gelesen]);
 
   const ergebnis = useMemo(() => bewerte(auswahl, mindest), [auswahl, mindest]);
   const anzahl = TOP_ANZAHL[top];
@@ -293,7 +310,7 @@ export function DifferentiationPage() {
 
       {/* Bleibt beim Wechsel zu den Regeln bestehen, damit Eingaben und das Szenario aus dem Baukasten nicht verloren gehen. */}
       <div hidden={ansicht !== 'matrix'}>
-      <KlasseBeschreiben text={klasse} onText={setKlasse} gezeigt={gezeigtAktiv} onAnsehen={ansehen} onUebernehmen={textgruppenInDenBaukasten} />
+      <KlasseBeschreiben text={klasse} gelesen={gelesen} onText={setKlasse} gezeigt={gezeigtAktiv} onAnsehen={ansehen} onUebernehmen={textgruppenInDenBaukasten} />
       <div className="mx-raster">
         <MatrixAuswahlPanel
           suche={suche}

@@ -1,4 +1,4 @@
-import { frageNachUnterschied, leseDifferenzierung, teilgruppenAusText, WUNSCH_LABEL, wunschAusText, type AdaptGroupInput, type Wunsch } from '@fmt/core';
+import { frageNachUnterschied, leseDifferenzierung, teilgruppenAusText, WUNSCH_LABEL, wunschAusText, type AdaptGroupInput, type GeleseneMerkmale, type Wunsch } from '@fmt/core';
 
 /** Eine gelesene Teilgruppe oder ein Vorschlag aus der Rückfrage, wie die Matrix sie braucht. */
 export type GruppeAusText = Pick<AdaptGroupInput, 'id' | 'label' | 'count' | 'personaId' | 'selectedValues' | 'genannt' | 'beleg'>;
@@ -13,7 +13,8 @@ export function KlasseBeschreiben({
   onText,
   gezeigt,
   onAnsehen,
-  onUebernehmen
+  onUebernehmen,
+  gelesen
 }: {
   text: string;
   onText: (t: string) => void;
@@ -21,12 +22,14 @@ export function KlasseBeschreiben({
   gezeigt: string | null;
   onAnsehen: (g: GruppeAusText) => void;
   onUebernehmen: (gruppen: GruppeAusText[]) => void;
+  /** Lesung des Stundenlesers zum Text vom Server, wie im Baukasten; fehlt ohne Server. */
+  gelesen?: GeleseneMerkmale;
 }) {
   const leer = !text.trim();
   const gruppen = leer ? [] : teilgruppenAusText(text);
-  const frage = leer ? null : frageNachUnterschied(text);
-  const angaben = leer ? null : leseDifferenzierung(text);
-  const wunsch = leer ? undefined : wunschAusText(text);
+  const frage = leer ? null : frageNachUnterschied(text, gelesen);
+  const angaben = leer ? null : leseDifferenzierung(text, gelesen);
+  const wunsch = leer ? undefined : wunschAusText(text, gelesen);
   const namen = (w: readonly Wunsch[]) => w.map((x) => WUNSCH_LABEL[x]).join(', ');
   const hinweise = [
     angaben?.ziel?.wert === 'zieldifferent' &&

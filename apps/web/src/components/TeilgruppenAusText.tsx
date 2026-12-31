@@ -1,22 +1,25 @@
-import { frageNachUnterschied, leseDifferenzierung, WUNSCH_LABEL, wunschAusText, type Wunsch } from '@fmt/core';
+import { frageNachUnterschied, leseDifferenzierung, WUNSCH_LABEL, wunschAusText, type GeleseneMerkmale, type Wunsch } from '@fmt/core';
 import { lerngruppeAus, type LearnerGroup } from '../planner/scenarioModel.js';
 
 /**
  * Was der Text der Lehrkraft über Unterschiede in der Klasse sagt: gelesene Teilgruppen mit Textstelle, eine Rückfrage,
- * wenn er nur „heterogen“ sagt, und Hinweise zum Ziel. Von selbst wird hier nichts hinzugefügt.
+ * wenn er nur „heterogen“ sagt, und Hinweise zum Ziel. Von selbst wird hier nichts hinzugefügt. Mit `gelesen` (Lesung des
+ * Stundenlesers vom Server) wie im Briefing für API und MCP: Art, Unterschiede und Lernstand liest dann der Leser.
  */
 export function TeilgruppenAusText({
   text,
   groups,
-  onHinzufuegen
+  onHinzufuegen,
+  gelesen: lesung
 }: {
   text: string;
   groups: LearnerGroup[];
   onHinzufuegen: (g: LearnerGroup) => void;
+  gelesen?: GeleseneMerkmale;
 }) {
-  const angaben = leseDifferenzierung(text);
-  const frage = frageNachUnterschied(text);
-  const wunsch = wunschAusText(text);
+  const angaben = leseDifferenzierung(text, lesung);
+  const frage = frageNachUnterschied(text, lesung);
+  const wunsch = wunschAusText(text, lesung);
   const namen = (w: readonly Wunsch[]) => w.map((x) => WUNSCH_LABEL[x]).join(', ');
   const gelesen = groups.filter((g) => g.beleg && g.active);
   const hinweise = [
