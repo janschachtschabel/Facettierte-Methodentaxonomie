@@ -14,7 +14,7 @@ Etiketten und Urteile sind Modellurteile (Claude Sonnet 5.5, eine Lesung), gegen
 Je Phase urteilte das Modell über rund 9,6 Kandidaten (0 passt nicht, 1 teilweise, 2 gut) und nannte Lernfunktion, Sozialform, Arbeitsform
 und Materialart. Kandidaten: die verwendeten Methoden der Phase, die ersten acht (WLO: zehn) Vorschläge der App und eine zufällige
 Kontrollmethode. Aufruf: `claude -p --model claude-sonnet-5-5 --effort low`, Stapel 5, drei Versuche, bis 9 Aufrufe zugleich. Ungültige
-Antworten (rund 12 % der Versuche, meist ein erfundener Wert) wurden neu gestellt. Verbrauch: rund 36 % eines Ultra-Wochenkontingents.
+Antworten (rund 12 % der Versuche, meist ein erfundener Wert) wurden neu gestellt. Verbrauch: rund 36 % des Wochenkontingents.
 
 ## Urteile nach Herkunft des Kandidaten
 
@@ -50,58 +50,100 @@ Opus vergibt „passt gut“ etwas seltener (Abläufe 10,6 statt 11,7 %). Grenze
 ## Messung der Methodentabelle (`messung-nachbewertung.json`)
 
 **Eingänge.** Die ursprünglichen Eingänge lagen nicht vor und wurden nachgebaut (`lauf/bau_eingang.py`; Prüfsummen in `quellen-nachbau.json`).
-Kontrolle: Die bisherige Messung (`methoden-alle-koepfe-kopie.json`, 1.674 Fälle) auf dem Nachbau wiederholt ergibt 1.675 Fälle und
-Werte bis etwa einen Punkt daneben (Einzelmethoden unter 5, heute 57,6 statt 58,6; alle Köpfe 57,3 statt 57,8; Vorsprung nur Kern +15,5
-statt +17,4). Alle Varianten unten laufen auf genau diesem Nachbau und sind gepaart.
+- Kontrolle: Die bisherige Messung (`methoden-alle-koepfe-kopie.json`, 1.674 Fälle) wurde auf dem Nachbau wiederholt. Sie ergibt 1.675 Fälle und Werte bis etwa einen Punkt daneben:
 
-**Varianten.** Alle mit 85 Köpfen und Fach, lückenfest gelernt (jeder Fall zusätzlich nur mit den Kernfeldern), Elementteil an den WLO-Lernfällen.
+  | Maß | Nachbau | bisher |
+  |---|---:|---:|
+  | Einzelmethoden unter 5, heute | 57,6 | 58,6 |
+  | alle Köpfe | 57,3 | 57,8 |
+  | Vorsprung nur Kern | +15,5 | +17,4 |
+
+- Den WLO-Fällen fehlten im Nachbau zunächst sechs Köpfe; dazu der Abschnitt „Köpfe“. Die Zahlen unten sind auf dem vervollständigten Nachbau gerechnet, alle Varianten auf genau diesem Stand und gepaart.
+
+**Varianten.** Alle mit allen Köpfen und Fach, lückenfest gelernt (jeder Fall zusätzlich nur mit den Kernfeldern), 400 Runden, Elementteil an den WLO-Lernfällen.
 - *heute*: an WLO gelernt, Ziel verwendete Methoden (Passung ab 6).
 - *wlo-passt*: an WLO, Ziel Urteil 2 voll, 1 halb.
 - *abl-passt*: an den 27.815 Trainingsabläufen, Ziel je Methode das höchste Urteil über die Phasen.
 - *abl+wlo*: beides.
 
-**Maße.** Je Fall der Anteil der gesuchten Methoden unter den ersten 5 (Einzelmethoden) bzw. Großformen unter den ersten 3. Gesucht sind die
-verwendeten Methoden (bisheriger Maßstab, unabhängig von den Urteilen) oder die mit 2 beurteilten (neuer Maßstab). WLO: fünf Falten nach
-Anbieter, 95-%-Bereich über Anbieter gezogen (2.000 Ziehungen). Zurückgehaltene: an allen WLO- und Trainingsfällen gelernt, Bereich über Fälle.
+**Maße.** Je Fall der Anteil der gesuchten Methoden unter den ersten 5 (Einzelmethoden) bzw. Großformen unter den ersten 3.
+- Gesucht sind entweder die verwendeten Methoden (bisheriger Maßstab, unabhängig von den Urteilen) oder die mit 2 beurteilten (neuer Maßstab).
+- WLO: fünf Falten nach Anbieter, 95-%-Bereich über Anbieter gezogen (2.000 Ziehungen).
+- Zurückgehaltene Abläufe: an allen WLO- und Trainingsfällen gelernt, Bereich über Fälle.
+- Fett: gesichert, der Bereich schließt null aus.
+
+### Köpfe
+
+Die heutigen Tabellen kennen 98 Köpfe in den Gewichten (`data/methodenwerte.json`) und 99 Merkmale im Elementteil (`data/elementgewichte.json`). Die erste Fassung dieser Auswertung (Commit 18470bad) hatte weniger, aus zwei Gründen.
+
+1. **Sechs Köpfe fehlten im Nachbau der WLO-Merkmale:** anleitung, ansatz, lernzielniveau, repraesentation, vorwissen und weltbezug.
+   - Sie kamen bisher aus zwei Lesungen (`merkmale-uebrige`, `merkmalskandidaten`), die weder im Repo noch auf dem Rechner liegen. `faelle_laden` überspringt fehlende Lesungen ohne Meldung.
+   - Davon war auch „heute“ auf dem Nachbau betroffen; der Vergleich war gepaart fair, aber beide Seiten unvollständig.
+   - Behoben: Die WLO-Fälle bekommen jetzt alle Köpfe des Trainingspakets (Fassung NM6, 85 Köpfe), die weder Lesung noch Kernfeld liefert (`mit_paket` in `messen_nb.py`, bei allen 1.675 Fällen).
+2. **Zwölf Köpfe fielen in abl+wlo unter die Schwelle der Tabelle (Gewicht 0,05):** fehlvorstellungen, granularitaet, gruppensituation, konzentration, lernstandskenntnis, nachbereitung, selbststaendigkeit, sicherheit, sozialformwechsel, unterschied, zielstruktur und zuweisung.
+   - Diese Köpfe kennen nur die WLO-Lesungen; zu den Abläufen gibt es sie nicht.
+   - Neben 55.000 Ablaufzeilen kam die Optimierung nach 150 Runden für sie nicht weit genug: Ihre größten Gewichte lagen bei 0,015 bis 0,049.
+   - Behoben: 400 Runden für alle Varianten, also auch für „heute“.
+
+   | Lernen (Probe) | Köpfe in der Tabelle |
+   |---|---:|
+   | abl+wlo, 150 Runden | 85 |
+   | abl+wlo, 400 Runden | 98 |
+   | abl+wlo, WLO-Zeilen 16-fach gewichtet | 99 |
+
+   Die Gewichtung der Zeilen bleibt unverändert.
+
+| Tabelle | Köpfe in den Gewichten | Merkmale im Elementteil |
+|---|---:|---:|
+| heute (`data/`) | 98 | 99 |
+| abl+wlo, erste Fassung (18470bad) | 86 | 93 |
+| wlo-passt, erste Fassung (18470bad) | 92 | 93 |
+| abl+wlo, jetzt | **98** | **99** |
+| wlo-passt, jetzt | 98 | 99 |
+
+- **abl+wlo** hat jetzt dieselben Köpfe wie die heutige Tabelle, in den Gewichten und im Elementteil; keiner fehlt, keiner kommt hinzu.
+- **wlo-passt** hat ebenfalls 98 Köpfe, aber nicht dieselben:
+  - Es fehlt lernstandskenntnis: nur 21 WLO-Fälle, größtes Gewicht 0,032, unter der Schwelle.
+  - Dafür kommt personal hinzu.
 
 ### WLO, fünf Falten (1.675 Beiträge; Großformen 208 bzw. 322 Fälle)
 
 | Maß | heute | wlo-passt | abl-passt | abl+wlo |
 |---|---:|---:|---:|---:|
-| verwendet, Einzel unter 5, alle Köpfe | 57,3 | 62,7 | 61,0 | 66,1 |
-| verwendet, Groß unter 3, alle Köpfe | 78,6 | 79,6 | 79,3 | 80,5 |
-| verwendet, Einzel unter 5, nur Kern | 51,2 | 56,2 | 49,0 | 52,4 |
-| verwendet, Groß unter 3, nur Kern | 75,2 | 78,4 | 73,6 | 75,7 |
-| passt gut, Einzel unter 5, alle Köpfe | 54,9 | 66,5 | 62,2 | 68,5 |
-| passt gut, Groß unter 3, alle Köpfe | 84,3 | 87,5 | 83,3 | 90,0 |
-| passt gut, Einzel unter 5, nur Kern | 48,5 | 59,7 | 51,8 | 56,9 |
-| passt gut, Groß unter 3, nur Kern | 77,7 | 85,9 | 74,5 | 81,3 |
+| verwendet, Einzel unter 5, alle Köpfe | 57,7 | 63,5 | 64,4 | 68,1 |
+| verwendet, Groß unter 3, alle Köpfe | 79,6 | 80,0 | 82,0 | 83,4 |
+| verwendet, Einzel unter 5, nur Kern | 51,5 | 56,4 | 49,6 | 54,4 |
+| verwendet, Groß unter 3, nur Kern | 75,0 | 80,3 | 74,5 | 78,6 |
+| passt gut, Einzel unter 5, alle Köpfe | 55,3 | 67,2 | 65,4 | 69,2 |
+| passt gut, Groß unter 3, alle Köpfe | 84,1 | 87,7 | 87,3 | 89,2 |
+| passt gut, Einzel unter 5, nur Kern | 48,9 | 60,0 | 52,7 | 58,0 |
+| passt gut, Groß unter 3, nur Kern | 77,7 | 86,7 | 76,7 | 83,9 |
 
 Unterschied zu heute, gepaart (Mittel, 95-%-Bereich):
 
 | Maß | wlo-passt | abl-passt | abl+wlo |
 |---|---|---|---|
-| verwendet, Einzel, alle Köpfe | **+5,2 (+3,2 bis +6,8)** | **+3,5 (+0,3 bis +5,9)** | **+8,6 (+6,1 bis +10,5)** |
-| verwendet, Groß, alle Köpfe | +1,0 (−2,4 bis +6,1) | +0,7 (−5,0 bis +9,3) | +1,9 (−3,3 bis +9,9) |
-| verwendet, Einzel, nur Kern | **+4,8 (+3,1 bis +6,3)** | −2,4 (−7,1 bis +0,6) | +1,0 (−2,6 bis +3,1) |
-| verwendet, Groß, nur Kern | +3,1 (−2,1 bis +9,7) | −1,7 (−6,8 bis +4,3) | +0,5 (−4,3 bis +6,6) |
-| passt gut, Einzel, alle Köpfe | **+11,7 (+9,3 bis +13,7)** | **+7,3 (+3,7 bis +9,8)** | **+13,6 (+11,3 bis +15,0)** |
-| passt gut, Groß, alle Köpfe | **+3,3 (+0,1 bis +8,0)** | −1,0 (−6,1 bis +5,5) | **+5,7 (+1,6 bis +11,0)** |
-| passt gut, Einzel, nur Kern | **+11,2 (+9,3 bis +13,2)** | +3,2 (−1,0 bis +5,9) | **+8,4 (+4,8 bis +10,4)** |
-| passt gut, Groß, nur Kern | **+8,2 (+4,3 bis +14,1)** | −3,2 (−7,3 bis +1,5) | +3,6 (−0,5 bis +7,2) |
+| verwendet, Einzel, alle Köpfe | **+5,6 (+3,8 bis +7,0)** | **+6,5 (+3,2 bis +8,9)** | **+10,1 (+7,1 bis +12,3)** |
+| verwendet, Groß, alle Köpfe | +0,5 (−3,5 bis +6,3) | +2,4 (−1,9 bis +9,1) | +3,8 (−0,8 bis +10,3) |
+| verwendet, Einzel, nur Kern | **+4,7 (+3,1 bis +6,1)** | −2,0 (−6,4 bis +0,9) | +2,7 (−0,3 bis +4,6) |
+| verwendet, Groß, nur Kern | **+5,3 (+1,2 bis +10,1)** | −0,5 (−6,5 bis +4,9) | +3,6 (−1,7 bis +9,9) |
+| passt gut, Einzel, alle Köpfe | **+11,9 (+9,6 bis +14,0)** | **+10,1 (+7,4 bis +11,7)** | **+13,9 (+11,9 bis +15,1)** |
+| passt gut, Groß, alle Köpfe | **+3,6 (+0,4 bis +8,0)** | +3,2 (−1,3 bis +8,0) | **+5,1 (+1,0 bis +9,9)** |
+| passt gut, Einzel, nur Kern | **+11,1 (+9,2 bis +13,0)** | +3,8 (0,0 bis +6,5) | **+9,1 (+5,9 bis +11,0)** |
+| passt gut, Groß, nur Kern | **+9,1 (+5,3 bis +14,3)** | −1,0 (−5,8 bis +3,2) | **+6,2 (+2,2 bis +10,4)** |
 
 ### D2 (325 der 400 Prüffälle, die unter den WLO-Beiträgen sind; Merkmale aus den Sonnet-Lesungen)
 
 | Maß | wlo-passt | abl-passt | abl+wlo |
 |---|---|---|---|
-| verwendet, Einzel, alle Köpfe | **+5,5 (+1,4 bis +9,1)** | +1,5 (−3,9 bis +7,3) | **+8,5 (+4,0 bis +12,8)** |
-| verwendet, Groß, alle Köpfe (44) | −3,4 (−12,5 bis +5,0) | −1,1 (−8,0 bis +6,7) | +1,1 (−2,1 bis +8,7) |
-| verwendet, Einzel, nur Kern | **+5,4 (+1,9 bis +8,6)** | −4,2 (−12,9 bis +2,9) | −0,5 (−7,0 bis +4,3) |
-| verwendet, Groß, nur Kern (44) | 0,0 (−8,1 bis +6,2) | −6,8 (−18,2 bis +3,1) | +1,1 (−10,0 bis +10,5) |
-| passt gut, Einzel, alle Köpfe | **+11,6 (+6,6 bis +16,6)** | +4,1 (−1,0 bis +9,3) | **+12,9 (+8,7 bis +16,7)** |
-| passt gut, Groß, alle Köpfe (63) | +4,8 (−4,3 bis +21,0) | −1,6 (−11,8 bis +14,3) | +6,3 (−4,3 bis +24,2) |
-| passt gut, Einzel, nur Kern | **+11,1 (+7,6 bis +15,1)** | +2,0 (−4,4 bis +6,3) | **+7,0 (+0,8 bis +10,9)** |
-| passt gut, Groß, nur Kern (63) | +5,6 (−1,9 bis +15,4) | −8,7 (−19,6 bis +2,6) | +1,3 (−9,1 bis +11,5) |
+| verwendet, Einzel, alle Köpfe | **+5,1 (+1,1 bis +8,1)** | +3,4 (−0,7 bis +7,8) | **+8,4 (+3,8 bis +12,2)** |
+| verwendet, Groß, alle Köpfe (44) | −3,4 (−12,5 bis +5,0) | −2,3 (−11,0 bis +12,1) | +3,4 (−5,4 bis +16,3) |
+| verwendet, Einzel, nur Kern | **+5,3 (+1,7 bis +8,7)** | −2,4 (−10,0 bis +4,2) | +2,5 (−4,2 bis +7,2) |
+| verwendet, Groß, nur Kern (44) | **+8,0 (+1,4 bis +16,7)** | −2,3 (−15,6 bis +10,7) | +8,0 (−1,2 bis +19,1) |
+| passt gut, Einzel, alle Köpfe | **+11,1 (+6,7 bis +15,3)** | **+7,0 (+3,7 bis +10,6)** | **+11,2 (+7,0 bis +14,7)** |
+| passt gut, Groß, alle Köpfe (63) | +3,2 (−5,5 bis +18,6) | +1,6 (−10,0 bis +19,5) | +1,6 (−8,6 bis +18,4) |
+| passt gut, Einzel, nur Kern | **+11,0 (+7,6 bis +15,2)** | +3,1 (−2,2 bis +7,2) | **+7,8 (+2,2 bis +11,4)** |
+| passt gut, Groß, nur Kern (63) | **+9,3 (+2,2 bis +20,8)** | −2,4 (−13,6 bis +10,7) | +7,7 (−0,3 bis +20,4) |
 
 Mit dem Stundenleser GeistBERT wurde D2 hier nicht gemessen; das braucht die App (`scripts/einfluss/alle_merkmale_app.mts`) mit den neuen Tabellen.
 
@@ -109,43 +151,67 @@ Mit dem Stundenleser GeistBERT wurde D2 hier nicht gemessen; das braucht die App
 
 | Maß | heute | wlo-passt | abl-passt | abl+wlo |
 |---|---:|---:|---:|---:|
-| verwendet, Einzel unter 5, alle Köpfe | 11,7 | 14,1 | 20,7 | 24,8 |
-| verwendet, Groß unter 3, alle Köpfe | 66,0 | 67,0 | 83,3 | 85,5 |
-| verwendet, Einzel unter 5, nur Kern | 10,5 | 12,1 | 22,3 | 23,5 |
-| verwendet, Groß unter 3, nur Kern | 63,1 | 64,3 | 83,1 | 82,8 |
-| passt gut, Einzel unter 5, alle Köpfe | 22,7 | 26,3 | 33,7 | 37,9 |
-| passt gut, Groß unter 3, alle Köpfe | 79,1 | 82,7 | 92,8 | 93,5 |
-| passt gut, Einzel unter 5, nur Kern | 18,3 | 22,8 | 34,1 | 35,2 |
-| passt gut, Groß unter 3, nur Kern | 71,9 | 77,9 | 92,0 | 92,2 |
+| verwendet, Einzel unter 5, alle Köpfe | 11,7 | 14,1 | 20,0 | 26,3 |
+| verwendet, Groß unter 3, alle Köpfe | 61,9 | 67,3 | 85,2 | 87,0 |
+| verwendet, Einzel unter 5, nur Kern | 10,8 | 12,0 | 22,1 | 23,8 |
+| verwendet, Groß unter 3, nur Kern | 60,3 | 64,0 | 83,5 | 84,3 |
+| passt gut, Einzel unter 5, alle Köpfe | 22,9 | 26,7 | 33,6 | 38,4 |
+| passt gut, Groß unter 3, alle Köpfe | 75,8 | 81,9 | 93,3 | 93,8 |
+| passt gut, Einzel unter 5, nur Kern | 18,7 | 22,9 | 34,1 | 35,5 |
+| passt gut, Groß unter 3, nur Kern | 68,4 | 74,1 | 92,6 | 92,9 |
 
-Unterschiede zu heute: abl+wlo und abl-passt überall gesichert positiv (+9,0 bis +20,2); wlo-passt bei Einzelmethoden und beim neuen
-Maßstab gesichert positiv (+1,7 bis +5,9), bei Großformen nach dem bisherigen Maßstab ohne gesicherten Unterschied (+1,0 und +1,2, untere
-Grenze −0,7 bzw. −0,5). Alle Bereiche in der JSON-Datei.
-Die Abläufe sind gleich erzeugt und beschriftet wie die Trainingsabläufe; die Zahlen zeigen, dass das Gelernte innerhalb der synthetischen
-Welt trägt, nicht, dass es auf echte Stunden übergeht. Dafür gelten WLO und D2.
+Alle Unterschiede zu heute sind hier gesichert positiv:
+
+| Variante | Unterschied zu heute |
+|---|---|
+| wlo-passt | +1,2 bis +6,1 |
+| abl-passt | +8,2 bis +24,2 |
+| abl+wlo | +13,0 bis +25,1 |
+
+Alle Bereiche stehen in der JSON-Datei.
+
+Die Abläufe sind gleich erzeugt und beschriftet wie die Trainingsabläufe. Die Zahlen zeigen, dass das Gelernte innerhalb der synthetischen Welt trägt, nicht, dass es auf echte Stunden übergeht. Dafür gelten WLO und D2.
 
 ### Phasenwert
 
-Je zurückgehaltener Phase mit Lernfunktion (51.666 Phasen): Anteil der mit 2 beurteilten Kandidaten unter den ersten drei, allein nach dem
-Phasenwert geordnet. Häufigkeit (verwendete Methoden je Lernfunktion, wie heute): 68,0 %; aus den Urteilen (2 voll, 1 halb): 64,7 %;
-Unterschied **−3,4 (−3,7 bis −3,1)**, gesichert schlechter. Vermutete Ursache: Die verwendeten Methoden sind immer Kandidat und zu 61 % mit 2
-beurteilt; die Häufigkeit zählt genau sie, die Urteile verteilen das Gewicht auch auf Vorschläge der App, die selbst schon nach dem heutigen
-Phasenwert gezogen sind. Nicht eingebaut; der Phasenteil der Tabellen bleibt der heutige.
+Gemessen je zurückgehaltener Phase mit Lernfunktion (51.666 Phasen): Anteil der mit 2 beurteilten Kandidaten unter den ersten drei, allein nach dem Phasenwert geordnet.
+
+| Phasenwert | Anteil |
+|---|---:|
+| Häufigkeit (verwendete Methoden je Lernfunktion, wie heute) | 68,0 % |
+| aus den Urteilen (2 voll, 1 halb) | 64,7 % |
+| Unterschied | **−3,4 (−3,7 bis −3,1)** |
+
+Der Phasenwert aus den Urteilen ist damit gesichert schlechter.
+
+Vermutete Ursache:
+- Die verwendeten Methoden sind immer Kandidat und zu 61 % mit 2 beurteilt; die Häufigkeit zählt genau sie.
+- Die Urteile verteilen das Gewicht auch auf Vorschläge der App, die selbst schon nach dem heutigen Phasenwert gezogen sind.
+
+Nicht eingebaut; der Phasenteil der Tabellen bleibt der heutige.
 
 ## Entscheidung
 
-Regel aus dem Plan: Einbau, wenn nirgends gesichert schlechter und lückenfest. Erfüllt von zwei Varianten:
+Regel aus dem Plan: Einbau, wenn nirgends gesichert schlechter und lückenfest. Zwei Varianten erfüllen sie; auf dem vervollständigten Nachbau gilt das unverändert.
 
-- **Eingebaut: abl+wlo** (`tabellen/abl+wlo/`, gelernt an 27.815 Trainingsabläufen und 1.675 WLO-Beiträgen). Die App liest alle 85 Köpfe;
-  dort ist abl+wlo nach dem bisherigen Maßstab an WLO (+8,6, +6,1 bis +10,5) und an D2 (+8,5, +4,0 bis +12,8) am stärksten, nirgends
-  gesichert schlechter, lückenfest gelernt, und es nutzt beide Datenquellen. Mit nur den Kernfeldern bleibt es gleichauf mit heute (WLO +1,0,
-  −2,6 bis +3,1; D2 −0,5, −7,0 bis +4,3).
-- **Zweitbeste: wlo-passt** (`tabellen/wlo-passt/`, nur WLO). Ebenfalls nirgends gesichert schlechter und bei allen Einzelmethoden gesichert
-  besser, auch mit nur den Kernfeldern: WLO +5,2 (+3,2 bis +6,8) und +4,8 (+3,1 bis +6,3), D2 +5,5 (+1,4 bis +9,1) und +5,4 (+1,9 bis +8,6).
+- **Eingebaut: abl+wlo** (`tabellen/abl+wlo/`, gelernt an 27.815 Trainingsabläufen und 1.675 WLO-Beiträgen). Die App liest alle Köpfe. Dort ist abl+wlo nach dem bisherigen Maßstab am stärksten:
+
+  | Satz | Unterschied zu heute |
+  |---|---|
+  | WLO | +10,1 (+7,1 bis +12,3) |
+  | D2 | +8,4 (+3,8 bis +12,2) |
+
+  abl+wlo ist nirgends gesichert schlechter, lückenfest gelernt und nutzt beide Datenquellen. Mit nur den Kernfeldern bleibt es gleichauf mit heute oder knapp darüber (WLO +2,7, −0,3 bis +4,6; D2 +2,5, −4,2 bis +7,2). Bei den Großformen nach dem neuen Maßstab ist es an WLO jetzt gesichert besser: alle Köpfe +5,1, nur Kern +6,2.
+- **Zweitbeste: wlo-passt** (`tabellen/wlo-passt/`, nur WLO). Ebenfalls nirgends gesichert schlechter und bei allen Einzelmethoden gesichert besser, auch mit nur den Kernfeldern:
+
+  | Satz | alle Köpfe | nur Kern |
+  |---|---|---|
+  | WLO | +5,6 (+3,8 bis +7,0) | +4,7 (+3,1 bis +6,1) |
+  | D2 | +5,1 (+1,1 bis +8,1) | +5,3 (+1,7 bis +8,7) |
+
   Mit allen Köpfen schwächer als abl+wlo.
-- **Nicht in Frage: abl-passt** allein (nur Kern an WLO −2,4, −7,1 bis +0,6).
-- **Phasenwert:** bleibt der heutige; der Wert aus den Urteilen ist gesichert schlechter (−3,4, −3,7 bis −3,1). Beide Tabellen enthalten den
-  heutigen Abschnitt `phasen` unverändert.
+- **Nicht in Frage: abl-passt allein**, weil es mit nur den Kernfeldern an WLO schwächer ist (−2,0, −6,4 bis +0,9).
+- **Phasenwert:** bleibt der heutige; der Wert aus den Urteilen ist gesichert schlechter (−3,4, −3,7 bis −3,1). Beide Tabellen enthalten den heutigen Abschnitt `phasen` unverändert.
 - **Offen:** D2 mit dem Stundenleser GeistBERT folgt nach dem Einbau in der App.
 
 ## Grenzen
@@ -153,6 +219,6 @@ Regel aus dem Plan: Einbau, wenn nirgends gesichert schlechter und lückenfest. 
 - Ein Modell, eine Lesung; die Gegenlesung prüft Übereinstimmung zweier Modelle, nicht Richtigkeit.
 - Der neue Maßstab nutzt dieselben Urteile, an denen die Varianten gelernt sind, und die Kandidaten kamen zum Teil aus der heutigen App.
   Der bisherige Maßstab (verwendet) ist davon frei und zeigt dieselbe Richtung.
-- Die Eingänge sind ein Nachbau; die Abweichung zur bisherigen Messung liegt bei etwa einem Punkt.
+- Die Eingänge sind ein Nachbau; die Abweichung zur bisherigen Messung liegt bei etwa einem Punkt. Sechs Köpfe der WLO-Fälle kommen aus dem Trainingspaket statt aus den fehlenden Lesungen.
 - An den 400 Prüffällen wurde schon vieles verglichen; Werte dort fallen eher zu günstig aus.
 - Materialart: nur ausgezählt (`auszaehlung.json`), ihr Nutzen für die Materialvorschläge ist ein eigener Schritt.

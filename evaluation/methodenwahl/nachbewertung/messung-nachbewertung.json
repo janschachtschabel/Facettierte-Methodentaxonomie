@@ -7,349 +7,349 @@
  "wlo": {
   "heute | verwendet | voll | einzelmethode unter 5": [
    1675,
-   57.3,
-   51.1,
-   66.1
+   57.7,
+   51.5,
+   66.5
   ],
   "heute | verwendet | voll | grossmethode unter 3": [
    208,
-   78.6,
-   73.4,
-   83.9
+   79.6,
+   74.4,
+   84.7
   ],
   "heute | verwendet | kern | einzelmethode unter 5": [
    1675,
-   51.2,
-   44.6,
-   60.1
+   51.5,
+   45.0,
+   60.4
   ],
   "heute | verwendet | kern | grossmethode unter 3": [
    208,
-   75.2,
+   75.0,
    69.6,
-   81.8
+   81.9
   ],
   "heute | passt | voll | einzelmethode unter 5": [
    1673,
-   54.9,
-   51.3,
-   59.6
+   55.3,
+   52.1,
+   59.5
   ],
   "heute | passt | voll | grossmethode unter 3": [
    322,
-   84.3,
-   78.4,
-   89.1
+   84.1,
+   78.2,
+   89.0
   ],
   "heute | passt | kern | einzelmethode unter 5": [
    1673,
-   48.5,
-   45.2,
-   53.0
+   48.9,
+   45.6,
+   53.3
   ],
   "heute | passt | kern | grossmethode unter 3": [
    322,
    77.7,
-   72.5,
-   81.7
+   72.0,
+   82.2
   ],
   "wlo-passt | verwendet | voll | einzelmethode unter 5": [
    1669,
-   62.7,
-   57.0,
-   70.2
+   63.5,
+   57.7,
+   70.7
   ],
   "wlo-passt | verwendet | voll | grossmethode unter 3": [
    208,
-   79.6,
-   75.1,
-   85.8
+   80.0,
+   75.6,
+   86.9
   ],
   "wlo-passt | verwendet | kern | einzelmethode unter 5": [
    1669,
-   56.2,
+   56.4,
    49.7,
-   64.2
+   64.7
   ],
   "wlo-passt | verwendet | kern | grossmethode unter 3": [
    208,
-   78.4,
-   73.6,
-   86.2
+   80.3,
+   76.1,
+   87.0
   ],
   "wlo-passt | passt | voll | einzelmethode unter 5": [
    1673,
-   66.5,
-   61.7,
-   71.7
+   67.2,
+   62.7,
+   72.1
   ],
   "wlo-passt | passt | voll | grossmethode unter 3": [
    322,
-   87.5,
-   83.5,
-   91.2
+   87.7,
+   84.0,
+   91.0
   ],
   "wlo-passt | passt | kern | einzelmethode unter 5": [
    1673,
-   59.7,
-   55.0,
-   65.1
+   60.0,
+   55.3,
+   65.3
   ],
   "wlo-passt | passt | kern | grossmethode unter 3": [
    322,
-   85.9,
-   82.7,
-   89.5
+   86.7,
+   83.4,
+   90.2
   ],
   "abl-passt | verwendet | voll | einzelmethode unter 5": [
    1669,
-   61.0,
-   54.5,
-   68.2
+   64.4,
+   59.2,
+   70.8
   ],
   "abl-passt | verwendet | voll | grossmethode unter 3": [
    208,
-   79.3,
-   74.0,
-   87.1
+   82.0,
+   77.6,
+   88.3
   ],
   "abl-passt | verwendet | kern | einzelmethode unter 5": [
    1669,
-   49.0,
-   43.9,
-   54.9
+   49.6,
+   44.6,
+   55.7
   ],
   "abl-passt | verwendet | kern | grossmethode unter 3": [
    208,
-   73.6,
-   69.4,
-   79.4
+   74.5,
+   70.5,
+   79.8
   ],
   "abl-passt | passt | voll | einzelmethode unter 5": [
    1673,
-   62.2,
-   58.1,
-   66.4
+   65.4,
+   62.5,
+   68.6
   ],
   "abl-passt | passt | voll | grossmethode unter 3": [
    322,
-   83.3,
-   79.9,
-   87.0
+   87.3,
+   83.4,
+   90.3
   ],
   "abl-passt | passt | kern | einzelmethode unter 5": [
    1673,
-   51.8,
-   48.8,
-   54.3
+   52.7,
+   50.2,
+   55.2
   ],
   "abl-passt | passt | kern | grossmethode unter 3": [
    322,
-   74.5,
-   69.3,
-   78.6
+   76.7,
+   71.7,
+   80.6
   ],
   "abl+wlo | verwendet | voll | einzelmethode unter 5": [
    1669,
-   66.1,
-   60.3,
-   73.1
+   68.1,
+   62.8,
+   74.4
   ],
   "abl+wlo | verwendet | voll | grossmethode unter 3": [
    208,
-   80.5,
-   75.8,
-   87.8
+   83.4,
+   78.7,
+   89.2
   ],
   "abl+wlo | verwendet | kern | einzelmethode unter 5": [
    1669,
-   52.4,
-   46.2,
-   59.5
+   54.4,
+   48.2,
+   61.5
   ],
   "abl+wlo | verwendet | kern | grossmethode unter 3": [
    208,
-   75.7,
-   71.7,
-   81.7
+   78.6,
+   74.0,
+   85.4
   ],
   "abl+wlo | passt | voll | einzelmethode unter 5": [
    1673,
-   68.5,
-   64.7,
-   72.7
+   69.2,
+   65.8,
+   73.1
   ],
   "abl+wlo | passt | voll | grossmethode unter 3": [
    322,
-   90.0,
-   86.9,
-   93.1
+   89.2,
+   86.0,
+   92.0
   ],
   "abl+wlo | passt | kern | einzelmethode unter 5": [
    1673,
-   56.9,
-   53.3,
-   60.5
+   58.0,
+   54.6,
+   61.5
   ],
   "abl+wlo | passt | kern | grossmethode unter 3": [
    322,
-   81.3,
-   76.2,
-   84.8
+   83.9,
+   80.1,
+   87.3
   ]
  },
  "wlo_gegen_heute": {
   "wlo-passt | verwendet | voll | einzelmethode unter 5": [
    1669,
-   5.2,
-   3.2,
-   6.8
+   5.6,
+   3.8,
+   7.0
   ],
   "wlo-passt | verwendet | voll | grossmethode unter 3": [
    208,
-   1.0,
-   -2.4,
-   6.1
+   0.5,
+   -3.5,
+   6.3
   ],
   "wlo-passt | verwendet | kern | einzelmethode unter 5": [
    1669,
-   4.8,
+   4.7,
    3.1,
-   6.3
+   6.1
   ],
   "wlo-passt | verwendet | kern | grossmethode unter 3": [
    208,
-   3.1,
-   -2.1,
-   9.7
+   5.3,
+   1.2,
+   10.1
   ],
   "wlo-passt | passt | voll | einzelmethode unter 5": [
    1673,
-   11.7,
-   9.3,
-   13.7
+   11.9,
+   9.6,
+   14.0
   ],
   "wlo-passt | passt | voll | grossmethode unter 3": [
    322,
-   3.3,
-   0.1,
+   3.6,
+   0.4,
    8.0
   ],
   "wlo-passt | passt | kern | einzelmethode unter 5": [
    1673,
-   11.2,
-   9.3,
-   13.2
+   11.1,
+   9.2,
+   13.0
   ],
   "wlo-passt | passt | kern | grossmethode unter 3": [
    322,
-   8.2,
-   4.3,
-   14.1
+   9.1,
+   5.3,
+   14.3
   ],
   "abl-passt | verwendet | voll | einzelmethode unter 5": [
    1669,
-   3.5,
-   0.3,
-   5.9
+   6.5,
+   3.2,
+   8.9
   ],
   "abl-passt | verwendet | voll | grossmethode unter 3": [
    208,
-   0.7,
-   -5.0,
-   9.3
+   2.4,
+   -1.9,
+   9.1
   ],
   "abl-passt | verwendet | kern | einzelmethode unter 5": [
    1669,
-   -2.4,
-   -7.1,
-   0.6
+   -2.0,
+   -6.4,
+   0.9
   ],
   "abl-passt | verwendet | kern | grossmethode unter 3": [
    208,
-   -1.7,
-   -6.8,
-   4.3
+   -0.5,
+   -6.5,
+   4.9
   ],
   "abl-passt | passt | voll | einzelmethode unter 5": [
    1673,
-   7.3,
-   3.7,
-   9.8
+   10.1,
+   7.4,
+   11.7
   ],
   "abl-passt | passt | voll | grossmethode unter 3": [
    322,
-   -1.0,
-   -6.1,
-   5.5
+   3.2,
+   -1.3,
+   8.0
   ],
   "abl-passt | passt | kern | einzelmethode unter 5": [
    1673,
-   3.2,
-   -1.0,
-   5.9
+   3.8,
+   0.0,
+   6.5
   ],
   "abl-passt | passt | kern | grossmethode unter 3": [
    322,
-   -3.2,
-   -7.3,
-   1.5
+   -1.0,
+   -5.8,
+   3.2
   ],
   "abl+wlo | verwendet | voll | einzelmethode unter 5": [
    1669,
-   8.6,
-   6.1,
-   10.5
+   10.1,
+   7.1,
+   12.3
   ],
   "abl+wlo | verwendet | voll | grossmethode unter 3": [
    208,
-   1.9,
-   -3.3,
-   9.9
+   3.8,
+   -0.8,
+   10.3
   ],
   "abl+wlo | verwendet | kern | einzelmethode unter 5": [
    1669,
-   1.0,
-   -2.6,
-   3.1
+   2.7,
+   -0.3,
+   4.6
   ],
   "abl+wlo | verwendet | kern | grossmethode unter 3": [
    208,
-   0.5,
-   -4.3,
-   6.6
+   3.6,
+   -1.7,
+   9.9
   ],
   "abl+wlo | passt | voll | einzelmethode unter 5": [
    1673,
-   13.6,
-   11.3,
-   15.0
+   13.9,
+   11.9,
+   15.1
   ],
   "abl+wlo | passt | voll | grossmethode unter 3": [
    322,
-   5.7,
-   1.6,
-   11.0
+   5.1,
+   1.0,
+   9.9
   ],
   "abl+wlo | passt | kern | einzelmethode unter 5": [
    1673,
-   8.4,
-   4.8,
-   10.4
+   9.1,
+   5.9,
+   11.0
   ],
   "abl+wlo | passt | kern | grossmethode unter 3": [
    322,
-   3.6,
-   -0.5,
-   7.2
+   6.2,
+   2.2,
+   10.4
   ]
  },
  "d2": {
   "heute | verwendet | voll | einzelmethode unter 5": [
    325,
-   55.3,
-   47.5,
-   65.5
+   57.0,
+   49.6,
+   67.2
   ],
   "heute | verwendet | voll | grossmethode unter 3": [
    44,
@@ -359,45 +359,45 @@
   ],
   "heute | verwendet | kern | einzelmethode unter 5": [
    325,
-   50.7,
-   42.0,
-   61.2
+   50.6,
+   41.8,
+   60.9
   ],
   "heute | verwendet | kern | grossmethode unter 3": [
    44,
-   75.0,
-   62.5,
-   88.9
+   70.5,
+   56.9,
+   83.0
   ],
   "heute | passt | voll | einzelmethode unter 5": [
    325,
-   55.9,
-   52.3,
-   61.1
+   57.2,
+   53.9,
+   62.0
   ],
   "heute | passt | voll | grossmethode unter 3": [
    63,
-   81.2,
-   63.1,
-   91.9
+   82.8,
+   66.3,
+   92.6
   ],
   "heute | passt | kern | einzelmethode unter 5": [
    325,
    49.8,
-   45.2,
-   54.4
+   45.1,
+   54.6
   ],
   "heute | passt | kern | grossmethode unter 3": [
    63,
-   79.9,
-   68.9,
-   88.4
+   76.7,
+   63.2,
+   86.5
   ],
   "wlo-passt | verwendet | voll | einzelmethode unter 5": [
    324,
-   61.0,
-   54.4,
-   69.7
+   62.3,
+   55.7,
+   70.8
   ],
   "wlo-passt | verwendet | voll | grossmethode unter 3": [
    44,
@@ -407,21 +407,21 @@
   ],
   "wlo-passt | verwendet | kern | einzelmethode unter 5": [
    324,
-   56.3,
-   49.3,
-   65.0
+   56.0,
+   49.1,
+   64.5
   ],
   "wlo-passt | verwendet | kern | grossmethode unter 3": [
    44,
-   75.0,
-   61.9,
-   88.2
+   78.4,
+   67.9,
+   89.5
   ],
   "wlo-passt | passt | voll | einzelmethode unter 5": [
    325,
-   67.5,
-   60.8,
-   75.1
+   68.3,
+   62.3,
+   75.0
   ],
   "wlo-passt | passt | voll | grossmethode unter 3": [
    63,
@@ -431,119 +431,119 @@
   ],
   "wlo-passt | passt | kern | einzelmethode unter 5": [
    325,
-   60.9,
-   55.0,
-   67.8
+   60.8,
+   55.1,
+   67.4
   ],
   "wlo-passt | passt | kern | grossmethode unter 3": [
    63,
-   85.4,
-   77.3,
+   86.0,
+   77.6,
    92.7
   ],
   "abl-passt | verwendet | voll | einzelmethode unter 5": [
    324,
-   56.9,
-   49.1,
-   66.0
+   60.6,
+   53.4,
+   69.7
   ],
   "abl-passt | verwendet | voll | grossmethode unter 3": [
    44,
-   76.1,
-   61.3,
-   88.3
+   75.0,
+   62.2,
+   91.3
   ],
   "abl-passt | verwendet | kern | einzelmethode unter 5": [
    324,
-   46.7,
-   42.0,
-   53.1
+   48.4,
+   43.4,
+   55.3
   ],
   "abl-passt | verwendet | kern | grossmethode unter 3": [
    44,
    68.2,
-   54.1,
-   83.8
+   53.3,
+   81.3
   ],
   "abl-passt | passt | voll | einzelmethode unter 5": [
    325,
-   60.0,
-   53.8,
-   66.8
+   64.3,
+   59.5,
+   69.9
   ],
   "abl-passt | passt | voll | grossmethode unter 3": [
    63,
-   79.6,
-   65.2,
-   90.0
+   84.4,
+   75.0,
+   93.8
   ],
   "abl-passt | passt | kern | einzelmethode unter 5": [
    325,
-   51.7,
-   46.3,
-   55.2
+   52.9,
+   48.2,
+   56.5
   ],
   "abl-passt | passt | kern | grossmethode unter 3": [
    63,
-   71.2,
-   56.4,
-   81.4
+   74.3,
+   62.7,
+   83.1
   ],
   "abl+wlo | verwendet | voll | einzelmethode unter 5": [
    324,
-   64.0,
-   57.1,
-   72.9
+   65.6,
+   58.6,
+   73.9
   ],
   "abl+wlo | verwendet | voll | grossmethode unter 3": [
    44,
-   78.4,
-   64.7,
-   90.9
+   80.7,
+   70.8,
+   92.3
   ],
   "abl+wlo | verwendet | kern | einzelmethode unter 5": [
    324,
-   50.3,
-   44.0,
-   57.6
+   53.2,
+   46.8,
+   60.6
   ],
   "abl+wlo | verwendet | kern | grossmethode unter 3": [
    44,
-   76.1,
-   64.3,
-   88.3
+   78.4,
+   66.7,
+   90.0
   ],
   "abl+wlo | passt | voll | einzelmethode unter 5": [
    325,
-   68.7,
-   63.5,
-   74.7
+   68.4,
+   63.3,
+   74.0
   ],
   "abl+wlo | passt | voll | grossmethode unter 3": [
    63,
-   87.6,
-   80.1,
-   94.7
+   84.4,
+   75.0,
+   92.1
   ],
   "abl+wlo | passt | kern | einzelmethode unter 5": [
    325,
-   56.8,
-   51.0,
-   61.0
+   57.7,
+   51.6,
+   62.1
   ],
   "abl+wlo | passt | kern | grossmethode unter 3": [
    63,
-   81.2,
-   68.9,
-   90.0
+   84.4,
+   73.6,
+   92.6
   ]
  },
  "d2_gegen_heute": {
   "wlo-passt | verwendet | voll | einzelmethode unter 5": [
    324,
-   5.5,
-   1.4,
-   9.1
+   5.1,
+   1.1,
+   8.1
   ],
   "wlo-passt | verwendet | voll | grossmethode unter 3": [
    44,
@@ -553,135 +553,135 @@
   ],
   "wlo-passt | verwendet | kern | einzelmethode unter 5": [
    324,
-   5.4,
-   1.9,
-   8.6
+   5.3,
+   1.7,
+   8.7
   ],
   "wlo-passt | verwendet | kern | grossmethode unter 3": [
    44,
-   0.0,
-   -8.1,
-   6.2
+   8.0,
+   1.4,
+   16.7
   ],
   "wlo-passt | passt | voll | einzelmethode unter 5": [
    325,
-   11.6,
-   6.6,
-   16.6
+   11.1,
+   6.7,
+   15.3
   ],
   "wlo-passt | passt | voll | grossmethode unter 3": [
    63,
-   4.8,
-   -4.3,
-   21.0
+   3.2,
+   -5.5,
+   18.6
   ],
   "wlo-passt | passt | kern | einzelmethode unter 5": [
    325,
-   11.1,
+   11.0,
    7.6,
-   15.1
+   15.2
   ],
   "wlo-passt | passt | kern | grossmethode unter 3": [
    63,
-   5.6,
-   -1.9,
-   15.4
+   9.3,
+   2.2,
+   20.8
   ],
   "abl-passt | verwendet | voll | einzelmethode unter 5": [
    324,
-   1.5,
-   -3.9,
-   7.3
+   3.4,
+   -0.7,
+   7.8
   ],
   "abl-passt | verwendet | voll | grossmethode unter 3": [
    44,
-   -1.1,
-   -8.0,
-   6.7
+   -2.3,
+   -11.0,
+   12.1
   ],
   "abl-passt | verwendet | kern | einzelmethode unter 5": [
    324,
-   -4.2,
-   -12.9,
-   2.9
+   -2.4,
+   -10.0,
+   4.2
   ],
   "abl-passt | verwendet | kern | grossmethode unter 3": [
    44,
-   -6.8,
-   -18.2,
-   3.1
+   -2.3,
+   -15.6,
+   10.7
   ],
   "abl-passt | passt | voll | einzelmethode unter 5": [
    325,
-   4.1,
-   -1.0,
-   9.3
+   7.0,
+   3.7,
+   10.6
   ],
   "abl-passt | passt | voll | grossmethode unter 3": [
    63,
-   -1.6,
-   -11.8,
-   14.3
+   1.6,
+   -10.0,
+   19.5
   ],
   "abl-passt | passt | kern | einzelmethode unter 5": [
    325,
-   2.0,
-   -4.4,
-   6.3
+   3.1,
+   -2.2,
+   7.2
   ],
   "abl-passt | passt | kern | grossmethode unter 3": [
    63,
-   -8.7,
-   -19.6,
-   2.6
+   -2.4,
+   -13.6,
+   10.7
   ],
   "abl+wlo | verwendet | voll | einzelmethode unter 5": [
    324,
-   8.5,
-   4.0,
-   12.8
+   8.4,
+   3.8,
+   12.2
   ],
   "abl+wlo | verwendet | voll | grossmethode unter 3": [
    44,
-   1.1,
-   -2.1,
-   8.7
+   3.4,
+   -5.4,
+   16.3
   ],
   "abl+wlo | verwendet | kern | einzelmethode unter 5": [
    324,
-   -0.5,
-   -7.0,
-   4.3
+   2.5,
+   -4.2,
+   7.2
   ],
   "abl+wlo | verwendet | kern | grossmethode unter 3": [
    44,
-   1.1,
-   -10.0,
-   10.5
+   8.0,
+   -1.2,
+   19.1
   ],
   "abl+wlo | passt | voll | einzelmethode unter 5": [
    325,
-   12.9,
-   8.7,
-   16.7
+   11.2,
+   7.0,
+   14.7
   ],
   "abl+wlo | passt | voll | grossmethode unter 3": [
    63,
-   6.3,
-   -4.3,
-   24.2
+   1.6,
+   -8.6,
+   18.4
   ],
   "abl+wlo | passt | kern | einzelmethode unter 5": [
    325,
-   7.0,
-   0.8,
-   10.9
+   7.8,
+   2.2,
+   11.4
   ],
   "abl+wlo | passt | kern | grossmethode unter 3": [
    63,
-   1.3,
-   -9.1,
-   11.5
+   7.7,
+   -0.3,
+   20.4
   ]
  },
  "zurueckgehalten_messung": {
@@ -693,189 +693,189 @@
   ],
   "heute | verwendet | voll | grossmethode unter 3": [
    1397,
-   66.0,
-   63.4,
-   68.4
+   61.9,
+   59.4,
+   64.5
   ],
   "heute | verwendet | kern | einzelmethode unter 5": [
    6806,
+   10.8,
    10.5,
-   10.1,
-   10.8
+   11.2
   ],
   "heute | verwendet | kern | grossmethode unter 3": [
    1397,
-   63.1,
-   60.7,
-   65.6
+   60.3,
+   57.8,
+   62.9
   ],
   "heute | passt | voll | einzelmethode unter 5": [
    6860,
-   22.7,
-   22.3,
-   23.0
+   22.9,
+   22.6,
+   23.3
   ],
   "heute | passt | voll | grossmethode unter 3": [
    2768,
-   79.1,
-   77.7,
-   80.4
+   75.8,
+   74.3,
+   77.2
   ],
   "heute | passt | kern | einzelmethode unter 5": [
    6860,
-   18.3,
-   18.0,
-   18.7
+   18.7,
+   18.4,
+   19.0
   ],
   "heute | passt | kern | grossmethode unter 3": [
    2768,
-   71.9,
-   70.4,
-   73.4
+   68.4,
+   66.8,
+   69.9
   ],
   "wlo-passt | verwendet | voll | einzelmethode unter 5": [
    6803,
    14.1,
    13.7,
-   14.6
+   14.5
   ],
   "wlo-passt | verwendet | voll | grossmethode unter 3": [
    1397,
-   67.0,
-   64.5,
-   69.4
+   67.3,
+   64.9,
+   69.7
   ],
   "wlo-passt | verwendet | kern | einzelmethode unter 5": [
    6803,
-   12.1,
-   11.7,
-   12.6
+   12.0,
+   11.6,
+   12.4
   ],
   "wlo-passt | verwendet | kern | grossmethode unter 3": [
    1397,
-   64.3,
-   61.9,
-   66.8
+   64.0,
+   61.5,
+   66.6
   ],
   "wlo-passt | passt | voll | einzelmethode unter 5": [
    6860,
-   26.3,
-   26.0,
-   26.7
+   26.7,
+   26.4,
+   27.0
   ],
   "wlo-passt | passt | voll | grossmethode unter 3": [
    2768,
-   82.7,
-   81.5,
-   84.0
+   81.9,
+   80.6,
+   83.1
   ],
   "wlo-passt | passt | kern | einzelmethode unter 5": [
    6860,
-   22.8,
-   22.5,
-   23.1
+   22.9,
+   22.6,
+   23.2
   ],
   "wlo-passt | passt | kern | grossmethode unter 3": [
    2768,
-   77.9,
-   76.5,
-   79.2
+   74.1,
+   72.6,
+   75.5
   ],
   "abl-passt | verwendet | voll | einzelmethode unter 5": [
    6803,
-   20.7,
-   20.2,
-   21.2
+   20.0,
+   19.5,
+   20.5
   ],
   "abl-passt | verwendet | voll | grossmethode unter 3": [
    1397,
+   85.2,
    83.3,
-   81.4,
-   85.2
+   86.9
   ],
   "abl-passt | verwendet | kern | einzelmethode unter 5": [
    6803,
-   22.3,
-   21.7,
-   22.8
+   22.1,
+   21.6,
+   22.7
   ],
   "abl-passt | verwendet | kern | grossmethode unter 3": [
    1397,
-   83.1,
-   81.2,
-   85.0
+   83.5,
+   81.5,
+   85.3
   ],
   "abl-passt | passt | voll | einzelmethode unter 5": [
    6860,
-   33.7,
-   33.4,
-   34.1
+   33.6,
+   33.2,
+   34.0
   ],
   "abl-passt | passt | voll | grossmethode unter 3": [
    2768,
-   92.8,
-   91.9,
-   93.6
+   93.3,
+   92.4,
+   94.0
   ],
   "abl-passt | passt | kern | einzelmethode unter 5": [
    6860,
    34.1,
    33.7,
-   34.4
+   34.5
   ],
   "abl-passt | passt | kern | grossmethode unter 3": [
    2768,
-   92.0,
-   91.1,
-   92.9
+   92.6,
+   91.6,
+   93.4
   ],
   "abl+wlo | verwendet | voll | einzelmethode unter 5": [
    6803,
-   24.8,
-   24.2,
-   25.3
+   26.3,
+   25.7,
+   26.8
   ],
   "abl+wlo | verwendet | voll | grossmethode unter 3": [
    1397,
-   85.5,
-   83.7,
-   87.4
+   87.0,
+   85.2,
+   88.7
   ],
   "abl+wlo | verwendet | kern | einzelmethode unter 5": [
    6803,
-   23.5,
-   22.9,
-   24.0
+   23.8,
+   23.3,
+   24.4
   ],
   "abl+wlo | verwendet | kern | grossmethode unter 3": [
    1397,
-   82.8,
-   80.8,
-   84.7
+   84.3,
+   82.4,
+   86.1
   ],
   "abl+wlo | passt | voll | einzelmethode unter 5": [
    6860,
-   37.9,
-   37.5,
-   38.2
+   38.4,
+   38.1,
+   38.8
   ],
   "abl+wlo | passt | voll | grossmethode unter 3": [
    2768,
-   93.5,
-   92.7,
-   94.3
+   93.8,
+   93.0,
+   94.6
   ],
   "abl+wlo | passt | kern | einzelmethode unter 5": [
    6860,
-   35.2,
-   34.8,
-   35.5
+   35.5,
+   35.1,
+   35.9
   ],
   "abl+wlo | passt | kern | grossmethode unter 3": [
    2768,
-   92.2,
-   91.2,
-   93.0
+   92.9,
+   92.0,
+   93.7
   ]
  },
  "zurueckgehalten_gegen_heute": {
@@ -883,109 +883,109 @@
    6803,
    2.4,
    2.0,
-   2.8
+   2.7
   ],
   "wlo-passt | verwendet | voll | grossmethode unter 3": [
    1397,
-   1.0,
-   -0.7,
-   2.8
+   5.4,
+   3.6,
+   7.2
   ],
   "wlo-passt | verwendet | kern | einzelmethode unter 5": [
    6803,
-   1.7,
-   1.4,
-   2.0
+   1.2,
+   0.8,
+   1.5
   ],
   "wlo-passt | verwendet | kern | grossmethode unter 3": [
    1397,
-   1.2,
-   -0.5,
-   3.0
+   3.7,
+   2.1,
+   5.4
   ],
   "wlo-passt | passt | voll | einzelmethode unter 5": [
    6860,
    3.7,
    3.4,
-   3.9
+   4.0
   ],
   "wlo-passt | passt | voll | grossmethode unter 3": [
    2768,
-   3.7,
-   2.5,
-   4.8
+   6.1,
+   4.9,
+   7.3
   ],
   "wlo-passt | passt | kern | einzelmethode unter 5": [
    6860,
-   4.5,
    4.2,
-   4.7
+   4.0,
+   4.5
   ],
   "wlo-passt | passt | kern | grossmethode unter 3": [
    2768,
-   5.9,
+   5.7,
    4.6,
-   7.1
+   6.8
   ],
   "abl-passt | verwendet | voll | einzelmethode unter 5": [
    6803,
-   9.0,
-   8.5,
-   9.5
+   8.2,
+   7.8,
+   8.7
   ],
   "abl-passt | verwendet | voll | grossmethode unter 3": [
    1397,
-   17.4,
-   15.3,
-   19.5
+   23.3,
+   21.0,
+   25.5
   ],
   "abl-passt | verwendet | kern | einzelmethode unter 5": [
    6803,
-   11.8,
    11.3,
-   12.3
+   10.8,
+   11.8
   ],
   "abl-passt | verwendet | kern | grossmethode unter 3": [
    1397,
-   20.0,
-   17.9,
-   22.2
+   23.2,
+   20.8,
+   25.3
   ],
   "abl-passt | passt | voll | einzelmethode unter 5": [
    6860,
-   11.1,
    10.7,
-   11.4
+   10.3,
+   11.0
   ],
   "abl-passt | passt | voll | grossmethode unter 3": [
    2768,
-   13.7,
-   12.5,
-   15.1
+   17.5,
+   16.1,
+   18.9
   ],
   "abl-passt | passt | kern | einzelmethode unter 5": [
    6860,
-   15.7,
-   15.3,
-   16.1
+   15.4,
+   15.0,
+   15.8
   ],
   "abl-passt | passt | kern | grossmethode unter 3": [
    2768,
-   20.1,
-   18.7,
-   21.5
+   24.2,
+   22.6,
+   25.7
   ],
   "abl+wlo | verwendet | voll | einzelmethode unter 5": [
    6803,
-   13.1,
-   12.5,
-   13.6
+   14.5,
+   14.0,
+   15.1
   ],
   "abl+wlo | verwendet | voll | grossmethode unter 3": [
    1397,
-   19.6,
-   17.5,
-   21.7
+   25.1,
+   22.8,
+   27.4
   ],
   "abl+wlo | verwendet | kern | einzelmethode unter 5": [
    6803,
@@ -995,21 +995,21 @@
   ],
   "abl+wlo | verwendet | kern | grossmethode unter 3": [
    1397,
-   19.6,
-   17.6,
-   21.8
+   23.9,
+   21.7,
+   26.2
   ],
   "abl+wlo | passt | voll | einzelmethode unter 5": [
    6860,
-   15.2,
-   14.8,
-   15.6
+   15.5,
+   15.1,
+   15.9
   ],
   "abl+wlo | passt | voll | grossmethode unter 3": [
    2768,
-   14.5,
-   13.3,
-   15.7
+   18.0,
+   16.7,
+   19.4
   ],
   "abl+wlo | passt | kern | einzelmethode unter 5": [
    6860,
@@ -1019,9 +1019,9 @@
   ],
   "abl+wlo | passt | kern | grossmethode unter 3": [
    2768,
-   20.2,
-   18.8,
-   21.7
+   24.5,
+   22.9,
+   26.0
   ]
  },
  "phasenwert_zurueckgehalten": {

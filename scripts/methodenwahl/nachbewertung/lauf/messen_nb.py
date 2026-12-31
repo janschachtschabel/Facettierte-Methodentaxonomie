@@ -64,8 +64,9 @@ class Gewichtet(EM.Mehr):
         X, Y = self.matrix(faelle), np.zeros((len(faelle), len(ix)), np.float32)
         for i, f in enumerate(faelle):
             g = f.get('gewicht') or {}
+            z = f.get('zeilengewicht', 1.0)
             for k in f['methoden']:
-                Y[i, ix[k]] = g.get(k, 1.0)
+                Y[i, ix[k]] = z * g.get(k, 1.0)
         N, K, form = Y.sum(1, keepdims=True), len(ix), (len(self.sm), len(self.mm))
 
         def ziel(t):
@@ -80,8 +81,13 @@ class Gewichtet(EM.Mehr):
         self.b, self.W = t[:K].astype(np.float32), t[K:].reshape(form).astype(np.float32)
 
 
+# 400 statt 150 Runden: Mit den 27.815 Abläufen kamen die Köpfe, die nur WLO kennt, nach 150 Runden noch nicht über die Schwelle der
+# Tabelle (Gewicht unter 0,05; geprüft 31.12.2026). Für alle Varianten gleich, damit der Vergleich gepaart bleibt.
+RUNDEN = 400
+
+
 def bau(faelle, katalog, neu):
-    return Gewichtet(EM.mit_e(faelle), katalog, T.FELDER + neu)
+    return Gewichtet(EM.mit_e(faelle), katalog, T.FELDER + neu, runden=RUNDEN)
 
 
 def ziel_setzen(faelle, art):
@@ -124,27 +130,50 @@ def raenge_ziel(S, faelle, methoden, gesucht_von, nur=None):
     return EM.raenge(S, [{**f, 'methoden': gesucht_von(f)} for f in faelle], methoden, nur)
 
 
+def e_aus_etiketten(lab, vokabular):
+    """Merkmale der Stunde unter den Namen der Elemente aus den Etiketten des Pakets (ohne keine-angabe), wie faelle_laden."""
+    m2 = {}
+    for k, v in lab.items():
+        w = [y for y in (v if isinstance(v, list) else [v]) if y and y != 'keine-angabe']
+        if w:
+            m2[k] = w if (isinstance(v, list) or k not in T.FELDER) else w[0]
+    e = EM.am_element(m2)
+    e = {k: v for k, v in ((k, v if k in T.FELDER else [w for w in v if w in vokabular.get(k, ())]) for k, v in e.items()) if v}
+    if lab.get('fach'):
+        e['fach'] = sorted(lab['fach'])
+    return e
+
+
+def vokabular_laden():
+    with open(os.path.join(W, 'data/elementmerkmale.json'), encoding='utf8') as f:
+        return {m['id']: set(m['werte']) for m in json.load(f)['merkmale']}
+
+
+def mit_paket(faelle):
+    """WLO-Fälle um die Köpfe des Trainingspakets ergänzen, die weder Lesungen noch Kernfelder liefern (etwa die sechs Merkmale
+    lernzielniveau, weltbezug, repraesentation, vorwissen, ansatz, anleitung). Vorhandene Werte bleiben."""
+    voc = vokabular_laden()
+    lab = {d['fall']: d['labels'] for d in zeilen(NM6 + 'daten.jsonl') if d['fall'].startswith('x-')}
+    n = 0
+    for f in faelle:
+        if f['fall'] in lab:
+            zu = {k: v for k, v in e_aus_etiketten(lab[f['fall']], voc).items() if k not in f['e']}
+            f['e'].update(zu)
+            n += bool(zu)
+    return n
+
+
 def ablaeufe_laden(datei, faelle_datei, urteil_datei):
     """Abläufe wie WLO-Fälle: 'e' aus den Etiketten des Pakets (85 Köpfe, ohne keine-angabe), 'urteil' je Methode (höchstes über die Phasen),
     'methoden' = verwendet (Vereinigung über die Phasen)."""
-    with open(os.path.join(W, 'data/elementmerkmale.json'), encoding='utf8') as f:
-        vokabular = {m['id']: set(m['werte']) for m in json.load(f)['merkmale']}
+    vokabular = vokabular_laden()
     U = {d['fall']: d for d in zeilen(os.path.join(D, urteil_datei))}
     F = {d['fall']: d for d in zeilen(os.path.join(D, faelle_datei))}
     aus = []
     for d in zeilen(datei):
         if d['fall'] not in U:
             continue
-        lab = d['labels']
-        m2 = {}
-        for k, v in lab.items():
-            w = [y for y in (v if isinstance(v, list) else [v]) if y and y != 'keine-angabe']
-            if w:
-                m2[k] = w if (isinstance(v, list) or k not in T.FELDER) else w[0]
-        e = EM.am_element(m2)
-        e = {k: v for k, v in ((k, v if k in T.FELDER else [w for w in v if w in vokabular.get(k, ())]) for k, v in e.items()) if v}
-        if 'fach' in lab and lab['fach']:
-            e['fach'] = sorted(lab['fach'])
+        e = e_aus_etiketten(d['labels'], vokabular)
         urteil = collections.defaultdict(int)
         for p in U[d['fall']]['phasen']:
             for k, u in p['u'].items():
@@ -238,6 +267,7 @@ def main(ziel):
     B = AK.mit_fach([f for f in EM.faelle_laden(E, ORDNER, HEUTE + ',' + DAZU) if f['fall'] in fa], AK.fach_je_fall(os.path.join(E, 'fach.jsonl')))
     ordnung = {f['fall']: i for i, f in enumerate(A)}
     B.sort(key=lambda f: ordnung[f['fall']])
+    log('Köpfe aus dem Paket ergänzt bei', mit_paket(B), 'WLO-Fällen')
     uw = {d['fall']: {k: int(v) for k, v in d['phasen'][0]['u'].items()} for d in zeilen(os.path.join(D, 'urteile-wlo.jsonl'))}
     d2 = {d['fall'] for d in zeilen(os.path.join(D, 'faelle-wlo.jsonl')) if d.get('d2')}
     for f in B:

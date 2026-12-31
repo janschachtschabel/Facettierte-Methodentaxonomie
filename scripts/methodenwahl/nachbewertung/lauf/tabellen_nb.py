@@ -31,6 +31,7 @@ def main(ordner):
     A = EM.faelle_laden(M.E, M.ORDNER, M.HEUTE)
     fa = {f['fall'] for f in A}
     B = AK.mit_fach([f for f in EM.faelle_laden(M.E, M.ORDNER, M.HEUTE + ',' + M.DAZU) if f['fall'] in fa], AK.fach_je_fall(os.path.join(M.E, 'fach.jsonl')))
+    M.log('Köpfe aus dem Paket ergänzt bei', M.mit_paket(B), 'WLO-Fällen')
     uw = {d['fall']: {k: int(v) for k, v in d['phasen'][0]['u'].items()} for d in M.zeilen(os.path.join(M.D, 'urteile-wlo.jsonl'))}
     for f in B:
         f['urteil'] = uw.get(f['fall'])
@@ -56,7 +57,7 @@ def main(ordner):
         u = M.elementteil(Wp, Wp, m.methoden, profile, el_merkmale, grund)
         t = m.tabelle(EM.mit_e(lern), katalog, phasen)
         t['faelle'] = len(B) if v == 'wlo-passt' else len(B) + len(AB) // 2
-        t['hinweis'] = (f'Erzeugt von skripte/tabellen_nb.py ({v}: Ziel „passt“ aus der Nachbewertung, Urteil 2 voll, 1 halb; alle Köpfe, lückenfest '
+        t['hinweis'] = (f'Erzeugt von scripts/methodenwahl/nachbewertung/lauf/tabellen_nb.py ({v}: Ziel „passt“ aus der Nachbewertung, Urteil 2 voll, 1 halb; alle Köpfe, lückenfest, 400 Runden, '
                         'mit Kopie; Phasenteil unverändert); nicht von Hand ändern.')
         os.makedirs(os.path.join(ordner, v), exist_ok=True)
         json.dump(t, open(os.path.join(ordner, v, 'methodenwerte.json'), 'w', encoding='utf8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
