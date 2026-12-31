@@ -131,20 +131,37 @@ describe('Methodenwerte in der Planung', () => {
     expect({ ...plan(mit, zwei), dauerMs: 0 }).toEqual({ ...plan(ohne, zwei), dauerMs: 0 });
   });
 
-  it('Schrittwahl zum Messen: „heute“ ist der Standard, die Arten v1 bis v3 ändern nur die Methoden, nicht die Schritte', () => {
-    expect(schrittwahl.art).toBe('heute');
-    const vorher = plan(mit, anfrage);
+  it('Schrittwahl: v3 ist der Standard (Messung 31.12.), die Arten ändern nur die Methoden, nicht die Schritte', () => {
+    expect(schrittwahl.art).toBe('v3');
+    const v3 = plan(mit, anfrage);
     try {
+      schrittwahl.art = 'heute';
+      const vorher = plan(mit, anfrage);
       for (const art of ['v1', 'v2', 'v3'] as const) {
         schrittwahl.art = art;
         const r = plan(mit, anfrage);
         expect(r.schritte!.map((s) => s.schrittId ?? s.label)).toEqual(vorher.schritte!.map((s) => s.schrittId ?? s.label));
         expect(r.schritte!.every((s) => s.baustein)).toBe(true);
       }
-      schrittwahl.art = 'v3';
-      expect(methoden(plan(mit, anfrage))).not.toEqual(methoden(vorher));
+      expect(methoden(v3)).not.toEqual(methoden(vorher));
     } finally {
-      schrittwahl.art = 'heute';
+      schrittwahl.art = 'v3';
+    }
+  });
+
+  it('Phasenteil (Merkmale je Phase) wirkt nur auf Wunsch und nur mit Methodenwerten', () => {
+    expect(schrittwahl.phasenteil).toBe(false);
+    expect(data.phasenteil?.variante).toBe('b-ohne');
+    const vorher = plan(mit, anfrage);
+    try {
+      schrittwahl.phasenteil = true;
+      const r = plan(mit, anfrage);
+      expect(r.schritte!.map((s) => s.schrittId ?? s.label)).toEqual(vorher.schritte!.map((s) => s.schrittId ?? s.label));
+      expect(methoden(r)).not.toEqual(methoden(vorher));
+      const ohneMerkmale = { text, zieltyp: 'urteilsbildung' };
+      expect(methoden(plan(mit, ohneMerkmale))).toEqual(methoden(plan(ohne, ohneMerkmale)));
+    } finally {
+      schrittwahl.phasenteil = false;
     }
   });
 

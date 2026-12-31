@@ -5,6 +5,7 @@
  * Der Wert einer Methode ist die Summe ihrer Paare und eines Grundgewichts. Jeder Beitrag lässt sich nennen, und auch eine
  * neue Methode bekommt über ihre Merkmale einen Wert.
  */
+import { wertMitPhase, type Phasenteil } from './phasenteil.js';
 import { STUNDENMERKMALE, STUNDENMERKMALE_MIN, stundenmerkmaleGesetzt } from './kettenwerte.js';
 import type { Baustein } from './types.js';
 
@@ -159,11 +160,16 @@ export function nachMethodenwert<T extends Baustein>(
   fest: ReadonlySet<string> = new Set(),
   /** Weiterer Teil des Werts, etwa aus den Merkmalen der Elemente (elementgewichte.ts). */
   zusatz: (b: T) => number = () => 0,
-  art: 'rangsumme' | 'wert' = 'rangsumme'
+  art: 'rangsumme' | 'wert' = 'rangsumme',
+  /** Gelernter Phasenteil mit der Stelle des Schritts (phasenteil.ts); ohne ihn Stundenwert + Phasenwert wie bisher. */
+  phase?: { teil: Phasenteil; stelle: string }
 ): T[] {
-  const frei = kandidaten
-    .filter((b) => !fest.has(b.kennung))
-    .map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) + phasenwert(t, funktionen, b.kennung) + zusatz(b) }));
+  const wert = (b: T) => {
+    const stundenwert = methodenwert(t, stunde, b) + zusatz(b);
+    const pw = phasenwert(t, funktionen, b.kennung);
+    return phase ? wertMitPhase(phase.teil, stundenwert, pw, funktionen, phase.stelle, b) : stundenwert + pw;
+  };
+  const frei = kandidaten.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: wert(b) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
   if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
   else frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);

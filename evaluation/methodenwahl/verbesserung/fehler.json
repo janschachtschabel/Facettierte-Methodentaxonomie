@@ -1,0 +1,175 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/verbesserung/PLAN.md (A1, A2)",
+ "a1_rangfolge_faltentabellen": {
+  "wlo": {
+   "faelle": 1572,
+   "treffer_anteil_je_fall": {
+    "unter 1": 30.3,
+    "unter 5": 64.8,
+    "unter 10": 76.9
+   },
+   "platz_der_verwendeten": {
+    "später": 127,
+    "6-10": 303,
+    "2-5": 799,
+    "1": 626,
+    "21-50": 227,
+    "11-20": 255
+   },
+   "nichttreffer": 912,
+   "ursache": {
+    "Platz 6-10": 287,
+    "Platz 11-20": 236,
+    "Platz 21-50": 212,
+    "Platz später": 94,
+    "selten (unter 20 Lernfälle)": 83
+   },
+   "nichttreffer_mit_passt_gut_unter_5": 745,
+   "verwendet_nicht_gewertet": {
+    "grossform": 220,
+    "nicht_unter_den_methoden": 27
+   }
+  },
+  "d2": {
+   "faelle": 302,
+   "treffer_anteil_je_fall": {
+    "unter 1": 28.3,
+    "unter 5": 62.4,
+    "unter 10": 74.6
+   },
+   "platz_der_verwendeten": {
+    "später": 19,
+    "6-10": 62,
+    "2-5": 154,
+    "1": 117,
+    "21-50": 51,
+    "11-20": 61
+   },
+   "nichttreffer": 193,
+   "ursache": {
+    "Platz 6-10": 61,
+    "Platz 11-20": 58,
+    "Platz 21-50": 51,
+    "Platz später": 14,
+    "selten (unter 20 Lernfälle)": 9
+   },
+   "nichttreffer_mit_passt_gut_unter_5": 163,
+   "verwendet_nicht_gewertet": {
+    "grossform": 46,
+    "nicht_unter_den_methoden": 3
+   }
+  }
+ },
+ "a1_rangfolge_ausgeliefert_in_sample": {
+  "wlo": {
+   "faelle": 1572,
+   "treffer_anteil_je_fall": {
+    "unter 1": 33.2,
+    "unter 5": 68.2,
+    "unter 10": 81.4
+   }
+  },
+  "d2": {
+   "faelle": 302,
+   "treffer_anteil_je_fall": {
+    "unter 1": 30.7,
+    "unter 5": 64.7,
+    "unter 10": 80.8
+   }
+  }
+ },
+ "a2_plan": {
+  "app": {
+   "faelle": 1578,
+   "verwendete_einzelmethoden": 2364,
+   "im_plan": 4.9,
+   "verschiedene_methoden_in_plaenen": 109,
+   "haeufigste": [
+    [
+     "blitz-anwendung",
+     563
+    ],
+    [
+     "partnerarbeit",
+     534
+    ],
+    [
+     "stummer-impuls",
+     531
+    ],
+    [
+     "lern-bingo",
+     485
+    ],
+    [
+     "selbstevaluation-bogen",
+     284
+    ]
+   ]
+  },
+  "wert": {
+   "faelle": 1578,
+   "verwendete_einzelmethoden": 2364,
+   "im_plan": 17.9,
+   "verschiedene_methoden_in_plaenen": 151,
+   "haeufigste": [
+    [
+     "blitz-anwendung",
+     576
+    ],
+    [
+     "ergebnissicherung-plenum",
+     469
+    ],
+    [
+     "lern-bingo",
+     462
+    ],
+    [
+     "stummer-impuls",
+     403
+    ],
+    [
+     "tps",
+     378
+    ]
+   ],
+   "schritte_mit_verwendeter_unter_den_kandidaten": 44.7
+  },
+  "haelfte": {
+   "faelle": 1578,
+   "verwendete_einzelmethoden": 2364,
+   "im_plan": 11.8,
+   "verschiedene_methoden_in_plaenen": 141,
+   "haeufigste": [
+    [
+     "blitz-anwendung",
+     574
+    ],
+    [
+     "stummer-impuls",
+     544
+    ],
+    [
+     "lern-bingo",
+     470
+    ],
+    [
+     "partnerarbeit",
+     467
+    ],
+    [
+     "tps",
+     431
+    ]
+   ],
+   "schritte_mit_verwendeter_unter_den_kandidaten": 46.3
+  }
+ },
+ "hinweise": {
+  "a1": "Rangfolge aller Einzelmethoden nach Methodenwert und Elementteil, Tabelle der Falte ohne den Fall (fünf Falten nach Anbieter); Treffer je Fall = Anteil der verwendeten Einzelmethoden unter den ersten n.",
+  "a2": "Plan der App (messen.mts wlo, Tabellen der Falten), 1.578 WLO-Beiträge mit verwendeter Einzelmethode; im_plan = Anteil der verwendeten Einzelmethoden, die im Plan stehen. wert: jeder Schritt ordnet die Kandidaten der Regeln nur nach dem Stundenwert (Obergrenze, ohne feste Plätze, auch in Einstieg und Sicherung). haelfte: Rangsumme mit doppeltem Gewicht des Wertplatzes.",
+  "werte_entfernt": "Werte, die die App als Anfrage ablehnt, sind entfernt (plan_faelle.py, gezählt in der Ausgabe); nicht übergeben: affektives-ziel, fach, gruppengroesse, differenzierung, foerderbedarf."
+ }
+}
