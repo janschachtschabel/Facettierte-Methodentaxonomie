@@ -169,3 +169,19 @@ Nur Messung. App-Code bleibt unverändert, die Messpunkte sind lokal und werden 
 - Maß: mindestens eine gut passende Methode unter der Wahl und 3 Alternativen je Schritt.
 - Gemessen an den zurückgehaltenen Abläufen und an WLO, main vorher gegen nachher.
 - Nicht beurteilte Kandidaten werden getrennt ausgewiesen. Kein Sprachmodell wird nachgefragt.
+
+### 1b: Regeln lockern (31.12., 21:00, vor der Rechnung)
+
+Aus der Verlustanalyse. Nur Messung, mit lokalen Messpunkten in `zuordnung.ts`, die nicht committet werden.
+
+**Varianten** (`messen.mts --regeln=…`):
+- S1,5: Eine Methode passt in den Schritt, wenn ihre Mindestdauer höchstens das 1,5-Fache der Schrittzeit beträgt.
+- S2: wie S1,5, mit dem Doppelten der Schrittzeit.
+- S99: Die Schrittzeit-Regel entfällt.
+- X: „spezialisiert ohne Anlass“ entfällt.
+- S1,5X: S1,5 und X zusammen.
+- Die Neuverteilung der Zeit über die Schritte wird nicht gerechnet, das wäre Code der App. S2 und S99 stehen als stärkere Stufen dafür.
+
+**Gemessen** wird wie oben: WLO, D2, Eingänge der App, zurückgehaltene Abläufe. Dazu Minuten des Plans und Pläne über der Stundenzeit.
+
+**Kein Wählen an Training**, weil es nur feste Stufen gibt. Die Regel wie oben entscheidet.

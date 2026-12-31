@@ -1,0 +1,35 @@
+{
+ "schritte": 35185,
+ "gelernt_an": 10856,
+ "erster_verwendet": 0.4541,
+ "je_c": {
+  "0.1": {
+   "verlust": 1.46818,
+   "erster_bleibt": 0.6653,
+   "gewaehlter_verwendet": 0.5937,
+   "norm": 1.425,
+   "iterationen": 16
+  },
+  "0.01": {
+   "verlust": 1.30311,
+   "erster_bleibt": 0.5567,
+   "gewaehlter_verwendet": 0.6251,
+   "norm": 2.907,
+   "iterationen": 39
+  },
+  "0.001": {
+   "verlust": 1.2439,
+   "erster_bleibt": 0.5323,
+   "gewaehlter_verwendet": 0.6339,
+   "norm": 5.393,
+   "iterationen": 99
+  },
+  "0.0001": {
+   "verlust": 1.22308,
+   "erster_bleibt": 0.5271,
+   "gewaehlter_verwendet": 0.6355,
+   "norm": 9.925,
+   "iterationen": 239
+  }
+ }
+}
