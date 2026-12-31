@@ -96,6 +96,18 @@ export function brauchtThemenmaterial(data: Daten, kennung: string): boolean {
   return m.herkunft.includes('thema') || eigen(data.wloMaterialrollen?.methoden, id) !== undefined;
 }
 
+/**
+ * Die Methode braucht vorbereitetes Material, aber keines zum Thema aus WLO: eine Vorlage wie Beobachtungsbogen, Feedbackkarten oder
+ * Gesprächsleitfaden (Bedarf vorzubereiten oder speziell, nicht nur Ausstattung). „Automatisch zuordnen“ lässt sie dann von der KI erzeugen, nur wenn ein
+ * Sprachmodell hinterlegt ist (Jan, 31.12.2026).
+ */
+export function brauchtVorlage(data: Daten, kennung: string): boolean {
+  const m = eigen(data.materialEntwurf?.auszeichnung.methoden, resolveKennung(kennung, data.weiterleitungen));
+  if (!m || (m.bedarf !== 'vorzubereiten' && m.bedarf !== 'speziell') || brauchtThemenmaterial(data, kennung)) return false;
+  // Nur Geräte und Ausstattung (Hütchen, Seile, Stoppuhr): Da hilft kein Blatt.
+  return m.herkunft.some((h) => h !== 'ausstattung');
+}
+
 /** So viele Materialien bekommt eine Phase mit dieser Methode höchstens: 0, 1 oder 2. */
 export function materialAnzahl(data: Daten, kennung: string): number {
   if (!brauchtThemenmaterial(data, kennung)) return 0;

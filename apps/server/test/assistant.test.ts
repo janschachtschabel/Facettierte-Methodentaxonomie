@@ -730,6 +730,27 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     expect(userPrompt).toContain('Bildungsstufe nicht angegeben');
     expect(userPrompt).not.toContain('Sekundarstufe I');
   });
+  it('Vorlage zur Methode (materialTyp vorlage): eigener Auftrag an das Sprachmodell, ohne Modell eine leere Vorlage', async () => {
+    mockBehavior = 'valid';
+    await appWithKey.inject({
+      method: 'POST',
+      url: '/api/v1/assistant/material',
+      payload: { baustein: 'fishbowl', fach: 'Politik', thema: 'Wahlrecht ab 16', materialTyp: 'vorlage' }
+    });
+    const nachrichten = lastMockBody?.messages as Array<{ content: string }>;
+    expect(nachrichten[0].content).toContain('leere, druckfertige Vorlage');
+    expect(nachrichten[0].content).toContain('keine Musterlösungen');
+    expect(nachrichten[1].content).toContain('MATERIALTYP: vorlage');
+    const ohne = (
+      await appNoKey.inject({ method: 'POST', url: '/api/v1/assistant/material', payload: { baustein: 'fishbowl', thema: 'Wahlrecht ab 16', materialTyp: 'vorlage', mode: 'template' } })
+    ).json();
+    expect(ohne.material).toContain('Vorlage zur Methode');
+    expect(ohne.material).toContain('Beobachtungskarten');
+    const brief = (
+      await appNoKey.inject({ method: 'POST', url: '/api/v1/assistant/briefing', payload: { task: 'material', payload: { baustein: 'fishbowl', thema: 'Wahlrecht', materialTyp: 'vorlage' } } })
+    ).json();
+    expect(brief.llmBriefing.systemPrompt).toContain('leere, druckfertige Vorlage');
+  });
   it('Fix D2: Betrieb im Material richtig gebeugt, Leitplanken im Feld leitplanken, angenommenes Profil bleibt angenommen', async () => {
     const mat = (
       await appNoKey.inject({

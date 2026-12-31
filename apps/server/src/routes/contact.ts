@@ -1,15 +1,14 @@
 import type { FastifyInstance } from 'fastify';
-import { DEFAULT_CONTACT_TO } from '../config.js';
+import { IMPRESSUM_VORGABE, type Impressum } from '../config.js';
 
 /**
- * The address of the legal notice. The server sends no mail: the contact form in the web app opens the
- * visitor's own mail program. The address is handed out on request only, so it never stands in the page
- * source or the script bundle.
+ * Angaben des Impressums (Anschrift, E-Mail, Telefon). Der Server verschickt keine Mail: das Kontaktformular der Web-App
+ * öffnet das eigene Mailprogramm. Die Angaben gibt es nur auf Anfrage und in Teilen, so stehen sie weder im Quelltext der
+ * Seite noch im Skriptbündel. teile: E-Mail als [Name, Domain] (Name des Feldes wie bisher).
  */
-export function registerContactRoutes(app: FastifyInstance) {
+export function registerContactRoutes(app: FastifyInstance, impressum: Impressum = IMPRESSUM_VORGABE) {
   app.get('/api/contact/address', { config: { rateLimit: { max: 120, timeWindow: '1 hour' } } }, async (_req, reply) => {
     reply.header('Cache-Control', 'no-store').header('X-Robots-Tag', 'noindex, nofollow');
-    const [local, domain] = DEFAULT_CONTACT_TO.split('@');
-    return { teile: [local, domain] };
+    return { teile: impressum.email, telefon: impressum.telefon, anschrift: impressum.anschrift };
   });
 }

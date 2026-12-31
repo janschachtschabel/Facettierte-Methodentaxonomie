@@ -612,7 +612,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     fireEvent.click(knopf);
     expect(within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* zurücknehmen$/ }).length).toBe(1);
     zuSchritt(4);
-    fireEvent.click(screen.getByRole('button', { name: /^Material erstellen/ }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Wie du Material zuordnest' })).getByRole('button', { name: /Selbst erstellen/ }));
     expect(screen.getByText(/angehängte Materialien \(1\)/)).toBeTruthy();
     expect(screen.getAllByText(/^Hilfe für /).length).toBeGreaterThan(0);
     zuSchritt(3);
@@ -1511,16 +1511,18 @@ describe('Fünf Schritte: Vorhaben, Methoden, Teilgruppen, Material, Szenario (R
     expect(zeilen.length).toBeGreaterThan(1);
     expect(within(zeilen[0]).getByText('Noch kein Material.')).toBeTruthy();
     const methode = within(zeilen[0]).getByRole('heading', { level: 3 }).textContent!;
-    // Ohne Wahl gilt die erste Phase; die Seitenleiste ist sofort bedienbar.
-    expect(screen.getByRole('heading', { name: `Freies Material für ${methode}` })).toBeTruthy();
-    const anlegen = within(zeilen[1]).getByRole('button', { name: /^Eigenes Material anlegen für / });
-    fireEvent.click(anlegen);
-    expect(anlegen.getAttribute('aria-pressed')).toBe('true');
+    // Beim Betreten ist die erste Phase gewählt; die Tafel ist sofort bedienbar.
+    expect(within(zeilen[0]).getByRole('button', { name: new RegExp(`^Phase .* wählen: `) }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { name: new RegExp(`^Freies Material für ${methode.replace(/[()]/g, '.')} · Phase`) })).toBeTruthy();
+    const wege = within(screen.getByRole('group', { name: 'Wie du Material zuordnest' }));
+    fireEvent.click(within(zeilen[1]).getByRole('button', { name: /^Phase .* wählen: / }));
+    fireEvent.click(wege.getByRole('button', { name: /Selbst erstellen/ }));
+    expect(wege.getByRole('button', { name: /Selbst erstellen/ }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('heading', { name: /^Eigenes Material für / })).toBeTruthy();
-    const suchen = within(zeilen[0]).getByRole('button', { name: `Freies Material suchen für ${methode}` });
-    fireEvent.click(suchen);
-    expect(suchen.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('heading', { name: `Freies Material für ${methode}` })).toBeTruthy();
+    fireEvent.click(within(zeilen[0]).getByRole('button', { name: /^Phase .* wählen: / }));
+    fireEvent.click(wege.getByRole('button', { name: /Bei WirLernenOnline suchen/ }));
+    expect(screen.getByRole('heading', { name: new RegExp(`^Freies Material für ${methode.replace(/[()]/g, '.')} · Phase`) })).toBeTruthy();
+    fireEvent.click(screen.getByText(/^Filter und eigener Link/));
     fireEvent.click(screen.getByRole('button', { name: '+ Eigenen OER-Link ergänzen' }));
     fireEvent.change(screen.getByLabelText('Titel', { exact: true }), { target: { value: 'Brüche addieren (Erklärvideo)' } });
     fireEvent.change(screen.getByLabelText('Direkt-URL (wwwurl)'), { target: { value: 'https://example.org/brueche' } });

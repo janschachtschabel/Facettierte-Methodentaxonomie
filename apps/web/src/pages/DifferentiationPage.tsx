@@ -9,6 +9,9 @@ import { MatrixAuswahlPanel } from '../components/matrix/MatrixAuswahlPanel.js';
 import { TeilgruppenRegeln, passtRegel } from '../components/matrix/TeilgruppenRegeln.js';
 import { useCatalog } from '../data/CatalogContext.js';
 import { MatrixTabelle } from '../components/matrix/MatrixTabelle.js';
+import { KlasseBeschreiben, type GruppeAusText } from '../components/matrix/KlasseBeschreiben.js';
+import { HilfenInMethode } from '../components/matrix/HilfenInMethode.js';
+import { ausgeschlosseneHilfen, wunschAusText } from '@fmt/core';
 import {
   TOP_ANZAHL,
   VORLAGEN,
@@ -17,6 +20,7 @@ import {
   matrixMarkdown,
   mitVorzeichen,
   MERKMAL_GRUPPEN,
+  auswahlAus,
   passtMerkmal,
   type Bewertung,
   type MatrixAuswahl,
@@ -51,7 +55,8 @@ const MERKMALE_GESAMT = MERKMAL_GRUPPEN.reduce((n, g) => n + g.merkmale.length, 
 const TOP_LABEL: Record<TopFilter, string> = { top5: 'Top 5', top10: 'Top 10', alle: 'alle' };
 const LEER_VORLAGEN = ['languageAndCulture', 'foerderLernen', 'highPerforming'];
 
-type Reiter = 'massnahmen' | 'matrix';
+type Reiter = 'massnahmen' | 'methode' | 'matrix';
+const REITER: readonly Reiter[] = ['massnahmen', 'methode', 'matrix'];
 
 export function DifferentiationPage() {
   const navigate = useNavigate();
@@ -68,6 +73,10 @@ export function DifferentiationPage() {
   const [hinweis, setHinweis] = useState<string | null>(null);
   const [suche, setSuche] = useState('');
   const [altOffen, setAltOffen] = useState(ausBaukasten);
+  const [klasse, setKlasse] = useState('');
+  const [gezeigt, setGezeigt] = useState<{ id: string; werte: MatrixAuswahl } | null>(null);
+  const bausteine = useCatalog().bundle?.bausteine ?? [];
+  const ohneHilfen = useMemo(() => ausgeschlosseneHilfen(wunschAusText(klasse)), [klasse]);
 
   const ergebnis = useMemo(() => bewerte(auswahl, mindest), [auswahl, mindest]);
   const anzahl = TOP_ANZAHL[top];
@@ -77,6 +86,13 @@ export function DifferentiationPage() {
   // Eine Vorlage gilt als gewählt, solange die Auswahl genau ihre Werte trägt.
   const vorlageAktiv = vorlage && JSON.stringify(Object.entries(auswahl).sort()) === JSON.stringify(Object.entries(vorlage.werte).sort()) ? vorlage : undefined;
   const leer = ergebnis.merkmale.length === 0;
+  const gezeigtAktiv = gezeigt && JSON.stringify(Object.entries(auswahl).sort()) === JSON.stringify(Object.entries(gezeigt.werte).sort()) ? gezeigt.id : null;
+  const ansehen = (g: GruppeAusText) => {
+    const werte = auswahlAus(g.selectedValues);
+    setAuswahl(werte);
+    setVorlageId(null);
+    setGezeigt({ id: g.id, werte });
+  };
 
   const waehleVorlage = (id: string) => {
     const v = VORLAGEN.find((x) => x.id === id);
@@ -133,17 +149,12 @@ export function DifferentiationPage() {
 
   // Übergabe an den Baukasten wie bisher (DIFF_HANDOFF_KEY): die Auswahl als eine Teilgruppe; mit einem Entwurf im
   // Baukasten kommt sie zu dessen Teilgruppen und der Baukasten öffnet den Schritt „Teilgruppen“.
-  const inDenBaukasten = () => {
+  type Uebergabe = { id: string; label: string; count?: number; personaId?: string; matrixValues: Record<string, string>; genannt?: string[]; beleg?: string };
+  const uebergib = (neue: Uebergabe[]) => {
     const entwurf = loadActivePlannerDraft();
-    const neu = {
-      id: vorlageAktiv ? `matrix-${vorlageAktiv.id}` : 'matrix-auswahl',
-      label: vorlageAktiv ? vorlageAktiv.name : 'Teilgruppe aus der Matrix',
-      ...(vorlageAktiv ? { personaId: vorlageAktiv.id } : {}),
-      matrixValues: { ...auswahl }
-    };
     const vorhandene = entwurf
       ? entwurf.groups
-          .filter((g) => g.active && g.id !== neu.id)
+          .filter((g) => g.active && !neue.some((n) => n.id === g.id))
           .map((g) => ({
             id: g.id,
             label: g.label,
@@ -156,17 +167,40 @@ export function DifferentiationPage() {
           }))
       : [{ id: 'regel', label: 'Regelgruppe (ganze Klasse)', personaId: 'average', matrixValues: {} }];
     try {
-      sessionStorage.setItem(DIFF_HANDOFF_KEY, JSON.stringify({ returnToStep3: Boolean(entwurf), groups: [...vorhandene, neu] }));
+      sessionStorage.setItem(DIFF_HANDOFF_KEY, JSON.stringify({ returnToStep3: Boolean(entwurf), groups: [...vorhandene, ...neue] }));
     } catch {
       // Ohne Speicher öffnet der Baukasten ohne Übergabe.
     }
     navigate('/?from=diff');
   };
+  const inDenBaukasten = () =>
+    uebergib([
+      {
+        id: vorlageAktiv ? `matrix-${vorlageAktiv.id}` : 'matrix-auswahl',
+        label: vorlageAktiv ? vorlageAktiv.name : 'Teilgruppe aus der Matrix',
+        ...(vorlageAktiv ? { personaId: vorlageAktiv.id } : {}),
+        matrixValues: { ...auswahl }
+      }
+    ]);
+  // Gelesene Teilgruppen mit Anzahl, genannten Werten und Textstelle, wie sie der Baukasten selbst aus dem Text liest.
+  const textgruppenInDenBaukasten = (gruppen: GruppeAusText[]) =>
+    uebergib(
+      gruppen.map((g) => ({
+        id: g.id,
+        label: g.label,
+        ...(g.count ? { count: g.count } : {}),
+        ...(g.personaId ? { personaId: g.personaId } : {}),
+        matrixValues: { ...(g.selectedValues || {}) },
+        ...(g.genannt ? { genannt: [...g.genannt] } : {}),
+        ...(g.beleg ? { beleg: g.beleg } : {})
+      }))
+    );
 
   const reiterTaste = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    const n: Reiter = reiter === 'massnahmen' ? 'matrix' : 'massnahmen';
+    const i = REITER.indexOf(reiter) + (e.key === 'ArrowRight' ? 1 : -1);
+    const n = REITER[(i + REITER.length) % REITER.length];
     setReiter(n);
     document.getElementById(`mx-reiter-${n}`)?.focus();
   };
@@ -259,6 +293,7 @@ export function DifferentiationPage() {
 
       {/* Bleibt beim Wechsel zu den Regeln bestehen, damit Eingaben und das Szenario aus dem Baukasten nicht verloren gehen. */}
       <div hidden={ansicht !== 'matrix'}>
+      <KlasseBeschreiben text={klasse} onText={setKlasse} gezeigt={gezeigtAktiv} onAnsehen={ansehen} onUebernehmen={textgruppenInDenBaukasten} />
       <div className="mx-raster">
         <MatrixAuswahlPanel
           suche={suche}
@@ -297,7 +332,7 @@ export function DifferentiationPage() {
             <>
               <div className="mx-leiste">
                 <div className="mx-reiter" role="tablist" aria-label="Ansicht des Ergebnisses" onKeyDown={reiterTaste}>
-                  {(['massnahmen', 'matrix'] as const).map((r) => (
+                  {REITER.map((r) => (
                     <button
                       key={r}
                       id={`mx-reiter-${r}`}
@@ -308,11 +343,11 @@ export function DifferentiationPage() {
                       tabIndex={reiter === r ? 0 : -1}
                       onClick={() => setReiter(r)}
                     >
-                      {r === 'massnahmen' ? `Maßnahmen (${ergebnis.massnahmen.length})` : 'Matrix'}
+                      {r === 'massnahmen' ? `Maßnahmen (${ergebnis.massnahmen.length})` : r === 'methode' ? 'In einer Methode' : 'Matrix'}
                     </button>
                   ))}
                 </div>
-                <div className="mx-top" role="group" aria-label="Wie viele Maßnahmen">
+                <div className="mx-top" role="group" aria-label="Wie viele Maßnahmen" hidden={reiter === 'methode'}>
                   {(['top5', 'top10', 'alle'] as const).map((t) => (
                     <button key={t} type="button" aria-pressed={top === t} onClick={() => setTop(t)}>
                       {TOP_LABEL[t]}
@@ -344,6 +379,10 @@ export function DifferentiationPage() {
                       <ul className="mx-liste">{vermeiden.map((b) => zeile(b, 'minus'))}</ul>
                     </section>
                   )}
+                </div>
+              ) : reiter === 'methode' ? (
+                <div id="mx-tafel-methode" role="tabpanel" aria-labelledby="mx-reiter-methode" className="mx-tafel">
+                  <HilfenInMethode bausteine={bausteine} werte={Object.values(auswahl)} ohne={ohneHilfen} />
                 </div>
               ) : (
                 <div id="mx-tafel-matrix" role="tabpanel" aria-labelledby="mx-reiter-matrix" className="mx-tafel">

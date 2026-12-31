@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import type { SystematikMerkmale } from '@fmt/core';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { createSearch, createValidator, fmt4, type CatalogBundle, type FmtData } from '@fmt/core';
@@ -62,6 +63,20 @@ const ARTEN = katalogArten({
 });
 const art = (id: ArtId) => ARTEN.find((a) => a.id === id)!;
 
+/** Kleine Übersicht der Merkmale, wie sie GET /api/systematik/merkmale liefert. */
+const SYSTEMATIK: SystematikMerkmale = {
+  hinweis: '',
+  elemente: { methode: 424, kette: 38, ansatz: 83, hilfe: 172, teilgruppe: 67 },
+  tabellen: { kette: 538, ansatz: 545, methode: 580 },
+  einfluss: { stand: '2026-12-29', quelle: 'q', faelle: { kette: 2518, ansatz: 2518, einzel: 1674, gross: 1674 } },
+  merkmale: [
+    { id: 'sozialform', name: 'Sozialform', frage: 'Wie arbeiten die Lernenden zusammen?', gruppe: 'Zusammenarbeit', werte: 5, stunde: true, belegt: { methode: 400 }, wirkt: { kette: ['tabelle'], methode: ['tabelle', 'element'] }, einfluss: { kette: 4.2, einzel: 24.6 } },
+    { id: 'zielart', name: 'Art des Lernziels', frage: 'Welche Art Lernziel?', gruppe: 'Ziel und Anspruch', werte: 12, stunde: true, belegt: { methode: 410, kette: 38 }, wirkt: { kette: ['tabelle', 'element'] }, einfluss: { kette: 12.3 } },
+    { id: 'aufwand', name: 'Vorbereitungsaufwand', frage: 'Wie viel?', gruppe: 'Rahmen', werte: 3, stunde: false, belegt: { hilfe: 100 }, wirkt: {}, einfluss: {} },
+    { id: 'fach', name: 'Fach', frage: 'Welches Fach?', gruppe: 'Rahmen der Anfrage', werte: 0, stunde: true, belegt: {}, wirkt: { methode: ['tabelle'] }, einfluss: { einzel: 1.7 } }
+  ]
+};
+
 /** fetch für Methodenprofil und Ablaufmuster; `profilOk: false` lässt den Abruf des Profils scheitern. */
 function stub(opts: { profilOk?: boolean } = {}) {
   vi.stubGlobal(
@@ -72,6 +87,7 @@ function stub(opts: { profilOk?: boolean } = {}) {
         const k = decodeURIComponent(url.slice('/api/profiles/'.length).split('?')[0]);
         return { ok: true, status: 200, json: async () => PROFILE_VOLL.find((p) => p.kennung === k) } as Response;
       }
+      if (url.startsWith('/api/systematik/merkmale')) return { ok: true, status: 200, json: async () => SYSTEMATIK } as Response;
       const body = url.startsWith('/api/ansaetze') ? { arten: ANSICHT.arten, ansaetze: ANSICHT.ansaetze } : { regeln: ANSICHT.regeln, muster: ANSICHT.muster };
       return { ok: true, status: 200, json: async () => body } as Response;
     })
@@ -135,7 +151,7 @@ function umgebung(roh: string, treffer: string[]): string {
 }
 
 // Erst Verstehen, dann Nachschlagen, am Ende Stand und Grenzen.
-const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'evidenz', 'pflege', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
+const ABSCHNITT_IDS = ['gesamtbild', 'wahl', 'w-felder', 'aussage', 'evidenz', 'pflege', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
 const de = (n: number) => n.toLocaleString('de-DE');
 
 describe('Systematik mit vier Schaubildern', () => {
@@ -150,7 +166,7 @@ describe('Systematik mit vier Schaubildern', () => {
     expect(klappe('vokabulare')!.open).toBe(false);
   });
 
-  it('Kopf und Abschnitte: Zahlen aus den Daten, 12 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
+  it('Kopf und Abschnitte: Zahlen aus den Daten, 13 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(PROFILE.facetten.length).toBe(65);
     expect(PROFILE.szenarioFacetten.length).toBe(18);
@@ -354,8 +370,9 @@ describe('Systematik mit vier Schaubildern', () => {
     const VERBOTEN = /FMT|\b[23]\.\d\b|\bF\d\d\b|\bE50\b|Altbestand|Altwert|abgelöst/;
     const t = oberflaechentext(document.body);
     expect(t.match(VERBOTEN)?.[0], umgebung(t, [(t.match(VERBOTEN)?.[0] ?? '').toLowerCase()])).toBeUndefined();
-    // Außerhalb der Ablaufplanung (dort meint „Merkmal“ eine Eigenschaft der Lernenden) heißen die Bausteine Facetten und W-Felder.
-    const ohneAblauf = ABSCHNITT_IDS.filter((id) => id !== 'ablaufplanung').map((id) => oberflaechentext(document.getElementById(id)!)).join(' ');
+    // Außerhalb der Ablaufplanung (dort meint „Merkmal“ eine Eigenschaft der Lernenden) und der Wahl (Merkmale der Stunde und der
+    // Elemente) heißen die Bausteine Facetten und W-Felder.
+    const ohneAblauf = ABSCHNITT_IDS.filter((id) => id !== 'ablaufplanung' && id !== 'wahl').map((id) => oberflaechentext(document.getElementById(id)!)).join(' ');
     expect(ohneAblauf.match(/Sicht|Merkmal/)?.[0], umgebung(ohneAblauf, [(ohneAblauf.match(/Sicht|Merkmal/)?.[0] ?? '').toLowerCase()])).toBeUndefined();
     for (const svg of document.querySelectorAll('svg')) expect(svg.textContent ?? '').not.toMatch(/FMT|\b[23]\.\d\b|\bF\d\d\b/);
     const knoepfe = screen.getAllByRole('button', { name: /^Info: / });
@@ -468,4 +485,21 @@ describe('Systematik mit vier Schaubildern', () => {
     expect([...document.querySelectorAll('.sr-only')].some((e) => e.textContent === 'impliziert')).toBe(true);
     expect(infoText('W-Felder')).toMatch(/Aussage gibt es nur einmal/);
   }, 60_000);
+
+  it('Wie der Baukasten wählt: Ablauf mit Zahlen und stärksten Merkmalen, alle Merkmale nach Gruppe und nach Einfluss', async () => {
+    zeige();
+    const sec = document.getElementById('wahl')!;
+    expect(await within(sec).findByRole('table', { name: 'Merkmale: Zusammenarbeit' })).toBeTruthy();
+    const ablauf = within(sec).getByRole('figure', { name: 'Von der Anfrage zum Plan' });
+    expect(ablauf.textContent).toContain('Am stärksten: Art des Lernziels 12,3 %, Sozialform 4,2 %');
+    expect(ablauf.textContent).toContain('538 gelernten Gewichten');
+    expect(within(sec).getByRole('figure', { name: 'Wie die Elemente zusammenhängen' })).toBeTruthy();
+    expect(sec.textContent).toContain('gemessen an 2.518 Stunden für Ablaufmuster und Ansatz, 1.674 für die Methoden, Stand 29.12.2026');
+    expect(within(sec).getByRole('table', { name: 'Merkmale: Rahmen' }).textContent).toContain('nur Anzeige');
+    fireEvent.change(within(sec).getByLabelText('Ordnen nach'), { target: { value: 'einzel' } });
+    const reihe = within(within(sec).getByRole('table', { name: /nach Einfluss/ }).querySelector('tbody')!).getAllByRole('row');
+    expect(reihe[0].textContent).toContain('Sozialform');
+    fireEvent.change(within(sec).getByLabelText('Merkmal suchen'), { target: { value: 'fach' } });
+    expect(within(sec).getByRole('status').textContent).toBe('1 von 4 Merkmalen');
+  });
 });

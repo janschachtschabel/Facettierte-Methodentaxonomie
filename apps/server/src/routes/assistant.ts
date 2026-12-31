@@ -20,6 +20,8 @@ import {
   buildDifferentiateBriefing,
   buildElaborateBriefing,
   buildMaterialBriefing,
+  MATERIAL_SYSTEM,
+  VORLAGE_SYSTEM,
   buildTranslateBriefing,
   translateSystemPrompt,
   translateUserPrompt,
@@ -623,7 +625,8 @@ export async function generateMaterialCore(
       checkliste: 'Schritt-für-Schritt-Checkliste',
       versuchsanleitung: 'Beobachtungs- & Versuchsanleitung',
       diskussionskarten: 'Diskussions- & Impulskarten',
-      glossar: 'Fachbegriffs-Glossar & Satzstarter'
+      glossar: 'Fachbegriffs-Glossar & Satzstarter',
+      vorlage: 'Vorlage zur Methode'
     };
 
     const bodySections: string[] = [];
@@ -691,6 +694,17 @@ export async function generateMaterialCore(
         '- *„Ich vermute …, weil …“*',
         '- *„Im Vergleich zu … zeigt sich, dass …“*',
         '- *„Zusammenfassend lässt sich sagen, dass …“*'
+      );
+    } else if (materialTyp === 'vorlage') {
+      bodySections.push(
+        `## Vorlage für „${block.name}“ zum Thema „${themaLabel}“`,
+        ...(block.material?.length ? [`Die Methode braucht: ${block.material.join(', ')}.`, ''] : []),
+        ...eigeneSchritte.map((s, i) => `${i + 1}. ${s}`),
+        '',
+        '| Beobachtung / Notiz | Rückmeldung |',
+        '|---|---|',
+        '| | |',
+        '| | |'
       );
     } else if (materialTyp === 'infoblatt') {
       bodySections.push(
@@ -774,14 +788,7 @@ export async function generateMaterialCore(
     }
   }
 
-  const systemPrompt =
-    'Du erstellst direkt im Unterricht einsetzbares, druckfertiges Lehrmaterial (klares deutsches Markdown) auf Basis einer konkreten FMT-Unterrichtsmethode.\n' +
-    'STRUKTUR:\n' +
-    '1. **Kopfzeile** (Titel, Fach, Thema, Methode, Zeitrahmen)\n' +
-    '2. **Klare Arbeitsaufträge / Inhalt** – exakt passend zur gewählten FMT-Methode und deren Durchführungsschritten\n' +
-    '3. **Binnendifferenzierung** – sofern Lerngruppen und Matrix-Maßnahmen übergeben wurden, kennzeichne Hilfen (★ Basis / Satzstarter) und Erweiterungen (★★★ Vertiefung)\n' +
-    '4. **Erwartungshorizont / Lehrkraft-Hinweise** (kurze Musterlösungen & typische Fehlvorstellungen)\n' +
-    'Erfinde keine falschen Quellen-URLs.';
+  const systemPrompt = materialTyp === 'vorlage' ? VORLAGE_SYSTEM : MATERIAL_SYSTEM;
 
   const userPrompt =
     `MATERIALTYP: ${materialTyp}\n` +

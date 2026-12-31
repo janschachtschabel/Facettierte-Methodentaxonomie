@@ -1,10 +1,13 @@
 /**
- * Schritt „Material“: je Phase eine Zeile in voller Breite (Phase, Methode, Dauer, zugeordnetes Material) mit den
- * Knöpfen „Freies Material suchen“ und „Eigenes Material anlegen“. Gesucht und angelegt wird in der Seitenleiste
- * daneben, die beim Rollen stehen bleibt; in der schmalen Ansicht steht sie direkt unter der gewählten Phase.
- * Übernommene Hilfen für Teilgruppen stehen als Material ihrer Phase mit dem Namen der Gruppe.
+ * Schritt „Material“ (Jan, 31.12.2026): oben drei gleichrangige Wege, „Automatisch zuordnen“ (alle leeren Phasen auf
+ * einmal), „Bei WirLernenOnline suchen“ und „Selbst erstellen“ (beide für die gewählte Phase). Darunter je Phase eine
+ * Zeile (Phase, Methode, Dauer, zugeordnetes Material); die ganze Zeile wählt die Phase, beim Betreten ist es die erste.
+ * Gesucht und erstellt wird in der Tafel daneben, die beim Rollen stehen bleibt; in der schmalen Ansicht steht sie
+ * direkt unter der gewählten Phase. Übernommene Hilfen für Teilgruppen stehen als Material ihrer Phase mit dem Namen der Gruppe.
  */
 import type { ReactNode } from 'react';
+import { ListPlus, PenLine, Search } from 'lucide-react';
+import { AutoErgebnis, type AutoErgebnisDaten } from './autoMaterial.js';
 import { getOerWwwUrl, type GeneratedMaterialItem, type OerResource } from '../../planner/scenarioModel.js';
 import { safeExternalUrl } from '../../planner/safeUrl.js';
 
@@ -36,23 +39,63 @@ interface Props {
   /** Suche und Anlegen für die gewählte Phase (ScenarioStudioPanel mode „resources“). */
   panel: ReactNode;
   schmal: boolean;
+  /** „Automatisch zuordnen“ (useAutoMaterial). */
+  auto: { laeuft: boolean; ergebnis: AutoErgebnisDaten | null; fehler: string | null; starte: () => void };
+  /** Ein Sprachmodell ist hinterlegt: Phasen, die eine Vorlage brauchen, bekommen sie von der KI. */
+  mitVorlagen?: boolean;
+  onUebernehmen: (stepKey: string, item: OerResource) => void;
 }
 
-export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMaterials, gruppeVon, onWahl, onOerEntfernen, onMaterialEntfernen, panel, schmal }: Props) {
+const WEGE: Array<{ art: MaterialArt; titel: string; zusatz: string }> = [
+  { art: 'oer', titel: 'Bei WirLernenOnline suchen', zusatz: 'Freies Material für die gewählte Phase' },
+  { art: 'material', titel: 'Selbst erstellen', zusatz: 'Vorlage ohne KI oder mit KI, für die gewählte Phase' }
+];
+
+export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMaterials, gruppeVon, onWahl, onOerEntfernen, onMaterialEntfernen, panel, schmal, auto, mitVorlagen, onUebernehmen }: Props) {
   const aktivePhase = phasen.find((p) => p.key === aktiv) ?? null;
   const seite = aktivePhase ? (
     <aside className="bk-mat-seite" aria-labelledby="bk-mat-seite-titel">
-      <p className="muted bk-klein bk-num">
-        Phase {aktivePhase.nr} · {aktivePhase.minuten} min
-      </p>
       <h3 id="bk-mat-seite-titel">
-        {art === 'oer' ? 'Freies Material für' : 'Eigenes Material für'} <span data-katalogtext>{aktivePhase.methode}</span>
+        <span className="bk-mat-seite-art">{art === 'oer' ? 'Freies Material für' : 'Eigenes Material für'}</span>{' '}
+        <span data-katalogtext>{aktivePhase.methode}</span>
+        <span className="muted bk-num bk-mat-seite-phase">
+          {' '}
+          · Phase {aktivePhase.nr}
+          {aktivePhase.minuten > 0 ? ` · ${aktivePhase.minuten} min` : ''}
+        </span>
       </h3>
       <div className="bk-mat-panel">{panel}</div>
     </aside>
   ) : null;
 
   return (
+    <>
+    <div className="bk-mat-wege no-print" role="group" aria-label="Wie du Material zuordnest">
+      <button type="button" className="bk-mat-weg bk-mat-weg--auto" disabled={auto.laeuft || !phasen.length} onClick={() => auto.starte()}>
+        <ListPlus className="ikon" size={18} strokeWidth={1.5} aria-hidden />
+        <span>
+          <strong>{auto.laeuft ? (mitVorlagen ? 'Ordnet zu und erstellt Vorlagen …' : 'Ordnet Material zu …') : 'Automatisch zuordnen'}</strong>
+          <small>Für alle leeren Phasen auf einmal, je Phase höchstens zwei{mitVorlagen ? '; Vorlagen wie Beobachtungsbögen erstellt die KI' : ''}</small>
+        </span>
+      </button>
+      {WEGE.map((w) => (
+        <button
+          key={w.art}
+          type="button"
+          className="bk-mat-weg"
+          aria-pressed={art === w.art}
+          disabled={!aktivePhase}
+          onClick={() => aktivePhase && onWahl(aktivePhase.key, w.art)}
+        >
+          {w.art === 'oer' ? <Search className="ikon" size={18} strokeWidth={1.5} aria-hidden /> : <PenLine className="ikon" size={18} strokeWidth={1.5} aria-hidden />}
+          <span>
+            <strong>{w.titel}</strong>
+            <small>{w.zusatz}</small>
+          </span>
+        </button>
+      ))}
+    </div>
+    <AutoErgebnis ergebnis={auto.ergebnis} fehler={auto.fehler} oerByStep={oerByStep} onUebernehmen={onUebernehmen} />
     <div className="bk-mat" data-aktiv={aktivePhase ? true : undefined}>
       <ol className="bk-mat-liste" aria-label="Material je Phase">
         {phasen.map((p) => {
@@ -62,12 +105,23 @@ export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMateri
           const istAktiv = p.key === aktiv;
           return (
             <li key={p.key} className="bk-mat-zeile" data-aktiv={istAktiv || undefined}>
-              <div className="bk-mat-kopf">
-                <p className="muted bk-klein bk-num">
-                  {p.nr} · <span data-katalogtext>{p.phaseLabel}</span>
-                  {p.minuten > 0 ? ` · ${p.minuten} min` : ''}
-                </p>
+              <button
+                type="button"
+                className="bk-mat-kopf"
+                aria-pressed={istAktiv}
+                aria-label={`Phase ${p.nr} wählen: ${p.methode}`}
+                onClick={() => onWahl(p.key, art)}
+              >
+                <span className="muted bk-klein bk-num bk-mat-kopf-zeile">
+                  <span>
+                    {p.nr} · <span data-katalogtext>{p.phaseLabel}</span>
+                    {p.minuten > 0 ? ` · ${p.minuten} min` : ''}
+                  </span>
+                  {istAktiv && <span className="bk-mat-gewaehlt">Gewählt</span>}
+                </span>
                 <h3 data-katalogtext>{p.methode}</h3>
+              </button>
+              <div className="bk-mat-grp">
                 {p.gruppen.map((g) => (
                   <p key={g} className="bk-grp bk-klein">
                     {g}
@@ -123,26 +177,6 @@ export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMateri
                   </ul>
                 )}
               </div>
-              <div className="bk-mat-knoepfe no-print">
-                <button
-                  type="button"
-                  className="bk-btn bk-btn--klein"
-                  aria-pressed={istAktiv && art === 'oer'}
-                  aria-label={`Freies Material suchen für ${p.methode}`}
-                  onClick={() => onWahl(p.key, 'oer')}
-                >
-                  Freies Material suchen
-                </button>
-                <button
-                  type="button"
-                  className="bk-btn bk-btn--klein"
-                  aria-pressed={istAktiv && art === 'material'}
-                  aria-label={`Eigenes Material anlegen für ${p.methode}`}
-                  onClick={() => onWahl(p.key, 'material')}
-                >
-                  Eigenes Material anlegen
-                </button>
-              </div>
               {schmal && istAktiv ? seite : null}
             </li>
           );
@@ -151,10 +185,11 @@ export function MaterialSchritt({ phasen, aktiv, art, oerByStep, generatedMateri
       {schmal ? null : (
         seite ?? (
           <aside className="bk-mat-seite bk-mat-seite--leer" aria-label="Material zuordnen">
-            <p className="muted">Wähle bei einer Phase „Freies Material suchen“ oder „Eigenes Material anlegen“. Gesucht wird dann hier.</p>
+            <p className="muted">Wähle links eine Phase. Gesucht und erstellt wird dann hier.</p>
           </aside>
         )
       )}
     </div>
+    </>
   );
 }

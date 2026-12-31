@@ -1,0 +1,2041 @@
+{
+ "hinweis": "Auszug aus evaluation/einfluss/alle-merkmale.json, erzeugt von scripts/einfluss/auszug.mjs; nicht von Hand ändern. wechsel: Anteil aller Fälle in Prozent, in denen die erste Wahl ohne das Merkmal anders ausfällt; treffer: Änderung der Trefferquote in Prozentpunkten; p_holm: Holm-korrigiert.",
+ "stand": "2026-12-29",
+ "quelle": "evaluation/einfluss/alle-merkmale.json",
+ "ziele": {
+  "kette": {
+   "faelle": 2518,
+   "treffer": 91.9,
+   "merkmale": {
+    "zielart": {
+     "wechsel": 12.3,
+     "treffer": -0.6,
+     "p_holm": 1
+    },
+    "hauptarbeitsform": {
+     "wechsel": 11.4,
+     "treffer": -3.3,
+     "p_holm": 3.24783951241e-10
+    },
+    "arbeitsgegenstand": {
+     "wechsel": 8.3,
+     "treffer": -2.2,
+     "p_holm": 0.00000231833549996
+    },
+    "ausgangspunkt": {
+     "wechsel": 8.3,
+     "treffer": 0.6,
+     "p_holm": 1
+    },
+    "handlung": {
+     "wechsel": 5.7,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "stundenfunktion": {
+     "wechsel": 5,
+     "treffer": 0.8,
+     "p_holm": 0.834747311242
+    },
+    "sozialform": {
+     "wechsel": 4.6,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "stundenprodukt": {
+     "wechsel": 4.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorlauf": {
+     "wechsel": 3.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "lernzielniveau": {
+     "wechsel": 2.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "wissensart": {
+     "wechsel": 2.3,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "stoffumfang": {
+     "wechsel": 2.3,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "anlass": {
+     "wechsel": 1.5,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "kompetenzbereich": {
+     "wechsel": 1.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "weltbezug": {
+     "wechsel": 1.5,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "anleitung": {
+     "wechsel": 1.4,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "lernprozess": {
+     "wechsel": 1.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "facharbeitsweise": {
+     "wechsel": 1.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "repraesentation": {
+     "wechsel": 1.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "komplexitaet": {
+     "wechsel": 1.2,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "verfahren": {
+     "wechsel": 1.2,
+     "treffer": -0.6,
+     "p_holm": 1
+    },
+    "ansatz": {
+     "wechsel": 1.1,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "anwendungsfeld": {
+     "wechsel": 1.1,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "praxis": {
+     "wechsel": 1,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "aufhaenger": {
+     "wechsel": 1,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "erkenntnisweg": {
+     "wechsel": 0.9,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "material": {
+     "wechsel": 0.9,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "anforderungsbereich": {
+     "wechsel": 0.9,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "problemstruktur": {
+     "wechsel": 0.8,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "strittigkeit": {
+     "wechsel": 0.8,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "informationsverteilung": {
+     "wechsel": 0.8,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "wissensquelle": {
+     "wechsel": 0.8,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "wer-mit-wem": {
+     "wechsel": 0.8,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "aktivitaet": {
+     "wechsel": 0.7,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "reihenfolge": {
+     "wechsel": 0.7,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "untersuchung": {
+     "wechsel": 0.6,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "sprachanforderung": {
+     "wechsel": 0.6,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "ausdruck": {
+     "wechsel": 0.6,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "produktart": {
+     "wechsel": 0.6,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "spielform": {
+     "wechsel": 0.6,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "ergebnistraeger": {
+     "wechsel": 0.6,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "zusammenarbeit": {
+     "wechsel": 0.6,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "erfahrungslernen": {
+     "wechsel": 0.5,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "lernwegorganisation": {
+     "wechsel": 0.5,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "kreativitaet": {
+     "wechsel": 0.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "entscheidungsrecht": {
+     "wechsel": 0.4,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "uebung": {
+     "wechsel": 0.3,
+     "treffer": 1.1,
+     "p_holm": 1
+    },
+    "aktivierung": {
+     "wechsel": 0.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "darstellungsform": {
+     "wechsel": 0.3,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "perspektiven": {
+     "wechsel": 0.3,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "entdeckbarkeit": {
+     "wechsel": 0.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "transfer": {
+     "wechsel": 0.2,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "vorwissen": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "begleitziel": {
+     "wechsel": 0.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "rueckmeldung": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "zerlegbarkeit": {
+     "wechsel": 0.2,
+     "treffer": 0.6,
+     "p_holm": 1
+    },
+    "diskurs": {
+     "wechsel": 0.2,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "informationsfluss": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppenbildung": {
+     "wechsel": 0.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "abhaengigkeit": {
+     "wechsel": 0.2,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "zusammenfuehrung": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "beurteilung": {
+     "wechsel": 0.1,
+     "treffer": 0.8,
+     "p_holm": 1
+    },
+    "input": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "bewegungsmuster": {
+     "wechsel": 0.1,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "loesungsweg": {
+     "wechsel": 0.1,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "vorliebe": {
+     "wechsel": 0.1,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "problemfunktion": {
+     "wechsel": 0.1,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "lernendenrolle": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "reflexion": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rueckmeldeform": {
+     "wechsel": 0.1,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "sicherung": {
+     "wechsel": 0.1,
+     "treffer": -1,
+     "p_holm": 1
+    },
+    "regelung": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "unterstuetzung": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "granularitaet": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "lernort": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "phasenfolge": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "foerderbedarf": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppengroesse": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "heterogenitaet": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "konzentration": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorgaben": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "affektives-ziel": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "fehlvorstellungen": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "motivation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "arbeitsteilung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "sicherheit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "personal": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppensituation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "oeffentlichkeit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "differenzierung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "selbststaendigkeit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rolle": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "nachbereitung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "aufwand": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    }
+   }
+  },
+  "ansatz": {
+   "faelle": 2518,
+   "treffer": 96.1,
+   "merkmale": {
+    "arbeitsgegenstand": {
+     "wechsel": 12.4,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "hauptarbeitsform": {
+     "wechsel": 11,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "sozialform": {
+     "wechsel": 11,
+     "treffer": -0.6,
+     "p_holm": 1
+    },
+    "ansatz": {
+     "wechsel": 10,
+     "treffer": -1.6,
+     "p_holm": 0.00536158293916
+    },
+    "handlung": {
+     "wechsel": 9.8,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "zielart": {
+     "wechsel": 9.8,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "ausgangspunkt": {
+     "wechsel": 7.8,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "stundenprodukt": {
+     "wechsel": 7.8,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "stundenfunktion": {
+     "wechsel": 6.7,
+     "treffer": -0.6,
+     "p_holm": 1
+    },
+    "vorlauf": {
+     "wechsel": 4.7,
+     "treffer": -0.8,
+     "p_holm": 0.340172314997
+    },
+    "anlass": {
+     "wechsel": 4.6,
+     "treffer": -0.6,
+     "p_holm": 1
+    },
+    "weltbezug": {
+     "wechsel": 4.3,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "anforderungsbereich": {
+     "wechsel": 4.3,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "wissensquelle": {
+     "wechsel": 4.3,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "anleitung": {
+     "wechsel": 4.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "lernzielniveau": {
+     "wechsel": 4.2,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "wissensart": {
+     "wechsel": 3.8,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "facharbeitsweise": {
+     "wechsel": 3.3,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "anwendungsfeld": {
+     "wechsel": 3.2,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "lernprozess": {
+     "wechsel": 3.2,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "stoffumfang": {
+     "wechsel": 3.2,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "erfahrungslernen": {
+     "wechsel": 2.9,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "kompetenzbereich": {
+     "wechsel": 2.8,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "komplexitaet": {
+     "wechsel": 2.8,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "untersuchung": {
+     "wechsel": 2.7,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "sprachanforderung": {
+     "wechsel": 2.7,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "wer-mit-wem": {
+     "wechsel": 2.7,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "verfahren": {
+     "wechsel": 2.6,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "ausdruck": {
+     "wechsel": 2.6,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "aktivitaet": {
+     "wechsel": 2.5,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "repraesentation": {
+     "wechsel": 2.5,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "reihenfolge": {
+     "wechsel": 2.3,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "praxis": {
+     "wechsel": 2.3,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "aufhaenger": {
+     "wechsel": 2.2,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "erkenntnisweg": {
+     "wechsel": 2.1,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "informationsverteilung": {
+     "wechsel": 2.1,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "problemstruktur": {
+     "wechsel": 2,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "material": {
+     "wechsel": 2,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "strittigkeit": {
+     "wechsel": 1.8,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "diskurs": {
+     "wechsel": 1.6,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "aktivierung": {
+     "wechsel": 1.5,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "spielform": {
+     "wechsel": 1.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "ergebnistraeger": {
+     "wechsel": 1.5,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "zusammenarbeit": {
+     "wechsel": 1.5,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "entscheidungsrecht": {
+     "wechsel": 1.5,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "produktart": {
+     "wechsel": 1.4,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "lernwegorganisation": {
+     "wechsel": 1.3,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "darstellungsform": {
+     "wechsel": 1.3,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "regelung": {
+     "wechsel": 1.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "uebung": {
+     "wechsel": 1.1,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "begleitziel": {
+     "wechsel": 1,
+     "treffer": -1.9,
+     "p_holm": 0.359375
+    },
+    "problemfunktion": {
+     "wechsel": 1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "zusammenfuehrung": {
+     "wechsel": 0.9,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "loesungsweg": {
+     "wechsel": 0.8,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "reflexion": {
+     "wechsel": 0.8,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "abhaengigkeit": {
+     "wechsel": 0.8,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "entdeckbarkeit": {
+     "wechsel": 0.7,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "perspektiven": {
+     "wechsel": 0.7,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "lernendenrolle": {
+     "wechsel": 0.7,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorwissen": {
+     "wechsel": 0.6,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "kreativitaet": {
+     "wechsel": 0.6,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "zerlegbarkeit": {
+     "wechsel": 0.5,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "informationsfluss": {
+     "wechsel": 0.5,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "gruppenbildung": {
+     "wechsel": 0.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorliebe": {
+     "wechsel": 0.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "transfer": {
+     "wechsel": 0.3,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "rolle": {
+     "wechsel": 0.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "input": {
+     "wechsel": 0.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "bewegungsmuster": {
+     "wechsel": 0.2,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "unterstuetzung": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rueckmeldung": {
+     "wechsel": 0.1,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "sicherung": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "granularitaet": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "lernort": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "phasenfolge": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "beurteilung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "foerderbedarf": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppengroesse": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "heterogenitaet": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "konzentration": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorgaben": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "affektives-ziel": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "fehlvorstellungen": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "motivation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "arbeitsteilung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "sicherheit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "personal": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppensituation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "oeffentlichkeit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rueckmeldeform": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "differenzierung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "selbststaendigkeit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "nachbereitung": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "aufwand": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    }
+   }
+  },
+  "einzel": {
+   "faelle": 1674,
+   "treffer": 58.3,
+   "merkmale": {
+    "sozialform": {
+     "wechsel": 24.6,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "hauptarbeitsform": {
+     "wechsel": 20.7,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "fachbereich": {
+     "wechsel": 18.8,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "kette": {
+     "wechsel": 18,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "stundenprodukt": {
+     "wechsel": 17.5,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "handlung": {
+     "wechsel": 16.1,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "arbeitsgegenstand": {
+     "wechsel": 15.8,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "ausgangspunkt": {
+     "wechsel": 14.6,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "planungsprofil": {
+     "wechsel": 14.3,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "zielart": {
+     "wechsel": 13.6,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "stundenfunktion": {
+     "wechsel": 13.5,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "material": {
+     "wechsel": 13,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "vorlauf": {
+     "wechsel": 11.7,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "bildungsstufe": {
+     "wechsel": 10.6,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "repraesentation": {
+     "wechsel": 9.1,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "ausdruck": {
+     "wechsel": 7.8,
+     "treffer": 0.6,
+     "p_holm": 1
+    },
+    "verfahren": {
+     "wechsel": 7.4,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "weltbezug": {
+     "wechsel": 7.1,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "aufhaenger": {
+     "wechsel": 6.9,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "facharbeitsweise": {
+     "wechsel": 6.9,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "reihenfolge": {
+     "wechsel": 6.7,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "stoffumfang": {
+     "wechsel": 6.2,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "praxis": {
+     "wechsel": 5.6,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "wissensquelle": {
+     "wechsel": 5.6,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "zusammenarbeit": {
+     "wechsel": 5.6,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "spielform": {
+     "wechsel": 5.6,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "lernwegorganisation": {
+     "wechsel": 5.4,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "aktivitaet": {
+     "wechsel": 5.3,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "kompetenzbereich": {
+     "wechsel": 5.1,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "wissensart": {
+     "wechsel": 5.1,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "darstellungsform": {
+     "wechsel": 5.1,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "anwendungsfeld": {
+     "wechsel": 5,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "komplexitaet": {
+     "wechsel": 5,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "sprachanforderung": {
+     "wechsel": 4.9,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "phasenfolge": {
+     "wechsel": 4.7,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "lernzielniveau": {
+     "wechsel": 4.4,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "bewegungsmuster": {
+     "wechsel": 4.4,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "perspektiven": {
+     "wechsel": 4.3,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "anleitung": {
+     "wechsel": 4.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "entscheidungsrecht": {
+     "wechsel": 4.2,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "lernprozess": {
+     "wechsel": 4.2,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "anforderungsbereich": {
+     "wechsel": 4.1,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "anlass": {
+     "wechsel": 4.1,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "uebung": {
+     "wechsel": 3.9,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "produktart": {
+     "wechsel": 3.8,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "rolle": {
+     "wechsel": 3.8,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "strittigkeit": {
+     "wechsel": 3.8,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "input": {
+     "wechsel": 3.6,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "lernendenrolle": {
+     "wechsel": 3.6,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "beteiligung": {
+     "wechsel": 3.6,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "granularitaet": {
+     "wechsel": 3.5,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "diskurs": {
+     "wechsel": 3.4,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "oeffentlichkeit": {
+     "wechsel": 3.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "regelung": {
+     "wechsel": 3.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "ansatz": {
+     "wechsel": 3.2,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "problemstruktur": {
+     "wechsel": 3.1,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "zerlegbarkeit": {
+     "wechsel": 3.1,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "erfahrungslernen": {
+     "wechsel": 3.1,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "entdeckbarkeit": {
+     "wechsel": 3,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "untersuchung": {
+     "wechsel": 3,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "aktivierung": {
+     "wechsel": 3,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "ergebnistraeger": {
+     "wechsel": 2.9,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "kreativitaet": {
+     "wechsel": 2.9,
+     "treffer": 0.4,
+     "p_holm": 1
+    },
+    "abhaengigkeit": {
+     "wechsel": 2.8,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "arbeitsteilung": {
+     "wechsel": 2.6,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "informationsfluss": {
+     "wechsel": 2.6,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "informationsverteilung": {
+     "wechsel": 2.6,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "erkenntnisweg": {
+     "wechsel": 2.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "sozialformwechsel": {
+     "wechsel": 2.2,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "rueckmeldung": {
+     "wechsel": 2.2,
+     "treffer": -1.3,
+     "p_holm": 1
+    },
+    "lernort": {
+     "wechsel": 2.2,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "reflexion": {
+     "wechsel": 2,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "fach": {
+     "wechsel": 1.7,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "transfer": {
+     "wechsel": 1.7,
+     "treffer": 0.3,
+     "p_holm": 1
+    },
+    "unterstuetzung": {
+     "wechsel": 1.7,
+     "treffer": -1.4,
+     "p_holm": 1
+    },
+    "affektives-ziel": {
+     "wechsel": 1.4,
+     "treffer": -0.3,
+     "p_holm": 1
+    },
+    "differenzierungsart": {
+     "wechsel": 1.3,
+     "treffer": 0.6,
+     "p_holm": 1
+    },
+    "zusammenfuehrung": {
+     "wechsel": 1.2,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "differenzierung": {
+     "wechsel": 1.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rueckmeldeform": {
+     "wechsel": 1.2,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "gruppenbildung": {
+     "wechsel": 1,
+     "treffer": -0.1,
+     "p_holm": 1
+    },
+    "vorliebe": {
+     "wechsel": 0.9,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "sicherung": {
+     "wechsel": 0.8,
+     "treffer": 0.2,
+     "p_holm": 1
+    },
+    "vorwissen": {
+     "wechsel": 0.8,
+     "treffer": -0.2,
+     "p_holm": 1
+    },
+    "interaktion": {
+     "wechsel": 0.7,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "problemfunktion": {
+     "wechsel": 0.6,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "loesungsweg": {
+     "wechsel": 0.5,
+     "treffer": 0.1,
+     "p_holm": 1
+    },
+    "beurteilung": {
+     "wechsel": 0.5,
+     "treffer": -2.4,
+     "p_holm": 1
+    },
+    "konzentration": {
+     "wechsel": 0.5,
+     "treffer": 1.5,
+     "p_holm": 1
+    },
+    "zuweisung": {
+     "wechsel": 0.5,
+     "treffer": -0.4,
+     "p_holm": 1
+    },
+    "begleitziel": {
+     "wechsel": 0.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "nachbereitung": {
+     "wechsel": 0.4,
+     "treffer": 2.4,
+     "p_holm": 1
+    },
+    "heterogenitaet": {
+     "wechsel": 0.4,
+     "treffer": 0.7,
+     "p_holm": 1
+    },
+    "sicherheit": {
+     "wechsel": 0.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "wer-mit-wem": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "fehlvorstellungen": {
+     "wechsel": 0.1,
+     "treffer": -1.1,
+     "p_holm": 1
+    },
+    "unterschied": {
+     "wechsel": 0.1,
+     "treffer": 0.9,
+     "p_holm": 1
+    },
+    "zielstruktur": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppengroesse": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "selbststaendigkeit": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorgaben": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "foerderbedarf": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "personal": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppensituation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "motivation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "aufwand": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "lernstandskenntnis": {
+     "wechsel": 0,
+     "treffer": -11.1,
+     "p_holm": 1
+    }
+   }
+  },
+  "gross": {
+   "faelle": 1674,
+   "treffer": 79.8,
+   "merkmale": {
+    "sozialform": {
+     "wechsel": 28.3,
+     "treffer": -4.8,
+     "p_holm": 1
+    },
+    "hauptarbeitsform": {
+     "wechsel": 21.4,
+     "treffer": -2.2,
+     "p_holm": 1
+    },
+    "fachbereich": {
+     "wechsel": 21,
+     "treffer": -2.4,
+     "p_holm": 1
+    },
+    "kette": {
+     "wechsel": 20.5,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "handlung": {
+     "wechsel": 20,
+     "treffer": -1.4,
+     "p_holm": 1
+    },
+    "stundenprodukt": {
+     "wechsel": 19.8,
+     "treffer": -1,
+     "p_holm": 1
+    },
+    "vorlauf": {
+     "wechsel": 19.5,
+     "treffer": -1,
+     "p_holm": 1
+    },
+    "arbeitsgegenstand": {
+     "wechsel": 18.9,
+     "treffer": -1.9,
+     "p_holm": 1
+    },
+    "ausgangspunkt": {
+     "wechsel": 17.9,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "zielart": {
+     "wechsel": 17,
+     "treffer": -1.4,
+     "p_holm": 1
+    },
+    "planungsprofil": {
+     "wechsel": 16.7,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "stundenfunktion": {
+     "wechsel": 16.7,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "bildungsstufe": {
+     "wechsel": 13.4,
+     "treffer": 1.8,
+     "p_holm": 1
+    },
+    "material": {
+     "wechsel": 11.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "aufhaenger": {
+     "wechsel": 9.1,
+     "treffer": 1.1,
+     "p_holm": 1
+    },
+    "ausdruck": {
+     "wechsel": 8.8,
+     "treffer": -1.1,
+     "p_holm": 1
+    },
+    "praxis": {
+     "wechsel": 8.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "repraesentation": {
+     "wechsel": 8.2,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "weltbezug": {
+     "wechsel": 7.9,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "reihenfolge": {
+     "wechsel": 7,
+     "treffer": 1.1,
+     "p_holm": 1
+    },
+    "stoffumfang": {
+     "wechsel": 6.8,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "verfahren": {
+     "wechsel": 6.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "facharbeitsweise": {
+     "wechsel": 6.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "kompetenzbereich": {
+     "wechsel": 6.2,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "darstellungsform": {
+     "wechsel": 6.1,
+     "treffer": -2.5,
+     "p_holm": 1
+    },
+    "anlass": {
+     "wechsel": 6,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "lernwegorganisation": {
+     "wechsel": 5.9,
+     "treffer": 1.1,
+     "p_holm": 1
+    },
+    "lernzielniveau": {
+     "wechsel": 5.9,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "anwendungsfeld": {
+     "wechsel": 5.7,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "spielform": {
+     "wechsel": 5.7,
+     "treffer": -0.7,
+     "p_holm": 1
+    },
+    "bewegungsmuster": {
+     "wechsel": 5.7,
+     "treffer": -1.2,
+     "p_holm": 1
+    },
+    "aktivitaet": {
+     "wechsel": 5.4,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "zerlegbarkeit": {
+     "wechsel": 5.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "wissensquelle": {
+     "wechsel": 5.1,
+     "treffer": 1.9,
+     "p_holm": 1
+    },
+    "zusammenarbeit": {
+     "wechsel": 5.1,
+     "treffer": 0.6,
+     "p_holm": 1
+    },
+    "entscheidungsrecht": {
+     "wechsel": 5,
+     "treffer": -0.5,
+     "p_holm": 1
+    },
+    "lernendenrolle": {
+     "wechsel": 4.7,
+     "treffer": 1.5,
+     "p_holm": 1
+    },
+    "problemstruktur": {
+     "wechsel": 4.5,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "sprachanforderung": {
+     "wechsel": 4.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "informationsverteilung": {
+     "wechsel": 4.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "untersuchung": {
+     "wechsel": 4.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "strittigkeit": {
+     "wechsel": 4.4,
+     "treffer": 0.7,
+     "p_holm": 1
+    },
+    "entdeckbarkeit": {
+     "wechsel": 4.2,
+     "treffer": 1,
+     "p_holm": 1
+    },
+    "phasenfolge": {
+     "wechsel": 4.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "wissensart": {
+     "wechsel": 4.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "anforderungsbereich": {
+     "wechsel": 4.1,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "input": {
+     "wechsel": 4.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "kreativitaet": {
+     "wechsel": 4.1,
+     "treffer": -1.6,
+     "p_holm": 1
+    },
+    "lernprozess": {
+     "wechsel": 4.1,
+     "treffer": 1,
+     "p_holm": 1
+    },
+    "abhaengigkeit": {
+     "wechsel": 3.9,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "komplexitaet": {
+     "wechsel": 3.9,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "produktart": {
+     "wechsel": 3.9,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rolle": {
+     "wechsel": 3.9,
+     "treffer": 1.1,
+     "p_holm": 1
+    },
+    "beteiligung": {
+     "wechsel": 3.9,
+     "treffer": 0.9,
+     "p_holm": 1
+    },
+    "erkenntnisweg": {
+     "wechsel": 3.8,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "ansatz": {
+     "wechsel": 3.6,
+     "treffer": -0.6,
+     "p_holm": 1
+    },
+    "erfahrungslernen": {
+     "wechsel": 3.6,
+     "treffer": 0.6,
+     "p_holm": 1
+    },
+    "diskurs": {
+     "wechsel": 3.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "anleitung": {
+     "wechsel": 3.2,
+     "treffer": 0.5,
+     "p_holm": 1
+    },
+    "aktivierung": {
+     "wechsel": 3.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "arbeitsteilung": {
+     "wechsel": 3.1,
+     "treffer": -0.8,
+     "p_holm": 1
+    },
+    "ergebnistraeger": {
+     "wechsel": 3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "lernort": {
+     "wechsel": 3,
+     "treffer": 2.4,
+     "p_holm": 1
+    },
+    "regelung": {
+     "wechsel": 2.7,
+     "treffer": 1.4,
+     "p_holm": 1
+    },
+    "fach": {
+     "wechsel": 2.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "oeffentlichkeit": {
+     "wechsel": 2.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "sozialformwechsel": {
+     "wechsel": 2.4,
+     "treffer": -1.2,
+     "p_holm": 1
+    },
+    "rueckmeldung": {
+     "wechsel": 2.4,
+     "treffer": -2.9,
+     "p_holm": 1
+    },
+    "granularitaet": {
+     "wechsel": 2.3,
+     "treffer": 2.7,
+     "p_holm": 1
+    },
+    "uebung": {
+     "wechsel": 2.2,
+     "treffer": -1.2,
+     "p_holm": 1
+    },
+    "informationsfluss": {
+     "wechsel": 2.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "perspektiven": {
+     "wechsel": 2,
+     "treffer": 0.8,
+     "p_holm": 1
+    },
+    "unterstuetzung": {
+     "wechsel": 1.9,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "rueckmeldeform": {
+     "wechsel": 1.9,
+     "treffer": -6.5,
+     "p_holm": 1
+    },
+    "loesungsweg": {
+     "wechsel": 1.8,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppenbildung": {
+     "wechsel": 1.7,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "transfer": {
+     "wechsel": 1.6,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "reflexion": {
+     "wechsel": 1.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorwissen": {
+     "wechsel": 1.4,
+     "treffer": 2.3,
+     "p_holm": 1
+    },
+    "zusammenfuehrung": {
+     "wechsel": 1.3,
+     "treffer": -1.2,
+     "p_holm": 1
+    },
+    "differenzierung": {
+     "wechsel": 1.3,
+     "treffer": -1.3,
+     "p_holm": 1
+    },
+    "differenzierungsart": {
+     "wechsel": 1.3,
+     "treffer": 1.3,
+     "p_holm": 1
+    },
+    "problemfunktion": {
+     "wechsel": 1.3,
+     "treffer": -1.7,
+     "p_holm": 1
+    },
+    "interaktion": {
+     "wechsel": 1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorliebe": {
+     "wechsel": 0.9,
+     "treffer": -2.5,
+     "p_holm": 1
+    },
+    "affektives-ziel": {
+     "wechsel": 0.8,
+     "treffer": 2.9,
+     "p_holm": 1
+    },
+    "sicherung": {
+     "wechsel": 0.8,
+     "treffer": -1.8,
+     "p_holm": 1
+    },
+    "beurteilung": {
+     "wechsel": 0.7,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "nachbereitung": {
+     "wechsel": 0.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "heterogenitaet": {
+     "wechsel": 0.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "sicherheit": {
+     "wechsel": 0.5,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "begleitziel": {
+     "wechsel": 0.4,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "zuweisung": {
+     "wechsel": 0.3,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "wer-mit-wem": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "konzentration": {
+     "wechsel": 0.2,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "fehlvorstellungen": {
+     "wechsel": 0.1,
+     "treffer": null,
+     "p_holm": 1
+    },
+    "selbststaendigkeit": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "unterschied": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "vorgaben": {
+     "wechsel": 0.1,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppengroesse": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "foerderbedarf": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "zielstruktur": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "personal": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "gruppensituation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "motivation": {
+     "wechsel": 0,
+     "treffer": 0,
+     "p_holm": 1
+    },
+    "aufwand": {
+     "wechsel": 0,
+     "treffer": null,
+     "p_holm": 1
+    },
+    "lernstandskenntnis": {
+     "wechsel": 0,
+     "treffer": null,
+     "p_holm": 1
+    }
+   }
+  }
+ }
+}

@@ -16,11 +16,12 @@ describe('Runde 4: Ordnung der Seiten', () => {
     expect([...folge].sort((a, b) => a - b)).toEqual(folge);
   });
 
-  it('Material-Schritt: höchstens sechs WLO-Kacheln, drei je Reihe', () => {
+  // Jan (31.12.2026): zwei breite Kacheln je Reihe, bis zu fünf Reihen (ersetzt sechs Kacheln, drei je Reihe).
+  it('Material-Schritt: höchstens zehn WLO-Kacheln, zwei je Reihe', () => {
     const q = lies('../src/components/WloOerCards.tsx');
-    expect(q).toContain('results.slice(0, 6)');
-    expect(q).not.toContain('results.slice(0, 8)');
-    expect(lies('../src/styles/baukasten.css')).toMatch(/\.bk-mat-panel \.oer-grid-4 \{\s*grid-template-columns: repeat\(3,/);
+    expect(q).toContain('const KACHELN = 10;');
+    expect(q).toContain('results.slice(0, KACHELN)');
+    expect(lies('../src/styles/baukasten.css')).toMatch(/\.bk-mat-panel \.oer-grid-4 \{\s*grid-template-columns: repeat\(2,/);
   });
 
 });
