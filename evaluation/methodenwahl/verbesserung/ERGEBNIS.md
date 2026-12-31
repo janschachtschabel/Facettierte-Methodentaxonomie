@@ -65,7 +65,7 @@ Zahlen: `phasen.json`. Skript: `phasen_b.py`.
 - Der Stundenwert kommt aus der Tabelle wlo-passt (ohne die Abläufe) oder aus der ausgelieferten Tabelle (data).
 - Der Bereich ist eine Ziehung über Abläufe.
 
-**Kandidaten:** nur die der App, ohne die im Ablauf verwendeten Methoden, die `kandidaten.mts` zusätzlich aufnimmt. Das sind 33.671 Phasen.
+**Kandidaten:** die ersten 8 Methoden der App nach Stunden-, Phasenwert und Elementteil aus dem ganzen Katalog (`kandidaten.mts`), ohne die im Ablauf verwendeten Methoden und ohne die Kontrollmethode. Es sind nicht die Kandidaten der Regeln eines Schritts. Das sind 33.671 Phasen.
 
 | Variante | Stundenwert data: unter 3 | erster passt gut | Stundenwert wlo-passt: unter 3 | erster passt gut |
 |---|---:|---:|---:|---:|
@@ -80,6 +80,7 @@ Zahlen: `phasen.json`. Skript: `phasen_b.py`.
 - λ liegt bei allen Varianten mit Lernteil am unteren Rand des Gitters (10⁻⁴, bei C1 10⁻³).
 
 **Folgerung:**
+- **Nachtrag 31.12., 16:00:** Im Plan der App ist der Phasenteil gesichert schlechter (`../schrittwahl/ERGEBNIS.md`, Abschnitt Phasenteil). Die Zuwächse unten gelten nur für die Ordnung unter den ersten 8 nach dem Wert, gezählt als „eine gut passende unter 3“.
 - Den größten Teil bringt schon der gelernte Teil aus Lernfunktion und Stelle × Methodenmerkmal. Ihn kennt die App je Schritt, ein Sprachmodell braucht er nicht.
 - Vorhergesagte Sozial- und Arbeitsform und die Wechselwirkungen mit den Kernmerkmalen (C1) bringen 1 bis 2 Punkte mehr.
 
@@ -88,7 +89,7 @@ Zahlen: `phasen.json`. Skript: `phasen_b.py`.
 **Daten:**
 - Alle 3.885 WLO-Beiträge mit Merkmalen sind von Sonnet in Phasen gegliedert worden.
 - 2.332 davon haben einen Ablauf mit mindestens zwei Phasen. 2.289 sind beurteilt, mit 13.954 Phasen, wie bei den Abläufen.
-- Gelernt ist an den Trainingsabläufen, gemessen an den WLO-Phasen. Nur Kandidaten der App, ohne die verwendeten Methoden: 9.356 Phasen.
+- Gelernt ist an den Trainingsabläufen, gemessen an den WLO-Phasen. Kandidaten wie oben (die ersten 8 nach dem Wert, plus 2 bei WLO), ohne die verwendeten Methoden: 9.356 Phasen.
 - Der Hauptsatz sind Stunden und Stunden aus Reihen: 5.118 Phasen aus 1.076 Beiträgen.
 - Mit „falten“ ist der Stundenwert aus der Faltentabelle ohne den Beitrag gerechnet. Das sind 4.985 Phasen, weil die Faltentabelle nur die ausgewerteten Beiträge kennt.
 

@@ -120,6 +120,7 @@ export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean;
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
   gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an',
   // Gelernter Phasenteil (data/phasenteil.json): Lernfunktion und Stelle des Schritts × Merkmal der Methode (FMT_PHASENTEIL=an).
+  // Bleibt aus: im Plan gemessen (31.12.) überall gesichert schlechter, WLO 8,7 → 4,7 %, „passt gut“ 57,9 → 54,0 % (schrittwahl/ERGEBNIS.md).
   phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an'
 };
 
