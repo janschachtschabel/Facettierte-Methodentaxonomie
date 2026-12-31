@@ -24,6 +24,9 @@ ART_TEILE = {'hauptsatz (stunde, reihe-stunde)': {'stunde', 'reihe-stunde'}, 're
 SAETZE = {'train': ('faelle.jsonl', 'urteile.jsonl', 'kandidaten.jsonl'), 'zurueck': ('faelle-zurueck.jsonl', 'urteile-zurueck.jsonl', 'kandidaten-zurueck.jsonl')}
 
 
+OHNE_VERWENDET = '--ohne-verwendet' in sys.argv  # nur die Kandidaten der App (ohne die im Ablauf verwendeten Methoden, die kandidaten.mts dazunimmt)
+
+
 def phasen(faelle, urteile, kand, gruppe=None):
     """Je Phase: fall, gruppe, m, funktion, stelle, lf/sf/af, Kandidaten ohne Kontrolle mit Urteil."""
     U = {d['fall']: d for d in zeilen(urteile)}
@@ -34,12 +37,13 @@ def phasen(faelle, urteile, kand, gruppe=None):
             continue
         nrs = [p['nr'] for p in f['phasen']]
         fx = {p['nr']: p.get('funktion') for p in f['phasen']}
+        ve = {p['nr']: set(p.get('verwendet') or f.get('verwendet') or []) for p in f['phasen']}
         for p in U[f['fall']]['phasen']:
             if p['nr'] not in fx:
                 continue
             i = nrs.index(p['nr'])
             kontrolle = K.get(f['fall'], {}).get(str(p['nr']))
-            u = {k: int(v) for k, v in p['u'].items() if k != kontrolle}
+            u = {k: int(v) for k, v in p['u'].items() if k != kontrolle and not (OHNE_VERWENDET and k in ve[p['nr']])}
             aus.append({'fall': f['fall'], 'gruppe': (gruppe or {}).get(f['fall'], f['fall']), 'm': f['m'], 'funktion': fx[p['nr']],
                         'stelle': 'erste' if i == 0 else 'letzte' if i == len(nrs) - 1 else 'mitte', 'lf': p.get('lf'), 'sf': p.get('sf'),
                         'af': p.get('af'), 'u': u, 'art': f.get('art')})
@@ -345,7 +349,7 @@ def rechnen(ordner, aus, wlo=None):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf8')
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
-    o = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
+    o = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--') and '=' in x)
     if a[0] == 'eingaben':
         eingaben(a[1], o.get('wlo'))
     else:
