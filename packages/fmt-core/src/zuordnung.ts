@@ -111,9 +111,11 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
  * Wie die Schritte die Methodenwerte nutzen, zum Messen umschaltbar (FMT_SCHRITTWAHL, 2026-12-31): „heute“ Rangsumme in
  * Einstiegs- und Hauptschritten; v1 nur nach dem Wert; v2 dazu typische Methoden des Schritts nicht fest; v3 dazu auch in
  * Sicherungsschritten. Harte Schranken (Nennung, Zeit, Raum, Technik, Warnungen, fremde Handlung …) gelten immer.
+ * Standard seit 2026-12-31 ist v3 (evaluation/methodenwahl/schrittwahl/ERGEBNIS.md: verwendete WLO-Methode im Plan 6,3 → 8,7 %,
+ * Planschritte „passt gut“ an zurückgehaltenen Abläufen 49,6 → 57,9 %, beides gesichert). FMT_SCHRITTWAHL=heute stellt den alten Stand her.
  */
 export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean } = {
-  art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'heute') as 'heute' | 'v1' | 'v2' | 'v3',
+  art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
   gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an'
 };
