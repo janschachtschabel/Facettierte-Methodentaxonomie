@@ -57,6 +57,7 @@ import { Schrittleiste, type Station, type StationId } from '../components/bauka
 import { WeiterLeiste } from '../components/baukasten/WeiterLeiste.js';
 import { StandMelden, type BaukastenStand } from '../planner/BaukastenStand.js';
 import { MaterialSchritt, type MaterialPhase } from '../components/baukasten/MaterialSchritt.js';
+import { useAutoMaterial } from '../components/baukasten/autoMaterial.js';
 import { AnlagenListe, PlanTabelle } from '../components/baukasten/PlanTabelle.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { Seitenleiste, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
@@ -852,6 +853,17 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     el.scrollIntoView?.({ block: 'center' });
     el.focus();
   }, [step, suchkernSprung]);
+
+  // „Automatisch zuordnen“ im Schritt Material; vor der frühen Rückgabe, damit die Zahl der Hooks gleich bleibt.
+  const autoMaterial = useAutoMaterial({
+    scenarioRows,
+    thema,
+    fach,
+    fachbereich: planFachbereich,
+    bildungsstufe: arrangement?.kontext?.bildungsstufe || '',
+    oerByStep,
+    onOerByStepChange: setOerByStep
+  });
 
   if (!bundle || !validator || !search || !matcher || !arrangement || !validation) {
     return <div className="page-section">Lade Szenariobaukasten…</div>;
@@ -2171,6 +2183,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   ];
   const zuStation = (id: StationId) => {
     setDetailBlatt(false);
+    // Wer den Schritt Material betritt, beginnt bei der ersten Phase (Jan, 31.12.2026); ein Sprung zu einer bestimmten Phase geht über jumpToResources.
+    if (id === 4 && step !== 4) setFocusedStepKey(null);
     setStep(id);
     setFokusAuf(id);
     // Ein neuer Schritt beginnt oben (nicht in jsdom, das scrollTo nicht kennt).
@@ -3707,9 +3721,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
             <div className="bk-schrittkopf">
               {duBistHier(4)}
               <h2 id="bk-mat-titel" tabIndex={-1}>Material</h2>
-              <p className="muted bk-measure">
-                Ordne jeder Phase freies Material von WirLernenOnline oder eigenes Material zu. Es erscheint im Szenario als Anlage des Plans.
-              </p>
+              <p className="muted bk-measure">Material, das du einer Phase zuordnest, steht im Szenario als Anlage des Plans.</p>
             </div>
             <MaterialSchritt
               phasen={materialPhasen}
@@ -3725,6 +3737,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               onOerEntfernen={(k, href) => setOerByStep((prev) => ({ ...prev, [k]: (prev[k] || []).filter((x) => getOerWwwUrl(x) !== href) }))}
               onMaterialEntfernen={(id) => setGeneratedMaterials((prev) => prev.filter((m) => m.id !== id))}
               schmal={schmal}
+              auto={autoMaterial}
+              onUebernehmen={(k, item) =>
+                setOerByStep((prev) => (prev[k] || []).some((x) => getOerWwwUrl(x) === getOerWwwUrl(item)) ? prev : { ...prev, [k]: [...(prev[k] || []), { ...item, wwwurl: getOerWwwUrl(item) }] })
+              }
               panel={
                 <ScenarioStudioPanel
                   mode="resources"

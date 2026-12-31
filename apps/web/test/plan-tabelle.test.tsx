@@ -242,6 +242,8 @@ describe('MaterialSchritt: Material je Phase', () => {
     onMaterialEntfernen: vi.fn(),
     panel: <p>Suchfeld</p>,
     schmal: false,
+    auto: { laeuft: false, ergebnis: null, fehler: null, starte: vi.fn() },
+    onUebernehmen: vi.fn(),
     ...extra
   });
 
@@ -262,15 +264,31 @@ describe('MaterialSchritt: Material je Phase', () => {
     expect(p.onMaterialEntfernen).toHaveBeenCalledWith('m1');
   });
 
-  it('die Knöpfe wählen Phase und Art; die Seitenleiste zeigt die Suche für die gewählte Phase', () => {
+  it('drei Wege oben; die ganze Zeile wählt die Phase, die gewählte heißt „Gewählt“; die Tafel zeigt die Suche dieser Phase', () => {
     const p = props();
     render(<MaterialSchritt {...p} />);
-    expect(screen.getByRole('button', { name: 'Freies Material suchen für Think-Pair-Share' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Eigenes Material anlegen für Think-Pair-Share' }).getAttribute('aria-pressed')).toBe('false');
-    const seite = screen.getByRole('complementary', { name: 'Freies Material für Think-Pair-Share' });
+    const wege = within(screen.getByRole('group', { name: 'Wie du Material zuordnest' })).getAllByRole('button');
+    expect(wege.map((b) => b.querySelector('strong')?.textContent)).toEqual(['Automatisch zuordnen', 'Bei WirLernenOnline suchen', 'Selbst erstellen']);
+    expect(wege[1].getAttribute('aria-pressed')).toBe('true');
+    expect(wege[2].getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(wege[0]);
+    expect(p.auto.starte).toHaveBeenCalledTimes(1);
+    fireEvent.click(wege[2]);
+    expect(p.onWahl).toHaveBeenCalledWith('step-2', 'material');
+    const gewaehlt = screen.getByRole('button', { name: 'Phase 2 wählen: Think-Pair-Share' });
+    expect(gewaehlt.getAttribute('aria-pressed')).toBe('true');
+    expect(within(gewaehlt).getByText('Gewählt')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Phase 1 wählen: Einstieg mit Bild' }).getAttribute('aria-pressed')).toBe('false');
+    const seite = screen.getByRole('complementary', { name: /^Freies Material für Think-Pair-Share · Phase 2 · 30 min$/ });
     expect(within(seite).getByText('Suchfeld')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Eigenes Material anlegen für Einstieg mit Bild' }));
-    expect(p.onWahl).toHaveBeenCalledWith('step-1', 'material');
+    fireEvent.click(screen.getByRole('button', { name: 'Phase 1 wählen: Einstieg mit Bild' }));
+    expect(p.onWahl).toHaveBeenCalledWith('step-1', 'oer');
+  });
+
+  it('zeigt das Ergebnis von „Automatisch zuordnen“ über den Phasen', () => {
+    render(<MaterialSchritt {...props({ auto: { laeuft: false, fehler: null, starte: vi.fn(), ergebnis: { text: '1 von 2 Phasen haben Material bekommen.', ohne: [{ key: 'step-1', name: '1 · Einstieg mit Bild', grund: 'Braucht kein Material.', moeglich: [] }] } } })} />);
+    expect(screen.getByText('1 von 2 Phasen haben Material bekommen.')).toBeTruthy();
+    expect(screen.getByText(/1 · Einstieg mit Bild: Braucht kein Material/)).toBeTruthy();
   });
 
   it('schmal steht die Suche direkt unter der gewählten Phase; ohne Wahl ein Hinweis', () => {
@@ -280,6 +298,6 @@ describe('MaterialSchritt: Material je Phase', () => {
     expect(within(zeilen[0]).queryByRole('complementary')).toBeNull();
     unmount();
     render(<MaterialSchritt {...props({ aktiv: null })} />);
-    expect(screen.getByRole('complementary', { name: 'Material zuordnen' }).textContent).toContain('Freies Material suchen');
+    expect(screen.getByRole('complementary', { name: 'Material zuordnen' }).textContent).toContain('Wähle links eine Phase');
   });
 });

@@ -696,50 +696,10 @@ export function ScenarioStudioPanel({
   // MODE 1 (STEP 4): WLO-OER-SUCHE & KI-MATERIALAUFTRAG
   // =========================================================================
   if (mode === 'resources') {
+    // Der Weg (Suche oder Erstellen) und die Phase werden im Schritt Material gewählt (MaterialSchritt), nicht hier.
     const effectiveTab = activeResourceTab === 'material' ? 'material' : 'oer';
     return (
       <div className="card" style={{ padding: 20 }}>
-        <div
-          className="no-print"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 10,
-            flexWrap: 'wrap',
-            borderBottom: '1px solid var(--grid)',
-            paddingBottom: 12,
-            marginBottom: 16
-          }}
-        >
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className={`btn btn-sm ${effectiveTab === 'oer' ? 'btn-primary' : ''}`}
-              onClick={() => onResourceTabChange('oer')}
-            >
-              WLO / OER finden &amp; zuordnen {totalAttachedOer > 0 ? `(${totalAttachedOer})` : ''}
-            </button>
-            <button
-              type="button"
-              className={`btn btn-sm ${effectiveTab === 'material' ? 'btn-primary' : ''}`}
-              onClick={() => onResourceTabChange('material')}
-            >
-              Material erstellen {generatedMaterials.length > 0 ? `(${generatedMaterials.length} angehängt)` : ''}
-            </button>
-          </div>
-          {onNextStep && (
-            <button
-              type="button"
-              className="btn btn-sm btn-primary"
-              onClick={onNextStep}
-              title="Weiter zum Szenario mit Plan, Anlagen und Export"
-            >
-              Weiter zum Szenario →
-            </button>
-          )}
-        </div>
-
         {effectiveTab === 'oer' && (
           <WloOerCards
             scenarioRows={scenarioRows}
@@ -756,31 +716,11 @@ export function ScenarioStudioPanel({
 
         {effectiveTab === 'material' && (
           <div>
-            <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
-              Materialauftrag an die KI (Arbeitsblatt, Quiz, Checkliste, Karten)
-            </strong>
-            <p className="muted" style={{ fontSize: 13, margin: '3px 0 12px' }}>
-              Erzeugt druckfertiges Material zur Methode der Phase, zu deinem Thema und zu deinen Teilgruppen. Du kannst den
-              Entwurf bearbeiten und an die Phase anhängen; im Szenario steht er dann als Anlage des Plans.
+            <p className="muted" style={{ fontSize: 13, margin: '0 0 12px' }}>
+              Arbeitsblatt, Quiz, Checkliste oder Karten zur Methode der Phase, zu deinem Thema und zu deinen Teilgruppen. Den Entwurf kannst du bearbeiten und an die Phase anhängen.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginBottom: 10 }}>
-              <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                Phase / Methode
-                <select
-                  value={matStepKey}
-                  onChange={(e) => {
-                    setMatStepKey(e.target.value);
-                    onSelectStepKey?.(e.target.value);
-                  }}
-                >
-                  {scenarioRows.map((r) => (
-                    <option key={r.key} value={r.key}>
-                      {r.orderLabel} · {r.methodName} ({r.durationMin} min)
-                    </option>
-                  ))}
-                </select>
-              </label>
               <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
                 Materialtyp
                 <select value={matType} onChange={(e) => setMatType(e.target.value)}>
