@@ -39,7 +39,9 @@ const zahl = { ohne_lesung: 0, gesetzt: 0, felder: 0 };
 for (let f = 0; f < 5; f++) {
   const t = json(path.join(ordner, `werte-${f}.json`));
   const d = { ...D, methodenwerte: t, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
-  const m = createMatcher(d, createValidator(d));
+  // FMT_MESS_TAFEL=<datei>: Phasenteil aus dieser Tabelle statt data/phasenteil.json (Fehlersuche, PLAN.md).
+  const dt = process.env.FMT_MESS_TAFEL ? { ...d, phasenteil: JSON.parse(fs.readFileSync(process.env.FMT_MESS_TAFEL, 'utf8')) } : d;
+  const m = createMatcher(dt, createValidator(dt));
   for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
     if (!d2.has(c.fall)) continue;
     const l = W.get(c.fall);
