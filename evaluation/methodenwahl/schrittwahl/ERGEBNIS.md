@@ -316,3 +316,59 @@ Plan: `PLAN.md`, „D: Wahl des Gewichts“, mit der dort vermerkten Abweichung 
   - Der stumme Impuls halbiert sich (WLO 14,9 → 7,3 %).
   - „Passt gut“ an WLO steigt um etwa 2 Punkte.
 - **Entscheidung:** offen, Jan entscheidet.
+
+## Ideen testen, Punkt 3: Abfolge zwischen Schritten (31.12., Stand main fca116d5)
+
+**Gezählt** wurde an 8.000 Trainingsabläufen, welche Sozialform auf welche folgt (`fehlersuche/folge-sozialform.json`).
+- Am häufigsten bleibt die Form gleich.
+  - PMI auf der Diagonale: Stationen 4,6, arbeitsteilige Gruppen 3,8, gleiche Gruppen 1,5
+  - Nach Einzelarbeit folgt eher Partnerarbeit (0,36) als Gruppenarbeit (−1,0).
+- **Getestet** als Zusatz zum Wert: λ · PMI(Sozialform der vorigen Methode → Sozialform der Kandidatin), über einen lokalen Messpunkt.
+- **Wahl von λ** an den Trainingsabläufen 1 bis 1.000 (`fehlersuche/folge-wahl-training.json`):
+  - λ = 1, mit Maß 4 +0,02 und passt gut +0,04
+  - λ = 8: Maß 4 −0,3, gesichert schlechter
+
+| Maß | ohne | Abfolge (λ 1) |
+|---|---:|---:|
+| WLO Maß 1 | 8,7 % | 8,6 % (0,0; −0,2 bis 0,2) |
+| D2 Maß 1 | 7,5 % | 7,5 % (0,0) |
+| Lesereingänge D2 | 5,0 % | 5,0 % (kein Fall geändert) |
+| Maß 4, zurückgehaltene Abläufe | 12,0 % | 12,0 % (0,0; −0,1 bis 0,0) |
+| Maß 2, zurückgehaltene Abläufe | 57,9 % | 57,9 % (0,0) |
+| Pläne gleich ohne, WLO | 100 % | 91,0 % |
+
+**Befund:**
+- Die Abfolge der Sozialformen trägt nichts bei. Kein Maß bewegt sich.
+- In den Abläufen bedeutet „gleiche Form folgt“ oft eine Tätigkeit über zwei Phasen. In der App ist das eine einzige Methode.
+- Nicht übernehmen.
+
+## Ideen testen, Punkt 4: Alternativen je Schritt, vorher gegen nachher (31.12.)
+
+**Verglichen** werden zwei Stände:
+- vorher: main 6d8c2e43, Alternativen aus der Regelreihenfolge
+- nachher: main 48097a7a, PR 198, Alternativen in der Ordnung der Wahl
+
+**Gemessen:**
+- Je Schritt die gewählte Methode und die 3 Alternativen, wie die App sie ausgibt.
+- Urteile wie bei Maß 2: das beste Urteil der Methode im Fall.
+- Nicht beurteilte zählen getrennt, kein Sprachmodell wurde nachgefragt.
+- Anteil der Schritte je Fall, gepaart, 2.000 Ziehungen.
+
+Zahlen: `fehlersuche/alternativen.json`.
+
+| Maß je Schritt | WLO vorher | WLO nachher | zurückgehaltene vorher | zurückgehaltene nachher |
+|---|---:|---:|---:|---:|
+| mindestens eine „passt gut“ unter Wahl + 3 Alternativen | 9,6 % | 11,5 % (**+1,9**; 0,9 bis 3,0) | 40,9 % | 45,6 % (**+4,7**; 4,3 bis 5,2) |
+| dasselbe, nur Schritte mit mindestens einer beurteilten der vier | 32,2 % (1.966) | 35,4 % (2.167) | 63,7 % (20.224) | 68,4 % (20.832) |
+| keine der vier beurteilt | 71,5 % | 68,4 % (−3,1) | 35,5 % | 32,9 % (−2,5) |
+| beurteilte unter den vier, im Mittel | 0,34 | 0,44 | 0,93 | 1,15 |
+| im Beitrag verwendete Einzelmethode unter den vier | 5,0 % | 6,2 % (**+1,2**; 0,7 bis 1,7) | – | – |
+| Wahl selbst passt gut (unverändert) | 5,9 % | 5,9 % | 26,6 % | 26,6 % |
+
+**Befund:**
+- Die neuen Alternativen sind gesichert besser.
+  - Öfter ist eine gut passende Methode dabei.
+  - An WLO ist auch öfter die tatsächlich verwendete dabei.
+- Ein Teil des Zuwachses kommt daher, dass die neuen Alternativen öfter beurteilt sind. Sie stammen aus derselben Ordnung wie die Kandidaten der Nachbewertung.
+- Auch unter den Schritten mit Urteil steigt der Anteil, um 3,2 bzw. 4,7 Punkte.
+- Die Wahl selbst ändert PR 198 nicht.
