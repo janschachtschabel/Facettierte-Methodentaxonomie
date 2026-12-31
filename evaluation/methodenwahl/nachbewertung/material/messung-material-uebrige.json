@@ -1,0 +1,304 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/nachbewertung/MATERIAL.md (Übrige Methoden)",
+ "offen": 121,
+ "beurteilt": 121,
+ "ohne_gueltiges_urteil": [],
+ "ja": 11,
+ "ja_nach_bedarf": {
+  "vorzubereiten": 7,
+  "speziell": 4
+ },
+ "nein_nach_bedarf": {
+  "vorzubereiten": 47,
+  "standardausstattung": 36,
+  "speziell": 20,
+  "keins": 7
+ },
+ "in_der_app_wirksam": 11,
+ "gegenlesung": {
+  "methoden": 40,
+  "ja_nein_gleich": 90.0,
+  "kappa": 0.444,
+  "sonnet_ja": 4,
+  "opus_ja": 4,
+  "beide_ja": 2,
+  "erste_rolle_gleich": 50.0,
+  "rollen_jaccard": 0.4
+ },
+ "saetze": {
+  "zurueckgehalten | alle": {
+   "einheiten": 32157,
+   "faelle": 6767,
+   "werte": {
+    "a1": {
+     "ausgeliefert": [
+      6279,
+      72.0,
+      71.2,
+      72.7
+     ],
+     "uebrige": [
+      6279,
+      72.0,
+      71.2,
+      72.8
+     ]
+    },
+    "a2": {
+     "ausgeliefert": [
+      6279,
+      40.7,
+      39.8,
+      41.5
+     ],
+     "uebrige": [
+      6279,
+      40.7,
+      39.8,
+      41.5
+     ]
+    },
+    "b_app": {
+     "ausgeliefert": [
+      6767,
+      70.1,
+      69.5,
+      70.7
+     ],
+     "uebrige": [
+      6767,
+      70.2,
+      69.6,
+      70.8
+     ]
+    }
+   },
+   "gegen_ausgeliefert": {
+    "a1": [
+     6279,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "a2": [
+     6279,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b_app": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "zurueckgehalten | neu belegte": {
+   "einheiten": 1,
+   "faelle": 1,
+   "werte": {
+    "a1": {
+     "ausgeliefert": [
+      1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "uebrige": [
+      1,
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "a2": {
+     "ausgeliefert": [
+      1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "uebrige": [
+      1,
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "b_app": {
+     "ausgeliefert": [
+      1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "uebrige": [
+      1,
+      100.0,
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "gegen_ausgeliefert": {
+    "a1": [
+     1,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "a2": [
+     1,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "b_app": [
+     1,
+     100.0,
+     100.0,
+     100.0
+    ]
+   }
+  },
+  "wlo | alle": {
+   "einheiten": 3962,
+   "faelle": 2899,
+   "werte": {
+    "a1": {
+     "ausgeliefert": [
+      2761,
+      68.0,
+      63.4,
+      74.2
+     ],
+     "uebrige": [
+      2761,
+      68.7,
+      64.2,
+      74.8
+     ]
+    },
+    "a2": {
+     "ausgeliefert": [
+      2761,
+      51.4,
+      46.7,
+      58.6
+     ],
+     "uebrige": [
+      2761,
+      52.0,
+      47.3,
+      59.1
+     ]
+    },
+    "b_app": {
+     "ausgeliefert": [
+      2899,
+      78.0,
+      73.3,
+      82.9
+     ],
+     "uebrige": [
+      2899,
+      78.8,
+      74.2,
+      83.7
+     ]
+    }
+   },
+   "gegen_ausgeliefert": {
+    "a1": [
+     2761,
+     0.7,
+     0.4,
+     1.1
+    ],
+    "a2": [
+     2761,
+     0.6,
+     0.3,
+     0.9
+    ],
+    "b_app": [
+     2899,
+     0.8,
+     0.5,
+     1.2
+    ]
+   }
+  },
+  "wlo | neu belegte": {
+   "einheiten": 27,
+   "faelle": 27,
+   "werte": {
+    "a1": {
+     "ausgeliefert": [
+      27,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "uebrige": [
+      27,
+      88.9,
+      78.1,
+      100.0
+     ]
+    },
+    "a2": {
+     "ausgeliefert": [
+      27,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "uebrige": [
+      27,
+      74.1,
+      57.1,
+      88.0
+     ]
+    },
+    "b_app": {
+     "ausgeliefert": [
+      27,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "uebrige": [
+      27,
+      100.0,
+      100.0,
+      100.0
+     ]
+    }
+   },
+   "gegen_ausgeliefert": {
+    "a1": [
+     27,
+     88.9,
+     78.1,
+     100.0
+    ],
+    "a2": [
+     27,
+     74.1,
+     57.1,
+     88.0
+    ],
+    "b_app": [
+     27,
+     100.0,
+     100.0,
+     100.0
+    ]
+   }
+  }
+ },
+ "gesichert_schlechter": []
+}
