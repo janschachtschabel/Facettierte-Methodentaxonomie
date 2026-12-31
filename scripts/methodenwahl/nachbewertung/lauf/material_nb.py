@@ -54,7 +54,7 @@ def lernen():
     return {k: {'n': n, 'anteil': {w: c / n for w, c in art[k].items()}} for k, n in zahl.items()}
 
 
-def variante(heute, gelernt, art, ohne_ergaenzen=True):
+def variante(heute, gelernt, art, ohne_ergaenzen=True, nur_vorhandene=False):
     d = copy.deepcopy(heute)
     rollen, ohne = d['methoden'], d['ohneVorschlag']
     for k, g in sorted(gelernt.items()):
@@ -72,6 +72,8 @@ def variante(heute, gelernt, art, ohne_ergaenzen=True):
             else:
                 ohne.pop(k, None)
         else:
+            if nur_vorhandene and not heute['methoden'].get(k):
+                continue
             r = list(rollen.get(k, []))
             for w, a in haeufig:
                 if a >= 0.15 and w not in r and len(r) < 4:
@@ -88,18 +90,29 @@ def variante(heute, gelernt, art, ohne_ergaenzen=True):
     return d
 
 
-def messen(datei, einheiten):
-    """Je Fall: a1, a2 (Mittel über Einheiten mit Material), b (über alle Einheiten)."""
+def braucht(datei, auszeichnung, k):
+    """Wie brauchtThemenmaterial in packages/fmt-core/src/phasenmaterial.ts (Kennungen hier schon aktuell)."""
+    if k in datei['ohneVorschlag']:
+        return False
+    m = auszeichnung.get(k)
+    if not m or m.get('bedarf') not in ('vorzubereiten', 'speziell'):
+        return False
+    return 'thema' in (m.get('herkunft') or []) or k in datei['methoden']
+
+
+def messen(datei, einheiten, auszeichnung):
+    """Je Fall: a1, a2 (Mittel über Einheiten mit Material), b und b_app (über alle Einheiten)."""
     rollen, ohne = datei['methoden'], datei['ohneVorschlag']
-    je = collections.defaultdict(lambda: {'a1': [], 'a2': [], 'b': []})
+    je = collections.defaultdict(lambda: {'a1': [], 'a2': [], 'b': [], 'b_app': []})
     for fall, k, ma in einheiten:
         r = [] if k in ohne else rollen.get(k, [])
         hat = ma != [KEINS]
         je[fall]['b'].append(float((k in ohne) == (not hat)))
+        je[fall]['b_app'].append(float(braucht(datei, auszeichnung, k) == hat))
         if hat:
             je[fall]['a1'].append(float(any(w in ma for w in r)))
             je[fall]['a2'].append(float(bool(r) and r[0] in ma))
-    return {m: {f: sum(v[m]) / len(v[m]) for f, v in je.items() if v[m]} for m in ('a1', 'a2', 'b')}
+    return {m: {f: sum(v[m]) / len(v[m]) for f, v in je.items() if v[m]} for m in ('a1', 'a2', 'b', 'b_app')}
 
 
 def main(ordner):
@@ -110,11 +123,15 @@ def main(ordner):
     # Nachträglich, nicht im Messplan: kombi nur mit den Rollen, ohneVorschlag wie heute (nachdem beide Varianten bei b an WLO gesichert
     # schlechter waren).
     V['kombi-rollen'] = variante(heute, g, 'kombi', ohne_ergaenzen=False)
+    # Nachtrag (nach Sicht der Zahlen, Vorgabe der Koordination): nur Methoden mit heutigen Rollen bekommen Arten dazu.
+    V['kombi-erweitern'] = variante(heute, g, 'kombi', ohne_ergaenzen=False, nur_vorhandene=True)
+    auszeichnung = json.load(open(os.path.join(M.W, 'data/entwurf/materialauszeichnung.json'), encoding='utf8'))['methoden']
     VARIANTEN = [v for v in V if v != 'heute']
     gruppe_wlo = {f['fall']: f['gruppe'] for f in T.wlo(M.E)}
     saetze = {'zurueckgehalten': (phasen_einheiten('faelle-zurueck.jsonl', 'urteile-zurueck.jsonl'), None),
               'wlo': (phasen_einheiten('faelle-wlo.jsonl', 'urteile-wlo.jsonl'), gruppe_wlo)}
-    namen = {'a1': 'Rollentreffer (Materialart unter den Rollen)', 'a2': 'erste Rolle trifft', 'b': 'Material ja/nein stimmt'}
+    namen = {'a1': 'Rollentreffer (Materialart unter den Rollen)', 'a2': 'erste Rolle trifft', 'b': 'Material ja/nein stimmt (nur ohneVorschlag)',
+             'b_app': 'Material ja/nein stimmt wie in der App (brauchtThemenmaterial)'}
     aus = {'stand': '2026-12-31', 'messplan': 'evaluation/methodenwahl/nachbewertung/MATERIAL.md', 'mindestzahl': MIN,
            'methoden_gelernt': sum(1 for x in g.values() if x['n'] >= MIN), 'methoden_unter_mindestzahl': sum(1 for x in g.values() if x['n'] < MIN),
            'maße': namen, 'saetze': {}, 'aenderungen': {}}
@@ -128,7 +145,7 @@ def main(ordner):
             'ohneVorschlag_entfallen': sorted(set(h['ohneVorschlag']) - set(n['ohneVorschlag'])),
             'methoden_mit_rollen': len(n['methoden'])}
     for s, (E, gr) in saetze.items():
-        werte = {v: messen(d, E) for v, d in V.items()}
+        werte = {v: messen(d, E, auszeichnung) for v, d in V.items()}
         gruppen = {f: (gr[f] if gr else f) for f in {e[0] for e in E}}
         x = {'einheiten': len(E), 'faelle': len(gruppen), 'gruppen': len(set(gruppen.values())), 'werte': {}, 'gegen_heute': {}}
         for m in namen:
@@ -143,7 +160,21 @@ def main(ordner):
                   for v in VARIANTEN}
     besser = {v: [f'{s} | {k}' for s, x in aus['saetze'].items() for k, e in x['gegen_heute'].items() if k.startswith(v + ' |') and e[2] > 0]
               for v in VARIANTEN}
-    aus['nachtraeglich'] = {'kombi-rollen': 'nicht im Messplan: kombi mit ohneVorschlag wie heute'}
+    aus['nachtraeglich'] = {'kombi-rollen': 'nicht im Messplan: kombi mit ohneVorschlag wie heute',
+                            'kombi-erweitern': 'nicht im Messplan: wie kombi-rollen, nur Methoden mit heutigen Rollen',
+                            'b_app': 'nicht im Messplan: Material ja/nein wie brauchtThemenmaterial'}
+    kipp = sorted(k for k in set(V['heute']['methoden']) | set(V['kombi-rollen']['methoden'])
+                  if braucht(V['heute'], auszeichnung, k) != braucht(V['kombi-rollen'], auszeichnung, k))
+    aus['kippen_kombi_rollen'] = {}
+    for k in kipp:
+        z = {'heute': braucht(V['heute'], auszeichnung, k), 'kombi-rollen': braucht(V['kombi-rollen'], auszeichnung, k)}
+        for s, (E, _) in saetze.items():
+            e = [x for x in E if x[1] == k]
+            z[s] = [len(e), round(100 * sum(x[2] == [KEINS] for x in e) / len(e), 1) if e else None]
+        z['lernen'] = [g[k]['n'], round(100 * g[k]['anteil'].get(KEINS, 0.0), 1)] if k in g else None
+        aus['kippen_kombi_rollen'][k] = z
+    aus['kippen_kombi_erweitern'] = sorted(k for k in set(V['heute']['methoden']) | set(V['kombi-erweitern']['methoden'])
+                                           if braucht(V['heute'], auszeichnung, k) != braucht(V['kombi-erweitern'], auszeichnung, k))
     aus['regel'] = {'gesichert_schlechter': schlechter, 'gesichert_besser': besser}
     with open(os.path.join(ordner, 'messung-material.json'), 'w', encoding='utf8', newline='\n') as f:
         json.dump(aus, f, ensure_ascii=False, indent=1)

@@ -123,6 +123,89 @@ Die Rollen selbst helfen überall gesichert:
 
 `ohneVorschlag` aus der Nachbewertung bleibt draußen. Mit einer Schwelle, die an echten Stunden geprüft ist, wäre es ein eigener Schritt.
 
+## Nachtrag: Material ja/nein wie in der App (nach Sicht der Zahlen gebildet)
+
+Dieser Abschnitt ist nach Sicht der Zahlen oben entstanden, auf einen Befund der Koordination hin. Die Regel unten hat die Koordination vor dieser Rechnung festgelegt.
+
+**Befund.** In der App entscheidet nicht nur `ohneVorschlag`, ob eine Phase Material bekommt. `brauchtThemenmaterial` in `packages/fmt-core/src/phasenmaterial.ts` gibt Material nur, wenn alle drei Bedingungen gelten:
+- Die Methode steht nicht in `ohneVorschlag`.
+- Ihr Bedarf in `data/entwurf/materialauszeichnung.json` ist „vorzubereiten“ oder „speziell“.
+- Die Herkunft enthält „thema“, oder die Methode hat Rollen.
+
+Neue Rollen schalten deshalb Material ein. Mit kombi-rollen wechseln 30 Methoden von „kein Material“ auf „Material“. Maß b hat das nicht gesehen.
+
+**Neues Maß b_app:** „Material ja“ gilt, wenn `brauchtThemenmaterial` mit der jeweiligen Rollendatei zutrifft. Gemessen wird die Übereinstimmung mit dem Urteil (nicht „keins“ bzw. „keins“), an denselben Sätzen und Einheiten wie oben, gepaart.
+
+**Neue Variante kombi-erweitern:** wie kombi-rollen, aber nur Methoden, die heute schon Rollen haben, bekommen Arten hinten dazu. Es kommen keine Methoden mit Rollen neu hinzu, und `ohneVorschlag` bleibt wie heute.
+- 72 Methoden bekommen Rollen ergänzt.
+- Material ja/nein ändert sich in der App für keine Methode.
+
+**Regel der Koordination:**
+1. kombi-rollen, wenn b_app an WLO und an den zurückgehaltenen Abläufen nirgends gesichert schlechter ist;
+2. sonst kombi-erweitern, wenn nirgends gesichert schlechter;
+3. sonst heute.
+
+| Satz | Maß | heute | kombi-rollen | kombi-erweitern |
+|---|---|---:|---|---|
+| zurückgehalten | a1 Rollentreffer | 44,7 | **+27,5 (+26,8 bis +28,2)** | **+20,0 (+19,4 bis +20,6)** |
+| zurückgehalten | a2 erste Rolle | 34,0 | **+6,9 (+6,4 bis +7,3)** | 0,0 (unverändert) |
+| zurückgehalten | b nur ohneVorschlag | 63,6 | 0,0 (unverändert) | 0,0 (unverändert) |
+| zurückgehalten | **b_app wie in der App** | 67,6 | **+2,2 (+1,9 bis +2,6)** | 0,0 (unverändert) |
+| WLO | a1 Rollentreffer | 59,5 | **+9,7 (+8,1 bis +11,1)** | **+4,1 (+3,1 bis +5,0)** |
+| WLO | a2 erste Rolle | 47,4 | **+4,8 (+3,8 bis +5,8)** | 0,0 (unverändert) |
+| WLO | b nur ohneVorschlag | 90,9 | 0,0 (unverändert) | 0,0 (unverändert) |
+| WLO | **b_app wie in der App** | 73,1 | **+7,2 (+5,7 bis +8,9)** | 0,0 (unverändert) |
+
+b_app der übrigen Varianten:
+
+| Variante | zurückgehalten | WLO |
+|---|---|---|
+| neu | +4,7 (+4,4 bis +5,1) | +4,3 (+2,7 bis +6,9) |
+| kombi | +2,7 (+2,4 bis +3,0) | +6,2 (+4,9 bis +7,8) |
+
+Beide sind gesichert besser.
+
+**Entscheidung nach dieser Regel: kombi-rollen.** b_app ist an beiden Sätzen gesichert besser, nicht schlechter. Der Kandidat `material/wlo-materialrollen.json` bleibt deshalb unverändert die Datei von kombi-rollen.
+
+**Die 30 Methoden, die mit kombi-rollen auf „Material“ wechseln:** Anteil „keins“ in ihren Phasen mit Urteil 2.
+
+| Methode | Lernphasen (n, „keins“) | zurückgehalten (n, „keins“) | WLO (n, „keins“) |
+|---|---:|---:|---:|
+| beobachtungsbogen | 856, 30,4 % | 139, 20,9 % | 2, 0,0 % |
+| brainstorming | 3316, 78,4 % | 128, 87,5 % | 47, 6,4 % |
+| concept-mapping | 31, 29,0 % | 1, 100,0 % | 17, 11,8 % |
+| design-thinking | 136, 23,5 % | – | 3, 0,0 % |
+| exkursion | 31, 58,1 % | – | 63, 1,6 % |
+| feldprotokoll-kartierung | 23, 4,3 % | – | 4, 0,0 % |
+| gefuehlskarten | 174, 31,6 % | 4, 25,0 % | 5, 0,0 % |
+| interaktives-whiteboard | 39, 38,5 % | – | 14, 0,0 % |
+| kompetenzraster-checkliste | 37, 32,4 % | – | 2, 0,0 % |
+| kriteriales-rubric | 99, 35,4 % | 13, 38,5 % | 2, 0,0 % |
+| lerntagebuch | 95, 57,9 % | – | 15, 13,3 % |
+| live-coding-uebung | 215, 16,7 % | 2, 0,0 % | 32, 0,0 % |
+| makerspace-tueftelwerkstatt | 329, 54,7 % | – | 5, 20,0 % |
+| materialarbeit-enaktiv | 1460, 18,8 % | 194, 14,9 % | 4, 0,0 % |
+| peer-assessment | 1267, 34,1 % | 96, 39,6 % | 2, 0,0 % |
+| peer-feedback-rubric | 2466, 30,6 % | 463, 27,9 % | 17, 0,0 % |
+| praxisunterweisung-visuell | 31, 35,5 % | 2, 50,0 % | – |
+| pruefen-mit-checkliste | 1936, 12,3 % | 488, 8,8 % | 3, 0,0 % |
+| reflexionsprompt | 488, 73,8 % | 94, 72,3 % | 5, 0,0 % |
+| schaetzen-nachmessen | 157, 29,9 % | 6, 66,7 % | 4, 0,0 % |
+| selbstevaluation-bogen | 288, 46,5 % | 9, 11,1 % | 5, 0,0 % |
+| sinneserkundung | 1179, 58,4 % | 23, 73,9 % | 10, 70,0 % |
+| sportmotorischer-test | 20, 50,0 % | – | 1, 0,0 % |
+| stegreiftheater | 32, 65,6 % | – | 4, 100,0 % |
+| stop-motion-erklaerfilm | 27, 11,1 % | – | 18, 0,0 % |
+| strukturierte-gruppenreflexion | 36, 75,0 % | 3, 100,0 % | 2, 100,0 % |
+| strukturlegetechnik | 62, 3,2 % | 13, 0,0 % | 3, 0,0 % |
+| tafelabschrift-abschreiben | 70, 47,1 % | – | 3, 0,0 % |
+| transferauftrag-variation | 201, 22,4 % | 12, 25,0 % | – |
+| videoprojekt | 80, 38,8 % | – | 47, 2,1 % |
+
+Bei einigen dieser Methoden ist „keins“ in den Abläufen häufig, etwa brainstorming (78 bzw. 88 %), reflexionsprompt (74 bzw. 72 %), sinneserkundung und strukturierte-gruppenreflexion. In WLO-Beiträgen ist „keins“ bei fast allen selten.
+
+Insgesamt überwiegt der Gewinn auch an den Abläufen. Einzelne Methoden lassen sich bei Bedarf über `ohneVorschlag` zurücknehmen; das ist nicht gemessen.
+
 ## Grenzen
 
 - Die Materialart je Phase ist ein Modellurteil (Sonnet 5.5). Die Gegenlesung durch Opus 5.5 ergab bei der Materialart die schwächste Übereinstimmung der vier Phasenfelder: Kappa 0,61 an Abläufen und 0,56 an WLO.
