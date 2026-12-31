@@ -28,7 +28,8 @@ from sozialform import sozialform  # noqa: E402
 
 VARIANTEN = next((x[12:].split(',') for x in sys.argv if x.startswith('--varianten=')), ['b0', 'b-ohne', 'b1', 'b2', 'c1'])
 OHNE_VERWENDET = '--ohne-verwendet' in sys.argv
-MIT_KONTROLLE = '--mit-kontrolle' in sys.argv  # die zufällige Kontrollmethode je Phase mitlernen (breiterer Bereich des Stundenwerts)
+MIT_KONTROLLE = '--mit-kontrolle' in sys.argv
+ZIEL_VERWENDET = '--ziel=verwendet' in sys.argv  # Ziel: in der Phase verwendet (statt Urteil „passt“); verwendete Methoden bleiben dann unter den Kandidaten  # die zufällige Kontrollmethode je Phase mitlernen (breiterer Bereich des Stundenwerts)
 NUR_SAETZE = next((x[7:].split(',') for x in sys.argv if x.startswith('--saetze=')), None)  # nur die Kandidaten der App (ohne die im Ablauf verwendeten Methoden, die kandidaten.mts dazunimmt)
 
 
@@ -54,7 +55,7 @@ def phasen(faelle, urteile, kand, gruppe=None):
             u = {k: int(v) for k, v in p['u'].items() if (MIT_KONTROLLE or k != kontrolle) and not (OHNE_VERWENDET and k in ve[p['nr']])}
             aus.append({'fall': f['fall'], 'gruppe': (gruppe or {}).get(f['fall'], f['fall']), 'm': f['m'], 'funktion': fx[p['nr']],
                         'stelle': 'erste' if i == 0 else 'letzte' if i == len(nrs) - 1 else 'mitte', 'lf': p.get('lf'), 'sf': p.get('sf'),
-                        'af': p.get('af'), 'u': u, 'art': f.get('art'), 'sf_regel': sozialform(TX.get(f['fall'], {}).get(p['nr']))})
+                        'af': p.get('af'), 'u': u, 've': sorted(ve[p['nr']]), 'art': f.get('art'), 'sf_regel': sozialform(TX.get(f['fall'], {}).get(p['nr']))})
     return aus
 
 
@@ -182,11 +183,12 @@ class Phasenteil:
         pi, ci, y, l, pw = [], [], [], [], []
         for i, p in enumerate(P):
             ks = [k for k in p['u'] if k in self.ix]
-            s = sum({2: 1.0, 1: 0.5}.get(p['u'][k], 0.0) for k in ks)
+            ziel = (lambda k: 1.0 if k in p.get('ve', ()) else 0.0) if ZIEL_VERWENDET else (lambda k: {2: 1.0, 1: 0.5}.get(p['u'][k], 0.0))
+            s = sum(ziel(k) for k in ks)
             for k in ks:
                 pi.append(i)
                 ci.append(self.ix[k])
-                y.append({2: 1.0, 1: 0.5}.get(p['u'][k], 0.0) / s if s else 0.0)
+                y.append(ziel(k) / s if s else 0.0)
                 l.append(L[i].get(k, 0.0))
                 pw.append(PW[i][k])
         return vok, {'U': Um, 'pi': np.array(pi), 'ci': np.array(ci), 'y': np.array(y), 'L': np.array(l), 'PW': np.array(pw), 'n': len(P)}
@@ -394,7 +396,7 @@ def exportieren(ordner, aus, art='b-ohne', lam=1e-4):
     th = pt.fit(X, lam)
     Wm = th[2:].reshape(len(vok), len(mm))
     inv = {j: x for x, j in vok.items()}
-    out = {'stand': '2026-12-31', 'variante': art, 'lambda': lam, 'ohne_verwendet': OHNE_VERWENDET, 'mit_kontrolle': MIT_KONTROLLE, 'beta_stundenwert': float(th[0]),
+    out = {'stand': '2026-12-31', 'variante': art, 'lambda': lam, 'ohne_verwendet': OHNE_VERWENDET, 'mit_kontrolle': MIT_KONTROLLE, 'ziel': 'verwendet' if ZIEL_VERWENDET else 'passt', 'beta_stundenwert': float(th[0]),
            'gamma_phasenwert': float(th[1]),
            'angaben': {inv[i]: {mm[j]: round(float(Wm[i, j]), 5) for j in range(len(mm)) if abs(Wm[i, j]) >= 1e-4} for i in range(len(vok))},
            'methodenmerkmale': {k: [x for x in kat[k]['merkmale'] if x in set(mm)] for k in kat}}

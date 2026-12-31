@@ -24,11 +24,18 @@ const opt = Object.fromEntries(argv.filter((a) => a.startsWith('--')).map((a) =>
 const [ordner, daten, aus] = argv.filter((a) => !a.startsWith('--'));
 const SAETZE = (opt.satz ?? 'wlo,zurueck').split(',');
 // --phase: Phasenteil aus (ohne) gegen an (mit), Schrittwahl wie ausgeliefert; sonst die Arten der Schrittwahl.
-const VARIANTEN: readonly string[] = 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
+// --tafeln=name=datei,…: Phasenteil aus (ohne) gegen je eine Tabelle des Phasenteils (an).
+const TAFELN: Record<string, any> = opt.tafeln ? Object.fromEntries(String(opt.tafeln).split(',').map((x) => { const [k, p] = x.split(':'); return [k, JSON.parse(fs.readFileSync(p, 'utf8'))]; })) : {};
+const VARIANTEN: readonly string[] = opt.tafeln ? ['ohne', ...Object.keys(TAFELN)] : 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
 const setze = (v: string) => {
-  if (v === 'ohne' || v === 'mit') schrittwahl.phasenteil = v === 'mit';
+  if (v === 'ohne' || v === 'mit' || v in TAFELN) schrittwahl.phasenteil = v !== 'ohne';
   else schrittwahl.art = v as any;
 };
+/** Je Variante ein Matcher; bei --tafeln mit der Tabelle der Variante. */
+const matcherJe = (d: FmtData) => Object.fromEntries(VARIANTEN.map((v) => { const x = v in TAFELN ? { ...d, phasenteil: TAFELN[v] } : d; return [v, createMatcher(x, createValidator(x))]; }));
+const ab = opt.ab ? Number(opt.ab) : 0;
+const abz = opt.abz ? Number(opt.abz) : 0;
+const nz = opt.nz ? Number(opt.nz) : undefined;
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
 const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
 const em = json(path.join(ROOT, 'data/elementmerkmale.json'));
@@ -113,12 +120,12 @@ if (SAETZE.includes('wlo')) {
   for (let f = 0; f < 5; f++) {
     const elementwahl = elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`)));
     const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl };
-    const m = createMatcher(d, createValidator(d));
-    for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(0, n)) {
+    const M = matcherJe(d);
+    for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(ab, ab + n)) {
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
         setze(v);
-        const { plan, minuten } = planen(m, c);
+        const { plan, minuten } = planen(M[v], c);
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
         schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten,
@@ -131,20 +138,22 @@ if (SAETZE.includes('wlo')) {
 }
 
 if (SAETZE.includes('zurueck')) {
-  const m = createMatcher(D, createValidator(D));
+  const M = matcherJe(D);
   const urteil = new Map<string, Record<string, number>>();
-  for (const d of zeilen(path.join(daten, 'urteile-zurueck.jsonl'))) {
+  // --zsatz=train: Trainingsabläufe (faelle.jsonl, urteile.jsonl) statt der zurückgehaltenen, etwa zur Wahl eines Gewichts.
+  const zs = opt.zsatz === 'train' ? '' : '-zurueck';
+  for (const d of zeilen(path.join(daten, `urteile${zs}.jsonl`))) {
     const u: Record<string, number> = {};
     for (const p of d.phasen) for (const [k, x] of Object.entries(p.u)) u[k] = Math.max(u[k] ?? 0, Number(x));
     urteil.set(d.fall, u);
   }
   let i = 0;
-  for (const f of zeilen(path.join(daten, 'faelle-zurueck.jsonl')).slice(0, n)) {
+  for (const f of zeilen(path.join(daten, `faelle${zs}.jsonl`)).slice(abz, abz + (nz ?? n))) {
     const c = teilen(f.m);
     const verwendet = new Set<string>(f.verwendet ?? []);
     for (const v of VARIANTEN) {
       setze(v);
-      const { plan, minuten } = planen(m, c);
+      const { plan, minuten } = planen(M[v], c);
       const u = urteil.get(f.fall) ?? {};
       const beurteilt = plan.filter((k) => k in u);
       schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten,
