@@ -1,0 +1,33 @@
+# Schrittwahl: wie die Schritte die Methodenwerte nutzen (Messplan, 31.12.2026)
+
+Anlass: Fehleranalyse (`evaluation/methodenwahl/verbesserung/fehler.json`). In der Rangfolge zur Stunde steht die
+verwendete WLO-Einzelmethode bei 65 % unter den ersten 5, im fertigen Plan aber nur bei 4,9 %. Schritte wählen vor allem
+nach Regeln; die Methodenwerte ordnen nur in Einstiegs- und Hauptschritten über eine Rangsumme nach, typische Methoden des
+Schritts behalten ihren Platz.
+
+## Varianten (Schalter `FMT_SCHRITTWAHL`, Code in `packages/fmt-core/src/zuordnung.ts`)
+
+| Art | Ordnung | typische Methoden des Schritts | Schritte |
+|---|---|---|---|
+| heute | Rangsumme Regelplatz + Wertplatz | fest | Einstieg (rand), Haupt |
+| v1 | nur Wert | fest | Einstieg, Haupt |
+| v2 | nur Wert | frei | Einstieg, Haupt |
+| v3 | nur Wert | frei | alle, auch Sicherung |
+
+Immer fest bleiben: genannte Methoden, Zeit des Schritts, Raum, Technik, Warnungen, negative Belege, Taxonomiekonflikte,
+fremde Handlung, spezialisiert ohne Anlass, verneinte Methoden und die didaktischen Schranken in `stark()` (Vorprodukt,
+passive Methode im Hauptschritt, Kurzmethode in langer Arbeitsphase, Diagnose).
+
+## Maße (gepaart gegen heute, gleiche Merkmale, Tabellen je Falte ohne den Fall)
+
+1. Plan trifft verwendete Methode: Anteil der WLO-Beiträge (5 Falten) und D2-Fälle, deren verwendete Einzelmethode im Plan steht.
+2. Passung des Plans: Anteil der Planmethoden, die in der Nachbewertung des Falls „passt gut“ sind, unter den beurteilten.
+   Dazu Anteil unbeurteilter Planmethoden (Deckung).
+3. Vielfalt: Anteil der Pläne mit blitz-anwendung, partnerarbeit, stummer-impuls; Zahl verschiedener Methoden über alle Pläne.
+4. Zurückgehaltene Abläufe: Anteil der Phasen, deren Planmethode im Ablauf vorkommt.
+5. Schutz: Testsuite (`wlo-real`-Grenzen, 300er-Szenarien) bleibt grün; Zeitdeckung unverändert.
+
+## Regel (vor der Rechnung festgelegt)
+
+Einbauen: die Variante mit dem größten Gewinn bei Maß 1 an WLO, wenn Maß 1 an WLO gesichert besser ist und Maß 2 an WLO
+und D2 nicht gesichert schlechter, und Maß 5 hält. Bei Gleichstand die einfachere (v1 vor v2 vor v3). Sonst bleibt heute.

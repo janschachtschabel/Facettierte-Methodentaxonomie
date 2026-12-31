@@ -135,8 +135,9 @@ export function methodenwertGruende(
 }
 
 /**
- * Ordnet die Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert. Methoden
- * in `fest` behalten ihren Platz.
+ * Ordnet die Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert
+ * (`art` „rangsumme“) oder nur nach diesem Wert, bei Gleichstand nach dem Ranking (`art` „wert“). Methoden in `fest`
+ * behalten ihren Platz.
  */
 export function nachMethodenwert<T extends Baustein>(
   t: Methodenwerte,
@@ -145,13 +146,15 @@ export function nachMethodenwert<T extends Baustein>(
   kandidaten: readonly T[],
   fest: ReadonlySet<string> = new Set(),
   /** Weiterer Teil des Werts, etwa aus den Merkmalen der Elemente (elementgewichte.ts). */
-  zusatz: (b: T) => number = () => 0
+  zusatz: (b: T) => number = () => 0,
+  art: 'rangsumme' | 'wert' = 'rangsumme'
 ): T[] {
   const frei = kandidaten
     .filter((b) => !fest.has(b.kennung))
     .map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) + phasenwert(t, funktionen, b.kennung) + zusatz(b) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
-  frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
+  if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
+  else frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
   let j = 0;
   return kandidaten.map((b) => (fest.has(b.kennung) ? b : frei[j++].b));
 }
