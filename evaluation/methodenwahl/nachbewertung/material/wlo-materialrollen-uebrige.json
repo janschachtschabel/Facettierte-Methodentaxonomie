@@ -1,0 +1,1408 @@
+{
+  "titel": "Materialrollen der Methoden als WLO-Inhaltstypen",
+  "beschreibung": "Welche Arten von Lernmaterial eine Methode braucht, ausgedrückt in den Inhaltstypen von WirLernenOnline (OEH-Vokabular new_lrt_aggregated). Die WLO-Suche sortiert Treffer dieser Typen nach vorn, schließt andere aber nicht aus. Nur Methoden mit inhaltlich vorzubereitendem Lernmaterial; Methoden ohne Eintrag suchen ohne Vorrang. Reihenfolge = Gewicht, höchstens vier Typen. „ohneVorschlag“ nennt Methoden, für die die automatischen Materialvorschläge keinen WLO-Inhalt suchen, mit Grund; „mehrere“ nennt Methoden, die mehrere Materialien nebeneinander brauchen (höchstens zwei Vorschläge je Phase statt eines).",
+  "status": "freigegeben",
+  "stand": "2026-12-31",
+  "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10. Ergänzt am 2026-12-29: Rollen für 52 Methoden mit Themenmaterial, vier weitere ohne Vorschlag, abgeleitet aus ihrer Materialangabe. Ergänzt am 2026-12-31 aus der Nachbewertung je Phase (Variante kombi-rollen, evaluation/methodenwahl/nachbewertung/MATERIAL.md): Materialart der Phasen, in denen die Methode als gut passend beurteilt ist, an 27.815 künstlichen Abläufen, ab 20 Phasen je Methode. Ausgenommen nach der kuratierten Regel (Methoden ohne vorzubereitendes Lernmaterial): brainstorming, murmelgruppe, videoprojekt. Ergänzt am 2026-12-31: Rollen für 11 weitere Methoden nach Urteil eines Sprachmodells über Beschreibung, Materialangabe und die beurteilten Materialarten der Nachbewertung (evaluation/methodenwahl/nachbewertung/MATERIAL.md).",
+  "vokabular": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/",
+  "inhaltstypen": {
+    "arbeitsblatt": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/c8e52242-361b-4a2a-b95d-25e516b28b45",
+      "label": "Arbeitsblatt"
+    },
+    "uebung": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/0b2d7dec-8eb1-4a28-9cf2-4f3a4f5a511b",
+      "label": "Übungsmaterial"
+    },
+    "video": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/38774279-af36-4ec2-8e70-811d5a51a6a1",
+      "label": "Video"
+    },
+    "interaktiv": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/05aa0f49-7e1b-498b-a7d5-c5fc8e73b2e2",
+      "label": "Interaktives Medium"
+    },
+    "experiment": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/ffe4d8e8-3cfd-4e9a-b025-83f129eb5c9d",
+      "label": "Experiment"
+    },
+    "quiz": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/02bfd0fe-96ab-4dd6-a306-ec362ec25ea0",
+      "label": "Tests / Fragebögen"
+    },
+    "rollenspiel": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/d0c115e4-848d-4aea-8e31-23869e9add3e",
+      "label": "Rollenspiel"
+    },
+    "fallstudie": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/41eaccae-899b-4209-8a54-c793a3cdf538",
+      "label": "Fallstudie"
+    },
+    "handout": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/9abf6ace-85bc-44e2-af4f-93a6bd255a21",
+      "label": "Handout"
+    },
+    "lernspiel": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/ded96854-280a-45ac-ad3a-f5b9b8dd0a03",
+      "label": "Lernspiel"
+    },
+    "bild": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/b8fb5fb2-d8bf-4bbe-ab68-358b65a26bed",
+      "label": "Bild"
+    },
+    "audio": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/39197d6f-dfb1-4e82-92e5-79f906e9d2a9",
+      "label": "Audio"
+    },
+    "artikel": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/c77df53a-2611-4029-9712-f9c0eeb032a3",
+      "label": "Artikel"
+    },
+    "quelle": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/2e678af3-1026-4171-b88e-3b3a915d1673",
+      "label": "Quelle"
+    },
+    "daten": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/620a3fee-ac87-40e6-8408-20b48b430eca",
+      "label": "Daten"
+    },
+    "recherche": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/90a082d8-ee5f-4b33-bd5c-f1738262c47d",
+      "label": "Recherche, Lernauftrag"
+    },
+    "webseite": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/55761ec6-0cd4-4677-86ee-6f395934dae7",
+      "label": "Webseite"
+    },
+    "praesentation": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/1e300ea3-a687-45a3-b215-9c240c1666dc",
+      "label": "Präsentation"
+    },
+    "entdeckend": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/ec402e87-c623-47e2-8d2e-1c4ea6923409",
+      "label": "Entdeckendes Lernen"
+    },
+    "buch": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/3927fdb6-0477-422c-9f5a-6285948aeaf4",
+      "label": "(Lehr-)Buch"
+    },
+    "noten": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/854e5bcf-d898-43ca-bc70-caf2a7e33673",
+      "label": "Noten"
+    },
+    "projekt": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/71c71f72-fc8d-4263-902f-abf1366a73ca",
+      "label": "Projekt-Material"
+    },
+    "modell": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/25957b6b-338e-4379-ba4f-67fc7654ef34",
+      "label": "Modell / 3D"
+    },
+    "kurs": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/e10e9add-700e-4b57-a9c5-8f1088bb0545",
+      "label": "Kurs"
+    },
+    "wortliste": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/9337a93e-777d-4d76-99a5-51f5e9935e63",
+      "label": "Wort-/Vokabelliste"
+    },
+    "nachschlagewerk": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/cf8929a7-d521-4f17-bbe3-96748c862486",
+      "label": "Nachschlagewerk"
+    },
+    "tool": {
+      "uri": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/37a3ad9c-727f-4b74-bbab-27d59015c695",
+      "label": "Tool"
+    }
+  },
+  "methoden": {
+    "ablaufkarten": [
+      "arbeitsblatt",
+      "bild",
+      "lernspiel",
+      "uebung"
+    ],
+    "abrufquiz": [
+      "quiz",
+      "uebung",
+      "interaktiv",
+      "arbeitsblatt"
+    ],
+    "advance-organizer": [
+      "bild",
+      "praesentation"
+    ],
+    "amerikanische-debatte": [
+      "artikel",
+      "quelle",
+      "video"
+    ],
+    "ampelspiel": [
+      "quiz",
+      "bild"
+    ],
+    "analogiebildung": [
+      "bild",
+      "arbeitsblatt",
+      "modell"
+    ],
+    "ankerfall": [
+      "fallstudie",
+      "video",
+      "artikel",
+      "daten"
+    ],
+    "argumentationsmap": [
+      "artikel",
+      "quelle",
+      "arbeitsblatt",
+      "handout"
+    ],
+    "aussagen-pruefen": [
+      "artikel",
+      "quelle",
+      "daten",
+      "arbeitsblatt"
+    ],
+    "bedingung-veraendern": [
+      "experiment",
+      "interaktiv",
+      "modell",
+      "arbeitsblatt"
+    ],
+    "begruenden-nach-schema": [
+      "fallstudie",
+      "quelle",
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "belehrbarer-ki-agent": [
+      "tool",
+      "arbeitsblatt",
+      "interaktiv"
+    ],
+    "beobachtungsbogen": [
+      "arbeitsblatt"
+    ],
+    "bestimmungsuebung": [
+      "arbeitsblatt",
+      "bild",
+      "experiment",
+      "modell"
+    ],
+    "bewegungslied-geschichte": [
+      "audio",
+      "buch"
+    ],
+    "bewegungsspiel-signal": [
+      "bild"
+    ],
+    "bibliolog": [
+      "buch",
+      "artikel"
+    ],
+    "bild-leitfrage": [
+      "bild",
+      "quelle"
+    ],
+    "bildkarten-zuordnung": [
+      "bild",
+      "lernspiel",
+      "arbeitsblatt"
+    ],
+    "bisoziation": [
+      "bild"
+    ],
+    "black-box-experiment": [
+      "experiment"
+    ],
+    "blended-learning": [
+      "interaktiv",
+      "video",
+      "arbeitsblatt"
+    ],
+    "blitz-anwendung": [
+      "uebung",
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "british-parliamentary-debate": [
+      "artikel",
+      "quelle"
+    ],
+    "case-based-learning": [
+      "fallstudie",
+      "arbeitsblatt",
+      "daten"
+    ],
+    "catwoe-analyse": [
+      "fallstudie"
+    ],
+    "chorsprechen": [
+      "audio",
+      "bild",
+      "wortliste"
+    ],
+    "codierendes-lesen": [
+      "artikel",
+      "buch",
+      "arbeitsblatt",
+      "quelle"
+    ],
+    "cognitive-apprenticeship": [
+      "arbeitsblatt",
+      "uebung",
+      "video",
+      "modell"
+    ],
+    "comic-fotostory": [
+      "artikel",
+      "buch",
+      "bild"
+    ],
+    "computerunterstuetztes-lernen": [
+      "interaktiv",
+      "uebung",
+      "quiz"
+    ],
+    "concept-cartoon": [
+      "bild"
+    ],
+    "concept-mapping": [
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "cooperatives-offenes-lernen": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "cornell-methode": [
+      "artikel",
+      "video"
+    ],
+    "daltonplan": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "darstellungswechsel": [
+      "arbeitsblatt",
+      "uebung",
+      "bild"
+    ],
+    "deduktives-erlaeutern": [
+      "video",
+      "praesentation",
+      "arbeitsblatt",
+      "handout"
+    ],
+    "deliberation": [
+      "artikel",
+      "quelle",
+      "video"
+    ],
+    "demonstration-nachmachen": [
+      "video"
+    ],
+    "demonstrationsexperiment": [
+      "experiment",
+      "video"
+    ],
+    "design-thinking": [
+      "modell",
+      "arbeitsblatt"
+    ],
+    "diagramm-auswerten": [
+      "daten",
+      "bild",
+      "arbeitsblatt"
+    ],
+    "dialogisches-lernen": [
+      "arbeitsblatt"
+    ],
+    "digitale-messwerterfassung": [
+      "experiment",
+      "tool",
+      "arbeitsblatt"
+    ],
+    "diktat-klassisch": [
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "dilemmadiskussion": [
+      "artikel",
+      "fallstudie",
+      "video"
+    ],
+    "direkte-instruktion": [
+      "video",
+      "praesentation",
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "drei-stufen-lektion": [
+      "bild",
+      "wortliste",
+      "modell"
+    ],
+    "dynamische-urteilsbildung": [
+      "artikel",
+      "quelle",
+      "video"
+    ],
+    "einzelarbeit-uebung": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "elevator-pitch": [
+      "praesentation"
+    ],
+    "entdeckendes-lernen": [
+      "entdeckend",
+      "experiment",
+      "interaktiv",
+      "arbeitsblatt"
+    ],
+    "entry-ticket": [
+      "quiz",
+      "arbeitsblatt"
+    ],
+    "entscheidungsmatrix": [
+      "daten",
+      "artikel",
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "epochenunterricht": [
+      "kurs",
+      "arbeitsblatt",
+      "buch"
+    ],
+    "erfindungsaufgabe": [
+      "arbeitsblatt",
+      "daten"
+    ],
+    "erklaervideo": [
+      "video",
+      "interaktiv",
+      "arbeitsblatt",
+      "bild"
+    ],
+    "exit-ticket": [
+      "quiz",
+      "arbeitsblatt"
+    ],
+    "exkursion": [
+      "arbeitsblatt"
+    ],
+    "experiment": [
+      "experiment",
+      "arbeitsblatt"
+    ],
+    "experteninterview": [
+      "artikel",
+      "video",
+      "quelle"
+    ],
+    "fall-in-etappen": [
+      "fallstudie",
+      "quelle",
+      "arbeitsblatt"
+    ],
+    "fall-simulation-osce": [
+      "fallstudie",
+      "rollenspiel",
+      "arbeitsblatt"
+    ],
+    "fallstudie": [
+      "fallstudie",
+      "artikel",
+      "daten",
+      "quelle"
+    ],
+    "fantasiereise": [
+      "artikel",
+      "audio"
+    ],
+    "fehleranalyse": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "feldprotokoll-kartierung": [
+      "arbeitsblatt",
+      "bild"
+    ],
+    "flashcard-spaced-repetition": [
+      "uebung",
+      "interaktiv"
+    ],
+    "flipped": [
+      "video",
+      "interaktiv",
+      "artikel"
+    ],
+    "forschendes-lernen": [
+      "entdeckend",
+      "experiment",
+      "recherche"
+    ],
+    "freiarbeit": [
+      "uebung",
+      "arbeitsblatt",
+      "lernspiel"
+    ],
+    "freie-internetrecherche": [
+      "recherche",
+      "webseite"
+    ],
+    "freies-stoebern-leseecke": [
+      "buch",
+      "artikel"
+    ],
+    "freihandexperiment": [
+      "experiment"
+    ],
+    "freispiel-primar": [
+      "lernspiel"
+    ],
+    "fuenf-e-zyklus": [
+      "experiment",
+      "video",
+      "arbeitsblatt",
+      "quiz"
+    ],
+    "gamification": [
+      "lernspiel",
+      "interaktiv",
+      "quiz"
+    ],
+    "gebundene-musik-rhythmus": [
+      "audio",
+      "noten",
+      "video"
+    ],
+    "gedankenexperiment": [
+      "artikel",
+      "bild",
+      "arbeitsblatt"
+    ],
+    "gefuehlskarten": [
+      "bild"
+    ],
+    "gemeinschaftliche-wissenskonstruktion": [
+      "artikel",
+      "recherche"
+    ],
+    "gerichtssimulation": [
+      "rollenspiel",
+      "fallstudie",
+      "quelle"
+    ],
+    "getaktete-ergebnisrunde": [
+      "praesentation"
+    ],
+    "global-selektiv-lesen": [
+      "artikel",
+      "buch",
+      "arbeitsblatt"
+    ],
+    "gradual-release": [
+      "arbeitsblatt",
+      "uebung",
+      "video"
+    ],
+    "gruppenarbeit-klassisch": [
+      "arbeitsblatt",
+      "artikel",
+      "fallstudie",
+      "quelle"
+    ],
+    "gruppenbildung-zufall": [
+      "fallstudie",
+      "arbeitsblatt"
+    ],
+    "gruppenpuzzle": [
+      "arbeitsblatt",
+      "artikel",
+      "quelle",
+      "video"
+    ],
+    "gruppenrallye": [
+      "uebung",
+      "quiz",
+      "arbeitsblatt"
+    ],
+    "gruppenturnier": [
+      "quiz",
+      "lernspiel",
+      "uebung"
+    ],
+    "handlungsbegleitendes-sprechen": [
+      "modell"
+    ],
+    "handlungsorientiertes-projekt": [
+      "projekt",
+      "recherche",
+      "arbeitsblatt",
+      "modell"
+    ],
+    "heimexperiment": [
+      "experiment",
+      "arbeitsblatt"
+    ],
+    "hoeren-hoerauftraege": [
+      "audio",
+      "video",
+      "noten",
+      "arbeitsblatt"
+    ],
+    "impulsreferat": [
+      "praesentation",
+      "bild",
+      "video"
+    ],
+    "induktives-entdecken": [
+      "arbeitsblatt",
+      "uebung",
+      "entdeckend"
+    ],
+    "informationsluecke": [
+      "arbeitsblatt",
+      "bild",
+      "rollenspiel"
+    ],
+    "input-anwendungs-wechsel": [
+      "arbeitsblatt",
+      "uebung",
+      "video",
+      "praesentation"
+    ],
+    "interaktives-whiteboard": [
+      "tool",
+      "arbeitsblatt"
+    ],
+    "just-in-time-teaching": [
+      "video",
+      "artikel",
+      "quiz",
+      "interaktiv"
+    ],
+    "karikatur-bildanalyse": [
+      "bild",
+      "quelle",
+      "arbeitsblatt"
+    ],
+    "karteikarten-leitner": [
+      "uebung",
+      "interaktiv"
+    ],
+    "karten-auswerten": [
+      "bild",
+      "daten",
+      "interaktiv"
+    ],
+    "ki-lernbegleiter-adaptiv": [
+      "tool",
+      "uebung",
+      "interaktiv",
+      "quiz"
+    ],
+    "ki-prompt-werkstatt": [
+      "arbeitsblatt",
+      "tool",
+      "handout"
+    ],
+    "ki-simulationsdialog": [
+      "quelle",
+      "artikel"
+    ],
+    "klanggeschichte": [
+      "artikel",
+      "audio",
+      "bild"
+    ],
+    "klassen-glossar": [
+      "bild"
+    ],
+    "klassenarbeit-summativ": [
+      "quiz",
+      "arbeitsblatt"
+    ],
+    "klassenmusizieren": [
+      "noten",
+      "audio"
+    ],
+    "kompetenzraster-checkliste": [
+      "arbeitsblatt",
+      "handout"
+    ],
+    "kompetenzraster-diagnose": [
+      "quiz",
+      "arbeitsblatt"
+    ],
+    "kontrastvergleich": [
+      "bild",
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "kooperatives-skript": [
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "korrektives-feedback": [
+      "bild"
+    ],
+    "kreatives-schreiben": [
+      "bild",
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "kriteriales-rubric": [
+      "arbeitsblatt",
+      "handout"
+    ],
+    "kriterien-kartensortierung": [
+      "arbeitsblatt",
+      "fallstudie",
+      "interaktiv",
+      "bild"
+    ],
+    "kriteriengeleitete-beobachtung": [
+      "video",
+      "bild",
+      "experiment",
+      "arbeitsblatt"
+    ],
+    "kriterienurteil": [
+      "artikel",
+      "quelle",
+      "daten",
+      "arbeitsblatt"
+    ],
+    "laborfuehrerschein": [
+      "experiment",
+      "arbeitsblatt",
+      "modell"
+    ],
+    "laufdiktat": [
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "lautes-denken": [
+      "arbeitsblatt"
+    ],
+    "lautleseverfahren": [
+      "artikel",
+      "buch",
+      "arbeitsblatt",
+      "wortliste"
+    ],
+    "lehrervortrag": [
+      "praesentation",
+      "bild",
+      "video"
+    ],
+    "lehrfilm-rezeption": [
+      "video",
+      "arbeitsblatt"
+    ],
+    "lehrgang": [
+      "arbeitsblatt",
+      "uebung",
+      "video"
+    ],
+    "lehrgespraech": [
+      "bild"
+    ],
+    "lehrkunst": [
+      "quelle",
+      "buch",
+      "experiment"
+    ],
+    "leittextmethode": [
+      "arbeitsblatt",
+      "artikel",
+      "recherche",
+      "handout"
+    ],
+    "lern-bingo": [
+      "lernspiel",
+      "arbeitsblatt"
+    ],
+    "lernbuero": [
+      "arbeitsblatt",
+      "uebung",
+      "quiz"
+    ],
+    "lernen-am-modell": [
+      "video",
+      "arbeitsblatt"
+    ],
+    "lernen-durch-lehren": [
+      "artikel",
+      "arbeitsblatt",
+      "video"
+    ],
+    "lernende-erstellen-aufgaben": [
+      "nachschlagewerk",
+      "artikel",
+      "buch"
+    ],
+    "lernfeld-curriculum": [
+      "fallstudie",
+      "projekt",
+      "arbeitsblatt"
+    ],
+    "lernplakat": [
+      "bild",
+      "daten",
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "lernpodcast-hoeren": [
+      "audio",
+      "arbeitsblatt"
+    ],
+    "lernspiel": [
+      "lernspiel",
+      "interaktiv",
+      "bild"
+    ],
+    "lerntagebuch": [
+      "arbeitsblatt"
+    ],
+    "lerntempo-duett": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "lerntheke": [
+      "uebung",
+      "arbeitsblatt",
+      "lernspiel"
+    ],
+    "lernwerkstatt": [
+      "arbeitsblatt",
+      "experiment",
+      "lernspiel",
+      "uebung"
+    ],
+    "lesetagebuch": [
+      "buch",
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "literaturkreis": [
+      "buch",
+      "artikel"
+    ],
+    "live-abstimmung": [
+      "quiz"
+    ],
+    "live-coding-uebung": [
+      "tool",
+      "arbeitsblatt"
+    ],
+    "loesung-selbst-pruefen": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "loesungsbeispiele": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "loesungsschema": [
+      "uebung",
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "lueckentext": [
+      "arbeitsblatt",
+      "uebung",
+      "interaktiv"
+    ],
+    "makerspace-tueftelwerkstatt": [
+      "modell"
+    ],
+    "mastery-learning-bloom": [
+      "quiz",
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "materialarbeit-enaktiv": [
+      "modell"
+    ],
+    "mathekonferenz": [
+      "arbeitsblatt",
+      "entdeckend"
+    ],
+    "messreihe-auswertung": [
+      "experiment",
+      "daten",
+      "arbeitsblatt"
+    ],
+    "microlearning-impuls": [
+      "video",
+      "interaktiv"
+    ],
+    "microlearning-spaced": [
+      "interaktiv",
+      "uebung",
+      "video"
+    ],
+    "model-united-nations": [
+      "rollenspiel",
+      "artikel",
+      "quelle"
+    ],
+    "modellbildung": [
+      "experiment",
+      "bild",
+      "arbeitsblatt",
+      "modell"
+    ],
+    "modellexperiment": [
+      "experiment",
+      "modell",
+      "arbeitsblatt"
+    ],
+    "mooc-kursformat": [
+      "kurs",
+      "video"
+    ],
+    "muendliche-leistungsabfrage": [
+      "quiz"
+    ],
+    "multiple-choice-test": [
+      "quiz",
+      "interaktiv",
+      "arbeitsblatt"
+    ],
+    "museumsgang": [
+      "bild",
+      "praesentation"
+    ],
+    "musik-bewegung-hoeren": [
+      "audio",
+      "noten",
+      "bild"
+    ],
+    "mystery-methode": [
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "nachsteuern-lernstand": [
+      "quiz",
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "numbered-heads-together": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "pair-programming": [
+      "uebung",
+      "arbeitsblatt",
+      "tool"
+    ],
+    "parallelgruppen-synthese": [
+      "arbeitsblatt",
+      "artikel",
+      "quelle",
+      "fallstudie"
+    ],
+    "parlamentssimulation": [
+      "rollenspiel",
+      "artikel",
+      "quelle"
+    ],
+    "partnerarbeit": [
+      "arbeitsblatt"
+    ],
+    "partnerpuzzle": [
+      "arbeitsblatt",
+      "artikel"
+    ],
+    "partneruebung-rollenwechsel": [
+      "uebung",
+      "arbeitsblatt",
+      "bild"
+    ],
+    "pecha-kucha": [
+      "bild"
+    ],
+    "peer-assessment": [
+      "arbeitsblatt"
+    ],
+    "peer-feedback-rubric": [
+      "arbeitsblatt"
+    ],
+    "peer-instruction": [
+      "quiz",
+      "interaktiv"
+    ],
+    "peer-tutoring": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "persona": [
+      "daten",
+      "artikel"
+    ],
+    "placemat": [
+      "fallstudie"
+    ],
+    "planspiel": [
+      "rollenspiel",
+      "lernspiel",
+      "fallstudie"
+    ],
+    "planspiel-simulation-computer": [
+      "interaktiv",
+      "tool",
+      "arbeitsblatt"
+    ],
+    "podcast-produktion": [
+      "audio",
+      "tool",
+      "arbeitsblatt"
+    ],
+    "podiumsdiskussion": [
+      "artikel",
+      "quelle",
+      "video"
+    ],
+    "poe-hoersaalexperiment": [
+      "experiment",
+      "video",
+      "quiz"
+    ],
+    "praxistraining-schamfrei": [
+      "arbeitsblatt",
+      "bild",
+      "wortliste"
+    ],
+    "praxisunterweisung-visuell": [
+      "bild",
+      "handout"
+    ],
+    "pro-contra-debatte": [
+      "artikel",
+      "quelle",
+      "video"
+    ],
+    "problemorientiertes-lernen": [
+      "fallstudie",
+      "artikel",
+      "recherche"
+    ],
+    "productive-failure": [
+      "arbeitsblatt"
+    ],
+    "programmierte-unterweisung": [
+      "interaktiv",
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "projektmethode": [
+      "projekt",
+      "recherche"
+    ],
+    "pruefen-mit-checkliste": [
+      "arbeitsblatt",
+      "handout"
+    ],
+    "quelleninterpretation": [
+      "quelle",
+      "artikel",
+      "bild",
+      "arbeitsblatt"
+    ],
+    "quellenkritik-faktencheck": [
+      "quelle",
+      "artikel",
+      "webseite",
+      "arbeitsblatt"
+    ],
+    "redestabrunde": [
+      "bild"
+    ],
+    "referat": [
+      "recherche",
+      "artikel",
+      "nachschlagewerk",
+      "praesentation"
+    ],
+    "referenz-selbstabgleich": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "reflexionsprompt": [
+      "arbeitsblatt"
+    ],
+    "reziprokes-lesen": [
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "rollenskript-leitfaden": [
+      "rollenspiel",
+      "arbeitsblatt",
+      "wortliste",
+      "handout"
+    ],
+    "rollenspiel": [
+      "rollenspiel",
+      "fallstudie"
+    ],
+    "rosenshine-daily-review": [
+      "quiz",
+      "uebung"
+    ],
+    "saetze-bauen": [
+      "wortliste",
+      "arbeitsblatt",
+      "lernspiel",
+      "bild"
+    ],
+    "satzmuster-redemittel": [
+      "arbeitsblatt",
+      "wortliste"
+    ],
+    "scaffolding-hilfen": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "schaetzen-nachmessen": [
+      "modell",
+      "experiment",
+      "arbeitsblatt"
+    ],
+    "schnitzeljagd": [
+      "lernspiel",
+      "bild",
+      "modell"
+    ],
+    "schreiben-mit-schreibrahmen": [
+      "arbeitsblatt",
+      "artikel",
+      "wortliste"
+    ],
+    "schuelerlabor-frei": [
+      "experiment"
+    ],
+    "sechs-denkhuete": [
+      "fallstudie",
+      "arbeitsblatt",
+      "artikel",
+      "bild"
+    ],
+    "selbstevaluation-bogen": [
+      "arbeitsblatt"
+    ],
+    "selbstorganisiertes-lernen": [
+      "arbeitsblatt",
+      "artikel"
+    ],
+    "serious-game": [
+      "lernspiel",
+      "interaktiv"
+    ],
+    "siebensprung-pbl": [
+      "fallstudie",
+      "artikel"
+    ],
+    "simulation-globale": [
+      "rollenspiel"
+    ],
+    "sinneserkundung": [
+      "modell"
+    ],
+    "sketchnotes": [
+      "artikel",
+      "video",
+      "bild"
+    ],
+    "soll-ist-folgerung": [
+      "daten",
+      "experiment",
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "sos-modell": [
+      "artikel",
+      "arbeitsblatt"
+    ],
+    "soziometrie-aufstellung": [
+      "bild"
+    ],
+    "spiral-wiederholung": [
+      "uebung",
+      "quiz"
+    ],
+    "sportmotorischer-test": [
+      "arbeitsblatt"
+    ],
+    "sq3r-lesemethode": [
+      "artikel",
+      "arbeitsblatt",
+      "quelle"
+    ],
+    "standbild": [
+      "artikel",
+      "bild"
+    ],
+    "station-rotation-blended": [
+      "interaktiv",
+      "uebung",
+      "video",
+      "arbeitsblatt"
+    ],
+    "stationenlernen": [
+      "arbeitsblatt",
+      "uebung",
+      "experiment",
+      "lernspiel"
+    ],
+    "stationsrotation-getaktet": [
+      "arbeitsblatt",
+      "uebung",
+      "interaktiv",
+      "video"
+    ],
+    "stegreiftheater": [
+      "bild"
+    ],
+    "stop-motion-erklaerfilm": [
+      "tool",
+      "modell"
+    ],
+    "storyline-methode": [
+      "quelle",
+      "artikel",
+      "bild"
+    ],
+    "storytelling": [
+      "buch",
+      "audio",
+      "video",
+      "bild"
+    ],
+    "strukturierte-gruppenreflexion": [
+      "arbeitsblatt"
+    ],
+    "strukturierte-kontroverse": [
+      "artikel",
+      "quelle",
+      "arbeitsblatt"
+    ],
+    "strukturierte-uebergabe": [
+      "fallstudie",
+      "arbeitsblatt",
+      "rollenspiel"
+    ],
+    "strukturlegetechnik": [
+      "arbeitsblatt",
+      "bild",
+      "modell",
+      "uebung"
+    ],
+    "stummer-impuls": [
+      "bild"
+    ],
+    "swot-analyse": [
+      "fallstudie",
+      "daten"
+    ],
+    "szenario-technik": [
+      "daten",
+      "artikel"
+    ],
+    "szenische-interpretation": [
+      "artikel",
+      "buch"
+    ],
+    "tafelabschrift-abschreiben": [
+      "arbeitsblatt",
+      "wortliste",
+      "handout"
+    ],
+    "tandem-lernen": [
+      "arbeitsblatt",
+      "handout",
+      "wortliste"
+    ],
+    "team-based-learning": [
+      "quiz",
+      "artikel",
+      "fallstudie"
+    ],
+    "text-exzerpieren": [
+      "artikel",
+      "arbeitsblatt",
+      "quelle"
+    ],
+    "training-sozialer-fertigkeiten": [
+      "rollenspiel",
+      "bild"
+    ],
+    "transferaufgabe": [
+      "uebung",
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "transferauftrag-variation": [
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "uebung-variation": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "vbe": [
+      "experiment",
+      "video",
+      "interaktiv",
+      "arbeitsblatt"
+    ],
+    "vermutungen-sammeln": [
+      "experiment",
+      "bild",
+      "video"
+    ],
+    "verschachteltes-ueben": [
+      "uebung",
+      "arbeitsblatt"
+    ],
+    "versuchsplanung": [
+      "experiment",
+      "arbeitsblatt",
+      "fallstudie"
+    ],
+    "versuchsprotokoll": [
+      "experiment",
+      "arbeitsblatt"
+    ],
+    "vier-stufen-methode": [
+      "video",
+      "modell",
+      "handout",
+      "arbeitsblatt"
+    ],
+    "virtuelle-ortserkundung": [
+      "webseite",
+      "interaktiv",
+      "tool"
+    ],
+    "vokabeltest-kurzkontrolle": [
+      "quiz",
+      "wortliste"
+    ],
+    "vorhersage-aufgabe": [
+      "experiment",
+      "bild",
+      "video",
+      "arbeitsblatt"
+    ],
+    "vorlesen-lesung": [
+      "buch",
+      "artikel",
+      "bild"
+    ],
+    "vorlesung-klassisch": [
+      "praesentation",
+      "video"
+    ],
+    "vortrag-prompts": [
+      "praesentation",
+      "video"
+    ],
+    "wandzeitung": [
+      "bild",
+      "artikel"
+    ],
+    "webquest": [
+      "recherche",
+      "webseite"
+    ],
+    "werkstattunterricht": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "wirkungskette": [
+      "artikel",
+      "bild",
+      "fallstudie",
+      "arbeitsblatt"
+    ],
+    "wochenplanarbeit": [
+      "arbeitsblatt",
+      "uebung"
+    ],
+    "zeitstrahl": [
+      "quelle",
+      "bild",
+      "interaktiv"
+    ]
+  },
+  "ohneVorschlag": {
+    "aktuelle-stunde": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "alltagsprotokoll": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "arbeitsplan-freigabe": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "begriffe-verkoerpern": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "eduscrum": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "egg-race": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "erotematik": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "figurenimpuls": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "forumtheater": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "freiday-genius-hour": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "gespraechskreis": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "gestaltungsaufgabe-gruppen": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "godly-play": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "hoeren-und-handeln": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "kartierung": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "klassenrat": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "kraftfeldanalyse": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "menschenmodell": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "netzplantechnik-projekt": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "open-space": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "pantomime-ratespiel": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "partnerabgleich": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "position-vorher-nachher": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "praxisauftrag-arbeitsplatz": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "relevanzbaum": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "revision-zweitversuch": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "scamper": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "service-learning": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "silben-rhythmus-klatschen": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "stoerungssuche": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "teach-back": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "teil-ganz-ueben": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "tps": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "umfrage": "Das Themenmaterial bringt die Lerngruppe selbst ein.",
+    "waldpaedagogik": "Das Material ist ein Gegenstand vor Ort oder eigens zusammengestellt.",
+    "wenn-dann-planung": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "woerterwiese": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "wortwolke": "Es genügt eine Frage oder ein kurzer Auftrag der Lehrkraft.",
+    "zwei-sterne-ein-wunsch": "Das Themenmaterial bringt die Lerngruppe selbst ein."
+  },
+  "mehrere": [
+    "cooperatives-offenes-lernen",
+    "daltonplan",
+    "freiarbeit",
+    "gruppenpuzzle",
+    "gruppenrallye",
+    "kontrastvergleich",
+    "lernbuero",
+    "lerntheke",
+    "lernwerkstatt",
+    "nachsteuern-lernstand",
+    "parallelgruppen-synthese",
+    "partnerpuzzle",
+    "pro-contra-debatte",
+    "problemorientiertes-lernen",
+    "station-rotation-blended",
+    "stationenlernen",
+    "stationsrotation-getaktet",
+    "strukturierte-kontroverse",
+    "werkstattunterricht",
+    "wochenplanarbeit"
+  ]
+}

@@ -265,6 +265,57 @@ Auftrag Jan (31.12.2026, 10:00): die übrigen Methoden mit Materialrollen ergän
 - `material/urteile-uebrige.json` je Methode: Kennung, ja/nein, Typen und Grund, keine Fall-Texte.
 - Zahlen hier und in `material/messung-material-uebrige.json`.
 
+## Übrige Methoden: Ergebnis (`material/messung-material-uebrige.json`)
+
+**Urteile:** Sonnet hat über alle 121 offenen Methoden gültig geurteilt, alle im ersten Anlauf (`material/urteile-uebrige.json`). Themenmaterial aus WLO hält es bei **11 Methoden** für sinnvoll, bei 110 nicht.
+
+| Bedarf | ja | nein |
+|---|---:|---:|
+| vorzubereiten | 7 | 47 |
+| speziell | 4 | 20 |
+| standardausstattung | 0 | 36 |
+| keins | 0 | 7 |
+
+Häufigster Grund für „nein“: Die Methode braucht nur eine leere Vorlage oder allgemeine Ausstattung, oder die Lernenden bringen den Inhalt selbst ein. Alle elf „ja“ haben einen Bedarf, bei dem die App Material sucht, und wirken deshalb in der App.
+
+| Methode | Rollen |
+|---|---|
+| belehrbarer-ki-agent | tool, arbeitsblatt, interaktiv |
+| bisoziation | bild |
+| fuenf-e-zyklus | experiment, video, arbeitsblatt, quiz |
+| ki-lernbegleiter-adaptiv | tool, uebung, interaktiv, quiz |
+| ki-prompt-werkstatt | arbeitsblatt, tool, handout |
+| mathekonferenz | arbeitsblatt, entdeckend |
+| podcast-produktion | audio, tool, arbeitsblatt |
+| poe-hoersaalexperiment | experiment, video, quiz |
+| sechs-denkhuete | fallstudie, arbeitsblatt, artikel, bild |
+| sketchnotes | artikel, video, bild |
+| tandem-lernen | arbeitsblatt, handout, wortliste |
+
+**Gegenlesung (Opus 5.5, 40 Methoden, Seed 42):**
+- ja/nein gleich in 90,0 %, Kappa 0,44.
+- Beide sagen je viermal „ja“, zweimal bei derselben Methode.
+- Bei diesen beiden ist die erste Rolle in einem Fall gleich; die Rollen überlappen zu 0,40 (Jaccard).
+- Uneinig sind sie bei bisoziation und sketchnotes (Sonnet ja, Opus nein) und bei unangeleitete-gruppenarbeit und ursache-wirkungs-diagramm (Opus ja, Sonnet nein).
+
+Die wenigen „ja“ machen Kappa unsicher.
+
+**Messung:** gepaart gegen die ausgelieferte Datei (main a7e52b8e).
+
+| Satz | Einheiten | a1 Rollentreffer | a2 erste Rolle | b_app |
+|---|---:|---|---|---|
+| zurückgehalten, alle | 32.157 | 72,0 → 72,0 (0,0) | 40,7 → 40,7 (0,0) | 70,1 → 70,2 (0,0) |
+| WLO, alle | 3.962 | 68,0 → 68,7, **+0,7 (+0,4 bis +1,1)** | 51,4 → 52,0, **+0,6 (+0,3 bis +0,9)** | 78,0 → 78,8, **+0,8 (+0,5 bis +1,2)** |
+| WLO, nur neu belegte Methoden | 27 | 0 → 88,9 | 0 → 74,1 | 0 → 100 |
+| zurückgehalten, nur neu belegte Methoden | 1 | 0 → 100 | 0 → 100 | 0 → 100 |
+
+Bei den künstlichen Abläufen kommen die elf Methoden kaum vor. Die Zahlen der neu belegten Methoden ruhen deshalb auf wenigen Einheiten: 27 an WLO und eine in den Abläufen.
+
+**Entscheidung nach der Regel:** nirgends gesichert schlechter, also Einbau. Kandidat ist `material/wlo-materialrollen-uebrige.json`:
+- gleiches Format, mit einem Zusatz in `quelle`,
+- 269 Methoden mit Rollen,
+- `ohneVorschlag` und `mehrere` unverändert.
+
 ## Grenzen
 
 - Die Materialart je Phase ist ein Modellurteil (Sonnet 5.5). Die Gegenlesung durch Opus 5.5 ergab bei der Materialart die schwächste Übereinstimmung der vier Phasenfelder: Kappa 0,61 an Abläufen und 0,56 an WLO.
