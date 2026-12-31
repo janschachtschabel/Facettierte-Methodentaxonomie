@@ -118,3 +118,54 @@ Nur Messung. Kein App-Code wird geändert, nichts entfernt. Jede Variante ist ei
 **Ursache 3** wird direkt geprüft: Korrelation des Phasenteils (Mittel je Methode) mit der Merkmalsanzahl (`ursache3.json`).
 
 **D** (neu lernen an den Regelkandidaten des Schritts, Ziel „verwendet“) folgt nur, wenn A bis C nichts finden und die Zeit reicht.
+
+### D: Wahl des Gewichts (31.12., 20:40, vor der Messung)
+
+- **Gelernt** an den Kandidaten der App je Schritt (`spur_d.mts`, erste 15 nach dem Wert):
+  - Trainingsabläufe 1.001 bis 9.000
+  - 10.856 Schritte mit mindestens einem verwendeten Kandidaten
+  - Stundenwert und Phasenwert fest (β = γ = 1)
+  - Lernprogramm: `lernen_d.py`, L2-Gewicht c aus 0,1 / 0,01 / 0,001 / 0,0001
+- **Gewählt** an den Trainingsabläufen 1 bis 1.000, gegen ohne:
+  - Maß 4: 5,9 % → 7,7 / 8,7 / 8,6 / 8,6 %, alle gesichert besser
+  - passt gut: −0,2 / −0,5 / −1,1 / −0,8, keines gesichert
+- **Abweichung von der Regel für A bis C:** Nach ihr erfüllt kein c die Bedingung „passt gut nicht unter ohne (Punktwert)“, D wäre also λ = 0.
+  - Weil D auf „verwendet“ lernt, messe ich trotzdem zwei Tabellen:
+    - c = 0,01, größtes Maß 4
+    - c = 0,1, kleinster Verlust bei passt gut
+  - Beide sind ausdrücklich als Abweichung markiert. Die Regel für die Messung bleibt unverändert.
+
+## Ideen testen (31.12., 20:35, vor der Rechnung; Jan: „Teste die Ideen“)
+
+Nur Messung. App-Code bleibt unverändert, die Messpunkte sind lokal und werden nicht committet. Entschieden wird an WLO und den Prüffällen (D2).
+
+**1. Verlustanalyse der Kandidatenliste** (`verlust.mts`):
+- Schrittwahl wie ausgeliefert. Gemessen an allen WLO-Beiträgen (5 Falten) und den ersten 2.000 Trainingsabläufen.
+- Ziel je Fall: die im Ablauf verwendeten Methoden, bei WLO die Einzelmethoden ohne r3/r4.
+- Je Schritt und Ziel wird festgehalten:
+  - ob die Methode in der Versuchsfolge des Schritts steht
+  - wenn ja, ihr Platz, der Grund, aus dem sie verworfen wurde, falls sie vor der gewählten lag, und die Gründe, aus denen sie zurückgestellt war: genannt, Schrittzeit, Zeit, stark, spezialisiert ohne Anlass, fremde Handlung, verneint, Warnung, Gegenbeleg, Taxonomie, Raum, Technik, schon im Plan, vom Kontext zurückgestellt, fremdes Fach
+- Ausgewertet wird je Ziel der beste Stand über alle Schritte:
+  - gewählt
+  - vor der gewählten verworfen
+  - nach der gewählten, frei: Platz 2 bis 5, 6 bis 15, ab 16
+  - nach der gewählten, zurückgestellt, mit Grund
+  - in keinem Schritt Kandidat; geteilt danach, ob die Lernfunktion der Methode zu einem Schritt passt
+- Dazu je Schritt: steht irgendein Ziel unter den ersten 15?
+
+**2. Reichweite der Methodenwerte:**
+- Gezählt wird der Anteil der Anfragen, bei denen `stundeFuerWerte` in mindestens einem Schritt nicht null ist.
+  - WLO mit vollen Merkmalen: aus dem Messpunkt
+  - D2 mit den Eingängen der App: Feld `rangfolge` von `messen_leser.mts`
+- Maß 1 wird getrennt nach erreicht und nicht erreicht ausgewiesen.
+
+**3. Abfolge zwischen Schritten:**
+- Aus den Trainingsabläufen 1.001 bis 9.000 wird gezählt, welche Interaktion und Sozialform auf welche folgt.
+- Getestet wird das als Angabe „vorher=…“ im Phasenteil, im Format von `data/phasenteil.json` (eine Zeile je Interaktion oder Sozialform des vorigen Schritts), mit β = γ = 1.
+- **Ausnahme:** Diese Angabe braucht einen lokalen Messpunkt. Die App gibt dem Phasenteil den vorigen Schritt nicht mit.
+- λ wird an den Trainingsabläufen 1 bis 1.000 gewählt, nach der Regel für A bis C. Gemessen wird wie oben, auch Vielfalt und stummer Impuls.
+
+**4. Alternativen:** erst nach dem Merge der Änderung an den Alternativen, mit dem Hash des Koordinators.
+- Maß: mindestens eine gut passende Methode unter der Wahl und 3 Alternativen je Schritt.
+- Gemessen an den zurückgehaltenen Abläufen und an WLO, main vorher gegen nachher.
+- Nicht beurteilte Kandidaten werden getrennt ausgewiesen. Kein Sprachmodell wird nachgefragt.
