@@ -233,3 +233,48 @@ Für B und C erfüllt nur ein sehr kleines λ die Bedingung „passt gut nicht u
 - B und C ändern bei ihrem λ fast nichts.
 - Der Phasenteil bleibt aus. Die Entscheidung liegt bei Jan.
 - Eine Lernung mit dem Ziel „verwendet“ (D) prüft als Nächstes, ob sich die Abweichung von den echten Abläufen beheben lässt.
+
+## Ideen testen, Punkte 1 und 2: Verlustanalyse und Reichweite (31.12., Stand main fca116d5)
+
+Plan: `PLAN.md`, Abschnitt „Ideen testen“. Zahlen: `fehlersuche/verlust.json`.
+
+**Gemessen:**
+- Schrittwahl wie ausgeliefert, mit lokalem Messpunkt, nicht committet.
+- Je verwendete Methode zählt der beste Stand über alle Schritte des Plans.
+
+| Stand der verwendeten Methode | WLO (2.364) | davon D2 (467) | Training (4.882) |
+|---|---:|---:|---:|
+| gewählt (Maß 1 bzw. 4) | 8,7 % | 7,5 % | 9,6 % |
+| vor der gewählten verworfen | 7,4 % | 7,1 % | 5,7 % |
+| nach der gewählten, frei, Platz 2 bis 5 | 7,0 % | 7,1 % | 12,3 % |
+| nach der gewählten, frei, Platz 6 bis 15 | 3,6 % | 4,3 % | 7,2 % |
+| nach der gewählten, frei, ab Platz 16 | 0,8 % | 0,4 % | 1,0 % |
+| **zurückgestellt durch eine Regel** | **67,5 %** | **69,2 %** | **33,6 %** |
+| in keinem Schritt Kandidat, Lernfunktion passt zu einem Schritt | 4,1 % | 3,9 % | 24,8 % |
+| in keinem Schritt Kandidat, Lernfunktion passt nicht | 0,8 % | 0,6 % | 5,7 % |
+
+**Gründe der Zurückstellung.** Mehrfachnennung je zurückgestellter Methode; an WLO steht dahinter der Anteil, der allein an diesem Grund hängt.
+
+| Grund | WLO | allein, WLO | Training |
+|---|---:|---:|---:|
+| Mindestdauer länger als die Zeit des Schritts (Schrittzeit) | 78,3 % | 23,9 % | 55,2 % (allein 39,2 %) |
+| spezialisiert ohne Anlass | 30,1 % | 9,0 % | 42,0 % (allein 29,4 %) |
+| vom Kontext zurückgestellt | 31,3 % | | 15,2 % |
+| passt nicht in die verbleibende Stundenzeit | 26,8 % | | 5,5 % |
+| Technik, fremdes Fach, Raum, Handlung, Warnung | je 4 bis 8 % | | je unter 10 % |
+
+- **Mindestdauer:** Der Median der wegen Schrittzeit zurückgestellten Methoden liegt an WLO bei 20 Minuten, an den Trainingsabläufen bei 10 Minuten.
+
+**Folgerungen:**
+- **Die Ordnung der Kandidaten ist nicht der Engpass.**
+  - Nach der gewählten Methode stehen frei nur 11 % (WLO) bzw. 21 % (Training) der verwendeten Methoden.
+  - Zwei Drittel der an WLO verwendeten Methoden stellt eine harte Regel zurück. Allen voran steht die Schrittzeit, dann „spezialisiert ohne Anlass“.
+- Das erklärt, warum Gewichtungen (Phasenteil A bis D, Abfolge) nur um wenige Punkte ausschlagen.
+- Je Schritt steht an WLO nur in 13,7 % der Schritte überhaupt eine verwendete Methode unter den ersten 15 der Versuchsfolge, im Training in 24,3 %.
+
+**Punkt 2, Reichweite der Methodenwerte:**
+- `stundeFuerWerte` ist in 100 % der Anfragen nicht null.
+  - WLO mit vollen Merkmalen: aus dem Messpunkt
+  - D2 mit den Eingängen der App: im Mittel 6,3 gesetzte Stundenmerkmale, mindestens 3
+- Eine Trennung des Maßes 1 nach erreicht und nicht erreicht entfällt, weil es keine nicht erreichten Anfragen gibt.
+- Die Methodenwerte wirken also überall. Ihr Spielraum ist durch die Regeln begrenzt, nicht durch fehlende Eingänge.

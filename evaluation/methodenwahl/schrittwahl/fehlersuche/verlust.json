@@ -1,0 +1,304 @@
+{
+ "wlo": {
+  "faelle": 1675,
+  "ziele": 2364,
+  "stand_der_ziele": {
+   "gewaehlt": [
+    205,
+    8.7
+   ],
+   "vor_der_gewaehlten_verworfen": [
+    175,
+    7.4
+   ],
+   "danach_frei_2_5": [
+    165,
+    7.0
+   ],
+   "danach_frei_6_15": [
+    86,
+    3.6
+   ],
+   "danach_frei_ab_16": [
+    19,
+    0.8
+   ],
+   "danach_zurueckgestellt": [
+    1596,
+    67.5
+   ],
+   "kein_kandidat_lernfunktion_passt": [
+    98,
+    4.1
+   ],
+   "kein_kandidat_lernfunktion_passt_nicht": [
+    20,
+    0.8
+   ],
+   "kein_kandidat_unbekannt": [
+    0,
+    0.0
+   ]
+  },
+  "gruende_zurueckgestellt": {
+   "schrittzeit": [
+    1249,
+    78.3
+   ],
+   "zurueckgestellt": [
+    499,
+    31.3
+   ],
+   "spezial": [
+    480,
+    30.1
+   ],
+   "zeit": [
+    427,
+    26.8
+   ],
+   "technik": [
+    123,
+    7.7
+   ],
+   "fremd_fach": [
+    101,
+    6.3
+   ],
+   "raum": [
+    96,
+    6.0
+   ],
+   "handlung": [
+    84,
+    5.3
+   ],
+   "warnt": [
+    60,
+    3.8
+   ],
+   "stark": [
+    33,
+    2.1
+   ],
+   "taxonomie": [
+    12,
+    0.8
+   ],
+   "gegenbeleg": [
+    2,
+    0.1
+   ]
+  },
+  "gruende_verworfen": {
+   "erreicht hier das Ziel des Schritts nicht": 105,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 69,
+   "braucht zu viel Zeit": 1
+  },
+  "schritte": 6847,
+  "schritte_mit_ziel_unter_ersten_15": 13.7,
+  "schritte_ziel_gewaehlt": 2.9,
+  "reichweite_methodenwerte": 100.0,
+  "mass1_erreicht": 8.7,
+  "mass1_nicht_erreicht": null,
+  "faelle_nicht_erreicht": 0
+ },
+ "wlo_d2": {
+  "faelle": 325,
+  "ziele": 467,
+  "stand_der_ziele": {
+   "gewaehlt": [
+    35,
+    7.5
+   ],
+   "vor_der_gewaehlten_verworfen": [
+    33,
+    7.1
+   ],
+   "danach_frei_2_5": [
+    33,
+    7.1
+   ],
+   "danach_frei_6_15": [
+    20,
+    4.3
+   ],
+   "danach_frei_ab_16": [
+    2,
+    0.4
+   ],
+   "danach_zurueckgestellt": [
+    323,
+    69.2
+   ],
+   "kein_kandidat_lernfunktion_passt": [
+    18,
+    3.9
+   ],
+   "kein_kandidat_lernfunktion_passt_nicht": [
+    3,
+    0.6
+   ],
+   "kein_kandidat_unbekannt": [
+    0,
+    0.0
+   ]
+  },
+  "gruende_zurueckgestellt": {
+   "schrittzeit": [
+    250,
+    77.4
+   ],
+   "zurueckgestellt": [
+    107,
+    33.1
+   ],
+   "spezial": [
+    100,
+    31.0
+   ],
+   "zeit": [
+    74,
+    22.9
+   ],
+   "technik": [
+    30,
+    9.3
+   ],
+   "handlung": [
+    23,
+    7.1
+   ],
+   "fremd_fach": [
+    18,
+    5.6
+   ],
+   "raum": [
+    16,
+    5.0
+   ],
+   "warnt": [
+    13,
+    4.0
+   ],
+   "stark": [
+    4,
+    1.2
+   ],
+   "taxonomie": [
+    3,
+    0.9
+   ],
+   "gegenbeleg": [
+    1,
+    0.3
+   ]
+  },
+  "gruende_verworfen": {
+   "erreicht hier das Ziel des Schritts nicht": 18,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 15
+  },
+  "schritte": 1325,
+  "schritte_mit_ziel_unter_ersten_15": 12.9,
+  "schritte_ziel_gewaehlt": 2.6,
+  "reichweite_methodenwerte": 100.0,
+  "mass1_erreicht": 7.5,
+  "mass1_nicht_erreicht": null,
+  "faelle_nicht_erreicht": 0
+ },
+ "train": {
+  "faelle": 2000,
+  "ziele": 4882,
+  "stand_der_ziele": {
+   "gewaehlt": [
+    469,
+    9.6
+   ],
+   "vor_der_gewaehlten_verworfen": [
+    280,
+    5.7
+   ],
+   "danach_frei_2_5": [
+    602,
+    12.3
+   ],
+   "danach_frei_6_15": [
+    350,
+    7.2
+   ],
+   "danach_frei_ab_16": [
+    51,
+    1.0
+   ],
+   "danach_zurueckgestellt": [
+    1641,
+    33.6
+   ],
+   "kein_kandidat_lernfunktion_passt": [
+    1211,
+    24.8
+   ],
+   "kein_kandidat_lernfunktion_passt_nicht": [
+    278,
+    5.7
+   ],
+   "kein_kandidat_unbekannt": [
+    0,
+    0.0
+   ]
+  },
+  "gruende_zurueckgestellt": {
+   "schrittzeit": [
+    906,
+    55.2
+   ],
+   "spezial": [
+    690,
+    42.0
+   ],
+   "zurueckgestellt": [
+    249,
+    15.2
+   ],
+   "fremd_fach": [
+    148,
+    9.0
+   ],
+   "handlung": [
+    93,
+    5.7
+   ],
+   "zeit": [
+    90,
+    5.5
+   ],
+   "raum": [
+    18,
+    1.1
+   ],
+   "technik": [
+    12,
+    0.7
+   ],
+   "stark": [
+    8,
+    0.5
+   ],
+   "warnt": [
+    3,
+    0.2
+   ]
+  },
+  "gruende_verworfen": {
+   "erreicht hier das Ziel des Schritts nicht": 259,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 21
+  },
+  "schritte": 8687,
+  "schritte_mit_ziel_unter_ersten_15": 24.3,
+  "schritte_ziel_gewaehlt": 6.2,
+  "reichweite_methodenwerte": 100.0,
+  "mass1_erreicht": 9.6,
+  "mass1_nicht_erreicht": null,
+  "faelle_nicht_erreicht": 0
+ }
+}
