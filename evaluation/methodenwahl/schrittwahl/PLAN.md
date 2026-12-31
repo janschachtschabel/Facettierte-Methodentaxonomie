@@ -89,3 +89,32 @@ Skripte: `sozialform_faelle.py`, `messen_sf.mts`.
 Gezählt wird an den Schritten mit gesetzter Form und an allen Schritten.
 
 **Regel:** Die Wahl ist für die Lehrkraft gedacht und bleibt freiwillig. Gemeldet wird, ob sie in den Schritten mit gesetzter Form gesichert besser ist. Für den Phasenteil gilt die Regel wie oben: an nur, wenn gesichert besser und nirgends gesichert schlechter.
+
+## Fehlersuche am Phasenteil (31.12., 17:05, vor der Rechnung)
+
+Nur Messung. Kein App-Code wird geändert, nichts entfernt. Jede Variante ist eine Tabelle im Format von `data/phasenteil.json`, die die App mit `FMT_PHASENTEIL=an` rechnet. Erzeugt werden sie mit `phasenteil_varianten.py`, gemessen mit `messen.mts --tafeln=…`.
+
+**Vermutete Ursachen:**
+1. **Gewicht des Stundenwerts.** Gelernt wurde an den ersten 8 nach dem Wert, dort streut der Stundenwert kaum (β 0,18). Im Plan fehlt dann das Signal der Stunde.
+2. **Ziel „passt gut“.** Es belohnt Allzweckmethoden.
+3. **Merkmalsanzahl.** Die Summe über die Methodenmerkmale ohne Normierung bevorzugt Methoden mit vielen Merkmalen.
+
+**Varianten**, mit β = 1 und γ = 1, also Stundenwert und Phasenwert wie ohne Phasenteil:
+- **A_λ:** wert = L + PW + λ · Phasenteil.
+- **B_λ:** wie A, der Phasenteil je Methode zentriert. Das Mittel der Methode über alle Funktionen und Stellen ist 0. Eine Allzweckneigung kann er dann nicht mehr tragen (zu Ursache 2).
+- **C_λ:** wie B, zusätzlich durch die Wurzel der Merkmalsanzahl der Methode geteilt (zu Ursache 3).
+- λ aus dem Gitter 0,05 / 0,1 / 0,2 / 0,5 / 1. λ = 0 ist „ohne“.
+
+**Wahl von λ**, nur an Trainingsabläufen (`--zsatz=train`, die ersten 1.000), gepaart gegen ohne:
+- Je Variante das λ mit dem größten Maß 4 (Planschritte im Ablauf), unter denen mit „passt gut“ nicht unter ohne (Punktwert).
+- Erfüllt kein λ das, gilt λ = 0.
+
+**Messung der gewählten A, B, C**, je gegen ohne, gepaart, 2.000 Ziehungen:
+- WLO (5 Falten), D2, Eingänge wie in der App (D2) und die zurückgehaltenen Abläufe
+- Maße 1, 2, 3, 4, dazu stummer Impuls und Vielfalt
+
+**Regel wie oben:** gesichert besser bei Maß 1 an WLO oder Maß 2 an den zurückgehaltenen Abläufen, und nirgends gesichert schlechter.
+
+**Ursache 3** wird direkt geprüft: Korrelation des Phasenteils (Mittel je Methode) mit der Merkmalsanzahl (`ursache3.json`).
+
+**D** (neu lernen an den Regelkandidaten des Schritts, Ziel „verwendet“) folgt nur, wenn A bis C nichts finden und die Zeit reicht.
