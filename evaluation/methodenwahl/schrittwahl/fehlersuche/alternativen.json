@@ -1,0 +1,142 @@
+{
+ "stand": {
+  "vorher": "main 6d8c2e43",
+  "nachher": "main 48097a7a"
+ },
+ "saetze": {
+  "wlo": {
+   "faelle": 1675,
+   "schritte_vorher": 6829,
+   "schritte_nachher": 6829,
+   "mind_eine_gut_unter_wahl_und_3_alternativen": {
+    "vorher": 9.55,
+    "nachher": 11.5,
+    "gegen": [
+     1.94,
+     0.93,
+     2.96
+    ]
+   },
+   "wahl_gut": {
+    "vorher": 5.93,
+    "nachher": 5.93,
+    "gegen": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "keine_der_vier_beurteilt": {
+    "vorher": 71.47,
+    "nachher": 68.41,
+    "gegen": [
+     -3.07,
+     -4.21,
+     -1.77
+    ]
+   },
+   "beurteilte_unter_den_vier_mittel": {
+    "vorher": 0.34,
+    "nachher": 0.44,
+    "gegen": [
+     0.1,
+     0.06,
+     0.13
+    ]
+   },
+   "alternativen_je_schritt_mittel": {
+    "vorher": 3.0,
+    "nachher": 3.0,
+    "gegen": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "verwendete_unter_wahl_und_3_alternativen": {
+    "vorher": 4.98,
+    "nachher": 6.2,
+    "gegen": [
+     1.23,
+     0.68,
+     1.69
+    ]
+   },
+   "wahl_verwendet": {
+    "vorher": 2.86,
+    "nachher": 2.86,
+    "gegen": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mind_eine_gut_unter_beurteilten_schritten_vorher": [
+    1966,
+    32.2
+   ],
+   "mind_eine_gut_unter_beurteilten_schritten_nachher": [
+    2167,
+    35.4
+   ]
+  },
+  "zurueck": {
+   "faelle": 6863,
+   "schritte_vorher": 30908,
+   "schritte_nachher": 30908,
+   "mind_eine_gut_unter_wahl_und_3_alternativen": {
+    "vorher": 40.88,
+    "nachher": 45.61,
+    "gegen": [
+     4.73,
+     4.26,
+     5.18
+    ]
+   },
+   "wahl_gut": {
+    "vorher": 26.62,
+    "nachher": 26.62,
+    "gegen": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "keine_der_vier_beurteilt": {
+    "vorher": 35.45,
+    "nachher": 32.92,
+    "gegen": [
+     -2.53,
+     -3.03,
+     -2.05
+    ]
+   },
+   "beurteilte_unter_den_vier_mittel": {
+    "vorher": 0.93,
+    "nachher": 1.15,
+    "gegen": [
+     0.22,
+     0.21,
+     0.23
+    ]
+   },
+   "alternativen_je_schritt_mittel": {
+    "vorher": 2.9,
+    "nachher": 2.9,
+    "gegen": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mind_eine_gut_unter_beurteilten_schritten_vorher": [
+    20224,
+    63.7
+   ],
+   "mind_eine_gut_unter_beurteilten_schritten_nachher": [
+    20832,
+    68.4
+   ]
+  }
+ }
+}

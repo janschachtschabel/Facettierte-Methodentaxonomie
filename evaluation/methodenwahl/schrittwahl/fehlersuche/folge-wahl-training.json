@@ -1,0 +1,193 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/schrittwahl/PLAN.md",
+ "bereich": "[Wert, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42",
+ "saetze": {
+  "zurueck": {
+   "faelle": 1000,
+   "varianten": {
+    "ohne": {
+     "mass4_planschritte_im_ablauf": [
+      5.9,
+      5.2,
+      6.7
+     ],
+     "mass2_passt_gut_unter_beurteilten": [
+      63.3,
+      61.2,
+      65.2
+     ],
+     "mass2_deckung_beurteilt": 44.5,
+     "mass3_anteil_plaene_mit": {
+      "blitz-anwendung": 21.6,
+      "partnerarbeit": 11.2,
+      "stummer-impuls": 38.9
+     },
+     "mass3_verschiedene_methoden": 92,
+     "minuten_mittel": 47.5,
+     "plan_gleich_heute": 100.0
+    },
+    "F0.5": {
+     "mass4_planschritte_im_ablauf": [
+      6.0,
+      5.2,
+      6.8
+     ],
+     "mass2_passt_gut_unter_beurteilten": [
+      63.3,
+      61.3,
+      65.2
+     ],
+     "mass2_deckung_beurteilt": 44.4,
+     "mass3_anteil_plaene_mit": {
+      "blitz-anwendung": 21.7,
+      "partnerarbeit": 11.2,
+      "stummer-impuls": 38.9
+     },
+     "mass3_verschiedene_methoden": 92,
+     "minuten_mittel": 47.5,
+     "plan_gleich_heute": 97.6,
+     "mass4_gegen_heute": [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     "mass2_gegen_heute_je_fall": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "mass2_faelle_gepaart": 909
+    },
+    "F1": {
+     "mass4_planschritte_im_ablauf": [
+      6.0,
+      5.2,
+      6.8
+     ],
+     "mass2_passt_gut_unter_beurteilten": [
+      63.3,
+      61.3,
+      65.2
+     ],
+     "mass2_deckung_beurteilt": 44.3,
+     "mass3_anteil_plaene_mit": {
+      "blitz-anwendung": 21.8,
+      "partnerarbeit": 11.5,
+      "stummer-impuls": 38.9
+     },
+     "mass3_verschiedene_methoden": 92,
+     "minuten_mittel": 47.5,
+     "plan_gleich_heute": 94.8,
+     "mass4_gegen_heute": [
+      0.0,
+      -0.1,
+      0.1
+     ],
+     "mass2_gegen_heute_je_fall": [
+      0.0,
+      -0.2,
+      0.3
+     ],
+     "mass2_faelle_gepaart": 908
+    },
+    "F2": {
+     "mass4_planschritte_im_ablauf": [
+      5.9,
+      5.2,
+      6.7
+     ],
+     "mass2_passt_gut_unter_beurteilten": [
+      63.2,
+      61.2,
+      65.2
+     ],
+     "mass2_deckung_beurteilt": 44.2,
+     "mass3_anteil_plaene_mit": {
+      "blitz-anwendung": 21.6,
+      "partnerarbeit": 11.6,
+      "stummer-impuls": 38.9
+     },
+     "mass3_verschiedene_methoden": 93,
+     "minuten_mittel": 47.5,
+     "plan_gleich_heute": 89.8,
+     "mass4_gegen_heute": [
+      0.0,
+      -0.1,
+      0.1
+     ],
+     "mass2_gegen_heute_je_fall": [
+      -0.1,
+      -0.5,
+      0.2
+     ],
+     "mass2_faelle_gepaart": 906
+    },
+    "F4": {
+     "mass4_planschritte_im_ablauf": [
+      5.9,
+      5.2,
+      6.7
+     ],
+     "mass2_passt_gut_unter_beurteilten": [
+      63.1,
+      61.0,
+      65.0
+     ],
+     "mass2_deckung_beurteilt": 44.1,
+     "mass3_anteil_plaene_mit": {
+      "blitz-anwendung": 21.5,
+      "partnerarbeit": 12.0,
+      "stummer-impuls": 38.9
+     },
+     "mass3_verschiedene_methoden": 93,
+     "minuten_mittel": 47.5,
+     "plan_gleich_heute": 82.9,
+     "mass4_gegen_heute": [
+      -0.0,
+      -0.2,
+      0.1
+     ],
+     "mass2_gegen_heute_je_fall": [
+      -0.3,
+      -0.8,
+      0.3
+     ],
+     "mass2_faelle_gepaart": 895
+    },
+    "F8": {
+     "mass4_planschritte_im_ablauf": [
+      5.6,
+      4.9,
+      6.4
+     ],
+     "mass2_passt_gut_unter_beurteilten": [
+      63.3,
+      61.2,
+      65.4
+     ],
+     "mass2_deckung_beurteilt": 42.2,
+     "mass3_anteil_plaene_mit": {
+      "blitz-anwendung": 21.4,
+      "partnerarbeit": 14.3,
+      "stummer-impuls": 38.9
+     },
+     "mass3_verschiedene_methoden": 93,
+     "minuten_mittel": 47.6,
+     "plan_gleich_heute": 68.9,
+     "mass4_gegen_heute": [
+      -0.3,
+      -0.6,
+      -0.1
+     ],
+     "mass2_gegen_heute_je_fall": [
+      0.1,
+      -0.8,
+      1.1
+     ],
+     "mass2_faelle_gepaart": 874
+    }
+   }
+  }
+ }
+}
