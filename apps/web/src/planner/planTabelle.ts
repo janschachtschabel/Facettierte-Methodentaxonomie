@@ -31,6 +31,13 @@ export interface PlanGruppenEintrag {
   ort?: string;
 }
 
+/** Was die Ausarbeitung zum Thema für eine Phase geschrieben hat. */
+export interface PhasenThemaText {
+  ablauf?: string;
+  lehrkraft?: string;
+  lernende?: string;
+}
+
 export interface PlanZeile {
   key: string;
   nr: string;
@@ -40,6 +47,8 @@ export interface PlanZeile {
   minuten: number;
   lehrkraft: string;
   lernende: string;
+  /** Ablauf der Phase zum Thema (Phasentexte ohne KI oder mit KI); fehlt in der rein methodischen Ansicht. */
+  ablauf?: string;
   /** Je Teilgruppe (id) die Einträge dieser Phase; mindestens einer („wie alle“). */
   gruppen: Record<string, PlanGruppenEintrag[]>;
   /** Nummern der Anlagen, die zu dieser Phase gehören. */
@@ -141,8 +150,18 @@ export function planModell(opts: {
   oerByStep: Record<string, OerResource[]>;
   generatedMaterials: GeneratedMaterialItem[];
   begriffe: { lehrende: string; lernende: string };
+  /** Texte zum Thema je Phase (key); ohne sie zeigt der Plan nur, was die Methode vorsieht. */
+  themaTexte?: Map<string, PhasenThemaText>;
 }): PlanModell {
-  const { haupt, neben, rows, bahnen, subgroupMethods, blocksById, oerByStep, generatedMaterials, begriffe } = opts;
+  const { haupt, neben, rows, bahnen, subgroupMethods, blocksById, oerByStep, generatedMaterials, begriffe, themaTexte } = opts;
+  const texte = (key: string, r: ScenarioPhaseRow | undefined) => {
+    const t = themaTexte?.get(key);
+    return {
+      lehrkraft: t?.lehrkraft?.trim() || r?.teacherRole || '',
+      lernende: t?.lernende?.trim() || r?.learnerRole || '',
+      ...(t?.ablauf?.trim() ? { ablauf: t.ablauf.trim() } : {})
+    };
+  };
   const rowVon = new Map(rows.map((r) => [r.key, r]));
   const aktive = bahnen.filter((b) => b.spur);
   const gruppen: PlanGruppe[] = aktive.map((b) => ({ id: b.gruppe.id, label: b.gruppe.label, ...(b.gruppe.count ? { anzahl: b.gruppe.count } : {}) }));
@@ -203,8 +222,7 @@ export function planModell(opts: {
       phaseLabel: p.phaseLabel,
       methode: p.name,
       minuten: p.minuten,
-      lehrkraft: r?.teacherRole ?? '',
-      lernende: r?.learnerRole ?? '',
+      ...texte(p.key, r),
       gruppen: gruppenAn(p.key, p.minuten),
       anlagen: anlagenFuer([p.key, ...p.eingebettet, ...p.zweige], `Phase ${p.nr} · ${p.phaseLabel}`)
     };
@@ -218,8 +236,7 @@ export function planModell(opts: {
       phaseLabel: n.art === 'wiederkehr' ? `Wiederkehr: ${n.beschreibung}` : 'Begleitstrang neben dem Hauptablauf',
       methode: n.name,
       minuten: n.minuten,
-      lehrkraft: r?.teacherRole ?? '',
-      lernende: r?.learnerRole ?? '',
+      ...texte(n.key, r),
       gruppen: gruppenAn(n.key, n.minuten),
       anlagen: anlagenFuer([n.key], n.art === 'wiederkehr' ? `Wiederkehr · ${n.name}` : `Begleitstrang · ${n.name}`),
       neben: true
@@ -245,16 +262,17 @@ const womitHtml = (z: PlanZeile) => (z.anlagen.length ? z.anlagen.map((n) => `An
  * Abschnitt je Akteur (sonst wird die Tabelle auf A4 unlesbar); danach die Anlagen.
  */
 export function planModellHtml(m: PlanModell, spalten: { lehrende: string; lernende: string }): { plan: string; anlagen: string } {
+  const mitAblauf = m.zeilen.some((z) => z.ablauf);
   const gruppeKopf = (g: PlanGruppe) => `${esc(g.label)}${g.anzahl ? ` (${g.anzahl})` : ''}`;
   let plan: string;
   if (m.gruppen.length <= 2) {
-    const kopf = ['Zeit', 'Phase und Methode', spalten.lehrende, spalten.lernende, ...m.gruppen.map(gruppeKopf), 'Womit']
+    const kopf = ['Zeit', 'Phase und Methode', ...(mitAblauf ? ['Ablauf zum Thema'] : []), spalten.lehrende, spalten.lernende, ...m.gruppen.map(gruppeKopf), 'Womit']
       .map((t) => `<th scope="col">${t}</th>`)
       .join('');
     const zeilen = m.zeilen
       .map(
         (z) =>
-          `<tr><td>${esc(z.zeit)}</td><th scope="row"><strong>${esc(z.methode)}</strong><br>${esc(z.nr)} · ${esc(z.phaseLabel)}</th><td>${esc(z.lehrkraft)}</td><td>${esc(z.lernende)}</td>${m.gruppen
+          `<tr><td>${esc(z.zeit)}</td><th scope="row"><strong>${esc(z.methode)}</strong><br>${esc(z.nr)} · ${esc(z.phaseLabel)}</th>${mitAblauf ? `<td>${esc(z.ablauf || '')}</td>` : ''}<td>${esc(z.lehrkraft)}</td><td>${esc(z.lernende)}</td>${m.gruppen
             .map((g) => `<td>${(z.gruppen[g.id] || []).map(eintragHtml).join('<br>')}</td>`)
             .join('')}<td>${womitHtml(z)}</td></tr>`
       )
@@ -264,7 +282,7 @@ export function planModellHtml(m: PlanModell, spalten: { lehrende: string; lerne
     plan = m.zeilen
       .map(
         (z) =>
-          `<section class="plan-phase"><h3>${esc(z.nr)} · ${esc(z.phaseLabel)}: ${esc(z.methode)} (${esc(z.zeit)})</h3><dl><dt>${esc(spalten.lehrende)}</dt><dd>${esc(z.lehrkraft)}</dd><dt>${esc(spalten.lernende)}</dt><dd>${esc(z.lernende)}</dd>${m.gruppen
+          `<section class="plan-phase"><h3>${esc(z.nr)} · ${esc(z.phaseLabel)}: ${esc(z.methode)} (${esc(z.zeit)})</h3>${z.ablauf ? `<p class="plan-ablauf">${esc(z.ablauf)}</p>` : ''}<dl><dt>${esc(spalten.lehrende)}</dt><dd>${esc(z.lehrkraft)}</dd><dt>${esc(spalten.lernende)}</dt><dd>${esc(z.lernende)}</dd>${m.gruppen
             .map((g) => `<dt>${gruppeKopf(g)}</dt><dd>${(z.gruppen[g.id] || []).map(eintragHtml).join('<br>')}</dd>`)
             .join('')}<dt>Womit</dt><dd>${womitHtml(z)}</dd></dl></section>`
       )

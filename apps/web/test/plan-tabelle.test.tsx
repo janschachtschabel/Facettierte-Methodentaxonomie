@@ -301,3 +301,40 @@ describe('MaterialSchritt: Material je Phase', () => {
     expect(screen.getByRole('complementary', { name: 'Material zuordnen' }).textContent).toContain('Wähle links eine Phase');
   });
 });
+
+describe('Plan mit Texten zum Thema (letzter Schritt, Jan 31.12.)', () => {
+  const mitTexten = () =>
+    planModell({
+      haupt,
+      neben: [],
+      rows,
+      bahnen: [],
+      subgroupMethods: {},
+      blocksById: new Map(),
+      oerByStep: {},
+      generatedMaterials: [],
+      begriffe,
+      themaTexte: new Map([['step-2', { ablauf: 'Die Klasse denkt erst allein über Brüche nach, dann zu zweit.', lehrkraft: 'Stellt die Frage zu Brüchen.', lernende: 'Denken über Brüche nach.' }]])
+    });
+
+  it('setzt den Ablauf und die Tätigkeiten der Phase aus dem Text zum Thema, sonst bleibt die Methode', () => {
+    const m = mitTexten();
+    const z2 = m.zeilen.find((z) => z.key === 'step-2')!;
+    expect(z2.ablauf).toBe('Die Klasse denkt erst allein über Brüche nach, dann zu zweit.');
+    expect(z2.lehrkraft).toBe('Stellt die Frage zu Brüchen.');
+    expect(z2.lernende).toBe('Denken über Brüche nach.');
+    const z1 = m.zeilen.find((z) => z.key === 'step-1')!;
+    expect(z1.ablauf).toBeUndefined();
+    expect(z1.lehrkraft).toBe('Lehrkraft in Einstieg mit Bild');
+  });
+
+  it('zeigt den Ablauf in der Tabelle, in der schmalen Ansicht und im Druck', () => {
+    const m = mitTexten();
+    render(<PlanTabelle modell={m} begriffe={begriffe} schmal={false} onTeilgruppen={() => {}} />);
+    expect(screen.getByText('Die Klasse denkt erst allein über Brüche nach, dann zu zweit.')).toBeTruthy();
+    cleanup();
+    render(<PlanTabelle modell={m} begriffe={begriffe} schmal onTeilgruppen={() => {}} />);
+    expect(screen.getByText('Die Klasse denkt erst allein über Brüche nach, dann zu zweit.')).toBeTruthy();
+    expect(planModellHtml(m, begriffe).plan).toContain('Die Klasse denkt erst allein über Brüche nach, dann zu zweit.');
+  });
+});

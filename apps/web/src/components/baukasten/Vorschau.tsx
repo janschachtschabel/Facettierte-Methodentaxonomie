@@ -12,15 +12,18 @@ export interface VorschauGruppenZeile {
   text: string;
 }
 
-/** Druckknöpfe für die Fußleiste des Schritts; die Kurzfassung ist sein Hauptknopf. */
-export function DruckKnoepfe({ onKurz, onVoll }: { onKurz: () => void; onVoll: () => void }) {
+/**
+ * Druckknöpfe für die Fußleiste des Schritts; die Kurzfassung ist sein Hauptknopf. `haupt={false}`, solange der Schritt
+ * zuerst die Texte zum Thema anbietet (Jan, 31.12.: erst die Texte, dann der Druck).
+ */
+export function DruckKnoepfe({ onKurz, onVoll, haupt = true }: { onKurz: () => void; onVoll: () => void; haupt?: boolean }) {
   return (
     <div className="bk-druck">
       <button type="button" className="bk-btn" aria-label="Vollständige Fassung drucken" title="Wer was in welcher Phase macht, Ablauf nach Rollen und die Anlagen" onClick={onVoll}>
         <span className="bk-druck-lang">Vollständige Fassung drucken</span>
         <span className="bk-druck-kurz">Vollständig</span>
       </button>
-      <button type="button" className="bk-btn bk-btn--haupt" aria-label="Kurzfassung drucken" title="Eine Seite fürs Pult" onClick={onKurz}>
+      <button type="button" className={`bk-btn${haupt ? ' bk-btn--haupt' : ''}`} aria-label="Kurzfassung drucken" title="Eine Seite fürs Pult" onClick={onKurz}>
         <span className="bk-druck-lang">Kurzfassung drucken</span>
         <span className="bk-druck-kurz">Kurz drucken</span>
       </button>
