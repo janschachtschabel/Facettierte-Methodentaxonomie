@@ -1,0 +1,122 @@
+{
+ "ablaeufe_eine_phase": {
+  "faelle": 100,
+  "einheiten": 100,
+  "lf": {
+   "n": 100,
+   "gleich": 0.88,
+   "kappa": 0.86
+  },
+  "sf": {
+   "n": 100,
+   "gleich": 0.9,
+   "kappa": 0.849
+  },
+  "af": {
+   "n": 100,
+   "gleich": 0.82,
+   "kappa": 0.775
+  },
+  "ma": {
+   "n": 100,
+   "gleich": 0.66,
+   "kappa": 0.577
+  },
+  "u": {
+   "n": 967,
+   "gleich": 0.873,
+   "kappa_quad": 0.851,
+   "kappa": 0.69,
+   "sonnet_verteilung": [
+    701,
+    147,
+    119
+   ],
+   "opus_verteilung": [
+    743,
+    125,
+    99
+   ]
+  }
+ },
+ "ablaeufe_alle_phasen": {
+  "faelle": 100,
+  "einheiten": 998,
+  "lf": {
+   "n": 998,
+   "gleich": 0.836,
+   "kappa": 0.808
+  },
+  "sf": {
+   "n": 998,
+   "gleich": 0.911,
+   "kappa": 0.872
+  },
+  "af": {
+   "n": 998,
+   "gleich": 0.797,
+   "kappa": 0.758
+  },
+  "ma": {
+   "n": 998,
+   "gleich": 0.685,
+   "kappa": 0.606
+  },
+  "u": {
+   "n": 9598,
+   "gleich": 0.888,
+   "kappa_quad": 0.871,
+   "kappa": 0.722,
+   "sonnet_verteilung": [
+    7095,
+    1378,
+    1125
+   ],
+   "opus_verteilung": [
+    7359,
+    1220,
+    1019
+   ]
+  }
+ },
+ "wlo": {
+  "faelle": 100,
+  "einheiten": 100,
+  "lf": {
+   "n": 100,
+   "gleich": 0.74,
+   "kappa": 0.668
+  },
+  "sf": {
+   "n": 100,
+   "gleich": 0.81,
+   "kappa": 0.762
+  },
+  "af": {
+   "n": 100,
+   "gleich": 0.85,
+   "kappa": 0.831
+  },
+  "ma": {
+   "n": 100,
+   "gleich": 0.57,
+   "kappa": 0.562
+  },
+  "u": {
+   "n": 1257,
+   "gleich": 0.822,
+   "kappa_quad": 0.856,
+   "kappa": 0.719,
+   "sonnet_verteilung": [
+    601,
+    368,
+    288
+   ],
+   "opus_verteilung": [
+    590,
+    392,
+    275
+   ]
+  }
+ }
+}

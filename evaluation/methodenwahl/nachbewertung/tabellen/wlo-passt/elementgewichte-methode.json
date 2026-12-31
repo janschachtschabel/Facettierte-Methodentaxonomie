@@ -1,0 +1,398 @@
+{
+ "zielart": [
+  0.007,
+  -0.052
+ ],
+ "lernzielniveau": [
+  -0.13,
+  -0.022
+ ],
+ "kompetenzbereich": [
+  0.004,
+  0.053
+ ],
+ "wissensart": [
+  -0.03,
+  -0.039
+ ],
+ "lernprozess": [
+  0.156,
+  0.149
+ ],
+ "anforderungsbereich": [
+  0.005,
+  0.029
+ ],
+ "begleitziel": [
+  0.241,
+  0.106
+ ],
+ "stoffumfang": [
+  0.01,
+  -0.034
+ ],
+ "komplexitaet": [
+  0.021,
+  0.044
+ ],
+ "sprachanforderung": [
+  0.079,
+  0.04
+ ],
+ "zerlegbarkeit": [
+  0.03,
+  -0.076
+ ],
+ "strittigkeit": [
+  -0.168,
+  -0.05
+ ],
+ "entdeckbarkeit": [
+  0.135,
+  0.009
+ ],
+ "stundenfunktion": [
+  -0.035,
+  0.007
+ ],
+ "ausgangspunkt": [
+  0.046,
+  0.052
+ ],
+ "anlass": [
+  0.176,
+  0.106
+ ],
+ "aufhaenger": [
+  0.083,
+  -0.021
+ ],
+ "problemfunktion": [
+  0.188,
+  -0.128
+ ],
+ "erkenntnisweg": [
+  -0.132,
+  -0.075
+ ],
+ "reihenfolge": [
+  -0.03,
+  -0.106
+ ],
+ "untersuchung": [
+  0.05,
+  -0.061
+ ],
+ "input": [
+  -0.052,
+  0.002
+ ],
+ "wissensquelle": [
+  0.063,
+  0.073
+ ],
+ "fehlvorstellungen": [
+  0.049,
+  0.012
+ ],
+ "aktivierung": [
+  -0.059,
+  -0.075
+ ],
+ "vorlauf": [
+  0.757,
+  -0.767
+ ],
+ "erfahrungslernen": [
+  -0.025,
+  -0.037
+ ],
+ "reflexion": [
+  0.213,
+  0.285
+ ],
+ "transfer": [
+  0.026,
+  0.088
+ ],
+ "uebung": [
+  0.064,
+  0.03
+ ],
+ "ansatz": [
+  -0.218,
+  -0.041
+ ],
+ "hauptarbeitsform": [
+  0.121,
+  0.04
+ ],
+ "handlung": [
+  0.021,
+  -0.102
+ ],
+ "facharbeitsweise": [
+  -0.002,
+  -0.061
+ ],
+ "aktivitaet": [
+  0.061,
+  0.01
+ ],
+ "kreativitaet": [
+  -0.068,
+  0.002
+ ],
+ "arbeitsgegenstand": [
+  -0.017,
+  -0.084
+ ],
+ "ausdruck": [
+  0.076,
+  0.034
+ ],
+ "repraesentation": [
+  0.03,
+  -0.127
+ ],
+ "diskurs": [
+  0.081,
+  0.232
+ ],
+ "perspektiven": [
+  -0.044,
+  -0.109
+ ],
+ "weltbezug": [
+  0.021,
+  0.109
+ ],
+ "praxis": [
+  -0.244,
+  -0.258
+ ],
+ "anwendungsfeld": [
+  -0.026,
+  -0.055
+ ],
+ "spielform": [
+  0.006,
+  -0.159
+ ],
+ "verfahren": [
+  -0.067,
+  -0.152
+ ],
+ "anleitung": [
+  -0.206,
+  -0.202
+ ],
+ "entscheidungsrecht": [
+  0.072,
+  0.005
+ ],
+ "loesungsweg": [
+  -0.14,
+  -0.214
+ ],
+ "problemstruktur": [
+  0.063,
+  0.063
+ ],
+ "rolle": [
+  0.039,
+  0.128
+ ],
+ "regelung": [
+  0.048,
+  0.255
+ ],
+ "lernwegorganisation": [
+  0.027,
+  0.114
+ ],
+ "phasenfolge": [
+  -0.087,
+  -0.036
+ ],
+ "sozialform": [
+  0.072,
+  0.035
+ ],
+ "wer-mit-wem": [
+  -0.011,
+  0.108
+ ],
+ "sozialformwechsel": [
+  0.061,
+  0.144
+ ],
+ "zusammenarbeit": [
+  -0.048,
+  0.128
+ ],
+ "abhaengigkeit": [
+  -0.117,
+  -0.072
+ ],
+ "lernendenrolle": [
+  0.227,
+  0.081
+ ],
+ "arbeitsteilung": [
+  -0.107,
+  -0.141
+ ],
+ "informationsverteilung": [
+  -0.043,
+  0.084
+ ],
+ "informationsfluss": [
+  0.185,
+  -0.132
+ ],
+ "beteiligung": [
+  -0.312,
+  -0.35
+ ],
+ "gruppenbildung": [
+  0.14,
+  -0.047
+ ],
+ "zusammenfuehrung": [
+  0.015,
+  -0.137
+ ],
+ "ergebnistraeger": [
+  -0.021,
+  0.055
+ ],
+ "bewegungsmuster": [
+  0.2,
+  -0.091
+ ],
+ "stundenprodukt": [
+  0.022,
+  0.065
+ ],
+ "produktart": [
+  -0.015,
+  -0.037
+ ],
+ "darstellungsform": [
+  0.169,
+  -0.139
+ ],
+ "sicherung": [
+  0.032,
+  -0.078
+ ],
+ "oeffentlichkeit": [
+  -0.008,
+  0.056
+ ],
+ "rueckmeldung": [
+  0.318,
+  -0.034
+ ],
+ "rueckmeldeform": [
+  0.017,
+  -0.027
+ ],
+ "beurteilung": [
+  0.571,
+  -0.105
+ ],
+ "nachbereitung": [
+  -0.041,
+  0.217
+ ],
+ "unterschied": [
+  0.151,
+  -0.064
+ ],
+ "zielstruktur": [
+  0.011,
+  -0.023
+ ],
+ "differenzierungsart": [
+  -0.053,
+  -0.038
+ ],
+ "zuweisung": [
+  -0.062,
+  0.109
+ ],
+ "lernstandskenntnis": [
+  0.034,
+  0.04
+ ],
+ "unterstuetzung": [
+  -0.079,
+  -0.238
+ ],
+ "heterogenitaet": [
+  0.164,
+  0.017
+ ],
+ "vorwissen": [
+  0.036,
+  0.008
+ ],
+ "selbststaendigkeit": [
+  0.02,
+  -0.122
+ ],
+ "konzentration": [
+  0.019,
+  -0.047
+ ],
+ "motivation": [
+  -0.027,
+  -0.029
+ ],
+ "gruppensituation": [
+  0.193,
+  -0.081
+ ],
+ "granularitaet": [
+  0.129,
+  0.078
+ ],
+ "material": [
+  0.205,
+  0.035
+ ],
+ "lernort": [
+  -0.021,
+  -0.017
+ ],
+ "bildungsstufe": [
+  0.12,
+  -0.383
+ ],
+ "fachbereich": [
+  -0.112,
+  -0.222
+ ],
+ "personal": [
+  0.036,
+  -0.072
+ ],
+ "sicherheit": [
+  -0.144,
+  0.128
+ ],
+ "aufwand": [
+  -0.017,
+  0.029
+ ],
+ "vorgaben": [
+  0.144,
+  -0.236
+ ],
+ "vorliebe": [
+  0.219,
+  -0.02
+ ]
+}
