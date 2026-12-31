@@ -11,7 +11,7 @@ import {
   stundeFuerWerte,
   type Methodenwerte
 } from '../src/methodenwerte.js';
-import { createMatcher } from '../src/zuordnung.js';
+import { createMatcher, schrittwahl } from '../src/zuordnung.js';
 import { createValidator } from '../src/validate.js';
 import { loadFmtData } from '../src/load-data.js';
 import { elementwahlAus } from '../src/elementgewichte.js';
@@ -42,6 +42,18 @@ describe('Methodenwerte: Tabelle', () => {
       'vorlauf=keiner',
       'kette=k'
     ]);
+  });
+
+  it('zählt auf Wunsch gelesene Stundenmerkmale mit, mit ihrem Gewicht, wenn die Angabe fehlt', () => {
+    const gelesen = { ausgangspunkt: { phaenomen: 0.6, problem: 0.3 }, vorlauf: { keiner: 0.8 }, sozialform: { einzel: 0.9 } };
+    expect(stundeFuerWerte({ sozialform: 'partner' }, 'k', {}, gelesen)).toEqual([
+      'sozialform=partner',
+      ['ausgangspunkt=phaenomen', 0.6],
+      ['ausgangspunkt=problem', 0.3],
+      ['vorlauf=keiner', 0.8],
+      'kette=k'
+    ]);
+    expect(stundeFuerWerte({ sozialform: 'partner' }, 'k', {}, { vorlauf: { keiner: 0.8 } })).toBeNull();
   });
 
   it('nimmt weitere Merkmale der Stunde mit, gelesene mit ihrer Wahrscheinlichkeit; Felder der Tabelle bleiben bei den Angaben', () => {
@@ -90,6 +102,14 @@ describe('Methodenwerte: Tabelle', () => {
     expect(ids()).toEqual(['c', 'b', 'd']);
     expect(ids(new Set(['b']))).toEqual(['c', 'd', 'b']);
   });
+
+  it('ordnet in der Art „wert“ nur nach dem Wert; feste Methoden behalten ihren Platz', () => {
+    const einzel = { interaktion: ['einzel'] } as unknown as Partial<Baustein>;
+    const liste = [b('c', einzel), b('d', einzel), b('b')];
+    const ids = (fest?: Set<string>) => nachMethodenwert(T, ['sozialform=partner'], ['x'], liste, fest, () => 0, 'wert').map((x) => x.kennung);
+    expect(ids()).toEqual(['b', 'c', 'd']);
+    expect(ids(new Set(['b']))).toEqual(['c', 'd', 'b']);
+  });
 });
 
 describe('Methodenwerte in der Planung', () => {
@@ -109,6 +129,37 @@ describe('Methodenwerte in der Planung', () => {
     expect(plan(mit, a).grossformen).toBeUndefined();
     const zwei = { ...a, sozialform: 'gruppen-gleich', ausgangspunkt: 'streitfrage' } as MatchRequest;
     expect({ ...plan(mit, zwei), dauerMs: 0 }).toEqual({ ...plan(ohne, zwei), dauerMs: 0 });
+  });
+
+  it('Schrittwahl zum Messen: „heute“ ist der Standard, die Arten v1 bis v3 ändern nur die Methoden, nicht die Schritte', () => {
+    expect(schrittwahl.art).toBe('heute');
+    const vorher = plan(mit, anfrage);
+    try {
+      for (const art of ['v1', 'v2', 'v3'] as const) {
+        schrittwahl.art = art;
+        const r = plan(mit, anfrage);
+        expect(r.schritte!.map((s) => s.schrittId ?? s.label)).toEqual(vorher.schritte!.map((s) => s.schrittId ?? s.label));
+        expect(r.schritte!.every((s) => s.baustein)).toBe(true);
+      }
+      schrittwahl.art = 'v3';
+      expect(methoden(plan(mit, anfrage))).not.toEqual(methoden(vorher));
+    } finally {
+      schrittwahl.art = 'heute';
+    }
+  });
+
+  it('Schrittwahl zum Messen: gelesene Stundenmerkmale zählen nur auf Wunsch', () => {
+    expect(schrittwahl.gelesen).toBe(false);
+    const verteilung = Object.fromEntries(Object.entries(merkmale).map(([f, w]) => [f, { [String(w)]: 0.9 }]));
+    const a = { text, zieltyp: 'urteilsbildung', merkmalsverteilung: verteilung } as MatchRequest;
+    const bisher = plan(mit, a);
+    expect(bisher.schritte!.flatMap((s) => s.begruendung?.dafuer ?? []).join()).not.toContain('ausgewerteten');
+    try {
+      schrittwahl.gelesen = true;
+      expect(plan(mit, a).schritte!.flatMap((s) => s.begruendung?.dafuer ?? []).join()).toContain('ausgewerteten');
+    } finally {
+      schrittwahl.gelesen = false;
+    }
   });
 
   it('nennt die Merkmale, die für eine Methode sprechen', () => {

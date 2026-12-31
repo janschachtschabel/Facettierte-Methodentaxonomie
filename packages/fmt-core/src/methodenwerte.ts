@@ -66,11 +66,23 @@ const eintrag = (x: StundenEintrag): readonly [string, number] => (typeof x === 
 /**
  * Stundenmerkmale der Anfrage als „feld=wert“, oder null, wenn weniger als drei der sieben Stundenmerkmale gesetzt sind.
  * `weitere`: Merkmale unter den Namen der Elementangaben (elementgewichte.ts, stundenwerte) mit Gewicht; die Felder der
- * Tabelle kommen nur aus den Angaben.
+ * Tabelle kommen nur aus den Angaben. `gelesen`: gelesene Verteilung der Stundenmerkmale; sie zählt für die Mindestzahl mit
+ * und füllt fehlende Felder der Tabelle mit Gewicht (leer: nur Angaben, wie bisher).
  */
-export function stundeFuerWerte(angaben: Record<string, unknown>, kette: string, weitere: Record<string, Record<string, number>> = {}): StundenEintrag[] | null {
-  if (stundenmerkmaleGesetzt(angaben) < STUNDENMERKMALE_MIN) return null;
-  const out: StundenEintrag[] = METHODENWERTE_FELDER.filter((f) => typeof angaben[f] === 'string' && angaben[f]).map((f) => `${f}=${angaben[f]}`);
+export function stundeFuerWerte(
+  angaben: Record<string, unknown>,
+  kette: string,
+  weitere: Record<string, Record<string, number>> = {},
+  gelesen: Record<string, Record<string, number>> = {}
+): StundenEintrag[] | null {
+  if (stundenmerkmaleGesetzt(angaben, gelesen) < STUNDENMERKMALE_MIN) return null;
+  const angegeben = (f: string) => typeof angaben[f] === 'string' && angaben[f];
+  const out: StundenEintrag[] = METHODENWERTE_FELDER.filter(angegeben).map((f) => `${f}=${angaben[f]}`);
+  // Gelesene Stundenmerkmale (nur auf Wunsch): ein fehlendes Feld zählt mit der Wahrscheinlichkeit jedes gelesenen Werts.
+  for (const f of METHODENWERTE_FELDER) {
+    if (angegeben(f) || !gelesen[f]) continue;
+    for (const [w, g] of Object.entries(gelesen[f])) if (g > 0) out.push(g >= 1 ? `${f}=${w}` : [`${f}=${w}`, g]);
+  }
   out.push(`kette=${kette}`);
   const fest = new Set<string>([...METHODENWERTE_FELDER, 'kette']);
   for (const [feld, werte] of Object.entries(weitere)) {
@@ -135,8 +147,9 @@ export function methodenwertGruende(
 }
 
 /**
- * Ordnet die Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert. Methoden
- * in `fest` behalten ihren Platz.
+ * Ordnet die Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert
+ * (`art` „rangsumme“) oder nur nach diesem Wert, bei Gleichstand nach dem Ranking (`art` „wert“). Methoden in `fest`
+ * behalten ihren Platz.
  */
 export function nachMethodenwert<T extends Baustein>(
   t: Methodenwerte,
@@ -145,13 +158,15 @@ export function nachMethodenwert<T extends Baustein>(
   kandidaten: readonly T[],
   fest: ReadonlySet<string> = new Set(),
   /** Weiterer Teil des Werts, etwa aus den Merkmalen der Elemente (elementgewichte.ts). */
-  zusatz: (b: T) => number = () => 0
+  zusatz: (b: T) => number = () => 0,
+  art: 'rangsumme' | 'wert' = 'rangsumme'
 ): T[] {
   const frei = kandidaten
     .filter((b) => !fest.has(b.kennung))
     .map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) + phasenwert(t, funktionen, b.kennung) + zusatz(b) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
-  frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
+  if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
+  else frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
   let j = 0;
   return kandidaten.map((b) => (fest.has(b.kennung) ? b : frei[j++].b));
 }

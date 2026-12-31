@@ -107,6 +107,17 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
   planungsprofil: 'Planungsprofil'
 };
 
+/**
+ * Wie die Schritte die Methodenwerte nutzen, zum Messen umschaltbar (FMT_SCHRITTWAHL, 2026-12-31): „heute“ Rangsumme in
+ * Einstiegs- und Hauptschritten; v1 nur nach dem Wert; v2 dazu typische Methoden des Schritts nicht fest; v3 dazu auch in
+ * Sicherungsschritten. Harte Schranken (Nennung, Zeit, Raum, Technik, Warnungen, fremde Handlung …) gelten immer.
+ */
+export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean } = {
+  art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'heute') as 'heute' | 'v1' | 'v2' | 'v3',
+  // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
+  gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an'
+};
+
 export const messHaken: {
   umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
 } = {};
@@ -2512,7 +2523,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    */
   function grossformenFuer(a: MatchRequest, kette: Funktionskette, imPlan: ReadonlySet<string>): GrossformVorschlag[] {
     const es = elementStunde(a);
-    const stunde = data.methodenwerte ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, es)) : null;
+    const stunde = data.methodenwerte ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, es), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
     if (!stunde) return [];
     // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
     const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
@@ -3000,14 +3011,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // den Schritt typische Methoden sowie alle, die nicht in die Zeit des Schritts passen (sie drücken sonst die
         // folgenden Schritte zusammen), eine fremde Handlung verlangen oder ohne Anlass spezialisiert sind.
         werteElemente = elementStunde(a);
-        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, werteElemente)) : null;
+        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' || schrittwahl.art === 'v3' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, werteElemente), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
         if (werteStunde) {
           werteFest = new Set(
             reihenfolge
               .filter(
                 (b) =>
                   currentMentions.has(b.kennung) ||
-                  currentStepMethoden.has(b.kennung) ||
+                  (currentStepMethoden.has(b.kennung) && (schrittwahl.art === 'heute' || schrittwahl.art === 'v1')) ||
                   !passtSchritt(b) ||
                   !passtZeit(b) ||
                   stark(b) ||
@@ -3027,7 +3038,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           reihenfolge.splice(
             0,
             reihenfolge.length,
-            ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es))
+            ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert')
           );
         }
       }
