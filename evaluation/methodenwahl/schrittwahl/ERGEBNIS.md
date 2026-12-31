@@ -372,3 +372,45 @@ Zahlen: `fehlersuche/alternativen.json`.
 - Ein Teil des Zuwachses kommt daher, dass die neuen Alternativen öfter beurteilt sind. Sie stammen aus derselben Ordnung wie die Kandidaten der Nachbewertung.
 - Auch unter den Schritten mit Urteil steigt der Anteil, um 3,2 bzw. 4,7 Punkte.
 - Die Wahl selbst ändert PR 198 nicht.
+
+## Ideen testen, 1b: Regeln lockern (31.12., Stand main fca116d5)
+
+**Plan:** PLAN.md, Abschnitt „1b: Regeln lockern“.
+- Summenwerte: `fehlersuche/regeln.json` (Pläne) und `fehlersuche/regeln-lesereingaenge-d2.json` (Eingänge wie in der App).
+- Messpunkte: `fehlersuche/messpunkte.patch`, nur lokal angewandt, nicht im App-Code.
+  - `__fmtSchrittFaktor` multipliziert die Schrittzeit in `passtSchritt`.
+  - `__fmtOhneSpezial` schaltet `spezialOhneAnlass` ab.
+  - Beide Funktionen wirken an allen Aufrufstellen: in der Umordnung (`geordnet` bzw. `geordnetAnlass`) und in `werteFest`. Die Methodenwerte selbst ändern sich nicht.
+- Phasenteil aus, wie heute ausgeliefert.
+
+| Stufe gegen heute | WLO Maß 1 (heute 8,7) | WLO „passt gut“ (28,2) | D2 Maß 1 (7,5) | zurück Maß 4 (12,0) | zurück „passt gut“ (57,9) | stummer Impuls WLO (14,9 %) | spezialisiert je Schritt WLO (11,3 %) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ×1,5 | 11,1 (+2,5; 1,7 bis 3,2) | 31,8 (+4,0 je Fall) | 10,7 (+3,2; 1,4 bis 4,7) | 13,0 (+0,9) | 60,5 (+2,2) | 15,2 | 11,7 |
+| ×2 | 11,5 (+2,8; 1,8 bis 3,7) | 33,0 (+4,9) | 10,9 (+3,4) | 13,2 (+1,2) | 61,2 (+3,0) | 15,0 | 10,8 |
+| ganz aus | 11,8 (+3,2; 1,1 bis 4,6) | 36,7 (+6,8) | 12,0 (+4,5) | 13,5 (+1,4) | 61,5 (+3,9) | **27,0** | 10,5 |
+| „spezialisiert“ aus | 10,6 (+1,9; 0,8 bis 3,5) | 36,2 (+8,0) | 9,4 (+1,9; −0,2 bis 4,7) | 15,0 (+3,0) | 61,8 (+3,9) | 14,9 | 24,3 |
+| **×1,5 + „spezialisiert“ aus** | **16,0 (+7,4; 4,2 bis 12,2)** | **42,8 (+11,7)** | **14,6 (+7,1; 4,1 bis 10,4)** | **16,2 (+4,1; 3,9 bis 4,4)** | **64,2 (+5,7)** | 15,2 | **28,3** |
+
+**Eingänge wie in der App (D2, 303 Fälle, Maß 1, gelesen aus):**
+
+| Stufe | heute | Stufe | Unterschied |
+|---|---:|---:|---|
+| ×1,5 | 4,8 | 7,7 | +2,9 (0,8 bis 4,7) |
+| ×2 | 4,8 | 7,7 | +2,9 (0,8 bis 4,7) |
+| ganz aus | 4,8 | 7,8 | +3,0 (0,0 bis 5,4) |
+| „spezialisiert“ aus | 4,8 | 3,7 | −1,2 (−3,7 bis 0,8) |
+| ×1,5 + „spezialisiert“ aus | 4,8 | 8,9 | +4,0 (0,5 bis 8,2); gelesen an +4,4 (1,0 bis 8,6) |
+
+**Prüfungen:**
+- Keine Methode wird unter ihre Mindestdauer gedrückt. Der Anteil der Pläne, in denen die Mindestdauern zusammen die Planzeit übersteigen, ist in allen Stufen 0,0 %. Die Minuten bleiben bei 48,8 (WLO).
+- Der Anteil beurteilter Methoden im Plan sinkt nicht, sondern steigt: WLO 19,4 % heute, 23,3 % bei ×1,5 + „spezialisiert“ aus. Der Gewinn an „passt gut“ kommt also nicht aus fehlenden Urteilen.
+- Vielfalt bei WLO: 124 verschiedene Methoden heute, 153 bei ×1,5 + „spezialisiert“ aus.
+
+**Bewertung nach der Regel:** ×1,5, ×2 und ×1,5 + „spezialisiert“ aus sind gesichert besser an WLO und an den zurückgehaltenen Abläufen und nirgends gesichert schlechter.
+- „Ganz aus“ scheidet aus: Der stumme Impuls steigt auf 27 %.
+- Die beiden Lockerungen verstärken sich: zusammen +7,4, getrennt +2,5 und +1,9.
+
+**Offen vor einer Übernahme:**
+- Ohne die Spezialregel steigt der Anteil spezialisierter Methoden je Schritt von 11 auf 28 % (WLO) bzw. 14 auf 34 % (zurück).
+- Die Regel kam aus echten Fehlgriffen (11.12.). Rund drei Viertel der Methoden im Plan haben kein Urteil.
+- Eine Gegenprobe beurteilt die neu gewählten Methoden ohne Urteil nach.

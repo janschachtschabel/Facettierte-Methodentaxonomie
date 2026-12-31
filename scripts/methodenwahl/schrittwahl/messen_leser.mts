@@ -18,6 +18,12 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
 import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { methodenwert, stundeFuerWerte } from '../../../packages/fmt-core/src/methodenwerte.js';
 
+// FMT_MESS_REGEL=S2 / X / S1.5X: dieselbe Lockerung wie --regeln für alle Varianten des Laufs (lokale Messpunkte in zuordnung.ts).
+if (process.env.FMT_MESS_REGEL) {
+  const r = process.env.FMT_MESS_REGEL, m = /^S([\d.]+)/.exec(r);
+  (globalThis as any).__fmtSchrittFaktor = m ? Number(m[1]) : undefined;
+  (globalThis as any).__fmtOhneSpezial = r.includes('X');
+}
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const zeilen = (p: string) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
 const json = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -77,7 +83,12 @@ for (let f = 0; f < 5; f++) {
     for (const art of beste === 'phase' ? ['ohne', 'mit'] : ['heute', beste]) {
       for (const gelesen of [false, true]) {
         // FMT_MESS_FOLGE=<pmi.json>:<λ>: „mit“ ist der Term „vorheriger Schritt“ (lokaler Messpunkt), nicht der Phasenteil.
-        if (beste === 'phase' && process.env.FMT_MESS_FOLGE) (globalThis as any).__fmtFolge = art === 'mit' ? folgeTerm : undefined;
+        // FMT_MESS_MIT_REGEL=S2 …: „mit“ ist diese Lockerung (lokale Messpunkte), nicht der Phasenteil.
+        if (beste === 'phase' && process.env.FMT_MESS_MIT_REGEL) {
+          const r = process.env.FMT_MESS_MIT_REGEL, mm = /^S([\d.]+)/.exec(r);
+          (globalThis as any).__fmtSchrittFaktor = art === 'mit' && mm ? Number(mm[1]) : undefined;
+          (globalThis as any).__fmtOhneSpezial = art === 'mit' && r.includes('X');
+        } else if (beste === 'phase' && process.env.FMT_MESS_FOLGE) (globalThis as any).__fmtFolge = art === 'mit' ? folgeTerm : undefined;
         else if (beste === 'phase') schrittwahl.phasenteil = art === 'mit';
         else schrittwahl.art = art as any;
         schrittwahl.gelesen = gelesen;
