@@ -1,6 +1,6 @@
 """WLO-Beiträge je Phase nachbewerten (PLAN.md, Abschnitt „WLO je Phase“). Texte nie ins Repo.
 
-  python wlo_phasen.py gliedern <ausgabe.jsonl> [--n=30 --seed=42] [--parallel=4] [--modell=claude-sonnet-5-5]
+  python wlo_phasen.py gliedern <ausgabe.jsonl> [--n=30 --seed=42] [--parallel=4] [--modell=claude-sonnet-5-5] [--faelle=faelle-wlo.jsonl]
       Sonnet gliedert den Volltext (40.000 Zeichen) in Phasen mit Lernfunktion und kurzem Text; Fortsetzen eingebaut.
   python wlo_phasen.py bauen <gliederung.jsonl> <praefix>
       -> <praefix>-faelle.jsonl (für kandidaten.mts) und <praefix>-texte.jsonl; nur Beiträge mit Ablauf und mindestens zwei Phasen.
@@ -17,10 +17,10 @@ LF = ['orientierung', 'erwerb', 'verstehen', 'anwendung', 'problemloesen', 'kons
 MAX = 40000
 
 
-def gliedern(aus, n=None, seed=42, parallel=4, modell='claude-sonnet-5-5'):
+def gliedern(aus, n=None, seed=42, parallel=4, modell='claude-sonnet-5-5', faelle='faelle-wlo.jsonl'):
     orte.claude_pfad()
     programm, leer = shutil.which('claude'), tempfile.mkdtemp()
-    alle = sorted(json.loads(z)['fall'] for z in open(DATEN + 'faelle-wlo.jsonl', encoding='utf8'))
+    alle = sorted(json.loads(z)['fall'] for z in open(DATEN + faelle, encoding='utf8'))
     wahl = sorted(random.Random(seed).sample(sorted(json.loads(z)['fall'] for z in open(DATEN + 'einfluss/app/app-verwendet.jsonl', encoding='utf8')), n)) if n else alle
     fertig = {json.loads(z)['fall'] for z in open(aus, encoding='utf8')} if os.path.exists(aus) else set()
     offen = [k for k in wahl if k not in fertig]
@@ -62,8 +62,9 @@ def gliedern(aus, n=None, seed=42, parallel=4, modell='claude-sonnet-5-5'):
 
 def bauen(gl, praefix):
     G = {d['fall']: d for d in map(json.loads, open(gl, encoding='utf8')) if d.get('ablauf') and len(d['phasen']) >= 2}
-    F = {d['fall']: d for d in map(json.loads, open(DATEN + 'faelle-wlo.jsonl', encoding='utf8'))}
-    K = {d['fall']: d['kopf'] for d in map(json.loads, open(DATEN + 'texte-wlo.jsonl', encoding='utf8'))}
+    F = {d['fall']: d for x in ('', '-ohne') for d in map(json.loads, open(DATEN + f'faelle-wlo{x}.jsonl', encoding='utf8'))}
+    K = {d['fall']: d['kopf'] for x in ('', '-ohne') for d in map(json.loads, open(DATEN + f'texte-wlo{x}.jsonl', encoding='utf8'))}
+    G = {k: g for k, g in G.items() if F[k]['m']}  # ohne Merkmale (Auswertung 25.12.: nicht brauchbar) kein Stundenwert
     with open(praefix + '-faelle.jsonl', 'w', encoding='utf8', newline='\n') as a, open(praefix + '-texte.jsonl', 'w', encoding='utf8', newline='\n') as b:
         for k, g in sorted(G.items()):
             f = F[k]
@@ -78,6 +79,6 @@ if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     o = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
     if a[0] == 'gliedern':
-        gliedern(a[1], int(o['n']) if 'n' in o else None, int(o.get('seed', 42)), int(o.get('parallel', 4)), o.get('modell', 'claude-sonnet-5-5'))
+        gliedern(a[1], int(o['n']) if 'n' in o else None, int(o.get('seed', 42)), int(o.get('parallel', 4)), o.get('modell', 'claude-sonnet-5-5'), o.get('faelle', 'faelle-wlo.jsonl'))
     else:
         bauen(a[1], a[2])

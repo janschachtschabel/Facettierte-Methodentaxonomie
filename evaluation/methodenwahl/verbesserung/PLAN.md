@@ -125,6 +125,16 @@ Auftrag Jan (über den Projektassistenten, 10:56 und 10:57): die WLO-Beiträge j
 
 Die Testfälle (`scripts/wlo-praxis/daten/auswertung-auswahl.csv`, Teil test) werden nicht gelesen. Die Volltexte werden nur für die 3.124 Beiträge der Nachbewertung geöffnet. Alle Texte, Gliederungen und Urteile liegen im privaten Datenordner. Ins Repo kommen nur Zählungen.
 
+**Ergänzung 31.12.2026, 11:25 (vor dem Urteilslauf):**
+- Auftrag Jan, 10:57: „für alle … wlo daten“. Dazu kommen die 1.553 offenen Beiträge ohne sicher zugeordnete Methode (`wlo_ohne.py`, gleiche Köpfe und Merkmale wie `bau.py`).
+- 792 davon hat die Auswertung vom 25.12. als nicht brauchbar verworfen, meist weil kein Vorgehen beschrieben ist. Sie haben keine Merkmale und damit keinen Stundenwert und werden nicht gegliedert.
+- Die übrigen 761 werden gegliedert und beurteilt wie die 3.124.
+- Testfälle und Lücken (153) bleiben ungelesen.
+- Die Art jedes Beitrags (Stunde, Reihen-Stunde, Aktivität, Reihe, Methode) wird mitgeführt.
+- **Hauptsatz** sind Stunden und Reihen-Stunden, dort ist eine Phase ein Teil einer Stunde.
+- Reihen, Aktivitäten und Methoden werden nur als eigene Zeilen ausgewiesen, weil bei Reihen eine „Phase“ oft eine ganze Stunde ist.
+- Die Regel für den Einbau gilt am Hauptsatz.
+
 **Verwendung in B und C:**
 - Die WLO-Phasen kommen als zweiter Messsatz hinzu: Phasen mit Urteil 2 und mehr als drei Kandidaten, Bereich über Anbieter.
 - Gelernt wird nicht an WLO.
