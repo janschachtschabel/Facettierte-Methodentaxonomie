@@ -149,6 +149,22 @@ describe('Methodenwerte in der Planung', () => {
     }
   });
 
+  it('Phasenteil (Merkmale je Phase) wirkt nur auf Wunsch und nur mit Methodenwerten', () => {
+    expect(schrittwahl.phasenteil).toBe(false);
+    expect(data.phasenteil?.variante).toBe('b-ohne');
+    const vorher = plan(mit, anfrage);
+    try {
+      schrittwahl.phasenteil = true;
+      const r = plan(mit, anfrage);
+      expect(r.schritte!.map((s) => s.schrittId ?? s.label)).toEqual(vorher.schritte!.map((s) => s.schrittId ?? s.label));
+      expect(methoden(r)).not.toEqual(methoden(vorher));
+      const ohneMerkmale = { text, zieltyp: 'urteilsbildung' };
+      expect(methoden(plan(mit, ohneMerkmale))).toEqual(methoden(plan(ohne, ohneMerkmale)));
+    } finally {
+      schrittwahl.phasenteil = false;
+    }
+  });
+
   it('Schrittwahl zum Messen: gelesene Stundenmerkmale zählen nur auf Wunsch', () => {
     expect(schrittwahl.gelesen).toBe(false);
     const verteilung = Object.fromEntries(Object.entries(merkmale).map(([f, w]) => [f, { [String(w)]: 0.9 }]));

@@ -2,6 +2,7 @@ import { modellDarf, modellKette } from './kettenmodell.js';
 import { ansatzVorschlaege, KEINER } from './ansatzwerte.js';
 import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
+import { stelleImPlan } from './phasenteil.js';
 import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte, type StundenEintrag } from './methodenwerte.js';
 import { elementGruende, elementteil, merkmalAmElement, merkmaleFehler, stundenwerte, type Stundenwerte } from './elementgewichte.js';
 import { nurMethoden } from './eintragsart.js';
@@ -114,10 +115,12 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
  * Standard seit 2026-12-31 ist v3 (evaluation/methodenwahl/schrittwahl/ERGEBNIS.md: verwendete WLO-Methode im Plan 6,3 → 8,7 %,
  * Planschritte „passt gut“ an zurückgehaltenen Abläufen 49,6 → 57,9 %, beides gesichert). FMT_SCHRITTWAHL=heute stellt den alten Stand her.
  */
-export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean } = {
+export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean; phasenteil: boolean } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
-  gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an'
+  gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an',
+  // Gelernter Phasenteil (data/phasenteil.json): Lernfunktion und Stelle des Schritts × Merkmal der Methode (FMT_PHASENTEIL=an).
+  phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an'
 };
 
 export const messHaken: {
@@ -3040,7 +3043,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           reihenfolge.splice(
             0,
             reihenfolge.length,
-            ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert')
+            ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
+              schrittwahl.phasenteil && data.phasenteil ? { teil: data.phasenteil, stelle: stelleImPlan(idx, steps.length) } : undefined)
           );
         }
       }

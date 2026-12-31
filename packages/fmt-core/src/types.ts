@@ -633,6 +633,8 @@ export interface FmtData {
   ansatzfamilien?: import('./ansatzwerte.js').Ansatzfamilie[];
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
+  /** Learned part per phase: learning function and position of the step × method feature (data/phasenteil.json, 2026-12-31). */
+  phasenteil?: import('./phasenteil.js').Phasenteil;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
@@ -1063,6 +1065,8 @@ export interface CatalogBundle {
   ansatzfamilien?: import('./ansatzwerte.js').Ansatzfamilie[];
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
+  /** Learned part per phase: learning function and position of the step × method feature (data/phasenteil.json, 2026-12-31). */
+  phasenteil?: import('./phasenteil.js').Phasenteil;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
