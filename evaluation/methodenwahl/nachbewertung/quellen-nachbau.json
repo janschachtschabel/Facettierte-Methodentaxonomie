@@ -1,0 +1,16 @@
+{
+ "wlo_faelle": 4028,
+ "fach_quelle": {
+  "paket": 1835,
+  "korpus": 1835
+ },
+ "quellen": {
+  "$FMT_NB_WLO_PRAXIS/auswertung/ergebnis.jsonl": "a86ec65c31bdd334270eed814f0ceb872402b1a94f1886578127b087bc9d363f",
+  "$FMT_NB_WLO_PRAXIS/auswertung/wlo-training.jsonl": "ca58870e7888ab0d7a7225cfa20c98e972e28955b01e59c19008a2acde7f8dda",
+  "$FMT_NB_PAKET/daten.jsonl": "f7f1563b8ef4b390bf95f3e903cda5820aec8535124700ab9701b3a15fba1f90"
+ },
+ "ausgaben": {
+  "wlo-stellen.jsonl": "73795437209bf566fbeeb81eed6df068f4d02df16c57c2973ae39e7959a24829",
+  "fach.jsonl": "7cb63bd2d78abda5e0b63b153445d11d8e5a1c6f29f2a020365a05c49c95f7f8"
+ }
+}
