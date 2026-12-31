@@ -43,13 +43,13 @@ describe('WLO-Materialrollen: Daten', () => {
 
 describe('wloInhaltstypenFuerMethode', () => {
   it('liefert die Typen einer Methode in ihrer Reihenfolge', () => {
-    expect(wloInhaltstypenFuerMethode(D, 'erklaervideo')).toEqual(['video', 'interaktiv']);
+    expect(wloInhaltstypenFuerMethode(D, 'erklaervideo').slice(0, 2)).toEqual(['video', 'interaktiv']);
     expect(wloInhaltstypenFuerMethode(D, 'stationenlernen')).toEqual(['arbeitsblatt', 'uebung', 'experiment', 'lernspiel']);
   });
 
   it('folgt Weiterleitungen früherer Kennungen', () => {
     const daten = { weiterleitungen: { 'alte-kennung': 'erklaervideo' }, wloMaterialrollen: rollen };
-    expect(wloInhaltstypenFuerMethode(daten, 'alte-kennung')).toEqual(['video', 'interaktiv']);
+    expect(wloInhaltstypenFuerMethode(daten, 'alte-kennung')).toEqual(wloInhaltstypenFuerMethode(D, 'erklaervideo'));
   });
 
   it('gibt für Methoden ohne Rolle, unbekannte Kennungen und fehlende Daten eine leere Liste', () => {
@@ -57,5 +57,22 @@ describe('wloInhaltstypenFuerMethode', () => {
     expect(wloInhaltstypenFuerMethode(D, 'gibt-es-nicht')).toEqual([]);
     expect(wloInhaltstypenFuerMethode({ weiterleitungen: undefined, wloMaterialrollen: undefined }, 'erklaervideo')).toEqual([]);
     expect(wloInhaltstypenFuerMethode(D, 'constructor')).toEqual([]);
+  });
+});
+
+describe('WLO-Materialrollen aus der Nachbewertung je Phase (31.12.)', () => {
+  it('ergänzen die kuratierten Rollen hinten, ohne sie umzustellen', () => {
+    expect(wloInhaltstypenFuerMethode(D, 'erklaervideo').slice(0, 2)).toEqual(['video', 'interaktiv']);
+    expect(wloInhaltstypenFuerMethode(D, 'erklaervideo')).toContain('arbeitsblatt');
+    expect(wloInhaltstypenFuerMethode(D, 'ablaufkarten')).toEqual(['arbeitsblatt', 'bild', 'lernspiel', 'uebung']);
+  });
+
+  it('geben beurteilten Methoden ohne bisherige Rolle eine Rolle', () => {
+    expect(wloInhaltstypenFuerMethode(D, 'beobachtungsbogen')).toEqual(['arbeitsblatt']);
+    expect(Object.keys(rollen.methoden).length).toBeGreaterThanOrEqual(250);
+  });
+
+  it('lassen ohneVorschlag und Methoden in ohneVorschlag ohne Rolle', () => {
+    for (const k of Object.keys(rollen.ohneVorschlag)) expect(rollen.methoden[k], k).toBeUndefined();
   });
 });
