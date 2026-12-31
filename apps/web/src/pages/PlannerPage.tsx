@@ -69,7 +69,7 @@ import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
-import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
+import { rangfolgeFuer, tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { methodeFuerSozialform, schrittIdFuer, SOZIALFORM_LABEL } from '../planner/sozialformSchritt.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
@@ -2035,7 +2035,18 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     return {
       offen: true,
       kandidaten: ausgewaehlterBlock
-        ? tauschKandidaten(roh, { aktuell: ausgewaehlterBlock, blocksById, dauerMin: ausgewaehlteRow.durationMin, klassengroesse: classSize, klasseVon })
+        ? tauschKandidaten(roh, {
+          aktuell: ausgewaehlterBlock,
+          blocksById,
+          dauerMin: ausgewaehlteRow.durationMin,
+          klassengroesse: classSize,
+          klasseVon,
+          rangfolge: rangfolgeFuer(
+            matchResult,
+            Number(/^step-(\d+)$/.exec(ausgewaehlteRow.key)![1]),
+            getMainSequence(arrangement).seq.teile.length
+          )
+        })
         : []
     };
   })();
