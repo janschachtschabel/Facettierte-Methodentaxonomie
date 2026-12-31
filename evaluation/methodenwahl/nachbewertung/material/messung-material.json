@@ -1,0 +1,473 @@
+{
+ "stand": "2026-12-31",
+ "messplan": "evaluation/methodenwahl/nachbewertung/MATERIAL.md",
+ "mindestzahl": 20,
+ "methoden_gelernt": 229,
+ "methoden_unter_mindestzahl": 140,
+ "maße": {
+  "a1": "Rollentreffer (Materialart unter den Rollen)",
+  "a2": "erste Rolle trifft",
+  "b": "Material ja/nein stimmt"
+ },
+ "saetze": {
+  "zurueckgehalten": {
+   "einheiten": 32157,
+   "faelle": 6767,
+   "gruppen": 6767,
+   "werte": {
+    "heute | a1": [
+     6279,
+     44.7,
+     43.8,
+     45.5
+    ],
+    "neu | a1": [
+     6279,
+     70.2,
+     69.4,
+     70.9
+    ],
+    "kombi | a1": [
+     6279,
+     71.2,
+     70.4,
+     72.0
+    ],
+    "kombi-rollen | a1": [
+     6279,
+     72.2,
+     71.4,
+     72.9
+    ],
+    "heute | a2": [
+     6279,
+     34.0,
+     33.2,
+     34.8
+    ],
+    "neu | a2": [
+     6279,
+     60.2,
+     59.4,
+     61.1
+    ],
+    "kombi | a2": [
+     6279,
+     39.9,
+     39.1,
+     40.7
+    ],
+    "kombi-rollen | a2": [
+     6279,
+     40.9,
+     40.0,
+     41.7
+    ],
+    "heute | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ],
+    "neu | b": [
+     6767,
+     74.4,
+     73.8,
+     74.9
+    ],
+    "kombi | b": [
+     6767,
+     71.4,
+     70.8,
+     72.0
+    ],
+    "kombi-rollen | b": [
+     6767,
+     63.6,
+     63.0,
+     64.3
+    ]
+   },
+   "gegen_heute": {
+    "neu | a1": [
+     6279,
+     25.5,
+     24.6,
+     26.3
+    ],
+    "kombi | a1": [
+     6279,
+     26.5,
+     25.9,
+     27.2
+    ],
+    "kombi-rollen | a1": [
+     6279,
+     27.5,
+     26.8,
+     28.2
+    ],
+    "neu | a2": [
+     6279,
+     26.2,
+     25.3,
+     27.2
+    ],
+    "kombi | a2": [
+     6279,
+     5.9,
+     5.5,
+     6.3
+    ],
+    "kombi-rollen | a2": [
+     6279,
+     6.9,
+     6.4,
+     7.3
+    ],
+    "neu | b": [
+     6767,
+     10.7,
+     10.1,
+     11.4
+    ],
+    "kombi | b": [
+     6767,
+     7.8,
+     7.3,
+     8.3
+    ],
+    "kombi-rollen | b": [
+     6767,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "wlo": {
+   "einheiten": 3962,
+   "faelle": 2899,
+   "gruppen": 336,
+   "werte": {
+    "heute | a1": [
+     2761,
+     59.5,
+     54.3,
+     66.5
+    ],
+    "neu | a1": [
+     2761,
+     63.9,
+     58.3,
+     70.5
+    ],
+    "kombi | a1": [
+     2761,
+     68.7,
+     64.2,
+     74.5
+    ],
+    "kombi-rollen | a1": [
+     2761,
+     69.2,
+     64.9,
+     75.1
+    ],
+    "heute | a2": [
+     2761,
+     47.4,
+     42.4,
+     55.2
+    ],
+    "neu | a2": [
+     2761,
+     50.4,
+     45.6,
+     56.3
+    ],
+    "kombi | a2": [
+     2761,
+     51.7,
+     47.0,
+     58.8
+    ],
+    "kombi-rollen | a2": [
+     2761,
+     52.2,
+     47.7,
+     59.2
+    ],
+    "heute | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ],
+    "neu | b": [
+     2899,
+     81.3,
+     76.0,
+     86.8
+    ],
+    "kombi | b": [
+     2899,
+     84.2,
+     80.0,
+     88.8
+    ],
+    "kombi-rollen | b": [
+     2899,
+     90.9,
+     87.1,
+     94.2
+    ]
+   },
+   "gegen_heute": {
+    "neu | a1": [
+     2761,
+     4.4,
+     2.4,
+     6.9
+    ],
+    "kombi | a1": [
+     2761,
+     9.2,
+     7.6,
+     10.5
+    ],
+    "kombi-rollen | a1": [
+     2761,
+     9.7,
+     8.1,
+     11.1
+    ],
+    "neu | a2": [
+     2761,
+     2.9,
+     0.1,
+     4.8
+    ],
+    "kombi | a2": [
+     2761,
+     4.3,
+     3.4,
+     5.2
+    ],
+    "kombi-rollen | a2": [
+     2761,
+     4.8,
+     3.8,
+     5.8
+    ],
+    "neu | b": [
+     2899,
+     -9.6,
+     -11.7,
+     -6.1
+    ],
+    "kombi | b": [
+     2899,
+     -6.6,
+     -7.9,
+     -4.5
+    ],
+    "kombi-rollen | b": [
+     2899,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "aenderungen": {
+  "neu": {
+   "rollen_geaendert": 163,
+   "rollen_neu": 39,
+   "rollen_entfallen": 18,
+   "ohneVorschlag_neu": [
+    "ampelabfrage",
+    "ampelspiel",
+    "anfangs-abschlussritual",
+    "aufwaermen",
+    "bewegungslied-geschichte",
+    "bewegungsparcours-primar",
+    "bewegungspause",
+    "bewegungsspiel-signal",
+    "blitzlicht",
+    "brainstorming",
+    "cool-down-auswertung",
+    "dauer-intervallmethode",
+    "daumen-feedback-primar",
+    "debriefing-deroling",
+    "demonstration-nachmachen",
+    "elevator-pitch",
+    "ergebnissicherung-plenum",
+    "erlebnispaedagogik",
+    "exkursion",
+    "fantasiereise",
+    "fishbowl",
+    "freewriting",
+    "freiarbeit",
+    "freispiel-primar",
+    "gebundene-musik-rhythmus",
+    "gedankenexperiment",
+    "getaktete-ergebnisrunde",
+    "handlungsbegleitendes-sprechen",
+    "jeux-dramatiques",
+    "klanggeschichte",
+    "klassendiskussion",
+    "klassenmusizieren",
+    "kugellager",
+    "lehrgespraech",
+    "lernprodukt-galerie",
+    "lerntagebuch",
+    "live-abstimmung",
+    "makerspace-tueftelwerkstatt",
+    "mastery-learning-bloom",
+    "meldekette",
+    "methodische-uebungsreihe",
+    "mind-mapping",
+    "murmelgruppe",
+    "museumsgang",
+    "nachsteuern-lernstand",
+    "one-minute-paper",
+    "parlamentssimulation",
+    "pinnwandmoderation",
+    "podiumsdiskussion",
+    "positionslinie",
+    "pro-contra-debatte",
+    "punktabfrage",
+    "redestabrunde",
+    "reflexionsprompt",
+    "sinneserkundung",
+    "soziometrie-aufstellung",
+    "spielform-zielspiel",
+    "sportmotorischer-test",
+    "standbild",
+    "stationstraining-bewegung",
+    "stegreiftheater",
+    "stilleuebung",
+    "strukturierte-gruppenreflexion",
+    "strukturierte-kontroverse",
+    "studio-pinup-kritik",
+    "tafelbild-entwicklung",
+    "vergleichende-instruktion",
+    "vier-ecken-methode",
+    "vorfuehrung-rueckmeldung"
+   ],
+   "ohneVorschlag_entfallen": [
+    "arbeitsplan-freigabe",
+    "gestaltungsaufgabe-gruppen",
+    "godly-play",
+    "hoeren-und-handeln",
+    "menschenmodell",
+    "pantomime-ratespiel",
+    "partnerabgleich",
+    "praxisauftrag-arbeitsplatz",
+    "revision-zweitversuch",
+    "silben-rhythmus-klatschen",
+    "stoerungssuche",
+    "teach-back",
+    "wenn-dann-planung"
+   ],
+   "methoden_mit_rollen": 238
+  },
+  "kombi": {
+   "rollen_geaendert": 107,
+   "rollen_neu": 35,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [
+    "ampelabfrage",
+    "anfangs-abschlussritual",
+    "aufwaermen",
+    "bewegungsparcours-primar",
+    "bewegungspause",
+    "bewegungsspiel-signal",
+    "blitzlicht",
+    "brainstorming",
+    "cool-down-auswertung",
+    "dauer-intervallmethode",
+    "daumen-feedback-primar",
+    "debriefing-deroling",
+    "ergebnissicherung-plenum",
+    "erlebnispaedagogik",
+    "fishbowl",
+    "freewriting",
+    "handlungsbegleitendes-sprechen",
+    "jeux-dramatiques",
+    "klassendiskussion",
+    "kugellager",
+    "lernprodukt-galerie",
+    "meldekette",
+    "methodische-uebungsreihe",
+    "mind-mapping",
+    "murmelgruppe",
+    "one-minute-paper",
+    "pinnwandmoderation",
+    "positionslinie",
+    "punktabfrage",
+    "redestabrunde",
+    "reflexionsprompt",
+    "soziometrie-aufstellung",
+    "spielform-zielspiel",
+    "stationstraining-bewegung",
+    "stegreiftheater",
+    "stilleuebung",
+    "strukturierte-gruppenreflexion",
+    "studio-pinup-kritik",
+    "tafelbild-entwicklung",
+    "vergleichende-instruktion",
+    "vier-ecken-methode",
+    "vorfuehrung-rueckmeldung"
+   ],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 252
+  },
+  "kombi-rollen": {
+   "rollen_geaendert": 116,
+   "rollen_neu": 44,
+   "rollen_entfallen": 0,
+   "ohneVorschlag_neu": [],
+   "ohneVorschlag_entfallen": [],
+   "methoden_mit_rollen": 261
+  }
+ },
+ "nachtraeglich": {
+  "kombi-rollen": "nicht im Messplan: kombi mit ohneVorschlag wie heute"
+ },
+ "regel": {
+  "gesichert_schlechter": {
+   "neu": [
+    "wlo | neu | b"
+   ],
+   "kombi": [
+    "wlo | kombi | b"
+   ],
+   "kombi-rollen": []
+  },
+  "gesichert_besser": {
+   "neu": [
+    "zurueckgehalten | neu | a1",
+    "zurueckgehalten | neu | a2",
+    "zurueckgehalten | neu | b",
+    "wlo | neu | a1",
+    "wlo | neu | a2"
+   ],
+   "kombi": [
+    "zurueckgehalten | kombi | a1",
+    "zurueckgehalten | kombi | a2",
+    "zurueckgehalten | kombi | b",
+    "wlo | kombi | a1",
+    "wlo | kombi | a2"
+   ],
+   "kombi-rollen": [
+    "zurueckgehalten | kombi-rollen | a1",
+    "zurueckgehalten | kombi-rollen | a2",
+    "wlo | kombi-rollen | a1",
+    "wlo | kombi-rollen | a2"
+   ]
+  }
+ }
+}
