@@ -115,13 +115,25 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
  * Standard seit 2026-12-31 ist v3 (evaluation/methodenwahl/schrittwahl/ERGEBNIS.md: verwendete WLO-Methode im Plan 6,3 → 8,7 %,
  * Planschritte „passt gut“ an zurückgehaltenen Abläufen 49,6 → 57,9 %, beides gesichert). FMT_SCHRITTWAHL=heute stellt den alten Stand her.
  */
-export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean; phasenteil: boolean } = {
+export const schrittwahl: {
+  art: 'heute' | 'v1' | 'v2' | 'v3';
+  gelesen: boolean;
+  phasenteil: boolean;
+  schrittFaktor: number;
+  spezialRegel: boolean;
+} = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
   gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an',
   // Gelernter Phasenteil (data/phasenteil.json): Lernfunktion und Stelle des Schritts × Merkmal der Methode (FMT_PHASENTEIL=an).
   // Bleibt aus: im Plan gemessen (31.12.) überall gesichert schlechter, WLO 8,7 → 4,7 %, „passt gut“ 57,9 → 54,0 % (schrittwahl/ERGEBNIS.md).
-  phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an'
+  phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an',
+  // Zeitregel je Schritt: Eine Methode gilt als passend für den Schritt, wenn ihre Mindestdauer höchstens das
+  // schrittFaktor-Fache der Schrittzeit ist (FMT_SCHRITT_FAKTOR). 1,5 seit 31.12.: WLO-Methode im Plan 8,7 → 11,1 %,
+  // Prüffälle 7,5 → 10,7 %, gesichert; Pläne nicht länger, keine Methode unter ihrer Mindestdauer (schrittwahl/ERGEBNIS.md 1b).
+  schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 1.5),
+  // Spezialisierte Methode ohne Anlass kommt in Arbeitsphasen nach hinten (FMT_SPEZIALREGEL=aus schaltet ab).
+  spezialRegel: !(typeof process !== 'undefined' && process.env?.FMT_SPEZIALREGEL === 'aus')
 };
 
 /** Sozialformen, die ein Schritt im Baukasten frei bekommen kann (Werte der Nachbewertung je Phase, 2026-12-31). */
@@ -3013,7 +3025,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       };
       // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
       const schwach = (b: Baustein) => !currentMentions.has(b.kennung) && !gebunden(step) && fremd(b);
-      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap;
+      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap * schrittwahl.schrittFaktor;
       const geordnet = cands.some(schwach)
         ? [
           ...cands.filter((b) => !stark(b) && !schwach(b) && passtSchritt(b)),
@@ -3026,6 +3038,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
       // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
       const spezialOhneAnlass = (b: Baustein) =>
+        schrittwahl.spezialRegel &&
         (step.rolle === 'haupt' || step.rolle === 'sicherung' || (step.rolle === 'rand' && idx > 0)) &&
         step.id !== checkStepId &&
         Boolean(b.spezialisiert) &&

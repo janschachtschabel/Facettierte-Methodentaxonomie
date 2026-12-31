@@ -1,0 +1,62 @@
+diff --git a/packages/fmt-core/src/methodenwerte.ts b/packages/fmt-core/src/methodenwerte.ts
+index 2040e036..e1b49020 100644
+--- a/packages/fmt-core/src/methodenwerte.ts
++++ b/packages/fmt-core/src/methodenwerte.ts
+@@ -170,6 +170,7 @@ export function nachMethodenwert<T extends Baustein>(
+     return phase ? wertMitPhase(phase.teil, stundenwert, pw, funktionen, phase.stelle, b, phase.weitere) : stundenwert + pw;
+   };
+   const frei = kandidaten.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: wert(b) }));
++  (globalThis as any).__fmtSpur?.(funktionen, phase?.stelle, frei); // LOKALER MESSPATCH, nicht committen
+   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
+   if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
+   else frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
+diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
+index ebd507f1..48ab4e16 100644
+--- a/packages/fmt-core/src/zuordnung.ts
++++ b/packages/fmt-core/src/zuordnung.ts
+@@ -3000,7 +3000,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       };
+       // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
+       const schwach = (b: Baustein) => !currentMentions.has(b.kennung) && !gebunden(step) && fremd(b);
+-      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap;
++      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap * ((globalThis as any).__fmtSchrittFaktor ?? 1); // LOKALER MESSPATCH
+       const geordnet = cands.some(schwach)
+         ? [
+           ...cands.filter((b) => !stark(b) && !schwach(b) && passtSchritt(b)),
+@@ -3013,6 +3013,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
+       // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
+       const spezialOhneAnlass = (b: Baustein) =>
++        !(globalThis as any).__fmtOhneSpezial && // LOKALER MESSPATCH
+         (step.rolle === 'haupt' || step.rolle === 'sicherung' || (step.rolle === 'rand' && idx > 0)) &&
+         step.id !== checkStepId &&
+         Boolean(b.spezialisiert) &&
+@@ -3082,7 +3083,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+           reihenfolge.splice(
+             0,
+             reihenfolge.length,
+-            ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
++            ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es) + ((globalThis as any).__fmtFolge?.(vorher?.baustein ? blocks.get(vorher.baustein) : undefined, b) ?? 0) /* LOKALER MESSPATCH */, schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
+               phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length)))
+           );
+         }
+@@ -3176,6 +3177,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+         davor: folge.slice(0, platz).slice(0, 3).map((b) => ({ name: b.name, grund: verworfen.get(b.kennung) ?? '' })),
+         danach: folge.slice(platz + 1, platz + 4).map((b) => b.name)
+       };
++      // LOKALER MESSPATCH (Verlustanalyse), nicht committen
++      if ((globalThis as any).__fmtVerlust) {
++        const ziel: Set<string> = (globalThis as any).__fmtZiel ?? new Set();
++        const gr = (b: Baustein) => Object.entries({
++          genannt: currentMentions.has(b.kennung), schrittzeit: !passtSchritt(b), zeit: !passtZeit(b), stark: stark(b),
++          spezial: spezialOhneAnlass(b), handlung: handlungFremd(b) === 'fremd', verneint: verneint(b), warnt: warnt(b, a),
++          gegenbeleg: hasNegativeEvidence(b), taxonomie: taxonomieKonflikt(b, a) > 0, raum: raumFehlt(b, currentSituation).length > 0,
++          technik: needsUnaskedTech(b), schon_im_plan: used.has(b.kennung), zurueckgestellt: zurueckgestellt.includes(b), fremd_fach: fremd(b)
++        }).filter(([, v]) => v).map(([k]) => k);
++        (globalThis as any).__fmtVerlust({ i: idx, f: step.funktion, z: step.ziel, r: step.rolle, w: Boolean(werteStunde), n: folge.length, platz,
++          gewaehlt: gewaehlt.kennung,
++          ziele: Object.fromEntries(folge.map((b, j) => [b.kennung, j] as const).filter(([k]) => ziel.has(k)).map(([k, j]) => [k, { j, v: verworfen.get(k) ?? '', g: gr(blocks.get(k)!), regel: platzNachRegeln.get(k) ?? null }])) });
++      }
+       teile.push(chosen);
+       if (step.id === checkStepId) checkBaustein = chosen.baustein;
+       if (ersatzIds.has(chosen.baustein)) {

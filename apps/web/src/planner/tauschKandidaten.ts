@@ -62,8 +62,17 @@ export function rangfolgeFuer(ergebnis: MatchResult | null, index: number, phase
   return ergebnis.schritte[index]?.rangfolge ?? [];
 }
 
-/** Sozialformen, die Anzahl und Raum für diese Phase zulassen; undefined, wenn der Ablauf nicht mehr zum Vorschlag passt. */
-export function sozialformenFuer(ergebnis: MatchResult | null, index: number, phasenImAblauf: number): string[] | undefined {
-  if (!ergebnis || ergebnis.modus !== 'ablauf' || !ergebnis.schritte || ergebnis.schritte.length !== phasenImAblauf) return undefined;
+/**
+ * Sozialformen, die Anzahl und Raum für diese Phase zulassen; undefined, wenn der Ablauf nicht mehr zum Vorschlag passt
+ * oder die Lehrkraft weder Anzahl noch Raum selbst angegeben hat (aus dem Text gelesen ist es zu unsicher für einen Hinweis:
+ * ob die Gruppengröße genannt ist, lesen zwei Läufe oft verschieden, Messung 31.12.).
+ */
+export function sozialformenFuer(
+  ergebnis: MatchResult | null,
+  index: number,
+  phasenImAblauf: number,
+  { eingegeben = true }: { eingegeben?: boolean } = {}
+): string[] | undefined {
+  if (!eingegeben || !ergebnis || ergebnis.modus !== 'ablauf' || !ergebnis.schritte || ergebnis.schritte.length !== phasenImAblauf) return undefined;
   return ergebnis.schritte[index]?.sozialformen;
 }

@@ -34,4 +34,12 @@ describe('Sozialform dieser Phase sperrt, was Anzahl und Raum nicht zulassen (31
     expect(sozialformenFuer(plan, 0, n + 1)).toBeUndefined();
     expect(sozialformenFuer(null, 0, n)).toBeUndefined();
   });
+
+  it('nur bei selbst eingegebener Anzahl oder selbst gewähltem Raum, nicht bei aus dem Text gelesenen', () => {
+    const plan = planeAblauf(matcher, { text: 'Politik, Klasse 9, 2 Lernende, 90 Minuten: Die Lernenden beurteilen, ob ein Tempolimit sinnvoll ist.' })
+      .ergebnis as AblaufMatchResult;
+    const n = plan.schritte!.length;
+    expect(sozialformenFuer(plan, 0, n, { eingegeben: false })).toBeUndefined();
+    expect(sozialformenFuer(plan, 0, n, { eingegeben: true })).toEqual(plan.schritte![0].sozialformen);
+  });
 });
