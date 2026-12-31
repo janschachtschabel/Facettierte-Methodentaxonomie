@@ -31,3 +31,14 @@ passive Methode im Hauptschritt, Kurzmethode in langer Arbeitsphase, Diagnose).
 
 Einbauen: die Variante mit dem größten Gewinn bei Maß 1 an WLO, wenn Maß 1 an WLO gesichert besser ist und Maß 2 an WLO
 und D2 nicht gesichert schlechter, und Maß 5 hält. Bei Gleichstand die einfachere (v1 vor v2 vor v3). Sonst bleibt heute.
+
+## Nachtrag vor der Rechnung (31.12., 12:40): gelesene Stundenmerkmale
+
+Befund beim Messen: Die Methodenwerte greifen nur, wenn mindestens drei Stundenmerkmale als einzelner Wert in der Anfrage
+stehen. In der App setzt der Stundenleser einen Wert nur, wenn er sicher genug ist; seine Verteilung (`merkmalsverteilung`)
+zählt für diese Schwelle nicht mit. Bei unsicher gelesenen Texten wirken die Methodenwerte deshalb gar nicht.
+
+Zweiter Schalter `FMT_WERTE_GELESEN=an`: Die Verteilung zählt für die Mindestzahl mit und füllt fehlende Felder der Tabelle mit
+ihrem Gewicht (Rangfolge zur Stunde und Schritte). Gemessen wird er mit und ohne die beste Schrittwahl, mit Eingängen wie in der
+App: gesetzte Werte nur über der Schwelle des Stundenlesers, dazu die Verteilung. Gleiche Regel wie oben; zusätzlich darf die
+Rangfolge zur Stunde (unter 5, WLO und D2) nicht gesichert schlechter werden.

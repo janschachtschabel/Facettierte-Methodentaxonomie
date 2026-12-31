@@ -44,6 +44,18 @@ describe('Methodenwerte: Tabelle', () => {
     ]);
   });
 
+  it('zählt auf Wunsch gelesene Stundenmerkmale mit, mit ihrem Gewicht, wenn die Angabe fehlt', () => {
+    const gelesen = { ausgangspunkt: { phaenomen: 0.6, problem: 0.3 }, vorlauf: { keiner: 0.8 }, sozialform: { einzel: 0.9 } };
+    expect(stundeFuerWerte({ sozialform: 'partner' }, 'k', {}, gelesen)).toEqual([
+      'sozialform=partner',
+      ['ausgangspunkt=phaenomen', 0.6],
+      ['ausgangspunkt=problem', 0.3],
+      ['vorlauf=keiner', 0.8],
+      'kette=k'
+    ]);
+    expect(stundeFuerWerte({ sozialform: 'partner' }, 'k', {}, { vorlauf: { keiner: 0.8 } })).toBeNull();
+  });
+
   it('nimmt weitere Merkmale der Stunde mit, gelesene mit ihrer Wahrscheinlichkeit; Felder der Tabelle bleiben bei den Angaben', () => {
     const s = stundeFuerWerte({ sozialform: 'partner', vorlauf: 'keiner', ausgangspunkt: 'phaenomen' }, 'k', {
       beurteilung: { selbst: 1 },
@@ -133,6 +145,20 @@ describe('Methodenwerte in der Planung', () => {
       expect(methoden(plan(mit, anfrage))).not.toEqual(methoden(vorher));
     } finally {
       schrittwahl.art = 'heute';
+    }
+  });
+
+  it('Schrittwahl zum Messen: gelesene Stundenmerkmale zählen nur auf Wunsch', () => {
+    expect(schrittwahl.gelesen).toBe(false);
+    const verteilung = Object.fromEntries(Object.entries(merkmale).map(([f, w]) => [f, { [String(w)]: 0.9 }]));
+    const a = { text, zieltyp: 'urteilsbildung', merkmalsverteilung: verteilung } as MatchRequest;
+    const bisher = plan(mit, a);
+    expect(bisher.schritte!.flatMap((s) => s.begruendung?.dafuer ?? []).join()).not.toContain('ausgewerteten');
+    try {
+      schrittwahl.gelesen = true;
+      expect(plan(mit, a).schritte!.flatMap((s) => s.begruendung?.dafuer ?? []).join()).toContain('ausgewerteten');
+    } finally {
+      schrittwahl.gelesen = false;
     }
   });
 
