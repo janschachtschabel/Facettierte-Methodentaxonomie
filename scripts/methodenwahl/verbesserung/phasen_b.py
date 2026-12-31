@@ -253,7 +253,7 @@ def bereich(werte, gruppen, n=2000, seed=42):
     for _ in range(n):
         j = r.integers(0, len(g), len(g))
         z.append(S[j].sum() / N[j].sum())
-    return [round(100 * S.sum() / N.sum(), 1), round(100 * np.percentile(z, 2.5), 1), round(100 * np.percentile(z, 97.5), 1)]
+    return [float(round(100 * S.sum() / N.sum(), 1)), float(round(100 * np.percentile(z, 2.5), 1)), float(round(100 * np.percentile(z, 97.5), 1))]
 
 
 def rechnen(ordner, aus, wlo=None):
