@@ -69,7 +69,7 @@ import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
-import { rangfolgeFuer, tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
+import { rangfolgeFuer, sozialformenFuer, tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { methodeFuerSozialform, schrittIdFuer, SOZIALFORM_LABEL } from '../planner/sozialformSchritt.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
@@ -2453,7 +2453,16 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       tausch={tauschZustand}
       onTauschOeffnen={() => setTauschFuer((t) => (t === ausgewaehlteRow?.key ? null : (ausgewaehlteRow?.key ?? null)))}
       onTauschen={tausche}
-      sozialform={sozialformOrt ? { wert: sozialformJeSchritt[sozialformOrt.id] ?? '', onWahl: sozialformWaehlen } : undefined}
+      sozialform={
+        sozialformOrt
+          ? {
+              wert: sozialformJeSchritt[sozialformOrt.id] ?? '',
+              onWahl: sozialformWaehlen,
+              moeglich: sozialformenFuer(matchResult, sozialformOrt.index, getMainSequence(arrangement).seq.teile.length),
+              rahmen: [classSize ? `${classSize} Lernende` : '', raumCode ? labelOf('raumtyp', raumCode) : ''].filter(Boolean).join(', ') || undefined
+            }
+          : undefined
+      }
       onUebernehmen={abweichungUebernehmen}
       onNichtUebernehmen={abweichungAblehnen}
       onZuruecknehmen={abweichungZuruecknehmen}

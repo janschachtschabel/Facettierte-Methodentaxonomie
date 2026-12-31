@@ -126,6 +126,18 @@ export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean;
 
 /** Sozialformen, die ein Schritt im Baukasten frei bekommen kann (Werte der Nachbewertung je Phase, 2026-12-31). */
 export const SOZIALFORMEN_SCHRITT = ['einzeln', 'partner', 'gruppen-gleich', 'gruppen-arbeitsteilig', 'stationen', 'plenum'] as const;
+/**
+ * Wie viele Lernende eine Sozialform mindestens braucht (Setzung 31.12.): Gruppenarbeit heißt mindestens zwei Gruppen zu
+ * zwei. Die Mindestgrößen der Methoden reichen dafür nicht, viele Gruppenmethoden nennen 2.
+ */
+export const MINDEST_LERNENDE_JE_SOZIALFORM: Readonly<Record<string, number>> = {
+  einzeln: 1,
+  partner: 2,
+  'gruppen-gleich': 4,
+  'gruppen-arbeitsteilig': 4,
+  stationen: 1,
+  plenum: 2
+};
 const INTERAKTION_JE_SOZIALFORM: Record<string, readonly string[]> = {
   einzeln: ['einzel'],
   partner: ['partner'],
@@ -3088,11 +3100,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           );
         }
       }
-      // Frei gewählte Sozialform des Schritts: Methoden in dieser Form zuerst, genannte bleiben an ihrem Platz.
+      // Rahmen der Klasse: Gruppengröße der Methode und Raumbedarf (für die Wahl der Sozialform, 31.12.).
+      const rahmenPasst = (b: Baustein) =>
+        (!given(a.gruppe) || ((b.gruppeMin ?? 1) <= Number(a.gruppe) && (b.gruppeMax == null || b.gruppeMax >= Number(a.gruppe)))) &&
+        raumFehlt(b, currentSituation).length === 0;
+      // Frei gewählte Sozialform des Schritts: Methoden in dieser Form zuerst, darunter die, die in den Rahmen passen;
+      // genannte bleiben an ihrem Platz.
       const sfWahl = a.sozialformSchritt?.[step.id];
       if (sfWahl) {
         const frei = reihenfolge.filter((b) => !currentMentions.has(b.kennung));
-        const geordnet = [...frei.filter((b) => passtSozialform(b, sfWahl)), ...frei.filter((b) => !passtSozialform(b, sfWahl))];
+        const inForm = (b: Baustein) => passtSozialform(b, sfWahl);
+        const geordnet = [
+          ...frei.filter((b) => inForm(b) && rahmenPasst(b)),
+          ...frei.filter((b) => inForm(b) && !rahmenPasst(b)),
+          ...frei.filter((b) => !inForm(b))
+        ];
         let j = 0;
         reihenfolge.splice(0, reihenfolge.length, ...reihenfolge.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++])));
       }
@@ -3204,6 +3226,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // In der Ordnung, in der der Schritt gewählt hat (Methodenwerte, Sozialform), nicht in der Regelreihenfolge (31.12.).
         alternativen: folge.slice(platz + 1, platz + 4).map((b) => b.name),
         rangfolge: folge.slice(platz + 1, platz + 11).map((b) => b.kennung),
+        // Formen, die die Klasse zulässt und für die unter den Kandidaten eine Methode im Rahmen steht (oder die gewählte).
+        sozialformen: SOZIALFORMEN_SCHRITT.filter(
+          (f) =>
+            (!given(a.gruppe) || Number(a.gruppe) >= MINDEST_LERNENDE_JE_SOZIALFORM[f]) &&
+            (passtSozialform(gewaehlt, f) || folge.some((b) => passtSozialform(b, f) && rahmenPasst(b)))
+        ),
         begruendung
       });
     });

@@ -261,6 +261,19 @@ describe('Seitenleiste', () => {
     expect(screen.queryByRole('combobox', { name: 'Sozialform dieser Phase' })).toBeNull();
   });
 
+  it('Formen, die laut Eingabe nicht passen, bleiben wählbar und tragen nur einen Hinweis mit den erkannten Werten', () => {
+    const onWahl = vi.fn();
+    seitenleiste({ sozialform: { wert: '', onWahl, moeglich: ['einzeln', 'partner', 'stationen', 'plenum'], rahmen: '2 Lernende' } });
+    const wahl = screen.getByRole('combobox', { name: 'Sozialform dieser Phase' }) as HTMLSelectElement;
+    expect([...wahl.options].some((o) => o.disabled)).toBe(false);
+    const g = [...wahl.options].find((o) => o.value === 'gruppen-gleich')!;
+    expect(g.textContent).toBe('Gruppenarbeit (laut Eingabe eher nicht)');
+    expect(g.title).toContain('erkannt: 2 Lernende');
+    expect([...wahl.options].find((o) => o.value === 'partner')!.textContent).toBe('Partnerarbeit');
+    fireEvent.change(wahl, { target: { value: 'gruppen-gleich' } });
+    expect(onWahl).toHaveBeenCalledWith('gruppen-gleich');
+  });
+
   it('ist ein aside mit Überschrift und zeigt den Ablauf nach Rollen; je Schritt die handelnde Rolle', () => {
     seitenleiste();
     const aside = screen.getByRole('complementary', { name: 'Methode step-1' });

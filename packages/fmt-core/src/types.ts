@@ -904,6 +904,8 @@ export interface AblaufSchrittResult {
   alternativen: string[];
   /** Ids of up to ten candidates after the chosen one, in the order the step chose by (for „Methode tauschen“). */
   rangfolge?: string[];
+  /** Social forms the step can take: a candidate in that form fits the class size and room (or the chosen method has it). */
+  sozialformen?: string[];
   /** Why this method was chosen; missing for a named method placed outside the chain's steps. */
   begruendung?: MethodenBegruendung;
 }
