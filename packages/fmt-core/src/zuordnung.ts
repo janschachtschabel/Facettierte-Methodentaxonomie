@@ -120,7 +120,7 @@ export const schrittwahl: {
   gelesen: boolean;
   phasenteil: boolean;
   schrittFaktor: number;
-  spezialRegel: boolean;
+  spezialRegel: 'an' | 'eng' | 'aus';
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -132,9 +132,20 @@ export const schrittwahl: {
   // schrittFaktor-Fache der Schrittzeit ist (FMT_SCHRITT_FAKTOR). 1,5 seit 31.12.: WLO-Methode im Plan 8,7 → 11,1 %,
   // Prüffälle 7,5 → 10,7 %, gesichert; Pläne nicht länger, keine Methode unter ihrer Mindestdauer (schrittwahl/ERGEBNIS.md 1b).
   schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 1.5),
-  // Spezialisierte Methode ohne Anlass kommt in Arbeitsphasen nach hinten (FMT_SPEZIALREGEL=aus schaltet ab).
-  spezialRegel: !(typeof process !== 'undefined' && process.env?.FMT_SPEZIALREGEL === 'aus')
+  // Spezialisierte Methode ohne Anlass kommt in Arbeitsphasen nach hinten (Regel vom 11.12.). Seit 31.12. „eng“: nur noch für
+  // SPEZIAL_NUR_MIT_ANLASS (FMT_SPEZIALREGEL=an alle, =aus keine). Gemessen: ×1,5 mit Regel aus WLO-Methode im Plan 8,7 → 16,0 %,
+  // Prüffälle 7,5 → 14,6 %, gesichert; Gegenprobe (Sonnet, 257 Fälle): neu gewählte spezialisierte Methoden „passt gut“ 37,2 %
+  // gegen 27,4 % der übrigen ohne Urteil; „eng“ an den App-Eingängen 4,8 → 9,5 % (schrittwahl/ERGEBNIS.md).
+  spezialRegel: (((typeof process !== 'undefined' && process.env?.FMT_SPEZIALREGEL) || 'eng') as 'an' | 'eng' | 'aus')
 };
+
+/**
+ * Spezialisierte Methoden, die ohne Anlass nach hinten kommen, auch wenn die Spezialregel sonst nicht gilt: In der Gegenprobe
+ * (31.12.) lagen sie oft daneben (Ablaufkarten 22 von 29, Soll-Ist-Folgerung 26 von 67 „passt nicht“), Referenz-Selbstabgleich
+ * landete in kuratierten Szenarien im letzten Schritt. Die Großform „Kurzinput und Anwendung im Wechsel“ rückt sonst in den
+ * zweiten Schritt und wird schlecht gefüllt (Bewegungsdemonstration in Wirtschaft, Szenariotest Reihe 5).
+ */
+export const SPEZIAL_NUR_MIT_ANLASS: ReadonlySet<string> = new Set(['ablaufkarten', 'soll-ist-folgerung', 'referenz-selbstabgleich', 'input-anwendungs-wechsel']);
 
 /** Sozialformen, die ein Schritt im Baukasten frei bekommen kann (Werte der Nachbewertung je Phase, 2026-12-31). */
 export const SOZIALFORMEN_SCHRITT = ['einzeln', 'partner', 'gruppen-gleich', 'gruppen-arbeitsteilig', 'stationen', 'plenum'] as const;
@@ -3038,7 +3049,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
       // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
       const spezialOhneAnlass = (b: Baustein) =>
-        schrittwahl.spezialRegel &&
+        (schrittwahl.spezialRegel === 'an' || (schrittwahl.spezialRegel === 'eng' && SPEZIAL_NUR_MIT_ANLASS.has(b.kennung))) &&
         (step.rolle === 'haupt' || step.rolle === 'sicherung' || (step.rolle === 'rand' && idx > 0)) &&
         step.id !== checkStepId &&
         Boolean(b.spezialisiert) &&
