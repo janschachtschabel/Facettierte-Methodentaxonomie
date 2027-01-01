@@ -147,6 +147,27 @@ export function methodenwertGruende(
   return out.sort((a, c) => c.beitrag - a.beitrag).slice(0, n);
 }
 
+/** Gelernter Phasenteil mit der Stelle des Schritts (phasenteil.ts). */
+export interface PhaseFuerWert {
+  teil: Phasenteil;
+  stelle: string;
+  weitere?: readonly string[];
+}
+
+/** Wert einer Methode an einem Schritt: Stundenwert, `zusatz` (Merkmale der Elemente) und Phasenwert. */
+export function wertAmSchritt<T extends Baustein>(
+  t: Methodenwerte,
+  stunde: readonly StundenEintrag[],
+  funktionen: readonly string[],
+  b: T,
+  zusatz: (b: T) => number = () => 0,
+  phase?: PhaseFuerWert
+): number {
+  const stundenwert = methodenwert(t, stunde, b) + zusatz(b);
+  const pw = phasenwert(t, funktionen, b.kennung);
+  return phase ? wertMitPhase(phase.teil, stundenwert, pw, funktionen, phase.stelle, b, phase.weitere) : stundenwert + pw;
+}
+
 /**
  * Ordnet die Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert
  * (`art` „rangsumme“) oder nur nach diesem Wert, bei Gleichstand nach dem Ranking (`art` „wert“). Methoden in `fest`
@@ -162,13 +183,9 @@ export function nachMethodenwert<T extends Baustein>(
   zusatz: (b: T) => number = () => 0,
   art: 'rangsumme' | 'wert' = 'rangsumme',
   /** Gelernter Phasenteil mit der Stelle des Schritts (phasenteil.ts); ohne ihn Stundenwert + Phasenwert wie bisher. */
-  phase?: { teil: Phasenteil; stelle: string; weitere?: readonly string[] }
+  phase?: PhaseFuerWert
 ): T[] {
-  const wert = (b: T) => {
-    const stundenwert = methodenwert(t, stunde, b) + zusatz(b);
-    const pw = phasenwert(t, funktionen, b.kennung);
-    return phase ? wertMitPhase(phase.teil, stundenwert, pw, funktionen, phase.stelle, b, phase.weitere) : stundenwert + pw;
-  };
+  const wert = (b: T) => wertAmSchritt(t, stunde, funktionen, b, zusatz, phase);
   const frei = kandidaten.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: wert(b) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
   if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
