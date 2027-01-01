@@ -174,9 +174,11 @@ export const schrittwahl: {
   // gesichert schlechter (evaluation/methodenwahl/schrittwahl/gewichte/zurueck-hinten.json).
   zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an',
   // Methoden, deren Lernhandlung der Schritt nicht verlangt, werden wie die übrigen nach ihrem Wert geordnet, statt ihren Platz aus
-  // der Regelordnung zu behalten (FMT_HANDLUNG_FREI=an). In Schritten einer kooperativen Kette bleibt eine Methode ohne Partner- oder
-  // Gruppenform ausgenommen.
-  handlungFrei: typeof process !== 'undefined' && process.env?.FMT_HANDLUNG_FREI === 'an'
+  // der Regelordnung zu behalten (FMT_HANDLUNG_FREI=aus stellt das wieder her). In Schritten einer kooperativen Kette bleibt eine
+  // Methode ohne Partner- oder Gruppenform ausgenommen. An seit 2.1.2027: wie im Betrieb verwendete Methode +1,1 (0,3 bis 1,9),
+  // „passt gut“ +0,7 (0,2 bis 1,4), zurückgehaltene Abläufe Methode +0,2 (0,1 bis 0,3), nirgends gesichert schlechter
+  // (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
+  handlungFrei: !(typeof process !== 'undefined' && process.env?.FMT_HANDLUNG_FREI === 'aus')
 };
 
 /**
