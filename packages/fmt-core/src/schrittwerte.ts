@@ -4,7 +4,7 @@
  * Gewichte gelernt (scripts/methodenwahl/schrittwahl/lernen_lehrlisten.py). Zur Laufzeit rechnet nur diese Tabelle.
  *
  * Wert = β · Stundenwert + γ · Phasenwert + Grundgewicht der Methode + Σ Gewicht der Zeile × Wert der Zeile für die Methode.
- * Eine Zeile ist ein Merkmal des Schritts („rolle=haupt“) oder der Stunde („sozialform=partner“, „E:…“ für Elementangaben).
+ * Eine Zeile ist ein Merkmal des Schritts („rolle=haupt“) oder der Stunde („S:fach=…“, „E:…“ für Elementangaben).
  * Die Gewichte sind Merkmal × Merkmal der Methode gelernt und hier je Methode zusammengezählt
  * (scripts/methodenwahl/schrittwahl/schrittwerte_bauen.mts). Rechenweise: evaluation/methodenwahl/schrittwahl/lehrdaten/RECHENWEISE.md.
  */
@@ -34,7 +34,10 @@ const DAUERBAENDER = [5, 10, 20, 45];
 const dauerband = (min: number | undefined) =>
   min == null ? 'unbekannt' : (DAUERBAENDER.find((g) => min <= g) == null ? 'lang' : `bis${DAUERBAENDER.find((g) => min <= g)}`);
 
-/** Zeilen eines Schritts mit ihrem Gewicht; jeder Wert eines Feldes zählt ganz. */
+/**
+ * Zeilen eines Schritts mit ihrem Gewicht; jeder Wert eines Feldes zählt ganz. Stundenmerkmale tragen „S:“, Elementangaben „E:“:
+ * Kette, Rolle und Wissensart gibt es an Schritt und Stunde, und beide sind getrennt gelernt.
+ */
 export function schrittZeilen(
   step: { funktion: readonly string[]; ziel?: string; rolle?: string; aufgabentyp?: readonly string[]; wissensart?: readonly string[] },
   lage: { kette: string; index: number; anzahl: number; zeit?: number; stunde: readonly StundenEintrag[]; elemente: Stundenwerte }
@@ -45,7 +48,7 @@ export function schrittZeilen(
   out.push([`kette=${lage.kette}`, 1], [`stelle=${stelleImPlan(lage.index, lage.anzahl)}`, 1], [`dauer=${dauerband(lage.zeit)}`, 1]);
   for (const x of step.aufgabentyp ?? []) out.push([`aufgabentyp=${x}`, 1]);
   for (const x of step.wissensart ?? []) out.push([`wissensart=${x}`, 1]);
-  for (const x of lage.stunde) out.push(typeof x === 'string' ? [x, 1] : x);
+  for (const x of lage.stunde) out.push(typeof x === 'string' ? [`S:${x}`, 1] : [`S:${x[0]}`, x[1]]);
   for (const [feld, werte] of Object.entries(lage.elemente)) for (const [w, g] of Object.entries(werte)) out.push([`E:${feld}=${w}`, g]);
   return out;
 }
