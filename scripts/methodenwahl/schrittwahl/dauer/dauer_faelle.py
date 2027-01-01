@@ -13,7 +13,7 @@ import pyarrow.parquet as pq
 ordner, daten, aus_dauer, aus_zahl = sys.argv[1:5]
 LESER = {d['fall']: d['zeit'] for d in (json.loads(z) for z in open(sys.argv[5], encoding='utf8')) if d['zeit'] is not None} if len(sys.argv) > 5 else {}
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..')) + '/'
-HF = os.environ.get('FMT_HF_ANNOT', r'C:/Users/jan/staging/Windsurf/unterrichtsplanungen-generieren/auswertung/HF_Unterricht/repos/synthetic-german-lesson-plan-annotations/data/phasen/')
+HF = os.environ['FMT_HF_ANNOT']  # Ordner data/phasen/ der lokalen Annotationen
 zeilen = lambda p: [json.loads(z) for z in open(p, encoding='utf8') if z.strip()]
 
 wlo = [c for f in range(5) for c in zeilen(f'{ordner}/faelle-{f}.jsonl')]
