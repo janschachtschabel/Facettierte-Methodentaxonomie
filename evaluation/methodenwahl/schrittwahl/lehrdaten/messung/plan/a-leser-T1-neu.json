@@ -1,0 +1,36 @@
+{
+ "leser-T1-neu": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 9.96,
+   "mit": 8.5,
+   "gegen": [
+    -1.46,
+    -4.1,
+    0.54
+   ],
+   "faelle_geaendert": 24,
+   "passt_gut_gepaart": [
+    145,
+    42.0,
+    42.3
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 10.45,
+   "mit": 8.5,
+   "gegen": [
+    -1.95,
+    -4.43,
+    0.17
+   ],
+   "faelle_geaendert": 26,
+   "passt_gut_gepaart": [
+    149,
+    41.4,
+    44.9
+   ]
+  }
+ }
+}

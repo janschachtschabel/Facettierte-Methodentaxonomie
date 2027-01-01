@@ -1,0 +1,86 @@
+{
+ "zaehlung": {
+  "schritte": 13867,
+  "listenplaetze": 55628,
+  "listenplaetze_nicht_waehlbar": 771,
+  "ohne_ziel": 1,
+  "schritte_gelernt": 13866,
+  "faelle": 3000,
+  "schritte_wlo": 0,
+  "faelle_wlo": 0,
+  "schritte_mess": 0,
+  "faelle_mess": 0
+ },
+ "pruefung_t0": {},
+ "merkmale": {
+  "schritt": 78,
+  "stunde": 895,
+  "methode": 1404,
+  "methoden": 419
+ },
+ "varianten": {
+  "T2": {
+   "lambda": 0.01,
+   "kennzahlen": {
+    "frei": {
+     "schritte": 2763.6,
+     "treffer1": 79.2,
+     "treffer4": 91.15,
+     "anteil4": 50.86,
+     "ziel_erreichbar": 92.14,
+     "treffer1_falten": [
+      80.49,
+      79.51,
+      79.08,
+      78.02,
+      78.89
+     ]
+    },
+    "waehlbar": {
+     "schritte": 2773.2,
+     "treffer1": 85.37,
+     "treffer4": 98.67,
+     "anteil4": 62.47,
+     "ziel_erreichbar": 100.0,
+     "treffer1_falten": [
+      85.79,
+      85.23,
+      85.77,
+      84.73,
+      85.32
+     ]
+    }
+   },
+   "gitter": {
+    "0.001": 76.05,
+    "0.01": 79.2,
+    "0.1": 78.89
+   }
+  }
+ },
+ "lernkurve": {
+  "T2": {
+   "500": 72.96,
+   "1000": 75.3,
+   "2000": 78.06
+  }
+ },
+ "tabelle": {
+  "beste": "T2",
+  "T2": {
+   "zeilen": 973,
+   "gewichte": 1312267,
+   "iter": 300
+  }
+ },
+ "abgleich_erster_gleich": {
+  "T2": [
+   298,
+   299
+  ]
+ },
+ "abgleich_tabelle_modell_max": {
+  "T2": 0.0205
+ },
+ "sekunden": 8900
+}
