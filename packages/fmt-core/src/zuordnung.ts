@@ -170,6 +170,8 @@ export const schrittwahl: {
   phasenwertFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_PHASENWERT_FAKTOR) || 0.5),
   // Methoden, die eine Regel vom Ordnen nach Wert ausnimmt (fremde Handlung, Warnung, fehlender Raum oder Technik …), kommen hinter
   // die freien Kandidaten, statt ihren Platz aus der Regelordnung zu behalten (FMT_ZURUECK_HINTEN=an). Genannte Methoden bleiben vorn.
+  // Aus: an 325 Prüffällen „passt gut“ +0,7 bis +0,9 gesichert, an 6.863 zurückgehaltenen Abläufen aber −0,5 (−0,8 bis −0,3)
+  // gesichert schlechter (evaluation/methodenwahl/schrittwahl/gewichte/zurueck-hinten.json).
   zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an',
   // Ein Anlass (Situationssignal) gilt auch, wenn die Merkmale der Stunde ihn zeigen, nicht nur Wörter im Text
   // (FMT_ANLASS_MERKMALE=an). Aus bis zur Messung.
