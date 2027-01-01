@@ -443,3 +443,40 @@ Zahlen: `fehlersuche/alternativen.json`.
   | referenz-selbstabgleich | 9 | 24 | |
 
   „schreiben-mit-schreibrahmen“, Anlass der Regel am 11.12., war nur 1 von 7 Mal ein Fehlgriff.
+
+### 1c und „eng“: Phasenteil D unter gelockerten Regeln; Spezialregel nur für einzelne Methoden (1.1.2027)
+
+Zahlen: `fehlersuche/eng-und-d.json`. Der Bericht fürs Paper steht in `docs/qualitaet/2027-01-01-schrittwahl-messungen.md`, Abschnitte 2 und 6.
+
+**Stufen:**
+- **„eng“:** Schrittzeit × 1,5. `spezialOhneAnlass` gilt nur für ablaufkarten, soll-ist-folgerung und referenz-selbstabgleich (`FMT_MESS_SPEZIAL_BLEIBT`, Messpunkt in `messpunkte.patch`).
+- **„eng4“:** wie „eng“, dazu input-anwendungs-wechsel. Die Pläne sind in allen 8.538 Fällen und 303 App-Eingängen gleich „eng“.
+
+| „eng“ | gegen heute | gegen „× 1,5 und Spezialregel aus“ |
+|---|---|---|
+| WLO Maß 1 | 15,8 % (+7,1; 4,3 bis 11,7) | −0,3 (−1,6 bis 0,7) |
+| WLO Maß 2, je Fall | +5,9 (3,9 bis 7,6) | −4,5 (−9,3 bis −1,5) |
+| D2 Maß 1 | 15,0 % (+7,5; 4,4 bis 10,6) | +0,4 (−0,9 bis 1,6) |
+| D2 Maß 2, je Fall | +7,0 (1,5 bis 10,6) | −4,0 (−8,9 bis −0,6) |
+| zurück Maß 4 | 16,7 % (+4,6; 4,3 bis 4,9) | +0,5 (0,3 bis 0,6) |
+| zurück Maß 2, je Ablauf | +7,7 (7,0 bis 8,3) | +2,0 (1,7 bis 2,3) |
+| App-Eingänge D2 | 9,5 % (+4,7; 1,5 bis 8,7) | +0,7 (0,0 bis 1,8) |
+
+- Der Rückgang von Maß 2 an WLO und D2 gegen „Spezialregel aus“ ist vor allem eine Frage der Deckung:
+  - soll-ist-folgerung (240 Pläne an WLO) hat dort kein Urteil.
+  - An ihre Stelle treten versuchsplanung (227) und bedingung-veraendern (193). Beide sind meist beurteilt, versuchsplanung zu 64 % mit „passt nicht“.
+  - In der Gegenprobe ist soll-ist-folgerung an WLO zu 63 % „passt nicht“.
+
+**Phasenteil D obendrauf, gegen dieselbe Stufe ohne D:**
+
+| | × 1,5 | „eng“ (= „eng4“) |
+|---|---|---|
+| WLO Maß 1 | −0,2 (−0,8 bis 0,6) | −0,8 (−1,4 bis 0,0) |
+| WLO Maß 2, je Fall | +2,9 (1,3 bis 4,2) | +2,1 (0,7 bis 3,4) |
+| D2 Maß 2, je Fall | +3,9 (0,0 bis 6,7) | +4,1 (1,4 bis 6,7) |
+| zurück Maß 4 | +2,2 (2,0 bis 2,4) | +1,3 (1,1 bis 1,5) |
+| zurück Maß 2 | +1,4 (0,8 bis 1,9) | +0,8 (0,3 bis 1,2) |
+| App-Eingänge D2, gelesen an | −0,3 (−0,9 bis 0,9) | −0,3 (−1,6 bis 1,4) |
+| Stummer Impuls WLO | 15,2 → 7,2 % | 15,2 → 7,2 % |
+
+Bei „× 1,5 und Spezialregel aus“ bringt D: WLO Maß 1 −0,5 (−1,3 bis 0,4), Maß 2 +0,9 n.s., zurück +1,5 und +2,0, App-Eingänge +0,2.
