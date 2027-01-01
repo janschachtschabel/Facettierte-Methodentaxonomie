@@ -1,0 +1,554 @@
+{
+ "hinweis": "G1 bis G3 (gewichte/PLAN.md): konditionales Logit über die freien Kandidaten je Schritt, nur WLO-Training.",
+ "teile": [
+  "grund_mw",
+  "stunde_mw",
+  "elementteil",
+  "phasenwert",
+  "grund_sw",
+  "zeilen_sw",
+  "rest",
+  "hinweis"
+ ],
+ "ziehungen": 200,
+ "verwendet": {
+  "wahlmengen": 1492,
+  "anbieter": 132,
+  "kandidaten_mittel": 53.0,
+  "g1": {
+   "koeffizienten": {
+    "grund_mw": [
+     0.952,
+     0.83,
+     1.086
+    ],
+    "stunde_mw": [
+     0.997,
+     0.913,
+     1.076
+    ],
+    "elementteil": [
+     0.518,
+     0.343,
+     0.85
+    ],
+    "phasenwert": [
+     0.08,
+     -0.011,
+     0.183
+    ],
+    "grund_sw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zeilen_sw": [
+     -0.07,
+     -0.394,
+     0.204
+    ],
+    "rest": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hinweis": [
+     3.157,
+     2.041,
+     4.623
+    ]
+   },
+   "verhaeltnis_zum_stundenteil": {
+    "grund_mw": [
+     0.96,
+     0.87,
+     1.12
+    ],
+    "stunde_mw": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elementteil": [
+     0.52,
+     0.34,
+     0.89
+    ],
+    "phasenwert": [
+     0.08,
+     -0.01,
+     0.19
+    ],
+    "grund_sw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zeilen_sw": [
+     -0.07,
+     -0.4,
+     0.22
+    ],
+    "rest": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hinweis": [
+     3.17,
+     2.14,
+     4.83
+    ]
+   },
+   "loglik_je_menge": {
+    "heute": -2.0421,
+    "heute_skaliert": -2.0158,
+    "g1": -1.8963
+   },
+   "skala_heute": 0.843
+  },
+  "g2": {
+   "l2": 3,
+   "cv_loglik_je_menge": {
+    "1": -1.9554,
+    "3": -1.9463,
+    "10": -1.9506,
+    "30": -1.961,
+    "100": -1.974
+   },
+   "cv_ohne_delta": -2.0158,
+   "gesichert_bh5": {},
+   "lambda_alle": {
+    "abhaengigkeit": 0.234,
+    "aktivierung": 1.125,
+    "aktivitaet": 0.395,
+    "anforderungsbereich": 1.262,
+    "anlass": 0.908,
+    "anleitung": 1.009,
+    "ansatz": 0.577,
+    "anwendungsfeld": 1.563,
+    "arbeitsgegenstand": 0.892,
+    "arbeitsteilung": 1.249,
+    "aufhaenger": 0.979,
+    "ausdruck": 0.991,
+    "ausgangspunkt": 1.021,
+    "begleitziel": 1.464,
+    "beteiligung": 1.509,
+    "beurteilung": 1.29,
+    "bewegungsmuster": 1.339,
+    "bildungsstufe": 0.639,
+    "darstellungsform": 1.433,
+    "differenzierungsart": 0.681,
+    "diskurs": 1.542,
+    "entdeckbarkeit": 1.359,
+    "entscheidungsrecht": 1.019,
+    "erfahrungslernen": 1.107,
+    "ergebnistraeger": 1.349,
+    "erkenntnisweg": 1.152,
+    "facharbeitsweise": 1.587,
+    "fachbereich": 0.935,
+    "fehlvorstellungen": 1.016,
+    "granularitaet": 0.444,
+    "gruppenbildung": 1.025,
+    "gruppensituation": 1.106,
+    "hauptarbeitsform": 1.431,
+    "heterogenitaet": 0.98,
+    "informationsfluss": 1.229,
+    "informationsverteilung": 0.985,
+    "input": 0.851,
+    "kette": 1.045,
+    "kompetenzbereich": 0.487,
+    "komplexitaet": 0.277,
+    "konzentration": 0.945,
+    "kreativitaet": 1.222,
+    "lernendenrolle": 0.313,
+    "lernort": 1.013,
+    "lernprozess": 2.177,
+    "lernstandskenntnis": 0.998,
+    "lernwegorganisation": 0.813,
+    "lernzielniveau": 1.226,
+    "loesungsweg": 1.157,
+    "material": 1.238,
+    "nachbereitung": 1.188,
+    "oeffentlichkeit": 1.191,
+    "perspektiven": 0.643,
+    "phasenfolge": 1.032,
+    "planungsprofil": 0.824,
+    "praxis": 0.777,
+    "problemfunktion": 0.996,
+    "problemstruktur": 1.399,
+    "produktart": 1.507,
+    "reflexion": 1.675,
+    "regelung": 1.273,
+    "reihenfolge": 1.226,
+    "repraesentation": 1.664,
+    "rolle": 1.713,
+    "rueckmeldeform": 1.334,
+    "rueckmeldung": 1.421,
+    "selbststaendigkeit": 0.981,
+    "sicherheit": 1.021,
+    "sicherung": 1.073,
+    "sozialform": 1.074,
+    "sozialformwechsel": 1.39,
+    "spielform": 2.244,
+    "sprachanforderung": 0.761,
+    "stoffumfang": 0.869,
+    "strittigkeit": 0.892,
+    "stundenfunktion": 0.972,
+    "stundenprodukt": 0.877,
+    "transfer": 1.006,
+    "uebung": 1.377,
+    "unterschied": 0.978,
+    "unterstuetzung": 1.704,
+    "untersuchung": 1.819,
+    "verfahren": 0.689,
+    "vorlauf": 0.88,
+    "vorliebe": 0.696,
+    "vorwissen": 1.43,
+    "weltbezug": 1.436,
+    "wer-mit-wem": 1.093,
+    "wissensart": 1.196,
+    "wissensquelle": 1.248,
+    "zerlegbarkeit": 1.633,
+    "zielart": 0.898,
+    "zielstruktur": 0.966,
+    "zusammenarbeit": 1.39,
+    "zusammenfuehrung": 1.508,
+    "zuweisung": 0.898
+   }
+  },
+  "g3": {
+   "cv_loglik_je_menge": -1.9327,
+   "cv_g2": -1.9463,
+   "rollen_mengen": {
+    "einstieg": 436,
+    "haupt": 928,
+    "sicherung": 114,
+    "abschluss": 14
+   }
+  }
+ },
+ "passt_gut": {
+  "wahlmengen": 3812,
+  "anbieter": 158,
+  "kandidaten_mittel": 4.1,
+  "g1": {
+   "koeffizienten": {
+    "grund_mw": [
+     0.289,
+     0.186,
+     0.375
+    ],
+    "stunde_mw": [
+     0.503,
+     0.435,
+     0.567
+    ],
+    "elementteil": [
+     0.128,
+     -0.13,
+     0.385
+    ],
+    "phasenwert": [
+     -0.342,
+     -0.446,
+     -0.237
+    ],
+    "grund_sw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zeilen_sw": [
+     0.942,
+     0.746,
+     1.104
+    ],
+    "rest": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hinweis": [
+     4.564,
+     3.519,
+     17.504
+    ]
+   },
+   "verhaeltnis_zum_stundenteil": {
+    "grund_mw": [
+     0.57,
+     0.37,
+     0.77
+    ],
+    "stunde_mw": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elementteil": [
+     0.25,
+     -0.25,
+     0.84
+    ],
+    "phasenwert": [
+     -0.68,
+     -0.94,
+     -0.45
+    ],
+    "grund_sw": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "zeilen_sw": [
+     1.87,
+     1.44,
+     2.35
+    ],
+    "rest": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hinweis": [
+     9.08,
+     6.92,
+     35.44
+    ]
+   },
+   "loglik_je_menge": {
+    "heute": -1.3729,
+    "heute_skaliert": -1.1639,
+    "g1": -1.0994
+   },
+   "skala_heute": 0.385
+  },
+  "g2": {
+   "l2": 3,
+   "cv_loglik_je_menge": {
+    "1": -0.998,
+    "3": -0.9923,
+    "10": -0.9998,
+    "30": -1.0206,
+    "100": -1.0491
+   },
+   "cv_ohne_delta": -1.1639,
+   "gesichert_bh5": {
+    "aktivitaet": [
+     0.347,
+     -0.061,
+     0.794
+    ],
+    "aufhaenger": [
+     1.938,
+     1.543,
+     2.289
+    ],
+    "entdeckbarkeit": [
+     0.228,
+     -0.418,
+     0.766
+    ],
+    "erfahrungslernen": [
+     2.163,
+     1.554,
+     2.7
+    ],
+    "facharbeitsweise": [
+     1.58,
+     1.302,
+     1.832
+    ],
+    "gruppenbildung": [
+     2.687,
+     1.738,
+     3.424
+    ],
+    "hauptarbeitsform": [
+     1.587,
+     1.404,
+     1.85
+    ],
+    "kette": [
+     1.194,
+     1.066,
+     1.356
+    ],
+    "kompetenzbereich": [
+     -0.376,
+     -0.8,
+     -0.032
+    ],
+    "komplexitaet": [
+     0.365,
+     -0.102,
+     0.796
+    ],
+    "lernwegorganisation": [
+     2.022,
+     1.472,
+     2.393
+    ],
+    "material": [
+     1.733,
+     1.508,
+     2.078
+    ],
+    "phasenfolge": [
+     0.254,
+     -0.111,
+     0.48
+    ],
+    "produktart": [
+     2.209,
+     1.791,
+     2.781
+    ],
+    "sozialform": [
+     1.492,
+     1.261,
+     1.769
+    ],
+    "spielform": [
+     2.17,
+     1.663,
+     2.519
+    ],
+    "stoffumfang": [
+     0.353,
+     -0.057,
+     0.8
+    ],
+    "verfahren": [
+     1.585,
+     1.044,
+     2.02
+    ],
+    "vorlauf": [
+     1.589,
+     1.453,
+     1.789
+    ],
+    "weltbezug": [
+     0.304,
+     -0.146,
+     0.68
+    ],
+    "zusammenfuehrung": [
+     1.882,
+     1.479,
+     2.315
+    ]
+   },
+   "lambda_alle": {
+    "abhaengigkeit": 0.848,
+    "aktivierung": 1.648,
+    "aktivitaet": 0.347,
+    "anforderungsbereich": 1.224,
+    "anlass": 0.733,
+    "anleitung": 0.952,
+    "ansatz": 0.242,
+    "anwendungsfeld": 0.902,
+    "arbeitsgegenstand": 0.855,
+    "arbeitsteilung": 0.844,
+    "aufhaenger": 1.938,
+    "ausdruck": 0.463,
+    "ausgangspunkt": 0.712,
+    "begleitziel": 0.985,
+    "beteiligung": 1.449,
+    "beurteilung": 1.263,
+    "bewegungsmuster": 1.435,
+    "bildungsstufe": 1.035,
+    "darstellungsform": 1.332,
+    "differenzierungsart": 0.963,
+    "diskurs": 1.221,
+    "entdeckbarkeit": 0.228,
+    "entscheidungsrecht": 1.095,
+    "erfahrungslernen": 2.163,
+    "ergebnistraeger": 1.117,
+    "erkenntnisweg": 1.166,
+    "facharbeitsweise": 1.58,
+    "fachbereich": 0.908,
+    "fehlvorstellungen": 1.154,
+    "granularitaet": 0.701,
+    "gruppenbildung": 2.687,
+    "gruppensituation": 1.01,
+    "hauptarbeitsform": 1.587,
+    "heterogenitaet": 0.931,
+    "informationsfluss": 0.629,
+    "informationsverteilung": 0.929,
+    "input": 0.349,
+    "kette": 1.194,
+    "kompetenzbereich": -0.376,
+    "komplexitaet": 0.365,
+    "konzentration": 1.464,
+    "kreativitaet": 1.496,
+    "lernendenrolle": 0.367,
+    "lernort": 1.451,
+    "lernprozess": 0.689,
+    "lernstandskenntnis": 1.024,
+    "lernwegorganisation": 2.022,
+    "lernzielniveau": 1.248,
+    "loesungsweg": 1.273,
+    "material": 1.733,
+    "nachbereitung": 1.261,
+    "oeffentlichkeit": 1.625,
+    "perspektiven": 1.765,
+    "phasenfolge": 0.254,
+    "planungsprofil": 1.043,
+    "praxis": 1.411,
+    "problemfunktion": 1.211,
+    "problemstruktur": 1.336,
+    "produktart": 2.209,
+    "reflexion": 1.005,
+    "regelung": 1.376,
+    "reihenfolge": 1.656,
+    "repraesentation": 1.146,
+    "rolle": 1.515,
+    "rueckmeldeform": 1.538,
+    "rueckmeldung": 1.089,
+    "selbststaendigkeit": 0.847,
+    "sicherheit": 0.695,
+    "sicherung": 0.935,
+    "sozialform": 1.492,
+    "sozialformwechsel": 1.004,
+    "spielform": 2.17,
+    "sprachanforderung": 1.316,
+    "stoffumfang": 0.353,
+    "strittigkeit": 1.25,
+    "stundenfunktion": 0.878,
+    "stundenprodukt": 1.144,
+    "transfer": 1.393,
+    "uebung": 1.07,
+    "unterschied": 1.007,
+    "unterstuetzung": 1.303,
+    "untersuchung": 1.778,
+    "verfahren": 1.585,
+    "vorlauf": 1.589,
+    "vorliebe": 0.498,
+    "vorwissen": 1.224,
+    "weltbezug": 0.304,
+    "wer-mit-wem": 1.194,
+    "wissensart": 0.145,
+    "wissensquelle": 0.867,
+    "zerlegbarkeit": 0.38,
+    "zielart": 0.951,
+    "zielstruktur": 1.07,
+    "zusammenarbeit": 1.086,
+    "zusammenfuehrung": 1.882,
+    "zuweisung": 1.019
+   }
+  },
+  "g3": {
+   "cv_loglik_je_menge": -0.9888,
+   "cv_g2": -0.9923,
+   "rollen_mengen": {
+    "einstieg": 1151,
+    "haupt": 2190,
+    "sicherung": 353,
+    "abschluss": 118
+   }
+  }
+ }
+}

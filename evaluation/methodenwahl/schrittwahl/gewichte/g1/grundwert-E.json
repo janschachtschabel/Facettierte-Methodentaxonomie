@@ -1,0 +1,11 @@
+{
+ "hinweis": "Gewicht des Grundwerts der Methodenwerte (lokaler Messpatch FMT_GRUND_FAKTOR in methodenwert) auf E (9c08b725), nur WLO-Training 1.113, alle geänderten Paare blind von Sonnet 5.5 beurteilt (683 neu). Bereiche: 2.000 Ziehungen über Anbieter, gepaart, Seed 42. Keine Stufe gewählt, daher keine Kontrolle.",
+ "anstoss": "G1 auf E: bei passt gut hat der Grundwert 0,57 (0,37; 0,77) des Gewichts des Stundenteils",
+ "stufen": {
+  "0.25": {"geaendert": 660, "mass1": [-1.8, -2.6, -0.7], "passt_gut": [-0.7, -1.8, 0.4], "stummer_impuls": [-9.9, -13.7, -5.9], "kreuzweise_mass1": [[-1.2, -1.8, 0.0], [-2.3, -4.2, -0.4]]},
+  "0.5": {"geaendert": 510, "mass1": [-0.2, -1.0, 0.5], "passt_gut": [-0.4, -1.4, 0.8], "stummer_impuls": [-7.8, -10.5, -4.9], "kreuzweise_passt_gut": [[-0.4, -1.9, 1.4], [-0.3, -1.6, 1.7]]},
+  "0.75": {"geaendert": 274, "mass1": [0.0, -0.4, 0.7], "passt_gut": [-0.1, -0.8, 0.9], "stummer_impuls": [-4.0, -5.9, -2.3]}
+ },
+ "gewaehlt": null,
+ "begruendung": "keine Stufe irgendwo gesichert besser bei Maß 1 oder passt gut; 0,25 bei Maß 1 gesichert schlechter. Nur der stumme Impuls geht zurück."
+}
