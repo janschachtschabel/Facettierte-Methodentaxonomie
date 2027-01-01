@@ -1,0 +1,1526 @@
+{
+ "hinweis": "H2: Einordnung der Ausschlussgründe an selbst gelesenen Fällen (ab 10 Fällen Stichprobe 15, Seed 42; 3 bis 9 alle). A Katalogwert zu eng/falsch, B Merkmal der Anfrage falsch gelesen, C Regel zu streng, D berechtigt. Rechnung scripts/methodenwahl/schrittwahl/gewichte/h2_einordnung.py.",
+ "gelesen": 409,
+ "klassen": {
+  "D": 80,
+  "A": 146,
+  "B": 107,
+  "C": 76
+ },
+ "regeln": {
+  "kf:zeit": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "B": 1,
+    "C": 2,
+    "D": 3
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "messreihe-auswertung": 4,
+     "experiment": 3,
+     "gestaltungsaufgabe-gruppen": 2
+    },
+    "B": {
+     "schnitzeljagd": 1
+    },
+    "C": {
+     "messreihe-auswertung": 1,
+     "positionslinie": 1
+    },
+    "D": {
+     "sokratisches-gespraech": 1,
+     "godly-play": 1,
+     "lernplakat": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 317,
+    "faelle": 277
+   }
+  },
+  "uv:erreicht hier das Ziel des Schritts nicht": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 6,
+    "C": 6,
+    "D": 3
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "bild-leitfrage": 1,
+     "gespraechskreis": 1,
+     "vermutungen-sammeln": 1,
+     "klassendiskussion": 1,
+     "karikatur-bildanalyse": 1,
+     "rollenspiel": 1
+    },
+    "C": {
+     "erklaervideo": 2,
+     "brainstorming": 1,
+     "klassendiskussion": 1,
+     "sinneserkundung": 1,
+     "hoeren-hoerauftraege": 1
+    },
+    "D": {
+     "lehrfilm-rezeption": 1,
+     "demonstrationsexperiment": 1,
+     "gedankenexperiment": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 160,
+    "faelle": 152
+   }
+  },
+  "zr:monolith": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "B": 1,
+    "C": 4,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "messreihe-auswertung": 4,
+     "gestaltungsaufgabe-gruppen": 2,
+     "lernplakat": 2,
+     "gruppenpuzzle": 1
+    },
+    "B": {
+     "podiumsdiskussion": 1
+    },
+    "C": {
+     "lernplakat": 1,
+     "messreihe-auswertung": 1,
+     "mystery-methode": 1,
+     "gestaltungsaufgabe-gruppen": 1
+    },
+    "D": {
+     "sokratisches-gespraech": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 88,
+    "faelle": 88
+   }
+  },
+  "kf:schrittzeit": {
+   "gelesen": 15,
+   "klassen": {
+    "D": 15
+   },
+   "methoden_je_klasse": {
+    "D": {
+     "kreatives-schreiben": 5,
+     "karikatur-bildanalyse": 3,
+     "serious-game": 2,
+     "verschachteltes-ueben": 1,
+     "dilemmadiskussion": 1,
+     "lehrfilm-rezeption": 1,
+     "vbe": 1,
+     "planspiel-simulation-computer": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 70,
+    "faelle": 69
+   }
+  },
+  "kf:fremd_fach": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 15
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "kreatives-schreiben": 7,
+     "gestaltungsaufgabe-gruppen": 3,
+     "darstellungswechsel": 1,
+     "modellbildung": 1,
+     "messreihe-auswertung": 1,
+     "live-coding-uebung": 1,
+     "aufwaermen": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 60,
+    "faelle": 60
+   }
+  },
+  "kf:raum": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 8,
+    "B": 2,
+    "C": 5
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "schnitzeljagd": 4,
+     "messreihe-auswertung": 2,
+     "klassenspaziergang": 2
+    },
+    "B": {
+     "bestimmungsuebung": 1,
+     "schnitzeljagd": 1
+    },
+    "C": {
+     "experiment": 5
+    }
+   },
+   "gesamt": {
+    "methoden": 58,
+    "faelle": 55
+   }
+  },
+  "kk:rahmen:nicht vorgesehen für: Distanz": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 2,
+    "B": 13
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "lueckentext": 1,
+     "world-cafe": 1
+    },
+    "B": {
+     "position-vorher-nachher": 2,
+     "lernspiel": 2,
+     "live-abstimmung": 1,
+     "gruppenarbeit-klassisch": 1,
+     "einzelarbeit-uebung": 1,
+     "vermutungen-sammeln": 1,
+     "vorhersage-aufgabe": 1,
+     "experiment": 1,
+     "lueckentext": 1,
+     "ergebnissicherung-plenum": 1,
+     "quelleninterpretation": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 54,
+    "faelle": 48
+   }
+  },
+  "uv:verletzt an dieser Stelle eine Regel des Ablaufs": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "C": 3,
+    "D": 3
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "lernspiel": 6,
+     "tafelbild-entwicklung": 3
+    },
+    "C": {
+     "lernspiel": 1,
+     "abrufquiz": 1,
+     "lueckentext": 1
+    },
+    "D": {
+     "debriefing-deroling": 1,
+     "vorfuehrung-rueckmeldung": 1,
+     "standbild": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 51,
+    "faelle": 50
+   }
+  },
+  "kk:ziel_des_schritts": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 5,
+    "C": 3,
+    "D": 7
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "position-vorher-nachher": 2,
+     "pantomime-ratespiel": 1,
+     "kriterienurteil": 1,
+     "bewegungsspiel-signal": 1
+    },
+    "C": {
+     "messreihe-auswertung": 1,
+     "erklaervideo": 1,
+     "quelleninterpretation": 1
+    },
+    "D": {
+     "gedankenexperiment": 3,
+     "scaffolding-hilfen": 2,
+     "satzmuster-redemittel": 1,
+     "live-abstimmung": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 47,
+    "faelle": 44
+   }
+  },
+  "kf:warnt": {
+   "gelesen": 15,
+   "klassen": {
+    "C": 14,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "C": {
+     "lueckentext": 3,
+     "museumsgang": 3,
+     "anfangs-abschlussritual": 2,
+     "brainstorming": 2,
+     "experiment": 1,
+     "karikatur-bildanalyse": 1,
+     "tps": 1,
+     "erklaervideo": 1
+    },
+    "D": {
+     "lernspiel": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 42,
+    "faelle": 42
+   }
+  },
+  "zr:anlass-fehlt-kreativ": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 7,
+    "B": 6,
+    "C": 1,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "brainstorming": 7
+    },
+    "B": {
+     "kreatives-schreiben": 4,
+     "brainstorming": 1,
+     "reverse-brainstorming": 1
+    },
+    "C": {
+     "kreatives-schreiben": 1
+    },
+    "D": {
+     "brainstorming": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 34,
+    "faelle": 34
+   }
+  },
+  "kf:handlung": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 6,
+    "C": 3,
+    "D": 6
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "museumsgang": 2,
+     "pinnwandmoderation": 1,
+     "world-cafe": 1,
+     "lern-bingo": 1,
+     "schneeball-verfahren": 1
+    },
+    "C": {
+     "mind-mapping": 1,
+     "quelleninterpretation": 1,
+     "computerunterstuetztes-lernen": 1
+    },
+    "D": {
+     "klassendiskussion": 2,
+     "aussagen-pruefen": 1,
+     "transferaufgabe": 1,
+     "peer-tutoring": 1,
+     "lehrgespraech": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 31,
+    "faelle": 30
+   }
+  },
+  "kk:wissensart": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "C": 6
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "lernspiel": 3,
+     "referenz-selbstabgleich": 2,
+     "pantomime-ratespiel": 1,
+     "reflexionsprompt": 1,
+     "schnitzeljagd": 1,
+     "bewegungsspiel-signal": 1
+    },
+    "C": {
+     "quellenkritik-faktencheck": 4,
+     "zielsetzung-planungsbogen": 1,
+     "fuenf-finger-feedback": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 30,
+    "faelle": 30
+   }
+  },
+  "zr:anlass-fehlt-karikatur": {
+   "gelesen": 15,
+   "klassen": {
+    "B": 14,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "karikatur-bildanalyse": 14
+    },
+    "D": {
+     "karikatur-bildanalyse": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 27,
+    "faelle": 27
+   }
+  },
+  "zr:anlass-fehlt-rechnerraum": {
+   "gelesen": 15,
+   "klassen": {
+    "B": 15
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "planspiel-simulation-computer": 15
+    }
+   },
+   "gesamt": {
+    "methoden": 27,
+    "faelle": 27
+   }
+  },
+  "kk:stufe": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 11,
+    "B": 1,
+    "D": 3
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "lernspiel": 4,
+     "gedankenexperiment": 4,
+     "live-coding-uebung": 1,
+     "peer-feedback-rubric": 1,
+     "bildkarten-zuordnung": 1
+    },
+    "B": {
+     "pair-programming": 1
+    },
+    "D": {
+     "elevator-pitch": 1,
+     "netzplantechnik-projekt": 1,
+     "referat": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 23,
+    "faelle": 23
+   }
+  },
+  "zr:ohne_regel": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 14,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "kreatives-schreiben": 4,
+     "darstellungswechsel": 2,
+     "vorhersage-aufgabe": 2,
+     "gestaltungsaufgabe-gruppen": 1,
+     "aufwaermen": 1,
+     "live-coding-uebung": 1,
+     "hoeren-hoerauftraege": 1,
+     "rollenspiel": 1,
+     "materialarbeit-enaktiv": 1
+    },
+    "D": {
+     "modellexperiment": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 22,
+    "faelle": 22
+   }
+  },
+  "kf:technik": {
+   "gelesen": 15,
+   "klassen": {
+    "B": 13,
+    "D": 2
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "erklaervideo": 7,
+     "digitale-messwerterfassung": 3,
+     "freie-internetrecherche": 1,
+     "planspiel-simulation-computer": 1,
+     "live-coding-uebung": 1
+    },
+    "D": {
+     "planspiel-simulation-computer": 1,
+     "live-abstimmung": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 21,
+    "faelle": 21
+   }
+  },
+  "kf:stark": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 3,
+    "C": 12
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "schreibgespraech": 3
+    },
+    "C": {
+     "museumsgang": 8,
+     "peer-feedback-rubric": 3,
+     "textlupe": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 20,
+    "faelle": 20
+   }
+  },
+  "kf:genannt": {
+   "gelesen": 15,
+   "klassen": {
+    "C": 15
+   },
+   "methoden_je_klasse": {
+    "C": {
+     "experiment": 6,
+     "schnitzeljagd": 5,
+     "digitale-messwerterfassung": 2,
+     "punktabfrage": 1,
+     "gespraechskreis": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 17,
+    "faelle": 17
+   }
+  },
+  "zr:digitalOhneTechnik": {
+   "gelesen": 15,
+   "klassen": {
+    "B": 12,
+    "D": 3
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "erklaervideo": 5,
+     "digitale-messwerterfassung": 2,
+     "planspiel-simulation-computer": 2,
+     "multiple-choice-test": 1,
+     "freie-internetrecherche": 1,
+     "lernpodcast-hoeren": 1
+    },
+    "D": {
+     "live-abstimmung": 1,
+     "planspiel-simulation-computer": 1,
+     "wortwolke": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 18,
+    "faelle": 18
+   }
+  },
+  "kk:keine_lernfunktion": {
+   "gelesen": 15,
+   "klassen": {
+    "A": 2,
+    "D": 13
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "kontrastvergleich": 1,
+     "zielsetzung-planungsbogen": 1
+    },
+    "D": {
+     "gestaltungsaufgabe-gruppen": 3,
+     "museumsgang": 1,
+     "tafelabschrift-abschreiben": 1,
+     "vorlesung-klassisch": 1,
+     "lehrfilm-rezeption": 1,
+     "diagramm-auswerten": 1,
+     "lueckentext": 1,
+     "schnitzeljagd": 1,
+     "satzmuster-redemittel": 1,
+     "schreiben-mit-schreibrahmen": 1,
+     "peer-assessment": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 15,
+    "faelle": 15
+   }
+  },
+  "zr:mehrtaegigImKurzbudget": {
+   "gelesen": 13,
+   "klassen": {
+    "A": 6,
+    "B": 7
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "lernpodcast-hoeren": 5,
+     "freie-internetrecherche": 1
+    },
+    "B": {
+     "heimexperiment": 7
+    }
+   },
+   "gesamt": {
+    "methoden": 13,
+    "faelle": 13
+   }
+  },
+  "kk:ziel_nicht_erreicht": {
+   "gelesen": 11,
+   "klassen": {
+    "A": 1,
+    "D": 10
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "zielsetzung-planungsbogen": 1
+    },
+    "D": {
+     "gestaltungsaufgabe-gruppen": 3,
+     "museumsgang": 1,
+     "tafelabschrift-abschreiben": 1,
+     "schreiben-mit-schreibrahmen": 1,
+     "lehrfilm-rezeption": 1,
+     "satzmuster-redemittel": 1,
+     "peer-assessment": 1,
+     "vorlesung-klassisch": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 11,
+    "faelle": 11
+   }
+  },
+  "kf:taxonomie": {
+   "gelesen": 8,
+   "klassen": {
+    "A": 1,
+    "B": 7
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "lautleseverfahren": 1
+    },
+    "B": {
+     "heimexperiment": 7
+    }
+   },
+   "gesamt": {
+    "methoden": 8,
+    "faelle": 8
+   }
+  },
+  "zr:fachfremdOhneAnker": {
+   "gelesen": 7,
+   "klassen": {
+    "A": 7
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "gestaltungsaufgabe-gruppen": 4,
+     "messreihe-auswertung": 1,
+     "kriteriengeleitete-beobachtung": 1,
+     "klanggeschichte": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 7,
+    "faelle": 7
+   }
+  },
+  "zr:anlass-fehlt-kontroverse": {
+   "gelesen": 6,
+   "klassen": {
+    "B": 3,
+    "D": 3
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "positionslinie": 2,
+     "vier-ecken-methode": 1
+    },
+    "D": {
+     "positionslinie": 2,
+     "vier-ecken-methode": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 6,
+    "faelle": 6
+   }
+  },
+  "zr:anlass-fehlt-medienproduktion": {
+   "gelesen": 6,
+   "klassen": {
+    "A": 5,
+    "B": 1
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "erklaervideo": 5
+    },
+    "B": {
+     "podcast-produktion": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 6,
+    "faelle": 6
+   }
+  },
+  "kf:spezial": {
+   "gelesen": 6,
+   "klassen": {
+    "B": 4,
+    "D": 2
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "ablaufkarten": 4
+    },
+    "D": {
+     "ablaufkarten": 2
+    }
+   },
+   "gesamt": {
+    "methoden": 6,
+    "faelle": 6
+   }
+  },
+  "kk:rahmen:braucht: Ort außerhalb des Gebäudes": {
+   "gelesen": 5,
+   "klassen": {
+    "A": 5
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "schnitzeljagd": 5
+    }
+   },
+   "gesamt": {
+    "methoden": 5,
+    "faelle": 5
+   }
+  },
+  "zr:diskursInDerPraxis": {
+   "gelesen": 4,
+   "klassen": {
+    "B": 4
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "bild-leitfrage": 2,
+     "lehrgespraech": 1,
+     "position-vorher-nachher": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 5,
+    "faelle": 4
+   }
+  },
+  "kk:rahmen:braucht mindestens N min": {
+   "gelesen": 4,
+   "klassen": {
+    "A": 1,
+    "B": 1,
+    "C": 2
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "messreihe-auswertung": 1
+    },
+    "B": {
+     "stop-motion-erklaerfilm": 1
+    },
+    "C": {
+     "stop-motion-erklaerfilm": 2
+    }
+   },
+   "gesamt": {
+    "methoden": 4,
+    "faelle": 4
+   }
+  },
+  "kk:rahmen:braucht: Gerät je Person": {
+   "gelesen": 3,
+   "klassen": {
+    "A": 2,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "erklaervideo": 2
+    },
+    "D": {
+     "live-abstimmung": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 3,
+    "faelle": 3
+   }
+  },
+  "zr:stufeHoch": {
+   "gelesen": 3,
+   "klassen": {
+    "A": 3
+   },
+   "methoden_je_klasse": {
+    "A": {
+     "gespraechskreis": 2,
+     "klassenspaziergang": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 3,
+    "faelle": 3
+   }
+  },
+  "zr:anlass-fehlt-theater": {
+   "gelesen": 3,
+   "klassen": {
+    "B": 2,
+    "D": 1
+   },
+   "methoden_je_klasse": {
+    "B": {
+     "standbild": 2
+    },
+    "D": {
+     "standbild": 1
+    }
+   },
+   "gesamt": {
+    "methoden": 3,
+    "faelle": 3
+   }
+  }
+ },
+ "katalog": [
+  {
+   "methode": "kreatives-schreiben",
+   "feld": "fachbereich",
+   "heute": "sprachen",
+   "vorschlag": "uebergreifend",
+   "faelle": 11,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "feld": "fachbereich",
+   "heute": "aesthetik",
+   "vorschlag": "uebergreifend",
+   "faelle": 8,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:fachfremdOhneAnker",
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "brainstorming",
+   "feld": "anlass",
+   "heute": "kreativ",
+   "vorschlag": "(leer)",
+   "faelle": 7,
+   "regeln": [
+    "zr:anlass-fehlt-kreativ"
+   ]
+  },
+  {
+   "methode": "schnitzeljagd",
+   "feld": "raumbedarf",
+   "heute": "aussenort",
+   "vorschlag": "(leer)",
+   "faelle": 6,
+   "regeln": [
+    "kf:raum",
+    "kk:rahmen:braucht: Ort außerhalb des Gebäudes"
+   ]
+  },
+  {
+   "methode": "lernspiel",
+   "feld": "vorbedingung",
+   "heute": "erstwissen-ungesichert",
+   "vorschlag": "(leer) oder vorwissen-aktiviert",
+   "faelle": 6,
+   "regeln": [
+    "uv:verletzt an dieser Stelle eine Regel des Ablaufs"
+   ]
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "dauerMin",
+   "heute": "45",
+   "vorschlag": "25",
+   "faelle": 5,
+   "regeln": [
+    "kk:rahmen:braucht mindestens N min",
+    "zr:monolith"
+   ]
+  },
+  {
+   "methode": "lernpodcast-hoeren",
+   "feld": "raumzeit",
+   "heute": "distanz, praesenz, asynchron",
+   "vorschlag": "+synchron",
+   "faelle": 5,
+   "regeln": [
+    "zr:mehrtaegigImKurzbudget"
+   ]
+  },
+  {
+   "methode": "erklaervideo",
+   "feld": "anlass",
+   "heute": "medienproduktion",
+   "vorschlag": "(leer)",
+   "faelle": 5,
+   "regeln": [
+    "zr:anlass-fehlt-medienproduktion"
+   ]
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "dauerMin",
+   "heute": 45,
+   "vorschlag": 25,
+   "faelle": 4,
+   "regeln": [
+    "kf:zeit"
+   ]
+  },
+  {
+   "methode": "lernspiel",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "sek2, hochschule, erwachsenenbildung",
+   "vorschlag": "(leer) oder hochschule",
+   "faelle": 4,
+   "regeln": [
+    "kk:stufe"
+   ]
+  },
+  {
+   "methode": "gedankenexperiment",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "primar",
+   "vorschlag": "(leer)",
+   "faelle": 4,
+   "regeln": [
+    "kk:stufe"
+   ]
+  },
+  {
+   "methode": "experiment",
+   "feld": "dauerMin",
+   "heute": 30,
+   "vorschlag": 20,
+   "faelle": 3,
+   "regeln": [
+    "kf:zeit"
+   ]
+  },
+  {
+   "methode": "darstellungswechsel",
+   "feld": "fachbereich",
+   "heute": "mathe-informatik, nawi-technik",
+   "vorschlag": "+gesellschaft",
+   "faelle": 3,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "schnitzeljagd",
+   "feld": "raumbedarf",
+   "heute": "aussenort",
+   "vorschlag": "(leer) oder bewegungsflaeche",
+   "faelle": 3,
+   "regeln": [
+    "kf:raum",
+    "kk:rahmen:braucht: Ort außerhalb des Gebäudes"
+   ]
+  },
+  {
+   "methode": "tafelbild-entwicklung",
+   "feld": "lernfunktion",
+   "heute": "erwerb, konsolidierung",
+   "vorschlag": "+verstehen",
+   "faelle": 3,
+   "regeln": [
+    "uv:verletzt an dieser Stelle eine Regel des Ablaufs"
+   ]
+  },
+  {
+   "methode": "lernspiel",
+   "feld": "aufgabe",
+   "heute": "fakten, prozeduren, afb1, wohlstrukturiert",
+   "vorschlag": "+konzepte",
+   "faelle": 3,
+   "regeln": [
+    "kk:wissensart"
+   ]
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "feld": "dauerMin",
+   "heute": 45,
+   "vorschlag": 20,
+   "faelle": 2,
+   "regeln": [
+    "kf:zeit"
+   ]
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "feld": "dauerMin",
+   "heute": "45",
+   "vorschlag": "20",
+   "faelle": 2,
+   "regeln": [
+    "zr:monolith"
+   ]
+  },
+  {
+   "methode": "lernplakat",
+   "feld": "dauerMin",
+   "heute": "35",
+   "vorschlag": "25",
+   "faelle": 2,
+   "regeln": [
+    "zr:monolith"
+   ]
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "fachbereich",
+   "heute": "nawi-technik",
+   "vorschlag": "+mathe-informatik",
+   "faelle": 2,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:fachfremdOhneAnker"
+   ]
+  },
+  {
+   "methode": "live-coding-uebung",
+   "feld": "fachbereich",
+   "heute": "mathe-informatik",
+   "vorschlag": "+beruf-praxis",
+   "faelle": 2,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "aufwaermen",
+   "feld": "fachbereich",
+   "heute": "sport",
+   "vorschlag": "+aesthetik",
+   "faelle": 2,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "raumbedarf",
+   "heute": "fachausstattung, schreibplatz",
+   "vorschlag": "schreibplatz",
+   "faelle": 2,
+   "regeln": [
+    "kf:raum"
+   ]
+  },
+  {
+   "methode": "klassenspaziergang",
+   "feld": "raumbedarf",
+   "heute": "stellflaeche, bewegungsflaeche",
+   "vorschlag": "stellflaeche",
+   "faelle": 2,
+   "regeln": [
+    "kf:raum"
+   ]
+  },
+  {
+   "methode": "position-vorher-nachher",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "lernen-reflektiert, vorwissen-aktiviert",
+   "faelle": 2,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ]
+  },
+  {
+   "methode": "museumsgang",
+   "feld": "handlungNeben",
+   "heute": "ask, monitor_adjust, observe, present",
+   "vorschlag": "+act.explain, +act.describe",
+   "faelle": 2,
+   "regeln": [
+    "kf:handlung"
+   ]
+  },
+  {
+   "methode": "referenz-selbstabgleich",
+   "feld": "aufgabe",
+   "heute": "wohlstrukturiert, abstrakt, afb2, prozeduren",
+   "vorschlag": "+konzepte",
+   "faelle": 2,
+   "regeln": [
+    "kk:wissensart"
+   ]
+  },
+  {
+   "methode": "vorhersage-aufgabe",
+   "feld": "fachbereich",
+   "heute": "nawi-technik, mathe-informatik",
+   "vorschlag": "uebergreifend",
+   "faelle": 2,
+   "regeln": [
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "schreibgespraech",
+   "feld": "durchfuehrung",
+   "heute": "Plakate mit Leitfragen …",
+   "vorschlag": "wie oben",
+   "faelle": 2,
+   "regeln": [
+    "kf:stark"
+   ]
+  },
+  {
+   "methode": "erklaervideo",
+   "feld": "technik",
+   "heute": "t-einzeln",
+   "vorschlag": "t-lehrkraft",
+   "faelle": 2,
+   "regeln": [
+    "kk:rahmen:braucht: Gerät je Person"
+   ]
+  },
+  {
+   "methode": "gespraechskreis",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "hochschule",
+   "vorschlag": "(leer)",
+   "faelle": 2,
+   "regeln": [
+    "zr:stufeHoch"
+   ]
+  },
+  {
+   "methode": "bild-leitfrage",
+   "feld": "nachbedingung",
+   "heute": "vorwissen-aktiviert",
+   "vorschlag": "+problem-erschlossen",
+   "faelle": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ]
+  },
+  {
+   "methode": "gespraechskreis",
+   "feld": "nachbedingung",
+   "heute": "lernen-reflektiert",
+   "vorschlag": "+vorwissen-aktiviert",
+   "faelle": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ]
+  },
+  {
+   "methode": "vermutungen-sammeln",
+   "feld": "nachbedingung",
+   "heute": "vorwissen-aktiviert",
+   "vorschlag": "+fehlvorstellungen-sichtbar",
+   "faelle": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ]
+  },
+  {
+   "methode": "klassendiskussion",
+   "feld": "nachbedingung",
+   "heute": "problem-erschlossen",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ]
+  },
+  {
+   "methode": "karikatur-bildanalyse",
+   "feld": "nachbedingung",
+   "heute": "problem-erschlossen, transfer-gezeigt",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ]
+  },
+  {
+   "methode": "rollenspiel",
+   "feld": "nachbedingung",
+   "heute": "transfer-gezeigt, lernen-reflektiert",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ]
+  },
+  {
+   "methode": "gruppenpuzzle",
+   "feld": "dauerMin",
+   "heute": "45",
+   "vorschlag": "35",
+   "faelle": 1,
+   "regeln": [
+    "zr:monolith"
+   ]
+  },
+  {
+   "methode": "modellbildung",
+   "feld": "fachbereich",
+   "heute": "nawi-technik",
+   "vorschlag": "+gesellschaft",
+   "faelle": 1,
+   "regeln": [
+    "kf:fremd_fach"
+   ]
+  },
+  {
+   "methode": "lueckentext",
+   "feld": "raumzeit",
+   "heute": "praesenz, synchron",
+   "vorschlag": "+distanz, asynchron",
+   "faelle": 1,
+   "regeln": [
+    "kk:rahmen:nicht vorgesehen für: Distanz"
+   ]
+  },
+  {
+   "methode": "world-cafe",
+   "feld": "raumzeit",
+   "heute": "praesenz, synchron",
+   "vorschlag": "+distanz",
+   "faelle": 1,
+   "regeln": [
+    "kk:rahmen:nicht vorgesehen für: Distanz"
+   ]
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "wissen-konsolidiert",
+   "faelle": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ]
+  },
+  {
+   "methode": "kriterienurteil",
+   "feld": "nachbedingung",
+   "heute": "wissen-konsolidiert",
+   "vorschlag": "+transfer-gezeigt",
+   "faelle": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ]
+  },
+  {
+   "methode": "bewegungsspiel-signal",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "wissen-konsolidiert",
+   "faelle": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ]
+  },
+  {
+   "methode": "pinnwandmoderation",
+   "feld": "interaktion",
+   "heute": "einzel, plenum-lehrergeleitet",
+   "vorschlag": "+kleingruppe-kooperativ",
+   "faelle": 1,
+   "regeln": [
+    "kf:handlung"
+   ]
+  },
+  {
+   "methode": "world-cafe",
+   "feld": "handlungNeben",
+   "heute": "justify, compare, present, listen_watch",
+   "vorschlag": "+act.describe, +act.ask",
+   "faelle": 1,
+   "regeln": [
+    "kf:handlung"
+   ]
+  },
+  {
+   "methode": "lern-bingo",
+   "feld": "handlungNeben",
+   "heute": "justify, listen_watch",
+   "vorschlag": "+act.observe, +act.investigate",
+   "faelle": 1,
+   "regeln": [
+    "kf:handlung"
+   ]
+  },
+  {
+   "methode": "schneeball-verfahren",
+   "feld": "handlungNeben",
+   "heute": "create, judge, present",
+   "vorschlag": "+act.ask, +act.describe",
+   "faelle": 1,
+   "regeln": [
+    "kf:handlung"
+   ]
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "feld": "aufgabe",
+   "heute": "wohlstrukturiert, abstrakt, afb1, konzepte, fakten",
+   "vorschlag": "+einstellungen",
+   "faelle": 1,
+   "regeln": [
+    "kk:wissensart"
+   ]
+  },
+  {
+   "methode": "reflexionsprompt",
+   "feld": "aufgabe",
+   "heute": "metakognitiv, afb3",
+   "vorschlag": "+einstellungen",
+   "faelle": 1,
+   "regeln": [
+    "kk:wissensart"
+   ]
+  },
+  {
+   "methode": "schnitzeljagd",
+   "feld": "aufgabe",
+   "heute": "fakten, konzepte, afb2, wohlstrukturiert, fall",
+   "vorschlag": "+prozeduren",
+   "faelle": 1,
+   "regeln": [
+    "kk:wissensart"
+   ]
+  },
+  {
+   "methode": "bewegungsspiel-signal",
+   "feld": "aufgabe",
+   "heute": "wohlstrukturiert, abstrakt, afb1, psychomotorik",
+   "vorschlag": "+fakten",
+   "faelle": 1,
+   "regeln": [
+    "kk:wissensart"
+   ]
+  },
+  {
+   "methode": "live-coding-uebung",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "primar",
+   "vorschlag": "(leer)",
+   "faelle": 1,
+   "regeln": [
+    "kk:stufe"
+   ]
+  },
+  {
+   "methode": "peer-feedback-rubric",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "primar",
+   "vorschlag": "(leer)",
+   "faelle": 1,
+   "regeln": [
+    "kk:stufe"
+   ]
+  },
+  {
+   "methode": "bildkarten-zuordnung",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "sek2, hochschule, sek1",
+   "vorschlag": "sek2, hochschule",
+   "faelle": 1,
+   "regeln": [
+    "kk:stufe"
+   ]
+  },
+  {
+   "methode": "hoeren-hoerauftraege",
+   "feld": "fachbereich",
+   "heute": "sprachen",
+   "vorschlag": "uebergreifend",
+   "faelle": 1,
+   "regeln": [
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "rollenspiel",
+   "feld": "fachbereich",
+   "heute": "gesellschaft, sprachen, beruf-praxis",
+   "vorschlag": "uebergreifend",
+   "faelle": 1,
+   "regeln": [
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "materialarbeit-enaktiv",
+   "feld": "fachbereich",
+   "heute": "mathe-informatik",
+   "vorschlag": "+aesthetik",
+   "faelle": 1,
+   "regeln": [
+    "zr:ohne_regel"
+   ]
+  },
+  {
+   "methode": "schreibgespraech",
+   "feld": "durchfuehrung",
+   "heute": "Plakate mit Leitfragen oder Provokationen auslegen",
+   "vorschlag": "Bögen mit Leitfragen oder Provokationen auslegen (oder BRAUCHT_PRODUKT ohne „auslegen“)",
+   "faelle": 1,
+   "regeln": [
+    "kf:stark"
+   ]
+  },
+  {
+   "methode": "kontrastvergleich",
+   "feld": "lernfunktion",
+   "heute": "verstehen",
+   "vorschlag": "+erwerb, +orientierung",
+   "faelle": 1,
+   "regeln": [
+    "kk:keine_lernfunktion"
+   ]
+  },
+  {
+   "methode": "zielsetzung-planungsbogen",
+   "feld": "lernfunktion",
+   "heute": "metakognition",
+   "vorschlag": "+orientierung",
+   "faelle": 1,
+   "regeln": [
+    "kk:keine_lernfunktion"
+   ]
+  },
+  {
+   "methode": "freie-internetrecherche",
+   "feld": "raumzeit",
+   "heute": "praesenz, distanz, asynchron",
+   "vorschlag": "+synchron",
+   "faelle": 1,
+   "regeln": [
+    "zr:mehrtaegigImKurzbudget"
+   ]
+  },
+  {
+   "methode": "zielsetzung-planungsbogen",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "problem-erschlossen, lernen-reflektiert",
+   "faelle": 1,
+   "regeln": [
+    "kk:ziel_nicht_erreicht"
+   ]
+  },
+  {
+   "methode": "lautleseverfahren",
+   "feld": "termineMin",
+   "heute": "2",
+   "vorschlag": "(leer)",
+   "faelle": 1,
+   "regeln": [
+    "kf:taxonomie"
+   ]
+  },
+  {
+   "methode": "kriteriengeleitete-beobachtung",
+   "feld": "fachbereich",
+   "heute": "nawi-technik",
+   "vorschlag": "uebergreifend",
+   "faelle": 1,
+   "regeln": [
+    "zr:fachfremdOhneAnker"
+   ]
+  },
+  {
+   "methode": "klanggeschichte",
+   "feld": "fachbereich",
+   "heute": "aesthetik",
+   "vorschlag": "+sprachen",
+   "faelle": 1,
+   "regeln": [
+    "zr:fachfremdOhneAnker"
+   ]
+  },
+  {
+   "methode": "klassenspaziergang",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "hochschule",
+   "vorschlag": "(leer); oder stufeHoch nur bei gleicher Stufe",
+   "faelle": 1,
+   "regeln": [
+    "zr:stufeHoch"
+   ]
+  }
+ ]
+}

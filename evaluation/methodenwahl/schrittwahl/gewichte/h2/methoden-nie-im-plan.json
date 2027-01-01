@@ -1,0 +1,537 @@
+{
+ "hinweis": "H2: Methoden mit mindestens 3 Verwendungen in den WLO-Trainingsbeiträgen, nie im Plan; Gründe je Methode (eine Verwendung kann mehrere haben) und Klassen der gelesenen Fälle. Rechnung scripts/methodenwahl/schrittwahl/gewichte/h2_methoden.py.",
+ "methoden_mind": 111,
+ "nie_im_plan": 46,
+ "je_methode": {
+  "digitale-messwerterfassung": {
+   "verwendet": 19,
+   "gruende": {
+    "kf:zeit": 17,
+    "kf:technik": 4,
+    "zr:digitalOhneTechnik": 4,
+    "kf:genannt": 2,
+    "ohne_messpunkt": 1,
+    "ueberstimmt": 1
+   },
+   "gelesen": 5,
+   "klassen": {
+    "B": 3,
+    "C": 2
+   }
+  },
+  "museumsgang": {
+   "verwendet": 17,
+   "gruende": {
+    "kf:stark": 10,
+    "kf:warnt": 4,
+    "kf:handlung": 3,
+    "ueberstimmt": 1,
+    "ohne_messpunkt": 1,
+    "kf:zeit": 1
+   },
+   "gelesen": 13,
+   "klassen": {
+    "A": 2,
+    "C": 10,
+    "D": 1
+   }
+  },
+  "gespraechskreis": {
+   "verwendet": 16,
+   "gruende": {
+    "uv:erreicht hier das Ziel des Schritts nicht": 8,
+    "ueberstimmt": 5,
+    "zr:stufeHoch": 2,
+    "kf:genannt": 1
+   },
+   "gelesen": 4,
+   "klassen": {
+    "A": 3,
+    "C": 1
+   }
+  },
+  "gestaltungsaufgabe-gruppen": {
+   "verwendet": 15,
+   "gruende": {
+    "kf:zeit": 11,
+    "zr:monolith": 11,
+    "kf:fremd_fach": 7,
+    "zr:fachfremdOhneAnker": 5,
+    "kk:keine_lernfunktion": 3,
+    "kk:ziel_nicht_erreicht": 3
+   },
+   "gelesen": 11,
+   "klassen": {
+    "A": 7,
+    "C": 1,
+    "D": 3
+   }
+  },
+  "ablaufkarten": {
+   "verwendet": 15,
+   "gruende": {
+    "ueberstimmt": 8,
+    "kf:spezial": 6,
+    "kf:zeit": 1,
+    "kf:handlung": 1
+   },
+   "gelesen": 6,
+   "klassen": {
+    "B": 4,
+    "D": 2
+   }
+  },
+  "position-vorher-nachher": {
+   "verwendet": 14,
+   "gruende": {
+    "ueberstimmt": 10,
+    "kf:zeit": 1,
+    "zr:diskursInDerPraxis": 1,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1,
+    "kf:handlung": 1
+   },
+   "gelesen": 4,
+   "klassen": {
+    "A": 1,
+    "B": 3
+   }
+  },
+  "impulsreferat": {
+   "verwendet": 12,
+   "gruende": {
+    "ueberstimmt": 11,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "serious-game": {
+   "verwendet": 10,
+   "gruende": {
+    "kf:schrittzeit": 9,
+    "kf:zeit": 1,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1
+   },
+   "gelesen": 2,
+   "klassen": {
+    "D": 2
+   }
+  },
+  "scaffolding-hilfen": {
+   "verwendet": 10,
+   "gruende": {
+    "kk:ziel_des_schritts": 9,
+    "kk:wissensart": 1,
+    "ohne_messpunkt": 1
+   },
+   "gelesen": 2,
+   "klassen": {
+    "D": 2
+   }
+  },
+  "aussagen-pruefen": {
+   "verwendet": 10,
+   "gruende": {
+    "ueberstimmt": 6,
+    "uv:erreicht hier das Ziel des Schritts nicht": 2,
+    "kf:handlung": 2
+   },
+   "gelesen": 1,
+   "klassen": {
+    "D": 1
+   }
+  },
+  "lernpodcast-hoeren": {
+   "verwendet": 9,
+   "gruende": {
+    "zr:mehrtaegigImKurzbudget": 5,
+    "ohne_messpunkt": 4,
+    "kf:technik": 2,
+    "zr:digitalOhneTechnik": 2
+   },
+   "gelesen": 5,
+   "klassen": {
+    "A": 4,
+    "B": 1
+   }
+  },
+  "placemat": {
+   "verwendet": 8,
+   "gruende": {
+    "ueberstimmt": 4,
+    "uv:erreicht hier das Ziel des Schritts nicht": 3,
+    "ohne_messpunkt": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "satzmuster-redemittel": {
+   "verwendet": 8,
+   "gruende": {
+    "kk:ziel_des_schritts": 6,
+    "ohne_messpunkt": 1,
+    "kk:keine_lernfunktion": 1,
+    "kk:ziel_nicht_erreicht": 1
+   },
+   "gelesen": 2,
+   "klassen": {
+    "D": 2
+   }
+  },
+  "schneeball-verfahren": {
+   "verwendet": 7,
+   "gruende": {
+    "ueberstimmt": 5,
+    "kf:handlung": 1,
+    "kf:schrittzeit": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "A": 1
+   }
+  },
+  "heimexperiment": {
+   "verwendet": 7,
+   "gruende": {
+    "kf:taxonomie": 7,
+    "kf:zeit": 7,
+    "zr:mehrtaegigImKurzbudget": 7
+   },
+   "gelesen": 7,
+   "klassen": {
+    "B": 7
+   }
+  },
+  "sinneserkundung": {
+   "verwendet": 6,
+   "gruende": {
+    "ueberstimmt": 5,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "C": 1
+   }
+  },
+  "schreibgespraech": {
+   "verwendet": 6,
+   "gruende": {
+    "kf:stark": 5,
+    "ueberstimmt": 1
+   },
+   "gelesen": 3,
+   "klassen": {
+    "A": 3
+   }
+  },
+  "pantomime-ratespiel": {
+   "verwendet": 6,
+   "gruende": {
+    "ueberstimmt": 4,
+    "kk:wissensart": 1,
+    "kk:ziel_des_schritts": 1,
+    "kf:handlung": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "A": 1
+   }
+  },
+  "stilleuebung": {
+   "verwendet": 6,
+   "gruende": {
+    "ueberstimmt": 5,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "referat": {
+   "verwendet": 6,
+   "gruende": {
+    "ueberstimmt": 2,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1,
+    "kf:zeit": 1,
+    "kk:stufe": 1,
+    "kf:handlung": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "D": 1
+   }
+  },
+  "modellexperiment": {
+   "verwendet": 6,
+   "gruende": {
+    "kf:zeit": 4,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1,
+    "kf:fremd_fach": 1,
+    "zr:ohne_regel": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "D": 1
+   }
+  },
+  "entdeckendes-lernen": {
+   "verwendet": 6,
+   "gruende": {
+    "ueberstimmt": 6
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "kriterienurteil": {
+   "verwendet": 6,
+   "gruende": {
+    "uv:erreicht hier das Ziel des Schritts nicht": 2,
+    "kf:fremd_fach": 2,
+    "uv:verletzt an dieser Stelle eine Regel des Ablaufs": 1,
+    "ueberstimmt": 1,
+    "kf:zeit": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "A": 1
+   }
+  },
+  "wirkungskette": {
+   "verwendet": 6,
+   "gruende": {
+    "uv:erreicht hier das Ziel des Schritts nicht": 5,
+    "ueberstimmt": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "punktabfrage": {
+   "verwendet": 5,
+   "gruende": {
+    "ueberstimmt": 3,
+    "kk:rahmen:braucht: Wand- oder Tafelfläche": 1,
+    "kk:ziel_des_schritts": 1,
+    "kf:genannt": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "C": 1
+   }
+  },
+  "hoeren-hoerauftraege": {
+   "verwendet": 5,
+   "gruende": {
+    "kf:fremd_fach": 3,
+    "kk:rahmen:nicht vorgesehen für: Distanz": 1,
+    "zr:ohne_regel": 1,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1
+   },
+   "gelesen": 2,
+   "klassen": {
+    "A": 1,
+    "C": 1
+   }
+  },
+  "soziometrie-aufstellung": {
+   "verwendet": 5,
+   "gruende": {
+    "ueberstimmt": 5
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "peer-feedback-rubric": {
+   "verwendet": 5,
+   "gruende": {
+    "kf:zeit": 4,
+    "kf:schrittzeit": 3,
+    "kf:stark": 3,
+    "kk:stufe": 1
+   },
+   "gelesen": 4,
+   "klassen": {
+    "A": 1,
+    "C": 3
+   }
+  },
+  "quellenkritik-faktencheck": {
+   "verwendet": 5,
+   "gruende": {
+    "kk:wissensart": 5
+   },
+   "gelesen": 4,
+   "klassen": {
+    "C": 4
+   }
+  },
+  "kriterien-kartensortierung": {
+   "verwendet": 4,
+   "gruende": {
+    "ueberstimmt": 4
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "gefuehlskarten": {
+   "verwendet": 4,
+   "gruende": {
+    "ueberstimmt": 2,
+    "uv:erreicht hier das Ziel des Schritts nicht": 2
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "podiumsdiskussion": {
+   "verwendet": 4,
+   "gruende": {
+    "ueberstimmt": 3,
+    "kf:zeit": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "B": 1
+   }
+  },
+  "concept-mapping": {
+   "verwendet": 4,
+   "gruende": {
+    "ueberstimmt": 4
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "kugellager": {
+   "verwendet": 4,
+   "gruende": {
+    "kf:raum": 2,
+    "kk:rahmen:braucht: Bewegungsfläche": 1,
+    "ueberstimmt": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "vbe": {
+   "verwendet": 4,
+   "gruende": {
+    "kf:schrittzeit": 4
+   },
+   "gelesen": 1,
+   "klassen": {
+    "D": 1
+   }
+  },
+  "klassenspaziergang": {
+   "verwendet": 3,
+   "gruende": {
+    "kf:raum": 2,
+    "zr:stufeHoch": 1,
+    "kk:rahmen:braucht: Bewegungsfläche": 1,
+    "kk:ziel_des_schritts": 1
+   },
+   "gelesen": 2,
+   "klassen": {
+    "A": 2
+   }
+  },
+  "meldekette": {
+   "verwendet": 3,
+   "gruende": {
+    "uv:erreicht hier das Ziel des Schritts nicht": 2,
+    "ueberstimmt": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "murmelgruppe": {
+   "verwendet": 3,
+   "gruende": {
+    "ueberstimmt": 2,
+    "ohne_messpunkt": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "world-cafe": {
+   "verwendet": 3,
+   "gruende": {
+    "kf:zeit": 2,
+    "zr:monolith": 2,
+    "kf:handlung": 1,
+    "kk:rahmen:nicht vorgesehen für: Distanz": 1
+   },
+   "gelesen": 2,
+   "klassen": {
+    "A": 2
+   }
+  },
+  "stop-motion-erklaerfilm": {
+   "verwendet": 3,
+   "gruende": {
+    "kk:rahmen:braucht mindestens N min": 3
+   },
+   "gelesen": 3,
+   "klassen": {
+    "B": 1,
+    "C": 2
+   }
+  },
+  "revision-zweitversuch": {
+   "verwendet": 3,
+   "gruende": {
+    "ueberstimmt": 3
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "bestimmungsuebung": {
+   "verwendet": 3,
+   "gruende": {
+    "kf:raum": 2,
+    "ueberstimmt": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "B": 1
+   }
+  },
+  "partnerabgleich": {
+   "verwendet": 3,
+   "gruende": {
+    "ueberstimmt": 3
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "fehleranalyse": {
+   "verwendet": 3,
+   "gruende": {
+    "ueberstimmt": 2,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "informationsluecke": {
+   "verwendet": 3,
+   "gruende": {
+    "ueberstimmt": 1,
+    "uv:erreicht hier das Ziel des Schritts nicht": 1,
+    "ohne_messpunkt": 1
+   },
+   "gelesen": 0,
+   "klassen": {}
+  },
+  "materialarbeit-enaktiv": {
+   "verwendet": 3,
+   "gruende": {
+    "ohne_messpunkt": 1,
+    "kk:stufe": 1,
+    "kf:fremd_fach": 1,
+    "zr:ohne_regel": 1
+   },
+   "gelesen": 1,
+   "klassen": {
+    "A": 1
+   }
+  }
+ }
+}
