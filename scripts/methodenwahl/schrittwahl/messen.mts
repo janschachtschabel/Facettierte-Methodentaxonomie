@@ -16,6 +16,8 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
 import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
 
+// FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
+if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
 // FMT_MESS_REGEL=S2 / X / S1.5X: dieselbe Lockerung wie --regeln für alle Varianten des Laufs (lokale Messpunkte in zuordnung.ts).
 if (process.env.FMT_MESS_REGEL) {
   const r = process.env.FMT_MESS_REGEL, m = /^S([\d.]+)/.exec(r);
@@ -110,7 +112,11 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
     try {
       const r: any = m.zuordnen(anfrage(c));
       const teile = (r.arrangement?.ablauf?.teile || []).filter((t: any) => t.baustein);
+      // FMT_MESS_BAUM=1: verschachtelte Teile (Großformen und ihre Plätze) als Baum mitschreiben.
+      const knoten = (t: any): any => t.baustein && !t.ablauf && !t.teile ? t.baustein
+        : { ...Object.fromEntries(Object.entries(t).filter(([, v]) => typeof v === 'string')), teile: (t.ablauf?.teile ?? t.teile ?? []).map(knoten) };
       return {
+        ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
         plan: teile.map((t: any) => t.baustein as string),
         minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0)
       };
@@ -152,10 +158,10 @@ if (SAETZE.includes('wlo')) {
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
         setze(v);
-        const { plan, minuten } = planen(M[v], c);
+        const { plan, minuten, baum } = planen(M[v], c) as any;
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
-        schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten,
+        schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}),
           einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length,
           beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length });
       }
@@ -180,10 +186,10 @@ if (SAETZE.includes('zurueck')) {
     const verwendet = new Set<string>(f.verwendet ?? []);
     for (const v of VARIANTEN) {
       setze(v);
-      const { plan, minuten } = planen(M[v], c);
+      const { plan, minuten, baum } = planen(M[v], c) as any;
       const u = urteil.get(f.fall) ?? {};
       const beurteilt = plan.filter((k) => k in u);
-      schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten,
+      schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten, ...(baum ? { baum } : {}),
         schritte: plan.length, im_ablauf: plan.filter((k) => verwendet.has(k)).length,
         beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length });
     }

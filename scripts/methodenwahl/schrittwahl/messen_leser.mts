@@ -18,6 +18,8 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
 import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { methodenwert, stundeFuerWerte } from '../../../packages/fmt-core/src/methodenwerte.js';
 
+// FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
+if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
 // FMT_MESS_REGEL=S2 / X / S1.5X: dieselbe Lockerung wie --regeln für alle Varianten des Laufs (lokale Messpunkte in zuordnung.ts).
 if (process.env.FMT_MESS_REGEL) {
   const r = process.env.FMT_MESS_REGEL, m = /^S([\d.]+)/.exec(r);
