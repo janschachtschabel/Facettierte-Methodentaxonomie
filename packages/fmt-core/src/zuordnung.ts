@@ -128,6 +128,7 @@ export const schrittwahl: {
   schrittwerte: boolean;
   hinweisGewicht: number;
   phasenwertFaktor: number;
+  zurueckHinten: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -165,7 +166,10 @@ export const schrittwahl: {
   // (FMT_PHASENWERT_FAKTOR, 1 = volles Gewicht). 0,5 seit 1.1.2027: Unpassende Sieger verdankten ihren Vorsprung fast nur dem
   // Phasenwert. WLO „passt gut“ +1,3, zurückgehaltene Abläufe Methode +0,16, nirgends gesichert schlechter; Preis: stummer
   // Impuls in 1 bis 2 Punkten mehr Plänen (docs/qualitaet/2027-01-01-phasenwert.md).
-  phasenwertFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_PHASENWERT_FAKTOR) || 0.5)
+  phasenwertFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_PHASENWERT_FAKTOR) || 0.5),
+  // Methoden, die eine Regel vom Ordnen nach Wert ausnimmt (fremde Handlung, Warnung, fehlender Raum oder Technik …), kommen hinter
+  // die freien Kandidaten, statt ihren Platz aus der Regelordnung zu behalten (FMT_ZURUECK_HINTEN=an). Genannte Methoden bleiben vorn.
+  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an'
 };
 
 /**
@@ -3226,6 +3230,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               .map((b) => b.kennung)
           );
           werteFest = new Set(reihenfolge.filter((b) => ohneZeit.has(b.kennung) || !passtSchritt(b) || !passtZeit(b)).map((b) => b.kennung));
+          const hinten = new Set(
+            schrittwahl.zurueckHinten ? [...ohneZeit].filter((k) => !currentMentions.has(k) && !currentStepMethoden.has(k)) : []
+          );
           const es = werteElemente;
           const phaseWert = phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length));
           const stunde = werteStunde;
@@ -3256,7 +3263,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             0,
             reihenfolge.length,
             ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
-              phaseWert, wertHier)
+              phaseWert, wertHier, hinten)
           );
         }
       }

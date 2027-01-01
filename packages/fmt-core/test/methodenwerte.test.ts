@@ -103,6 +103,16 @@ describe('Methodenwerte: Tabelle', () => {
     expect(ids(new Set(['b']))).toEqual(['c', 'd', 'b']);
   });
 
+
+  it('zurückgestellte Methoden kommen hinter alle freien, auch wenn sie im Ranking vorn standen', () => {
+    const liste = [{ kennung: 'a' }, { kennung: 'b' }, { kennung: 'c' }] as Baustein[];
+    const ids = (fest: string[], hinten: string[]) =>
+      nachMethodenwert(T, [], [], liste, new Set(fest), () => 0, 'wert', undefined, () => 0, new Set(hinten)).map((x) => x.kennung);
+    expect(ids(['a'], [])).toEqual(['a', 'b', 'c']);
+    expect(ids(['a'], ['a'])).toEqual(['b', 'c', 'a']);
+    // Eine feste Methode ohne Rückstellung (etwa eine genannte) bleibt vorn.
+    expect(ids(['a', 'b'], ['b'])).toEqual(['a', 'c', 'b']);
+  });
   it('ordnet in der Art „wert“ nur nach dem Wert; feste Methoden behalten ihren Platz', () => {
     const einzel = { interaktion: ['einzel'] } as unknown as Partial<Baustein>;
     const liste = [b('c', einzel), b('d', einzel), b('b')];
@@ -129,6 +139,18 @@ describe('Methodenwerte in der Planung', () => {
     expect(plan(mit, a).grossformen).toBeUndefined();
     const zwei = { ...a, sozialform: 'gruppen-gleich', ausgangspunkt: 'streitfrage' } as MatchRequest;
     expect({ ...plan(mit, zwei), dauerMs: 0 }).toEqual({ ...plan(ohne, zwei), dauerMs: 0 });
+  });
+
+  it('Schalter zurueckHinten: eine Methode mit fremder Handlung kommt nicht vor die freien Kandidaten', () => {
+    const versuch = { text: 'Chemie Klasse 9, Schülerversuch zu Säuren und Basen', zieltyp: 'experiment', ausgangspunkt: 'sachfrage', sozialform: 'gruppen-gleich', vorlauf: 'keiner' } as MatchRequest;
+    const vorher = schrittwahl.zurueckHinten;
+    try {
+      // „Rollenskript“ verlangt Planen und Begründen, der Schritt Untersuchen und Beobachten.
+      schrittwahl.zurueckHinten = true;
+      expect(methoden(plan(mit, versuch))).not.toContain('rollenskript-leitfaden');
+    } finally {
+      schrittwahl.zurueckHinten = vorher;
+    }
   });
 
   it('Schrittwahl: v3 ist der Standard (Messung 31.12.), die Arten ändern nur die Methoden, nicht die Schritte', () => {
