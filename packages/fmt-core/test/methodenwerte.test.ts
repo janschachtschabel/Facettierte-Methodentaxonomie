@@ -278,3 +278,30 @@ describe('Merkmale der Elemente in der Planung', () => {
     expect(a(mitGewicht({ beurteilung: [8, -8] }))).toEqual(a(mitGewicht({})));
   });
 });
+
+describe('Gewicht je Stundenmerkmal (data/merkmalfaktoren.json)', () => {
+  const mit: Methodenwerte = { ...T, merkmalFaktoren: { sozialform: 2, kette: 0.5 } };
+
+  it('hebt den Beitrag des Merkmals im Wert, nicht den Grundwert', () => {
+    expect(methodenwert(T, ['sozialform=partner'], b('b'))).toBeCloseTo(0.5 + 2.05);
+    expect(methodenwert(mit, ['sozialform=partner'], b('b'))).toBeCloseTo(0.5 + 2 * 2.05);
+  });
+
+  it('gilt ebenso für die Begründung: genannte Beiträge ergeben zusammen den Wert', () => {
+    const methode = b('b');
+    const gruende = methodenwertGruende(mit, ['sozialform=partner'], methode);
+    expect(0.5 + gruende.reduce((x, g) => x + g.beitrag, 0)).toBeCloseTo(methodenwert(mit, ['sozialform=partner'], methode));
+    const mittel = mittlereBeitraege(mit, [methode]);
+    expect(mittel['sozialform=partner']).toBeCloseTo(2 * 2.05);
+    // Was jede Methode gleich hebt, ist auch mit Gewicht kein Grund.
+    expect(methodenwertGruende(mit, ['sozialform=partner'], methode, mittel)).toEqual([]);
+  });
+
+  it('ist Standard, gilt für jedes Stundenmerkmal und bleibt zwischen halb und doppelt', () => {
+    const w = loadFmtData(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data')).methodenwerte!;
+    const faktoren = w.merkmalFaktoren!;
+    expect(Object.values(faktoren).every((f) => f >= 0.5 && f <= 2)).toBe(true);
+    const felder = new Set(Object.keys(w.gewichte).map((k) => k.split('=')[0]));
+    expect(Object.keys(faktoren).filter((f) => !felder.has(f))).toEqual([]);
+  });
+});

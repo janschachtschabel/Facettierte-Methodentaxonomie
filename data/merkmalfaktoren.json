@@ -1,5 +1,5 @@
 {
- "hinweis": "Faktoren je Stundenmerkmal auf den Methodenwert (G6, 1.1.2027): konditionales Logit (Ziel passt gut) an 1.113 WLO-Trainingsbeiträgen, Roh-Faktor 1 + delta/Skala, zur 1 geschrumpft (x0,5), auf 0,5 bis 2 begrenzt. Nur mit FMT_MERKMALFAKTOREN=an. Erzeugt von scripts/methodenwahl/schrittwahl/gewichte/g6_faktoren.py; Messung in evaluation/methodenwahl/schrittwahl/gewichte/g6/.",
+ "hinweis": "Faktoren je Stundenmerkmal auf den Methodenwert (G6, 1.1.2027): konditionales Logit (Ziel passt gut) an 1.113 WLO-Trainingsbeiträgen, Roh-Faktor 1 + delta/Skala, zur 1 geschrumpft (x0,5), auf 0,5 bis 2 begrenzt. FMT_MERKMALFAKTOREN=aus schaltet sie ab. Erzeugt von scripts/methodenwahl/schrittwahl/gewichte/g6_faktoren.py; Messung in evaluation/methodenwahl/schrittwahl/gewichte/g6/.",
  "schrumpf": 0.5,
  "grenzen": [
   0.5,
