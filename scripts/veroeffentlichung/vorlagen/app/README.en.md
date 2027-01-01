@@ -8,7 +8,7 @@ subgroups of learners and suggests materials. It is based on an open,
 machine-readable catalog of teaching methods. The user interface is in German.
 
 - App: https://szenariobaukasten.de/
-- Vocabularies (SKOS, German and English): https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare,
+- Vocabularies (SKOS, German and English): https://vocabs.szenariobaukasten.de/, files: https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare,
   persistent identifiers under `https://w3id.org/szenariobaukasten/`
 - Author: Jan Schachtschabel
 
