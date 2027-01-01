@@ -1,0 +1,351 @@
+{
+ "hinweis": "D2 (325 Prüffälle): Wirkung jeder übernommenen Änderung mit bekannten Merkmalen (Sonnet-Lesung, mit Text) gegen gelesene (GeistBERT C: mit Kette/Stufe/Fach; D: wie im Betrieb). Werte in Punkten gegen die jeweils vorige Fassung, Bereiche 2.000 Ziehungen über Anbieter, Seed 42. Quelle: die einzelnen Kontrollen in gewichte/h2, g4, g1, g6.",
+ "aenderungen": {
+  "L3 Textregeln": {
+   "text": {
+    "mass1": [
+     0.9,
+     0.0,
+     1.8
+    ],
+    "passt_gut": [
+     -0.1,
+     -0.3,
+     0.0
+    ],
+    "stummer_impuls": [
+     19.7,
+     20.3
+    ],
+    "vielfalt": [
+     128,
+     128
+    ]
+   },
+   "geistbert_C": {
+    "mass1": [
+     0.0,
+     -0.6,
+     0.5
+    ],
+    "passt_gut": [
+     0.1,
+     -0.2,
+     0.3
+    ],
+    "stummer_impuls": [
+     14.5,
+     14.5
+    ],
+    "vielfalt": [
+     128,
+     128
+    ]
+   },
+   "geistbert_D_betrieb": {
+    "mass1": [
+     0.2,
+     0.0,
+     0.6
+    ],
+    "passt_gut": [
+     0.1,
+     0.0,
+     0.4
+    ],
+    "stummer_impuls": [
+     12.6,
+     12.6
+    ],
+    "vielfalt": [
+     125,
+     124
+    ]
+   }
+  },
+  "G4 Phasenwert x0,5": {
+   "text": {
+    "mass1": [
+     -0.2,
+     -1.2,
+     0.9
+    ],
+    "passt_gut": [
+     0.4,
+     -0.2,
+     1.2
+    ],
+    "stummer_impuls": [
+     20.3,
+     21.5
+    ],
+    "vielfalt": [
+     128,
+     137
+    ]
+   },
+   "geistbert_C": {
+    "mass1": [
+     -0.4,
+     -1.7,
+     0.8
+    ],
+    "passt_gut": [
+     0.9,
+     0.2,
+     1.4
+    ],
+    "stummer_impuls": [
+     14.5,
+     16.6
+    ],
+    "vielfalt": [
+     128,
+     131
+    ]
+   },
+   "geistbert_D_betrieb": {
+    "mass1": [
+     -0.2,
+     -1.7,
+     1.3
+    ],
+    "passt_gut": [
+     1.1,
+     -0.0,
+     1.9
+    ],
+    "stummer_impuls": [
+     12.6,
+     14.5
+    ],
+    "vielfalt": [
+     124,
+     126
+    ]
+   }
+  },
+  "E Einstiege": {
+   "text": {
+    "mass1": [
+     0.0,
+     -0.9,
+     1.1
+    ],
+    "passt_gut": [
+     0.5,
+     -0.7,
+     2.1
+    ],
+    "stummer_impuls": [
+     21.5,
+     16.6
+    ],
+    "vielfalt": [
+     137,
+     138
+    ]
+   },
+   "geistbert_C": {
+    "mass1": [
+     0.4,
+     -0.7,
+     1.8
+    ],
+    "passt_gut": [
+     0.1,
+     -0.6,
+     1.0
+    ],
+    "stummer_impuls": [
+     16.6,
+     6.2
+    ],
+    "vielfalt": [
+     131,
+     128
+    ]
+   },
+   "geistbert_D_betrieb": {
+    "mass1": [
+     0.9,
+     -0.6,
+     2.4
+    ],
+    "passt_gut": [
+     0.1,
+     -0.8,
+     1.2
+    ],
+    "stummer_impuls": [
+     14.5,
+     6.2
+    ],
+    "vielfalt": [
+     126,
+     125
+    ]
+   }
+  },
+  "G6 Merkmalfaktoren": {
+   "text": {
+    "mass1": [
+     0.0,
+     -1.6,
+     1.5
+    ],
+    "passt_gut": [
+     1.2,
+     -0.5,
+     2.6
+    ],
+    "stummer_impuls": [
+     16.6,
+     7.4
+    ],
+    "vielfalt": [
+     138,
+     135
+    ]
+   },
+   "geistbert_C": {
+    "mass1": [
+     0.2,
+     -2.2,
+     1.9
+    ],
+    "passt_gut": [
+     0.4,
+     -0.9,
+     1.6
+    ],
+    "stummer_impuls": [
+     6.2,
+     1.8
+    ],
+    "vielfalt": [
+     128,
+     120
+    ]
+   },
+   "geistbert_D_betrieb": {
+    "mass1": [
+     0.6,
+     -1.5,
+     2.3
+    ],
+    "passt_gut": [
+     0.0,
+     -1.2,
+     1.1
+    ],
+    "stummer_impuls": [
+     6.2,
+     1.5
+    ],
+    "vielfalt": [
+     125,
+     125
+    ]
+   }
+  }
+ },
+ "stand_G6": {
+  "text": {
+   "mass1_heute": [
+    27.6,
+    23.4,
+    32.6
+   ],
+   "mass1_G6": [
+    27.6,
+    23.3,
+    32.3
+   ],
+   "mass1_gegen_heute": [
+    0.0,
+    -1.6,
+    1.5
+   ],
+   "passt_gut_heute": [
+    34.7,
+    32.1,
+    37.8
+   ],
+   "passt_gut_G6": [
+    35.9,
+    33.3,
+    38.2
+   ],
+   "passt_gut_gegen_heute": [
+    1.2,
+    -0.5,
+    2.6
+   ]
+  },
+  "geistbert_C": {
+   "mass1_heute": [
+    21.4,
+    18.1,
+    26.8
+   ],
+   "mass1_G6": [
+    21.6,
+    18.2,
+    26.3
+   ],
+   "mass1_gegen_heute": [
+    0.2,
+    -2.2,
+    1.9
+   ],
+   "passt_gut_heute": [
+    32.9,
+    29.6,
+    35.9
+   ],
+   "passt_gut_G6": [
+    33.2,
+    29.9,
+    36.5
+   ],
+   "passt_gut_gegen_heute": [
+    0.4,
+    -0.9,
+    1.6
+   ]
+  },
+  "geistbert_D_betrieb": {
+   "mass1_heute": [
+    19.5,
+    16.3,
+    23.7
+   ],
+   "mass1_G6": [
+    20.1,
+    17.1,
+    23.8
+   ],
+   "mass1_gegen_heute": [
+    0.6,
+    -1.5,
+    2.3
+   ],
+   "passt_gut_heute": [
+    33.3,
+    30.3,
+    35.7
+   ],
+   "passt_gut_G6": [
+    33.3,
+    29.9,
+    36.2
+   ],
+   "passt_gut_gegen_heute": [
+    0.0,
+    -1.2,
+    1.1
+   ]
+  }
+ }
+}
