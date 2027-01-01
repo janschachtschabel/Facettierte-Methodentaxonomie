@@ -13,15 +13,17 @@ Stand: FMT {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App erz
 | Ordner | Inhalt |
 |---|---|
 | `merkmale/` | Alle Merkmale, mit denen der Baukasten Stunden und Katalogelemente beschreibt (`merkmale.ttl`), und je Merkmal ein Vokabular mit seinen Werten |
-| `facetten/` | Die Facetten-Vokabulare der Methodenbeschreibungen, einschließlich der Abbildungen auf die OpenEduHub-Vokabulare |
-| `methoden/` | Die Methoden des Katalogs mit Namen, Alternativnamen und Kurzbeschreibung |
+| `facetten/` | Die Facetten-Vokabulare der Methodenbeschreibungen, etwa Bildungsstufe, Sozialform und Fachbereich, mit Verweisen auf die OpenEduHub-Vokabulare |
+| `methoden/` | Die Methoden des Katalogs mit Namen, Alternativnamen und Kurzbeschreibung, mit Verweisen auf ihre Klasse in den OpenEduHub-Planungsinstrumenten und auf die Materialtypen, die sie brauchen |
+| `oeh/` | Kopien der OpenEduHub-Vokabulare, die der Baukasten nutzt: Schulfächer, Hochschulfächer, Bildungsstufe, Materialtyp (fein und zusammengefasst) und didaktische Planungsinstrumente. Jeder Begriff verweist mit `skos:exactMatch` auf das Original und zeigt, welche Begriffe des Baukastens ihm entsprechen |
 
 **Adressen.** Jeder Begriff hat eine dauerhafte Adresse unter `https://w3id.org/fmt/`, zum Beispiel
 `https://w3id.org/fmt/vocab/merkmal/sozialform/`. Die Adressen leiten auf diese Seiten weiter und bleiben gültig,
 auch wenn die Seiten umziehen.
 
 **Lizenz.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Bitte so nennen:
-„Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/“.
+„Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/“. Ausnahme: Die Begriffe
+in `oeh/` stammen von OpenEduHub / WirLernenOnline und stehen unter CC0 1.0, siehe [LICENSE.md](LICENSE.md).
 
 **Englische Bezeichnungen.** Die englischen Texte sind Übersetzungen der deutschen Fassung, die mit Hilfe eines
 KI-Sprachmodells entstanden sind. Maßgeblich ist die deutsche Fassung.
@@ -40,14 +42,16 @@ Version: FMT {{VERSION}}. The files are generated from the development state of 
 | Folder | Contents |
 |---|---|
 | `merkmale/` | All features the kit uses to describe lessons and catalog elements (`merkmale.ttl`), and one vocabulary per feature with its values |
-| `facetten/` | The facet vocabularies of the method descriptions, including mappings to the OpenEduHub vocabularies |
-| `methoden/` | The methods of the catalog with name, alternative names and short description |
+| `facetten/` | The facet vocabularies of the method descriptions, such as educational level, social form and subject area, with links to the OpenEduHub vocabularies |
+| `methoden/` | The methods of the catalog with name, alternative names and short description, linked to their class in the OpenEduHub didactic planning tools and to the material types they need |
+| `oeh/` | Copies of the OpenEduHub vocabularies the kit uses: school subjects, university subjects, educational level, learning resource type (detailed and aggregated) and didactic planning tools. Every concept points to the original with `skos:exactMatch` and shows which concepts of the kit correspond to it |
 
 **Identifiers.** Every concept has a persistent identifier under `https://w3id.org/fmt/`, for example
 `https://w3id.org/fmt/vocab/merkmal/sozialform/`. The identifiers redirect to these pages and stay valid if the pages move.
 
 **License.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please attribute as:
-"Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/".
+"Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/". Exception: the concepts
+in `oeh/` come from OpenEduHub / WirLernenOnline and are CC0 1.0, see [LICENSE.md](LICENSE.md).
 
 **English labels.** The English texts are translations of the German version, produced with the help of an AI
 language model. The German version is authoritative.

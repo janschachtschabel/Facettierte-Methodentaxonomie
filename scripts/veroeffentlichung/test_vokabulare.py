@@ -122,6 +122,17 @@ class Gesamtlauf(unittest.TestCase):
         self.assertIn('skos:altLabel "Wissens-ABC"@de', m)
         self.assertIn("rdfs:seeAlso <https://w3id.org/fmt/baustein/abc-liste>", m)
 
+    def test_methoden_verweisen_auf_materialtypen(self):
+        (self.repo / "data" / "crosswalk").mkdir()
+        lrt = "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/"
+        rollen = {"inhaltstypen": {"arbeitsblatt": {"uri": lrt + "c8e5", "label": "Arbeitsblatt"}},
+                  "methoden": {"abc-liste": ["arbeitsblatt", "unbekannt"], "gibt-es-nicht": ["arbeitsblatt"]}}
+        (self.repo / "data" / "crosswalk" / "wlo-materialrollen.json").write_text(json.dumps(rollen), encoding="utf-8")
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        m = (self.ziel / "methoden" / "methoden.ttl").read_text(encoding="utf-8")
+        self.assertEqual(m.count("skos:relatedMatch"), 1)
+        self.assertIn(f"skos:relatedMatch <{lrt}c8e5>", m)
+
     def test_vorlagen_werden_mit_version_kopiert(self):
         v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
         readme = (self.ziel / "README.md").read_text(encoding="utf-8")

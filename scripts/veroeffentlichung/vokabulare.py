@@ -13,7 +13,8 @@ Was entsteht (alles SKOS/Turtle, je Datei ein ConceptScheme, Deutsch und Englisc
   Materialtyp, Planungsinstrumente), übernommen mit Verweis auf das Original und auf die passenden FMT-Begriffe
   (siehe `oeh.py`). Sie ersetzen die beiden Abbildungsdateien `crosswalk__oeh-*` der App.
 - `methoden/methoden.ttl`: die Methoden des Katalogs (Name, Alternativnamen, Kurzbeschreibung), mit `rdfs:seeAlso`
-  auf die Baustein-Beschreibung der App und `skos:broadMatch` auf ihre Klasse in den OEH-Planungsinstrumenten.
+  auf die Baustein-Beschreibung der App, `skos:broadMatch` auf ihre Klasse in den OEH-Planungsinstrumenten und
+  `skos:relatedMatch` auf die Materialtypen (OEH new_lrt_aggregated), die sie braucht.
 - README, Lizenz, Zitierangabe, SkoHub-Einstellungen und der Arbeitsablauf für GitHub Pages aus `vorlagen/vokabulare/`.
 
 Englisch kommt aus dem Übersetzungsspeicher `data/uebersetzung/en.json` (deutscher Text → englischer Text). Fehlt eine
@@ -221,7 +222,10 @@ def bestes_facettenvokabular(werte: set[str], facetten: dict[str, dict[str, str]
 # 3. Methoden des Katalogs
 
 
-def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung) -> str:
+def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung, materialrollen: dict | None = None) -> str:
+    """materialrollen: data/crosswalk/wlo-materialrollen.json (Materialtypen, die eine Methode braucht)."""
+    rollen = materialrollen or {}
+    typen = rollen.get("inhaltstypen", {})
     iri = f"{ns}vocab/methode/"
     bausteine = sorted(katalog["bausteine"], key=lambda b: b["kennung"])
     z = [PRAEFIXE]
@@ -251,6 +255,9 @@ def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung) -> s
         z.append(f"  skos:notation {ttl_text(b['kennung'])} ;")
         for kategorie in b.get("kategorie") or []:  # Klasse in den OEH-Planungsinstrumenten
             z.append(f"  skos:broadMatch <{kategorie}> ;")
+        for rolle in rollen.get("methoden", {}).get(b["kennung"], []):  # Materialtyp (OEH new_lrt_aggregated)
+            if typen.get(rolle, {}).get("uri"):
+                z.append(f"  skos:relatedMatch <{typen[rolle]['uri']}> ;")
         z.append(f"  rdfs:seeAlso <{ns}baustein/{b['kennung']}> ;")
         z.append(f"  skos:inScheme <{iri}> ;")
         z.append(f"  skos:topConceptOf <{iri}> .")
@@ -310,7 +317,9 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path,
         (ziel / "merkmale" / name).write_text(text, encoding="utf-8")
 
     (ziel / "methoden").mkdir()
-    (ziel / "methoden" / "methoden.ttl").write_text(methoden_schema(katalog, ns, version, ue), encoding="utf-8")
+    rollen_datei = repo / "data" / "crosswalk" / "wlo-materialrollen.json"
+    rollen = json.loads(rollen_datei.read_text(encoding="utf-8")) if rollen_datei.is_file() else None
+    (ziel / "methoden" / "methoden.ttl").write_text(methoden_schema(katalog, ns, version, ue, rollen), encoding="utf-8")
 
     oeh_anzahl = 0
     if oeh_quelle is not None:
