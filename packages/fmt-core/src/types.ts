@@ -637,6 +637,8 @@ export interface FmtData {
   phasenteil?: import('./phasenteil.js').Phasenteil;
   /** The same learned with a social form per phase (data/entwurf/phasenteil-sf.json): for steps with a chosen social form. */
   phasenteilSf?: import('./phasenteil.js').Phasenteil;
+  /** Step values learned from lists over the whole catalogue (data/schrittwerte.json, 2027-01-01). */
+  schrittwerte?: import('./schrittwerte.js').Schrittwerte;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];
@@ -1078,6 +1080,8 @@ export interface CatalogBundle {
   phasenteil?: import('./phasenteil.js').Phasenteil;
   /** The same learned with a social form per phase (data/entwurf/phasenteil-sf.json): for steps with a chosen social form. */
   phasenteilSf?: import('./phasenteil.js').Phasenteil;
+  /** Step values learned from lists over the whole catalogue (data/schrittwerte.json, 2027-01-01). */
+  schrittwerte?: import('./schrittwerte.js').Schrittwerte;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   ketten: Funktionskette[];

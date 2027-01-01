@@ -183,9 +183,10 @@ export function nachMethodenwert<T extends Baustein>(
   zusatz: (b: T) => number = () => 0,
   art: 'rangsumme' | 'wert' = 'rangsumme',
   /** Gelernter Phasenteil mit der Stelle des Schritts (phasenteil.ts); ohne ihn Stundenwert + Phasenwert wie bisher. */
-  phase?: PhaseFuerWert
+  phase?: PhaseFuerWert,
+  /** Andere Rechnung des Werts am Schritt (schrittwerte.ts); ohne sie wertAmSchritt. */
+  wert: (b: T) => number = (b) => wertAmSchritt(t, stunde, funktionen, b, zusatz, phase)
 ): T[] {
-  const wert = (b: T) => wertAmSchritt(t, stunde, funktionen, b, zusatz, phase);
   const frei = kandidaten.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: wert(b) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
   if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);

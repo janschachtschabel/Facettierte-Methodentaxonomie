@@ -2,8 +2,9 @@ import { modellDarf, modellKette } from './kettenmodell.js';
 import { ansatzVorschlaege, KEINER } from './ansatzwerte.js';
 import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
+import { schrittwert, schrittZeilen } from './schrittwerte.js';
 import { stelleImPlan } from './phasenteil.js';
-import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
+import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
 import { elementGruende, elementteil, merkmalAmElement, merkmaleFehler, stundenwerte, type Stundenwerte } from './elementgewichte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
@@ -122,6 +123,7 @@ export const schrittwahl: {
   spezialRegel: 'an' | 'eng' | 'aus';
   leitmethode: 'aus' | 'erste' | 'summe' | 'minuten';
   leitAnzahl: number;
+  schrittwerte: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -142,7 +144,10 @@ export const schrittwahl: {
   // der Rest geplant. Von den `leitAnzahl` Methoden mit dem höchsten Wert an einem Hauptschritt gewinnt die erste, deren
   // Plan hält („erste“), oder der Plan mit der größten Wertsumme („summe“), nach Minuten gewichtet („minuten“).
   leitmethode: ((typeof process !== 'undefined' && process.env?.FMT_LEITMETHODE) || 'aus') as 'aus' | 'erste' | 'summe' | 'minuten',
-  leitAnzahl: Number((typeof process !== 'undefined' && process.env?.FMT_LEIT_ANZAHL) || 5)
+  leitAnzahl: Number((typeof process !== 'undefined' && process.env?.FMT_LEIT_ANZAHL) || 5),
+  // Schrittwerte (data/schrittwerte.json, 2027-01-01): gelernte Tabelle aus Merkmalen von Schritt und Stunde je Methode, ersetzt
+  // Stunden- plus Phasenwert in der Ordnung der freien Kandidaten (FMT_SCHRITTWERTE=an).
+  schrittwerte: typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'an'
 };
 
 /**
@@ -3188,7 +3193,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const es = werteElemente;
           const phaseWert = phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length));
           const stunde = werteStunde;
-          wertHier = (b) => wertAmSchritt(data.methodenwerte!, stunde, step.funktion, b, (x) => elementTeil(x, es), phaseWert);
+          const bisher = (b: Baustein) => wertAmSchritt(data.methodenwerte!, stunde, step.funktion, b, (x) => elementTeil(x, es), phaseWert);
+          const sw = schrittwahl.schrittwerte ? data.schrittwerte : undefined;
+          const zeilen = sw ? schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }) : [];
+          // Was die Tabelle nicht kennt (Großformen, neue Methoden), kommt nach allem, was sie kennt, in der bisherigen Ordnung.
+          const UNBEKANNT = -1e6;
+          wertHier = !sw
+            ? bisher
+            : (b) =>
+                schrittwert(sw, zeilen, b.kennung, methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es), phasenwert(data.methodenwerte!, step.funktion, b.kennung)) ??
+                UNBEKANNT + bisher(b);
           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
             const form = a.sozialformSchritt?.[step.id];
             for (const b of reihenfolge)
@@ -3199,7 +3213,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             0,
             reihenfolge.length,
             ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
-              phaseWert)
+              phaseWert, wertHier)
           );
         }
       }
