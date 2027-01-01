@@ -39,17 +39,37 @@ python3 -I scripts/veroeffentlichung/app_repo.py --ziel ../Szenariobaukasten
 
 ## Adressen
 
-Alle Begriffe haben Adressen unter `https://w3id.org/szenariobaukasten/`. Der w3id-Eintrag ist noch nicht beantragt. Vorschlag für
-`szenariobaukasten/.htaccess` im Repo [perma-id/w3id.org](https://github.com/perma-id/w3id.org):
+Alle Begriffe haben Adressen unter `https://w3id.org/szenariobaukasten/`. Jan hat den Eintrag am 1. Januar 2027 beantragt
+([perma-id/w3id.org PR 7718](https://github.com/perma-id/w3id.org/pull/7718), Datei `ids/szenariobaukasten/.htaccess`). Der
+Antrag leitet nur die Vokabulare weiter, weil die Ziele erreichbar sein müssen:
 
 ```apache
+# Szenariobaukasten: vocabularies (SKOS) of a lesson planning app for German teachers
+# https://vocabs.szenariobaukasten.de/
+#
+# ## Contact
+# Name: Jan Schachtschabel
+# GitHub: @janschachtschabel
+# Repository: https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare
+
 RewriteEngine on
-# Vokabulare → SkoHub-Seiten (GitHub Pages, eigene Domain)
-# Nicht einzeln veröffentlicht: Crosswalks und Entwürfe liefert die App, Teile einer Gruppe stehen auf deren Seite
-RewriteRule ^(vocab/(crosswalk__|material(anforderung|bedarf|funktion|herkunft)/).*)$ https://szenariobaukasten.de/$1 [R=302,L]
-RewriteRule ^vocab/(adaptivitaet|agentenrolle|aufgabenstruktur|feedback|raumzeit|sequenzlogik)__.*$ https://vocabs.szenariobaukasten.de/$1/ [R=302,L]
-RewriteRule ^vocab/?$ https://vocabs.szenariobaukasten.de/ [R=302,L]
-RewriteRule ^vocab/(.*)$ https://vocabs.szenariobaukasten.de/$1 [R=302,L]
-# Alles andere (Bausteine, Ontologie, JSON-LD-Kontext) → App
-RewriteRule ^(.*)$ https://szenariobaukasten.de/$1 [R=302,L]
+
+# Parts of a vocabulary group are described on the page of the group
+RewriteRule ^vocab/(adaptivitaet|agentenrolle|aufgabenstruktur|feedback|raumzeit|sequenzlogik)__ https://vocabs.szenariobaukasten.de/$1/ [R=302,L]
+
+# Vocabularies and concepts
+RewriteRule ^vocab/(.+)$ https://vocabs.szenariobaukasten.de/$1 [R=302,L]
+
+# Overview of all vocabularies
+RewriteRule ^(vocab/?)?$ https://vocabs.szenariobaukasten.de/ [R=302,L]
 ```
+
+Sobald szenariobaukasten.de läuft, kommen mit einem zweiten Antrag die Adressen der App dazu (Bausteine, Ontologie,
+JSON-LD-Kontext, Crosswalks und Entwürfe). Die erste Regel muss vor den Regeln für `vocab/` stehen, die zweite ans Ende:
+
+```apache
+RewriteRule ^(vocab/(crosswalk__|material(anforderung|bedarf|funktion|herkunft)/).*)$ https://szenariobaukasten.de/$1 [R=302,L]
+RewriteRule ^(.+)$ https://szenariobaukasten.de/$1 [R=302,L]
+```
+
+Nach der Übernahme den Hinweis in der README-Vorlage der Vokabulare streichen.
