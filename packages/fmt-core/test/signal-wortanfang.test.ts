@@ -2,8 +2,9 @@ import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
+import { createMatcher, createValidator } from '../src/index.js';
 import { compileSituationssignale } from '../src/situationssignale.js';
-import type { Scheme } from '../src/types.js';
+import type { AblaufMatchResult, Scheme } from '../src/types.js';
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -51,4 +52,19 @@ describe('Ein Signalwort zählt am Wortanfang, in Zusammensetzungen nur, wenn da
     ['beratungskontext', 'Sozialpädagogik: Fallberatung'],
     ['kreativ', 'Projektideen sammeln']
   ])('%s weiter bei: %s', (signal, text) => expect(gilt(signal, text)).toBe(true));
+});
+
+describe('Dieselbe Regel beim Lesen der Anfrage', () => {
+  const M = createMatcher(D, createValidator(D));
+  const ansatz = (t: string) => (M.lesen(t).kriterien as { ansatz?: string[] | string }).ansatz ?? [];
+  it('„wiederfinden“ und „partnerfinden“ sind kein kreativer Ansatz, „erfinden“ schon', () => {
+    expect(ansatz('Deutsch Klasse 7: Merkmale der Fabel wiederfinden')).not.toContain('kreativ');
+    expect(ansatz('Deutsch Klasse 7: eine Fabel erfinden')).toContain('kreativ');
+  });
+  it('„beschreiben“ ist in Klasse 1 kein Schreibziel', () => {
+    const methoden = (text: string) => (M.zuordnen({ modus: 'ablauf', text }) as AblaufMatchResult).schritte!.map((s) => s.baustein);
+    const mitWort = methoden('Sachunterricht Klasse 1, 45 Minuten: Tiere im Zoo beschreiben');
+    const schreibt = mitWort.filter((k) => D.bausteine.find((b) => b.kennung === k)?.schriftbedarf?.includes('schreibt'));
+    expect(schreibt).toEqual([]);
+  });
 });

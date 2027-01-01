@@ -1352,7 +1352,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /spielerisch\w*|simulationsbasiert\w*|erfahrungsbasiert\w*|handlungsorientiert\w*|situationsorientiert\w*|gamification|planspiel|rollenspiel|simulation|\b(?:lern)?spiele?\b|quizspiel/
     ],
     ['diskurs', /debatt\w*|diskurs\w*|dialogisch\w*|(?<!kurven)diskussion|pro-?contra|streitgesprach|argumentier\w*/],
-    ['kreativ', /kreativ\w*|brainstorming|ideen\s+sammeln|erfinden|design\s+thinking|geschichten\s+schreiben/],
+    ['kreativ', /kreativ\w*|brainstorming|ideen\s+sammeln|\berfinden|design\s+thinking|geschichten\s+schreiben/],
     ['visualisierung', /visualisier\w*|mindmap|mind-?map|concept-?map|plakat|sketchnote\w*|schaubild|diagramm|strukturlegen/],
     ['uebung', /intensiv\w*\s+uben|trainier\w*|automatisier\w*|abrufubung|rechenverfahren\s+uben|festigen/],
     ['diagnose-feedback', /diagnose|lernstand\w*|kurztest|abfrage|peer-?feedback|ruckmeldung\s+einholen|kompetenzorientiert\w*|individualisiert\w*/],
@@ -4090,7 +4090,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Runde 2, Vorschlag 5: in grade 1 or 2 most learners cannot write yet; without a writing goal, writing methods come last.
     currentSchreibanfang =
       /\b(?:klasse|kl\.?|jahrgang(?:sstufe)?|jgst\.?)\s*[12]\b(?![.,]\d)|\b[12]\.\s*(?:klasse|schuljahr)\b|\b(?:erst|zweit)klass\w*|\bschulanfang\w*/.test(currentRawText) &&
-      !/schreib|buchstab|\bschrift\w*|\bdiktat\w*|\bwort(?:er)?\s+(?:auf|ab)schreib/.test(currentRawText);
+      !/\b(?:(?:ab|auf|nach|mit|recht|vor|ver|grob|erst)?schreib|buchstab)|\bschrift\w*|\bdiktat\w*|\bwort(?:er)?\s+(?:auf|ab)schreib/.test(currentRawText);
     currentSemanticScores = new Map(
       // Text relevance is measured on the topic words only: "Klasse 8" or "45 Minuten" must not favour a method.
       given(anfrage.text)
