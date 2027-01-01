@@ -1,0 +1,818 @@
+{
+ "hinweis": "E neu: 300 offene WLO-Trainingsbeiträge (139 Anbieter), App heute mit Schrittwerten M1; je sichere verwendete Einzelmethode, die nicht im Plan steht, eine Hauptursache (2 wörtlich aus der Spur, sonst Opus mit Anfrage, gelesenen Merkmalen, Merkmalsliste und Spur). Nur Zählungen. Rechnung: scripts/methodenwahl/schrittwahl/luecken/",
+ "fehlende_methoden": 316,
+ "ohne_urteil": 0,
+ "ursache": {
+  "7": [
+   138,
+   43.7
+  ],
+  "2": [
+   66,
+   20.9
+  ],
+  "5": [
+   37,
+   11.7
+  ],
+  "1": [
+   22,
+   7.0
+  ],
+  "4": [
+   20,
+   6.3
+  ],
+  "6": [
+   17,
+   5.4
+  ],
+  "3": [
+   16,
+   5.1
+  ]
+ },
+ "ursache_nach_stand": {
+  "frei_feste_gewaehlt": {
+   "3": 1,
+   "7": 3,
+   "4": 2,
+   "1": 1
+  },
+  "frei_ueberstimmt": {
+   "2": 6,
+   "3": 9,
+   "7": 8,
+   "1": 6,
+   "6": 4,
+   "5": 7,
+   "4": 3
+  },
+  "gesperrt": {
+   "2": 53,
+   "1": 12,
+   "6": 7,
+   "7": 96,
+   "5": 26,
+   "4": 12,
+   "3": 4
+  },
+  "kein_kandidat": {
+   "2": 3,
+   "7": 8,
+   "3": 1,
+   "5": 2,
+   "4": 1,
+   "6": 2,
+   "1": 2
+  },
+  "ohne_spur": {
+   "6": 1,
+   "4": 1
+  },
+  "verworfen": {
+   "2": 4,
+   "5": 2,
+   "7": 23,
+   "6": 3,
+   "1": 1,
+   "4": 1,
+   "3": 1
+  }
+ },
+ "ursache_6_7": {
+  "6": {
+   "am_schritt": {
+    "fehlt": 17
+   },
+   "teil": {
+    "": 17
+   },
+   "regel_opus": {},
+   "stand_spur": {
+    "gesperrt": 7,
+    "frei_ueberstimmt": 4,
+    "verworfen": 3,
+    "ohne_spur": 1,
+    "kein_kandidat": 2
+   },
+   "regel_spur": {
+    "schrittzeit": 4,
+    "phasenwert": 2,
+    "verworfen:erreicht hier das Ziel des Schritts nicht": 2,
+    "schrittpassung": 2,
+    "stundenwert": 2,
+    "schrittzeit+fremd_fach": 1,
+    "verworfen:verletzt an dieser Stelle eine Regel des Ablaufs": 1,
+    "null": 1,
+    "schrittzeit+stark": 1,
+    "schrittzeit+raum": 1
+   },
+   "teil_spur_ueberstimmt": {
+    "phasenwert": 2,
+    "stundenwert": 2
+   }
+  },
+  "7": {
+   "am_schritt": {
+    "da": 138
+   },
+   "teil": {
+    "regel": 130,
+    "zeilen": 1,
+    "phasenwert": 2,
+    "stundenwert": 5
+   },
+   "regel_opus": {
+    "schrittzeit": 67,
+    "verworfen": 23,
+    "zeit": 10,
+    "zurueckgestellt": 9,
+    "raum": 6,
+    "schrittpassung": 3,
+    "stufe": 3,
+    "feste_methode": 3,
+    "Stufe": 2,
+    "warnt": 2,
+    "fremd_fach": 1,
+    "stark": 1
+   },
+   "stand_spur": {
+    "kein_kandidat": 8,
+    "gesperrt": 96,
+    "frei_ueberstimmt": 8,
+    "verworfen": 23,
+    "frei_feste_gewaehlt": 3
+   },
+   "regel_spur": {
+    "schrittzeit+zeit": 34,
+    "verworfen:verletzt an dieser Stelle eine Regel des Ablaufs": 13,
+    "schrittzeit": 12,
+    "verworfen:erreicht hier das Ziel des Schritts nicht": 10,
+    "schrittzeit+zeit+zurueckgestellt": 10,
+    "schrittpassung": 8,
+    "zurueckgestellt": 8,
+    "raum": 6,
+    "schrittzeit+zeit+raum": 6,
+    "schrittzeit+zeit+raum+zurueckgestellt": 5,
+    "zeit": 5,
+    "stundenwert": 5,
+    "feste_methode": 3,
+    "phasenwert": 2,
+    "zurueckgestellt+fremd_fach": 2
+   },
+   "teil_spur_ueberstimmt": {
+    "zeilen_rest": 1,
+    "phasenwert": 2,
+    "stundenwert": 5
+   }
+  }
+ },
+ "sperren_spur_einzeln": {
+  "schrittzeit": 128,
+  "zeit": 102,
+  "zurueckgestellt": 85,
+  "raum": 33,
+  "technik": 28,
+  "warnt": 10,
+  "fremd_fach": 6,
+  "taxonomie": 6,
+  "stark": 3,
+  "handlung": 3
+ },
+ "luecken_3": [
+  {
+   "gruppe": "Positionsvergleich vorher und nachher",
+   "nennungen": 4,
+   "methoden": 1,
+   "anbieter": 3,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "position-vorher-nachher"
+   ]
+  },
+  {
+   "gruppe": "Ablauf als Lerngegenstand",
+   "nennungen": 2,
+   "methoden": 1,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "ablaufkarten"
+   ]
+  },
+  {
+   "gruppe": "Aufbau der Übungsfolge",
+   "nennungen": 2,
+   "methoden": 2,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "methodische-uebungsreihe",
+    "teil-ganz-ueben"
+   ]
+  },
+  {
+   "gruppe": "Aufgabenformat der Übung",
+   "nennungen": 2,
+   "methoden": 2,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "lueckentext",
+    "schnitzeljagd"
+   ]
+  },
+  {
+   "gruppe": "Angesprochene Sinne",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "sinneserkundung"
+   ]
+  },
+  {
+   "gruppe": "Rollenablage nach dem Spiel",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "debriefing-deroling"
+   ]
+  },
+  {
+   "gruppe": "Schreiben aus dem Gedächtnis",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "laufdiktat"
+   ]
+  },
+  {
+   "gruppe": "Veranschaulichung durch Analogie",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "analogiebildung"
+   ]
+  },
+  {
+   "gruppe": "Verborgenen Aufbau erschließen",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "black-box-experiment"
+   ]
+  },
+  {
+   "gruppe": "Vorhersage vor der Beobachtung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "vbe"
+   ]
+  }
+ ],
+ "zu_grob_4": [
+  {
+   "gruppe": "lernort: zu Hause getrennt von draußen",
+   "nennungen": 6,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "heimexperiment"
+   ]
+  },
+  {
+   "gruppe": "material: Bild, Film und Ton getrennt",
+   "nennungen": 6,
+   "methoden": 3,
+   "anbieter": 6,
+   "zaehlt": true,
+   "methoden_beispiele": [
+    "bildkarten-zuordnung",
+    "karikatur-bildanalyse",
+    "lehrfilm-rezeption"
+   ]
+  },
+  {
+   "gruppe": "arbeitsgegenstand: Statistiken getrennt von Quellen",
+   "nennungen": 3,
+   "methoden": 1,
+   "anbieter": 3,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "diagramm-auswerten"
+   ]
+  },
+  {
+   "gruppe": "facharbeitsweise: Programmieren getrennt von Gestalten",
+   "nennungen": 3,
+   "methoden": 2,
+   "anbieter": 3,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "live-coding-uebung",
+    "pair-programming"
+   ]
+  },
+  {
+   "gruppe": "facharbeitsweise: Messreihe getrennt von Beobachtung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "messreihe-auswertung"
+   ]
+  },
+  {
+   "gruppe": "handlung: suchendes getrennt von genauem Lesen",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "global-selektiv-lesen"
+   ]
+  }
+ ],
+ "luecken_3_und_4": [
+  {
+   "gruppe": "lernort: zu Hause getrennt von draußen",
+   "nennungen": 6,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "heimexperiment"
+   ]
+  },
+  {
+   "gruppe": "material: Bild, Film und Ton getrennt",
+   "nennungen": 6,
+   "methoden": 3,
+   "anbieter": 6,
+   "zaehlt": true,
+   "methoden_beispiele": [
+    "bildkarten-zuordnung",
+    "karikatur-bildanalyse",
+    "lehrfilm-rezeption"
+   ]
+  },
+  {
+   "gruppe": "Positionsvergleich vorher und nachher",
+   "nennungen": 4,
+   "methoden": 1,
+   "anbieter": 3,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "position-vorher-nachher"
+   ]
+  },
+  {
+   "gruppe": "arbeitsgegenstand: Statistiken getrennt von Quellen",
+   "nennungen": 3,
+   "methoden": 1,
+   "anbieter": 3,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "diagramm-auswerten"
+   ]
+  },
+  {
+   "gruppe": "facharbeitsweise: Programmieren getrennt von Gestalten",
+   "nennungen": 3,
+   "methoden": 2,
+   "anbieter": 3,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "live-coding-uebung",
+    "pair-programming"
+   ]
+  },
+  {
+   "gruppe": "Ablauf als Lerngegenstand",
+   "nennungen": 2,
+   "methoden": 1,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "ablaufkarten"
+   ]
+  },
+  {
+   "gruppe": "Aufbau der Übungsfolge",
+   "nennungen": 2,
+   "methoden": 2,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "methodische-uebungsreihe",
+    "teil-ganz-ueben"
+   ]
+  },
+  {
+   "gruppe": "Aufgabenformat der Übung",
+   "nennungen": 2,
+   "methoden": 2,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "lueckentext",
+    "schnitzeljagd"
+   ]
+  },
+  {
+   "gruppe": "Angesprochene Sinne",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "sinneserkundung"
+   ]
+  },
+  {
+   "gruppe": "Rollenablage nach dem Spiel",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "debriefing-deroling"
+   ]
+  },
+  {
+   "gruppe": "Schreiben aus dem Gedächtnis",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "laufdiktat"
+   ]
+  },
+  {
+   "gruppe": "Veranschaulichung durch Analogie",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "analogiebildung"
+   ]
+  },
+  {
+   "gruppe": "Verborgenen Aufbau erschließen",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "black-box-experiment"
+   ]
+  },
+  {
+   "gruppe": "Vorhersage vor der Beobachtung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "vbe"
+   ]
+  },
+  {
+   "gruppe": "facharbeitsweise: Messreihe getrennt von Beobachtung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "messreihe-auswertung"
+   ]
+  },
+  {
+   "gruppe": "handlung: suchendes getrennt von genauem Lesen",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "global-selektiv-lesen"
+   ]
+  }
+ ],
+ "nicht_gelesen_5_feld": [
+  {
+   "gruppe": "technik",
+   "nennungen": 18,
+   "methoden": 5,
+   "anbieter": 13,
+   "zaehlt": true,
+   "methoden_beispiele": [
+    "digitale-messwerterfassung",
+    "erklaervideo",
+    "multiple-choice-test",
+    "pair-programming",
+    "planspiel-simulation-computer"
+   ]
+  },
+  {
+   "gruppe": "handlung",
+   "nennungen": 5,
+   "methoden": 5,
+   "anbieter": 5,
+   "zaehlt": true,
+   "methoden_beispiele": [
+    "darstellungswechsel",
+    "ecriture-automatique",
+    "kontrastvergleich",
+    "kwl-methode",
+    "lueckentext"
+   ]
+  },
+  {
+   "gruppe": "darstellungsform",
+   "nennungen": 2,
+   "methoden": 1,
+   "anbieter": 2,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "mind-mapping"
+   ]
+  },
+  {
+   "gruppe": "arbeitsgegenstand",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "ankerfall"
+   ]
+  },
+  {
+   "gruppe": "aufgabenmischung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "verschachteltes-ueben"
+   ]
+  },
+  {
+   "gruppe": "ausdruck",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "materialarbeit-enaktiv"
+   ]
+  },
+  {
+   "gruppe": "beurteilung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "multiple-choice-test"
+   ]
+  },
+  {
+   "gruppe": "facharbeitsweise",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "modellbildung"
+   ]
+  },
+  {
+   "gruppe": "hauptarbeitsform",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "serious-game"
+   ]
+  },
+  {
+   "gruppe": "produktart",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "kreatives-schreiben"
+   ]
+  },
+  {
+   "gruppe": "sozialform",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "partnerarbeit"
+   ]
+  },
+  {
+   "gruppe": "sozialformwechsel",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "placemat"
+   ]
+  },
+  {
+   "gruppe": "spielform",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "serious-game"
+   ]
+  },
+  {
+   "gruppe": "untersuchung",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "demonstrationsexperiment"
+   ]
+  },
+  {
+   "gruppe": "zielart",
+   "nennungen": 1,
+   "methoden": 1,
+   "anbieter": 1,
+   "zaehlt": false,
+   "methoden_beispiele": [
+    "quellenkritik-faktencheck"
+   ]
+  }
+ ],
+ "methoden_je_ursache": {
+  "1": {
+   "lueckentext": 7,
+   "brainstorming": 4,
+   "murmelgruppe": 1,
+   "museumsgang": 1,
+   "blitzlicht": 1,
+   "kontrastvergleich": 1,
+   "demonstrationsexperiment": 1,
+   "fantasiereise": 1,
+   "kwl-methode": 1,
+   "placemat": 1
+  },
+  "2": {
+   "schnitzeljagd": 13,
+   "erklaervideo": 6,
+   "digitale-messwerterfassung": 5,
+   "versuchsprotokoll": 4,
+   "planspiel-simulation-computer": 4,
+   "messreihe-auswertung": 3,
+   "concept-mapping": 2,
+   "standbild": 2,
+   "klassendiskussion": 2,
+   "aussagen-pruefen": 2
+  },
+  "3": {
+   "position-vorher-nachher": 4,
+   "ablaufkarten": 2,
+   "sinneserkundung": 1,
+   "schnitzeljagd": 1,
+   "laufdiktat": 1,
+   "teil-ganz-ueben": 1,
+   "debriefing-deroling": 1,
+   "black-box-experiment": 1,
+   "vbe": 1,
+   "analogiebildung": 1
+  },
+  "4": {
+   "heimexperiment": 6,
+   "lehrfilm-rezeption": 3,
+   "diagramm-auswerten": 3,
+   "pair-programming": 2,
+   "karikatur-bildanalyse": 2,
+   "bildkarten-zuordnung": 1,
+   "global-selektiv-lesen": 1,
+   "live-coding-uebung": 1,
+   "messreihe-auswertung": 1
+  },
+  "5": {
+   "digitale-messwerterfassung": 11,
+   "planspiel-simulation-computer": 3,
+   "multiple-choice-test": 2,
+   "serious-game": 2,
+   "erklaervideo": 2,
+   "mind-mapping": 2,
+   "partnerarbeit": 1,
+   "kontrastvergleich": 1,
+   "ankerfall": 1,
+   "kwl-methode": 1
+  },
+  "6": {
+   "kreatives-schreiben": 2,
+   "klassendiskussion": 2,
+   "fishbowl": 1,
+   "ergebnissicherung-plenum": 1,
+   "debriefing-deroling": 1,
+   "demonstration-nachmachen": 1,
+   "experiment": 1,
+   "mind-mapping": 1,
+   "museumsgang": 1,
+   "klassenmusizieren": 1
+  },
+  "7": {
+   "experiment": 28,
+   "lernspiel": 16,
+   "messreihe-auswertung": 10,
+   "gruppenpuzzle": 8,
+   "schnitzeljagd": 7,
+   "gestaltungsaufgabe-gruppen": 4,
+   "demonstrationsexperiment": 4,
+   "pro-contra-debatte": 4,
+   "versuchsprotokoll": 4,
+   "gruppenarbeit-klassisch": 2
+  }
+ },
+ "mass1_stichprobe": {
+  "verwendete_einzelmethoden": 467,
+  "im_plan": 62,
+  "mass1": 13.3,
+  "hinweis": "alle verwendeten Einzelmethoden der 300 Beiträge; gezählt werden nur die sicheren"
+ },
+ "obergrenze": {
+  "3+4": {
+   "methoden": 36,
+   "mass1_hoechstens": 21.0,
+   "punkte_hoechstens": 7.7
+  },
+  "5": {
+   "methoden": 37,
+   "mass1_hoechstens": 21.2,
+   "punkte_hoechstens": 7.9
+  },
+  "6": {
+   "methoden": 17,
+   "mass1_hoechstens": 16.9,
+   "punkte_hoechstens": 3.6
+  },
+  "7": {
+   "methoden": 138,
+   "mass1_hoechstens": 42.8,
+   "punkte_hoechstens": 29.6
+  },
+  "2": {
+   "methoden": 66,
+   "mass1_hoechstens": 27.4,
+   "punkte_hoechstens": 14.1
+  }
+ },
+ "doppelt": {
+  "beitraege": 60,
+  "methoden": 73,
+  "uebereinstimmung": 87.7,
+  "kappa": 0.83,
+  "kreuz": {
+   "1-1": 4,
+   "2-2": 14,
+   "2-7": 1,
+   "3-7": 1,
+   "4-4": 3,
+   "5-4": 1,
+   "5-5": 8,
+   "6-2": 1,
+   "6-6": 6,
+   "6-7": 1,
+   "7-5": 2,
+   "7-6": 2,
+   "7-7": 29
+  }
+ }
+}
