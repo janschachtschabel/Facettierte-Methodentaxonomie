@@ -5,6 +5,7 @@ import { modellUmordnen } from './methodenmodell.js';
 import { schrittwert, schrittZeilen } from './schrittwerte.js';
 import { stelleImPlan } from './phasenteil.js';
 import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
+import { fragtNachTechnik, GERAET_GETEILT, signalFelder } from './anlasslesen.js';
 import { elementGruende, elementteil, merkmalAmElement, merkmaleFehler, stundenwerte, type Stundenwerte } from './elementgewichte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
@@ -1084,7 +1085,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     // Graded: "benotet", "bewertet"; "nicht benotet", "unbenotet" or "ohne Note" say the opposite.
     ['bewertet', /\bunbenotet\w*|\bunbewertet\w*|\b(?:nicht|kein\w*)\s+(?:benotet|bewertet)\w*|\bohne\s+note\b/, () => false],
-    ['bewertet', /\b(?:benotet|bewertet)\w*|\bmit\s+note\b/, () => true],
+    // "Die Gruppe bewertet die Quelle" is what learners do, no grade.
+    ['bewertet', /\bbenotet\w*|\bbewertete[mnrs]?\b|\b(?:wird|werden|wurde)\b[^.;]*?\bbewertet\b|\bbewertet(?=\s*(?:[.,;)]|$|nach\b|mit\b))|\bmit\s+note\b/, () => true],
     ['vorwissen', /(?:kein|keine|wenig|kaum|gering\w*)\s+(?:vorwissen|vorkenntnis\w*)|ohne\s+(?:vorwissen|vorkenntnis\w*)|(?<!lese)anfanger/, () => 'gering'],
     ['vorwissen', /(?:viel|gut\w*|hoh\w*|solide\w*)\s+(?:vorwissen|vorkenntnis\w*)|fortgeschritten/, () => 'hoch'],
     ['vorwissen', /(?:etwas|mittler\w*)\s+(?:vorwissen|vorkenntnis\w*)|grundkenntnis/, () => 'mittel'],
@@ -1100,6 +1102,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /(?<!\b(?:umgang|umgehen|erfahrung\w*|leben)\s+)\b(?:mit|per|am)\s+(?:de[mnr]\s+|ihre[mnr]?\s+|eine[mnr]?\s+)?(?:eigenen\s+)?(?:smartphones?|handys?)\b(?=(?:\s+[\w-]+){0,4}?\s+(?:messen|aufnehmen|filmen|fotografier\w*|scannen|recherchier\w*|suchen|erfassen|auswerten|bestimmen|dokumentier\w*|abstimmen))/,
       () => 't-einzeln'
     ],
+    ['maxTechnik', GERAET_GETEILT, () => 't-geteilt'],
     ['maxTechnik', /tablets?\b|laptops?\b|ipads?\b|computerraum|endgerat|eigene\w*\s+gerate\b|\balle\s+haben\s+(?:\w+\s+){0,3}?gerate\b|\b(?:am|an)\s+(?:eigenen\s+|einem\s+)?(?:rechner|computer|pc)\b/, () => 't-einzeln'],
     // "kein Beamer", "ohne Beamer und Smartboard" name no projection (FMT 4.1).
     ['maxTechnik', /(?<!\b(?:ohne|kein\w*)\s+(?:[\w-]+\s+){0,3})(?:beamer|projektor|smartboard|digitale\s+tafel)/, () => 't-projektion'],
@@ -2982,7 +2985,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Context malus (FMT 4.1): rule knowledge as data (kontextmalus.ts, situation signals in data/vocab.json).
       const signale = leseSignale({
         text: currentRawText,
-        felder: a as Record<string, unknown>,
+        felder: signalFelder(a as Record<string, unknown>),
         bereich: currentArea,
         kettePruefung: Boolean(checkStepId),
         technikNichtGefragt: !currentTechAsked,
@@ -4190,7 +4193,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         (!explicitNoPc && (a.raum === 'computerraum' || a.raum === 'digital' || a.fachausstattungArt === 'rechner')) ||
         list(a.ansatz).includes('digital-ki') ||
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
-        /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||
+        fragtNachTechnik(currentRawText) ||
         KI_ALS_WERKZEUG.test(currentRawText);
       const fromText = (feld: string) => (given(anfrage[feld]) ? undefined : gelesen.erkannt.find((e) => e.feld === feld));
       const guessedFn = Boolean(fromText('lernfunktion')?.beleg.startsWith('semantisch'));

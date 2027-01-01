@@ -126,14 +126,17 @@ describe('FMT 4.1 Regelwissen', () => {
 
   it('Feldwerte der Situationssignale sind Codes ihres Schemas', () => {
     const felder = (b: Record<string, unknown> | undefined): Array<[string, unknown]> =>
-      b ? [...Object.entries((b.feld as Record<string, unknown>) || {}), ...((b.oder as Record<string, unknown>[]) || []).flatMap(felder)] : [];
-    const schemaFuer: Record<string, string> = { maxTechnik: 'technikbedarf', ansatz: 'ansatz' };
+      b ? [...Object.entries((b.feld as Record<string, unknown>) || {}), ...Object.entries((b.nichtFeld as Record<string, unknown>) || {}), ...((b.oder as Record<string, unknown>[]) || []).flatMap(felder)] : [];
+    const schemaFuer: Record<string, string> = { maxTechnik: 'technikbedarf', ansatz: 'ansatz', hauptarbeitsform: 'hauptarbeitsform' };
+    // Traits without a scheme of their own take their values from data/elementmerkmale.json.
+    const merkmale = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'elementmerkmale.json'), 'utf8')).merkmale as { id: string; werte: Record<string, string> }[];
+    const werteVon = (feld: string) => (schemaFuer[feld] ? codes(schemaFuer[feld]) : new Set(Object.keys(merkmale.find((m) => m.id === feld)?.werte ?? {})));
     let geprueft = 0;
     for (const w of D.schemes.find((s) => s.id === 'situationssignal')!.werte as unknown as Record<string, unknown>[]) {
       for (const [feld, wert] of felder(w)) {
         if (typeof wert === 'boolean') continue;
-        expect(schemaFuer[feld], `${w.id}: Feld ${feld} ohne Schema im Test`).toBeDefined();
-        for (const code of [wert].flat()) expect(codes(schemaFuer[feld]).has(String(code)), `${w.id}: ${feld}=${code}`).toBe(true);
+        expect(werteVon(feld).size, `${w.id}: Feld ${feld} ohne Werteliste`).toBeGreaterThan(0);
+        for (const code of [wert].flat()) expect(werteVon(feld).has(String(code)), `${w.id}: ${feld}=${code}`).toBe(true);
         geprueft++;
       }
     }

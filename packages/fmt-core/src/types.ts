@@ -103,6 +103,8 @@ export interface SignalBedingung {
   stufe?: string[];
   /** Request field equals the value (for list fields: contains it). */
   feld?: Record<string, string | boolean | number>;
+  /** Request field has none of these values. */
+  nichtFeld?: Record<string, string[]>;
   /** State of the matcher: a check step in the chain, or no equipment asked for. */
   zustand?: 'kettePruefung' | 'technikNichtGefragt';
   /** The chain step being filled carries this knowledge type. */

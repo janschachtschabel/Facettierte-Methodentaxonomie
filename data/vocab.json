@@ -2211,11 +2211,20 @@
         {
           "id": "praxis-handwerk",
           "label": "Handwerk, Küche oder Sport",
-          "definition": "Praktische Stunde in Küche, Werkstatt oder Sport: reine Diskursmethoden passen nicht.",
+          "definition": "Praktische Stunde in Küche, Werkstatt oder Sport: reine Diskursmethoden passen nicht. Nicht, wenn darüber gelesen oder gesprochen wird.",
           "alle": [
             "praktisch-motorisch"
           ],
-          "muster": "(?:kochkurs|lehrküche|kochen|backen|sport|schwimmen|werkstatt|handwerk|fahrrad)"
+          "muster": "\\b(?:kochkurs|lehrküche|kochen|backen|(?:schul|ball)?sport|schwimmen|handwerk|fahrrad)|(?<!schreib|lese|lern|text|ideen|zukunfts|geschichts)werkstatt",
+          "nichtFeld": {
+            "hauptarbeitsform": [
+              "diskutieren-abwaegen",
+              "lesen-deuten",
+              "zuhoeren-erarbeiten",
+              "recherchieren-praesentieren",
+              "austauschen-reflektieren"
+            ]
+          }
         },
         {
           "id": "klasse-1",
@@ -2301,8 +2310,18 @@
         {
           "id": "karikatur",
           "label": "Karikatur oder Bildanalyse",
-          "definition": "Der Text nennt Karikatur, Satire oder Bildanalyse.",
-          "muster": "(?:karikatur|satire|cartoon|bildanalyse|plakat)",
+          "definition": "Der Text nennt Karikatur, Satire oder Bildanalyse, oder ein Bild ist das Material der Stunde.",
+          "oder": [
+            {
+              "muster": "(?:karikatur|satire|cartoon|bildanalyse|plakat)"
+            },
+            {
+              "muster": "\\b(?:bild(?:er|ern|es)?|bildquellen?|bildbeschreibung|bildinterpretation|bildvergleich|fotos?|fotografien?|gemälden?|zeichnung(?:en)?|holzschnitte?|abbildung(?:en)?|flugbl[aä]tt(?:er|ern|s)?|kunstwerk(?:e|en|s)?)\\b",
+              "feld": {
+                "material": "bild-film"
+              }
+            }
+          ],
           "gewicht": 3.0
         },
         {

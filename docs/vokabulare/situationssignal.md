@@ -24,7 +24,7 @@ Szenario (FMT 4.1): Merkmal der Anfrage, das der Kern aus Text und Feldern liest
 | `kreativ` | Ideenfindung gewünscht | Die Anfrage verlangt Ideen, Kreativität oder Erfindung. |  |
 | `test` | Leistungsüberprüfung | Die Stunde enthält eine Prüfung, einen Test oder eine Benotung. |  |
 | `praktisch-motorisch` | Praktischer oder motorischer Kontext | Sport, Ästhetik, ein psychomotorischer Schritt oder praktisches Arbeiten. |  |
-| `praxis-handwerk` | Handwerk, Küche oder Sport | Praktische Stunde in Küche, Werkstatt oder Sport: reine Diskursmethoden passen nicht. |  |
+| `praxis-handwerk` | Handwerk, Küche oder Sport | Praktische Stunde in Küche, Werkstatt oder Sport: reine Diskursmethoden passen nicht. Nicht, wenn darüber gelesen oder gesprochen wird. |  |
 | `klasse-1` | Klasse 1 | Erste Klasse der Primarstufe. |  |
 | `klasse-2` | Klasse 2 | Zweite Klasse der Primarstufe. |  |
 | `klasse-5-6` | Klasse 5 oder 6 | Erste Jahrgänge der Sekundarstufe I. |  |
@@ -35,7 +35,7 @@ Szenario (FMT 4.1): Merkmal der Anfrage, das der Kern aus Text und Feldern liest
 | `zeichnen-ohne-bewegung` | Zeichnen ohne Bewegung | Bildnerische Stunde (Zeichnen, Bildanalyse) ohne Tanz, Theater oder Sport. |  |
 | `perspektivkonstruktion` | Konstruktives Zeichnen | Zentralperspektive oder Konstruktion mit Lineal und Geodreieck. |  |
 | `theater` | Theater oder Szene | Der Text nennt Theater, Szene oder Rollenspiel. |  |
-| `karikatur` | Karikatur oder Bildanalyse | Der Text nennt Karikatur, Satire oder Bildanalyse. |  |
+| `karikatur` | Karikatur oder Bildanalyse | Der Text nennt Karikatur, Satire oder Bildanalyse, oder ein Bild ist das Material der Stunde. |  |
 | `tandem` | Sprachtandem | Der Text nennt Tandem, Zweisprachigkeit oder Sprachpartner, oder die Stunde ist eine Sprachstunde. |  |
 | `latein` | Alte Sprache | Latein oder Altgriechisch: keine Sprechpartner im Tandem. |  |
 | `beratungskontext` | Beratungsberuf | Supervision, Fallberatung oder ein pädagogischer, pflegerischer, therapeutischer Beruf. |  |

@@ -24,6 +24,7 @@ AUSSAGEN = [
     ('messreihe-auswertung', FACH, [], ['mathe-informatik'], 'Daten erheben und auswerten gehört auch zur Mathematik.'),
     ('erklaervideo', ANLASS, ['medienproduktion'], [], 'Das Video wird angesehen, nicht hergestellt.'),
     ('erklaervideo', 'requirements.technology', ['t-einzeln'], ['t-projektion'], 'Die Varianten nennen die gemeinsame Sichtung per Beamer.'),
+    ('planspiel-simulation-computer', ANLASS, ['rechnerraum'], [], 'Die Methode braucht Geräte, keinen Computerraum; das regelt schon der Technikbedarf.'),
     ('lernspiel', 'learning_state.requires', ['erstwissen-ungesichert'], [], 'Das Spiel wiederholt auch Stoff früherer Stunden und steht dann am Anfang.'),
     ('lernspiel', STUFE, ['sek2', 'erwachsenenbildung'], [], 'Die Begründung nennt nur, wo Lernspiele üblich sind, kein Hindernis.'),
     ('lernspiel', 'task.knowledge_type', [], ['konzepte'], 'Zuordnungs- und Domino-Spiele üben auch Begriffe und Zusammenhänge.'),
