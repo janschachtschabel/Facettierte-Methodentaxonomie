@@ -50,7 +50,7 @@ import { KennungIndex } from './kennung.js';
 import { raumBietet, raumFehlt, setztKiEin, ungedeckterBedarf, type BedarfLuecke } from './bedarf.js';
 import { baueSituation, raumKlasse, type Annahme, type Situation } from './situation.js';
 import { extractSubjectAndTopic, FACHBEREICH_ZU_FACH } from './thema.js';
-import { RAUM_REGELN } from './raumwoerter.js';
+import { ONLINE_TERMIN, RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
 import { FUNCTION_SHARE, phaseBudgets, stretch } from './zeitverteilung.js';
@@ -120,6 +120,7 @@ export const schrittwahl: {
   gelesen: boolean;
   phasenteil: boolean;
   schrittFaktor: number;
+  hauptschrittFrei: boolean;
   spezialRegel: 'an' | 'eng' | 'aus';
   leitmethode: 'aus' | 'erste' | 'summe' | 'minuten';
   leitAnzahl: number;
@@ -135,7 +136,11 @@ export const schrittwahl: {
   // Zeitregel je Schritt: Eine Methode gilt als passend für den Schritt, wenn ihre Mindestdauer höchstens das
   // schrittFaktor-Fache der Schrittzeit ist (FMT_SCHRITT_FAKTOR). 1,5 seit 31.12.: WLO-Methode im Plan 8,7 → 11,1 %,
   // Prüffälle 7,5 → 10,7 %, gesichert; Pläne nicht länger, keine Methode unter ihrer Mindestdauer (schrittwahl/ERGEBNIS.md 1b).
-  schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 1.5),
+  // 2 seit 1.1.2027, zusammen mit hauptschrittFrei: WLO +1,4 (0,6 bis 2,0), zurückgehaltene Abläufe +0,3 (0,2 bis 0,4), nirgends
+  // gesichert schlechter. 2,5 brächte an WLO mehr, aber gesichert mehr stumme Impulse (docs/qualitaet/2027-01-01-zeitregeln.md).
+  schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 2),
+  // Im Hauptschritt sperrt nur die restliche Stundenzeit, nicht die Schrittzeit (FMT_HAUPTSCHRITT_FREI=aus: auch dort der Faktor).
+  hauptschrittFrei: !(typeof process !== 'undefined' && process.env?.FMT_HAUPTSCHRITT_FREI === 'aus'),
   // Spezialisierte Methode ohne Anlass kommt in Arbeitsphasen nach hinten (Regel vom 11.12.). Seit 31.12. „eng“: nur noch für
   // SPEZIAL_NUR_MIT_ANLASS (FMT_SPEZIALREGEL=an alle, =aus keine). Gemessen: ×1,5 mit Regel aus WLO-Methode im Plan 8,7 → 16,0 %,
   // Prüffälle 7,5 → 14,6 %, gesichert; Gegenprobe (Sonnet, 257 Fälle): neu gewählte spezialisierte Methoden „passt gut“ 37,2 %
@@ -909,8 +914,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['450', 'Philosophie'],
     ['520', 'Religion']
   ]);
-  /** Lesson length assumed for a plan when the request names no time. */
+  /** Session length assumed for a plan when the request names no time: one lesson at school, a double period elsewhere. */
   const STANDARD_STUNDE_MIN = 45;
+  const STANDARD_DOPPELSTUNDE_MIN = 90;
+  const DOPPELSTUNDE_STUFEN = new Set(['berufsbildung', 'hochschule', 'erwachsenenbildung']);
+  const standardzeit = (stufe: unknown) => (DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN);
   /** Practical rooms of vocational education. */
   const PRAXISRAEUME = new Set(['werkraum', 'lehrkueche', 'fachraum']);
   /** Fields whose rules read negations themselves ("ohne Tablets", "ohne Vorbereitung"); all others read the text without negated phrases. */
@@ -1112,7 +1120,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
     ['raumzeit', /asynchron|selbstlernphase/, () => ['asynchron']],
-    ['raumzeit', /online|distanz|videokonferenz|fernunterricht/, () => ['distanz']],
+    ['raumzeit', ONLINE_TERMIN, () => ['distanz']],
     // Number of sessions of a unit ("über 4 Termine", "6 Sitzungen", "3 Doppelstunden").
     [
       'termine',
@@ -1245,7 +1253,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Endurance, strength or fitness training follows the training chain, not "demonstrate – practise – apply".
     [
       'zielart',
-      /\b(?:ausdauer|kondition|kraft|fitness|intervall|zirkel)\w*training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkondition(?:straining|sschulung)?\b|\bcooper-?test\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bkraftigung\w*|\bfunktionsgymnastik\w*/,
+      /\b(?:ausdauer|kondition|kraft|fitness|intervall|zirkel)\w*training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\b(?:langstrecken|tempo)lauf\w*|\b(?:distanz|langstrecken?)\s+laufen\b|\bkondition(?:straining|sschulung)?\b|\bcooper-?test\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bkraftigung\w*|\bfunktionsgymnastik\w*/,
       () => 'kondition'
     ],
     // A product must be named: "schreiben", "zeichnen" or "gestalten" alone are everyday verbs.
@@ -3129,7 +3137,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       };
       // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
       const schwach = (b: Baustein) => !currentMentions.has(b.kennung) && !gebunden(step) && fremd(b);
-      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap * schrittwahl.schrittFaktor;
+      const schrittzeitFrei = schrittwahl.hauptschrittFrei && step.rolle === 'haupt';
+      const passtSchritt = (b: Baustein) => stepCap == null || schrittzeitFrei || b.dauerMin <= stepCap * schrittwahl.schrittFaktor;
       const geordnet = cands.some(schwach)
         ? [
           ...cands.filter((b) => !stark(b) && !schwach(b) && passtSchritt(b)),
@@ -4510,12 +4519,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           ...mitNachweis(nachweisWunsch(a, ketten[0]))
         });
       }
-      // Without a time frame a plan would take every method at full length; assume one lesson instead.
+      // Without a time frame a plan would take every method at full length; assume the usual session instead.
       const zeitAngenommen = !given(a.zeitMin);
-      if (zeitAngenommen) a.zeitMin = STANDARD_STUNDE_MIN;
+      const angenommeneZeit = standardzeit(a.bildungsstufe);
+      if (zeitAngenommen) a.zeitMin = angenommeneZeit;
       let res = ablauf(a, ketten[0]);
       res.kettenGrund = regelGrund || undefined;
-      const zeitAnnahme = `Keine Zeitangabe: eine Stunde von ${STANDARD_STUNDE_MIN} Minuten angenommen.`;
+      const zeitAnnahme = `Keine Zeitangabe: eine ${angenommeneZeit === STANDARD_STUNDE_MIN ? 'Stunde' : 'Doppelstunde'} von ${angenommeneZeit} Minuten angenommen.`;
       if (zeitAngenommen) res.annahmen = [...(res.annahmen || []), zeitAnnahme];
       // A chain guessed from a verb that the frame cannot fill (e.g. too few people) gives way to the general concept chain.
       const general = chains.get('konzeptaufbau');
@@ -4642,7 +4652,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ...mitNachweis(nachweisWunsch(a, ketten[0])),
         pflichtangaben: pflichtangaben(bewegungsKette(ketten[0]), [
           ...zielAnnahmen,
-          ...(zeitAngenommen ? [{ feld: 'zeit', wert: STANDARD_STUNDE_MIN, grund: zeitAnnahme }] : [])
+          ...(zeitAngenommen ? [{ feld: 'zeit', wert: angenommeneZeit, grund: zeitAnnahme }] : [])
         ])
       });
     } finally {

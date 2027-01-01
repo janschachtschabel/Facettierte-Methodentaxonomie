@@ -1,0 +1,302 @@
+{
+ "hinweis": "H2-Vorfrage: alle Gründe, aus denen verwendete Einzelmethoden der WLO-Trainingsbeiträge (1.113 Beiträge, 1.642 verwendete Methoden; offen, ohne D2, L3, E300) nicht im Plan stehen; Kern c1461cbf (F2), M1 mit Text. kk: kein Kandidat, kf: Kandidat gesperrt, zr: vom Vorfilter zurückgestellt (Regel des Malus), uv: vor der gewählten versucht und verworfen. n = verwendete Methoden mit diesem Grund (mehrere Gründe je Methode möglich), einziger_grund = davon ohne weiteren Grund. „überstimmt danach“ (351) hat keinen Sperrgrund und fehlt hier. unter_s: Regeln mit weniger als s Methoden und ihre Methoden. mind3_nie_im_plan: Kennungen, die mindestens dreimal verwendet werden und nie im Plan stehen. Rechnung: scripts/methodenwahl/schrittwahl/gewichte/h2_gruende.py (Einordnung) und g0_verbleib.py.",
+ "gruppen": {
+  "ueberstimmt": 562,
+  "im_plan": 306,
+  "kein_kandidat": 145,
+  "kandidat_fest": 609,
+  "ohne_messpunkt": 20
+ },
+ "regeln": {
+  "kf:zeit": {
+   "n": 317,
+   "einziger_grund": 160
+  },
+  "uv:erreicht hier das Ziel des Schritts nicht": {
+   "n": 160,
+   "einziger_grund": 160
+  },
+  "zr:monolith": {
+   "n": 88,
+   "einziger_grund": 0
+  },
+  "kf:schrittzeit": {
+   "n": 70,
+   "einziger_grund": 36
+  },
+  "kf:fremd_fach": {
+   "n": 60,
+   "einziger_grund": 3
+  },
+  "kf:raum": {
+   "n": 58,
+   "einziger_grund": 14
+  },
+  "kk:rahmen:nicht vorgesehen für: Distanz": {
+   "n": 54,
+   "einziger_grund": 33
+  },
+  "uv:verletzt an dieser Stelle eine Regel des Ablaufs": {
+   "n": 51,
+   "einziger_grund": 51
+  },
+  "kk:ziel_des_schritts": {
+   "n": 47,
+   "einziger_grund": 15
+  },
+  "kf:warnt": {
+   "n": 42,
+   "einziger_grund": 27
+  },
+  "zr:anlass-fehlt-kreativ": {
+   "n": 34,
+   "einziger_grund": 20
+  },
+  "kf:handlung": {
+   "n": 31,
+   "einziger_grund": 25
+  },
+  "kk:wissensart": {
+   "n": 30,
+   "einziger_grund": 15
+  },
+  "zr:anlass-fehlt-karikatur": {
+   "n": 27,
+   "einziger_grund": 20
+  },
+  "zr:anlass-fehlt-rechnerraum": {
+   "n": 27,
+   "einziger_grund": 24
+  },
+  "kk:stufe": {
+   "n": 23,
+   "einziger_grund": 17
+  },
+  "zr:ohne_regel": {
+   "n": 22,
+   "einziger_grund": 0
+  },
+  "kf:technik": {
+   "n": 21,
+   "einziger_grund": 3
+  },
+  "kf:stark": {
+   "n": 20,
+   "einziger_grund": 12
+  },
+  "zr:digitalOhneTechnik": {
+   "n": 18,
+   "einziger_grund": 0
+  },
+  "kf:genannt": {
+   "n": 17,
+   "einziger_grund": 3
+  },
+  "kk:keine_lernfunktion": {
+   "n": 15,
+   "einziger_grund": 4
+  },
+  "zr:mehrtaegigImKurzbudget": {
+   "n": 13,
+   "einziger_grund": 3
+  },
+  "kk:ziel_nicht_erreicht": {
+   "n": 11,
+   "einziger_grund": 0
+  },
+  "kf:taxonomie": {
+   "n": 8,
+   "einziger_grund": 1
+  },
+  "zr:fachfremdOhneAnker": {
+   "n": 7,
+   "einziger_grund": 0
+  },
+  "zr:anlass-fehlt-kontroverse": {
+   "n": 6,
+   "einziger_grund": 6
+  },
+  "kf:spezial": {
+   "n": 6,
+   "einziger_grund": 5
+  },
+  "zr:anlass-fehlt-medienproduktion": {
+   "n": 6,
+   "einziger_grund": 3
+  },
+  "kk:rahmen:braucht: Ort außerhalb des Gebäudes": {
+   "n": 5,
+   "einziger_grund": 3
+  },
+  "zr:diskursInDerPraxis": {
+   "n": 5,
+   "einziger_grund": 5
+  },
+  "kk:rahmen:braucht mindestens N min": {
+   "n": 4,
+   "einziger_grund": 4
+  },
+  "kk:rahmen:braucht: Gerät je Person": {
+   "n": 3,
+   "einziger_grund": 1
+  },
+  "zr:stufeHoch": {
+   "n": 3,
+   "einziger_grund": 2
+  },
+  "zr:anlass-fehlt-theater": {
+   "n": 3,
+   "einziger_grund": 3
+  },
+  "zr:summativOhneTest": {
+   "n": 2,
+   "einziger_grund": 0
+  },
+  "zr:schriftGering": {
+   "n": 2,
+   "einziger_grund": 1
+  },
+  "kk:rahmen:braucht: Bewegungsfläche": {
+   "n": 2,
+   "einziger_grund": 1
+  },
+  "zr:anlass-fehlt-debatte": {
+   "n": 2,
+   "einziger_grund": 0
+  },
+  "kk:rahmen:braucht: Wand- oder Tafelfläche": {
+   "n": 1,
+   "einziger_grund": 0
+  },
+  "zr:geraetearbeit-online-werkzeug": {
+   "n": 1,
+   "einziger_grund": 0
+  },
+  "kk:rahmen:braucht: Fachausstattung": {
+   "n": 1,
+   "einziger_grund": 0
+  },
+  "zr:anlass-fehlt-programmieren": {
+   "n": 1,
+   "einziger_grund": 1
+  },
+  "kk:rahmen:braucht: Schreibplatz": {
+   "n": 1,
+   "einziger_grund": 1
+  }
+ },
+ "unter_10": {
+  "regeln": 20,
+  "methoden": 69
+ },
+ "unter_5": {
+  "regeln": 13,
+  "methoden": 26
+ },
+ "unter_3": {
+  "regeln": 9,
+  "methoden": 13
+ },
+ "unter_1": {
+  "regeln": 0,
+  "methoden": 0
+ },
+ "mind3_nie_im_plan": 46,
+ "mind3_gesamt": 111,
+ "mind3_nie_im_plan_liste": [
+  "digitale-messwerterfassung",
+  "versuchsprotokoll",
+  "museumsgang",
+  "gespraechskreis",
+  "gestaltungsaufgabe-gruppen",
+  "ablaufkarten",
+  "position-vorher-nachher",
+  "serious-game",
+  "scaffolding-hilfen",
+  "aussagen-pruefen",
+  "lernpodcast-hoeren",
+  "placemat",
+  "satzmuster-redemittel",
+  "schneeball-verfahren",
+  "heimexperiment",
+  "sinneserkundung",
+  "schreibgespraech",
+  "pantomime-ratespiel",
+  "stilleuebung",
+  "referat",
+  "modellexperiment",
+  "entdeckendes-lernen",
+  "kriterienurteil",
+  "wirkungskette",
+  "punktabfrage",
+  "hoeren-hoerauftraege",
+  "soziometrie-aufstellung",
+  "peer-feedback-rubric",
+  "quellenkritik-faktencheck",
+  "kriterien-kartensortierung",
+  "gefuehlskarten",
+  "podiumsdiskussion",
+  "concept-mapping",
+  "kugellager",
+  "vbe",
+  "klassenspaziergang",
+  "meldekette",
+  "murmelgruppe",
+  "world-cafe",
+  "stop-motion-erklaerfilm",
+  "revision-zweitversuch",
+  "bestimmungsuebung",
+  "partnerabgleich",
+  "fehleranalyse",
+  "informationsluecke",
+  "materialarbeit-enaktiv"
+ ],
+ "mind3_nie_im_plan_zahl": {
+  "digitale-messwerterfassung": 19,
+  "versuchsprotokoll": 18,
+  "museumsgang": 17,
+  "gespraechskreis": 16,
+  "gestaltungsaufgabe-gruppen": 15,
+  "ablaufkarten": 15,
+  "position-vorher-nachher": 14,
+  "serious-game": 10,
+  "scaffolding-hilfen": 10,
+  "aussagen-pruefen": 10,
+  "lernpodcast-hoeren": 9,
+  "placemat": 8,
+  "satzmuster-redemittel": 8,
+  "schneeball-verfahren": 7,
+  "heimexperiment": 7,
+  "sinneserkundung": 6,
+  "schreibgespraech": 6,
+  "pantomime-ratespiel": 6,
+  "stilleuebung": 6,
+  "referat": 6,
+  "modellexperiment": 6,
+  "entdeckendes-lernen": 6,
+  "kriterienurteil": 6,
+  "wirkungskette": 6,
+  "punktabfrage": 5,
+  "hoeren-hoerauftraege": 5,
+  "soziometrie-aufstellung": 5,
+  "peer-feedback-rubric": 5,
+  "quellenkritik-faktencheck": 5,
+  "kriterien-kartensortierung": 4,
+  "gefuehlskarten": 4,
+  "podiumsdiskussion": 4,
+  "concept-mapping": 4,
+  "kugellager": 4,
+  "vbe": 4,
+  "klassenspaziergang": 3,
+  "meldekette": 3,
+  "murmelgruppe": 3,
+  "world-cafe": 3,
+  "stop-motion-erklaerfilm": 3,
+  "revision-zweitversuch": 3,
+  "bestimmungsuebung": 3,
+  "partnerabgleich": 3,
+  "fehleranalyse": 3,
+  "informationsluecke": 3,
+  "materialarbeit-enaktiv": 3
+ }
+}

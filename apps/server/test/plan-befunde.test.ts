@@ -73,17 +73,17 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     // Until E3–E8 the shortest plan for this text overran the assumed 45 minutes, so /plan fell back to one phase with
     // the hint "Keine Dauer angegeben: … angenommen" (briefings.ts). Since E3–E8 the time distribution fits every chain
     // into the budget, and since FMT 4.1 (Entscheidung 3) a step that does not fit stays open instead of overrunning: the
-    // text now gets a plan of the assumed 45 minutes. B3 still holds: the assumption is stated as such, and no hint
-    // presents the 45 minutes as the requested time.
+    // text now gets a plan of the assumed length, 90 minutes in adult education. B3 still holds: the assumption is stated
+    // as such, and no hint presents it as the requested time.
     for (const p of [await rest({ text }), await mcp({ text })]) {
       expect(p.modus).not.toBe('phase');
       expect(p.thematischeTabelle?.length).toBeGreaterThan(0);
-      expect(p.pruefung.dauerMin).toBeLessThanOrEqual(45);
+      expect(p.pruefung.dauerMin).toBeLessThanOrEqual(90);
       expect(p.pflichtangaben.fehlt).toContain('zeit');
-      expect(p.pflichtangaben.angenommen).toContainEqual(expect.objectContaining({ feld: 'zeit', wert: 45, grund: expect.stringMatching(/Keine Zeitangabe/) }));
+      expect(p.pflichtangaben.angenommen).toContainEqual(expect.objectContaining({ feld: 'zeit', wert: 90, grund: expect.stringMatching(/Keine Zeitangabe/) }));
       for (const h of [p.hinweis, ...(p.hinweise || [])].filter(Boolean)) {
         expect(h).not.toMatch(/^\d+ Minuten reichen nicht/);
-        expect(h).not.toMatch(/45 Minuten/);
+        expect(h).not.toMatch(/90 Minuten/);
       }
     }
   });

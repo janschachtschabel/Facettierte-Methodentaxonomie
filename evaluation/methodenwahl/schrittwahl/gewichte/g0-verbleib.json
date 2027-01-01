@@ -1,0 +1,354 @@
+{
+ "hinweis": "Vor G1: verwendete Einzelmethoden der WLO-Trainingsbeiträge (offen, ohne D2, L3, E300), Kern c1461cbf (F2) mit M1 und Text, lokaler Messpunkt; Rechnung scripts/methodenwahl/schrittwahl/gewichte/g0_verbleib.py",
+ "faelle": {
+  "bekannt": 270,
+  "angenommen_45": 843
+ },
+ "bekannt": {
+  "gruppen": {
+   "ueberstimmt": 135,
+   "im_plan": 81,
+   "kandidat_fest": 142,
+   "kein_kandidat": 33,
+   "ohne_messpunkt": 8
+  },
+  "kein_kandidat_ursache": {
+   "rahmen": 19,
+   "ziel_des_schritts": 10,
+   "wissensart": 7,
+   "stufe": 3,
+   "keine_lernfunktion": 1,
+   "ziel_nicht_erreicht": 1
+  },
+  "kein_kandidat_kombination": {
+   "rahmen": 14,
+   "rahmen+ziel_des_schritts": 5,
+   "wissensart": 5,
+   "ziel_des_schritts": 3,
+   "stufe": 3,
+   "wissensart+ziel_des_schritts": 2,
+   "keine_lernfunktion+ziel_nicht_erreicht": 1
+  },
+  "kandidat_fest_grund": {
+   "zurueckgestellt": 57,
+   "zeit": 53,
+   "schrittzeit": 24,
+   "warnt": 16,
+   "fremd_fach": 16,
+   "raum": 14,
+   "handlung": 6,
+   "technik": 5,
+   "stark": 3,
+   "spezial": 1
+  },
+  "kandidat_fest_kombination": {
+   "zeit": 33,
+   "zurueckgestellt": 26,
+   "warnt": 13,
+   "schrittzeit": 13,
+   "raum": 6,
+   "zeit+zurueckgestellt": 6,
+   "handlung": 6,
+   "fremd_fach+zurueckgestellt": 5,
+   "raum+zeit+zurueckgestellt": 5,
+   "schrittzeit+zurueckgestellt": 5,
+   "fremd_fach+schrittzeit": 4,
+   "technik+zurueckgestellt": 4,
+   "stark": 2,
+   "fremd_fach+zeit+zurueckgestellt": 2,
+   "fremd_fach+warnt+zurueckgestellt": 1
+  },
+  "zurueckgestellt_regeln": {
+   "anlass-fehlt-karikatur": 13,
+   "ohne_regel": 7,
+   "anlass-fehlt-kreativ": 7,
+   "monolith": 7,
+   "mehrtaegigImKurzbudget": 5,
+   "digitalOhneTechnik": 5,
+   "anlass-fehlt-rechnerraum": 4,
+   "anlass-fehlt-kontroverse": 3,
+   "diskursInDerPraxis": 2,
+   "anlass-fehlt-debatte": 2,
+   "anlass-fehlt-medienproduktion": 2,
+   "anlass-fehlt-theater": 1,
+   "stufeHoch": 1,
+   "geraetearbeit-online-werkzeug": 1,
+   "schriftGering": 1
+  },
+  "ueberstimmt_vor_gewaehlter_grund": {
+   "erreicht hier das Ziel des Schritts nicht": 33,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 12
+  },
+  "ueberstimmt_danach_rang": {
+   "ueber10": 20,
+   "1": 19,
+   "2": 16,
+   "3-5": 22,
+   "6-10": 13
+  },
+  "ueberstimmt_danach_rang_q25_50_75": [
+   2.0,
+   3.0,
+   9.0
+  ],
+  "ueberstimmt_danach_abstand": {
+   "ueber2": 47,
+   "1-2": 18,
+   "0.25-0.5": 3,
+   "0.5-1": 12,
+   "0-0.25": 6,
+   "eigener_hoeher": 4
+  },
+  "ueberstimmt_danach_abstand_q25_50_75": [
+   0.83,
+   2.111,
+   3.475
+  ],
+  "ueberstimmt_danach_art": {
+   "anderer_wert_hoeher": 64,
+   "anderer_wert_hoeher_phase": 21,
+   "feste_methode_gewaehlt": 5
+  },
+  "ueberstimmt_danach_rolle": {
+   "rand": 35,
+   "haupt": 45,
+   "sicherung": 10
+  }
+ },
+ "angenommen_45": {
+  "gruppen": {
+   "ueberstimmt": 427,
+   "im_plan": 225,
+   "kein_kandidat": 112,
+   "kandidat_fest": 467,
+   "ohne_messpunkt": 12
+  },
+  "kein_kandidat_ursache": {
+   "rahmen": 52,
+   "ziel_des_schritts": 37,
+   "wissensart": 23,
+   "stufe": 20,
+   "keine_lernfunktion": 14,
+   "ziel_nicht_erreicht": 10
+  },
+  "kein_kandidat_kombination": {
+   "rahmen": 29,
+   "rahmen+ziel_des_schritts": 14,
+   "stufe": 14,
+   "ziel_des_schritts": 12,
+   "keine_lernfunktion+ziel_nicht_erreicht": 10,
+   "wissensart": 10,
+   "rahmen+wissensart": 7,
+   "stufe+ziel_des_schritts": 5,
+   "wissensart+ziel_des_schritts": 5,
+   "keine_lernfunktion": 4,
+   "rahmen+stufe": 1,
+   "rahmen+wissensart+ziel_des_schritts": 1
+  },
+  "kandidat_fest_grund": {
+   "zeit": 264,
+   "zurueckgestellt": 194,
+   "schrittzeit": 46,
+   "fremd_fach": 44,
+   "raum": 44,
+   "warnt": 26,
+   "handlung": 25,
+   "stark": 17,
+   "genannt": 17,
+   "technik": 16,
+   "taxonomie": 8,
+   "spezial": 5
+  },
+  "kandidat_fest_kombination": {
+   "zeit": 127,
+   "zurueckgestellt": 63,
+   "zeit+zurueckgestellt": 60,
+   "schrittzeit": 23,
+   "handlung": 19,
+   "raum+zeit": 16,
+   "warnt": 14,
+   "fremd_fach+zeit+zurueckgestellt": 13,
+   "fremd_fach+zurueckgestellt": 13,
+   "fremd_fach+schrittzeit": 11,
+   "stark": 10,
+   "raum": 8,
+   "technik+zurueckgestellt": 8,
+   "warnt+zurueckgestellt": 8,
+   "raum+zeit+zurueckgestellt": 8
+  },
+  "zurueckgestellt_regeln": {
+   "monolith": 81,
+   "anlass-fehlt-kreativ": 27,
+   "anlass-fehlt-rechnerraum": 23,
+   "ohne_regel": 15,
+   "anlass-fehlt-karikatur": 14,
+   "digitalOhneTechnik": 13,
+   "mehrtaegigImKurzbudget": 8,
+   "fachfremdOhneAnker": 7,
+   "anlass-fehlt-medienproduktion": 4,
+   "anlass-fehlt-kontroverse": 3,
+   "diskursInDerPraxis": 3,
+   "stufeHoch": 2,
+   "anlass-fehlt-theater": 2,
+   "summativOhneTest": 2,
+   "schriftGering": 1
+  },
+  "ueberstimmt_vor_gewaehlter_grund": {
+   "erreicht hier das Ziel des Schritts nicht": 127,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 39
+  },
+  "ueberstimmt_danach_rang": {
+   "ueber10": 60,
+   "1": 65,
+   "6-10": 57,
+   "2": 27,
+   "3-5": 52
+  },
+  "ueberstimmt_danach_rang_q25_50_75": [
+   2.0,
+   5.0,
+   10.0
+  ],
+  "ueberstimmt_danach_abstand": {
+   "ueber2": 123,
+   "0.5-1": 34,
+   "1-2": 52,
+   "eigener_hoeher": 19,
+   "0-0.25": 17,
+   "0.25-0.5": 16
+  },
+  "ueberstimmt_danach_abstand_q25_50_75": [
+   0.655,
+   1.752,
+   3.683
+  ],
+  "ueberstimmt_danach_art": {
+   "anderer_wert_hoeher": 172,
+   "feste_methode_gewaehlt": 32,
+   "anderer_wert_hoeher_phase": 57
+  },
+  "ueberstimmt_danach_rolle": {
+   "rand": 109,
+   "haupt": 129,
+   "sicherung": 23
+  }
+ },
+ "gesamt": {
+  "gruppen": {
+   "ueberstimmt": 562,
+   "im_plan": 306,
+   "kein_kandidat": 145,
+   "kandidat_fest": 609,
+   "ohne_messpunkt": 20
+  },
+  "kein_kandidat_ursache": {
+   "rahmen": 71,
+   "ziel_des_schritts": 47,
+   "wissensart": 30,
+   "stufe": 23,
+   "keine_lernfunktion": 15,
+   "ziel_nicht_erreicht": 11
+  },
+  "kein_kandidat_kombination": {
+   "rahmen": 43,
+   "rahmen+ziel_des_schritts": 19,
+   "stufe": 17,
+   "ziel_des_schritts": 15,
+   "wissensart": 15,
+   "keine_lernfunktion+ziel_nicht_erreicht": 11,
+   "wissensart+ziel_des_schritts": 7,
+   "rahmen+wissensart": 7,
+   "stufe+ziel_des_schritts": 5,
+   "keine_lernfunktion": 4,
+   "rahmen+stufe": 1,
+   "rahmen+wissensart+ziel_des_schritts": 1
+  },
+  "kandidat_fest_grund": {
+   "zeit": 317,
+   "zurueckgestellt": 251,
+   "schrittzeit": 70,
+   "fremd_fach": 60,
+   "raum": 58,
+   "warnt": 42,
+   "handlung": 31,
+   "technik": 21,
+   "stark": 20,
+   "genannt": 17,
+   "taxonomie": 8,
+   "spezial": 6
+  },
+  "kandidat_fest_kombination": {
+   "zeit": 160,
+   "zurueckgestellt": 89,
+   "zeit+zurueckgestellt": 66,
+   "schrittzeit": 36,
+   "warnt": 27,
+   "handlung": 25,
+   "fremd_fach+zurueckgestellt": 18,
+   "raum+zeit": 17,
+   "fremd_fach+zeit+zurueckgestellt": 15,
+   "fremd_fach+schrittzeit": 15,
+   "raum": 14,
+   "raum+zeit+zurueckgestellt": 13,
+   "technik+zurueckgestellt": 12,
+   "stark": 12,
+   "warnt+zurueckgestellt": 9
+  },
+  "zurueckgestellt_regeln": {
+   "monolith": 88,
+   "anlass-fehlt-kreativ": 34,
+   "anlass-fehlt-karikatur": 27,
+   "anlass-fehlt-rechnerraum": 27,
+   "ohne_regel": 22,
+   "digitalOhneTechnik": 18,
+   "mehrtaegigImKurzbudget": 13,
+   "fachfremdOhneAnker": 7,
+   "anlass-fehlt-kontroverse": 6,
+   "anlass-fehlt-medienproduktion": 6,
+   "diskursInDerPraxis": 5,
+   "stufeHoch": 3,
+   "anlass-fehlt-theater": 3,
+   "summativOhneTest": 2,
+   "schriftGering": 2
+  },
+  "ueberstimmt_vor_gewaehlter_grund": {
+   "erreicht hier das Ziel des Schritts nicht": 160,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 51
+  },
+  "ueberstimmt_danach_rang": {
+   "ueber10": 80,
+   "1": 84,
+   "6-10": 70,
+   "2": 43,
+   "3-5": 74
+  },
+  "ueberstimmt_danach_rang_q25_50_75": [
+   2.0,
+   4.0,
+   10.0
+  ],
+  "ueberstimmt_danach_abstand": {
+   "ueber2": 170,
+   "1-2": 70,
+   "0.5-1": 46,
+   "eigener_hoeher": 23,
+   "0-0.25": 23,
+   "0.25-0.5": 19
+  },
+  "ueberstimmt_danach_abstand_q25_50_75": [
+   0.752,
+   1.844,
+   3.662
+  ],
+  "ueberstimmt_danach_art": {
+   "anderer_wert_hoeher": 236,
+   "feste_methode_gewaehlt": 37,
+   "anderer_wert_hoeher_phase": 78
+  },
+  "ueberstimmt_danach_rolle": {
+   "rand": 144,
+   "haupt": 174,
+   "sicherung": 33
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "hinweis": "G5-Zeit: verwendete Einzelmethoden der WLO-Trainingsbeiträge (offen, ohne D2 und L3), App mit M1 und Text; Rechnung scripts/methodenwahl/schrittwahl/gewichte/g5_zeit_zaehlung.py",
+ "faelle": {
+  "bekannt": 270,
+  "angenommen_45": 843
+ },
+ "verwendete_methoden": {
+  "bekannt": {
+   "im_plan": 68,
+   "frei": 119,
+   "nur_schrittzeit": 23,
+   "stundenzeit": 28,
+   "andere_sperre_mit_zeit": 7,
+   "andere_sperre_ohne_zeit": 14,
+   "kein_kandidat": 117,
+   "kein_passender_schritt": 17
+  },
+  "angenommen_45": {
+   "im_plan": 189,
+   "frei": 336,
+   "nur_schrittzeit": 72,
+   "stundenzeit": 152,
+   "andere_sperre_mit_zeit": 52,
+   "andere_sperre_ohne_zeit": 36,
+   "kein_kandidat": 346,
+   "kein_passender_schritt": 45
+  }
+ },
+ "gesamt": {
+  "im_plan": 257,
+  "frei": 455,
+  "nur_schrittzeit": 95,
+  "stundenzeit": 180,
+  "andere_sperre_mit_zeit": 59,
+  "andere_sperre_ohne_zeit": 50,
+  "kein_kandidat": 463,
+  "kein_passender_schritt": 62
+ },
+ "zeit_haeufigste_methoden": {
+  "experiment": {
+   "stundenzeit": 73
+  },
+  "quelleninterpretation": {
+   "stundenzeit": 18,
+   "nur_schrittzeit": 8
+  },
+  "rollenspiel": {
+   "nur_schrittzeit": 4,
+   "stundenzeit": 12
+  },
+  "gruppenarbeit-klassisch": {
+   "stundenzeit": 10,
+   "nur_schrittzeit": 5
+  },
+  "klassendiskussion": {
+   "nur_schrittzeit": 11,
+   "stundenzeit": 4
+  },
+  "versuchsprotokoll": {
+   "stundenzeit": 12
+  },
+  "digitale-messwerterfassung": {
+   "stundenzeit": 11
+  },
+  "karikatur-bildanalyse": {
+   "nur_schrittzeit": 9,
+   "stundenzeit": 1
+  },
+  "gespraechskreis": {
+   "nur_schrittzeit": 8
+  },
+  "mind-mapping": {
+   "nur_schrittzeit": 6,
+   "stundenzeit": 1
+  },
+  "pinnwandmoderation": {
+   "nur_schrittzeit": 6
+  },
+  "position-vorher-nachher": {
+   "stundenzeit": 2,
+   "nur_schrittzeit": 3
+  },
+  "ankerfall": {
+   "nur_schrittzeit": 5
+  },
+  "debriefing-deroling": {
+   "stundenzeit": 4
+  },
+  "lehrfilm-rezeption": {
+   "nur_schrittzeit": 4
+  },
+  "modellexperiment": {
+   "stundenzeit": 4
+  },
+  "schneeball-verfahren": {
+   "nur_schrittzeit": 3
+  },
+  "pro-contra-debatte": {
+   "stundenzeit": 3
+  },
+  "concept-mapping": {
+   "nur_schrittzeit": 3
+  },
+  "vbe": {
+   "nur_schrittzeit": 3
+  },
+  "fishbowl": {
+   "nur_schrittzeit": 1,
+   "stundenzeit": 1
+  },
+  "standbild": {
+   "nur_schrittzeit": 1,
+   "stundenzeit": 1
+  },
+  "diagramm-auswerten": {
+   "stundenzeit": 2
+  },
+  "lernplakat": {
+   "stundenzeit": 2
+  },
+  "lerntheke": {
+   "stundenzeit": 2
+  }
+ }
+}

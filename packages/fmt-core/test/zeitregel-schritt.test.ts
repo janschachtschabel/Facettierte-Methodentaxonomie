@@ -20,29 +20,41 @@ const texte = [
 ];
 // Mindestens drei gesetzte Stundenmerkmale: erst dann ordnen die Methodenwerte, und die Zeitregel hält Methoden fest.
 const merkmale = { ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen' };
-const fest = { faktor: schrittwahl.schrittFaktor, spezial: schrittwahl.spezialRegel };
+const faelle: MatchRequest[] = [
+  ...texte.map((text) => ({ text, ...merkmale }) as MatchRequest),
+  // Kurze Stunde mit Versuch: Der erste Hauptschritt bekommt nur 6 Minuten, hier wirkt die Freigabe des Hauptschritts.
+  { text: 'Klasse 8, 45 Minuten: Hefe vergärt Zucker', ausgangspunkt: 'vorhaben', arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' } as MatchRequest
+];
+const fest = { faktor: schrittwahl.schrittFaktor, frei: schrittwahl.hauptschrittFrei, spezial: schrittwahl.spezialRegel };
 afterEach(() => {
   schrittwahl.schrittFaktor = fest.faktor;
+  schrittwahl.hauptschrittFrei = fest.frei;
   schrittwahl.spezialRegel = fest.spezial;
 });
 
-describe('Zeitregel je Schritt (Messung 31.12., schrittwahl/ERGEBNIS.md Abschnitt 1b)', () => {
-  it('lässt Methoden bis zum 1,5-Fachen der Schrittzeit zu, ohne die Spezialregel', () => {
-    expect(schrittwahl.schrittFaktor).toBe(1.5);
+describe('Zeitregel je Schritt (Messungen 31.12. und 1.1., schrittwahl/ERGEBNIS.md Abschnitt 1b und gewichte/)', () => {
+  it('lässt Methoden bis zum Doppelten der Schrittzeit zu, im Hauptschritt alles, was in die Stunde passt, ohne die Spezialregel', () => {
+    expect(schrittwahl.schrittFaktor).toBe(2);
+    expect(schrittwahl.hauptschrittFrei).toBe(true);
     // Gegenprobe 31.12.: neu gewählte spezialisierte Methoden „passt gut“ nicht seltener als die übrigen (+9,8 Punkte).
     // Eng: Die Regel bleibt nur für Methoden, die in der Gegenprobe oft danebenlagen.
     expect(schrittwahl.spezialRegel).toBe('eng');
     expect([...SPEZIAL_NUR_MIT_ANLASS].sort()).toEqual(['ablaufkarten', 'input-anwendungs-wechsel', 'referenz-selbstabgleich', 'soll-ist-folgerung']);
   });
 
-  it('die Lockerung wirkt, und keine Methode läuft unter ihrer Mindestdauer oder über die Stunde', () => {
+  it.each([
+    ['Schrittzeit', { faktor: 1, frei: false }, { faktor: 2, frei: false }],
+    ['Hauptschritt', { faktor: 2, frei: false }, { faktor: 2, frei: true }]
+  ])('%s: die Lockerung wirkt, und keine Methode läuft unter ihrer Mindestdauer oder über die Stunde', (_name, vorher, nachher) => {
     const schluessel = (r: AblaufMatchResult) => r.schritte!.map((s) => s.baustein).join(',');
     let anders = 0;
-    for (const text of texte) {
-      const a = { text, ...merkmale } as MatchRequest;
-      schrittwahl.schrittFaktor = 1;
+    for (const a of faelle) {
+      const text = a.text!;
+      schrittwahl.schrittFaktor = vorher.faktor;
+      schrittwahl.hauptschrittFrei = vorher.frei;
       const streng = plan(a);
-      schrittwahl.schrittFaktor = 1.5;
+      schrittwahl.schrittFaktor = nachher.faktor;
+      schrittwahl.hauptschrittFrei = nachher.frei;
       const locker = plan(a);
       if (schluessel(streng) !== schluessel(locker)) anders++;
       const minuten = Number(/(\d+) Minuten/.exec(text)![1]);
