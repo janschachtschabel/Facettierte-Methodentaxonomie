@@ -17,7 +17,7 @@ python3 -m venv /tmp/skos && /tmp/skos/bin/pip install pyshacl==0.40.2
 # 1. Vokabulare (OpenEduHub-Quellen bei Bedarf neu laden: --oeh-laden)
 /tmp/skos/bin/python -I scripts/veroeffentlichung/vokabulare.py --ziel ../Szenariobaukasten-Vokabulare --fehlende /tmp/fehlend.json
 /tmp/skos/bin/python -I scripts/vokabulare/pruefe_skos.py ../Szenariobaukasten-Vokabulare
-/tmp/skos/bin/python -I scripts/veroeffentlichung/pruefe_vokabulare.py ../Szenariobaukasten-Vokabulare
+/tmp/skos/bin/python -I scripts/veroeffentlichung/pruefe_vokabulare.py ../Szenariobaukasten-Vokabulare --app dist-data
 
 # 2. App
 python3 -I scripts/veroeffentlichung/app_repo.py --ziel ../Szenariobaukasten
@@ -45,6 +45,9 @@ Alle Begriffe haben Adressen unter `https://w3id.org/szenariobaukasten/`. Der w3
 ```apache
 RewriteEngine on
 # Vokabulare → SkoHub-Seiten (GitHub Pages, eigene Domain)
+# Nicht einzeln veröffentlicht: Crosswalks und Entwürfe liefert die App, Teile einer Gruppe stehen auf deren Seite
+RewriteRule ^(vocab/(crosswalk__|material(anforderung|bedarf|funktion|herkunft)/).*)$ https://szenariobaukasten.de/$1 [R=302,L]
+RewriteRule ^vocab/(adaptivitaet|agentenrolle|aufgabenstruktur|feedback|raumzeit|sequenzlogik)__.*$ https://vocabs.szenariobaukasten.de/$1/ [R=302,L]
 RewriteRule ^vocab/?$ https://vocabs.szenariobaukasten.de/ [R=302,L]
 RewriteRule ^vocab/(.*)$ https://vocabs.szenariobaukasten.de/$1 [R=302,L]
 # Alles andere (Bausteine, Ontologie, JSON-LD-Kontext) → App

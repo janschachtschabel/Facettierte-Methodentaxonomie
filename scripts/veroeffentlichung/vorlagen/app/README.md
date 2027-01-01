@@ -7,7 +7,7 @@ einer Stunde einen Ablauf mit passenden Methoden zusammen, passt ihn an Teilgrup
 Grundlage ist ein offener, maschinenlesbarer Methodenkatalog.
 
 - App: https://szenariobaukasten.de/
-- Vokabulare (SKOS, Deutsch und Englisch): https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare,
+- Vokabulare (SKOS, Deutsch und Englisch): https://vocabs.szenariobaukasten.de/, Dateien: https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare,
   dauerhafte Adressen unter `https://w3id.org/szenariobaukasten/`
 - Autor: Jan Schachtschabel
 

@@ -1,4 +1,5 @@
 import { APP_NAME } from '../appName.js';
+import { fmt4 } from '@fmt/core';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -174,8 +175,8 @@ function Rahmen({ children }: { children: React.ReactNode }) {
                 <a href="/bausteine/katalog.jsonld" target="_blank" rel="noreferrer">
                   JSON-LD Katalog
                 </a>
-                <a href="/vocabs/lernfunktion.ttl" target="_blank" rel="noreferrer">
-                  SKOS Vokabulare
+                <a href={fmt4.VOKABULAR_SEITEN} target="_blank" rel="noreferrer">
+                  SKOS-Vokabulare
                 </a>
                 <Link to="/api-mcp">MCP &amp; REST API</Link>
                 <a href="https://github.com/janschachtschabel/Facettierte-Methodentaxonomie" target="_blank" rel="noreferrer">

@@ -381,6 +381,13 @@ export function ontologyTtl(D: FmtData): string {
 
 export function buildContext(D: FmtData) {
   const NS = D.NS;
+  /** Mehrwertige Eigenschaft, deren Kennungen Begriffe des Vokabulars `schema` sind. */
+  const ausVokabular = (prop: string, schema = prop) => ({
+    '@id': `fmt:${prop}`,
+    '@type': '@vocab',
+    '@context': { '@vocab': `${NS}vocab/${schema}/` },
+    '@container': '@set'
+  });
   const ctx: Record<string, unknown> = {
     '@version': 1.1,
     '@vocab': NS + 'ns#',
@@ -423,8 +430,8 @@ export function buildContext(D: FmtData) {
     spezialisiert: { '@id': 'fmt:spezialisiert', '@type': 'xsd:boolean' },
     mindestKlasse: { '@id': 'fmt:mindestKlasse', '@type': 'xsd:integer' },
     schulgepraegt: { '@id': 'fmt:schulgepraegt', '@type': 'xsd:boolean' },
-    lernzielniveau: { '@id': 'fmt:lernzielniveau', '@type': '@vocab', '@container': '@set' },
-    dqr: { '@id': 'fmt:dqr', '@type': '@vocab', '@container': '@set' },
+    lernzielniveau: ausVokabular('lernzielniveau'),
+    dqr: ausVokabular('dqr'),
     kennung: 'fmt:kennung',
     befund: 'fmt:befund',
     quelle: 'fmt:quelle',
@@ -456,8 +463,8 @@ export function buildContext(D: FmtData) {
     belegung: { '@id': 'fmt:belegung', '@container': '@set' },
     arrangement: { '@id': 'fmt:arrangement', '@type': '@id' },
     baustein: { '@id': 'fmt:baustein', '@type': '@vocab', '@context': { '@vocab': NS + 'baustein/' } },
-    handlung: { '@id': 'fmt:handlung', '@container': '@set' },
-    handlungNeben: { '@id': 'fmt:handlungNeben', '@container': '@set' },
+    handlung: ausVokabular('handlung', 'actions'),
+    handlungNeben: ausVokabular('handlungNeben', 'actions'),
     aufgabentyp: { '@id': 'fmt:aufgabentyp', '@container': '@set' },
     schrittklasse: { '@id': 'fmt:schrittklasse' },
     // Reasons of the Eignung statements: the inner keys name the statement, not the vocabulary of the same name.

@@ -48,7 +48,12 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
     expect(von('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')).toBe('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property');
     expect(von('http://www.w3.org/2000/01/rdf-schema#domain')).toBe(NS + 'ns#Evidenzaussage');
     expect(von('http://www.w3.org/2000/01/rdf-schema#comment')).toMatch(/methode, prinzip, programm/);
-    expect(readJson<{ '@context': Record<string, unknown> }>('context.jsonld')['@context'].evidenzBezug).toBe('fmt:evidenzBezug');
+    const ctx = readJson<{ '@context': Record<string, unknown> }>('context.jsonld')['@context'];
+    expect(ctx.evidenzBezug).toBe('fmt:evidenzBezug');
+    // Kennungen mit Vokabular werden zu dessen Begriffen, nicht zu ns#-Termen oder bloßem Text
+    for (const [prop, schema] of [['lernzielniveau', 'lernzielniveau'], ['dqr', 'dqr'], ['handlung', 'actions'], ['handlungNeben', 'actions']]) {
+      expect(ctx[prop]).toMatchObject({ '@type': '@vocab', '@context': { '@vocab': `${NS}vocab/${schema}/` } });
+    }
   });
 
   it('parses all SKOS vocabularies and ontology as valid Turtle with creator & CC-BY 4.0 license', () => {

@@ -27,6 +27,14 @@ describe('FMT 4.1 SKOS je Vokabular', () => {
     expect(fmt4.vokabularDatei('typisierung:action_levels')).toBe('typisierung__action_levels');
   });
 
+  it('Seiten der veröffentlichten Vokabulare: eigene, Teile einer Gruppe, Crosswalks', () => {
+    const s = fmt4.VOKABULAR_SEITEN;
+    expect(fmt4.vokabularSeite('bildungsstufe', 'elementar')).toBe(`${s}bildungsstufe/elementar`);
+    expect(fmt4.vokabularSeite('typisierung__action_levels')).toBe(`${s}typisierung__action_levels/`);
+    expect(fmt4.vokabularSeite('feedback__zeitpunkt', 'unmittelbar')).toBe(`${s}feedback/unmittelbar`);
+    expect(fmt4.vokabularSeite('crosswalk__oeh-faecher')).toBeUndefined();
+  });
+
   const ids = [
     ...new Set([
       ...V.uebersicht().facetten.flatMap((f) => (f.vokabular ? [f.vokabular] : [])),

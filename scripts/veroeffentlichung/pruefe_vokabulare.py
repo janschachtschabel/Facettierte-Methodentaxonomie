@@ -1,6 +1,6 @@
 """Prüft das erzeugte Vokabular-Repo über die SkoHub-SHACL-Regeln hinaus (rdflib nötig).
 
-Aufruf: python3 -I scripts/veroeffentlichung/pruefe_vokabulare.py <ordner>
+Aufruf: python3 -I scripts/veroeffentlichung/pruefe_vokabulare.py <ordner> [--app dist-data]
 
 - Titel, Beschreibung, Bezeichnung und Definition höchstens einmal je Sprache (sonst bricht SkoHub beim Bauen ab).
 - Jeder Begriff und jedes Vokabular hat eine deutsche und eine englische Bezeichnung bzw. einen Titel.
@@ -12,9 +12,11 @@ Aufruf: python3 -I scripts/veroeffentlichung/pruefe_vokabulare.py <ordner>
 - Keine Leerbeschreibungen („Vokabular „X“ …“), keine internen Codes oder Anweisungen fürs Beschriften, keine rohen
   Schlüssel als Bezeichnung; jede Erklärung gibt es auf Deutsch und Englisch, jedes eigene Vokabular hat eine Beschreibung.
 - Keine Adresse wird in zwei Dateien als Begriff oder Vokabular beschrieben.
+- Mit --app: Jeder Begriff, den die App in Turtle oder JSON-LD nennt, ist hier veröffentlicht.
 Endet mit Code 1 bei Befunden.
 """
 import collections
+import json
 import pathlib
 import re
 import sys
@@ -99,11 +101,35 @@ def pruefen(ordner: pathlib.Path) -> list[str]:
     return befunde
 
 
+def app_pruefen(ordner: pathlib.Path, app: pathlib.Path) -> list[str]:
+    """Jeder Begriff, den die App nennt (Turtle und Bausteine als JSON-LD), ist im Vokabular-Repo beschrieben."""
+    def lesen(pfad, **format_):
+        g = rdflib.Graph()
+        return g.parse(pfad, **format_) if not isinstance(pfad, str) else g.parse(data=pfad, **format_)
+
+    oeffentlich = {str(s) for f in ordner.rglob("*.ttl") for s in lesen(f).subjects()}
+    genannt = {}
+    for f in (app / "vocabs").glob("*.ttl"):
+        if not f.stem.startswith("crosswalk__"):
+            genannt |= {str(c): f.name for c in lesen(f).subjects(RDF.type, SKOS.Concept)}
+    kontext = json.loads((app / "context.jsonld").read_text(encoding="utf-8"))["@context"]
+    for f in [*(app / "bausteine").glob("*.jsonld"), *(app / "beispiele").glob("*.jsonld")]:
+        d = {**json.loads(f.read_text(encoding="utf-8")), "@context": kontext}
+        genannt |= {str(x): f.name for t in lesen(json.dumps(d), format="json-ld") for x in t
+                    if isinstance(x, rdflib.URIRef) and str(x).startswith(EIGENE)}
+    return [f"App, {ort}: {x} ist nicht veröffentlicht" for x, ort in sorted(genannt.items()) if x not in oeffentlich]
+
+
 def main() -> int:
-    if len(sys.argv) != 2:
+    argumente = sys.argv[1:]
+    app = pathlib.Path(argumente.pop(2)) if len(argumente) == 3 and argumente[1] == "--app" else None
+    if app:
+        argumente.pop()
+    if len(argumente) != 1:
         print(__doc__)
         return 2
-    befunde = pruefen(pathlib.Path(sys.argv[1]))
+    ordner = pathlib.Path(argumente[0])
+    befunde = pruefen(ordner) + (app_pruefen(ordner, app) if app else [])
     for b in befunde[:200]:
         print(b)
     print(f"{len(befunde)} Befunde.")

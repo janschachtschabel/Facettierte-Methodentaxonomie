@@ -1,6 +1,6 @@
 import { Klappe, Sprungleiste } from '../components/Klappe.js';
 import type { ReactNode } from 'react';
-import { MCP_HINWEISE } from '@fmt/core';
+import { MCP_HINWEISE, fmt4 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { katalogZahlenText } from '../data/katalogZahlen.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -929,7 +929,9 @@ export function ApiMcpPage() {
           <p style={{ fontSize: 15 }}>
             Kanonische <code>w3id.org/szenariobaukasten/</code>-Pfade (<code>/baustein/:kennung</code>, <code>/vocab/:scheme/</code>,{' '}
             <code>/ns</code>) unterstützen <code>Accept</code>-Content-Negotiation (<code>application/ld+json</code>,{' '}
-            <code>text/turtle</code>, <code>text/html</code>). Jedes Vokabular steht als SKOS unter{' '}
+            <code>text/turtle</code>, <code>text/html</code>). Alle Vokabulare lassen sich auf Deutsch und Englisch unter{' '}
+            <a href={fmt4.VOKABULAR_SEITEN} target="_blank" rel="noreferrer">vocabs.szenariobaukasten.de</a> ansehen; die Adressen
+            ihrer Begriffe beginnen mit <code>https://w3id.org/szenariobaukasten/vocab/</code>. Als SKOS-Datei liefert die App sie unter{' '}
             <code>/vocabs/&lt;id&gt;.ttl</code>, mit Definition, <code>altLabel</code> und Verweisen; in der ID werden{' '}
             <code>/</code> und <code>:</code> zu <code>__</code> (<code>crosswalk:oeh-faecher</code> →{' '}
             <code>crosswalk__oeh-faecher.ttl</code>).

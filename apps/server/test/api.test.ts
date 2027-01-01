@@ -428,6 +428,17 @@ describe('FMT Unified Server: REST API, Caching, Linked Data & Content Negotiati
     expect(vTtl.statusCode).toBe(200);
     expect(vTtl.headers['content-type']).toContain('text/turtle');
 
+    // Im Browser führen die Vokabularadressen auf die veröffentlichten Seiten, Entwürfe und Crosswalks auf die Systematik
+    for (const [url, ziel] of [
+      ['/vocab/ansatz/', 'https://vocabs.szenariobaukasten.de/ansatz/'],
+      ['/vocab/ansatz/kooperativ', 'https://vocabs.szenariobaukasten.de/ansatz/kooperativ'],
+      ['/vocab/materialfunktion/impuls', '/systematik'],
+      ['/vocab/crosswalk__oeh-faecher/', '/systematik']
+    ]) {
+      const r = await app.inject({ method: 'GET', url, headers: { accept: 'text/html' } });
+      expect([r.statusCode, r.headers.location], url).toEqual([302, ziel]);
+    }
+
     // SPA client-side route hard reload returns index.html
     const spa = await app.inject({
       method: 'GET',
