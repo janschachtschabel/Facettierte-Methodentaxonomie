@@ -5,7 +5,7 @@ import { modellUmordnen } from './methodenmodell.js';
 import { schrittwert, schrittZeilen } from './schrittwerte.js';
 import { stelleImPlan } from './phasenteil.js';
 import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
-import { fragtNachTechnik, GERAET_GETEILT, signalFelder } from './anlasslesen.js';
+import { fragtNachMedien, fragtNachTechnik, GERAET_GETEILT, signalFelder } from './anlasslesen.js';
 import { elementGruende, elementteil, merkmalAmElement, merkmaleFehler, stundenwerte, type Stundenwerte } from './elementgewichte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
@@ -1679,6 +1679,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentSeed = '';
   let currentVariante = 0;
   let currentTechAsked = false;
+  /** The request names a medium to show (film, podcast) without asking for devices. */
+  let currentMedienAsked = false;
   /** AI is asked for as a tool (not only as the topic): an AI method may then fill a step without being named. */
   let currentKiAsked = false;
   let currentArea = '';
@@ -1768,8 +1770,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /** A fit rule warns, or the method uses AI the request does not ask for. */
   const warnt = (b: Baustein, a: MatchRequest): boolean =>
     passung(b, a).some((m) => !regeln.regel(m.regel)?.keinTausch) || (!currentKiAsked && setztKiEin(b));
+  /** Fits a request that only names a medium to show: at most a projection, no AI. */
+  const zumZeigen = (b: Baustein) => currentMedienAsked && !setztKiEin(b) && (techRank.get(b.technik) ?? 0) < (techRank.get('t-geteilt') ?? 2);
   const needsUnaskedTech = (b: Baustein) =>
-    !currentTechAsked && (Boolean(b.internet) || setztKiEin(b) || (techRank.get(b.technik) ?? 0) >= (techRank.get('t-geteilt') ?? 2));
+    !currentTechAsked &&
+    !zumZeigen(b) &&
+    (Boolean(b.internet) || setztKiEin(b) || (techRank.get(b.technik) ?? 0) >= (techRank.get('t-geteilt') ?? 2));
 
   function domainPenalty(b: Baustein): number {
     const raw = currentRawText;
@@ -3003,6 +3009,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         budget: totalBudget,
         bereich: currentArea,
         darbietung,
+        zumZeigen,
         werte: regelwerte
       };
       const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
@@ -4195,6 +4202,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
         fragtNachTechnik(currentRawText) ||
         KI_ALS_WERKZEUG.test(currentRawText);
+      currentMedienAsked = !currentTechAsked && fragtNachMedien(currentRawText);
       const fromText = (feld: string) => (given(anfrage[feld]) ? undefined : gelesen.erkannt.find((e) => e.feld === feld));
       const guessedFn = Boolean(fromText('lernfunktion')?.beleg.startsWith('semantisch'));
       // The topic names the subject only by a topic word: no subject in the request, none from the core's detector, no
@@ -4680,6 +4688,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentSeed = '';
       currentVariante = 0;
       currentTechAsked = false;
+      currentMedienAsked = false;
       currentKiAsked = false;
       currentArea = '';
       currentFach = '';

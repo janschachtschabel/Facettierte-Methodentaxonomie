@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
 import { createMatcher, createValidator } from '../src/index.js';
 import { compileSituationssignale } from '../src/situationssignale.js';
-import { fragtNachTechnik, signalFelder } from '../src/anlasslesen.js';
+import { fragtNachMedien, fragtNachTechnik, signalFelder } from '../src/anlasslesen.js';
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -25,11 +25,27 @@ describe('Geräte: geteilt oder je Person', () => {
   ])('%s: %s', (text, soll) => expect((M.lesen(text).kriterien as { maxTechnik?: string }).maxTechnik).toBe(soll));
 });
 
-describe('Medien und Geräte sind eine Frage nach Technik', () => {
-  it.each(['ein Video ansehen', 'mit einem Kurzfilm einsteigen', 'Messung mit Sensoren', 'Simulation zum Stromkreis', 'Podcast auswerten', 'digitale Karte'])('%s', (t) =>
-    expect(fragtNachTechnik(fold(t))).toBe(true)
-  );
-  it.each(['mit dem Taschenrechner rechnen', 'ohne Video und Film', 'Bruchrechnen üben', 'Verfilmung im Buch beschreiben'])('nicht: %s', (t) => expect(fragtNachTechnik(fold(t))).toBe(false));
+describe('Geräte fragen nach Technik, gezeigte Medien nur nach einer Vorführung', () => {
+  it.each(['Messung mit Sensoren', 'Simulation zum Stromkreis', 'digitale Karte', 'Recherche am Computer'])('Geräte: %s', (t) => expect(fragtNachTechnik(fold(t))).toBe(true));
+  it.each(['ein Video ansehen', 'mit einem Kurzfilm einsteigen', 'Podcast auswerten'])('Medien: %s', (t) => {
+    expect(fragtNachMedien(fold(t))).toBe(true);
+    expect(fragtNachTechnik(fold(t))).toBe(false);
+  });
+  it.each(['mit dem Taschenrechner rechnen', 'ohne Video und Film', 'Bruchrechnen üben', 'Verfilmung im Buch beschreiben'])('keines von beiden: %s', (t) => {
+    expect(fragtNachTechnik(fold(t))).toBe(false);
+    expect(fragtNachMedien(fold(t))).toBe(false);
+  });
+  // A film shown to the class brings neither AI tools nor a device per learner into the plan.
+  it.each([
+    'Geschichte Klasse 9: einen Dokumentarfilm über die Mauer ansehen und besprechen, 90 Minuten',
+    'Ethik Klasse 8: Kurzfilm zu Mobbing ansehen, danach Gespräch, 45 Minuten',
+    'Biologie Klasse 7: Video zum Blutkreislauf ansehen und Fragen beantworten, 45 Minuten',
+    'Physik Klasse 9: Simulation zum Stromkreis am Computer, 45 Minuten'
+  ])('keine ungefragten KI-Methoden: %s', (text) => {
+    const plan = JSON.stringify(M.zuordnen({ text, modus: 'ablauf' }).arrangement?.ablauf);
+    expect(plan).toContain('"baustein":"');
+    expect(D.bausteine.filter((b) => b.ki && plan.includes(`"baustein":"${b.kennung}"`)).map((b) => b.kennung)).toEqual([]);
+  });
 });
 
 describe('Bildarbeit trägt den Anlass Bildanalyse', () => {

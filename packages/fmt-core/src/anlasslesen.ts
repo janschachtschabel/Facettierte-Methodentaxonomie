@@ -4,13 +4,17 @@
  */
 const NICHT_OHNE = String.raw`(?<!\b(?:ohne|kein\w*)\s+(?:[\w-]+\s+){0,3})`;
 const DIGITAL = /\b(?:digital\w*|online|internet|app|apps)\b/;
-/** Media and devices that only work with equipment; "Taschenrechner" and "Verfilmung" are none. */
-const MEDIEN_UND_GERAETE = new RegExp(
-  String.raw`${NICHT_OHNE}\b(?:videos?|videoclips?|erklarvideos?|(?:kurz|lehr|spiel|trick|dokumentar)?film(?:e|en|s|ausschnitt\w*)?|clips?|(?:computer)?simulation(?:en)?|sensor(?:en)?|computern?|rechnern?|pcs?|smartboards?|podcasts?|audio\w*|horbeitrag\w*|software|websites?|webseiten?)\b`
+/** Devices for the work itself; "Taschenrechner" is none. */
+const GERAETE = new RegExp(String.raw`${NICHT_OHNE}\b(?:(?:computer)?simulation(?:en)?|sensor(?:en)?|computern?|rechnern?|pcs?|smartboards?|software|websites?|webseiten?)\b`);
+/** Media a class watches or listens to together; "Verfilmung" is none. */
+const MEDIEN = new RegExp(
+  String.raw`${NICHT_OHNE}\b(?:videos?|videoclips?|erklarvideos?|(?:kurz|lehr|spiel|trick|dokumentar)?film(?:e|en|s|ausschnitt\w*)?|clips?|podcasts?|audio\w*|horbeitrag\w*)\b`
 );
 
-/** Whether the folded request text asks for equipment. */
-export const fragtNachTechnik = (text: string) => DIGITAL.test(text) || MEDIEN_UND_GERAETE.test(text);
+/** Whether the folded request text asks for devices or digital work. */
+export const fragtNachTechnik = (text: string) => DIGITAL.test(text) || GERAETE.test(text);
+/** Whether it names a medium to show: that takes a projection or a loudspeaker, no devices for learners and no AI. */
+export const fragtNachMedien = (text: string) => MEDIEN.test(text);
 
 const GERAET = String.raw`(?:tablets?|laptops?|ipads?|rechnern?|computern?|pcs?)`;
 const ZUSAMMEN = String.raw`(?:zu\s+(?:zweit|dritt|viert)|paarweise|in\s+(?:partnerarbeit|gruppenarbeit|paaren|(?:klein|zweier|dreier)?gruppen|(?:zweier)?teams))`;
