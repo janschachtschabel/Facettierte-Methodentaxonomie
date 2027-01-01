@@ -13,7 +13,7 @@
     "scripts/vokabulare/",
     "scripts/szenariotest/",
     "scripts/fmt4/",
-    "scripts/phasentexte/bausteine.mjs",
+    "scripts/phasentexte/bausteine.mts",
     "scripts/veroeffentlichung/",
     "evaluation/einfluss/alle-merkmale.json",
     "evaluation/fmt4/app-etappe2.json",
