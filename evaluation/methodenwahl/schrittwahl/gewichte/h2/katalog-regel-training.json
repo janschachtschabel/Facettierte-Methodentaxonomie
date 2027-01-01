@@ -1,0 +1,14 @@
+{
+ "hinweis": "H2 Schritt 2: K = Katalog berichtigt (dadd0f40) gegen heute (main 803d59e9); K+R = K plus allgemeine anlass-Regel mit Abzug 1 (regel-allgemein.patch, FMT_ANLASS_GENERISCH=1). WLO-Trainingsbeiträge 1.113 (offen, ohne D2, L3, E300), M1 mit Text, Zeit aus dauer3, gepaart, 2.000 Ziehungen über Anbieter, Seed 42. Die Katalogvorschläge stammen aus diesen Beiträgen: der Wert von K ist hier zu günstig. passt gut: alle vorhandenen Urteile plus 371 neue Paare (221 Beiträge) blind von Sonnet 5.5; 8 geänderte Paare eines Beitrags ohne Urteil. schrittwerte.json: mit dadd0f40 neu gebaut, gleich wie zuvor (Katalogänderungen berühren die Elementmerkmale nicht).",
+ "faelle": 1113,
+ "mass1": {"heute": [19.3, 16.2, 21.8], "K": [24.2, 21.8, 27.2], "K+R": [25.5, 22.9, 28.6]},
+ "mass1_gegen_heute": {"K": [4.9, 2.6, 8.3], "K+R": [6.2, 3.6, 9.9]},
+ "mass1_mit_bekannter_zeit_270_gegen_heute": {"K": [0.0, -1.3, 2.3], "K+R": [0.5, -1.8, 3.7]},
+ "passt_gut": {"heute": [37.9, 33.6, 41.2], "K": [42.3, 39.6, 44.7], "K+R": [41.9, 39.7, 44.3]},
+ "passt_gut_gegen_heute": {"K": [4.3, 2.2, 7.0], "K+R": [4.0, 1.8, 7.2]},
+ "passt_gut_K+R_gegen_K": [-0.3, -0.9, 0.6],
+ "stummer_impuls_plaene": {"heute": 16.2, "K": 16.3, "K+R": 15.4, "K_gegen_heute": [0.1, 0.0, 0.3], "K+R_gegen_heute": [-0.8, -1.5, 0.2]},
+ "verschiedene_methoden": {"heute": 183, "K": 185, "K+R": 184},
+ "plan_gleich_gegen_heute": {"K": 73.0, "K+R": 57.7},
+ "plan_gleich_K+R_gegen_K": 81.6
+}

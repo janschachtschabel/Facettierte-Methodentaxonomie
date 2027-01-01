@@ -1,0 +1,67 @@
+diff --git a/packages/fmt-core/src/kontextmalus.ts b/packages/fmt-core/src/kontextmalus.ts
+index cc1611c..1cb9d29 100644
+--- a/packages/fmt-core/src/kontextmalus.ts
++++ b/packages/fmt-core/src/kontextmalus.ts
+@@ -1,3 +1,4 @@
++import fs from 'node:fs';
+ import type { Baustein, Scheme, VocabValue } from './types.js';
+ import type { Signale } from './situationssignale.js';
+ 
+@@ -68,6 +69,34 @@ export interface MalusKontext {
+ }
+ 
+ const HOHE_STUFEN = new Set(['sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
++// Allgemeine anlass-Regel (H2, Messfassung). FMT_ANLASS_GENERISCH=<Abzug>, gemessen mit 1: Statt der Signalregeln je Anlass
++// (Sperre ab 3,0) gilt für eine Methode mit Anlass nur noch ein Abzug, wenn sie einen Kernwert von material, technik oder
++// produktart braucht (data/elementmerkmale.json: Wert ohne Zeichen + oder -, ausgenommen ohne, keine, keines) und die Anfrage
++// ihn nicht hergibt: weder als Merkmal (merkmale.<feld> oder anfrage.<feld>) noch als Schlüssel der merkmalsverteilung; bei
++// technik zählt auch die Frage nach Technik (currentTechAsked in zuordnung.ts). Ein Abzug unter 3,0 sperrt nicht.
++// anlassUnpassend bleibt unverändert.
++const ANLASS_GENERISCH = process.env.FMT_ANLASS_GENERISCH ? Number(process.env.FMT_ANLASS_GENERISCH) : null;
++const EM_ELEMENTE: Record<string, Record<string, string[]>> = ANLASS_GENERISCH != null
++  ? JSON.parse(fs.readFileSync(new URL('../../../data/elementmerkmale.json', import.meta.url), 'utf8')).elemente : {};
++const LEER = new Set(['ohne', 'keine', 'keines']);
++function bedarfFehlt(b: Baustein, k: MalusKontext): boolean {
++  const e = EM_ELEMENTE['methode:' + b.kennung] || {};
++  const anf = (k as any).__anf || {};
++  const hat = (f: string) => {
++    const v = anf.merkmale?.[f] ?? anf[f];
++    const l = Array.isArray(v) ? v : v ? [v] : [];
++    const vt = anf.merkmalsverteilung?.[f];
++    return new Set<string>([...l, ...(vt ? Object.keys(vt) : [])]);
++  };
++  for (const f of ['material', 'technik', 'produktart']) {
++    const kern = (e[f] || []).filter((w) => !/^[+-]/.test(w) && !LEER.has(w));
++    if (!kern.length) continue;
++    if (f === 'technik' && anf.techAsked) continue;
++    const da = hat(f);
++    if (!kern.some((w) => da.has(w))) return true;
++  }
++  return false;
++}
+ const ERWACHSENE = new Set(['hochschule', 'erwachsenenbildung']);
+ 
+ /** A teacher-led presentation or instruction in the plenary. */
+@@ -100,7 +129,9 @@ function malusAusDaten(b: Baustein, k: MalusKontext): number {
+   for (const f of b.familie || []) {
+     if ([...k.verwendet].some((kennung) => kennung !== b.kennung && k.bausteine.get(kennung)?.familie?.includes(f))) p += gewicht('methodenfamilie', f);
+   }
+-  for (const s of b.anlass || []) if (!k.signale.gilt(s)) p += gewicht('situationssignal', s);
++  if (ANLASS_GENERISCH != null) {
++    if ((b.anlass || []).length && bedarfFehlt(b, k)) p += ANLASS_GENERISCH;
++  } else for (const s of b.anlass || []) if (!k.signale.gilt(s)) p += gewicht('situationssignal', s);
+   for (const s of b.anlassUnpassend || []) if (k.signale.gilt(s)) p += gewicht('situationssignal', s);
+   if (b.mindestKlasse != null) {
+     const klasse = k.signale.klasse ?? k.werte('bildungsstufe', k.bildungsstufe)?.klasseBis;
+diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
+index 3bd7557..2a07c92 100644
+--- a/packages/fmt-core/src/zuordnung.ts
++++ b/packages/fmt-core/src/zuordnung.ts
+@@ -3002,6 +3002,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+         darbietung,
+         werte: regelwerte
+       };
++      (malusKontext as any).__anf = { ...(a as any), techAsked: currentTechAsked };
+       const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
+       const fremdVorab = (b: Baustein) =>
+         Boolean(currentArea) &&
