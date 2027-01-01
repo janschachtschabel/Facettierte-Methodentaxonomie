@@ -1,0 +1,301 @@
+{
+ "hinweis": "E, Ursache 2 (Methode genannt, nicht übernommen) und Ursache 5 bei technik: Ausdrücke der Anfragen, allgemein, mit Häufigkeit und Zahl der Anbieter. 300 offene WLO-Trainingsbeiträge.",
+ "methode": [
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "digitales Escape-Spiel",
+   "n": 4,
+   "anbieter": 4
+  },
+  {
+   "methode": "erklaervideo",
+   "ausdruck": "Erklärfilm",
+   "n": 3,
+   "anbieter": 3
+  },
+  {
+   "methode": "erklaervideo",
+   "ausdruck": "Erklärvideo",
+   "n": 3,
+   "anbieter": 2
+  },
+  {
+   "methode": "aussagen-pruefen",
+   "ausdruck": "Aussagen prüfen",
+   "n": 2,
+   "anbieter": 1
+  },
+  {
+   "methode": "digitale-messwerterfassung",
+   "ausdruck": "digitale Messwerterfassung",
+   "n": 2,
+   "anbieter": 1
+  },
+  {
+   "methode": "experiment",
+   "ausdruck": "Schülerversuch",
+   "n": 2,
+   "anbieter": 2
+  },
+  {
+   "methode": "versuchsprotokoll",
+   "ausdruck": "protokollieren",
+   "n": 2,
+   "anbieter": 2
+  },
+  {
+   "methode": "ablaufkarten",
+   "ausdruck": "Bildkarten",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "bestimmungsuebung",
+   "ausdruck": "Arten bestimmen",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "bewegungsparcours-primar",
+   "ausdruck": "Parcours",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "buddy-book",
+   "ausdruck": "Büchlein",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "digitale-messwerterfassung",
+   "ausdruck": "Experiment",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "digitale-messwerterfassung",
+   "ausdruck": "digitales Messwerterfassungsgerät",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "gespraechskreis",
+   "ausdruck": "Gesprächskreis",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "global-selektiv-lesen",
+   "ausdruck": "selektives Lesen",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "karikatur-bildanalyse",
+   "ausdruck": "Karikaturen untersuchen",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "klanggeschichte",
+   "ausdruck": "Geschichte vertonen",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "klassendiskussion",
+   "ausdruck": "im Plenum diskutieren",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "kriterienurteil",
+   "ausdruck": "begründetes Urteil",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "lehrervortrag",
+   "ausdruck": "Vortrag",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "lehrfilm-rezeption",
+   "ausdruck": "Dokumentarfilm",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "lernplakat",
+   "ausdruck": "Poster",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "lernpodcast-hoeren",
+   "ausdruck": "Podcast",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "ausdruck": "Messung",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "ausdruck": "messen und berechnen",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "modellexperiment",
+   "ausdruck": "Versuch als Modell",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "planspiel-simulation-computer",
+   "ausdruck": "Computersimulation",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "planspiel-simulation-computer",
+   "ausdruck": "Doppelspaltsimulation",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "planspiel-simulation-computer",
+   "ausdruck": "Interferometer-Simulation",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "planspiel-simulation-computer",
+   "ausdruck": "Simulation",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "Escape-Spiel",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "Escape-Szenario",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "Rallye",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "Rätseljagd",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "Stadtrallye",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "analoges Escape-Spiel",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "serious-game",
+   "ausdruck": "Browser-Lernspiel",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "standbild",
+   "ausdruck": "eingefrorenes Bild",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "methode": "vermutungen-sammeln",
+   "ausdruck": "Vermutungen äußern",
+   "n": 1,
+   "anbieter": 1
+  }
+ ],
+ "technik": [
+  {
+   "ausdruck": "Rechner",
+   "n": 4,
+   "anbieter": 3
+  },
+  {
+   "ausdruck": "Smartphone",
+   "n": 4,
+   "anbieter": 2
+  },
+  {
+   "ausdruck": "Beamer und Internet",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "Computer und Mikrofone",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "Endgerät",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "Gerät je Zweierteam",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "Kraft- und Abstandssensor",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "Sensor",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "Sensor und Tablet",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "digitaler Sensor",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "eigenes Smartphone",
+   "n": 1,
+   "anbieter": 1
+  },
+  {
+   "ausdruck": "zwei Smartphones",
+   "n": 1,
+   "anbieter": 1
+  }
+ ]
+}

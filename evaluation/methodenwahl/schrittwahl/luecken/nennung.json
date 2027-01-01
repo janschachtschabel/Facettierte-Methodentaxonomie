@@ -1,0 +1,42 @@
+{
+ "hinweis": "Ursache 2: Erkennt die App den Namen, wenn sie den Text bekommt? Die WLO-Messung gibt der App keinen Text, die Namenserkennung (mentions.ts) läuft nur auf anfrage.text. Rechnung: e_nennung.mts",
+ "woertlich": {
+  "methoden": 16,
+  "erkannt": 14,
+  "im_plan_mit_text": 8,
+  "erkannt_nicht_im_plan_sperre": {
+   "schrittzeit+zeit+technik+zurueckgestellt": 1,
+   "raum": 2,
+   "zurueckgestellt": 1,
+   "schrittpassung": 1,
+   "zeit": 1,
+   "schrittzeit+zeit": 1
+  },
+  "alias_erkannt": {
+   "digitale-messwerterfassung: videoanalyse": 1,
+   "schnitzeljagd: schatzsuche": 2,
+   "muendliche-leistungsabfrage: mundliche prufung": 1,
+   "diktat-klassisch: diktat": 1,
+   "podiumsdiskussion: talkshow": 1,
+   "versuchsprotokoll: protokoll": 2,
+   "schnitzeljagd: breakout": 1,
+   "messreihe-auswertung: messung": 1,
+   "concept-mapping: begriffsnetz": 2,
+   "standbild: standbild": 1,
+   "pro-contra-debatte: streitgesprach": 1
+  }
+ },
+ "fast_woertlich": {
+  "methoden": 50,
+  "erkannt": 4,
+  "im_plan_mit_text": 3,
+  "erkannt_nicht_im_plan_sperre": {
+   "opus": 2
+  },
+  "alias_erkannt": {
+   "digitale-messwerterfassung: messwerterfassung": 2,
+   "messreihe-auswertung: messung": 1,
+   "gespraechskreis: gesprachskreis": 1
+  }
+ }
+}
