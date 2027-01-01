@@ -55,12 +55,6 @@ export function schrittZeilen(
 
 const platzJe = new WeakMap<Schrittwerte, Map<string, number>>();
 
-/**
- * Gewicht des Phasenwerts (wie häufig die Methode in den Lernphasen des Schritts steht) am Schrittwert, als Faktor auf gamma
- * (FMT_PHASENWERT_FAKTOR, Standard 1 = unverändert). Gemessen in evaluation/methodenwahl/schrittwahl/gewichte/g4/.
- */
-const PHASENWERT_FAKTOR = Number((typeof process !== 'undefined' && process.env?.FMT_PHASENWERT_FAKTOR) || 1);
-
 /** Wert einer Methode am Schritt; null, wenn die Tabelle die Methode nicht kennt. */
 export function schrittwert(t: Schrittwerte, zeilen: readonly Zeile[], kennung: string, stundenwert: number, phasenwert: number): number | null {
   let platz = platzJe.get(t);
@@ -69,7 +63,7 @@ export function schrittwert(t: Schrittwerte, zeilen: readonly Zeile[], kennung: 
   if (i == null) return null;
   let s = t.grund[i];
   for (const [x, g] of zeilen) s += g * (t.zeilen[x]?.[i] ?? 0);
-  return t.beta * stundenwert + t.gamma * PHASENWERT_FAKTOR * phasenwert + s / t.teiler;
+  return t.beta * stundenwert + t.gamma * phasenwert + s / t.teiler;
 }
 
 /** Gelernte Gewichte Merkmal des Schritts oder der Stunde × Merkmal der Methode (Ausgabe von lernen_lehrlisten.py). */

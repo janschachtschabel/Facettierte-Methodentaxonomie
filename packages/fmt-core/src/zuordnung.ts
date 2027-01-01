@@ -127,6 +127,7 @@ export const schrittwahl: {
   leitAnzahl: number;
   schrittwerte: boolean;
   hinweisGewicht: number;
+  phasenwertFaktor: number;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -159,7 +160,12 @@ export const schrittwahl: {
   // Zuschlag auf den Wert einer Methode, für die ein ähnlicher Ausdruck im Text steht (METHODENHINWEISE in mentions.ts; FMT_HINWEIS_GEWICHT).
   // 4 an 926 WLO-Trainingsbeiträgen gewählt (Raster 0 bis 4), Wirkung klein: verwendete Methode im Plan +0,2 bis +0,3 Punkte,
   // nirgends gesichert schlechter (evaluation/methodenwahl/schrittwahl/hinweis/). 0 schaltet ab.
-  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 4)
+  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 4),
+  // Gewicht des Phasenwerts (wie häufig die Methode in den Lernphasen des Schritts steht) als Faktor auf gamma der Schrittwerte
+  // (FMT_PHASENWERT_FAKTOR, 1 = volles Gewicht). 0,5 seit 1.1.2027: Unpassende Sieger verdankten ihren Vorsprung fast nur dem
+  // Phasenwert. WLO „passt gut“ +1,3, zurückgehaltene Abläufe Methode +0,16, nirgends gesichert schlechter; Preis: stummer
+  // Impuls in 1 bis 2 Punkten mehr Plänen (docs/qualitaet/2027-01-01-phasenwert.md).
+  phasenwertFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_PHASENWERT_FAKTOR) || 0.5)
 };
 
 /**
@@ -3234,7 +3240,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 const sonst = bisher(b);
                 const stundenwert = methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es);
                 const pw = phasenwert(data.methodenwerte!, step.funktion, b.kennung);
-                const w = schrittwert(sw, zeilen, b.kennung, stundenwert, pw);
+                const w = schrittwert(sw, zeilen, b.kennung, stundenwert, schrittwahl.phasenwertFaktor * pw);
                 // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
                 return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
               };
