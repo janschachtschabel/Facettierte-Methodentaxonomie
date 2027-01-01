@@ -98,6 +98,15 @@
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode ist eine Arbeitsform für Schule, Ausbildung oder Erwachsene (Arbeitsteilung, Zeittakt, Selbststeuerung oder Wettbewerb), die Kinder im Elementarbereich überfordert.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 8,
   "dauerMax": 20,
   "gruppeMin": 8,

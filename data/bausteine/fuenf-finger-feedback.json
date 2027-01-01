@@ -96,11 +96,16 @@
   ],
   "ungeeignetBeiStufe": [
     "hochschule",
-    "erwachsenenbildung"
+    "erwachsenenbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Das spielerische Fünf-Finger-Feedback richtet sich an Schulklassen und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },

@@ -91,6 +91,15 @@
     "vorwissen-aktiviert",
     "problem-erschlossen"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode ist eine Arbeitsform für Schule, Ausbildung oder Erwachsene (Arbeitsteilung, Zeittakt, Selbststeuerung oder Wettbewerb), die Kinder im Elementarbereich überfordert.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 10,
   "dauerMax": 18,
   "gruppeMin": 12,

@@ -107,6 +107,9 @@
     "fehlvorstellungen-sichtbar",
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
   "ungeeignetBeiVorwissen": [
     "gering"
   ],
@@ -115,6 +118,10 @@
       "text": "Aus fehlerhaften Lösungsbeispielen lernen vor allem Lernende mit Grundwissen; Novizen brauchen zuvor korrekte Beispiele.",
       "grundlage": "E",
       "quelle": "Große & Renkl 2007; Barbieri et al. 2023"
+    },
+    "stufeElementar": {
+      "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+      "grundlage": "S"
     }
   },
   "mindestKlasse": 3,

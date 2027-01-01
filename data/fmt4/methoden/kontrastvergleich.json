@@ -472,6 +472,19 @@
       "review": "entwurf",
       "quelle": "fmt3:synthetische_szenarien",
       "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude:elementar-2027-01-01",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

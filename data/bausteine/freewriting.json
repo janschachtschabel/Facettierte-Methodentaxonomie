@@ -104,7 +104,8 @@
     "vorwissen-aktiviert"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {

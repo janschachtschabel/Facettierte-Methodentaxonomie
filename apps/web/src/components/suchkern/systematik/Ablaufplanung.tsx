@@ -23,6 +23,7 @@ const LESART_SPALTEN = [
 
 /** Readable names of the planning profiles in data/planungsprofile.json. */
 const PROFIL_NAME: Record<string, string> = {
+  kita: 'Kita',
   schule: 'Schule',
   berufsschule: 'Berufsschule',
   betrieb: 'Betrieb',

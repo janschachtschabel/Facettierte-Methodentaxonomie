@@ -113,6 +113,9 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
   "ungeeignetBeiVorwissen": [
     "gering"
   ],
@@ -121,6 +124,10 @@
       "text": "Ungeleitetes Entdecken schneidet im Mittel schlechter ab als explizite Instruktion; das Risiko ist bei geringem Vorwissen besonders hoch.",
       "grundlage": "E",
       "quelle": "Alfieri et al. 2011; Lazonder & Harmsen 2016"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
+      "grundlage": "S"
     }
   },
   "dauerMin": 180,

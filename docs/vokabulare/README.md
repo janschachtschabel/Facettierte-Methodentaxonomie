@@ -31,7 +31,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `ausgangspunkt` | Ausgangspunkt der Stunde | 8 | FMT | `lesson.starting_point` | [Seite](ausgangspunkt.md) · `/vocabs/ausgangspunkt.ttl` |
 | `begleitziel` | Begleitziel | 3 | FMT | – | [Seite](begleitziel.md) · `/vocabs/begleitziel.ttl` |
 | `beschreibungsstufe` | Beschreibungsstufe | 6 | FMT | – | [Seite](beschreibungsstufe.md) · `/vocabs/beschreibungsstufe.ttl` |
-| `bildungsstufe` | Bildungsstufe | 6 | FMT, Abbildung auf OEH (6) | `education.sector`, `scenario.sector` | [Seite](bildungsstufe.md) · `/vocabs/bildungsstufe.ttl` |
+| `bildungsstufe` | Bildungsstufe | 7 | FMT, Abbildung auf OEH (7) | `education.sector`, `scenario.sector` | [Seite](bildungsstufe.md) · `/vocabs/bildungsstufe.ttl` |
 | `crosswalk__oeh-didacticPlanningTools` | Didaktische Planungsinstrumente für Openeduhub | 240 | FMT, Abbildung auf OEH (240) | `classification.oeh_planning_tool` | [Seite](crosswalk__oeh-didacticPlanningTools.md) · `/vocabs/crosswalk__oeh-didacticPlanningTools.ttl` |
 | `crosswalk__oeh-faecher` | Zuordnung der OEH/WLO-Fachvokabulare zu den FMT-Fachbereichen | 414 | FMT, Abbildung auf OEH (414) | `subject.discipline` | [Seite](crosswalk__oeh-faecher.md) · `/vocabs/crosswalk__oeh-faecher.ttl` |
 | `dqr` | DQR / EQR Niveaustufen (1–8) | 8 | FMT | `context.qualification_level` | [Seite](dqr.md) · `/vocabs/dqr.ttl` |
@@ -62,7 +62,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `lernzustand` | Lernzustand | 12 | FMT | `learning_state.requires`, `learning_state.produces` | [Seite](lernzustand.md) · `/vocabs/lernzustand.ttl` |
 | `methodenfamilie` | Methodenfamilie | 4 | FMT | `method.family` | [Seite](methodenfamilie.md) · `/vocabs/methodenfamilie.ttl` |
 | `nachweisform` | Nachweisform | 4 | FMT | – | [Seite](nachweisform.md) · `/vocabs/nachweisform.ttl` |
-| `planungsprofil` | Planungsprofil | 5 | FMT | – | [Seite](planungsprofil.md) · `/vocabs/planungsprofil.ttl` |
+| `planungsprofil` | Planungsprofil | 6 | FMT | – | [Seite](planungsprofil.md) · `/vocabs/planungsprofil.ttl` |
 | `problem.structure` | Problemstruktur der Aufgabe | 8 | FMT | `problem.structure` | [Seite](problem.structure.md) · `/vocabs/problem.structure.ttl` |
 | `raumbedarf` | Raumbedarf | 6 | FMT | `requirements.space` | [Seite](raumbedarf.md) · `/vocabs/raumbedarf.ttl` |
 | `raumtyp` | Raumtyp | 12 | FMT | – | [Seite](raumtyp.md) · `/vocabs/raumtyp.ttl` |

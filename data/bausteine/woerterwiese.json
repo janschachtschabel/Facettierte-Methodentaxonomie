@@ -102,11 +102,16 @@
     "sek2",
     "berufsbildung",
     "hochschule",
-    "erwachsenenbildung"
+    "erwachsenenbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },

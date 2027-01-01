@@ -100,7 +100,8 @@
   "vorbedingung": [],
   "nachbedingung": [],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {

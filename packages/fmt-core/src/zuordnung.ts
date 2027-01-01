@@ -928,8 +928,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /** Session length assumed for a plan when the request names no time: one lesson at school, a double period elsewhere. */
   const STANDARD_STUNDE_MIN = 45;
   const STANDARD_DOPPELSTUNDE_MIN = 90;
+  /**
+   * Bildungsangebot in the Elementarbereich. The synthetic Kita flows run 15 minutes in the median and nearly all up to 45
+   * (evaluation/methodenwahl/schrittwahl/gewichte/h1/h1a-dauern.json). In 30 minutes a whole offer fits (the play-based one
+   * from 40 minutes on, shorter ones as an exploration; evaluation/elementarbereich/LIESMICH.md).
+   */
+  const ELEMENTAR_ANGEBOT_MIN = 30;
   const DOPPELSTUNDE_STUFEN = new Set(['berufsbildung', 'hochschule', 'erwachsenenbildung']);
-  const standardzeit = (stufe: unknown) => (DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN);
+  /** An offer in a Kita (Bildungsangebot) without a stated time; see ELEMENTAR_ANGEBOT_MIN. */
+  const standardzeit = (stufe: unknown) =>
+    stufe === 'elementar' ? ELEMENTAR_ANGEBOT_MIN : DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN;
   /** Practical rooms of vocational education. */
   const PRAXISRAEUME = new Set(['werkraum', 'lehrkueche', 'fachraum']);
   /** Fields whose rules read negations themselves ("ohne Tablets", "ohne Vorbereitung"); all others read the text without negated phrases. */
@@ -970,6 +978,24 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   };
   const ZAHLWORT_RE = Object.keys(ZAHLWORT).join('|');
   const stageOfGrade = (n: number) => (n <= 4 ? 'primar' : n <= 10 ? 'sek1' : 'sek2');
+  /**
+   * Words of the Elementarbereich in folded text: Kita, Kindergarten, Krippe, Vorschule, children from one to five.
+   * An age counts only for children: before „Kinder“, „Mädchen“, „Jungen“ or as a noun after a preposition at the end of
+   * a phrase („mit Dreijährigen.“); „vierjährige Amtszeit“ or „einjährige Pflanzen“ do not count. „U3“ is left out:
+   * folded, „Ü3“ reads the same.
+   */
+  const ALTER_KITA = String.raw`(?:(?<![\d.,])[1-5]\s*-?\s*(?:-|–|bis)\s*[2-6]|(?<![\d.,])[1-5]|\b(?:ein|zwei|drei|vier|funf))\s*-?\s*jahrig(?:e|en)`;
+  const KITA = new RegExp(
+    String.raw`\bkitas?\b|kindertages(?:statte|einrichtung|pflege)\w*|\bkindergarten\w*|kinderkrippe\w*|\bkrippen(?:kind|gruppe|alter)\w*|` +
+      String.raw`\bvorschul\w*|elementarbereich\w*|elementarpadagog\w*|fruhpadagog\w*|\bfruhe\s+bildung\b|\bkindern?\s+unter\s+(?:drei|3)\b|` +
+      String.raw`${ALTER_KITA}\s+(?:kinder|kindern|kind|madchen|jungen)\b|` +
+      String.raw`\b(?:mit|fur|bei|von|zwischen)\s+(?:(?:den|die)\s+)?${ALTER_KITA}(?=\s*(?:[.,;:!?)\n]|$|und\b|oder\b|in\b|im\b|am\b))|` +
+      String.raw`\balter\s+von\s+[1-5]\s*-?\s*(?:-|–|bis)\s*[2-6]\s+jahren\b`
+  );
+  /** „U3“ in the raw text (not „Ü3“, which folding would turn into the same). */
+  const U3_ROH = /(?<![\wäöüß])u3\b/i;
+  /** Children under three (folded text): Krippe, one- and two-year-olds; „U3“ is checked in the raw text (U3_ROH). */
+  const UNTER_DREI = /kinderkrippe\w*|\bkrippen(?:kind|gruppe|alter)\w*|\bkindern?\s+unter\s+(?:drei|3)\b|\bunter\s*(?:drei|3)\s*-?\s*jahr\w*|(?<![\d.,])[12]\s*-?\s*jahrig(?:e|en)\b|\b(?:ein|zwei)jahrig(?:e|en)\b/;
   /** A written test after "Vorbereitung auf …", "Besprechung der …" and the like is none in this lesson (folded text). */
   const NICHT_NACH_VORBEREITUNG = String.raw`(?<!\b(?:vorbereitung|vorbereiten|nachbesprechung|besprechung|ruckgabe|berichtigung|korrektur|wiederholung|nach|vor)\s+(?:(?:auf|fur|der|des|die|den|das|dem|einer|eine|zur|zum)\s+){0,2})`;
   /** Nor is one that is to be prepared, discussed or practised ("Klausur vorbereiten"). */
@@ -1045,6 +1071,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     // A "Seminarraum" is a room of any school, not a sign of university.
     ['bildungsstufe', /hochschul|studierende|universitat|vorlesung|seminar(?!raum)/, () => 'hochschule'],
+    // Elementarbereich last: a text that names a school, a course or an apprenticeship keeps that level ("Elternabend in
+    // der Kita", "Praktikum in der Kita" in the training of educators). No bare "Krippe" (nativity scene) and no ages with
+    // a noun after them ("5-jährige Ausbildung").
+    ['bildungsstufe', KITA, () => 'elementar'],
     // "3 Schüler mit Förderbedarf" or "davon 4 mit DaZ" names a subgroup, not the size of the group.
     [
       'gruppe',
@@ -1398,7 +1428,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     {
       const kopf = (tPos.split('\n')[0] || '').split(/(?<!\d)\.\s/)[0] || '';
       for (const [feld, re, fn] of RULES) {
-        if (feld !== 'bildungsstufe' || 'bildungsstufe' in kriterien) continue;
+        // Kita words in the opening sentence do not win over a level named later („Praktikum in der Kita. Erzieherausbildung“).
+        if (feld !== 'bildungsstufe' || re === KITA || 'bildungsstufe' in kriterien) continue;
         const m = re.exec(kopf);
         if (m) take(feld, fn(m), m[0].trim());
       }
@@ -4409,6 +4440,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           });
           wahl = waehleKette(data.ketten, { zielart: nachHandlungText.zielart, ansatz: nachHandlungText.ansatz ?? ansatzList });
         }
+        // Elementarbereich: Angebote setzen am Spiel als Lernform an (Gemeinsamer Rahmen der Länder für die frühe Bildung,
+        // JMK/KMK 2004). Ohne anderes Ziel ein spielbasiertes Angebot statt des Konzeptaufbaus mit Transfer, der in ein kurzes
+        // Angebot ohne Schrift nicht passt.
+        // Für Kinder unter drei das Angebot der Krippe. Passt das Angebot nicht in den Rahmen, folgt die Erkundung (general).
+        const unterDrei = UNTER_DREI.test(currentRawText) || U3_ROH.test(given(anfrage.text) ? String(anfrage.text) : '');
+        const elementarKette = chains.get(unterDrei ? 'angebot-unter-drei' : 'spielbasiert');
+        if (!wahl && a.bildungsstufe === 'elementar' && elementarKette && !zielAusText) {
+          regelGrund = 'elementar';
+          zielAnnahmen.push({
+            feld: 'zieltyp',
+            wert: elementarKette.id,
+            grund: `${given(a.zielart) ? `Die Zielart „${label('zielart', String(a.zielart))}“ hat keine eigene Kette` : 'Keine Zielart angegeben'}: im Elementarbereich ${unterDrei ? 'ein Angebot für Kinder unter drei' : 'ein spielbasiertes Angebot'} angenommen.`
+          });
+          wahl = { kette: elementarKette, grund: 'angenommen' };
+          chainGuessed = true;
+        }
         if (!wahl) {
           regelGrund = 'standard';
           // An old goal kind without a chain of its own (e.g. metakognitiv) was stated: say so instead of "none given".
@@ -4541,10 +4588,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (zeitAngenommen) a.zeitMin = angenommeneZeit;
       let res = ablauf(a, ketten[0]);
       res.kettenGrund = regelGrund || undefined;
-      const zeitAnnahme = `Keine Zeitangabe: eine ${angenommeneZeit === STANDARD_STUNDE_MIN ? 'Stunde' : 'Doppelstunde'} von ${angenommeneZeit} Minuten angenommen.`;
+      const einheit = a.bildungsstufe === 'elementar' ? 'ein Angebot' : angenommeneZeit === STANDARD_STUNDE_MIN ? 'eine Stunde' : 'eine Doppelstunde';
+      const zeitAnnahme = `Keine Zeitangabe: ${einheit} von ${angenommeneZeit} Minuten angenommen.`;
       if (zeitAngenommen) res.annahmen = [...(res.annahmen || []), zeitAnnahme];
       // A chain guessed from a verb that the frame cannot fill (e.g. too few people) gives way to the general concept chain.
-      const general = chains.get('konzeptaufbau');
+      // In the Elementarbereich the general chain is the exploration, which also fits short offers without writing (a
+      // transfer step as in the concept chain does not; evaluation/elementarbereich/LIESMICH.md).
+      const general = (a.bildungsstufe === 'elementar' && chains.get('erkundung')) || chains.get('konzeptaufbau');
       // A step that only a method of another subject fills counts as not planned (a hands-on physics demo is no opener
       // for a history lesson); the general chain gets its chance, and the guessed chain stays if that is no better.
       const fremdBesetzt = (r: typeof res) =>
@@ -4554,14 +4604,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const fb = b?.fachbereich || [];
           return !!b && !currentMentions.has(b.kennung) && fb.length > 0 && !fb.includes(String(a.fachbereich)) && !fb.includes('uebergreifend');
         });
-      if (chainGuessed && general && (!res.pruefung?.gueltig || fremdBesetzt(res))) {
+      // Im Elementarbereich zählt auch ein Ablauf über der Zeit als nicht planbar: kurze Angebote sind dort die Regel.
+      const zuLang = (r: typeof res) => a.bildungsstufe === 'elementar' && given(a.zeitMin) && (r.pruefung?.dauerMin ?? 0) > Number(a.zeitMin);
+      if (chainGuessed && general && (!res.pruefung?.gueltig || fremdBesetzt(res) || zuLang(res))) {
         const tried = ketten[0].label;
         const retry = ablauf(a, general);
-        if (retry.pruefung?.gueltig && !(res.pruefung?.gueltig && fremdBesetzt(retry))) {
-          const grund = res.pruefung?.gueltig
+        if (retry.pruefung?.gueltig && !zuLang(retry) && !(res.pruefung?.gueltig && !zuLang(res) && fremdBesetzt(retry))) {
+          const grund = res.pruefung?.gueltig && !zuLang(res)
             ? `Ablauf „${tried}“ ließ sich hier nur mit einer Methode eines anderen Fachs füllen`
             : `Ablauf „${tried}“ war mit diesem Rahmen nicht vollständig planbar`;
-          res = Object.assign(retry, { annahmen: [...(retry.annahmen || []), `${grund}; stattdessen „${general.label}“.`] });
+          const zeitDazu = zeitAngenommen && !(retry.annahmen || []).includes(zeitAnnahme) ? [zeitAnnahme] : [];
+          res = Object.assign(retry, { annahmen: [...(retry.annahmen || []), ...zeitDazu, `${grund}; stattdessen „${general.label}“.`] });
           ketten = [general];
         }
       }

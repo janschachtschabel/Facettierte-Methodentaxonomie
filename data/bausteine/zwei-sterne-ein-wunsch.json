@@ -102,11 +102,16 @@
   ],
   "ungeeignetBeiStufe": [
     "hochschule",
-    "erwachsenenbildung"
+    "erwachsenenbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Das kindgerechte Feedback-Format Zwei Sterne und ein Wunsch richtet sich an Schulklassen.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },

@@ -93,6 +93,15 @@
   "nachbedingung": [
     "wissen-konsolidiert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 35,
   "dauerMax": 100,
   "gruppeMin": 6,

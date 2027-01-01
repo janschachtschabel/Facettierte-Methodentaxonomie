@@ -1739,7 +1739,7 @@
         "quelle": "vocab",
         "schema": "bildungsstufe"
       },
-      "anmerkung": "Erweiterung um `elementar` vorgesehen (Elementarbereich); erst mit Methoden- und Engine-Unterstützung aktiv.",
+      "anmerkung": "Seit 2027-01-01 mit `elementar` (Elementarbereich, OpenEduHub educationalContext/elementarbereich); Eignung der Methoden in evaluation/elementarbereich.",
       "traeger": "szenario"
     },
     {

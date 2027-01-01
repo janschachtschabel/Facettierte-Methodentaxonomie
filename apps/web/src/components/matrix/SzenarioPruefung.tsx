@@ -156,6 +156,7 @@ function formatGuidanceLabel(guidance: string): string {
 
 function formatStageLabel(stage: string): string {
   const map: Record<string, string> = {
+    elementar: 'Elementarbereich',
     primar: 'Primarstufe',
     sek1: 'Sekundarstufe I',
     sek2: 'Sekundarstufe II',
@@ -824,6 +825,7 @@ export function SzenarioPruefung() {
               Bildungsstufe
               <select value={bildungsstufe} onChange={(e) => setBildungsstufe(e.target.value)}>
                 <option value="">Alle Stufen</option>
+                <option value="elementar">Elementarbereich</option>
                 <option value="primar">Primarstufe</option>
                 <option value="sek1">Sekundarstufe I</option>
                 <option value="sek2">Sekundarstufe II</option>

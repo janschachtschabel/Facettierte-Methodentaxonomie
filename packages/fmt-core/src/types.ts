@@ -161,7 +161,7 @@ export interface Kernfeld {
 
 /** Terms and modules of one field of education (school, vocational school, company, university, adult education). */
 export interface Planungsprofil {
-  id: 'schule' | 'berufsschule' | 'betrieb' | 'hochschule' | 'erwachsenenbildung';
+  id: 'kita' | 'schule' | 'berufsschule' | 'betrieb' | 'hochschule' | 'erwachsenenbildung';
   bildungsstufe: string[];
   einheit: string;
   groessereEinheit: string;
@@ -464,7 +464,8 @@ export interface Baustein {
   /** Kind of entry: a method carries a phase; a Hilfe supports learners within a method. */
   eintragsart?: 'methode' | 'hilfe';
   /** Reasons for the Eignung statements, per attribute, with their basis. */
-  eignungsgrund?: Partial<Record<'stufe' | 'vorwissen' | 'fachbereich', { text: string; grundlage: 'E' | 'S' | 'A'; quelle?: string }>>;
+  /** stufeElementar: reason for the Elementarbereich only; without one it takes the reason of the Primarstufe when that level is excluded too. */
+  eignungsgrund?: Partial<Record<'stufe' | 'stufeElementar' | 'vorwissen' | 'fachbereich', { text: string; grundlage: 'E' | 'S' | 'A'; quelle?: string }>>;
   /** Prior knowledge levels the method does not fit (replaces geeignetBeiVorwissen, removed with Tor D2). */
   ungeeignetBeiVorwissen?: string[];
   ungeeignetBeiStufe?: string[];

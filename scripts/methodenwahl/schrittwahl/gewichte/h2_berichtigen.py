@@ -47,7 +47,8 @@ ZIELE = [
 # Dieselbe Prüfung für zwei weitere Ziele, an allen Methoden mit passender Lernfunktion und nur nach dem Text der Durchführung.
 # Konzept gesichert: Lernende deuten, erklären oder vergleichen einen Zusammenhang, und der letzte Schritt hält die Erklärung, das Kriterium oder die Antwort fest
 # oder prüft sie. Nicht: reine Aufnahme (erklaervideo, storytelling), Sammeln und Ordnen (mind-mapping), vorläufiges Ergebnis (erotematik; vbe, in der Beispielreihe
-# „Dichte“ folgt der Konzeptaufbau erst danach), Hilfen (sprachvergleich), Üben, Produkte.
+# „Dichte“ folgt der Konzeptaufbau erst danach), Hilfen (sprachvergleich), Üben, Produkte;
+# karikatur-bildanalyse (Entscheidung vom 26.11.2026: erschließt ein Problem; getrennt gemessen, mit der Angabe praktisch gleich).
 BELEG_KONZEPT = 'Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. '
 KONZEPT = [
     ('demonstrationsexperiment', 'Die fachliche Deutung wird gemeinsam erarbeitet.'),
