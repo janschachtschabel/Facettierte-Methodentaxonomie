@@ -121,3 +121,9 @@ nicht gesichert. Auf gelesenen Merkmalen hilft keine der Varianten: Die Obergren
 (C3) liegt bei +0,4 Punkten, nicht gesichert, „passt gut“ −0,5. Listen statt Verteilung (C1, C2) und eine niedrigere Schwelle
 (C4) bringen nichts. An D2 wurde nichts gewählt. Saubere Lesungen des Stundenlesers auf Trainingsdaten (außerhalb seines
 Trainings) liegen nicht vor; eine Wahl von Schwelle oder Form aus Trainingsdaten bräuchte sie.
+
+Vorbehalt zu phasenfolge: Das bekannte Etikett stammt aus der Lesung der ganzen Stunde samt ihren Methoden und kann deshalb etwas
+über die verwendeten Methoden verraten. Geprüft an den 325 Fällen: Der Anteil der verwendeten Methoden, deren Kernwert von
+phasenfolge zum Wert der Stunde passt, liegt kaum über dem aller Methoden („teilweise“ 60,4 gegen 58,3 %, „vollständig“ 44,1 gegen
+35,1 % bei 34 Methoden, „keine“ 0 gegen 6,6 %). Ein direktes Verraten zeigt sich nicht; ein Rest an Zirkelschluss lässt sich nicht
+ausschließen, denn der Beitrag von phasenfolge (+1,5) gilt nur mit bekannten Werten und verschwindet auf gelesenen Merkmalen (C3).
