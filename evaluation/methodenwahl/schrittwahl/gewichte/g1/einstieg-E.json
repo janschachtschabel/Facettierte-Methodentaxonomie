@@ -1,0 +1,331 @@
+{
+ "hinweis": "E: fünf kurze Einstiege erschließen das Problem (9c08b725) gegen heute = main 89e9638a (Phasenwert 0,5). Training: WLO 1.113, alle geänderten Paare blind von Sonnet 5.5 beurteilt (597). Kontrolle einmalig: zurückgehaltene 6.863, D2 325 (161 neue Paare). Bereiche: 2.000 Ziehungen über Anbieter bzw. Abläufe, gepaart, Seed 42.",
+ "training": {
+  "plaene_geaendert": 357,
+  "nur_einstieg": 124,
+  "auch_spaetere_schritte": 233,
+  "kette_anders": 0,
+  "geaenderte_stellen": {
+   "einstieg": 357,
+   "schritt2": 60,
+   "schritt3": 143,
+   "schritt4": 64,
+   "schritt5": 84
+  },
+  "mass1": [
+   1.4,
+   0.3,
+   3.7
+  ],
+  "passt_gut": [
+   1.8,
+   0.0,
+   4.6
+  ],
+  "passt_gut_abs": [
+   40.2,
+   42.0
+  ],
+  "stummer_impuls": [
+   -5.8,
+   -7.8,
+   -4.2
+  ],
+  "stummer_impuls_plaene": [
+   195,
+   130
+  ],
+  "vielfalt": [
+   181,
+   180
+  ],
+  "kreuzweise": {
+   "A": {
+    "mass1": [
+     2.2,
+     0.2,
+     7.4
+    ],
+    "passt_gut": [
+     3.5,
+     0.6,
+     7.9
+    ],
+    "stummer_impuls": [
+     -9.1,
+     -12.8,
+     -6.9
+    ]
+   },
+   "B": {
+    "mass1": [
+     0.7,
+     0.2,
+     1.7
+    ],
+    "passt_gut": [
+     0.3,
+     -1.0,
+     2.8
+    ],
+    "stummer_impuls": [
+     -2.8,
+     -4.1,
+     -0.7
+    ]
+   }
+  },
+  "neu_gut": {
+   "vermutungen-sammeln": [
+    39,
+    184
+   ],
+   "bild-leitfrage": [
+    28,
+    72
+   ],
+   "ergebnissicherung-plenum": [
+    26,
+    36
+   ],
+   "codierendes-lesen": [
+    15,
+    30
+   ],
+   "lueckentext": [
+    2,
+    24
+   ],
+   "feynman-methode": [
+    0,
+    23
+   ],
+   "quelleninterpretation": [
+    18,
+    20
+   ],
+   "vorhersage-aufgabe": [
+    12,
+    18
+   ]
+  },
+  "weg_gut": {
+   "ankerfall": [
+    28,
+    140
+   ],
+   "stummer-impuls": [
+    11,
+    73
+   ],
+   "partnerarbeit": [
+    21,
+    53
+   ],
+   "freihandexperiment": [
+    8,
+    52
+   ],
+   "ergebnissicherung-plenum": [
+    12,
+    50
+   ],
+   "blitz-anwendung": [
+    0,
+    24
+   ],
+   "erotematik": [
+    0,
+    15
+   ]
+  }
+ },
+ "kontrolle": {
+  "zurueckgehaltene": {
+   "heute": {
+    "mass4": [
+     17.8,
+     17.4,
+     18.2
+    ],
+    "mass2_passt_gut": [
+     66.9,
+     66.2,
+     67.6
+    ],
+    "mass2_deckung": 54.2,
+    "stummer_impuls_anteil_plaene": 16.8,
+    "verschiedene_methoden": 239
+   },
+   "E": {
+    "mass4": [
+     18.2,
+     17.8,
+     18.6
+    ],
+    "mass2_passt_gut": [
+     67.2,
+     66.5,
+     67.9
+    ],
+    "mass2_deckung": 55.5,
+    "stummer_impuls_anteil_plaene": 11.5,
+    "verschiedene_methoden": 236
+   },
+   "mass4": [
+    0.392,
+    0.302,
+    0.482
+   ],
+   "passt_gut_je_fall": [
+    0.557,
+    0.253,
+    0.847
+   ],
+   "stummer_impuls": [
+    -5.4,
+    -5.9,
+    -4.8
+   ],
+   "plan_gleich": 83.4,
+   "kette_anders": 0
+  },
+  "d2": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     27.6,
+     23.1,
+     32.9
+    ],
+    "mass1_E": [
+     27.6,
+     23.4,
+     32.6
+    ],
+    "mass1_gegen_heute": [
+     0.0,
+     -0.9,
+     1.1
+    ],
+    "passt_gut_heute": [
+     34.2,
+     31.6,
+     36.9
+    ],
+    "passt_gut_E": [
+     34.7,
+     32.1,
+     37.7
+    ],
+    "passt_gut_gegen_heute": [
+     0.5,
+     -0.7,
+     2.1
+    ],
+    "deckung_heute": 1458,
+    "deckung_E": 1458,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     21.5,
+     16.6
+    ],
+    "vielfalt": [
+     137,
+     138
+    ],
+    "plan_gleich": 69.5
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     21.0,
+     17.5,
+     26.3
+    ],
+    "mass1_E": [
+     21.4,
+     18.1,
+     26.8
+    ],
+    "mass1_gegen_heute": [
+     0.4,
+     -0.7,
+     1.8
+    ],
+    "passt_gut_heute": [
+     32.8,
+     29.4,
+     35.7
+    ],
+    "passt_gut_E": [
+     32.9,
+     29.6,
+     35.9
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     -0.6,
+     1.0
+    ],
+    "deckung_heute": 1471,
+    "deckung_E": 1471,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     16.6,
+     6.2
+    ],
+    "vielfalt": [
+     131,
+     128
+    ],
+    "plan_gleich": 58.5
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     18.6,
+     15.3,
+     23.2
+    ],
+    "mass1_E": [
+     19.5,
+     16.3,
+     23.7
+    ],
+    "mass1_gegen_heute": [
+     0.9,
+     -0.6,
+     2.4
+    ],
+    "passt_gut_heute": [
+     33.3,
+     30.3,
+     35.4
+    ],
+    "passt_gut_E": [
+     33.4,
+     30.4,
+     35.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     -0.8,
+     1.2
+    ],
+    "deckung_heute": 1378,
+    "deckung_E": 1378,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     14.5,
+     6.2
+    ],
+    "vielfalt": [
+     126,
+     125
+    ],
+    "plan_gleich": 62.8
+   }
+  }
+ }
+}

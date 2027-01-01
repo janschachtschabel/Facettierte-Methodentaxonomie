@@ -184,14 +184,20 @@ describe('Stundenart aus dem Text', () => {
   });
 
   it('eine geratene Kette, die der Rahmen nur mit fachfremden Methoden füllt, weicht dem Konzeptaufbau und sagt den Grund', () => {
-    // Mit zwei Lernenden füllt die geratene Kette einen Schritt nur mit dem Freihandexperiment (Naturwissenschaften).
-    const r = M.zuordnen({ text: 'Geschichte Klasse 9 Weimarer Republik diskutieren, 45 Minuten, 2 Schüler' });
+    // Mit einer Person füllt die geratene Kette einen Schritt nur mit einer Methode aus einem anderen Fach.
+    const r = M.zuordnen({ text: 'Deutsch Klasse 8 Balladen diskutieren, 45 Minuten, 1 Schüler' });
     expect(r.modus).toBe('ablauf');
     if (r.modus === 'ablauf') {
       expect(r.pruefung?.gueltig).toBe(true);
       expect(r.annahmen).toContainEqual(expect.stringMatching(/nur mit einer Methode eines anderen Fachs füllen; stattdessen „/));
       expect((r.schritte || []).map((s) => s.baustein)).not.toContain('freihandexperiment');
     }
+  });
+
+  it('eine geratene Kette bleibt, wenn ein kurzer Einstieg ohne Fachbindung das Problem erschließt', () => {
+    const r = M.zuordnen({ text: 'Geschichte Klasse 9 Weimarer Republik diskutieren, 45 Minuten, 2 Schüler' });
+    expect(chainOf('Geschichte Klasse 9 Weimarer Republik diskutieren, 45 Minuten, 2 Schüler')).toBe('urteilsbildung');
+    expect(r.modus === 'ablauf' && r.pruefung?.gueltig).toBe(true);
   });
 
   it('verneinte Verben wählen keine Kette', () => {

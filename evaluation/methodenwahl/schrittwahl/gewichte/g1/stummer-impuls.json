@@ -1,0 +1,34 @@
+{
+ "hinweis": "Warum der stumme Impuls gewinnt (Auftrag 1.1.2027). Basis heute = 13c37ea7 (Phasenwert x0,5), WLO-Training 1.113 Anfragen, je Schritt alle freien Kandidaten und die vor dem Sieger verworfenen (lokaler Messpunkt FMT_G1_DATEI). 209 fehlende Paare blind von Sonnet 5.5 nachbeurteilt. Bereiche: 2.000 Ziehungen über Anbieter, gepaart, Seed 42.",
+ "plaene_mit_stummem_impuls": [195, 1113],
+ "in_beitraegen_verwendet": 12,
+ "siege": 197,
+ "rolle": {"einstieg": 196, "abschluss": 1},
+ "zeit_einstieg_min_perzentile_10_50_90": [5, 5, 11],
+ "freie_kandidaten_median": 45,
+ "ursache_ziel": {
+  "siege": 101,
+  "beschreibung": "höher bewertete Kandidaten verworfen, weil sie das Ziel des Schritts 'problem-erschlossen' nicht erreichen (Nachbedingung nur vorwissen-aktiviert u. a.)",
+  "ketten_mit_einstiegsziel_problem_erschlossen": 13,
+  "wlo_plaene_in_diesen_ketten": [493, 1113],
+  "methoden_mit_nachbedingung_problem_erschlossen": 28,
+  "davon_ohne_vorbedingung_und_dauerMin_bis_7": 2,
+  "haeufigste_verworfene": {"vermutungen-sammeln": 64, "tps": 56, "bild-leitfrage": 48, "vorhersage-aufgabe": 23, "brainstorming": 18},
+  "urteile_stummer_impuls": {"0": 32, "1": 55, "2": 14},
+  "passt_gut_stummer_impuls": 14,
+  "passt_gut_erster_verworfener": 26,
+  "differenz_verworfener_minus_si": [11.9, 1.1, 21.7]
+ },
+ "ursache_wert": {
+  "siege": 96,
+  "beschreibung": "stummer Impuls ist erster Kandidat nach Wert; Vorsprung vor dem Zweiten im Mittel +0,47, getragen vom Grundwert (+1,57) gegen den Stundenteil (-1,13)",
+  "vorsprung_mittel": {"grund_mw": 1.57, "stunde_mw": -1.13, "elementteil": -0.17, "phasenwert": -0.02, "zeilen_sw": 0.22, "wert": 0.47},
+  "grundwert_rang": [8, 419],
+  "zweite": {"bild-leitfrage": 40, "vermutungen-sammeln": 23, "tps": 5},
+  "urteile_stummer_impuls": {"0": 25, "1": 54, "2": 17},
+  "passt_gut_stummer_impuls": 18,
+  "passt_gut_zweiter": 33,
+  "differenz_zweiter_minus_si": [14.7, 4.9, 25.0]
+ },
+ "andere_freie_einstiegssieger_passt_gut": 34
+}

@@ -329,6 +329,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "problem-erschlossen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "objective.supported_process",
       "wert": "erinnern",
       "rolle": "angebot",
@@ -907,6 +916,40 @@
             "review": "entwurf",
             "quelle": "fmt2.1",
             "kraft": "hart"
+          }
+        ]
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "fehlvorstellungen-sichtbar",
+          "vorwissen-aktiviert"
+        ],
+        "nachher": [
+          "fehlvorstellungen-sichtbar",
+          "vorwissen-aktiviert",
+          "problem-erschlossen"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim stummen Impuls (evaluation/methodenwahl/schrittwahl/gewichte/g1/stummer-impuls.json). Situation oder Versuchsaufbau wird gezeigt, die begründete Vorhersage bleibt offen.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "fehlvorstellungen-sichtbar",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "vorwissen-aktiviert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
           }
         ]
       }

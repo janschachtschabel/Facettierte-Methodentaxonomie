@@ -57,3 +57,21 @@ Lehrdaten der Trainingsabläufe Teil 1 bis 3 noch mit Kern 41dae0db, Teil 4 und 
 - d, gewählt für die einmalige Messung: Schrittfaktor 2 mit Hauptschritt-Sperre nur bei „passt nicht in die Stunde“ (sf2+sh)
   und dasselbe mit Faktor 2,5 (sf2.5+sh). Ausgeschieden: Hauptanteil 1,25/1,5 (passt gut gesichert schlechter bzw. ohne Gewinn),
   dauerMin = 10. Perzentil (passt gut Training gesichert schlechter, −1,5), sz.
+
+## Plan G1 bis G3 (1.1.2027, vor der ersten Rechnung)
+
+Basis: heute = L3 (2c47d2dc) mit Phasenwert-Faktor 1 (G4 ist gemessen, aber nicht Standard). Daten: WLO-Training (1.113 Anfragen,
+Werte je Anbieterfalte ohne die Fälle der Falte), je Schritt alle freien Kandidaten (nicht durch Zeit gesperrt, nicht fest) mit ihren
+Wertanteilen aus dem lokalen Messpunkt FMT_G1_DATEI: Grundwert der Methodenwerte, Stundenteil der Methodenwerte (dazu je
+Stundenmerkmal), Elementteil, Phasenwert, Grundwert und Zeilen der Schrittwerte, Rest (Sozialform der Phase), Hinweis im Text.
+
+- Zielgrößen getrennt: „verwendet“ (Kandidat gehört zu den verwendeten Methoden des Beitrags) und „passt gut“ (Phasenurteil 2
+  gegen 0 oder 1, nur beurteilte Kandidaten). Je positivem Kandidaten eine Wahlmenge: er gegen alle negativen freien Kandidaten
+  des Schritts.
+- G1: konditionales Logit mit je einem Koeffizienten für die acht Anteile. Vergleich mit den heutigen Gewichten (alle 1, Hinweis
+  mit seinem Gewicht) über das Verhältnis zum Stundenteil. Bereiche: 200 Ziehungen über Anbieter, Seed 42.
+- G2: heutiger Wert plus (λ_j − 1) × Beitrag des Stundenmerkmals j, λ mit L2-Strafe gegen 1 (Stärke an Training per Falten
+  nach Anbieter gewählt), gesichert nur, wenn nach Benjamini-Hochberg (5 %) über die Merkmale der Bereich 1 nicht enthält.
+- G3: λ je Merkmal und Rolle des Schritts (einstieg, haupt, sicherung, abschluss), Likelihood-Quotient gegen G2 nach Falten.
+- Nur Befunde, keine Umstellung: Was gesichert ist, geht als Kandidat in G6 (eine Fassung, geschachtelte Falten, eine Kontrolle).
+  Keine zurückgehaltenen Abläufe, kein D2, kein L3 in G1 bis G3.
