@@ -84,7 +84,6 @@ export function compileSituationssignale(schemes: readonly Scheme[]): (k: Signal
       if (b.raum && !b.raum.includes(String(k.felder.raum ?? ''))) return false;
       if (b.stufe && !b.stufe.includes(String(k.felder.bildungsstufe ?? ''))) return false;
       if (b.feld && !Object.entries(b.feld).every(([f, soll]) => feldGilt(k.felder[f], soll))) return false;
-      if (b.nichtFeld && Object.entries(b.nichtFeld).some(([f, werte]) => werte.some((w) => feldGilt(k.felder[f], w)))) return false;
       if (b.zustand === 'kettePruefung' && !k.kettePruefung) return false;
       if (b.zustand === 'technikNichtGefragt' && !k.technikNichtGefragt) return false;
       if (b.schrittWissensart && !k.schrittWissensart.includes(b.schrittWissensart)) return false;

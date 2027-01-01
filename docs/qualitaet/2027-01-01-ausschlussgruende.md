@@ -31,7 +31,7 @@ Daten: `evaluation/methodenwahl/schrittwahl/gewichte/h2/`.
 
 ## Berichtigte Katalogwerte
 
-Grundlage waren 21 Vorschläge, die an Beiträgen von mindestens zwei Anbietern auffielen. Jeder wurde am Text der Methode und an 212 Qualitätsfällen gegengeprüft. Übernommen sind 14 Angaben an 10 Methoden:
+Grundlage waren 21 Vorschläge, die an Beiträgen von mindestens zwei Anbietern auffielen. Jeder wurde am Text der Methode und an 212 Qualitätsfällen gegengeprüft. Übernommen sind 14 Angaben an 10 Methoden. Die letzte Zeile der Tabelle kam mit dem verbesserten Lesen dazu:
 
 | Methode | Angabe | vorher | jetzt |
 |---|---|---|---|
@@ -49,6 +49,7 @@ Grundlage waren 21 Vorschläge, die an Beiträgen von mindestens zwei Anbietern 
 | Podcast hören | Zeitform | nur zeitversetzt | auch gemeinsam |
 | Gedankenexperiment | ungeeignet für | Grundschule | keine Angabe |
 | Museumsgang | Nebenhandlung | ohne Erklären | auch Erklären, Beschreiben |
+| Computersimulation | Anlass | Rechnerraum | keiner (geteilte Geräte stehen schon unter Technik) |
 
 Nicht übernommen wurden Vorschläge, die der Methodentext nicht stützt oder die Pläne verschlechterten. Beispiele: Brainstorming ohne Anlass eröffnete Übungsstunden zu festen Verfahren. Die Gestaltungsaufgabe als fachübergreifende Methode verdrängte Schreibaufgaben und fehlte dann in Kunst. Hier ist nicht die Angabe falsch, sondern die Regel zu streng.
 
@@ -88,6 +89,26 @@ Der Gewinn hängt an zwei Angaben: Mindestdauer des Experiments (+3,1 Punkte) un
 Bis zum 1. Januar galt jedes Vorkommen von „online“ oder „Distanz“ als Fernunterricht. 54 verwendete Methoden waren dadurch ausgeschlossen. Mit der Regel über Terminformen (`ONLINE_TERMIN`) sind 49 davon wieder in der Auswahl, 11 kommen in den Plan. Maß 1 steigt um 0,3 Punkte (−0,2 bis 0,8), nicht gesichert.
 
 An 209 ungesehenen Anfragen schlug die neue Regel viermal an, davon dreimal falsch: „auf Distanz“ als Abstand, Online-Lehre als Thema, „online“ in einer Medienliste. Diese drei Formen sind jetzt allgemein ausgenommen. Die alte Regel hätte 72-mal angeschlagen.
+
+## Verbessertes Lesen von Geräten, Medien und Anlässen
+
+Die erste Fassung las fünf Dinge anders: geteilte Geräte („zu zweit am Computer“), Film und Podcast als Frage nach Technik, Bildarbeit über das Material, Praxisstunden mit Wortgrenzen und „bewertet“ nur noch als Benotung. Beim ersten Messen brachte „Film“ KI-Methoden in Filmstunden. Danach galten Film, Video und Podcast nur noch als Medium zum Zeigen.
+
+Gemessen gegen den Stand mit den 14 Katalogangaben:
+
+| Datensatz | verwendete Methode im Plan | Methode „passt gut“ |
+|---|---|---|
+| WLO-Training, 1.113 Beiträge | +1,2 (0,4 bis 2,2) | +0,5 (0,1 bis 1,1) |
+| 325 Prüffälle, Merkmale bekannt | +0,9 (0,0 bis 1,6) | **−0,3 (−0,6 bis −0,1)** |
+| 325 Prüffälle, Merkmale von GeistBERT gelesen | +0,2 | +0,1 |
+| 325 Prüffälle, wie im Betrieb | +0,2 (0,0 bis 0,6) | +0,2 (0,0 bis 0,4) |
+| 6.863 zurückgehaltene Abläufe | 0,0 | **−0,10 (−0,17 bis −0,02)** |
+
+Die Fassung ist an zwei Stellen gesichert schlechter und deshalb nicht übernommen. Der Verlust kommt von Erklärvideo, das die Filmbetrachtung verdrängt, von der Bildanalyse und von kurzen Lückenfüllern (Blitzlicht, stummer Impuls).
+
+Übernommen sind nur die geteilten Geräte mit der Computersimulation, die Wortgrenzen bei Praxisstunden und „bewertet“ als Benotung. Die Computersimulation trug am Training fast den ganzen Gewinn (+0,9, gesichert). Medien als Technikfrage und Bildarbeit über das Material sind wieder heraus. Diese Auswahl hat die Kontrollmessung mit angestoßen. Eine spätere Messung an denselben Fällen ist deshalb keine unabhängige Bestätigung.
+
+Daten: `h2/kontrolle-L2.json`.
 
 ## Allgemeine Regel statt Sonderregeln
 

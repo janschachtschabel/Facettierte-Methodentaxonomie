@@ -64,8 +64,6 @@ export interface MalusKontext {
   bereich: string;
   /** Whether a method is a presentation by the teacher. */
   darbietung: (b: Baustein) => boolean;
-  /** Whether a method does with the medium to show that the request names (film, podcast). */
-  zumZeigen: (b: Baustein) => boolean;
   werte: RegelWerte;
 }
 
@@ -148,7 +146,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   if (k.budget != null && k.schritte >= 2 && b.dauerMin > Math.round(k.budget * 0.75)) p += KONTEXT_GEWICHT.monolith;
   if (s.gilt('kein-pc') && b.fachausstattungArt === 'rechner') p += KONTEXT_GEWICHT.rechnerOhnePc;
   // Digital polling, AI or internet tools only when the request asks for equipment and is online.
-  if (((s.gilt('technik-nicht-gefragt') && !k.zumZeigen(b)) || s.gilt('kein-pc') || k.ohneInternet) && (Boolean(b.internet) || (b.ansatz || []).includes('digital-ki'))) {
+  if ((s.gilt('technik-nicht-gefragt') || s.gilt('kein-pc') || k.ohneInternet) && (Boolean(b.internet) || (b.ansatz || []).includes('digital-ki'))) {
     p += KONTEXT_GEWICHT.digitalOhneTechnik;
   }
   // A method bound to one area (e.g. only nawi-technik) needs that area or a word that anchors it in the request.
