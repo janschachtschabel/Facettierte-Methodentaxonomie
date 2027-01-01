@@ -36,7 +36,9 @@ GEHEIM = re.compile(
     r"(sk-ant-[A-Za-z0-9_-]{20,}|sk-(?:proj-)?[A-Za-z0-9]{32,}|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{30,}"
     r"|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)"
 )
-LOKAL = re.compile(r"(C:\\\\?Users\\\\?(jan|AI)\b|/Users/jan/|HP-ENVY|DESKTOP-G9BU3IK|/mnt/project-files)", re.IGNORECASE)
+LOKAL = re.compile(r"(C:\\\\?Users\\\\?(jan|AI)\b|/Users/jan/|HP-ENVY|DESKTOP-G9BU3IK)", re.IGNORECASE)
+# Nur Hinweis: Pfad des Projektordners in alten Skripten und Kommentaren, verrät nichts, wirkt aber intern.
+INTERN = re.compile(r"/mnt/project-files")
 LIZENZ = re.compile(r"(CC BY-NC|CC-BY-NC|NonCommercial|GNU GENERAL PUBLIC LICENSE)")
 # Dateien, in denen ein Treffer erwartet ist (die Prüfung selbst, Impressums-Test mit zerlegten Angaben).
 AUSNAHMEN = {"scripts/veroeffentlichung/app_repo.py", "scripts/veroeffentlichung/test_app_repo.py"}
@@ -58,7 +60,7 @@ def ist_text(daten: bytes) -> bool:
     return b"\0" not in daten[:8192]
 
 
-def pruefen(ziel: pathlib.Path) -> list[str]:
+def pruefen(ziel: pathlib.Path, hinweise: list[str] | None = None) -> list[str]:
     befunde = []
     for datei in sorted(p for p in ziel.rglob("*") if p.is_file() and ".git" not in p.relative_to(ziel).parts[:1]):
         rel = datei.relative_to(ziel).as_posix()
@@ -74,6 +76,8 @@ def pruefen(ziel: pathlib.Path) -> list[str]:
         m = LOKAL.search(text)
         if m:
             befunde.append(f"{rel}: lokaler Rechnerpfad oder Gerätename ({m.group(0)})")
+        if INTERN.search(text) and hinweise is not None:
+            hinweise.append(f"{rel}: nennt den internen Projektordner")
         if LIZENZ.search(text):
             befunde.append(f"{rel}: erwähnt eine NC- oder GPL-Lizenz, prüfen")
     return befunde
@@ -113,7 +117,9 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, auswahl: dict) -> dict:
     for rel in dateien:
         teil = rel.split("/", 1)[0] if "/" in rel else "(Wurzel)"
         ordner[teil] = ordner.get(teil, 0) + 1
-    return {"dateien": len(dateien), "ordner": ordner, "adresse_ersetzt": ersetzt, "befunde": pruefen(ziel)}
+    hinweise: list[str] = []
+    befunde = pruefen(ziel, hinweise)
+    return {"dateien": len(dateien), "ordner": ordner, "adresse_ersetzt": ersetzt, "befunde": befunde, "hinweise": hinweise}
 
 
 def main(argv: list[str] | None = None) -> int:
