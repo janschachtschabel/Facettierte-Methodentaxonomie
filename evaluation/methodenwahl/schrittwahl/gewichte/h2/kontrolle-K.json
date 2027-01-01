@@ -1,0 +1,373 @@
+{
+ "hinweis": "H2 Schritt 3: einmalige Kontrollmessung K (Katalog berichtigt, dadd0f40) gegen heute (main 803d59e9). Zurückgehaltene Abläufe 6.863 (Maß 4 = Schritte im echten Ablauf / Schritte; passt gut aus den Urteilen der Abläufe), D2 325 Prüffälle mit Text (bekannte Merkmale) und mit GeistBERT-Lesung (C: wie im Server mit Kette, Stufe, Fach; D: Betrieb ohne sie). Nur gemessen, nichts gewählt. passt gut D2: alle Urteile plus neue Paare blind von Sonnet 5.5. Bereiche: 2.000 Ziehungen über Anbieter bzw. Abläufe, gepaart, Seed 42. K+R nicht gemessen (keine Regel). Zerlegung an WLO-Training (1.113): je Angabe K gegen K mit dieser Angabe zurückgenommen.",
+ "zurueckgehaltene": {
+  "faelle": 6863,
+  "mass4": {
+   "heute": [
+    17.7,
+    17.3,
+    18.1
+   ],
+   "K": [
+    17.6,
+    17.1,
+    18.0
+   ]
+  },
+  "mass4_K_gegen_heute": [
+   -0.1,
+   -0.17,
+   -0.02
+  ],
+  "passt_gut": {
+   "heute": [
+    67.1,
+    66.4,
+    67.8
+   ],
+   "K": [
+    67.4,
+    66.7,
+    68.1
+   ]
+  },
+  "passt_gut_K_gegen_heute_je_fall": [
+   0.3,
+   0.1,
+   0.5
+  ],
+  "stummer_impuls": [
+   15.6,
+   15.6
+  ],
+  "vielfalt": [
+   242,
+   240
+  ],
+  "plan_gleich": 88.7,
+  "treffer_im_ablauf": {
+   "heute": 5894,
+   "K": 5871
+  },
+  "schritte": {
+   "heute": 33380,
+   "K": 33441
+  },
+  "aenderung_je_methode": {
+   "befund": "Fälle mit geändertem Plan nach der ersten geänderten Methode: tafelbild-entwicklung neu in 442 Plänen, −26 Treffer; vorhersage-aufgabe neu in 49, −10; experiment neu in 44, +7; übrige zusammen ±5.",
+   "tafelbild-entwicklung_neu": [
+    442,
+    -26
+   ],
+   "vorhersage-aufgabe_neu": [
+    49,
+    -10
+   ],
+   "experiment_neu": [
+    44,
+    7
+   ]
+  }
+ },
+ "d2": {
+  "text": {
+   "faelle": 325,
+   "mass1_heute": [
+    23.3,
+    19.6,
+    27.4
+   ],
+   "mass1_K": [
+    27.4,
+    23.7,
+    31.9
+   ],
+   "mass1_K_gegen_heute": [
+    4.1,
+    2.0,
+    6.8
+   ],
+   "passt_gut_heute": [
+    33.0,
+    30.2,
+    35.6
+   ],
+   "passt_gut_K": [
+    33.7,
+    31.0,
+    36.4
+   ],
+   "passt_gut_K_gegen_heute": [
+    0.7,
+    -0.1,
+    1.6
+   ],
+   "deckung_heute": 1427,
+   "deckung_K": 1426,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    19.7,
+    20.3
+   ],
+   "vielfalt": [
+    131,
+    128
+   ],
+   "plan_gleich": 74.2
+  },
+  "geistbert_C": {
+   "faelle": 325,
+   "mass1_heute": [
+    18.8,
+    15.2,
+    24.3
+   ],
+   "mass1_K": [
+    21.4,
+    17.8,
+    27.2
+   ],
+   "mass1_K_gegen_heute": [
+    2.6,
+    0.8,
+    4.9
+   ],
+   "passt_gut_heute": [
+    31.0,
+    27.3,
+    34.2
+   ],
+   "passt_gut_K": [
+    31.2,
+    28.2,
+    33.8
+   ],
+   "passt_gut_K_gegen_heute": [
+    0.2,
+    -0.8,
+    1.2
+   ],
+   "deckung_heute": 1451,
+   "deckung_K": 1452,
+   "geaenderte_ohne_urteil": 1,
+   "stummer_impuls": [
+    14.5,
+    14.5
+   ],
+   "vielfalt": [
+    126,
+    128
+   ],
+   "plan_gleich": 86.5
+  },
+  "geistbert_D_betrieb": {
+   "faelle": 325,
+   "mass1_heute": [
+    16.9,
+    13.4,
+    21.8
+   ],
+   "mass1_K": [
+    18.6,
+    15.5,
+    23.9
+   ],
+   "mass1_K_gegen_heute": [
+    1.7,
+    0.4,
+    3.4
+   ],
+   "passt_gut_heute": [
+    31.7,
+    28.8,
+    34.0
+   ],
+   "passt_gut_K": [
+    31.3,
+    28.4,
+    33.6
+   ],
+   "passt_gut_K_gegen_heute": [
+    -0.4,
+    -1.1,
+    0.3
+   ],
+   "deckung_heute": 1364,
+   "deckung_K": 1364,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    12.6,
+    12.6
+   ],
+   "vielfalt": [
+    123,
+    126
+   ],
+   "plan_gleich": 88.0
+  }
+ },
+ "zerlegung_training": {
+  "hinweis": "H2: Beitrag jeder berichtigten Katalogangabe zu K (Maß 1, WLO-Training): K gegen K mit dieser einen Angabe zurückgenommen.",
+  "faelle": 1113,
+  "K_gegen_heute": [
+   4.9,
+   2.6,
+   8.3
+  ],
+  "je_angabe": {
+   "erklaervideo-anlass": {
+    "beitrag_mass1": [
+     0.1,
+     0.0,
+     0.2
+    ],
+    "plaene_anders": 22
+   },
+   "erklaervideo-technik": {
+    "beitrag_mass1": [
+     -0.1,
+     -0.2,
+     0.0
+    ],
+    "plaene_anders": 8
+   },
+   "experiment-dauerMin": {
+    "beitrag_mass1": [
+     3.1,
+     1.2,
+     6.1
+    ],
+    "plaene_anders": 76
+   },
+   "gedankenexperiment-ungeeignetBeiStufe": {
+    "beitrag_mass1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plaene_anders": 3
+   },
+   "gestaltungsaufgabe-gruppen-dauerMin": {
+    "beitrag_mass1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plaene_anders": 0
+   },
+   "kreatives-schreiben-fachbereich": {
+    "beitrag_mass1": [
+     0.1,
+     -0.2,
+     0.2
+    ],
+    "plaene_anders": 9
+   },
+   "lernpodcast-hoeren-raumzeit": {
+    "beitrag_mass1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plaene_anders": 2
+   },
+   "lernspiel-aufgabe": {
+    "beitrag_mass1": [
+     -0.1,
+     -0.2,
+     0.0
+    ],
+    "plaene_anders": 4
+   },
+   "lernspiel-ungeeignetBeiStufe": {
+    "beitrag_mass1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plaene_anders": 0
+   },
+   "lernspiel-vorbedingung": {
+    "beitrag_mass1": [
+     1.3,
+     0.6,
+     2.5
+    ],
+    "plaene_anders": 40
+   },
+   "messreihe-auswertung-dauerMin": {
+    "beitrag_mass1": [
+     -0.1,
+     -0.6,
+     0.4
+    ],
+    "plaene_anders": 28
+   },
+   "messreihe-auswertung-fachbereich": {
+    "beitrag_mass1": [
+     0.1,
+     -0.1,
+     0.5
+    ],
+    "plaene_anders": 9
+   },
+   "museumsgang-handlungNeben": {
+    "beitrag_mass1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plaene_anders": 2
+   },
+   "schnitzeljagd-raumbedarf": {
+    "beitrag_mass1": [
+     0.1,
+     0.0,
+     0.3
+    ],
+    "plaene_anders": 3
+   },
+   "tafelbild-entwicklung-lernfunktion": {
+    "beitrag_mass1": [
+     -0.1,
+     -0.6,
+     0.5
+    ],
+    "plaene_anders": 65
+   },
+   "vorhersage-aufgabe-fachbereich": {
+    "beitrag_mass1": [
+     0.0,
+     -0.2,
+     0.2
+    ],
+    "plaene_anders": 93
+   },
+   "schrittpassung-datei": {
+    "beitrag_mass1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plaene_anders": 0
+   }
+  },
+  "ohne_anbieter": {
+   "ohne RPI-Virtuell (201 Fälle)": [
+    6.1,
+    3.7,
+    9.2
+   ],
+   "ohne ZUM-Unterrichten (160 Fälle)": [
+    4.6,
+    2.2,
+    8.8
+   ],
+   "ohne Umwelt im Unterricht (99 Fälle)": [
+    5.4,
+    2.9,
+    9.1
+   ]
+  }
+ }
+}
