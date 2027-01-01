@@ -48,6 +48,9 @@ jobs:
       - name: Skill literatur-suche offline testen
         run: python3 -m unittest discover -s .claude/skills/literatur-suche/scripts -p "test_*.py"
 
+      - name: Skripte für die Veröffentlichung testen
+        run: python3 -m unittest discover -s scripts/veroeffentlichung -p "test_*.py"
+
       - name: PaperPush-Einrichtung offline testen
         run: python3 -m unittest discover -s scripts/paper -p "test_*.py"
 
