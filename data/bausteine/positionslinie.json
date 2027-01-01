@@ -98,7 +98,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
-    "problem-erschlossen"
+    "problem-erschlossen",
+    "fehlvorstellungen-sichtbar"
   ],
   "exposition": [
     "positionierung"

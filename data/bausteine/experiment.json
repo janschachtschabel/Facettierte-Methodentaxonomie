@@ -103,7 +103,8 @@
   ],
   "nachbedingung": [
     "loesungsversuche",
-    "transfer-gezeigt"
+    "transfer-gezeigt",
+    "konzept-gesichert"
   ],
   "anlassUnpassend": [
     "gefahrstoff-ungeschuetzt",

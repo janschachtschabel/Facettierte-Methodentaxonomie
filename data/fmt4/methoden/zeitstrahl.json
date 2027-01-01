@@ -502,6 +502,15 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {
@@ -646,6 +655,20 @@
     "neu_4_1": {
       "datum": "2026-12-25",
       "anlass": "WLO-Auswertung vom 25.12.2026: Vorgehen in 7 Einträgen von sechs Anbietern beschrieben, im Katalog ohne passenden Eintrag. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen."
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [],
+        "nachher": [
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Abstände, Dauer und Gleichzeitigkeit werden gedeutet.",
+        "aussagen_vorher": []
+      }
+    ]
   }
 }

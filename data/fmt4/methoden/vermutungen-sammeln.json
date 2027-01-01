@@ -365,6 +365,15 @@
       "entschieden_von": "claude"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "angebot",
@@ -628,6 +637,41 @@
             "stand": "aktiv",
             "review": "entwurf",
             "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "problem-erschlossen"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "problem-erschlossen",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie bei Placemat und Vier-Ecken-Methode. Eigene Vermutungen mit Grund werden unbewertet sichtbar festgehalten.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "vorwissen-aktiviert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "problem-erschlossen",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "entscheidung:claude",
+            "entschieden_von": "claude"
           }
         ]
       }

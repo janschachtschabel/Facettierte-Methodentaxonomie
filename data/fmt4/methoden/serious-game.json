@@ -379,6 +379,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-geteilt",
       "rolle": "bedingung",
@@ -969,6 +978,30 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "problem-erschlossen"
+        ],
+        "nachher": [
+          "problem-erschlossen",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Die Spielerfahrung wird mit dem Sachverhalt abgeglichen, wie bei der Computersimulation.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "problem-erschlossen",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

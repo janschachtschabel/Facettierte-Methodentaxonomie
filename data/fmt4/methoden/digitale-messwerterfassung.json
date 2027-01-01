@@ -354,6 +354,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-geteilt",
       "rolle": "bedingung",
@@ -936,6 +945,40 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation"
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "loesungsversuche",
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "loesungsversuche",
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Der Zusammenhang wird ausgewertet und mit der Erwartung verglichen.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "loesungsversuche",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

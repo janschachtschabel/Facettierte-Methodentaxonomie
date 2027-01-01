@@ -407,6 +407,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "classification.oeh_planning_tool",
       "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
       "rolle": "hinweis",
@@ -1065,6 +1074,40 @@
         "angewendet": "2027-01-01",
         "entschieden_von": "claude",
         "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Eine kurze Messreihe oder die Auswertung vorgegebener Daten (Variante) füllt nur einen Schritt."
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "loesungsversuche",
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "loesungsversuche",
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Der Zusammenhang wird formuliert und mit der Vermutung verglichen.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "loesungsversuche",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

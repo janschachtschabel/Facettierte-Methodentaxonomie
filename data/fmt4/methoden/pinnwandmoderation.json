@@ -347,6 +347,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "task.knowledge_type",
       "wert": "konzepte",
       "rolle": "angebot",
@@ -996,6 +1005,40 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Sozialform geteilt → Lehrkraft; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "lernstand-diagnostiziert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "lernstand-diagnostiziert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie bei Placemat und Vier-Ecken-Methode. Die Beiträge aller hängen sichtbar an der Wand.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "vorwissen-aktiviert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "lernstand-diagnostiziert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

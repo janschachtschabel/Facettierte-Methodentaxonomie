@@ -96,7 +96,9 @@
     "analysieren"
   ],
   "vorbedingung": [],
-  "nachbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
   "dauerMin": 15,
   "dauerMax": 45,
   "gruppeMin": 1,

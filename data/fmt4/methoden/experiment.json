@@ -382,6 +382,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "bedingung",
@@ -1257,6 +1266,40 @@
         "angewendet": "2027-01-01",
         "entschieden_von": "claude",
         "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Kurze Schülerversuche mit Auswertung füllen nur einen Schritt."
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "loesungsversuche",
+          "transfer-gezeigt"
+        ],
+        "nachher": [
+          "loesungsversuche",
+          "transfer-gezeigt",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Die Auswertung wird auf das Konzept zurückbezogen.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "loesungsversuche",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "kuratiert",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "transfer-gezeigt",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "kuratiert",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

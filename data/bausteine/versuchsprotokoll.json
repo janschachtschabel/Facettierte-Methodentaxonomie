@@ -98,7 +98,8 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [
-    "erstwissen-ungesichert"
+    "erstwissen-ungesichert",
+    "konzept-gesichert"
   ],
   "dauerMin": 15,
   "dauerMax": 45,

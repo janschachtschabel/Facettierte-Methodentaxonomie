@@ -101,7 +101,8 @@
   ],
   "nachbedingung": [
     "loesungsversuche",
-    "erstwissen-ungesichert"
+    "erstwissen-ungesichert",
+    "konzept-gesichert"
   ],
   "ungeeignetBeiStufe": [
     "primar"
