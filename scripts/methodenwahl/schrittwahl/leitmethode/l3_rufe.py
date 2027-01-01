@@ -1,6 +1,7 @@
 """L3, Aufrufe über beschriften.py (claude -p ohne Werkzeuge, Fortsetzen, Halt vor dem Kontingentende).
 
   python l3_rufe.py planer <faelle.jsonl> <ergebnis.jsonl> <anweisung-planer.md> [--modell=claude-opus-5-6] [--stapel=5] [--parallel=9] [--anzahl=n]
+  python l3_rufe.py luecken <eingaben.jsonl> <ergebnis.jsonl> <anweisung-luecken.md> [--modell=claude-opus-5-6] (E, luecken/)
   python l3_rufe.py urteil <urteil-eingaben.jsonl> <ergebnis.jsonl> <anweisung-urteil.md> [--modell=claude-sonnet-5-5] …
 planer: je Fall eine Methode je Schritt aus dem Katalog der Anweisung. listen (L6, Lehrlisten): bis zu fünf je Schritt. urteil: je Schritt und Methode 2/1/0 und ein Grund.
 --grenze=<Tokens> hält vorher an; --voll=0.99 hält beim Wochenkontingent (Jan: höchstens 99 %).
@@ -86,6 +87,44 @@ def urteil_pruefe(a, ein, _):
     return None
 
 
+def luecken_text(faelle):
+    t = []
+    for d in faelle:
+        t += ['', f'=== BEITRAG {d["fall"]} ===', f'Anfrage: {glatt(d["anfrage"])}', f'Dauer der Planung: {d.get("zeit") or 45} Minuten',
+              'Gelesene Stundenmerkmale: ' + '; '.join(f'{k}={v}' for k, v in sorted(d['gelesen_stunde'].items())),
+              'Gelesene Elementmerkmale: ' + '; '.join(f'{k}={",".join(v)}' for k, v in sorted(d['gelesen_elemente'].items())),
+              'Plan der App: ' + ' | '.join(d['plan']), 'Fehlende Methoden:']
+        for m in d['methoden']:
+            t += [f'- {m["k"]}: {glatt(m["name"])}. {glatt(m["kurz"])} Alternativnamen: {", ".join(m["alternativ"]) or "keine"}. '
+                  f'Lernfunktionen: {", ".join(m["lernfunktion"])}.',
+                  f'  Profil: {"; ".join(m["profil"])}',
+                  f'  Spur: {glatt(m["spur"])}',
+                  f'  Hebel gelesen: {", ".join(m["hebel_gelesen"]) or "keine"}; Hebel sonst: {", ".join(m["hebel_sonst"]) or "keine"}']
+    return '\n'.join(t).strip() + '\n'
+
+
+def luecken_pruefe(a, ein, _):
+    try:
+        if not isinstance(a, dict) or a.get('fall') != ein['fall']:
+            return 'keine Antwort'
+        soll = sorted(m['k'] for m in ein['methoden'])
+        ist = sorted(x['k'] for x in a['methoden'])
+        if ist != soll:
+            return f'Methoden {ist} statt {soll}'
+        for x in a['methoden']:
+            if x.get('ursache') not in (1, 2, 3, 4, 5, 6, 7):
+                return f'{x["k"]}: Ursache {x.get("ursache")!r}'
+            if x['ursache'] in (3, 4, 5) and not str(x.get('merkmal') or '').strip():
+                return f'{x["k"]}: Merkmal fehlt'
+            if x['ursache'] in (6, 7) and x.get('am_schritt') not in ('fehlt', 'da'):
+                return f'{x["k"]}: am_schritt {x.get("am_schritt")!r}'
+            if x['ursache'] == 7 and x.get('teil') not in ('stundenwert', 'phasenwert', 'zeilen', 'regel'):
+                return f'{x["k"]}: teil {x.get("teil")!r}'
+    except (TypeError, KeyError, AttributeError) as e:
+        return f'falsche Form: {e}'
+    return None
+
+
 def main():
     sys.path.insert(0, os.path.join(WURZEL, 'scripts', 'kettenfix', 'vergleich'))
     import beschriften as B
@@ -99,6 +138,8 @@ def main():
         katalog = set(re.findall(r'^([a-z0-9-]+): ', open(anweisung, encoding='utf8').read().split('KATALOG', 1)[1], re.M))
         pr = planer_pruefe if art == 'planer' else listen_pruefe
         B.eingabetext, B.pruefe, modell = planer_text, (lambda a, e, _k: pr(a, e, katalog)), s.get('modell', 'claude-opus-5-6')
+    elif art == 'luecken':
+        B.eingabetext, B.pruefe, modell = luecken_text, luecken_pruefe, s.get('modell', 'claude-opus-5-6')
     else:
         B.eingabetext, B.pruefe, modell = urteil_text, urteil_pruefe, s.get('modell', 'claude-sonnet-5-5')
     B.rette, B.bereinige = (lambda *_: None), (lambda a: a)
