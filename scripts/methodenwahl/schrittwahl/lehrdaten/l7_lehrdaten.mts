@@ -109,7 +109,7 @@ if (opt.kuenstlich) {
     const m = createMatcher(d, createValidator(d));
     const nur = new Set(liste);
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
-      if (!nur.has(c.fall) || (zeitVon(c.fall) == null && !opt.ohnedauer)) continue;
+      if (!nur.has(c.fall) || (zeitVon(c.fall) == null && !('ohnedauer' in opt))) continue;
       out.push(JSON.stringify({ fall: c.fall, satz: 'wlo', falte: f, gruppe: c.gruppe, zeit: zeitVon(c.fall), ...einmal(m, c, c.fall) }));
     }
   }
@@ -120,7 +120,7 @@ if (opt.kuenstlich) {
   let i = 0;
   for (const k of liste.slice(abz, abz + (nz ?? 1e9))) {
     const f = je.get(k);
-    if (!f || (zeitVon(k) == null && !opt.ohnedauer)) continue;
+    if (!f || (zeitVon(k) == null && !('ohnedauer' in opt))) continue;
     out.push(JSON.stringify({ fall: k, satz: SATZ, zeit: zeitVon(k), ...einmal(m, teilen(f.m), k) }));
     if (++i % 200 === 0) console.log(i);
   }

@@ -9,6 +9,7 @@
  *
  *   npx tsx scripts/methodenwahl/schrittwahl/leitmethode/l4_verbleib.mts <falten-a2> <daten> <dauer.json> <aus.jsonl>
  *     [--satz=wlo,train] [--train=<stichprobe.json>] [--leit=erste-10] [--abz=0] [--nz=…]
+ * --ohnedauer (nur WLO): auch Fälle ohne bekannte Dauer (die App plant dann mit 45 Minuten).
  *
  * Ausgabe je Fall und Variante: satz, fall, gruppe, d2, v, zeit, ziele (verwendete Einzelmethoden), top (Kennung, Wert),
  * plan, schrittplan (Schritt und Methode des zurückgegebenen Plans), schritte (Messpunkte aller Planungsversuche), leit.
@@ -73,7 +74,7 @@ if (SAETZE.includes('wlo')) {
     const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
     const m = createMatcher(d, createValidator(d));
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
-      if (zeitVon(c.fall) == null) continue;
+      if (zeitVon(c.fall) == null && !('ohnedauer' in opt)) continue;
       if (L5B && !L5B.has(c.fall)) continue;
       const ziele = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN)
