@@ -125,6 +125,8 @@ def uebernehmen(name: str, quelle: pathlib.Path, ns: str, ue, abbildungen, versi
             for o in original.objects(alt, p):
                 if isinstance(o, Literal) and p != SKOS.notation and not o.language:
                     o = Literal(str(o), lang="de")
+                if isinstance(o, Literal) and o.language not in (None, "de", "en"):
+                    continue  # einzelne ukrainische Bezeichnungen: die Seiten böten sonst eine fast leere dritte Sprache an
                 g.add((b, p, o))
         for p, p_aussen in ((SKOS.broader, SKOS.broadMatch), (SKOS.narrower, SKOS.narrowMatch), (SKOS.related, SKOS.relatedMatch)):
             for o in original.objects(alt, p):

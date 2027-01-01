@@ -1,6 +1,7 @@
 """Tests für vokabulare.py (ohne Netz, ohne rdflib). Aufruf: python3 -m unittest discover -s scripts/veroeffentlichung"""
 import json
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -59,6 +60,15 @@ class Elemente(unittest.TestCase):
         self.assertEqual(t.count("Regelfall"), 1)
         self.assertNotIn("sensorische", t)
 
+    def test_kategorie_mit_dem_namen_ihres_bereichs_entfaellt(self):
+        import elemente
+        bereiche = [{"id": "b", "name": "Lernumgebung", "kategorien": [
+            {"id": "k", "name": "Lernumgebung", "auspraegungen": [{"id": "orte", "name": "Lernorte"}]}]}]
+        t = elemente.differenzierung_schema(bereiche, f"{NS}vocab/hilfe/", "T", "B", v.Uebersetzung({}), "1", mit_kategorie=False)
+        self.assertNotIn("kategorie-k", t)
+        self.assertIn(f"skos:broader <{NS}vocab/hilfe/bereich-b>", t)
+        self.assertIn(f"skos:narrower <{NS}vocab/hilfe/orte>", t)
+
     def test_ansatz_mit_verweisen_nur_auf_vorhandenes(self):
         import elemente
         register = {"ansaetze": [{"id": "approach.spielbasiert", "name": "Spielbasiert", "art": "approach_family", "beschreibung": "Spiel.",
@@ -94,6 +104,39 @@ class Einzelteile(unittest.TestCase):
         self.assertIn('"Everyone on their own, \\"quietly\\"."@en ;', aus)
         self.assertIn('  dct:title "Sozialform"@de ;\n  dct:title "Grouping format"@en ;', aus)
         self.assertEqual(ue.fehlend, {})
+
+    def test_eigene_texte_ersetzen_die_der_app(self):
+        ohne_erklaerung = re.sub(r'  skos:definition .*\n', "", FACETTE)
+        texte = {"schemata": {"sozialform": {"titel": {"de": "T", "en": "Te"}, "beschreibung": {"de": "B", "en": "Be"}}},
+                 "begriffe": {"sozialform/ea": {"definition": {"de": "Allein.", "en": "Alone."}}}}
+        for quelle in (FACETTE, ohne_erklaerung):
+            aus = v.facetten_ergaenzen(quelle, v.Uebersetzung(EN), "sozialform.ttl", texte)
+            self.assertIn('  dct:title "T"@de ;\n  dct:title "Te"@en ;\n  dct:description "B"@de ;\n  dct:description "Be"@en ;', aus)
+            self.assertEqual(aus.count("skos:definition"), 2)
+            self.assertIn('skos:definition "Alone."@en ;', aus)
+            self.assertIn('skos:prefLabel "Individual work"@en', aus)
+
+    def test_leerformel_entfaellt_auch_als_letzte_zeile(self):
+        block = f'<{NS}vocab/z/a> a skos:Concept ;\n  skos:prefLabel "A"@de ;\n  skos:definition "Teilzweck von „X“: A."@de .'
+        aus = v.facetten_ergaenzen(block, v.Uebersetzung({"A": "A"}), "z.ttl")
+        self.assertTrue(aus.endswith('skos:prefLabel "A"@en .\n'))
+
+    def test_englisch_beginnt_wie_deutsch(self):
+        self.assertEqual(v.anfang_wie("Selbstregulation", "self-regulation"), "Self-regulation")
+        self.assertEqual(v.anfang_wie("einheitlich", "Uniform"), "uniform")
+        self.assertEqual(v.anfang_wie("kein Deutsch", "German not spoken"), "German not spoken")
+        self.assertEqual(v.anfang_wie("keine KI", "AI-free"), "AI-free")
+
+    def test_leitfrage_ohne_anweisung(self):
+        self.assertEqual(v.nur_frage("Welche Stufe? Höchstens drei als Kern."), "Welche Stufe?")
+        self.assertEqual(v.nur_frage("Ohne Frage."), "Ohne Frage.")
+
+    def test_beispiele_einer_hilfe_wandern_in_die_erklaerung(self):
+        import elemente
+        ue = v.Uebersetzung({"mehr Zeit (z. B. Pausen)": "Extra time (e.g., breaks)"})
+        self.assertEqual(elemente.name_und_beispiel("mehr Zeit (z. B. Pausen)", ue, "x", gross=True),
+                         {"name": "Mehr Zeit", "name_en": "Extra time", "definition": "Zum Beispiel Pausen.",
+                          "definition_en": "For example breaks."})
 
     def test_fehlende_uebersetzung_bleibt_deutsch_und_wird_gemerkt(self):
         ue = v.Uebersetzung({})
@@ -135,13 +178,22 @@ class Einzelteile(unittest.TestCase):
         self.assertNotRegex(aus, r"(?i)fmt|methodentaxonomie")
         self.assertEqual(v.beschreibung_saeubern("Beispiel der FMT-Gefahrenzone (offen)."), "Beispiel der Gefahrenzone (offen).")
 
+    def test_notation_entfaellt(self):
+        aus = v.ohne_notation(FACETTE + f'\n<{NS}x> a skos:Concept ;\n  skos:notation "x" .\n')
+        self.assertNotIn("notation", aus)
+        self.assertTrue(aus.endswith(f"<{NS}x> a skos:Concept .\n"))
+        self.assertIn("  skos:inScheme", aus)
+
     def test_notationen(self):
         self.assertEqual(v.notationen(FACETTE), {"ea": "https://w3id.org/szenariobaukasten/vocab/sozialform/ea"})
 
-    def test_bestes_facettenvokabular_braucht_80_prozent(self):
-        fac = {"sozialform": {"ea": "iri-ea"}}
-        self.assertIsNone(v.bestes_facettenvokabular({"ea", "plenum"}, fac))
-        self.assertEqual(v.bestes_facettenvokabular({"ea"}, fac), {"ea": "iri-ea"})
+    def test_bezeichnungen(self):
+        self.assertEqual(v.bezeichnungen(FACETTE), {"ea": "Einzelarbeit"})
+
+    def test_entwurfsvermerk_steht_nicht_in_der_bezeichnung(self):
+        ue = v.Uebersetzung({"Werke erschließen": "Exploring works"})
+        aus = v.facetten_ergaenzen('  skos:prefLabel "Werke erschließen (Entwurf)"@de ;\n', ue, "zielart.ttl")
+        self.assertEqual(aus, '  skos:prefLabel "Werke erschließen"@de ;\n  skos:prefLabel "Exploring works"@en ;\n')
 
 
 class Gesamtlauf(unittest.TestCase):
@@ -172,12 +224,34 @@ class Gesamtlauf(unittest.TestCase):
         self.assertIn("rdfs:seeAlso <https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/>", liste)
         self.assertTrue(liste.rstrip().endswith("."))
 
-    def test_werte_verweisen_auf_facette_nur_bei_gleicher_notation(self):
+    def merkmale_schreiben(self, *merkmale):
+        em = {"merkmale": [{"gruppe": "G", "frage": "F?", "facette": "x", **m} for m in merkmale]}
+        (self.repo / "data" / "elementmerkmale.json").write_text(json.dumps(em), encoding="utf-8")
         v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+
+    def test_teilvokabular_entfaellt_wenn_es_ganz_in_seiner_gruppe_steckt(self):
+        ordner = self.repo / "dist-data" / "vocabs"
+        (ordner / "sozialform__form.ttl").write_text(FACETTE.replace("vocab/sozialform/>", "vocab/sozialform__form/>"), encoding="utf-8")
+        (ordner / "typ__a.ttl").write_text(FACETTE.replace("vocab/sozialform/", "vocab/typ__a/"), encoding="utf-8")
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        self.assertEqual(sorted(p.name for p in (self.ziel / "facetten").glob("*.ttl")), ["sozialform.ttl", "typ__a.ttl"])
+        self.assertNotIn("__form", (self.ziel / "facetten" / "sozialform.ttl").read_text(encoding="utf-8"))
+
+    def test_gleiche_facette_wird_nicht_ein_zweites_mal_angelegt(self):
+        self.merkmale_schreiben({"id": "sozialform", "name": "Sozialform", "werte": {"ea": "Einzelarbeit"}})
+        self.assertFalse((self.ziel / "merkmale" / "sozialform.ttl").exists())
+        liste = (self.ziel / "merkmale" / "merkmale.ttl").read_text(encoding="utf-8")
+        self.assertIn(f"rdfs:seeAlso <{NS}vocab/sozialform/>", liste)
+
+    def test_werte_verweisen_nur_auf_gleichnamige_facette_mit_gleicher_bezeichnung(self):
+        self.merkmale_schreiben(
+            {"id": "sozialform", "name": "Sozialform", "werte": {"ea": "Einzelarbeit", "plenum": "Plenum"}},
+            {"id": "aufwand", "name": "Aufwand", "werte": {"ea": "wenig"}})
         sf = (self.ziel / "merkmale" / "sozialform.ttl").read_text(encoding="utf-8")
-        # 1 von 2 Werten (50 %) reicht nicht für einen Verweis
-        self.assertNotIn("skos:exactMatch", sf)
-        self.assertIn("<https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/plenum> a skos:Concept", sf)
+        self.assertEqual(sf.count("skos:exactMatch"), 1)
+        self.assertIn(f"skos:exactMatch <{NS}vocab/sozialform/ea>", sf)
+        # „ea“ heißt hier etwas anderes: gleiche Notation allein ist keine Entsprechung
+        self.assertNotIn("skos:exactMatch", (self.ziel / "merkmale" / "aufwand.ttl").read_text(encoding="utf-8"))
 
     def test_methoden_mit_verweis_auf_baustein(self):
         v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
@@ -199,7 +273,7 @@ class Gesamtlauf(unittest.TestCase):
     def test_vorlagen_werden_mit_version_kopiert(self):
         v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
         readme = (self.ziel / "README.md").read_text(encoding="utf-8")
-        self.assertNotIn("{{VERSION}}", readme)
+        self.assertNotIn("{{", readme)
         self.assertTrue((self.ziel / ".github" / "workflows" / "veroeffentlichen.yml").is_file())
 
     def test_zweiter_lauf_ersetzt_alte_dateien(self):

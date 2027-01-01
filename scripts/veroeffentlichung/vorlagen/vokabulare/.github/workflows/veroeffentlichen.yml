@@ -5,6 +5,8 @@
 #
 # Einmalig in den Repo-Einstellungen: Settings > Pages > Source: "GitHub Actions".
 # Once in the repository settings: Settings > Pages > Source: "GitHub Actions".
+# Nach einer Änderung der Domain diesen Workflow einmal neu starten (Run workflow).
+# After changing the domain, run this workflow once again (Run workflow).
 name: Vokabulare veröffentlichen / Publish vocabularies
 
 on:
@@ -30,10 +32,15 @@ jobs:
         with:
           path: data
 
+      # Liefert den Pfad der Seiten: "/<Repo>" unter github.io, leer bei eigener Domain
+      # Provides the base path of the pages: "/<repo>" under github.io, empty with a custom domain
+      - id: pages
+        uses: actions/configure-pages@v5
+
       - name: SkoHub Vocabs bauen / build
         run: |
           mkdir -p public && chmod 777 public
-          printf 'BASEURL=/%s\n' "${{ github.event.repository.name }}" > .env
+          printf 'BASEURL=%s\n' "${{ steps.pages.outputs.base_path }}" | tee .env
           docker run --rm \
             -v "$PWD/data:/app/data:ro" \
             -v "$PWD/public:/app/public" \

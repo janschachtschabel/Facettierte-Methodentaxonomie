@@ -1,9 +1,10 @@
 # Einstellungen für SkoHub Vocabs / settings for SkoHub Vocabs
 # Vorlage: https://github.com/skohub-io/skohub-vocabs/blob/main/config.default.yaml
 tokenizer: "full"
-# Leer lassen, solange die Seiten unter github.io liegen. Mit eigener Domain, z. B. "https://vokabulare.szenariobaukasten.de/",
-# entfällt der Pfad der w3id-Weiterleitung. / Keep empty while the pages live under github.io.
-custom_domain: ""
+# Dieser Teil der Begriffsadressen fehlt in den Seitenadressen: .../methode/placemat statt .../w3id.org/szenariobaukasten/vocab/methode/placemat.
+# Die Domain der Seiten steht nicht hier, sondern unter Settings > Pages.
+# This part of the concept identifiers is left out of the page addresses. The domain of the pages is set under Settings > Pages.
+custom_domain: "https://w3id.org/szenariobaukasten/vocab/"
 fail_on_validation: true
 searchableAttributes:
   - "prefLabel"

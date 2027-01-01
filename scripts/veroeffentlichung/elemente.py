@@ -30,13 +30,31 @@ def matrix_lesen(pfad: pathlib.Path) -> dict:
     return json.JSONDecoder().raw_decode(text[anfang:])[0]
 
 
+BEISPIEL_DE = re.compile(r"^(.+) \(z\. ?B\. ([^()]+)\)$")
+BEISPIEL_EN = re.compile(r"^(.+) \(e\.g\.,? ([^()]+)\)$")
+
+
+def name_und_beispiel(name: str, ue, ort: str, gross: bool) -> dict:
+    """„Individuelles Arbeitstempo (z. B. Wochenplan)“ → kurze Bezeichnung und Erklärung „Zum Beispiel Wochenplan.“"""
+    en = ue.en(name, ort)
+    d, e = BEISPIEL_DE.match(name), BEISPIEL_EN.match(en or "")
+    aus = {"name": name, "name_en": en}
+    if d and e:
+        aus = {"name": d[1], "name_en": e[1], "definition": f"Zum Beispiel {d[2]}.", "definition_en": f"For example {e[2]}."}
+    if gross:
+        aus["name"] = aus["name"][0].upper() + aus["name"][1:]
+        aus["name_en"] = aus["name_en"] and v.anfang_wie(aus["name"], aus["name_en"])
+    return aus
+
+
 def _begriff(iri: str, schema: str, name: str, ue, ort: str, *, notation: str | None = None, definition: str | None = None,
-             hinweis: str | None = None, oben: str | None = None, unten: list[str] = (), verweise: list[str] = ()) -> list[str]:
-    z = ["", f"<{iri}> a skos:Concept ;"] + v.beschriftung("skos:prefLabel", name, ue, ort)
+             hinweis: str | None = None, oben: str | None = None, unten: list[str] = (), verweise: list[str] = (),
+             name_en: str | None = None, definition_en: str | None = None) -> list[str]:
+    z = ["", f"<{iri}> a skos:Concept ;"] + v.beschriftung("skos:prefLabel", name, ue, ort, en=name_en)
     if notation:
         z.append(f"  skos:notation {v.ttl_text(notation)} ;")
     if definition:
-        z += v.beschriftung("skos:definition", definition, ue, ort)
+        z += v.beschriftung("skos:definition", definition, ue, ort, en=definition_en)
     if hinweis:
         z += v.beschriftung("skos:scopeNote", hinweis, ue, ort)
     z += [f"  {zeile} ;" for zeile in verweise]
@@ -55,13 +73,19 @@ def differenzierung_schema(bereiche: list[dict], iri: str, titel: str, beschreib
     for b in bereiche:
         kategorien = [k for k in b["kategorien"] if k["id"] not in gesperrt]
         b_iri = f"{iri}bereich-{b['id']}"
-        z += _begriff(b_iri, iri, NAMEN.get(b["id"], b["name"]), ue, b_iri, unten=[f"{iri}kategorie-{k['id']}" for k in kategorien])
+        # Eine Kategorie, die wie ihr Bereich heißt („Lernumgebung“), stünde doppelt im Baum: ihre Werte hängen direkt am Bereich.
+        gleich = {k["id"] for k in kategorien if k["name"] == b["name"]}
+        z += _begriff(b_iri, iri, NAMEN.get(b["id"], b["name"]), ue, b_iri, unten=[
+            u for k in kategorien
+            for u in ([f"{iri}{a['id']}" for a in k["auspraegungen"]] if k["id"] in gleich else [f"{iri}kategorie-{k['id']}"])])
         for k in kategorien:
-            k_iri = f"{iri}kategorie-{k['id']}"
-            z += _begriff(k_iri, iri, k["name"], ue, k_iri, oben=b_iri, unten=[f"{iri}{a['id']}" for a in k["auspraegungen"]])
+            k_iri = b_iri if k["id"] in gleich else f"{iri}kategorie-{k['id']}"
+            if k["id"] not in gleich:
+                z += _begriff(k_iri, iri, k["name"], ue, k_iri, oben=b_iri, unten=[f"{iri}{a['id']}" for a in k["auspraegungen"]])
             for a in k["auspraegungen"]:
                 name = f"{k['name']}: {a['name']}" if mit_kategorie else a["name"]
-                z += _begriff(f"{iri}{a['id']}", iri, name, ue, a["id"], notation=a["id"], oben=k_iri,
+                texte = name_und_beispiel(name, ue, a["id"], gross=not mit_kategorie)
+                z += _begriff(f"{iri}{a['id']}", iri, ue=ue, ort=a["id"], notation=a["id"], oben=k_iri, **texte,
                               hinweis="Regelfall, für den die App keine Anpassung vorschlägt." if a["id"] in neutral else None)
     return "\n".join(z) + "\n"
 

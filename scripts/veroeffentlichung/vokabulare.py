@@ -7,8 +7,10 @@ Aufruf (im Entwicklungs-Repo, nach `npm run build:data`):
 Was entsteht (alles SKOS/Turtle, je Datei ein ConceptScheme, Deutsch und Englisch):
 
 - `facetten/<id>.ttl`: die Facetten-Vokabulare der App (`dist-data/vocabs/*.ttl`), um englische Bezeichnungen ergänzt.
+  Titel und Beschreibungen kommen aus `texte.json`, weil die Texte der App für die Entwicklung geschrieben sind.
 - `merkmale/merkmale.ttl`: die Merkmalsliste (Gruppen und Merkmale mit Leitfrage) aus `data/elementmerkmale.json`.
-- `merkmale/<id>.ttl`: je Merkmal die Werte, mit `skos:exactMatch` auf gleichnamige Werte der Facetten-Vokabulare.
+- `merkmale/<id>.ttl`: je Merkmal die Werte. Führt ein Facetten-Vokabular dieselben Werte, gibt es keine zweite Datei,
+  die Merkmalsliste verweist dann auf die Facette.
 - `oeh/<name>.ttl`: die OpenEduHub-Vokabulare, die der Baukasten nutzt (Schul- und Hochschulfächer, Bildungsstufe,
   Materialtyp, Planungsinstrumente), übernommen mit Verweis auf das Original und auf die passenden FMT-Begriffe
   (siehe `oeh.py`). Sie ersetzen die beiden Abbildungsdateien `crosswalk__oeh-*` der App.
@@ -25,6 +27,7 @@ Das Skript ändert nichts im Entwicklungs-Repo und veröffentlicht nichts.
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import pathlib
 import re
@@ -34,6 +37,8 @@ import unicodedata
 
 HIER = pathlib.Path(__file__).resolve().parent
 OEH_QUELLE = HIER / "oeh-quelle"
+TEXTE = HIER / "texte.json"
+FACETTE_ZU = {"handlung": "actions"}  # Merkmal → Facette, wenn sie verschieden heißen, aber dieselben Werte führen
 # Abbildungsdateien der App, die im öffentlichen Repo durch die übernommenen OpenEduHub-Vokabulare (oeh/) ersetzt
 # werden: Sie führen OEH-Begriffe flach und ohne Englisch unter FMT-Adressen mit FMT als Urheber.
 FACETTEN_ERSETZT = {"crosswalk__oeh-faecher", "crosswalk__oeh-didacticPlanningTools"}
@@ -81,13 +86,27 @@ class Uebersetzung:
         return wert
 
 
-def beschriftung(praed: str, de: str, ue: Uebersetzung, ort: str, einrueckung: str = "  ") -> list[str]:
-    """Zeilen `praed "de"@de ; praed "en"@en ;` (Englisch nur, wenn übersetzt)."""
+def beschriftung(praed: str, de: str, ue: Uebersetzung, ort: str, einrueckung: str = "  ", en: str | None = None) -> list[str]:
+    """Zeilen `praed "de"@de ; praed "en"@en ;` (Englisch nur, wenn übersetzt). en: feste Übersetzung statt des Speichers."""
     zeilen = [f"{einrueckung}{praed} {ttl_text(de)}@de ;"]
-    en = ue.en(de, ort)
+    en = en or ue.en(de, ort)
     if en:
         zeilen.append(f"{einrueckung}{praed} {ttl_text(en)}@en ;")
     return zeilen
+
+
+def anfang_wie(de: str, en: str) -> str:
+    """Englische Bezeichnung mit demselben Anfang (groß oder klein) wie die deutsche; Kürzel wie „AI“ bleiben."""
+    if not de or not en or en[1:2].isupper():
+        return en
+    if de[0].isupper():
+        return en[0].upper() + en[1:]
+    return en[0].lower() + en[1:] if de[0].islower() and not en.startswith("German") else en
+
+
+def nur_frage(text: str) -> str:
+    """Leitfrage ohne die Anweisungen fürs Beschriften, die in den App-Daten dahinter stehen („Höchstens drei als Kern.“)."""
+    return text.split("?", 1)[0] + "?" if "?" in text else text
 
 
 def abschliessen(zeilen: list[str]) -> list[str]:
@@ -104,10 +123,11 @@ PRAEFIXE = """@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 """
 
 
-def schema_kopf(iri: str, titel_de: str, beschreibung_de: str, ue: Uebersetzung, version: str, top: list[str]) -> list[str]:
+def schema_kopf(iri: str, titel_de: str, beschreibung_de: str, ue: Uebersetzung, version: str, top: list[str],
+                beschreibung_en: str | None = None) -> list[str]:
     z = [f"<{iri}> a skos:ConceptScheme ;"]
     z += beschriftung("dct:title", titel_de, ue, f"Titel {iri}")
-    z += beschriftung("dct:description", beschreibung_de, ue, f"Beschreibung {iri}")
+    z += beschriftung("dct:description", beschreibung_de, ue, f"Beschreibung {iri}", en=beschreibung_en)
     z += [
         f"  dct:creator {ttl_text(URHEBER)} ;",
         f"  dct:license <{LIZENZ}> ;",
@@ -141,27 +161,69 @@ def beschreibung_saeubern(text: str) -> str:
     return text.strip()
 
 
-def facetten_ergaenzen(text: str, ue: Uebersetzung, datei: str) -> str:
-    """Fügt zu jeder Zeile `praed "…"@de ;|.` die englische Zeile hinzu, wenn es eine Übersetzung gibt."""
+ENTWURF = " (Entwurf)"  # Bearbeitungsvermerk an drei Zielarten, gehört nicht in die Bezeichnung
+
+
+LEERFORMEL = re.compile(r"^Teilzweck von „")  # sagt nur, was die Hierarchie schon zeigt
+SUBJEKT = re.compile(r"^<[^>]*/vocab/([^/>]+)/([^/>]*)> a skos:(ConceptScheme|Concept)\b", re.M)
+
+
+def _eigene_texte(block: str, texte: dict) -> tuple[dict, str, str]:
+    """(Texte aus texte.json für diesen Block, Prädikat der Bezeichnung, Prädikat der Erklärung)."""
+    m = SUBJEKT.search(block)
+    if not m:
+        return {}, "", ""
+    schema, begriff, art = m.groups()
+    if art == "ConceptScheme":
+        e = texte.get("schemata", {}).get(schema, {})
+        return {"dct:title": e.get("titel"), "dct:description": e.get("beschreibung")}, "dct:title", "dct:description"
+    e = texte.get("begriffe", {}).get(f"{schema}/{begriff}", {})
+    return {"skos:prefLabel": e.get("name"), "skos:definition": e.get("definition")}, "skos:prefLabel", "skos:definition"
+
+
+def facetten_ergaenzen(text: str, ue: Uebersetzung, datei: str, texte: dict | None = None) -> str:
+    """Ergänzt Englisch zu jeder Zeile `praed "…"@de ;|.` und setzt die Texte aus texte.json ein."""
+    return "\n\n".join(_block_ergaenzen(b, ue, datei, texte or {}) for b in text.rstrip("\n").split("\n\n")) + "\n"
+
+
+def _block_ergaenzen(block: str, ue: Uebersetzung, datei: str, texte: dict) -> str:
+    eigene, name, erklaerung = _eigene_texte(block, texte)
+    offen = bool(eigene.get(erklaerung)) and f'{erklaerung} "' not in block  # Erklärung fehlt in der App
     aus = []
-    for zeile in text.splitlines():
+    for zeile in block.splitlines():
         m = ZEILE_DE.match(zeile)
         if not m:
             aus.append(re.sub(r"^(@prefix |\s*)fmt:", r"\1sbk:", zeile))
             continue
         einr, praed, literal, ende = m.groups()
-        if praed == "dct:description":
-            sauber = beschreibung_saeubern(ttl_entschluesseln(literal))
-            if sauber != ttl_entschluesseln(literal):
-                literal = ttl_text(sauber)
-                zeile = f"{einr}{praed} {literal}@de {ende}"
-        en = ue.en(ttl_entschluesseln(literal), f"{datei}: {praed}")
-        if en is None:
-            aus.append(zeile)
+        de, en = ttl_entschluesseln(literal), None
+        if eigene.get(praed):
+            de, en = eigene[praed]["de"], eigene[praed]["en"]
+        elif praed == "dct:description":
+            de = beschreibung_saeubern(de)
+        elif praed == "skos:prefLabel":
+            de = de.removesuffix(ENTWURF)
+        elif praed == "skos:definition" and LEERFORMEL.search(de):
+            if ende == ".":  # letzte Zeile: der Punkt wandert an die vorige
+                aus[-1] = aus[-1].removesuffix(";") + "."
             continue
-        aus.append(f"{einr}{praed} {literal}@de ;")
-        aus.append(f"{einr}{praed} {ttl_text(en)}@en {ende}")
-    return "\n".join(aus) + "\n"
+        en = en or ue.en(de, f"{datei}: {praed}")
+        if en and praed == "skos:prefLabel":
+            en = anfang_wie(de, en)
+        aus.append(f"{einr}{praed} {ttl_text(de)}@de {';' if en else ende}")
+        if en:
+            aus.append(f"{einr}{praed} {ttl_text(en)}@en {ende}")
+        if offen and praed == name and ende == ";":
+            aus += [f"{einr}{erklaerung} {ttl_text(eigene[erklaerung][sp])}@{sp} ;" for sp in ("de", "en")]
+            offen = False
+    return "\n".join(aus)
+
+
+def ohne_notation(text: str) -> str:
+    """Lässt die Kennung als skos:notation weg: Sie ist immer der letzte Teil der Adresse, und SkoHub zeigt sie sonst fett
+    vor jeder Bezeichnung („placemat Placemat-Methode“)."""
+    text = re.sub(r"\n[ \t]*skos:notation \"[^\"\n]*\" ;(?=\n)", "", text)
+    return re.sub(r" ;\n[ \t]*skos:notation \"[^\"\n]*\" \.(?=\n|$)", " .", text)
 
 
 def notationen(text: str) -> dict[str, str]:
@@ -175,12 +237,29 @@ def notationen(text: str) -> dict[str, str]:
     return ergebnis
 
 
+def bezeichnungen(text: str) -> dict[str, str]:
+    """Notation → deutsche Bezeichnung eines Facetten-Vokabulars."""
+    ergebnis = {}
+    for block in text.split("\n\n"):
+        m_name = re.search(r'skos:prefLabel ("(?:[^"\\]|\\.)*")@de', block)
+        m_not = re.search(r'skos:notation "([^"]+)"', block)
+        if " a skos:Concept ;" in block and m_name and m_not:
+            ergebnis[m_not.group(1)] = ttl_entschluesseln(m_name.group(1)).removesuffix(ENTWURF)
+    return ergebnis
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # 2. Merkmale aus data/elementmerkmale.json
 
 
-def merkmale_schemata(em: dict, ns: str, version: str, ue: Uebersetzung, facetten: dict[str, dict[str, str]]) -> dict[str, str]:
-    """Dateiname → Turtle für merkmale.ttl (Liste) und je Merkmal eine Datei mit den Werten."""
+def merkmale_schemata(em: dict, ns: str, version: str, ue: Uebersetzung, facetten: dict[str, dict[str, str]],
+                      namen: dict[str, dict[str, str]], texte: dict | None = None) -> dict[str, str]:
+    """Dateiname → Turtle für merkmale.ttl (Liste) und je Merkmal eine Datei mit den Werten.
+
+    facetten: je Facetten-Vokabular Notation → IRI, namen: Notation → deutsche Bezeichnung.
+    Hat die gleichnamige Facette genau dieselben Werte, entsteht kein zweites Vokabular.
+    """
+    gleich = {m["id"] for m in em["merkmale"] if m["werte"] and namen.get(m["id"]) == m["werte"]}
     dateien: dict[str, str] = {}
     liste_iri = f"{ns}vocab/merkmale/"
     gruppen = list(dict.fromkeys(m["gruppe"] for m in em["merkmale"]))
@@ -207,25 +286,36 @@ def merkmale_schemata(em: dict, ns: str, version: str, ue: Uebersetzung, facette
         z.append("")
         z.append(f"<{liste_iri}{m['id']}> a skos:Concept ;")
         z += beschriftung("skos:prefLabel", m["name"], ue, f"Merkmal {m['id']}")
-        z += beschriftung("skos:definition", m["frage"], ue, f"Leitfrage {m['id']}")
+        frage_en = nur_frage(ue.en(m["frage"], f"Leitfrage {m['id']}") or "") or None
+        z += beschriftung("skos:definition", nur_frage(m["frage"]), ue, f"Leitfrage {m['id']}", en=frage_en)
         z.append(f"  skos:notation {ttl_text(m['id'])} ;")
         z.append(f"  skos:broader <{gruppe_iri[m['gruppe']]}> ;")
-        z.append(f"  rdfs:seeAlso <{ns}vocab/merkmal/{m['id']}/> ;")
+        z.append(f"  rdfs:seeAlso <{ns}vocab/{'' if m['id'] in gleich else 'merkmal/'}{m['id']}/> ;")
         z.append(f"  skos:inScheme <{liste_iri}> .")
     dateien["merkmale.ttl"] = "\n".join(z) + "\n"
 
     for m in em["merkmale"]:
+        if m["id"] in gleich:
+            continue
         iri = f"{ns}vocab/merkmal/{m['id']}/"
         werte = list(m["werte"].items())
-        passend = bestes_facettenvokabular(set(m["werte"]), facetten)
+        # Gleiche Notation reicht nicht: „hoch“ beim Aufwand ist nicht „hoch“ bei der Komplexität.
+        facette = FACETTE_ZU.get(m["id"], m["id"])
+        passend = {k: facetten[facette][k] for k, label in werte if namen.get(facette, {}).get(k) == label}
         z = [PRAEFIXE]
-        z += schema_kopf(iri, m["name"], m["frage"], ue, version, [f"{iri}{kennung(k) or k}" for k, _ in werte])
+        z += schema_kopf(iri, m["name"], nur_frage(m["frage"]), ue, version, [f"{iri}{kennung(k) or k}" for k, _ in werte],
+                         beschreibung_en=nur_frage(ue.en(m["frage"], f"Leitfrage {m['id']}") or "") or None)
+        # Viele Werte sind halbe Sätze in Kleinschreibung; Englisch richtet sich dann im ganzen Vokabular danach.
+        klein = any(label[:1].islower() for _, label in werte)
         for k, label in werte:
             z.append("")
             z.append(f"<{iri}{kennung(k) or k}> a skos:Concept ;")
-            z += beschriftung("skos:prefLabel", label, ue, f"Wert {m['id']}/{k}")
+            eigen = (texte or {}).get("begriffe", {}).get(f"merkmal/{m['id']}/{k}", {}).get("name")
+            en = eigen["en"] if eigen else ue.en(label, f"Wert {m['id']}/{k}")
+            z += beschriftung("skos:prefLabel", eigen["de"] if eigen else label, ue, f"Wert {m['id']}/{k}",
+                              en=en and anfang_wie("a" if klein else "A", en))
             z.append(f"  skos:notation {ttl_text(k)} ;")
-            if passend and k in passend:
+            if k in passend:
                 z.append(f"  skos:exactMatch <{passend[k]}> ;")
             z.append(f"  skos:inScheme <{iri}> ;")
             z.append(f"  skos:topConceptOf <{iri}> .")
@@ -233,21 +323,12 @@ def merkmale_schemata(em: dict, ns: str, version: str, ue: Uebersetzung, facette
     return dateien
 
 
-def bestes_facettenvokabular(werte: set[str], facetten: dict[str, dict[str, str]]) -> dict[str, str] | None:
-    """Das Facetten-Vokabular, das mindestens 80 % der Werte mit gleicher Notation führt, sonst None."""
-    bestes, anteil = None, 0.0
-    for notation_iri in facetten.values():
-        a = len(werte & set(notation_iri)) / len(werte) if werte else 0
-        if a > anteil:
-            bestes, anteil = notation_iri, a
-    return bestes if anteil >= 0.8 else None
-
-
 # ---------------------------------------------------------------------------------------------------------------------
 # 3. Methoden des Katalogs
 
 
-def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung, materialrollen: dict | None = None) -> str:
+def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung, materialrollen: dict | None = None,
+                    texte: dict | None = None) -> str:
     """materialrollen: data/crosswalk/wlo-materialrollen.json (Materialtypen, die eine Methode braucht)."""
     rollen = materialrollen or {}
     typen = rollen.get("inhaltstypen", {})
@@ -275,7 +356,10 @@ def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung, mate
                     zeilen = zeilen[:1]
                 gesehen.add(en)
             z += zeilen
-        if b.get("kurzbeschreibung"):
+        eigen = (texte or {}).get("begriffe", {}).get(f"methode/{b['kennung']}", {}).get("definition")
+        if eigen:
+            z += beschriftung("skos:definition", eigen["de"], ue, f"Kurzbeschreibung {b['kennung']}", en=eigen["en"])
+        elif b.get("kurzbeschreibung"):
             z += beschriftung("skos:definition", beschreibung_saeubern(b["kurzbeschreibung"]), ue, f"Kurzbeschreibung {b['kennung']}")
         z.append(f"  skos:notation {ttl_text(b['kennung'])} ;")
         for kategorie in b.get("kategorie") or []:  # Klasse in den OEH-Planungsinstrumenten
@@ -303,6 +387,10 @@ def fach_abbildungen(crosswalk: dict, ns: str):
     return paare
 
 
+def _lesen(pfad: pathlib.Path) -> str:
+    return pfad.read_text(encoding="utf-8") if pfad.is_file() else ""
+
+
 def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path, oeh_quelle: pathlib.Path | None = None) -> dict:
     sys.path.insert(0, str(HIER))
     import elemente  # hier, weil elemente.py dieses Modul benutzt
@@ -322,32 +410,31 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path,
     ziel.mkdir(parents=True, exist_ok=True)
 
     facetten: dict[str, dict[str, str]] = {}
+    namen: dict[str, dict[str, str]] = {}
+    texte = json.loads(TEXTE.read_text(encoding="utf-8"))
     (ziel / "facetten").mkdir()
-    for datei in sorted(vocabs.glob("*.ttl")):
-        text = datei.read_text(encoding="utf-8")
-        facetten[datei.stem] = notationen(text)
-        if oeh_quelle is not None and datei.stem in FACETTEN_ERSETZT:
+    roh = {d.stem: d.read_text(encoding="utf-8") for d in sorted(vocabs.glob("*.ttl"))}
+    for name, text in roh.items():
+        facetten[name], namen[name] = notationen(text), bezeichnungen(text)
+    for k, name in namen.get("ablaufmuster", {}).items():  # dieselbe Kette heißt in beiden Vokabularen gleich
+        if k in namen.get("funktionskette", {}):
+            texte["begriffe"][f"funktionskette/{k}"] = {"name": {"de": name, "en": ue.en(name, f"Kette {k}") or name}}
+    for name, text in roh.items():
+        # Teilvokabulare wie feedback__zeitpunkt wiederholen nur einen Zweig ihres Gruppenvokabulars (feedback).
+        gruppe = facetten.get(name.split("__", 1)[0], {}) if "__" in name else {}
+        if set(facetten[name].values()) <= set(gruppe.values()) or (oeh_quelle is not None and name in FACETTEN_ERSETZT):
             continue
-        (ziel / "facetten" / datei.name).write_text(facetten_ergaenzen(text, ue, datei.name), encoding="utf-8")
-
-    # Teilvokabulare wie feedback__zeitpunkt führen dieselben Begriffs-Adressen wie ihr Gruppenvokabular (feedback).
-    # SkoHub baut je Adresse eine Seite; stehen die Begriffe in zwei Dateien, gewinnt eine. Darum beide in eine Datei.
-    for datei in sorted((ziel / "facetten").glob("*__*.ttl")):
-        gruppe = ziel / "facetten" / (datei.stem.split("__", 1)[0] + ".ttl")
-        if gruppe.is_file() and set(facetten[datei.stem].values()) & set(facetten[gruppe.stem].values()):
-            with gruppe.open("a", encoding="utf-8") as f:
-                f.write("\n# Teilvokabular " + datei.stem + "\n" + datei.read_text(encoding="utf-8"))
-            datei.unlink()
+        (ziel / "facetten" / f"{name}.ttl").write_text(facetten_ergaenzen(text, ue, f"{name}.ttl", texte), encoding="utf-8")
 
     (ziel / "merkmale").mkdir()
-    merkmal_dateien = merkmale_schemata(em, ns, version, ue, facetten)
+    merkmal_dateien = merkmale_schemata(em, ns, version, ue, facetten, namen, texte)
     for name, text in merkmal_dateien.items():
         (ziel / "merkmale" / name).write_text(text, encoding="utf-8")
 
     (ziel / "methoden").mkdir()
     rollen_datei = repo / "data" / "crosswalk" / "wlo-materialrollen.json"
     rollen = json.loads(rollen_datei.read_text(encoding="utf-8")) if rollen_datei.is_file() else None
-    (ziel / "methoden" / "methoden.ttl").write_text(methoden_schema(katalog, ns, version, ue, rollen), encoding="utf-8")
+    (ziel / "methoden" / "methoden.ttl").write_text(methoden_schema(katalog, ns, version, ue, rollen, texte), encoding="utf-8")
 
     if (repo / "data" / "teilgruppen.json").is_file():
         elemente.schreiben(repo, ziel, katalog, ue)
@@ -376,11 +463,29 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path,
         if (oeh_quelle / "herkunft.json").is_file():
             shutil.copy(oeh_quelle / "herkunft.json", ziel / "oeh" / "herkunft.json")
 
+    art = collections.Counter(e.split(":", 1)[0] for e in em.get("elemente", {}))
+    werte = {
+        "VERSION": version,
+        "MERKMALE": len(em["merkmale"]),
+        "GETEILT": len(em["merkmale"]) - (len(merkmal_dateien) - 1),
+        "FACETTEN": len(list((ziel / "facetten").glob("*.ttl"))),
+        "METHODEN": len(katalog["bausteine"]),
+        "KETTEN": art["kette"],
+        "ANSAETZE": art["ansatz"],
+        "TEILGRUPPEN": len(re.findall(r'skos:notation "', _lesen(ziel / "teilgruppen" / "teilgruppen.ttl"))),
+        "HILFEN": art["hilfe"],
+        "ELEMENTE": len(em.get("elemente", {})),
+    }
+    for teil in ("facetten", "merkmale", "methoden", "ansaetze", "teilgruppen", "hilfen"):
+        for datei in (ziel / teil).glob("*.ttl"):
+            datei.write_text(ohne_notation(datei.read_text(encoding="utf-8")), encoding="utf-8")
     vorlagen = HIER / "vorlagen" / "vokabulare"
     for quelle in sorted(p for p in vorlagen.rglob("*") if p.is_file()):
         ziel_datei = ziel / quelle.relative_to(vorlagen)
         ziel_datei.parent.mkdir(parents=True, exist_ok=True)
-        text = quelle.read_text(encoding="utf-8").replace("{{VERSION}}", version)
+        text = quelle.read_text(encoding="utf-8")
+        for platzhalter, wert in werte.items():
+            text = text.replace("{{" + platzhalter + "}}", str(wert))
         ziel_datei.write_text(text, encoding="utf-8")
 
     return {

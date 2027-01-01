@@ -6,6 +6,11 @@ Aufruf: python3 -I scripts/veroeffentlichung/pruefe_vokabulare.py <ordner>
 - Jeder Begriff und jedes Vokabular hat eine deutsche und eine englische Bezeichnung bzw. einen Titel.
 - Kein „FMT“ und keine „Methodentaxonomie“ in Turtle, README und übrigen Textdateien.
 - Jeder Verweis auf einen eigenen Begriff führt zu einem Begriff, den es hier gibt.
+- Kein Titel kommt zweimal vor, und unter demselben Oberbegriff heißen keine zwei Begriffe gleich (OpenEduHub-Kopien
+  ausgenommen, dort bleibt das Original).
+- Keine zwei Vokabulare führen dieselben Bezeichnungen (sonst stünde dasselbe Vokabular zweimal im Verzeichnis).
+- Keine Leerbeschreibungen („Vokabular „X“ …“), keine internen Codes oder Anweisungen fürs Beschriften, keine rohen
+  Schlüssel als Bezeichnung; jede Erklärung gibt es auf Deutsch und Englisch, jedes eigene Vokabular hat eine Beschreibung.
 - Keine Adresse wird in zwei Dateien als Begriff oder Vokabular beschrieben.
 Endet mit Code 1 bei Befunden.
 """
@@ -23,12 +28,17 @@ ALTER_NAME = re.compile(r"fmt|methodentaxonomie|method taxonomy", re.I)
 EIGENE = "https://w3id.org/szenariobaukasten/vocab/"
 VERWEISE = [SKOS.broader, SKOS.narrower, SKOS.related, SKOS.hasTopConcept, SKOS.exactMatch, SKOS.closeMatch,
             SKOS.relatedMatch, SKOS.broadMatch, SKOS.narrowMatch]
+INTERN = re.compile(r"^Vokabular „|^Vocabulary “|\bFacett?e?t? [A-D]\d|\bR[1-5]\b|skos:|Handlungsvertrag|action contract|"
+                    r"Signal an der Methode|Kompositbaustein|Kontrast-?[Bb]austein|[Cc]omposite building block|Entwurf\)|Teilzweck von|"
+                    r"leere Liste|empty list|\bals Kern\b|Kern nur|Reihenfolge nennen|^(Eignung|Bedarf|Bauweise|Einordnung|Szenario): ")
+SCHLUESSEL = re.compile(r"^[a-z]+(_[a-z]+)+$")
 EINMAL = [SKOS.prefLabel, SKOS.definition, DCT.title, DCT.description]
 
 
 def pruefen(ordner: pathlib.Path) -> list[str]:
     befunde, herkunft = [], collections.defaultdict(list)
-    verweise = {}
+    inhalt = {}
+    verweise, titel = {}, collections.defaultdict(list)
     for datei in sorted(ordner.rglob("*.ttl")):
         g = rdflib.Graph().parse(datei, format="turtle")
         name = datei.relative_to(ordner)
@@ -38,6 +48,37 @@ def pruefen(ordner: pathlib.Path) -> list[str]:
                 sprachen = {o.language for o in g.objects(s, pflicht) if isinstance(o, Literal)}
                 for fehlt in {"de", "en"} - sprachen:
                     befunde.append(f"{name}: {s} ohne {pflicht.split('/')[-1].split('#')[-1]}@{fehlt}")
+        for s in g.subjects(RDF.type, SKOS.ConceptScheme):
+            for o in g.objects(s, DCT.title):
+                titel[(str(o), o.language)].append(str(name))
+        if name.parts[0] != "oeh":
+            for s in g.subjects(RDF.type, SKOS.ConceptScheme):
+                if {o.language for o in g.objects(s, DCT.description)} != {"de", "en"}:
+                    befunde.append(f"{name}: {s} ohne Beschreibung auf Deutsch und Englisch")
+                namen = frozenset(str(o) for c in g.subjects(SKOS.inScheme, s) for o in g.objects(c, SKOS.prefLabel) if o.language == "de")
+                if namen in inhalt and len(namen) > 3:  # kurze Skalen wie gering, mittel, hoch dürfen gleich sein
+                    befunde.append(f"{name}: dieselben Bezeichnungen wie {inhalt[namen]}")
+                inhalt[namen] = name
+            for p in (SKOS.prefLabel, SKOS.definition, SKOS.scopeNote, DCT.title, DCT.description):
+                sprachen = collections.defaultdict(set)
+                for s, o in g.subject_objects(p):
+                    sprachen[s].add(o.language)
+                    if INTERN.search(o) or p == SKOS.prefLabel and SCHLUESSEL.match(o):
+                        befunde.append(f"{name}: {s} interner Text: {str(o)[:120]}")
+                befunde += [f"{name}: {s} {p.split('/')[-1].split('#')[-1]} nur auf {x}" for s, x in sprachen.items() if x != {"de", "en"}]
+            befunde += [f"{name}: {s} wiederholt die Adresse als Notation" for s, o in g.subject_objects(SKOS.notation)
+                        if str(s).rsplit("/", 1)[-1] == str(o)]
+            sprachen = {o.language for o in g.objects() if getattr(o, "language", None)}
+            if sprachen - {"de", "en"}:
+                befunde.append(f"{name}: weitere Sprachen {sorted(sprachen - {'de', 'en'})}")
+            geschwister = collections.defaultdict(set)
+            for s, o in g.subject_objects(SKOS.prefLabel):
+                oben = set(g.objects(s, SKOS.broader)) or set(g.objects(s, SKOS.inScheme))
+                for ob in oben:
+                    geschwister[(ob, str(o), o.language)].add(s)
+                    if o in set(g.objects(ob, SKOS.prefLabel)):
+                        befunde.append(f"{name}: {s} heißt wie sein Oberbegriff: {o}@{o.language}")
+            befunde += [f"{name}: {len(x)}× „{o}“@{sp} unter {ob}" for (ob, o, sp), x in geschwister.items() if len(x) > 1]
         for p in VERWEISE:
             verweise.update({o: f"{name}: {s}" for s, o in g.subject_objects(p) if str(o).startswith(EIGENE)})
         for p in EINMAL:
@@ -51,6 +92,7 @@ def pruefen(ordner: pathlib.Path) -> list[str]:
                 if ALTER_NAME.search(zeile):
                     befunde.append(f"{datei.relative_to(ordner)}:{nr} nennt den alten Namen: {zeile.strip()[:120]}")
     befunde += [f"{quelle} verweist auf {o}, das es nicht gibt" for o, quelle in sorted(verweise.items()) if o not in herkunft]
+    befunde += [f"Titel „{t}“@{sp} mehrfach: {d}" for (t, sp), d in titel.items() if len(d) > 1]
     for s, dateien in herkunft.items():
         if len(set(dateien)) > 1:
             befunde.append(f"{s} steht in mehreren Dateien: {sorted(set(dateien))}")

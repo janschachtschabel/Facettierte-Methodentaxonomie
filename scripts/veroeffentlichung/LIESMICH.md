@@ -28,6 +28,9 @@ python3 -I scripts/veroeffentlichung/app_repo.py --ziel ../Szenariobaukasten
 
 - `--fehlende` listet Texte ohne englische Fassung. Sie kommen in `data/uebersetzung/en.json` (deutscher Text →
   englischer Text; leerer Wert = bewusst ohne Englisch, etwa deutsche Alternativnamen).
+- `texte.json` enthält die Titel, Beschreibungen und einzelne Bezeichnungen der öffentlichen Vokabulare, weil die Texte
+  der App für die Entwicklung geschrieben sind. Eine neue Facette braucht dort einen Eintrag unter `schemata`.
+  `pruefe_vokabulare.py` meldet doppelte Vokabulare, interne Codes, rohe Schlüssel und fehlende Beschreibungen.
 - `app-auswahl.json` legt fest, welche versionierten Dateien in das App-Repo kommen. Braucht ein Test eine weitere
   Datei, dort ergänzen.
 - `app_repo.py` bricht ab, wenn es Zugangsschlüssel, Impressumsangaben im Klartext, lokale Rechnerpfade oder Inhalte
@@ -43,7 +46,7 @@ Alle Begriffe haben Adressen unter `https://w3id.org/szenariobaukasten/`. Der w3
 RewriteEngine on
 # Vokabulare → SkoHub-Seiten auf GitHub Pages
 RewriteRule ^vocab/?$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/ [R=302,L]
-RewriteRule ^vocab/(.*)$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/w3id.org/szenariobaukasten/vocab/$1 [R=302,L]
+RewriteRule ^vocab/(.*)$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/$1 [R=302,L]
 # Alles andere (Bausteine, Ontologie, JSON-LD-Kontext) → App
 RewriteRule ^(.*)$ https://szenariobaukasten.de/$1 [R=302,L]
 ```

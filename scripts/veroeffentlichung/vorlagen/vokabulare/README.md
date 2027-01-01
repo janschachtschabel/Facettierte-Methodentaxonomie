@@ -10,20 +10,53 @@ seines Methodenkatalogs als SKOS im Turtle-Format, auf Deutsch und Englisch. Aus
 
 Stand: Version {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App erzeugt und hier nicht von Hand geändert.
 
-| Ordner | Inhalt |
-|---|---|
-| `merkmale/` | Alle Merkmale, mit denen der Baukasten Stunden und Katalogelemente beschreibt (`merkmale.ttl`), und je Merkmal ein Vokabular mit seinen Werten |
-| `facetten/` | Die Facetten-Vokabulare der Methodenbeschreibungen, etwa Bildungsstufe, Sozialform und Fachbereich, sowie die Ablaufketten (`ablaufmuster.ttl`, mit ihren Phasen in `funktionskette.ttl`), mit Verweisen auf die OpenEduHub-Vokabulare |
-| `methoden/` | Die Methoden des Katalogs mit Namen, Alternativnamen und Kurzbeschreibung, mit Verweisen auf ihre Klasse in den OpenEduHub-Planungsinstrumenten und auf die Materialtypen, die sie brauchen |
-| `ansaetze/` | Alle didaktischen Ansätze mit Beschreibung und Kennzeichen, verknüpft mit passenden Methoden und Ablaufketten |
-| `teilgruppen/` | Binnendifferenzierung: Merkmale, nach denen der Baukasten Teilgruppen einer Lerngruppe beschreibt |
-| `hilfen/` | Binnendifferenzierung: Hilfen und Anpassungen für Teilgruppen, von Lernzielen bis zur Lernumgebung |
-| `oeh/` | Kopien der OpenEduHub-Vokabulare, die der Baukasten nutzt: Schulfächer, Hochschulfächer, Bildungsstufe, Materialtyp (fein und zusammengefasst) und didaktische Planungsinstrumente. Jeder Begriff verweist mit `skos:exactMatch` auf das Original und zeigt, welche Begriffe des Baukastens ihm entsprechen |
+### Was die Vokabulare enthalten
+
+Die Vokabulare beschreiben, wie Unterricht aufgebaut ist: womit gelernt wird, wie eine Stunde abläuft, wer mit wem arbeitet
+und wie man sie an eine Lerngruppe anpasst. Alle {{ELEMENTE}} Elemente, aus denen die App Stunden zusammenstellt, sind enthalten,
+dazu die Merkmale, nach denen sie ausgewählt werden.
+
+**Bausteine für den Unterricht**
+
+| Vokabular | Was man findet | Beispiele |
+|---|---|---|
+| Methoden (`methoden/`) | {{METHODEN}} Unterrichtsmethoden mit Kurzbeschreibung und anderen Namen; dazu ihre Einordnung bei OpenEduHub und die Materialtypen, die sie brauchen | Placemat-Methode, Gruppenpuzzle (Jigsaw), Offenes Stationenlernen |
+| Ablaufketten (`facetten/ablaufmuster.ttl`) | {{KETTEN}} typische Abläufe einer Stunde, je nach Art des Ziels; ihre Schritte stehen in `facetten/funktionskette.ttl` | Konzept aufbauen und vernetzen, Wohldefinierte Probleme lösen |
+| Didaktische Ansätze (`ansaetze/`) | {{ANSAETZE}} Ansätze mit Beschreibung und Kennzeichen, verknüpft mit passenden Methoden und Ablaufketten | Forschend, Sprachsensibel |
+
+**Binnendifferenzierung**
+
+| Vokabular | Was man findet | Beispiele |
+|---|---|---|
+| Teilgruppen (`teilgruppen/`) | {{TEILGRUPPEN}} Ausprägungen, mit denen sich Teilgruppen einer Lerngruppe beschreiben lassen, von Vorwissen über Sprache bis Förderbedarf. Lerntypen und Lernstile fehlen bewusst, weil sie als Grundlage der Methodenwahl nicht belegt sind | Vorwissen: gering, Selbstwirksamkeit: hoch |
+| Hilfen (`hilfen/`) | {{HILFEN}} Hilfen und Anpassungen, von Lernzielen über Material und Zeit bis zur Lernumgebung | Gestufte Hilfestellungen, Individuelles Arbeitstempo |
+
+**Merkmale zum Beschreiben und Auswählen**
+
+| Vokabular | Was man findet | Beispiele |
+|---|---|---|
+| Merkmale (`merkmale/`) | {{MERKMALE}} Merkmale in acht Gruppen, jedes mit Leitfrage (`merkmale.ttl`) und eigener Werteliste. {{GETEILT}} davon nutzen die Werteliste der gleichnamigen Facette, damit nichts doppelt ist | Wissensart, Rolle der Lehrkraft, Form der Rückmeldung |
+| Facetten (`facetten/`) | {{FACETTEN}} Wertelisten, mit denen Methoden, Abläufe und Anfragen in der App beschrieben sind | Bildungsstufe, Sozialform, Fachbereich, Funktion im Lernprozess, Raumbedarf |
+
+**Merkmal oder Facette?** Merkmale beschreiben Stunden und alle Elemente der App in einfachen Worten, damit beides verglichen
+werden kann. Facetten beschreiben vor allem Methoden und Abläufe genauer. Deshalb gibt es zu manchen Themen beides, zum
+Beispiel zum Raumbedarf.
+
+**Übernommen von OpenEduHub**
+
+`oeh/` enthält Kopien der sechs OpenEduHub-Vokabulare, die der Baukasten nutzt: Schulfächer, Hochschulfächer, Bildungsstufe,
+Materialtyp (fein und zusammengefasst) und didaktische Planungsinstrumente. Jeder Begriff verweist mit `skos:exactMatch` auf
+das Original und zeigt, welche Begriffe des Baukastens ihm entsprechen. So lassen sich Inhalte aus OpenEduHub und
+WirLernenOnline passend zu einer Methode oder einem Fach finden.
+
+**Was an jedem Begriff steht:** eine dauerhafte Adresse, eine deutsche und eine englische Bezeichnung und die Verweise auf
+verwandte Begriffe. Methoden, Ansätze, Merkmale und die meisten Facettenwerte haben außerdem eine Erklärung oder Leitfrage, ein
+Teil der Hilfen Beispiele. Jede Seite gibt es auch als JSON-LD, das ganze Vokabular als Turtle-Datei in diesem Repository.
 
 **Adressen.** Jeder Begriff hat eine dauerhafte Adresse unter `https://w3id.org/szenariobaukasten/`, zum Beispiel
-`https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/`. Die Adressen leiten auf diese Seiten weiter und bleiben gültig,
-auch wenn die Seiten umziehen. Die Weiterleitung bei w3id.org ist noch nicht eingerichtet, bis dahin lassen sich die
-Adressen nicht aufrufen.
+`https://w3id.org/szenariobaukasten/vocab/methode/placemat`. Die Adressen leiten auf diese Seiten weiter und bleiben gültig,
+auch wenn die Seiten umziehen. Der letzte Teil der Adresse ist die Kennung, die auch die App verwendet. Die Weiterleitung
+bei w3id.org ist noch nicht eingerichtet, bis dahin lassen sich die Adressen nicht aufrufen.
 
 **Lizenz.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Bitte so nennen:
 „Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/“. Ausnahme: Die Begriffe
@@ -44,19 +77,52 @@ German and English. [SkoHub Vocabs](https://skohub.io/) turns the files into bro
 
 Version: {{VERSION}}. The files are generated from the development state of the app and are not edited here by hand.
 
-| Folder | Contents |
-|---|---|
-| `merkmale/` | All features the kit uses to describe lessons and catalog elements (`merkmale.ttl`), and one vocabulary per feature with its values |
-| `facetten/` | The facet vocabularies of the method descriptions, such as educational level, social form and subject area, and the lesson sequences (`ablaufmuster.ttl`, with their phases in `funktionskette.ttl`), with links to the OpenEduHub vocabularies |
-| `methoden/` | The methods of the catalog with name, alternative names and short description, linked to their class in the OpenEduHub didactic planning tools and to the material types they need |
-| `ansaetze/` | All didactic approaches with description and characteristics, linked to suitable methods and lesson sequences |
-| `teilgruppen/` | Differentiated instruction: features the kit uses to describe subgroups of a learning group |
-| `hilfen/` | Differentiated instruction: support measures and adaptations for subgroups, from learning goals to the learning environment |
-| `oeh/` | Copies of the OpenEduHub vocabularies the kit uses: school subjects, university subjects, educational level, learning resource type (detailed and aggregated) and didactic planning tools. Every concept points to the original with `skos:exactMatch` and shows which concepts of the kit correspond to it |
+### What the vocabularies contain
+
+The vocabularies describe how teaching is built: what learners work with, how a lesson unfolds, who works with whom and how
+to adapt it to a learning group. All {{ELEMENTE}} elements from which the app assembles lessons are included, along with the
+features used to select them.
+
+**Building blocks for lessons**
+
+| Vocabulary | What you will find | Examples |
+|---|---|---|
+| Methods (`methoden/`) | {{METHODEN}} teaching methods with short description and alternative names, their class at OpenEduHub and the material types they need | placemat method, jigsaw, open learning stations |
+| Lesson sequences (`facetten/ablaufmuster.ttl`) | {{KETTEN}} typical sequences of a lesson, depending on the type of goal; their steps are in `facetten/funktionskette.ttl` | building and connecting concepts, solving well-defined problems |
+| Didactic approaches (`ansaetze/`) | {{ANSAETZE}} approaches with description and characteristics, linked to suitable methods and lesson sequences | inquiry-based, language-sensitive |
+
+**Differentiated instruction**
+
+| Vocabulary | What you will find | Examples |
+|---|---|---|
+| Subgroups (`teilgruppen/`) | {{TEILGRUPPEN}} values for describing subgroups of a learning group, from prior knowledge and language to special educational needs. Learning types and learning styles are deliberately left out because there is no evidence for them as a basis for choosing methods | prior knowledge: low, self-efficacy: high |
+| Support measures (`hilfen/`) | {{HILFEN}} support measures and adaptations, from learning goals, materials and time to the learning environment | tiered support, individual work pace |
+
+**Features for describing and selecting**
+
+| Vocabulary | What you will find | Examples |
+|---|---|---|
+| Features (`merkmale/`) | {{MERKMALE}} features in eight groups, each with a guiding question (`merkmale.ttl`) and its own list of values. {{GETEILT}} of them use the value list of the facet with the same name so that nothing appears twice | type of knowledge, role of the teacher, form of feedback |
+| Facets (`facetten/`) | {{FACETTEN}} value lists that describe methods, sequences and requests in the app | educational level, grouping format, subject area, function in the learning process, room requirements |
+
+**Feature or facet?** Features describe lessons and all elements of the app in simple words so that the two can be compared.
+Facets describe mainly methods and sequences in more detail. This is why some topics have both, for example room requirements.
+
+**Taken from OpenEduHub**
+
+`oeh/` contains copies of the six OpenEduHub vocabularies the kit uses: school subjects, university subjects, educational level,
+learning resource type (detailed and aggregated) and didactic planning tools. Every concept points to the original with
+`skos:exactMatch` and shows which concepts of the kit correspond to it. This makes it possible to find content from OpenEduHub
+and WirLernenOnline that fits a method or a subject.
+
+**What every concept has:** a persistent identifier, a German and an English label, and links to related concepts. Methods,
+approaches, features and most facet values also have an explanation or guiding question, and some support measures have examples. Every page is
+also available as JSON-LD, and each whole vocabulary as a Turtle file in this repository.
 
 **Identifiers.** Every concept has a persistent identifier under `https://w3id.org/szenariobaukasten/`, for example
-`https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/`. The identifiers redirect to these pages and stay valid if the pages move.
-The redirect at w3id.org is not set up yet, so the identifiers do not resolve until then.
+`https://w3id.org/szenariobaukasten/vocab/methode/placemat`. The identifiers redirect to these pages and stay valid if the pages move.
+The last part of the identifier is the key the app uses. The redirect at w3id.org is not
+set up yet, so the identifiers do not resolve until then.
 
 **License.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please attribute as:
 "Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/". Exception: the concepts
