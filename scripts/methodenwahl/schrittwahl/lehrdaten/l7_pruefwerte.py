@@ -32,7 +32,7 @@ def zeilen_schritt(le):
 
 
 def zeilen_stunde(le):
-    z = [(x, 1.0) if isinstance(x, str) else (x[0], float(x[1])) for x in (le['stunde'] or [])]
+    z = [('S:' + x, 1.0) if isinstance(x, str) else ('S:' + x[0], float(x[1])) for x in (le['stunde'] or [])]
     return z + [(f'E:{feld}={w}', float(g)) for feld, ws in (le['elemente'] or {}).items() for w, g in ws.items()]
 
 

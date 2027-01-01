@@ -35,7 +35,9 @@ Jede Zeile zählt mit w_x = 1, auch wenn ein Feld mehrere Werte hat. Es wird nic
 
 ## Zeilen x (Stunde, nur Variante T2)
 
-- `<feld>=<wert>`: jeder Eintrag von `werteStunde` (`stundeFuerWerte`, derselbe Aufruf wie heute). Ein Eintrag als
+- `S:<feld>=<wert>`: jeder Eintrag von `werteStunde` (`stundeFuerWerte`, derselbe Aufruf wie heute), mit dem Präfix „S:“.
+  Das Präfix ist nötig, weil `werteStunde` Namen enthält, die auch Schrittzeilen sind (`kette=`, `wissensart=`, `rolle=`).
+  Beim Lernen sind das getrennte Spalten. Ein Eintrag als
   Zeichenkette zählt 1. Ein Eintrag als `[name, gewicht]` zählt mit seinem Gewicht. In den Messungen waren alle Einträge
   Zeichenketten.
 - `E:<feld>=<wert>`: jeder Wert von `werteElemente = elementStunde(a)` (`{feld: {wert: g}}`), mit dem Gewicht `g`.

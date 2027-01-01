@@ -341,7 +341,8 @@ if 'tabelle' in opt:
     for v in gelernt:
         X = X1 if v == 'T1' else X2
         m = lerne(X, np.arange(N), ergebnis['varianten'][v]['lambda'])
-        namen = XS if v == 'T1' else XS + XH
+        # Stundenzeilen mit „S:“, damit sie nicht mit gleichnamigen Schrittzeilen zusammenfallen (kette=, wissensart=, rolle=)
+        namen = XS if v == 'T1' else XS + [x if x.startswith('E:') else 'S:' + x for x in XH]
         G = m['G']
         gew = {}
         for i, x in enumerate(namen):
@@ -357,7 +358,7 @@ if 'tabelle' in opt:
         W = werte(m, X)
         abw, gleich, zahl = 0.0, 0, 0
         for i in range(min(300, N)):
-            zl = [(x, 1.0) for x in schritte[i]['xs']] + (schritte[i]['xh'] if v != 'T1' else [])
+            zl = [(x, 1.0) for x in schritte[i]['xs']] + ([(x if x.startswith('E:') else 'S:' + x, g) for x, g in schritte[i]['xh']] if v != 'T1' else [])
             frei = np.nonzero(np.isfinite(FREI[i]))[0]
             if not len(frei):
                 continue
