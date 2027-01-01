@@ -1,0 +1,1792 @@
+@base <http://w3id.org/openeduhub/vocabs/didacticPlanningTools/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ct: <http://w3id.org/openeduhub/vocabs/contentTypes/> .
+
+<> a skos:ConceptScheme ;
+    dct:title "Didaktische Planungsinstrumente für Openeduhub"@de ;
+    dct:description "Hierarchische Klassifikation didaktischer Planungsinstrumente mit Methoden & Techniken, Entwurfsmustern, Ablaufgerüsten und konkreten Unterrichtsplänen"@de ;
+    dct:created "2025-08-15"^^xsd:date ;
+    skos:hasTopConcept <1>, <2>, <3>, <4> .
+
+<1> a skos:Concept ;
+    skos:prefLabel "Methoden & Techniken"@de ;
+    skos:altLabel "Unterrichtsmethoden"@de ;
+    skos:definition "Unterrichtsmethoden & Vorgehensweisen (Wie mache ich es? ) - Konkrete methodische Verfahren und Techniken für den Unterricht"@de ;
+    skos:narrower <11>, <12>, <13>, <14>, <15>, <16>, <17>, <18>, <19>, <110>, <111>, <112>, <113> ;
+    skos:broader ct:didactic_concepts ;
+    skos:topConceptOf <> .
+
+<2> a skos:Concept ;
+    skos:prefLabel "Didaktische Entwurfsmuster"@de ;
+    skos:altLabel "Gestaltungsprobleme & -familien"@de ;
+    skos:definition "Unterrichts- und Gestaltungsmuster (Warum/wann wirkt es? ) - Bewährte Lösungsansätze für wiederkehrende didaktische Herausforderungen"@de ;
+    skos:narrower <21>, <22>, <23>, <24>, <25>, <26>, <27>, <28> ;
+    skos:broader ct:didactic_concepts ;
+    skos:topConceptOf <> .
+
+<3> a skos:Concept ;
+    skos:prefLabel "Ablauf- & Planungsgerüste"@de ;
+    skos:altLabel "Ablauf- & Sequenzgerüste"@de ;
+    skos:definition "Ablauf- und Sequenzmodelle (Das Skelett zum Ausfüllen) - Strukturierte Rahmen für die zeitliche und inhaltliche Organisation von Lernprozessen"@de ;
+    skos:narrower <31>, <32>, <33>, <34>, <35>, <36>, <37>, <38>, <39>, <310>, <311> ;
+    skos:broader ct:didactic_concepts ;
+    skos:topConceptOf <> .
+
+<4> a skos:Concept ;
+    skos:prefLabel "Konkrete Unterrichtspläne"@de ;
+    skos:altLabel "Ausgearbeitete Pläne & Materialien"@de ;
+    skos:altLabel "Unterrichtspläne"@de ;
+    skos:altLabel "Lesson Plans"@en ;
+    skos:definition "Ausgearbeitete Pläne, Bausteine & Entwürfe (Fertig zum Einsatz) - Vollständig ausgearbeitete Unterrichtsmaterialien und -pläne für den direkten Einsatz"@de ;
+    skos:narrower <41>, <42>, <43>, <44> ;
+    skos:broader ct:didactic_concepts ;
+    skos:topConceptOf <> .
+
+<11> a skos:Concept ;
+    skos:prefLabel "Einstieg & Aktivierung"@de ;
+    skos:altLabel "Einführung"@de ;
+    skos:altLabel "Interesse wecken"@de ;
+    skos:altLabel "Energie erzeugen"@de ;
+    skos:definition "Interesse wecken, Aufmerksamkeit fokussieren und ein positives Lernklima erzeugen"@de ;
+    skos:broader <1> ;
+    skos:narrower <11-1>, <11-2>, <11-3>, <11-4> ;
+    skos:inScheme <> .
+
+<11-1> a skos:Concept ;
+    skos:prefLabel "Aufmerksamkeitsfokus"@de ;
+    skos:altLabel "Energizer"@en ;
+    skos:altLabel "Hook"@en ;
+    skos:altLabel "Attention-Grabber"@en ;
+    skos:definition "Aufmerksamkeit bündeln und Interesse wecken"@de ;
+    skos:broader <11> ;
+    skos:inScheme <> .
+
+<11-2> a skos:Concept ;
+    skos:prefLabel "Vorwissensaktivierung"@de ;
+    skos:altLabel "Anknüpfen"@de ;
+    skos:altLabel "Prior Knowledge"@en ;
+    skos:definition "Vorwissen aktivieren und Lernanknüpfungspunkte sichtbar machen"@de ;
+    skos:broader <11> ;
+    skos:inScheme <> .
+
+<11-3> a skos:Concept ;
+    skos:prefLabel "Ziel-/Nutzenklärung"@de ;
+    skos:altLabel "Zieltransparenz"@de ;
+    skos:altLabel "Lebensweltbezug"@de ;
+    skos:altLabel "Wozu-Bezug"@de ;
+    skos:definition "Lernziele und Nutzen transparent machen; Relevanz klären"@de ;
+    skos:broader <11> ;
+    skos:inScheme <> .
+
+<11-4> a skos:Concept ;
+    skos:prefLabel "Lernklima aufbauen"@de ;
+    skos:altLabel "Icebreaker"@en ;
+    skos:altLabel "Warm-up"@en ;
+    skos:altLabel "Teambuilding"@de ;
+    skos:definition "Positives Lernklima und soziale Verbundenheit herstellen"@de ;
+    skos:broader <11> ;
+    skos:inScheme <> .
+
+<12> a skos:Concept ;
+    skos:prefLabel "Orientierung & Vorstrukturierung"@de ;
+    skos:altLabel "Orientierungshilfe"@de ;
+    skos:altLabel "Thema verorten"@de ;
+    skos:altLabel "Struktur anbieten"@de ;
+    skos:definition "Thema verorten und Struktur anbieten"@de ;
+    skos:broader <1> ;
+    skos:narrower <12-1>, <12-2>, <12-3>, <12-4> ;
+    skos:inScheme <> .
+
+<12-1> a skos:Concept ;
+    skos:prefLabel "Struktur-/Graphic-Organizer"@de ;
+    skos:altLabel "Advance Organizer"@en ;
+    skos:altLabel "Gliederung"@de ;
+    skos:definition "Inhalte vorstrukturieren und visuell ordnen"@de ;
+    skos:broader <12> ;
+    skos:inScheme <> .
+
+<12-2> a skos:Concept ;
+    skos:prefLabel "Problempräsentation"@de ;
+    skos:altLabel "Leitfrage"@de ;
+    skos:altLabel "Anomalie"@de ;
+    skos:altLabel "Widerspruch"@de ;
+    skos:definition "Probleme/Fragen präsentieren, um Lernprozesse zu initiieren"@de ;
+    skos:broader <12> ;
+    skos:inScheme <> .
+
+<12-3> a skos:Concept ;
+    skos:prefLabel "Rezeption mit Medien"@de ;
+    skos:altLabel "Lektüre"@de ;
+    skos:altLabel "Viewing"@en ;
+    skos:altLabel "Materialinput"@de ;
+    skos:definition "Strukturierte Rezeption von Texten und Medien"@de ;
+    skos:broader <12> ;
+    skos:inScheme <> .
+
+<12-4> a skos:Concept ;
+    skos:prefLabel "Notiz-/Annotationstechniken"@de ;
+    skos:altLabel "Markieren"@de ;
+    skos:altLabel "Kommentieren"@de ;
+    skos:altLabel "Annotation"@en ;
+    skos:definition "Informationen markieren, annotieren und kommentieren"@de ;
+    skos:broader <12> ;
+    skos:inScheme <> .
+
+<13> a skos:Concept ;
+    skos:prefLabel "Darstellung & Instruktion"@de ;
+    skos:altLabel "Vermittlung"@de ;
+    skos:altLabel "Inhalte darstellen & erklären"@de ;
+    skos:definition "Inhalte darstellen und erklären"@de ;
+    skos:broader <1> ;
+    skos:narrower <13-1>, <13-2>, <13-3>, <13-4> ;
+    skos:inScheme <> .
+
+<13-1> a skos:Concept ;
+    skos:prefLabel "Impuls/Mini-Lecture"@de ;
+    skos:altLabel "Inputbeitrag"@de ;
+    skos:altLabel "Erklärung"@de ;
+    skos:definition "Kurze, fokussierte Instruktionsphasen zur Einführung/Erklärung"@de ;
+    skos:broader <13> ;
+    skos:inScheme <> .
+
+<13-2> a skos:Concept ;
+    skos:prefLabel "Demonstration/Modellieren"@de ;
+    skos:altLabel "Show-and-Tell"@en ;
+    skos:altLabel "Anschauung"@de ;
+    skos:definition "Vormachen, modellieren und anschaulich demonstrieren"@de ;
+    skos:broader <13> ;
+    skos:inScheme <> .
+
+<13-3> a skos:Concept ;
+    skos:prefLabel "Worked/Model Examples"@de ;
+    skos:altLabel "Beispielgeleitet"@de ;
+    skos:altLabel "Musterlösungen"@de ;
+    skos:definition "Schrittweise ausgearbeitete Beispiele zur Veranschaulichung"@de ;
+    skos:broader <13> ;
+    skos:inScheme <> .
+
+<13-4> a skos:Concept ;
+    skos:prefLabel "Strukturierende Zusammenfassung"@de ;
+    skos:altLabel "Recap"@en ;
+    skos:altLabel "Synthesis"@en ;
+    skos:altLabel "Tafelbild"@de ;
+    skos:definition "Inhalte strukturierend zusammenfassen und sichern"@de ;
+    skos:broader <13> ;
+    skos:inScheme <> .
+
+<14> a skos:Concept ;
+    skos:prefLabel "Erarbeitung & Konstruktion"@de ;
+    skos:altLabel "Wissenskonstruktion"@de ;
+    skos:altLabel "Inhalte erschließen"@de ;
+    skos:definition "Inhalte aktiv erschließen"@de ;
+    skos:broader <1> ;
+    skos:narrower <14-1>, <14-2>, <14-3>, <14-4> ;
+    skos:inScheme <> .
+
+<14-1> a skos:Concept ;
+    skos:prefLabel "Angeleitete Erarbeitung"@de ;
+    skos:altLabel "Guided Discovery"@en ;
+    skos:altLabel "Scaffolding"@en ;
+    skos:definition "Erarbeitung mit unterstützter Strukturierung"@de ;
+    skos:broader <14> ;
+    skos:inScheme <> .
+
+<14-2> a skos:Concept ;
+    skos:prefLabel "Offene Erkundung/Entdeckung"@de ;
+    skos:altLabel "Inquiry"@en ;
+    skos:altLabel "Exploratives Lernen"@de ;
+    skos:definition "Eigenständiges, forschendes Entdecken"@de ;
+    skos:broader <14> ;
+    skos:inScheme <> .
+
+<14-3> a skos:Concept ;
+    skos:prefLabel "Begriffs-/Konzeptbildung"@de ;
+    skos:altLabel "Concept Formation"@en ;
+    skos:definition "Begriffe und Konzepte systematisch aufbauen"@de ;
+    skos:broader <14> ;
+    skos:inScheme <> .
+
+<14-4> a skos:Concept ;
+    skos:prefLabel "Analyse & Interpretation"@de ;
+    skos:altLabel "Text-/Daten-/Quellenanalyse"@de ;
+    skos:definition "Texte, Daten und Quellen analysieren und interpretieren"@de ;
+    skos:broader <14> ;
+    skos:inScheme <> .
+
+<15> a skos:Concept ;
+    skos:prefLabel "Übung & Festigung"@de ;
+    skos:altLabel "Üben"@de ;
+    skos:altLabel "Fertigkeiten einüben"@de ;
+    skos:definition "Fertigkeiten einüben und festigen"@de ;
+    skos:broader <1> ;
+    skos:narrower <15-1>, <15-2>, <15-3>, <15-4> ;
+    skos:inScheme <> .
+
+<15-1> a skos:Concept ;
+    skos:prefLabel "Wiederholen & Abrufen"@de ;
+    skos:altLabel "Retrieval Practice"@en ;
+    skos:definition "Wissen gezielt wiederholen und abrufen"@de ;
+    skos:broader <15> ;
+    skos:inScheme <> .
+
+<15-2> a skos:Concept ;
+    skos:prefLabel "Anwendung am Beispiel"@de ;
+    skos:altLabel "Musteraufgaben"@de ;
+    skos:altLabel "Near Transfer"@en ;
+    skos:definition "Anwendung an Beispielen und Aufgabenformaten"@de ;
+    skos:broader <15> ;
+    skos:inScheme <> .
+
+<15-3> a skos:Concept ;
+    skos:prefLabel "Automatisierung/Routine"@de ;
+    skos:altLabel "Drill"@en ;
+    skos:altLabel "Fluency Building"@en ;
+    skos:definition "Automatisieren durch wiederholte Übung"@de ;
+    skos:broader <15> ;
+    skos:inScheme <> .
+
+<15-4> a skos:Concept ;
+    skos:prefLabel "Fehleranalyse & Korrektur"@de ;
+    skos:altLabel "Error Analysis"@en ;
+    skos:altLabel "Diagnose"@de ;
+    skos:definition "Fehler erkennen, analysieren und gezielt korrigieren"@de ;
+    skos:broader <15> ;
+    skos:inScheme <> .
+
+<16> a skos:Concept ;
+    skos:prefLabel "Anwendung & Problemlösen"@de ;
+    skos:altLabel "Transfer"@de ;
+    skos:altLabel "Wissen übertragen"@de ;
+    skos:definition "Wissen in neuen Situationen anwenden und Probleme lösen"@de ;
+    skos:broader <1> ;
+    skos:narrower <16-1>, <16-2>, <16-3>, <16-4> ;
+    skos:inScheme <> .
+
+<16-1> a skos:Concept ;
+    skos:prefLabel "Fallbearbeitung/Szenarien"@de ;
+    skos:altLabel "Case"@en ;
+    skos:altLabel "Szenarioarbeit"@de ;
+    skos:definition "Anwendungsorientierte Aufgaben anhand von Fällen/Szenarien"@de ;
+    skos:broader <16> ;
+    skos:inScheme <> .
+
+<16-2> a skos:Concept ;
+    skos:prefLabel "Projekt-/Produktaufgaben"@de ;
+    skos:altLabel "Projektarbeit"@de ;
+    skos:altLabel "Outcome-Aufgaben"@de ;
+    skos:definition "Komplexe Aufgaben mit konkreten Produkten/Ergebnissen"@de ;
+    skos:broader <16> ;
+    skos:inScheme <> .
+
+<16-3> a skos:Concept ;
+    skos:prefLabel "Design-/Konstruktionsaufgaben"@de ;
+    skos:altLabel "Engineering Challenge"@en ;
+    skos:definition "Gestalterische und konstruktive Problemlöseaufgaben"@de ;
+    skos:broader <16> ;
+    skos:inScheme <> .
+
+<16-4> a skos:Concept ;
+    skos:prefLabel "Transferaufgaben"@de ;
+    skos:altLabel "Near/Far Transfer"@en ;
+    skos:altLabel "Anwendungsübertrag"@de ;
+    skos:definition "Wissen gezielt auf neue Kontexte übertragen (Near/Far Transfer)"@de ;
+    skos:broader <16> ;
+    skos:inScheme <> .
+
+<17> a skos:Concept ;
+    skos:prefLabel "Kommunikation & Diskurs"@de ;
+    skos:altLabel "Diskussion"@de ;
+    skos:altLabel "Standpunkte austauschen"@de ;
+    skos:definition "Standpunkte austauschen und argumentativ klären"@de ;
+    skos:broader <1> ;
+    skos:narrower <17-1>, <17-2>, <17-3>, <17-4> ;
+    skos:inScheme <> .
+
+<17-1> a skos:Concept ;
+    skos:prefLabel "Strukturierte Diskussion/Debatte"@de ;
+    skos:altLabel "Pro–Contra"@de ;
+    skos:altLabel "Debatte"@de ;
+    skos:definition "Strukturiert debattieren und Positionen abwägen"@de ;
+    skos:broader <17> ;
+    skos:inScheme <> .
+
+<17-2> a skos:Concept ;
+    skos:prefLabel "Argumentation/Begründung"@de ;
+    skos:altLabel "Evidence-based Reasoning"@en ;
+    skos:definition "Begründet argumentieren und Evidenz anführen"@de ;
+    skos:broader <17> ;
+    skos:inScheme <> .
+
+<17-3> a skos:Concept ;
+    skos:prefLabel "Fragend-entwickelnd"@de ;
+    skos:altLabel "Sokratisch"@de ;
+    skos:altLabel "Maieutisch"@de ;
+    skos:definition "Erkenntnisse im Dialog fragend entwickeln"@de ;
+    skos:broader <17> ;
+    skos:inScheme <> .
+
+<17-4> a skos:Concept ;
+    skos:prefLabel "Perspektivenwechsel/Kontroverse"@de ;
+    skos:altLabel "Rollenwechsel"@de ;
+    skos:definition "Perspektiven wechseln und kontrovers diskutieren"@de ;
+    skos:broader <17> ;
+    skos:inScheme <> .
+
+<18> a skos:Concept ;
+    skos:prefLabel "Kooperation & Kollaboration"@de ;
+    skos:altLabel "Zusammenarbeit"@de ;
+    skos:altLabel "Gemeinsam arbeiten"@de ;
+    skos:definition "Gemeinsam arbeiten und kooperativ lernen"@de ;
+    skos:broader <1> ;
+    skos:narrower <18-1>, <18-2>, <18-3>, <18-4> ;
+    skos:inScheme <> .
+
+<18-1> a skos:Concept ;
+    skos:prefLabel "Think–Pair–Share"@de ;
+    skos:altLabel "TPS"@en ;
+    skos:definition "Nachdenken – austauschen – teilen in strukturierter Folge"@de ;
+    skos:broader <18> ;
+    skos:inScheme <> .
+
+<18-2> a skos:Concept ;
+    skos:prefLabel "Jigsaw/Expertengruppen"@de ;
+    skos:altLabel "Gruppenpuzzle"@de ;
+    skos:definition "In Expertengruppen Wissen erarbeiten und im Team zusammensetzen"@de ;
+    skos:broader <18> ;
+    skos:inScheme <> .
+
+<18-3> a skos:Concept ;
+    skos:prefLabel "Cooperative Script"@de ;
+    skos:altLabel "gegenseitiges Erklären"@de ;
+    skos:definition "Im Wechsel erklären, zuhören und zusammenfassen"@de ;
+    skos:broader <18> ;
+    skos:inScheme <> .
+
+<18-4> a skos:Concept ;
+    skos:prefLabel "Rollen- & Aufgabenkoordination"@de ;
+    skos:altLabel "Verantwortungsmatrix"@de ;
+    skos:definition "Rollen klären und Aufgaben koordiniert verteilen"@de ;
+    skos:broader <18> ;
+    skos:inScheme <> .
+
+<19> a skos:Concept ;
+    skos:prefLabel "Erfahrungs- & Handlungsorientierung"@de ;
+    skos:altLabel "Learning by Doing"@de ;
+    skos:altLabel "Durch Tun lernen"@de ;
+    skos:definition "Durch Tun lernen und Erfahrungen machen"@de ;
+    skos:broader <1> ;
+    skos:narrower <19-1>, <19-2>, <19-3>, <19-4> ;
+    skos:inScheme <> .
+
+<19-1> a skos:Concept ;
+    skos:prefLabel "Simulation/Planszenario"@de ;
+    skos:altLabel "Prozesssimulation"@de ;
+    skos:altLabel "Modellsimulation"@de ;
+    skos:definition "Komplexe Prozesse und Situationen simulativ erfahrbar machen"@de ;
+    skos:broader <19> ;
+    skos:inScheme <> .
+
+<19-2> a skos:Concept ;
+    skos:prefLabel "Rollen-/Szenisches Spiel"@de ;
+    skos:altLabel "Rollenspiel"@de ;
+    skos:definition "Rollen übernehmen und Szenarien szenisch gestalten"@de ;
+    skos:broader <19> ;
+    skos:inScheme <> .
+
+<19-3> a skos:Concept ;
+    skos:prefLabel "Praktische Experimente/Übungen"@de ;
+    skos:altLabel "Labor"@de ;
+    skos:altLabel "Werkstatt"@de ;
+    skos:definition "Handlungsorientierte Praxisphasen mit Experimenten/Übungen"@de ;
+    skos:broader <19> ;
+    skos:inScheme <> .
+
+<19-4> a skos:Concept ;
+    skos:prefLabel "Exkursion/Feldstudie"@de ;
+    skos:altLabel "Lernort außerhalb"@de ;
+    skos:definition "Lernen an authentischen Orten außerhalb des Klassenzimmers"@de ;
+    skos:broader <19> ;
+    skos:inScheme <> .
+
+<110> a skos:Concept ;
+    skos:prefLabel "Kreative Produktion & Gestaltung"@de ;
+    skos:altLabel "kreative Arbeit"@de ;
+    skos:altLabel "Neues entwickeln"@de ;
+    skos:definition "Neues entwickeln und gestalten"@de ;
+    skos:broader <1> ;
+    skos:narrower <110-1>, <110-2>, <110-3>, <110-4> ;
+    skos:inScheme <> .
+
+<110-1> a skos:Concept ;
+    skos:prefLabel "Ideenfindung/Konzept"@de ;
+    skos:altLabel "Brainstorming-Familie"@de ;
+    skos:definition "Ideen generieren und konzeptuell verdichten"@de ;
+    skos:broader <110> ;
+    skos:inScheme <> .
+
+<110-2> a skos:Concept ;
+    skos:prefLabel "Prototyping/Gestaltung"@de ;
+    skos:altLabel "Making"@de ;
+    skos:altLabel "Konstruktion"@de ;
+    skos:definition "Ideen in Prototypen/Artefakte überführen"@de ;
+    skos:broader <110> ;
+    skos:inScheme <> .
+
+<110-3> a skos:Concept ;
+    skos:prefLabel "Storytelling/Inszenierung"@de ;
+    skos:altLabel "erzählerisch/szenisch"@de ;
+    skos:definition "Inhalte erzählerisch oder szenisch gestalten"@de ;
+    skos:broader <110> ;
+    skos:inScheme <> .
+
+<110-4> a skos:Concept ;
+    skos:prefLabel "Medienproduktion & Remix"@de ;
+    skos:altLabel "Audio/Video"@de ;
+    skos:altLabel "Multimodal"@de ;
+    skos:altLabel "Adaptation"@en ;
+    skos:definition "Analoge/digitale Medienprodukte erstellen und remixen"@de ;
+    skos:broader <110> ;
+    skos:inScheme <> .
+
+<111> a skos:Concept ;
+    skos:prefLabel "Reflexion & Metakognition"@de ;
+    skos:altLabel "Reflexion"@de ;
+    skos:altLabel "Lernen steuern"@de ;
+    skos:definition "Lernen steuern und reflektieren"@de ;
+    skos:broader <1> ;
+    skos:narrower <111-1>, <111-2>, <111-3>, <111-4> ;
+    skos:inScheme <> .
+
+<111-1> a skos:Concept ;
+    skos:prefLabel "Lerntagebuch/Selbstreflexion"@de ;
+    skos:altLabel "Journal"@de ;
+    skos:definition "Eigenes Lernen dokumentieren und reflektieren"@de ;
+    skos:broader <111> ;
+    skos:inScheme <> .
+
+<111-2> a skos:Concept ;
+    skos:prefLabel "Peer-/Fremdfeedback"@de ;
+    skos:altLabel "kollegiale Rückmeldung"@de ;
+    skos:definition "Strukturiertes Feedback geben und annehmen"@de ;
+    skos:broader <111> ;
+    skos:inScheme <> .
+
+<111-3> a skos:Concept ;
+    skos:prefLabel "Lernbilanz/Retrospektive"@de ;
+    skos:altLabel "Was-habe-ich-gelernt"@de ;
+    skos:definition "Lernergebnisse bilanzieren und Schlüsse ziehen"@de ;
+    skos:broader <111> ;
+    skos:inScheme <> .
+
+<111-4> a skos:Concept ;
+    skos:prefLabel "Strategie-Reflexion"@de ;
+    skos:altLabel "Metakognition"@de ;
+    skos:altLabel "Plan–Do–Review"@en ;
+    skos:definition "Eigene Lernstrategien prüfen und anpassen"@de ;
+    skos:broader <111> ;
+    skos:inScheme <> .
+
+<112> a skos:Concept ;
+    skos:prefLabel "Assessment & Prüfung"@de ;
+    skos:altLabel "Assessment"@de ;
+    skos:altLabel "Lernstände sichtbar machen"@de ;
+    skos:definition "Lernstände sichtbar machen und bewerten"@de ;
+    skos:broader <1> ;
+    skos:narrower <112-1>, <112-2>, <112-3>, <112-4> ;
+    skos:inScheme <> .
+
+<112-1> a skos:Concept ;
+    skos:prefLabel "Exit Ticket/Formativer Kurz-Check"@de ;
+    skos:altLabel "Monitoring"@de ;
+    skos:definition "Kurzformate zur formativen Überprüfung"@de ;
+    skos:broader <112> ;
+    skos:inScheme <> .
+
+<112-2> a skos:Concept ;
+    skos:prefLabel "Kriterienraster/Rubrics"@de ;
+    skos:altLabel "Single-Point"@de ;
+    skos:altLabel "analytisch"@de ;
+    skos:definition "Beurteilungsraster zur transparenten Bewertung"@de ;
+    skos:broader <112> ;
+    skos:inScheme <> .
+
+<112-3> a skos:Concept ;
+    skos:prefLabel "Selbst- & Peer-Assessment"@de ;
+    skos:altLabel "Mitbeurteilung"@de ;
+    skos:definition "Bewertung durch Lernende selbst und in Peers"@de ;
+    skos:broader <112> ;
+    skos:inScheme <> .
+
+<112-4> a skos:Concept ;
+    skos:prefLabel "Authentische Leistungsaufgabe"@de ;
+    skos:altLabel "Performance Task"@en ;
+    skos:altLabel "Produktbewertung"@de ;
+    skos:definition "Komplexe, authentische Aufgabenformate mit Produkt-/Prozessbewertung"@de ;
+    skos:broader <112> ;
+    skos:inScheme <> .
+
+<113> a skos:Concept ;
+    skos:prefLabel "Lernorganisation & Steuerung"@de ;
+    skos:altLabel "Lernorganisation"@de ;
+    skos:altLabel "Rahmen & Ablauf koordinieren"@de ;
+    skos:definition "Rahmen und Ablauf koordinieren"@de ;
+    skos:broader <1> ;
+    skos:narrower <113-1>, <113-2>, <113-3>, <113-4> ;
+    skos:inScheme <> .
+
+<113-1> a skos:Concept ;
+    skos:prefLabel "Zielsetzung & Lernplanung"@de ;
+    skos:altLabel "Zieltransparenz"@de ;
+    skos:definition "Gemeinsame Zielsetzung und Lernplanung"@de ;
+    skos:broader <113> ;
+    skos:inScheme <> .
+
+<113-2> a skos:Concept ;
+    skos:prefLabel "Lernpfade/Wahlmöglichkeiten"@de ;
+    skos:altLabel "Choice-Boards"@en ;
+    skos:altLabel "Stationenlernen"@de ;
+    skos:definition "Auswahlmöglichkeiten und differenzierte Lernwege bereitstellen"@de ;
+    skos:broader <113> ;
+    skos:inScheme <> .
+
+<113-3> a skos:Concept ;
+    skos:prefLabel "Lernverträge/Vereinbarungen"@de ;
+    skos:altLabel "Learning Contract"@en ;
+    skos:definition "Absprachen zu Zielen, Aufgaben und Bedingungen treffen"@de ;
+    skos:broader <113> ;
+    skos:inScheme <> .
+
+<113-4> a skos:Concept ;
+    skos:prefLabel "Routinen & Klassenmanagement"@de ;
+    skos:altLabel "Regeln"@de ;
+    skos:altLabel "Übergänge"@de ;
+    skos:altLabel "Zeit-/Ressourcenplanung"@de ;
+    skos:definition "Klassenroutinen, Regeln und Übergänge gestalten; Zeit/Ressourcen koordinieren"@de ;
+    skos:broader <113> ;
+    skos:inScheme <> .
+
+<21> a skos:Concept ;
+    skos:prefLabel "Lehr-Lern-Prozess"@de ;
+    skos:definition "Muster, die kognitive, motivationale und konstruktive Lernprozesse strukturieren"@de ;
+    skos:broader <2> ;
+    skos:narrower <21-1>, <21-2>, <21-3>, <21-4>, <21-5>, <21-6>, <21-7>, <21-8> ;
+    skos:inScheme <> .
+
+<21-1> a skos:Concept ;
+    skos:prefLabel "Kognitive Prozesse & Belastung"@de ;
+    skos:altLabel "kognitive Überlastung"@de ;
+    skos:definition "Kognitive Last steuern, Verarbeitungstiefe und Aufmerksamkeit ausbalancieren"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-2> a skos:Concept ;
+    skos:prefLabel "Motivation & Engagement"@de ;
+    skos:altLabel "Aktivierung"@de ;
+    skos:definition "Motivation fördern und lernwirksames Engagement aufbauen"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-3> a skos:Concept ;
+    skos:prefLabel "Verstehen & Konstruktion"@de ;
+    skos:altLabel "tieferes Verständnis"@de ;
+    skos:definition "Bedeutung aushandeln und tragfähige Wissensstrukturen konstruieren"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-4> a skos:Concept ;
+    skos:prefLabel "Problemlösung"@de ;
+    skos:altLabel "Lösungswege strukturieren"@de ;
+    skos:definition "Probleme analysieren, Lösungswege entwickeln und bewerten"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-5> a skos:Concept ;
+    skos:prefLabel "Mustererkennung/Struktur"@de ;
+    skos:altLabel "Strukturwahrnehmung"@de ;
+    skos:definition "Zusammenhänge erkennen und Wissensstrukturen explizit machen"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-6> a skos:Concept ;
+    skos:prefLabel "Lernziele & Outcomes"@de ;
+    skos:altLabel "Outcome-Definition"@de ;
+    skos:definition "Lernziele und erwartete Ergebnisse klar definieren und kommunizieren"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-7> a skos:Concept ;
+    skos:prefLabel "Metakognition & Selbststeuerung"@de ;
+    skos:altLabel "Metakognition"@de ;
+    skos:altLabel "Selbstregulation"@de ;
+    skos:definition "Lernprozesse planen, überwachen und reflektieren"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<21-8> a skos:Concept ;
+    skos:prefLabel "Individualisierung & Differenzierung"@de ;
+    skos:altLabel "Personalisierung"@de ;
+    skos:altLabel "adaptive Anforderung"@de ;
+    skos:definition "Lernwege und Anforderungen an individuelle Voraussetzungen anpassen"@de ;
+    skos:broader <21> ;
+    skos:inScheme <> .
+
+<22> a skos:Concept ;
+    skos:prefLabel "Lernumgebung & Raumgestaltung"@de ;
+    skos:definition "Räumliche Bedingungen und Gestaltung der Lernumgebung lernwirksam nutzen"@de ;
+    skos:broader <2> ;
+    skos:narrower <22-1>, <22-2>, <22-3>, <22-4>, <22-5>, <22-6>, <22-7> ;
+    skos:inScheme <> .
+
+<22-1> a skos:Concept ;
+    skos:prefLabel "Physische Lernumgebung"@de ;
+    skos:altLabel "Umgebungsqualität"@de ;
+    skos:definition "Physische Rahmenbedingungen lernförderlich gestalten"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<22-2> a skos:Concept ;
+    skos:prefLabel "Raumkonfiguration"@de ;
+    skos:altLabel "Möblierung"@de ;
+    skos:altLabel "Setting"@de ;
+    skos:definition "Möblierung und Sitzordnung auf Lernziele abstimmen"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<22-3> a skos:Concept ;
+    skos:prefLabel "Licht & Akustik"@de ;
+    skos:altLabel "Hör-/Sichtbedingungen"@de ;
+    skos:definition "Licht- und Schallbedingungen für Konzentration und Verständlichkeit optimieren"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<22-4> a skos:Concept ;
+    skos:prefLabel "Flexibilität"@de ;
+    skos:altLabel "variable Raumnutzung"@de ;
+    skos:definition "Räume an wechselnde Lernformate und Gruppengrößen anpassen"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<22-5> a skos:Concept ;
+    skos:prefLabel "Natürliche Elemente"@de ;
+    skos:altLabel "biophile Elemente"@de ;
+    skos:definition "Naturbezug und Materialien zur Wohlbefindens- und Aufmerksamkeitsförderung"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<22-6> a skos:Concept ;
+    skos:prefLabel "Sicherheit & Orientierung"@de ;
+    skos:altLabel "Wayfinding"@en ;
+    skos:altLabel "Sicherheit"@de ;
+    skos:definition "Sichere Wegeführung, Orientierung und Schutz gewährleisten"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<22-7> a skos:Concept ;
+    skos:prefLabel "Maßstab & Proportionen"@de ;
+    skos:altLabel "Raummaß"@de ;
+    skos:definition "Größenverhältnisse und Proportionen lernförderlich gestalten"@de ;
+    skos:broader <22> ;
+    skos:inScheme <> .
+
+<23> a skos:Concept ;
+    skos:prefLabel "Soziale Interaktion"@de ;
+    skos:definition "Muster der Zusammenarbeit, Kommunikation und Beteiligung in Lerngruppen"@de ;
+    skos:broader <2> ;
+    skos:narrower <23-1>, <23-2>, <23-3>, <23-4>, <23-5>, <23-6>, <23-7> ;
+    skos:inScheme <> .
+
+<23-1> a skos:Concept ;
+    skos:prefLabel "Kollaboration"@de ;
+    skos:altLabel "Teamarbeit"@de ;
+    skos:definition "Gemeinsam Probleme bearbeiten und Ergebnisse ko-kreieren"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<23-2> a skos:Concept ;
+    skos:prefLabel "Peer Learning"@de ;
+    skos:altLabel "Peer-Unterstützung"@de ;
+    skos:definition "Wechselseitiges Lernen und Unterstützung unter Lernenden"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<23-3> a skos:Concept ;
+    skos:prefLabel "Kommunikation"@de ;
+    skos:altLabel "Gesprächskultur"@de ;
+    skos:definition "Konstruktiver Austausch und Dialogregeln für Lernprozesse"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<23-4> a skos:Concept ;
+    skos:prefLabel "Beteiligung/Equity of Voice"@de ;
+    skos:altLabel "Beteiligungsausgleich"@de ;
+    skos:altLabel "Gruppenarbeit"@de ;
+    skos:definition "Ausgewogene Beteiligung und faire Redeanteile sichern"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<23-5> a skos:Concept ;
+    skos:prefLabel "Partizipation Lernender"@de ;
+    skos:altLabel "studentische Beteiligung"@de ;
+    skos:definition "Lernende an Planung, Entscheidungen und Evaluation beteiligen"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<23-6> a skos:Concept ;
+    skos:prefLabel "Community Building"@de ;
+    skos:altLabel "Lerngemeinschaft"@de ;
+    skos:definition "Zugehörigkeit, Vertrauen und gemeinsames Lernen stärken"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<23-7> a skos:Concept ;
+    skos:prefLabel "Lernnetzwerke"@de ;
+    skos:altLabel "Netzwerkbildung"@de ;
+    skos:definition "Vernetzung innerhalb und außerhalb der Lerngruppe fördern"@de ;
+    skos:broader <23> ;
+    skos:inScheme <> .
+
+<24> a skos:Concept ;
+    skos:prefLabel "Methodische Ausrichtung"@de ;
+    skos:definition "Grundausrichtung und Sequenzierung methodischer Gestaltung"@de ;
+    skos:broader <2> ;
+    skos:narrower <24-1>, <24-2>, <24-3>, <24-4>, <24-5>, <24-6>, <24-7>, <24-8>, <24-9>, <24-10> ;
+    skos:inScheme <> .
+
+<24-1> a skos:Concept ;
+    skos:prefLabel "Instruktionsdesign/Sequenzierung"@de ;
+    skos:altLabel "Lehrsequenzierung"@de ;
+    skos:definition "Abfolge und Struktur von Lehr-/Lernschritten gestalten"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-2> a skos:Concept ;
+    skos:prefLabel "Instruktion ↔ Konstruktion"@de ;
+    skos:altLabel "Lehrendengeleitet ↔ lernendengesteuert"@de ;
+    skos:definition "Balance zwischen Anleitung und eigenständiger Konstruktion finden"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-3> a skos:Concept ;
+    skos:prefLabel "Konstruktive Aktivierung"@de ;
+    skos:altLabel "Lernaktivierung"@de ;
+    skos:definition "Aktive, sinnstiftende Lernhandlungen anregen"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-4> a skos:Concept ;
+    skos:prefLabel "Anwendungs- & Problemorientierung"@de ;
+    skos:altLabel "Lebenswelt-/Praxisanknüpfung"@de ;
+    skos:definition "Lernen an authentischen Problemen und Anwendungssituationen ausrichten"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-5> a skos:Concept ;
+    skos:prefLabel "Differenzierung"@de ;
+    skos:altLabel "adaptive Anforderung"@de ;
+    skos:definition "Lernwege, Materialien und Anforderungen differenzieren"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-6> a skos:Concept ;
+    skos:prefLabel "Interdisziplinarität"@de ;
+    skos:altLabel "Fächervernetzung"@de ;
+    skos:definition "Inhalte und Perspektiven mehrerer Fächer verbinden"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-7> a skos:Concept ;
+    skos:prefLabel "Überfachliche Kompetenzen"@de ;
+    skos:altLabel "Schlüsselkompetenzen"@de ;
+    skos:definition "Kommunikative, soziale und methodische Kompetenzen fördern"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-8> a skos:Concept ;
+    skos:prefLabel "Theorie–Praxis-Verzahnung"@de ;
+    skos:altLabel "Brückenbildung"@de ;
+    skos:definition "Theoretische Grundlagen mit Anwendungspraxis verbinden"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-9> a skos:Concept ;
+    skos:prefLabel "Kontinuität/Progression"@de ;
+    skos:altLabel "Progression"@de ;
+    skos:definition "Lernentwicklung schrittweise aufbauen und sichern"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<24-10> a skos:Concept ;
+    skos:prefLabel "Großgruppen-Begleitung/Skalierung"@de ;
+    skos:altLabel "Skalierung"@de ;
+    skos:definition "Lernsettings für große Gruppen wirksam gestalten"@de ;
+    skos:broader <24> ;
+    skos:inScheme <> .
+
+<25> a skos:Concept ;
+    skos:prefLabel "Technologische Integration"@de ;
+    skos:definition "Technologie didaktisch sinnvoll auswählen, einbetten und unterstützen"@de ;
+    skos:broader <2> ;
+    skos:narrower <25-1>, <25-2>, <25-3>, <25-4>, <25-5>, <25-6>, <25-7>, <25-8> ;
+    skos:inScheme <> .
+
+<25-1> a skos:Concept ;
+    skos:prefLabel "Digitale Kompetenzen/E-Learning"@de ;
+    skos:altLabel "Digital Literacy"@en ;
+    skos:definition "Digitale Teilhabe- und Lernkompetenzen entwickeln"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-2> a skos:Concept ;
+    skos:prefLabel "Medienauswahl & Passung"@de ;
+    skos:altLabel "Medienfit"@de ;
+    skos:altLabel "TPACK"@en ;
+    skos:definition "Medien passend zu Zielen, Inhalten und Lernenden auswählen"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-3> a skos:Concept ;
+    skos:prefLabel "Blended-Integration"@de ;
+    skos:altLabel "Kohärenz Hybrid"@de ;
+    skos:altLabel "Blended Learning"@en ;
+    skos:definition "Präsenz- und Online-Lernen kohärent verzahnen"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-4> a skos:Concept ;
+    skos:prefLabel "Infrastruktur"@de ;
+    skos:altLabel "Netz"@de ;
+    skos:altLabel "Geräte"@de ;
+    skos:definition "Technische Infrastruktur verlässlich bereitstellen"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-5> a skos:Concept ;
+    skos:prefLabel "Interaktivität/Rückkanal"@de ;
+    skos:altLabel "Response-/Feedback-Tools"@de ;
+    skos:definition "Rückmeldeschleifen und Interaktion mit digitalen Werkzeugen ermöglichen"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-6> a skos:Concept ;
+    skos:prefLabel "Einsatzleitlinien & Workflows"@de ;
+    skos:altLabel "Medienkonzept"@de ;
+    skos:altLabel "Digital Workflows"@de ;
+    skos:definition "Absprachen, Standards und Abläufe für den Medieneinsatz klären"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-7> a skos:Concept ;
+    skos:prefLabel "Support/Schulung"@de ;
+    skos:altLabel "technisch-didaktischer Support"@de ;
+    skos:altLabel "Hybrider Support"@de ;
+    skos:definition "Technischen und didaktischen Support sowie Schulungen sicherstellen"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<25-8> a skos:Concept ;
+    skos:prefLabel "Werkzeugtauglichkeit"@de ;
+    skos:altLabel "Tool-Fit"@en ;
+    skos:definition "Werkzeuge hinsichtlich Eignung und Nutzbarkeit prüfen"@de ;
+    skos:broader <25> ;
+    skos:inScheme <> .
+
+<26> a skos:Concept ;
+    skos:prefLabel "Assessment & Feedback"@de ;
+    skos:definition "Bewerten, Rückmelden und Lernprozesse formatv/prozessbezogen begleiten"@de ;
+    skos:broader <2> ;
+    skos:narrower <26-1>, <26-2>, <26-3>, <26-4>, <26-5> ;
+    skos:inScheme <> .
+
+<26-1> a skos:Concept ;
+    skos:prefLabel "Bewertungsmethoden & Kriterienklarheit"@de ;
+    skos:altLabel "Kriterienklarheit"@de ;
+    skos:definition "Kriterien transparent machen und passende Bewertungsverfahren wählen"@de ;
+    skos:broader <26> ;
+    skos:inScheme <> .
+
+<26-2> a skos:Concept ;
+    skos:prefLabel "Formative Rückmeldung"@de ;
+    skos:altLabel "laufendes Feedback"@de ;
+    skos:definition "Regelmäßiges, lernförderliches Feedback in den Prozess integrieren"@de ;
+    skos:broader <26> ;
+    skos:inScheme <> .
+
+<26-3> a skos:Concept ;
+    skos:prefLabel "Peer-Bewertung"@de ;
+    skos:altLabel "Peer Assessment"@en ;
+    skos:definition "Gegenseitige Bewertung durch Lernende strukturieren"@de ;
+    skos:broader <26> ;
+    skos:inScheme <> .
+
+<26-4> a skos:Concept ;
+    skos:prefLabel "Selbsteinschätzung"@de ;
+    skos:altLabel "Selbstbewertung"@de ;
+    skos:definition "Eigene Leistung kriteriengeleitet einschätzen"@de ;
+    skos:broader <26> ;
+    skos:inScheme <> .
+
+<26-5> a skos:Concept ;
+    skos:prefLabel "Prozessbezogene Prüfungsformate"@de ;
+    skos:altLabel "Lernwegbezug"@de ;
+    skos:altLabel "Prüfungsformate"@de ;
+    skos:definition "Leistungsnachweise mit Bezug zum Lernprozess gestalten"@de ;
+    skos:broader <26> ;
+    skos:inScheme <> .
+
+<27> a skos:Concept ;
+    skos:prefLabel "Curriculare Organisation"@de ;
+    skos:definition "Inhalte und Kompetenzen über Zeit und Fächer hinweg strukturieren"@de ;
+    skos:broader <2> ;
+    skos:narrower <27-1>, <27-2>, <27-3>, <27-4> ;
+    skos:inScheme <> .
+
+<27-1> a skos:Concept ;
+    skos:prefLabel "Sequenzierung"@de ;
+    skos:altLabel "Stoffabfolge"@de ;
+    skos:definition "Reihenfolge und Aufbau von Inhalten planen"@de ;
+    skos:broader <27> ;
+    skos:inScheme <> .
+
+<27-2> a skos:Concept ;
+    skos:prefLabel "Wissensdimensionen"@de ;
+    skos:altLabel "Wissensarten"@de ;
+    skos:definition "Fakten-, Konzept-, Prozedural- und metakognitives Wissen berücksichtigen"@de ;
+    skos:broader <27> ;
+    skos:inScheme <> .
+
+<27-3> a skos:Concept ;
+    skos:prefLabel "Kompetenzniveaus"@de ;
+    skos:altLabel "Niveaustufen"@de ;
+    skos:definition "Kompetenzstufen und Anspruchsniveaus ausweisen"@de ;
+    skos:broader <27> ;
+    skos:inScheme <> .
+
+<27-4> a skos:Concept ;
+    skos:prefLabel "Fächerintegration"@de ;
+    skos:altLabel "Inter-/Transdisziplinarität"@de ;
+    skos:definition "Fachgrenzen überschreiten und Verbindungen herstellen"@de ;
+    skos:broader <27> ;
+    skos:inScheme <> .
+
+<28> a skos:Concept ;
+    skos:prefLabel "Individuelle Förderung & Inklusion"@de ;
+    skos:definition "Lernende mit unterschiedlichen Voraussetzungen unterstützen und einbeziehen"@de ;
+    skos:broader <2> ;
+    skos:narrower <28-1>, <28-2>, <28-3>, <28-4>, <28-5> ;
+    skos:inScheme <> .
+
+<28-1> a skos:Concept ;
+    skos:prefLabel "Heterogene Lernstände"@de ;
+    skos:altLabel "Leistungsstreuung"@de ;
+    skos:definition "Unterschiedliche Lernvoraussetzungen diagnostizieren und adressieren"@de ;
+    skos:broader <28> ;
+    skos:inScheme <> .
+
+<28-2> a skos:Concept ;
+    skos:prefLabel "Lernstrategien & Selbstregulation"@de ;
+    skos:altLabel "Lernkompetenz"@de ;
+    skos:definition "Strategien für selbstreguliertes Lernen fördern"@de ;
+    skos:broader <28> ;
+    skos:inScheme <> .
+
+<28-3> a skos:Concept ;
+    skos:prefLabel "UDL – Universelles Design für Lernen"@de ;
+    skos:altLabel "Universal Design for Learning"@en ;
+    skos:definition "Barrierearme, flexible Lernzugänge entlang der UDL-Prinzipien gestalten"@de ;
+    skos:broader <28> ;
+    skos:inScheme <> .
+
+<28-4> a skos:Concept ;
+    skos:prefLabel "Adaptive/Personalisierte Wege"@de ;
+    skos:altLabel "Adaptive Learning Systems"@en ;
+    skos:definition "Lernpfade und Anforderungen adaptiv personalisieren"@de ;
+    skos:broader <28> ;
+    skos:inScheme <> .
+
+<28-5> a skos:Concept ;
+    skos:prefLabel "Unterstützung bei Leistungsrisiko"@de ;
+    skos:altLabel "Remediation"@en ;
+    skos:altLabel "RTI"@en ;
+    skos:definition "Gefährdete Lernverläufe frühzeitig erkennen und unterstützen"@de ;
+    skos:broader <28> ;
+    skos:inScheme <> .
+
+<31> a skos:Concept ;
+    skos:prefLabel "Angeleitet & strukturiert"@de ;
+    skos:altLabel "instruktionsgeleitet"@de ;
+    skos:altLabel "explizit anleiten"@de ;
+    skos:altLabel "direkte Instruktion"@de ;
+    skos:altLabel "Ich–Wir–Du"@de ;
+    skos:altLabel "Direct Instruction"@en ;
+    skos:definition "Sequenzmodelle mit starker Anleitung und klarer Struktur"@de ;
+    skos:broader <3> ;
+    skos:narrower <31-1>, <31-2>, <31-3>, <31-4>, <31-5> ;
+    skos:inScheme <> .
+
+<31-1> a skos:Concept ;
+    skos:prefLabel "Gagnés 9 Events"@de ;
+    skos:altLabel "Nine Events of Instruction"@en ;
+    skos:broader <31> ;
+    skos:inScheme <> .
+
+<31-2> a skos:Concept ;
+    skos:prefLabel "Madeline Hunter Lesson Design"@de ;
+    skos:altLabel "Hunter Model"@en ;
+    skos:altLabel "Seven-Step Lesson Plan"@en ;
+    skos:broader <31> ;
+    skos:inScheme <> .
+
+<31-3> a skos:Concept ;
+    skos:prefLabel "BOPPPS"@de ;
+    skos:altLabel "Bridge-in–Objectives–Pre-assessment–Participatory Learning–Post-assessment–Summary"@en ;
+    skos:altLabel "BOPPPS-Modell"@de ;
+    skos:broader <31> ;
+    skos:inScheme <> .
+
+<31-4> a skos:Concept ;
+    skos:prefLabel "Direkte Instruktion / GRR (I–We–You)"@de ;
+    skos:altLabel "GRR"@en ;
+    skos:altLabel "I–We–You"@en ;
+    skos:broader <31> ;
+    skos:inScheme <> .
+
+<31-5> a skos:Concept ;
+    skos:prefLabel "Rosenshine-Abfolge (Review→Input→Guided→Check→Independent→Review)"@de ;
+    skos:altLabel "Rosenshine's Principles"@en ;
+    skos:broader <31> ;
+    skos:inScheme <> .
+
+<32> a skos:Concept ;
+    skos:prefLabel "Entdeckend & forschend"@de ;
+    skos:altLabel "entdeckendes Lernen"@de ;
+    skos:altLabel "forschendes Lernen"@de ;
+    skos:altLabel "inquiry-basiert"@de ;
+    skos:altLabel "phänomenbasiertes Lernen"@de ;
+    skos:definition "Sequenzen für exploratives, forschendes Lernen"@de ;
+    skos:broader <3> ;
+    skos:narrower <32-1>, <32-2>, <32-3>, <32-4>, <32-5>, <32-6> ;
+    skos:inScheme <> .
+
+<32-1> a skos:Concept ;
+    skos:prefLabel "BSCS 5E (Engage–Explore–Explain–Elaborate–Evaluate)"@de ;
+    skos:altLabel "5E"@en ;
+    skos:broader <32> ;
+    skos:inScheme <> .
+
+<32-2> a skos:Concept ;
+    skos:prefLabel "Karplus 3E"@de ;
+    skos:altLabel "3E"@en ;
+    skos:broader <32> ;
+    skos:inScheme <> .
+
+<32-3> a skos:Concept ;
+    skos:prefLabel "Scientific Method"@de ;
+    skos:altLabel "Wissenschaftliche Methode"@de ;
+    skos:altLabel "Scientific Method"@en ;
+    skos:broader <32> ;
+    skos:inScheme <> .
+
+<32-4> a skos:Concept ;
+    skos:prefLabel "POE (Predict–Observe–Explain)"@de ;
+    skos:altLabel "Predict–Observe–Explain"@en ;
+    skos:altLabel "POE"@en ;
+    skos:broader <32> ;
+    skos:inScheme <> .
+
+<32-5> a skos:Concept ;
+    skos:prefLabel "K–W–L"@de ;
+    skos:altLabel "Know–Want–Learned"@en ;
+    skos:altLabel "KWL"@en ;
+    skos:broader <32> ;
+    skos:inScheme <> .
+
+<32-6> a skos:Concept ;
+    skos:prefLabel "CER (Claim–Evidence–Reasoning)"@de ;
+    skos:altLabel "Claim–Evidence–Reasoning"@en ;
+    skos:altLabel "CER"@en ;
+    skos:broader <32> ;
+    skos:inScheme <> .
+
+<33> a skos:Concept ;
+    skos:prefLabel "Problemlösend & fallorientiert"@de ;
+    skos:altLabel "problembasiert"@de ;
+    skos:altLabel "problemorientiert"@de ;
+    skos:altLabel "fallbasiert"@de ;
+    skos:definition "Sequenzen zur systematischen Problembearbeitung und Fallanalyse"@de ;
+    skos:broader <3> ;
+    skos:narrower <33-1>, <33-2>, <33-3>, <33-4>, <33-5> ;
+    skos:inScheme <> .
+
+<33-1> a skos:Concept ;
+    skos:prefLabel "PBL 7-Step (Maastricht)"@de ;
+    skos:altLabel "Problem-Based Learning"@en ;
+    skos:altLabel "Maastricht Seven-Step"@en ;
+    skos:broader <33> ;
+    skos:inScheme <> .
+
+<33-2> a skos:Concept ;
+    skos:prefLabel "Polya 4-Schritte"@de ;
+    skos:altLabel "Polya's Four Steps"@en ;
+    skos:broader <33> ;
+    skos:inScheme <> .
+
+<33-3> a skos:Concept ;
+    skos:prefLabel "IDEAL-Modell"@de ;
+    skos:altLabel "IDEAL"@en ;
+    skos:broader <33> ;
+    skos:inScheme <> .
+
+<33-4> a skos:Concept ;
+    skos:prefLabel "Case-Cycle (Analyse→Optionen→Begründung→Transfer)"@de ;
+    skos:altLabel "Case Method Cycle"@en ;
+    skos:broader <33> ;
+    skos:inScheme <> .
+
+<33-5> a skos:Concept ;
+    skos:prefLabel "Clinical Reasoning Loop"@de ;
+    skos:altLabel "Clinical Reasoning Cycle"@en ;
+    skos:broader <33> ;
+    skos:inScheme <> .
+
+<34> a skos:Concept ;
+    skos:prefLabel "Diskursiv & gemeinsam weiterdenken"@de ;
+    skos:altLabel "kooperativ"@de ;
+    skos:altLabel "kollaborativ"@de ;
+    skos:altLabel "dialogisch"@de ;
+    skos:altLabel "debattenbasiert"@de ;
+    skos:definition "Sequenzen für diskursives, gemeinsames Weiterdenken"@de ;
+    skos:broader <3> ;
+    skos:narrower <34-1>, <34-2>, <34-3>, <34-4>, <34-5>, <34-6>, <34-7> ;
+    skos:inScheme <> .
+
+<34-1> a skos:Concept ;
+    skos:prefLabel "Socratic Seminar"@de ;
+    skos:altLabel "Sokratisches Seminar"@de ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<34-2> a skos:Concept ;
+    skos:prefLabel "Harkness"@de ;
+    skos:altLabel "Harkness Table"@en ;
+    skos:altLabel "Harkness-Methode"@de ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<34-3> a skos:Concept ;
+    skos:prefLabel "Structured Academic Controversy (SAC)"@de ;
+    skos:altLabel "SAC"@en ;
+    skos:altLabel "strukturierte akademische Kontroverse"@de ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<34-4> a skos:Concept ;
+    skos:prefLabel "Debattenformate (Oxford, Karl-Popper, Lincoln-Douglas, Public Forum)"@de ;
+    skos:altLabel "Debattenformate"@de ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<34-5> a skos:Concept ;
+    skos:prefLabel "Fishbowl"@de ;
+    skos:altLabel "Innen-/Außenkreis"@de ;
+    skos:altLabel "Fishbowl Discussion"@en ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<34-6> a skos:Concept ;
+    skos:prefLabel "Jigsaw / Expertengruppen"@de ;
+    skos:altLabel "Gruppenpuzzle"@de ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<34-7> a skos:Concept ;
+    skos:prefLabel "Think–Pair–Share-Loop"@de ;
+    skos:altLabel "TPS"@en ;
+    skos:broader <34> ;
+    skos:inScheme <> .
+
+<35> a skos:Concept ;
+    skos:prefLabel "Projektbasiert & gestaltend"@de ;
+    skos:altLabel "projektbasiert"@de ;
+    skos:altLabel "designbasiert"@de ;
+    skos:altLabel "produktorientiert"@de ;
+    skos:altLabel "Service Learning"@de ;
+    skos:definition "Sequenzen für projekt- und designorientiertes Arbeiten"@de ;
+    skos:broader <3> ;
+    skos:narrower <35-1>, <35-2>, <35-3>, <35-4>, <35-5>, <35-6> ;
+    skos:inScheme <> .
+
+<35-1> a skos:Concept ;
+    skos:prefLabel "Design Thinking (Double Diamond / Stanford)"@de ;
+    skos:altLabel "Double Diamond"@en ;
+    skos:broader <35> ;
+    skos:inScheme <> .
+
+<35-2> a skos:Concept ;
+    skos:prefLabel "Engineering Design Process"@de ;
+    skos:altLabel "EDP"@en ;
+    skos:broader <35> ;
+    skos:inScheme <> .
+
+<35-3> a skos:Concept ;
+    skos:prefLabel "PjBL-Fahrplan (BIE / Gold Standard)"@de ;
+    skos:altLabel "Project-based Learning"@en ;
+    skos:altLabel "PBL"@en ;
+    skos:broader <35> ;
+    skos:inScheme <> .
+
+<35-4> a skos:Concept ;
+    skos:prefLabel "Agile Sprint (Plan–Build–Review–Retro)"@de ;
+    skos:altLabel "Scrum Sprint"@en ;
+    skos:broader <35> ;
+    skos:inScheme <> .
+
+<35-5> a skos:Concept ;
+    skos:prefLabel "Studio-Critique-Zyklus (Entwurf–Feedback–Revision–Exponat)"@de ;
+    skos:altLabel "Crit"@en ;
+    skos:altLabel "Atelierkritik"@de ;
+    skos:broader <35> ;
+    skos:inScheme <> .
+
+<35-6> a skos:Concept ;
+    skos:prefLabel "Service-Learning-Zyklus (Investigate–Plan–Act–Reflect–Demonstrate)"@de ;
+    skos:altLabel "Service Learning"@en ;
+    skos:broader <35> ;
+    skos:inScheme <> .
+
+<36> a skos:Concept ;
+    skos:prefLabel "Erfahrungsorientiert & praktisch"@de ;
+    skos:altLabel "handlungsorientiert"@de ;
+    skos:altLabel "erfahrungsbasiert"@de ;
+    skos:altLabel "simulationsbasiert"@de ;
+    skos:altLabel "situiert"@de ;
+    skos:altLabel "learning by doing"@de ;
+    skos:definition "Sequenzen für erfahrungsbasierte, praktische Lernzyklen"@de ;
+    skos:broader <3> ;
+    skos:narrower <36-1>, <36-2>, <36-3>, <36-4>, <36-5> ;
+    skos:inScheme <> .
+
+<36-1> a skos:Concept ;
+    skos:prefLabel "Kolbs Erfahrungslernzyklus (CE–RO–AC–AE)"@de ;
+    skos:altLabel "Kolb Cycle"@en ;
+    skos:broader <36> ;
+    skos:inScheme <> .
+
+<36-2> a skos:Concept ;
+    skos:prefLabel "PDSA / PDCA"@de ;
+    skos:altLabel "Plan-Do-Study-Act"@en ;
+    skos:altLabel "Plan-Do-Check-Act"@en ;
+    skos:altLabel "Deming Cycle"@en ;
+    skos:broader <36> ;
+    skos:inScheme <> .
+
+<36-3> a skos:Concept ;
+    skos:prefLabel "Brief–Experience–Debrief–Transfer"@de ;
+    skos:altLabel "Debriefing Cycle"@en ;
+    skos:broader <36> ;
+    skos:inScheme <> .
+
+<36-4> a skos:Concept ;
+    skos:prefLabel "Feldforschungs-Zyklus (Plan–Erheben–Auswerten–Berichten)"@de ;
+    skos:altLabel "Field Study Cycle"@en ;
+    skos:broader <36> ;
+    skos:inScheme <> .
+
+<36-5> a skos:Concept ;
+    skos:prefLabel "Missions-/Level-Fortschritt (Gamification)"@de ;
+    skos:altLabel "Gamification"@en ;
+    skos:altLabel "Quest-Based Learning"@en ;
+    skos:broader <36> ;
+    skos:inScheme <> .
+
+<37> a skos:Concept ;
+    skos:prefLabel "Übend & festigend"@de ;
+    skos:altLabel "beherrschungsorientiert"@de ;
+    skos:altLabel "Mastery Learning"@de ;
+    skos:altLabel "Training"@de ;
+    skos:altLabel "gezieltes Üben"@de ;
+    skos:definition "Sequenzen für Übung, Festigung und Aufbau von Routinen"@de ;
+    skos:broader <3> ;
+    skos:narrower <37-1>, <37-2>, <37-3>, <37-4>, <37-5> ;
+    skos:inScheme <> .
+
+<37-1> a skos:Concept ;
+    skos:prefLabel "Mastery Learning Cycle (Diagnose→Instruktion→Formatives Assessment→Korrektur→Re-Test)"@de ;
+    skos:broader <37> ;
+    skos:inScheme <> .
+
+<37-2> a skos:Concept ;
+    skos:prefLabel "Deliberate Practice Loop"@de ;
+    skos:broader <37> ;
+    skos:inScheme <> .
+
+<37-3> a skos:Concept ;
+    skos:prefLabel "Workshop-Modell (Mini-Lesson–Work Time–Share)"@de ;
+    skos:broader <37> ;
+    skos:inScheme <> .
+
+<37-4> a skos:Concept ;
+    skos:prefLabel "Interleaving-Sequenz"@de ;
+    skos:altLabel "Interleaving"@en ;
+    skos:broader <37> ;
+    skos:inScheme <> .
+
+<37-5> a skos:Concept ;
+    skos:prefLabel "Spaced-Practice-Plan"@de ;
+    skos:altLabel "Verteiltes Üben"@de ;
+    skos:altLabel "Spacing"@en ;
+    skos:broader <37> ;
+    skos:inScheme <> .
+
+<38> a skos:Concept ;
+    skos:prefLabel "Ergebnis- & rückwärtsorientiert"@de ;
+    skos:altLabel "rückwärts planen"@de ;
+    skos:altLabel "kompetenzorientiert"@de ;
+    skos:altLabel "evidenzorientiert"@de ;
+    skos:altLabel "Constructive Alignment"@de ;
+    skos:altLabel "Assessment for Learning"@de ;
+    skos:definition "Sequenzen mit klarem Outcome-Fokus und Alignment"@de ;
+    skos:broader <3> ;
+    skos:narrower <38-1>, <38-2>, <38-3>, <38-4>, <38-5> ;
+    skos:inScheme <> .
+
+<38-1> a skos:Concept ;
+    skos:prefLabel "Backward Design / UbD"@de ;
+    skos:altLabel "Understanding by Design"@en ;
+    skos:altLabel "UbD"@en ;
+    skos:broader <38> ;
+    skos:inScheme <> .
+
+<38-2> a skos:Concept ;
+    skos:prefLabel "Constructive Alignment (Biggs)"@de ;
+    skos:broader <38> ;
+    skos:inScheme <> .
+
+<38-3> a skos:Concept ;
+    skos:prefLabel "Formative Assessment Cycle (Elicit–Interpret–Act)"@de ;
+    skos:altLabel "Elicit–Interpret–Act"@en ;
+    skos:broader <38> ;
+    skos:inScheme <> .
+
+<38-4> a skos:Concept ;
+    skos:prefLabel "Diagnose–Intervention–Re-Assessment"@de ;
+    skos:broader <38> ;
+    skos:inScheme <> .
+
+<38-5> a skos:Concept ;
+    skos:prefLabel "Portfolio-Evidenz-Zyklus (Sammeln–Auswählen–Reflektieren–Präsentieren)"@de ;
+    skos:broader <38> ;
+    skos:inScheme <> .
+
+<39> a skos:Concept ;
+    skos:prefLabel "Selbstreguliert & reflektierend"@de ;
+    skos:altLabel "selbstreguliertes Lernen"@de ;
+    skos:altLabel "metakognitiv"@de ;
+    skos:altLabel "selbstgesteuert"@de ;
+    skos:definition "Sequenzen zur Planung, Steuerung und Reflexion des eigenen Lernens"@de ;
+    skos:broader <3> ;
+    skos:narrower <39-1>, <39-2>, <39-3> ;
+    skos:inScheme <> .
+
+<39-1> a skos:Concept ;
+    skos:prefLabel "SRL-Zyklus nach Zimmerman (Forethought–Performance–Self-Reflection)"@de ;
+    skos:altLabel "Self-Regulated Learning"@en ;
+    skos:broader <39> ;
+    skos:inScheme <> .
+
+<39-2> a skos:Concept ;
+    skos:prefLabel "Goal–Plan–Do–Review"@de ;
+    skos:altLabel "GPDR"@en ;
+    skos:broader <39> ;
+    skos:inScheme <> .
+
+<39-3> a skos:Concept ;
+    skos:prefLabel "Lernjournal-Zyklus (Plan–Durchführung–Reflexion–Next Steps)"@de ;
+    skos:altLabel "Learning Journal Cycle"@en ;
+    skos:broader <39> ;
+    skos:inScheme <> .
+
+<310> a skos:Concept ;
+    skos:prefLabel "Wahl-/pfadgesteuert & personalisiert"@de ;
+    skos:altLabel "personalisiert"@de ;
+    skos:altLabel "differenziert"@de ;
+    skos:altLabel "adaptive Pfade"@de ;
+    skos:altLabel "Choice / Playlist / Lernmenüs"@de ;
+    skos:definition "Sequenzen mit Wahlpfaden und personalisierten Lernwegen"@de ;
+    skos:broader <3> ;
+    skos:narrower <310-1>, <310-2>, <310-3>, <310-4>, <310-5> ;
+    skos:inScheme <> .
+
+<310-1> a skos:Concept ;
+    skos:prefLabel "Choice Boards"@de ;
+    skos:altLabel "Choice Board"@en ;
+    skos:altLabel "Auswahltafeln"@de ;
+    skos:broader <310> ;
+    skos:inScheme <> .
+
+<310-2> a skos:Concept ;
+    skos:prefLabel "Learning Menus / Tic-Tac-Toe"@de ;
+    skos:altLabel "Tic-Tac-Toe Boards"@en ;
+    skos:broader <310> ;
+    skos:inScheme <> .
+
+<310-3> a skos:Concept ;
+    skos:prefLabel "Playlists / Pathways"@de ;
+    skos:altLabel "Lernpfade"@de ;
+    skos:altLabel "Playlists"@en ;
+    skos:broader <310> ;
+    skos:inScheme <> .
+
+<310-4> a skos:Concept ;
+    skos:prefLabel "HyperDocs-Flows"@de ;
+    skos:altLabel "HyperDocs"@en ;
+    skos:broader <310> ;
+    skos:inScheme <> .
+
+<310-5> a skos:Concept ;
+    skos:prefLabel "Mastery Paths (Adaptive Release)"@de ;
+    skos:altLabel "Adaptive Release"@en ;
+    skos:altLabel "Mastery Paths"@en ;
+    skos:broader <310> ;
+    skos:inScheme <> .
+
+<311> a skos:Concept ;
+    skos:prefLabel "Zeitlich/örtlich flexibel"@de ;
+    skos:altLabel "Blended Learning"@de ;
+    skos:altLabel "Hybrid"@de ;
+    skos:altLabel "Flipped"@de ;
+    skos:altLabel "HyFlex"@de ;
+    skos:altLabel "Rotationsmodelle"@de ;
+    skos:altLabel "Blended/Hybrid"@en ;
+    skos:definition "Sequenzen mit flexibler Zeit-/Ort-Gestaltung und Blended-Formaten"@de ;
+    skos:broader <3> ;
+    skos:narrower <311-1>, <311-2>, <311-3>, <311-4>, <311-5>, <311-6>, <311-7> ;
+    skos:inScheme <> .
+
+<311-1> a skos:Concept ;
+    skos:prefLabel "Flipped Classroom"@de ;
+    skos:altLabel "Inverted Classroom"@en ;
+    skos:altLabel "invertierter Unterricht"@de ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<311-2> a skos:Concept ;
+    skos:prefLabel "HyFlex"@de ;
+    skos:altLabel "Hybrid-Flexible"@en ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<311-3> a skos:Concept ;
+    skos:prefLabel "Präsenz–Online–Wechselrhythmus"@de ;
+    skos:altLabel "Wechselunterricht"@de ;
+    skos:altLabel "Blended Schedule"@en ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<311-4> a skos:Concept ;
+    skos:prefLabel "Station Rotation"@de ;
+    skos:altLabel "Stationsrotation"@de ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<311-5> a skos:Concept ;
+    skos:prefLabel "Lab Rotation"@de ;
+    skos:altLabel "Lab Rotation"@en ;
+    skos:altLabel "Laborrotation"@de ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<311-6> a skos:Concept ;
+    skos:prefLabel "Flex-Modell"@de ;
+    skos:altLabel "Flex Model"@en ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<311-7> a skos:Concept ;
+    skos:prefLabel "A-La-Carte / Enriched Virtual"@de ;
+    skos:altLabel "A La Carte"@en ;
+    skos:altLabel "Enriched Virtual"@en ;
+    skos:broader <311> ;
+    skos:inScheme <> .
+
+<41> a skos:Concept ;
+    skos:prefLabel "Baustein (10–40 min)"@de ;
+    skos:altLabel "Starter"@de ;
+    skos:altLabel "Impuls"@de ;
+    skos:definition "Kurzbausteine (10–40 Minuten) für fokussierte Lernphasen"@de ;
+    skos:broader <4> ;
+    skos:narrower <41-1>, <41-2>, <41-3>, <41-4>, <41-5>, <41-6>, <41-7>, <41-8>, <41-9>, <41-10>, <41-11> ;
+    skos:inScheme <> .
+
+<41-1> a skos:Concept ;
+    skos:prefLabel "Pro–Contra-Diskurs"@de ;
+    skos:altLabel "Argumentationsimpuls"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-2> a skos:Concept ;
+    skos:prefLabel "Dilemma-Diskussion"@de ;
+    skos:altLabel "Ethikimpuls"@de ;
+    skos:altLabel "Entscheidungsimpuls"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-3> a skos:Concept ;
+    skos:prefLabel "Rollen-/Szenario-Baustein"@de ;
+    skos:altLabel "Rollenspiel"@de ;
+    skos:altLabel "Szenario"@de ;
+    skos:altLabel "Perspektivenwechsel"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-4> a skos:Concept ;
+    skos:prefLabel "Expertengruppen-Baustein"@de ;
+    skos:altLabel "Jigsaw"@en ;
+    skos:altLabel "Expertengruppen"@de ;
+    skos:altLabel "Jigsaw-Aufteilung"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-5> a skos:Concept ;
+    skos:prefLabel "Fallstudien-Baustein"@de ;
+    skos:altLabel "Case-Mini"@de ;
+    skos:altLabel "Mini Case"@en ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-6> a skos:Concept ;
+    skos:prefLabel "Experimentier-Baustein"@de ;
+    skos:altLabel "Versuch"@de ;
+    skos:altLabel "Praktikums-Snippet"@de ;
+    skos:altLabel "Lab Snippet"@en ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-7> a skos:Concept ;
+    skos:prefLabel "Recherche-/Erkundungs-Baustein"@de ;
+    skos:altLabel "Informationserschließung"@de ;
+    skos:altLabel "Recherche"@de ;
+    skos:altLabel "Erkundung"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-8> a skos:Concept ;
+    skos:prefLabel "Begriffsnetz-Baustein"@de ;
+    skos:altLabel "Concept Map"@en ;
+    skos:altLabel "Begriffsnetz"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-9> a skos:Concept ;
+    skos:prefLabel "Gestaltungs-Baustein"@de ;
+    skos:altLabel "Prototyp"@de ;
+    skos:altLabel "Artefakt"@de ;
+    skos:altLabel "Prototype"@en ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-10> a skos:Concept ;
+    skos:prefLabel "Kurzreflexion"@de ;
+    skos:altLabel "Exit Ticket"@en ;
+    skos:altLabel "Journal-Impuls"@de ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<41-11> a skos:Concept ;
+    skos:prefLabel "Kurzassessment"@de ;
+    skos:altLabel "Zwischencheck"@de ;
+    skos:altLabel "Mini-Quiz"@de ;
+    skos:altLabel "Diagnose"@de ;
+    skos:altLabel "Quick Check"@en ;
+    skos:broader <41> ;
+    skos:inScheme <> .
+
+<42> a skos:Concept ;
+    skos:prefLabel "Stunde / Block (45–180 min)"@de ;
+    skos:altLabel "Lektion"@de ;
+    skos:altLabel "Doppelstunde"@de ;
+    skos:altLabel "Workshop"@de ;
+    skos:definition "Ausgearbeitete Unterrichtsstunden oder -blöcke (45–180 Minuten)"@de ;
+    skos:broader <4> ;
+    skos:narrower <42-1>, <42-2>, <42-3>, <42-4>, <42-5>, <42-6>, <42-7>, <42-8>, <42-9>, <42-10>, <42-11>, <42-12>, <42-13>, <42-14> ;
+    skos:inScheme <> .
+
+<42-1> a skos:Concept ;
+    skos:prefLabel "Diskussionsstunde (Positionieren→Begründen→Synthese)"@de ;
+    skos:altLabel "Positionieren–Begründen–Synthese"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-2> a skos:Concept ;
+    skos:prefLabel "Fallarbeit-Stunde (Analyse→Optionen→Transfer)"@de ;
+    skos:altLabel "Analyse–Optionen–Transfer"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-3> a skos:Concept ;
+    skos:prefLabel "Experimentierstunde (Versuch→Auswertung→Sicherung)"@de ;
+    skos:altLabel "Versuch–Auswertung–Sicherung"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-4> a skos:Concept ;
+    skos:prefLabel "Erarbeitungsstunde (kurzer Input→Erarbeitung→Sicherung)"@de ;
+    skos:altLabel "Input–Erarbeitung–Sicherung"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-5> a skos:Concept ;
+    skos:prefLabel "Projekt-Kickoff (Ziele→Rollen→Planung)"@de ;
+    skos:altLabel "Ziele–Rollen–Planung"@de ;
+    skos:altLabel "Kickoff"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-6> a skos:Concept ;
+    skos:prefLabel "Formative-Check-Stunde (Lernstand→Feedback→Next Steps)"@de ;
+    skos:altLabel "Lernstand–Feedback–Next Steps"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-7> a skos:Concept ;
+    skos:prefLabel "Förder-/Aufholstunde (Diagnose→Üben→Re-Test)"@de ;
+    skos:altLabel "Diagnose–Üben–Re-Test"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-8> a skos:Concept ;
+    skos:prefLabel "Vertretungsstunde (Plug & Teach)"@de ;
+    skos:altLabel "Plug & Teach"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-9> a skos:Concept ;
+    skos:prefLabel "Simulation/Planspiel-Sitzung (Brief→Experience→Debrief)"@de ;
+    skos:altLabel "Brief–Experience–Debrief"@en ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-10> a skos:Concept ;
+    skos:prefLabel "Werkstatt-/Stations-Sitzung (Rotationen)"@de ;
+    skos:altLabel "Rotationen"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-11> a skos:Concept ;
+    skos:prefLabel "Hybrid-Sitzung (asynchroner Input→Präsenz-Coaching)"@de ;
+    skos:altLabel "Hybrid"@de ;
+    skos:altLabel "asynchroner Input→Präsenz-Coaching"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-12> a skos:Concept ;
+    skos:prefLabel "Online-Livesitzung (synchron)"@de ;
+    skos:altLabel "synchron online"@de ;
+    skos:altLabel "Live-Online"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-13> a skos:Concept ;
+    skos:prefLabel "Asynchrones Selbstlernmodul"@de ;
+    skos:altLabel "Selbstlernmodul"@de ;
+    skos:altLabel "asynchron"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<42-14> a skos:Concept ;
+    skos:prefLabel "Exkursion / Lernort extern (Halb-/Ganztag)"@de ;
+    skos:altLabel "Exkursion"@de ;
+    skos:altLabel "Lernort extern"@de ;
+    skos:altLabel "Halb-/Ganztag"@de ;
+    skos:broader <42> ;
+    skos:inScheme <> .
+
+<43> a skos:Concept ;
+    skos:prefLabel "Einheit (2–8 Wochen)"@de ;
+    skos:altLabel "Reihe"@de ;
+    skos:altLabel "Unit"@en ;
+    skos:definition "Unterrichtseinheiten über mehrere Wochen mit zusammenhängenden Zielen"@de ;
+    skos:broader <4> ;
+    skos:narrower <43-1>, <43-2>, <43-3>, <43-4>, <43-5>, <43-6> ;
+    skos:inScheme <> .
+
+<43-1> a skos:Concept ;
+    skos:prefLabel "Einheitenplan (Ziele; Meilensteine; Nachweise)"@de ;
+    skos:altLabel "Ziele–Meilensteine–Nachweise"@de ;
+    skos:broader <43> ;
+    skos:inScheme <> .
+
+<43-2> a skos:Concept ;
+    skos:prefLabel "Projektfahrplan / Service-Learning-Plan"@de ;
+    skos:altLabel "Projektfahrplan"@de ;
+    skos:altLabel "Service-Learning-Plan"@de ;
+    skos:altLabel "Service Learning Plan"@en ;
+    skos:broader <43> ;
+    skos:inScheme <> .
+
+<43-3> a skos:Concept ;
+    skos:prefLabel "Lernpfad (sequenziert mit Wahloptionen)"@de ;
+    skos:altLabel "Lernpfad"@de ;
+    skos:altLabel "Pathway"@en ;
+    skos:broader <43> ;
+    skos:inScheme <> .
+
+<43-4> a skos:Concept ;
+    skos:prefLabel "Kompetenzraster-Einheit (Stufen/Outcomes)"@de ;
+    skos:altLabel "Kompetenzraster"@de ;
+    skos:altLabel "Outcomes"@en ;
+    skos:broader <43> ;
+    skos:inScheme <> .
+
+<43-5> a skos:Concept ;
+    skos:prefLabel "Förder-/Aufholreihe (Intensiv-Üben; Re-Assessment)"@de ;
+    skos:altLabel "Förderreihe"@de ;
+    skos:altLabel "Re-Assessment"@en ;
+    skos:broader <43> ;
+    skos:inScheme <> .
+
+<43-6> a skos:Concept ;
+    skos:prefLabel "Assessment-Zyklus Einheit (Prüf-/Feedbackabfolge)"@de ;
+    skos:altLabel "Prüf-/Feedbackabfolge"@de ;
+    skos:altLabel "Assessment Cycle"@en ;
+    skos:broader <43> ;
+    skos:inScheme <> .
+
+<44> a skos:Concept ;
+    skos:prefLabel "Modul / Kurs (8–16+ Wochen)"@de ;
+    skos:altLabel "Lehrveranstaltung"@de ;
+    skos:altLabel "Modul"@de ;
+    skos:altLabel "Kurs"@de ;
+    skos:definition "Module und Kurse über längere Zeiträume mit strukturiertem Plan"@de ;
+    skos:broader <4> ;
+    skos:narrower <44-1>, <44-2>, <44-3>, <44-4> ;
+    skos:inScheme <> .
+
+<44-1> a skos:Concept ;
+    skos:prefLabel "Modulskizze (Outcomes→Einheiten→Prüfungen)"@de ;
+    skos:altLabel "Outcomes–Einheiten–Prüfungen"@de ;
+    skos:altLabel "Module Outline"@en ;
+    skos:broader <44> ;
+    skos:inScheme <> .
+
+<44-2> a skos:Concept ;
+    skos:prefLabel "Modulbeschreibung (Syllabus/Handbuch-Ausschnitt)"@de ;
+    skos:altLabel "Syllabus"@en ;
+    skos:altLabel "Modulbeschreibung"@de ;
+    skos:broader <44> ;
+    skos:inScheme <> .
+
+<44-3> a skos:Concept ;
+    skos:prefLabel "Prüf-/Feedbackplan Modul (Bewertungslandkarte)"@de ;
+    skos:altLabel "Bewertungslandkarte"@de ;
+    skos:altLabel "Assessment Map"@en ;
+    skos:broader <44> ;
+    skos:inScheme <> .
+
+<44-4> a skos:Concept ;
+    skos:prefLabel "Kurs-Blueprint (Planstruktur mit Material-Referenzen)"@de ;
+    skos:altLabel "Blueprint"@en ;
+    skos:altLabel "Kurs-Blueprint"@de ;
+    skos:broader <44> ;
+    skos:inScheme <> .

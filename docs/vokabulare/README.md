@@ -2,7 +2,7 @@
 
 Dieses Verzeichnis wird aus den SKOS-Exporten erzeugt (`npm run build:data`, dann `npm run build:vokabulare`). Jede Datei unter `dist-data/vocabs/` ist ein SKOS-ConceptScheme, wird von der App unter `/vocabs/<datei>.ttl` ausgeliefert und in der CI gegen die SKOHub-SHACL-Regeln geprüft (`scripts/vokabulare/pruefe_skos.py`).
 
-Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). Lizenz: vorläufig CC BY 4.0, noch nicht festgeschrieben. Von OEH werden nur Bildungsstufe, Fach und Inhaltstyp als Abbildungsziel genutzt.
+Namensraum: `https://w3id.org/szenariobaukasten/vocab/` (w3id-Eintrag noch nicht beantragt). Lizenz: vorläufig CC BY 4.0, noch nicht festgeschrieben. Von OEH werden nur Bildungsstufe, Fach und Inhaltstyp als Abbildungsziel genutzt.
 
 ## Vokabulare in Gebrauch
 
@@ -28,6 +28,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `aufgabenstruktur__aufgabenkontext` | Aufgabenstruktur – Kontext | 4 | FMT | `task.context` | [Seite](aufgabenstruktur__aufgabenkontext.md) · `/vocabs/aufgabenstruktur__aufgabenkontext.ttl` |
 | `aufgabenstruktur__problemstruktur` | Aufgabenstruktur – Problemstruktur | 2 | FMT | `task.structure` | [Seite](aufgabenstruktur__problemstruktur.md) · `/vocabs/aufgabenstruktur__problemstruktur.ttl` |
 | `aufgabenstruktur__wissensart` | Aufgabenstruktur – Zielart | 6 | FMT | `task.knowledge_type` | [Seite](aufgabenstruktur__wissensart.md) · `/vocabs/aufgabenstruktur__wissensart.ttl` |
+| `aufgabentyp` | Aufgabentyp eines Schritts | 6 | FMT | – | [Seite](aufgabentyp.md) · `/vocabs/aufgabentyp.ttl` |
 | `ausgangspunkt` | Ausgangspunkt der Stunde | 8 | FMT | `lesson.starting_point` | [Seite](ausgangspunkt.md) · `/vocabs/ausgangspunkt.ttl` |
 | `begleitziel` | Begleitziel | 3 | FMT | – | [Seite](begleitziel.md) · `/vocabs/begleitziel.ttl` |
 | `beschreibungsstufe` | Beschreibungsstufe | 6 | FMT | – | [Seite](beschreibungsstufe.md) · `/vocabs/beschreibungsstufe.ttl` |
@@ -39,6 +40,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `eintragsart` | Eintragsart | 2 | FMT | – | [Seite](eintragsart.md) · `/vocabs/eintragsart.ttl` |
 | `engagement` | Engagementmodus | 4 | FMT | `engagement.icap` | [Seite](engagement.md) · `/vocabs/engagement.ttl` |
 | `evidence_methods` | Art einer geplanten Erhebung | 4 | FMT | `evidence.method` | [Seite](evidence_methods.md) · `/vocabs/evidence_methods.ttl` |
+| `evidenzbezug` | Bezug des Forschungsbefunds | 3 | FMT | – | [Seite](evidenzbezug.md) · `/vocabs/evidenzbezug.ttl` |
 | `evidenzgrad` | Evidenzgrad | 3 | FMT | – | [Seite](evidenzgrad.md) · `/vocabs/evidenzgrad.ttl` |
 | `exposition` | Öffentliche Exposition | 1 | FMT | `participation.exposure` | [Seite](exposition.md) · `/vocabs/exposition.ttl` |
 | `fachausstattungart` | Art der Fachausstattung | 6 | FMT | `requirements.equipment` | [Seite](fachausstattungart.md) · `/vocabs/fachausstattungart.ttl` |
@@ -52,6 +54,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `feedback__zeitpunkt` | Feedback & Bewertung – Zeitpunkt | 2 | FMT | `feedback.timing` | [Seite](feedback__zeitpunkt.md) · `/vocabs/feedback__zeitpunkt.ttl` |
 | `funktionskette` | Funktionskette | 206 | FMT, Abbildung auf OEH (4) | – | [Seite](funktionskette.md) · `/vocabs/funktionskette.ttl` |
 | `geraetearbeit` | Gerätearbeit der Lernenden | 3 | FMT | `requirements.learner_devices` | [Seite](geraetearbeit.md) · `/vocabs/geraetearbeit.ttl` |
+| `grundlage` | Grundlage einer Regel oder Angabe | 6 | FMT | – | [Seite](grundlage.md) · `/vocabs/grundlage.ttl` |
 | `hauptarbeitsform` | Hauptarbeitsform der Stunde | 13 | FMT | `lesson.main_activity` | [Seite](hauptarbeitsform.md) · `/vocabs/hauptarbeitsform.ttl` |
 | `interaktion` | Interaktionsstruktur | 6 | FMT, Abbildung auf OEH (1) | `activity.grouping` | [Seite](interaktion.md) · `/vocabs/interaktion.ttl` |
 | `kanal` | Kanal | 3 | FMT | `representation.channel` | [Seite](kanal.md) · `/vocabs/kanal.ttl` |
@@ -64,6 +67,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `nachweisform` | Nachweisform | 4 | FMT | – | [Seite](nachweisform.md) · `/vocabs/nachweisform.ttl` |
 | `planungsprofil` | Planungsprofil | 6 | FMT | – | [Seite](planungsprofil.md) · `/vocabs/planungsprofil.ttl` |
 | `problem.structure` | Problemstruktur der Aufgabe | 8 | FMT | `problem.structure` | [Seite](problem.structure.md) · `/vocabs/problem.structure.ttl` |
+| `quelltyp` | Art der Quelle | 4 | FMT | – | [Seite](quelltyp.md) · `/vocabs/quelltyp.ttl` |
 | `raumbedarf` | Raumbedarf | 6 | FMT | `requirements.space` | [Seite](raumbedarf.md) · `/vocabs/raumbedarf.ttl` |
 | `raumtyp` | Raumtyp | 12 | FMT | – | [Seite](raumtyp.md) · `/vocabs/raumtyp.ttl` |
 | `raumzeit` | Raum-Zeit-Modus | 6 | FMT | – | [Seite](raumzeit.md) · `/vocabs/raumzeit.ttl` |
@@ -72,6 +76,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `reichweite` | Reichweite | 5 | FMT, Abbildung auf OEH (5) | `method.granularity` | [Seite](reichweite.md) · `/vocabs/reichweite.ttl` |
 | `repraesentation` | Repräsentationsmodus | 3 | FMT | `representation.form` | [Seite](repraesentation.md) · `/vocabs/repraesentation.ttl` |
 | `schriftbedarf` | Schriftbedarf | 2 | FMT | `requirements.literacy` | [Seite](schriftbedarf.md) · `/vocabs/schriftbedarf.ttl` |
+| `schrittklasse` | Art eines Eintrags im Ablauf | 5 | FMT | – | [Seite](schrittklasse.md) · `/vocabs/schrittklasse.ttl` |
 | `sequenzlogik` | Sequenzlogik | 9 | FMT, Abbildung auf OEH (2) | – | [Seite](sequenzlogik.md) · `/vocabs/sequenzlogik.ttl` |
 | `sequenzlogik__blockung` | Sequenzlogik – Blockung | 2 | FMT, Abbildung auf OEH (1) | `sequencing.blocking` | [Seite](sequenzlogik__blockung.md) · `/vocabs/sequenzlogik__blockung.ttl` |
 | `sequenzlogik__reihenfolge` | Sequenzlogik – Reihenfolge | 2 | FMT | `sequencing.order` | [Seite](sequenzlogik__reihenfolge.md) · `/vocabs/sequenzlogik__reihenfolge.ttl` |
@@ -89,8 +94,11 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `typisierung__action_levels` | Handlungsebene | 6 | FMT | `method.action_level` | [Seite](typisierung__action_levels.md) · `/vocabs/typisierung__action_levels.ttl` |
 | `typisierung__instrument_classes` | Klasse eines didaktischen Planungsinstruments | 3 | FMT | `method.class` | [Seite](typisierung__instrument_classes.md) · `/vocabs/typisierung__instrument_classes.ttl` |
 | `typisierung__instrument_purposes` | Einsatzzweck | 65 | FMT | `method.purpose` | [Seite](typisierung__instrument_purposes.md) · `/vocabs/typisierung__instrument_purposes.ttl` |
+| `umsetzungsebene` | Umsetzungsebene einer Hilfe | 3 | FMT | – | [Seite](umsetzungsebene.md) · `/vocabs/umsetzungsebene.ttl` |
+| `vorbereitungsaufwand` | Vorbereitungsaufwand einer Hilfe | 3 | FMT | – | [Seite](vorbereitungsaufwand.md) · `/vocabs/vorbereitungsaufwand.ttl` |
 | `vorlauf` | Vorlauf vor der Stunde | 2 | FMT | `lesson.pre_phase` | [Seite](vorlauf.md) · `/vocabs/vorlauf.ttl` |
 | `vorwissen` | Vorwissen | 3 | FMT | `learner.prior_knowledge` | [Seite](vorwissen.md) · `/vocabs/vorwissen.ttl` |
+| `w-feld` | W-Fragen der Planung | 9 | FMT | – | [Seite](w-feld.md) · `/vocabs/w-feld.ttl` |
 | `weltbezug` | Weltbezug | 4 | FMT | `world.reference` | [Seite](weltbezug.md) · `/vocabs/weltbezug.ttl` |
 | `zielart` | Zielart | 12 | FMT | `objective.kind` | [Seite](zielart.md) · `/vocabs/zielart.ttl` |
 
@@ -112,6 +120,7 @@ Diese Dateien unter `data/fmt4/vokabulare/` liegen im Datenkern, werden aber von
 - `accessibility_features.json`
 - `actor_kinds.json`
 - `adaptation_types.json`
+- `angaben.json`
 - `artifact_reach.json`
 - `assessment_mandate.json`
 - `assessment_reference.json`

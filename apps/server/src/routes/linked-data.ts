@@ -1,5 +1,5 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { resolveKennung } from '@fmt/core';
+import { fmt4, resolveKennung } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 
 function prefersHtml(accept?: string): boolean {
@@ -69,7 +69,7 @@ export function registerLinkedDataRoutes(app: FastifyInstance, store: CatalogSto
     return sendCached(req, reply, 'application/ld+json; charset=utf-8', ld);
   });
 
-  // Canonical w3id.org/fmt/ IRI dereferencing with Accept content negotiation
+  // Canonical w3id.org/szenariobaukasten/ IRI dereferencing with Accept content negotiation
   app.get('/baustein/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const kennung = resolveKennung(req.params.kennung, store.bundle.weiterleitungen);
     const ld = store.bausteineJsonld.get(kennung);
@@ -81,13 +81,14 @@ export function registerLinkedDataRoutes(app: FastifyInstance, store: CatalogSto
     return sendCached(req, reply, 'application/ld+json; charset=utf-8', ld);
   });
 
-  const handleVocabCanon = (req: FastifyRequest<{ Params: { scheme: string } }>, reply: FastifyReply) => {
+  const handleVocabCanon = (req: FastifyRequest<{ Params: { scheme: string; code?: string } }>, reply: FastifyReply) => {
     const scheme = req.params.scheme.replace(/\.ttl$/, '');
     const ttl = store.vocabsTtl.get(scheme) ?? store.vocabsEntwurfTtl.get(scheme);
     if (!ttl) return reply.code(404).send({ fehler: 'Unbekanntes Vokabular.' });
     reply.header('Vary', 'Accept');
     if (prefersHtml(req.headers.accept)) {
-      return reply.redirect(`/systematik#${encodeURIComponent(scheme)}`, 302);
+      const seite = store.vocabsTtl.has(scheme) ? fmt4.vokabularSeite(scheme, req.params.code) : undefined;
+      return reply.redirect(seite ?? '/systematik', 302);
     }
     return sendCached(req, reply, 'text/turtle; charset=utf-8', ttl);
   };

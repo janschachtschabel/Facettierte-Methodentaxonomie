@@ -1,0 +1,213 @@
+{
+ "id": "fmt-angaben",
+ "version": "1.0.0",
+ "hinweis": "Geschlossene Wertelisten aus Methodendaten, Regeln und Binnendifferenzierung, die weder in vocab.json noch im Facettenregister stehen.",
+ "vocabularies": [
+  {
+   "id": "aufgabentyp",
+   "version": "1.0.0",
+   "label_de": "Aufgabentyp eines Schritts",
+   "notes_de": "Welche Art von Aufgabe ein Schritt des Ablaufs stellt und welche Aufgaben eine Methode trägt, nach Leisen (2015).",
+   "terms": [
+    {
+     "id": "konfrontation",
+     "pref_label_de": "Konfrontation",
+     "definition_de": "Die Lernenden begegnen einer Frage, einem Problem oder einem Phänomen und machen sichtbar, was sie dazu schon denken."
+    },
+    {
+     "id": "erarbeitung",
+     "pref_label_de": "Erarbeitung",
+     "definition_de": "Die Lernenden erschließen sich neue Inhalte oder ein neues Verfahren."
+    },
+    {
+     "id": "vertiefung",
+     "pref_label_de": "Vertiefung",
+     "definition_de": "Die Lernenden verknüpfen das Erarbeitete mit anderem Wissen, vergleichen es und klären Zusammenhänge."
+    },
+    {
+     "id": "uebung",
+     "pref_label_de": "Übung",
+     "definition_de": "Die Lernenden wiederholen und festigen Gelerntes, bis sie es sicher abrufen oder ausführen."
+    },
+    {
+     "id": "transfer",
+     "pref_label_de": "Transfer",
+     "definition_de": "Die Lernenden wenden Gelerntes in einer neuen Situation an."
+    },
+    {
+     "id": "reflexion",
+     "pref_label_de": "Reflexion",
+     "definition_de": "Die Lernenden schauen auf ihren Lernweg, ihr Ergebnis oder ihr Verständnis zurück."
+    }
+   ]
+  },
+  {
+   "id": "schrittklasse",
+   "version": "1.0.0",
+   "label_de": "Art eines Eintrags im Ablauf",
+   "notes_de": "Ob ein Katalogeintrag einen einzelnen Schritt füllt, mehrere Schritte umfasst oder einen Schritt nur ergänzt.",
+   "terms": [
+    {
+     "id": "methode",
+     "pref_label_de": "Methode",
+     "definition_de": "Füllt einen einzelnen Schritt des Ablaufs."
+    },
+    {
+     "id": "grossform",
+     "pref_label_de": "Großform",
+     "definition_de": "Umfasst mehrere Schritte oder eine ganze Stunde, etwa Stationenlernen oder Projekt."
+    },
+    {
+     "id": "sozialform",
+     "pref_label_de": "Sozialform",
+     "definition_de": "Legt fest, in welcher Gruppierung gearbeitet wird, aber nicht, was die Lernenden tun."
+    },
+    {
+     "id": "werkzeug",
+     "pref_label_de": "Werkzeug",
+     "definition_de": "Ordnet, zeigt oder sammelt Inhalte und wird innerhalb einer Methode genutzt."
+    },
+    {
+     "id": "hilfe",
+     "pref_label_de": "Hilfe",
+     "definition_de": "Ergänzt einen Schritt als Unterstützung und füllt ihn nicht allein."
+    }
+   ]
+  },
+  {
+   "id": "evidenzbezug",
+   "version": "1.0.0",
+   "label_de": "Bezug des Forschungsbefunds",
+   "notes_de": "Worauf sich ein Forschungsbefund bezieht, der bei einer Methode angegeben ist.",
+   "terms": [
+    {
+     "id": "methode",
+     "pref_label_de": "Befund zur Methode",
+     "definition_de": "Untersucht wurde die Methode selbst."
+    },
+    {
+     "id": "prinzip",
+     "pref_label_de": "Befund zum Wirkprinzip",
+     "definition_de": "Untersucht wurde das Prinzip, nach dem die Methode wirkt, nicht die Methode selbst."
+    },
+    {
+     "id": "programm",
+     "pref_label_de": "Befund zu ganzen Programmen",
+     "definition_de": "Untersucht wurden Programme über längere Zeit, nicht die einzelne Phase."
+    }
+   ]
+  },
+  {
+   "id": "quelltyp",
+   "version": "1.0.0",
+   "label_de": "Art der Quelle",
+   "notes_de": "Aus welcher Art von Quelle die Beschreibung einer Methode belegt ist.",
+   "terms": [
+    {
+     "id": "fachliteratur",
+     "pref_label_de": "Fachliteratur",
+     "definition_de": "Buch, Fachartikel oder andere wissenschaftliche Veröffentlichung."
+    },
+    {
+     "id": "institution",
+     "pref_label_de": "Institution",
+     "definition_de": "Seite oder Handreichung einer Einrichtung, etwa eines Landesinstituts oder einer Hochschule."
+    },
+    {
+     "id": "oer",
+     "pref_label_de": "Offenes Bildungsmaterial",
+     "definition_de": "Frei nachnutzbares Bildungsmaterial, etwa aus ZUM-Unterrichten."
+    },
+    {
+     "id": "wikipedia",
+     "pref_label_de": "Wikipedia",
+     "definition_de": "Artikel der freien Enzyklopädie Wikipedia."
+    }
+   ]
+  },
+  {
+   "id": "grundlage",
+   "version": "1.0.0",
+   "label_de": "Grundlage einer Regel oder Angabe",
+   "notes_de": "Worauf sich eine Planungsregel oder eine Angabe zur Eignung stützt.",
+   "terms": [
+    {
+     "id": "E",
+     "pref_label_de": "Belegt",
+     "definition_de": "Durch Forschung belegt; die Quelle ist angegeben."
+    },
+    {
+     "id": "S",
+     "pref_label_de": "Gefolgert",
+     "definition_de": "Aus Forschung oder Theorie abgeleitet, aber nicht direkt untersucht."
+    },
+    {
+     "id": "A",
+     "pref_label_de": "Gesetzt",
+     "definition_de": "Fachliche Festlegung ohne Beleg."
+    },
+    {
+     "id": "Recht",
+     "pref_label_de": "Recht",
+     "definition_de": "Folgt aus einer rechtlichen Vorgabe."
+    },
+    {
+     "id": "formal",
+     "pref_label_de": "Formal",
+     "definition_de": "Lässt sich an den Angaben ablesen, etwa an Zeit, Raum oder Gruppengröße."
+    },
+    {
+     "id": "U",
+     "pref_label_de": "Ungeklärt",
+     "definition_de": "Die Grundlage ist noch nicht geklärt."
+    }
+   ]
+  },
+  {
+   "id": "umsetzungsebene",
+   "version": "1.0.0",
+   "label_de": "Umsetzungsebene einer Hilfe",
+   "notes_de": "Auf welcher Ebene eine Hilfe der Binnendifferenzierung umgesetzt wird.",
+   "terms": [
+    {
+     "id": "unterricht-sofort",
+     "pref_label_de": "Sofort im Unterricht",
+     "definition_de": "Lässt sich in der laufenden Stunde umsetzen."
+    },
+    {
+     "id": "material-planung",
+     "pref_label_de": "In der Materialplanung",
+     "definition_de": "Braucht vor der Stunde vorbereitetes oder angepasstes Material."
+    },
+    {
+     "id": "organisation-system",
+     "pref_label_de": "Schulorganisation",
+     "definition_de": "Braucht Absprachen oder Mittel über die einzelne Stunde hinaus."
+    }
+   ]
+  },
+  {
+   "id": "vorbereitungsaufwand",
+   "version": "1.0.0",
+   "label_de": "Vorbereitungsaufwand einer Hilfe",
+   "notes_de": "Wie viel Vorbereitung eine Hilfe der Binnendifferenzierung braucht.",
+   "terms": [
+    {
+     "id": "sofort",
+     "pref_label_de": "Ohne Vorbereitung",
+     "definition_de": "Keine Vorbereitung nötig."
+    },
+    {
+     "id": "kurz",
+     "pref_label_de": "Kurze Vorbereitung",
+     "definition_de": "Etwa fünf bis zehn Minuten Vorbereitung."
+    },
+    {
+     "id": "mittel",
+     "pref_label_de": "Längere Vorbereitung",
+     "definition_de": "Mehr als 15 Minuten Vorbereitung."
+    }
+   ]
+  }
+ ]
+}

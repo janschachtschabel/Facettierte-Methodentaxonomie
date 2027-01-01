@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { buildApp, requestLogFields } from '../src/app.js';
-import { loadConfig } from '../src/config.js';
+import { IMPRESSUM_VORGABE, loadConfig } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
@@ -23,9 +23,12 @@ describe('Kontakt und Datensparsamkeit', () => {
   it('gibt die Angaben des Impressums nur zerlegt auf Anfrage heraus', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/v1/kontakt/adresse' });
     const body = res.json();
-    expect(body.teile).toEqual(['Jan', 'Schachtschabel.net']);
-    expect(body.telefon.join(' ')).toBe('0171 / 70 71 803');
-    expect(body.anschrift).toEqual([['Steubenstraße', '34'], ['99423', 'Weimar'], ['Deutschland']]);
+    // Gegen die Vorgaben statt gegen Klartext, damit auch der Test die Angaben nicht ausgeschrieben enthält.
+    expect(body.teile).toEqual(IMPRESSUM_VORGABE.email);
+    expect(body.telefon).toEqual(IMPRESSUM_VORGABE.telefon);
+    expect(body.telefon.length).toBeGreaterThan(1);
+    expect(body.anschrift).toEqual(IMPRESSUM_VORGABE.anschrift);
+    expect(body.anschrift.at(-1)).toEqual(['Deutschland']);
     expect(res.headers['x-robots-tag']).toContain('noindex');
     expect(res.headers['cache-control']).toBe('no-store');
   });
@@ -105,7 +108,14 @@ describe('Kontakt und Datensparsamkeit', () => {
     files.push(path.join(ROOT, 'apps', 'web', 'index.html'));
     for (const f of files) {
       const text = fs.readFileSync(f, 'utf8').toLowerCase();
-      for (const teil of ['schachtschabel.net', 'steuben', '99423', '0171', '70 71']) expect(text, `${f}: ${teil}`).not.toContain(teil);
+      const teile = [
+        IMPRESSUM_VORGABE.email[1],
+        IMPRESSUM_VORGABE.anschrift[0][0].slice(0, 7),
+        IMPRESSUM_VORGABE.anschrift[1][0],
+        IMPRESSUM_VORGABE.telefon[0],
+        IMPRESSUM_VORGABE.telefon.slice(2, 4).join(' ')
+      ].map((t) => t.toLowerCase());
+      for (const teil of teile) expect(text, `${f}: ${teil}`).not.toContain(teil);
     }
   });
 });

@@ -19,6 +19,6 @@ Woran arbeiten die Lernenden hauptsächlich? Szenario-Merkmal der Stunde (Anfrag
 | `eigenes-produkt` | Eigenes Produkt | Ein Produkt, das die Lernenden selbst herstellen oder gestalten. |  |
 | `produkte-anderer` | Arbeiten anderer | Arbeiten von Mitlernenden werden begutachtet oder besprochen. |  |
 | `eigenes-erleben` | Eigenes Erleben | Eigene Erfahrungen, Gefühle, Einstellungen und das Miteinander in der Gruppe. |  |
-| `eigenes-lernen` | Eigenes Lernen | Der eigene Lernstand, das Vorwissen, Lernstrategien oder der eigene Lern- und Arbeitsprozess. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/metakognition` |
+| `eigenes-lernen` | Eigenes Lernen | Der eigene Lernstand, das Vorwissen, Lernstrategien oder der eigene Lern- und Arbeitsprozess. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/metakognition` |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

@@ -1,0 +1,1777 @@
+{
+ "_hinweis": "Texte für die öffentliche Fassung der Vokabulare (Titel, Beschreibungen, einzelne Bezeichnungen und Definitionen), wo die Texte der App Entwicklungssprache enthalten oder fehlen. Angewendet von vokabulare.py, die App liest diese Datei nicht.",
+ "schemata": {
+  "ablaufmuster": {
+   "titel": {
+    "de": "Ablaufketten",
+    "en": "Lesson sequences"
+   },
+   "beschreibung": {
+    "de": "Typische Abläufe einer Stunde oder Einheit, je nach Art des Lernziels. Die Erklärung nennt die Schritte in ihrer Reihenfolge; als eigene Begriffe stehen sie im Vokabular „Schritte der Ablaufketten“.",
+    "en": "Typical sequences of a lesson or unit, depending on the type of learning objective. The definition lists the steps in order; as concepts of their own they are in the vocabulary “Steps of the lesson sequences”."
+   }
+  },
+  "funktionskette": {
+   "titel": {
+    "de": "Schritte der Ablaufketten",
+    "en": "Steps of the lesson sequences"
+   },
+   "beschreibung": {
+    "de": "Jede Ablaufkette mit ihren Schritten. Jeder Schritt nennt seine Position, seine Lernfunktion und den Lernzustand, der danach erreicht sein soll. Die Idee geht auf die Basismodelle von Oser und Baeriswyl zurück. Gleich benannte Schritte kommen in mehreren Ketten vor.",
+    "en": "Every lesson sequence with its steps. Each step states its position, its function in the learning process and the learning state to be reached afterwards. The idea goes back to the basis models of Oser and Baeriswyl. Steps with the same name occur in several sequences."
+   }
+  },
+  "actions": {
+   "titel": {
+    "de": "Handlungsverben für Aufgaben",
+    "en": "Action verbs for tasks"
+   },
+   "beschreibung": {
+    "de": "Was Lernende in einer Aufgabe tun sollen, jedes Verb mit Definition. Die Liste ist keine Rangfolge und kann um fachtypische Verben wie Kalibrieren oder Improvisieren ergänzt werden.",
+    "en": "What learners are asked to do in a task, each verb with a definition. The list is not a ranking and can be extended with subject-specific verbs such as calibrating or improvising."
+   }
+  },
+  "adaptivitaet": {
+   "titel": {
+    "de": "Adaptivität",
+    "en": "Adaptivity"
+   },
+   "beschreibung": {
+    "de": "Wie eine Methode auf Unterschiede zwischen Lernenden reagiert: wann angepasst wird, was angepasst wird und welche Zugänge zur Wahl stehen.",
+    "en": "How a method responds to differences between learners: when adaptation takes place, what is adapted and which modes of access can be chosen."
+   }
+  },
+  "agentenrolle": {
+   "titel": {
+    "de": "Rollen von Lehrkraft und KI",
+    "en": "Roles of teacher and AI"
+   },
+   "beschreibung": {
+    "de": "Welche Rolle die Lehrkraft und welche Rolle ein KI-System oder anderes technisches System in einer Methode übernimmt.",
+    "en": "Which role the teacher and which role an AI system or other technical system takes on in a method."
+   }
+  },
+  "anfrage__modus": {
+   "titel": {
+    "de": "Umfang der Planung",
+    "en": "Scope of planning"
+   },
+   "beschreibung": {
+    "de": "Angabe in einer Anfrage an den Szenariobaukasten: Soll ein ganzer Ablauf oder nur eine einzelne Phase geplant werden?",
+    "en": "Part of a request to the Szenariobaukasten: should a whole sequence or only a single phase be planned?"
+   }
+  },
+  "anfrage__ohneSchrift": {
+   "titel": {
+    "de": "Noch fehlende Schriftsprache",
+    "en": "Literacy not yet acquired"
+   },
+   "beschreibung": {
+    "de": "Angabe in einer Anfrage an den Szenariobaukasten: Was können die Lernenden noch nicht, etwa am Schulanfang oder in der Alphabetisierung?",
+    "en": "Part of a request to the Szenariobaukasten: what are the learners not yet able to do, for example at the start of school or in adult literacy courses?"
+   }
+  },
+  "anleitung": {
+   "titel": {
+    "de": "Anleitungsgrad",
+    "en": "Degree of guidance"
+   },
+   "beschreibung": {
+    "de": "Wie viel wird vorgegeben, bevor die Lernenden arbeiten?",
+    "en": "How much is specified before the learners start working?"
+   }
+  },
+  "ansatz": {
+   "titel": {
+    "de": "Ansatzfeld",
+    "en": "Approach field"
+   },
+   "beschreibung": {
+    "de": "Zwölf Felder, in denen der Katalog Methoden nach didaktischer Tradition und Praxisfeld ordnet.",
+    "en": "Twelve fields in which the catalog groups methods by didactic tradition and field of practice."
+   }
+  },
+  "ansatzfamilie": {
+   "titel": {
+    "de": "Ansatz der Stunde",
+    "en": "Approach of the lesson"
+   },
+   "beschreibung": {
+    "de": "Welcher didaktische Ansatz prägt die Stunde als Ganzes? Enthalten sind die Ansätze, die der Szenariobaukasten in einer Beschreibung erkennen kann. Alle Ansätze mit Gliederung und Verweisen stehen im Vokabular „Didaktische Ansätze des Szenariobaukastens“.",
+    "en": "Which didactic approach shapes the lesson as a whole? The list contains the approaches the Szenariobaukasten can recognize in a description. All approaches with their grouping and links are in the vocabulary “Didactic approaches of the Szenariobaukasten”."
+   }
+  },
+  "arbeitsgegenstand": {
+   "titel": {
+    "de": "Arbeitsgegenstand",
+    "en": "Object of work"
+   },
+   "beschreibung": {
+    "de": "Woran arbeiten die Lernenden in der Stunde hauptsächlich?",
+    "en": "What do the learners mainly work on in the lesson?"
+   }
+  },
+  "aufgabenstruktur": {
+   "titel": {
+    "de": "Aufgabenstruktur",
+    "en": "Task structure"
+   },
+   "beschreibung": {
+    "de": "Wie eine Aufgabe gebaut ist: welche Art von Wissen sie anspricht, welchen Anforderungsbereich sie abdeckt, wie klar Problem und Lösung umrissen sind und in welchem Kontext sie steht.",
+    "en": "How a task is built: which type of knowledge it addresses, which requirement level it covers, how clearly problem and solution are defined and in which context it is set."
+   }
+  },
+  "ausgangspunkt": {
+   "titel": {
+    "de": "Ausgangspunkt",
+    "en": "Starting point"
+   },
+   "beschreibung": {
+    "de": "Wovon geht die Hauptarbeit der Stunde aus?",
+    "en": "What does the main work of the lesson start from?"
+   }
+  },
+  "begleitziel": {
+   "titel": {
+    "de": "Begleitziel einer Planung",
+    "en": "Accompanying goal of a plan"
+   },
+   "beschreibung": {
+    "de": "Was neben dem Fachziel gefördert werden soll. Ein Begleitziel ändert nicht den Ablauf der Stunde, sondern hilft bei der Wahl zwischen ähnlich gut passenden Methoden.",
+    "en": "What is to be fostered alongside the subject goal. An accompanying goal does not change the sequence of the lesson but helps to choose between methods that fit similarly well."
+   }
+  },
+  "beschreibungsstufe": {
+   "titel": {
+    "de": "Beschreibungsstufe",
+    "en": "Description level"
+   },
+   "beschreibung": {
+    "de": "Wie abstrakt ein Unterrichtsvorgehen beschrieben ist, vom Praxisbericht bis zur Kategorie, angelehnt an Baumgartner (2011).",
+    "en": "How abstractly a way of teaching is described, from a practice report to a category, based on Baumgartner (2011)."
+   }
+  },
+  "bildungsstufe": {
+   "titel": {
+    "de": "Bildungsstufe",
+    "en": "Educational level"
+   },
+   "beschreibung": {
+    "de": "Für welche Bildungsstufen ist eine Methode oder Stunde besonders geeignet? Die Werte verweisen auf das OpenEduHub-Vokabular educationalContext.",
+    "en": "For which educational levels is a method or lesson particularly suitable? The values link to the OpenEduHub vocabulary educationalContext."
+   }
+  },
+  "dqr": {
+   "titel": {
+    "de": "DQR- und EQR-Niveaustufen",
+    "en": "DQR and EQF levels"
+   },
+   "beschreibung": {
+    "de": "Die acht Niveaustufen des Deutschen und des Europäischen Qualifikationsrahmens für lebenslanges Lernen.",
+    "en": "The eight levels of the German and the European Qualifications Framework for lifelong learning."
+   }
+  },
+  "einsatzposition": {
+   "titel": {
+    "de": "Feste Stelle im Ablauf",
+    "en": "Fixed position in the sequence"
+   },
+   "beschreibung": {
+    "de": "Kennzeichnet Methoden, die nur am Anfang oder nur am Ende einer Stunde oder Einheit passen. Ohne Angabe ist die Stelle frei.",
+    "en": "Marks methods that only fit at the beginning or only at the end of a lesson or unit. Without a value the position is free."
+   }
+  },
+  "eintragsart": {
+   "titel": {
+    "de": "Art des Katalogeintrags",
+    "en": "Type of catalog entry"
+   },
+   "beschreibung": {
+    "de": "Ob ein Eintrag im Katalog eine eigenständige Methode oder eine Hilfe innerhalb einer Methode ist.",
+    "en": "Whether a catalog entry is a method in its own right or an aid within a method."
+   }
+  },
+  "engagement": {
+   "titel": {
+    "de": "Engagementmodus (ICAP)",
+    "en": "Engagement mode (ICAP)"
+   },
+   "beschreibung": {
+    "de": "Wie aktiv die Lernenden den Inhalt verarbeiten, nach dem ICAP-Modell von Chi und Wylie (2014).",
+    "en": "How actively learners process the content, according to the ICAP framework by Chi and Wylie (2014)."
+   }
+  },
+  "evidence_methods": {
+   "titel": {
+    "de": "Erhebung eines Lernnachweises",
+    "en": "Collecting evidence of learning"
+   },
+   "beschreibung": {
+    "de": "Auf welchem Weg in einer Aufgabe festgestellt wird, was jemand kann.",
+    "en": "How a task establishes what someone is able to do."
+   }
+  },
+  "evidenzgrad": {
+   "titel": {
+    "de": "Evidenzgrad",
+    "en": "Evidence level"
+   },
+   "beschreibung": {
+    "de": "Wie gut eine Aussage zur Wirksamkeit durch Forschung belegt ist. Der Grad gilt nur für die untersuchten Bedingungen, nicht automatisch für jede Bildungsstufe.",
+    "en": "How well a statement about effectiveness is supported by research. The level applies only to the conditions studied, not automatically to every educational level."
+   }
+  },
+  "exposition": {
+   "titel": {
+    "de": "Öffentliche Exposition",
+    "en": "Public exposure"
+   },
+   "beschreibung": {
+    "de": "Kennzeichnet Methoden, in denen Lernende etwas von sich vor der Gruppe offenlegen. Bei sensiblen Themen schlägt der Szenariobaukasten sie nicht vor.",
+    "en": "Marks methods in which learners disclose something about themselves in front of the group. The Szenariobaukasten does not suggest them for sensitive topics."
+   }
+  },
+  "fachausstattungart": {
+   "titel": {
+    "de": "Art der Fachausstattung",
+    "en": "Type of specialized equipment"
+   },
+   "beschreibung": {
+    "de": "Welche Fachausstattung ein Raum bietet oder eine Methode braucht.",
+    "en": "Which specialized equipment a room offers or a method needs."
+   }
+  },
+  "fachbereich": {
+   "titel": {
+    "de": "Fachbereich",
+    "en": "Subject area"
+   },
+   "beschreibung": {
+    "de": "Für welche Fachbereiche ist eine Methode besonders geeignet? Die Werte verweisen auf die Schul- und Hochschulfächer von OpenEduHub.",
+    "en": "For which subject areas is a method particularly suitable? The values link to the school and university subjects of OpenEduHub."
+   }
+  },
+  "feedback": {
+   "titel": {
+    "de": "Feedback und Bewertung",
+    "en": "Feedback and assessment"
+   },
+   "beschreibung": {
+    "de": "Wie eine Rückmeldung gestaltet ist: von wem sie kommt, wann sie kommt, worauf sie sich bezieht, was sie sagt, welchem Zweck sie dient und woran sie misst.",
+    "en": "How feedback is designed: who gives it, when it comes, what it refers to, what it says, what purpose it serves and what it measures against."
+   }
+  },
+  "geraetearbeit": {
+   "titel": {
+    "de": "Gerätearbeit der Lernenden",
+    "en": "Learners' device work"
+   },
+   "beschreibung": {
+    "de": "Kennzeichnet Methoden, in denen die Lernenden selbst an Geräten arbeiten.",
+    "en": "Marks methods in which the learners themselves work with devices."
+   }
+  },
+  "hauptarbeitsform": {
+   "titel": {
+    "de": "Hauptarbeitsform",
+    "en": "Main mode of work"
+   },
+   "beschreibung": {
+    "de": "Was tun die Lernenden in der Stunde die meiste Zeit?",
+    "en": "What do the learners do most of the time in the lesson?"
+   }
+  },
+  "interaktion": {
+   "titel": {
+    "de": "Interaktionsstruktur",
+    "en": "Interaction structure"
+   },
+   "beschreibung": {
+    "de": "Wer in einer Methode mit wem arbeitet und wie stark die Zusammenarbeit geregelt ist.",
+    "en": "Who works with whom in a method and how strongly the collaboration is regulated."
+   }
+  },
+  "kanal": {
+   "titel": {
+    "de": "Darbietungskanal",
+    "en": "Presentation channel"
+   },
+   "beschreibung": {
+    "de": "Über welchen Sinneskanal eine Methode Informationen überwiegend darbietet. Die Angabe dient der Barrierefreiheit, etwa bei Hörbeeinträchtigung. Sie sagt nichts über Lerntypen.",
+    "en": "Through which sensory channel a method mainly presents information. The value serves accessibility, for example in the case of hearing impairment. It says nothing about learning styles."
+   }
+  },
+  "komplexitaet": {
+   "titel": {
+    "de": "Komplexität des Inhalts",
+    "en": "Content complexity"
+   },
+   "beschreibung": {
+    "de": "Wie viele Elemente der Inhalt für die Lerngruppe enthält und wie stark sie verknüpft sind.",
+    "en": "How many elements the content contains for the learning group and how strongly they are interconnected."
+   }
+  },
+  "kompositionsoperator": {
+   "titel": {
+    "de": "Verbindung von Bausteinen",
+    "en": "Combining building blocks"
+   },
+   "beschreibung": {
+    "de": "Auf welche Weise Methoden und Abläufe zu einem größeren Ganzen verbunden werden.",
+    "en": "In which ways methods and sequences are combined into a larger whole."
+   }
+  },
+  "lernfunktion": {
+   "titel": {
+    "de": "Funktion im Lernprozess",
+    "en": "Function in the learning process"
+   },
+   "beschreibung": {
+    "de": "Welche Funktion im Lernprozess erfüllt eine Methode oder ein Schritt?",
+    "en": "Which function in the learning process does a method or step fulfill?"
+   }
+  },
+  "lernzielniveau": {
+   "titel": {
+    "de": "Lernzielniveau",
+    "en": "Level of learning objective"
+   },
+   "beschreibung": {
+    "de": "Welche Stufe des Denkens verlangt das Hauptziel? Sechs Stufen nach Bloom (1956) in der Fassung von Anderson und Krathwohl (2001).",
+    "en": "Which level of thinking does the main goal require? Six levels according to Bloom (1956) as revised by Anderson and Krathwohl (2001)."
+   }
+  },
+  "lernzustand": {
+   "titel": {
+    "de": "Lernzustand",
+    "en": "Learning state"
+   },
+   "beschreibung": {
+    "de": "Was vor einem Schritt erreicht sein muss und was danach erreicht ist. Damit prüft der Szenariobaukasten, ob Schritte und Methoden aneinander anschließen.",
+    "en": "What has to be reached before a step and what is reached afterwards. The Szenariobaukasten uses this to check whether steps and methods connect."
+   }
+  },
+  "methodenfamilie": {
+   "titel": {
+    "de": "Methodenfamilie",
+    "en": "Method family"
+   },
+   "beschreibung": {
+    "de": "Fasst Methoden zusammen, die dasselbe leisten. In einer Einheit reicht eine davon.",
+    "en": "Groups methods that achieve the same thing. One of them is enough within a unit."
+   }
+  },
+  "nachweisform": {
+   "titel": {
+    "de": "Nachweisform",
+    "en": "Form of evidence"
+   },
+   "beschreibung": {
+    "de": "In welcher Form Lernende zeigen, was sie gelernt haben.",
+    "en": "In which form learners show what they have learned."
+   }
+  },
+  "planungsprofil": {
+   "titel": {
+    "de": "Planungsprofil",
+    "en": "Planning profile"
+   },
+   "beschreibung": {
+    "de": "Für welchen Bildungsbereich ein Entwurf geschrieben wird. Davon hängen die verwendeten Begriffe und der Aufbau ab.",
+    "en": "For which area of education a plan is written. The terms used and the structure depend on it."
+   }
+  },
+  "problem.structure": {
+   "titel": {
+    "de": "Problemtyp der Aufgabe",
+    "en": "Problem type of the task"
+   },
+   "beschreibung": {
+    "de": "Welche Art von Problem eine Aufgabe stellt.",
+    "en": "Which type of problem a task poses."
+   }
+  },
+  "raumbedarf": {
+   "titel": {
+    "de": "Raumbedarf",
+    "en": "Room requirements"
+   },
+   "beschreibung": {
+    "de": "Welche Eigenschaften ein Raum haben muss, damit eine Methode darin möglich ist. Ohne Angabe stellt die Methode keine besonderen Ansprüche.",
+    "en": "Which features a room must have for a method to be possible in it. Without a value the method makes no special demands."
+   }
+  },
+  "raumtyp": {
+   "titel": {
+    "de": "Raumtyp",
+    "en": "Room type"
+   },
+   "beschreibung": {
+    "de": "In welcher Art von Raum gelernt wird. Jeder Raumtyp bietet bestimmte Eigenschaften, die mit dem Raumbedarf der Methoden verglichen werden.",
+    "en": "In which type of room learning takes place. Each room type offers certain features, which are compared with the room requirements of the methods."
+   }
+  },
+  "raumzeit": {
+   "titel": {
+    "de": "Ort und Zeit des Lernens",
+    "en": "Place and time of learning"
+   },
+   "beschreibung": {
+    "de": "Ob am selben Ort und zur selben Zeit gelernt wird. Mischformen wie Blended Learning verbinden mehrere Werte.",
+    "en": "Whether learning takes place in the same location and at the same time. Mixed formats such as blended learning combine several values."
+   }
+  },
+  "reichweite": {
+   "titel": {
+    "de": "Reichweite",
+    "en": "Scope"
+   },
+   "beschreibung": {
+    "de": "Wie groß eine didaktische Einheit ist, von der einzelnen Interaktion bis zum Curriculum, angelehnt an Baumgartner (2011).",
+    "en": "How large a didactic unit is, from a single interaction to the curriculum, based on Baumgartner (2011)."
+   }
+  },
+  "repraesentation": {
+   "titel": {
+    "de": "Darstellungsebene",
+    "en": "Level of representation"
+   },
+   "beschreibung": {
+    "de": "Auf welcher Ebene wird gearbeitet: handelnd, bildlich oder mit Sprache und Zeichen? Nach Bruner.",
+    "en": "At which level is the work carried out: through action, images, or language and symbols? After Bruner."
+   }
+  },
+  "schriftbedarf": {
+   "titel": {
+    "de": "Schriftbedarf",
+    "en": "Literacy requirements"
+   },
+   "beschreibung": {
+    "de": "Ob die Lernenden in einer Methode Text lesen oder schreiben.",
+    "en": "Whether the learners read or write text in a method."
+   }
+  },
+  "sequenzlogik": {
+   "titel": {
+    "de": "Zeitliche Ordnung",
+    "en": "Temporal order"
+   },
+   "beschreibung": {
+    "de": "Wie Erklären und Problemlösen, Übungen und Wiederholungen zeitlich angeordnet sind.",
+    "en": "How explaining and problem solving, practice and review are arranged in time."
+   }
+  },
+  "situationssignal": {
+   "titel": {
+    "de": "Situationsmerkmale einer Anfrage",
+    "en": "Situation features of a request"
+   },
+   "beschreibung": {
+    "de": "Umstände, die der Szenariobaukasten aus einer Anfrage abliest und bei der Auswahl berücksichtigt, etwa fehlende Geräte oder ein sensibles Thema.",
+    "en": "Circumstances that the Szenariobaukasten reads from a request and takes into account in the selection, such as missing devices or a sensitive topic."
+   }
+  },
+  "solution_path": {
+   "titel": {
+    "de": "Vorgabe des Bearbeitungswegs",
+    "en": "Specification of the solution path"
+   },
+   "beschreibung": {
+    "de": "Wie weit eine Aufgabe vorgibt, auf welchem Weg sie zu bearbeiten ist.",
+    "en": "To what extent a task specifies how it is to be worked on."
+   }
+  },
+  "sozialform": {
+   "titel": {
+    "de": "Sozialform",
+    "en": "Grouping format"
+   },
+   "beschreibung": {
+    "de": "Welche Sozialform hat die Hauptarbeit der Stunde?",
+    "en": "Which grouping format does the main work of the lesson have?"
+   }
+  },
+  "sprachniveau": {
+   "titel": {
+    "de": "Sprachniveau",
+    "en": "Language level"
+   },
+   "beschreibung": {
+    "de": "Sprachniveau der Lerngruppe in der Unterrichtssprache nach dem Gemeinsamen Europäischen Referenzrahmen.",
+    "en": "Language level of the learning group in the language of instruction according to the Common European Framework of Reference."
+   }
+  },
+  "steuerungsdimension": {
+   "titel": {
+    "de": "Gegenstand der Entscheidung",
+    "en": "Subject of the decision"
+   },
+   "beschreibung": {
+    "de": "Worüber im Unterricht entschieden wird. Zusammen mit „Wer entscheidet“ beschreibt es den Grad der Öffnung, angelehnt an Peschel (2002).",
+    "en": "What is decided in teaching. Together with “Who decides” it describes the degree of openness, based on Peschel (2002)."
+   }
+  },
+  "steuerungstraeger": {
+   "titel": {
+    "de": "Wer entscheidet",
+    "en": "Who decides"
+   },
+   "beschreibung": {
+    "de": "Wer über Organisation, Inhalt, Lernweg, soziales Miteinander oder Bewertung entscheidet.",
+    "en": "Who decides on organization, content, learning path, social relations or assessment."
+   }
+  },
+  "stundenfunktion": {
+   "titel": {
+    "de": "Stelle im Lernweg",
+    "en": "Position in the learning path"
+   },
+   "beschreibung": {
+    "de": "An welcher Stelle des Lernwegs steht die Stunde?",
+    "en": "At which point of the learning path is the lesson located?"
+   }
+  },
+  "stundenprodukt": {
+   "titel": {
+    "de": "Ergebnis der Hauptarbeit",
+    "en": "Result of the main work"
+   },
+   "beschreibung": {
+    "de": "Was steht am Ende der Hauptarbeit?",
+    "en": "What exists at the end of the main work?"
+   }
+  },
+  "support_types": {
+   "titel": {
+    "de": "Wirkweise einer Hilfe",
+    "en": "How an aid works"
+   },
+   "beschreibung": {
+    "de": "Was eine Hilfe für die Lernenden leistet und wie viel der eigentlichen Arbeit bei ihnen bleibt.",
+    "en": "What an aid does for the learners and how much of the actual work remains with them."
+   }
+  },
+  "technikbedarf": {
+   "titel": {
+    "de": "Technikbedarf",
+    "en": "Technology requirements"
+   },
+   "beschreibung": {
+    "de": "Welche Geräte eine Methode mindestens braucht, geordnet von wenig nach viel.",
+    "en": "Which devices a method needs at minimum, ordered from few to many."
+   }
+  },
+  "typisierung__action_levels": {
+   "titel": {
+    "de": "Handlungsebene",
+    "en": "Action level"
+   },
+   "beschreibung": {
+    "de": "Für welchen Planungszeitraum eine Methode gedacht ist, von der einzelnen Aufgabe bis zum ganzen Kurs.",
+    "en": "For which planning period a method is intended, from a single task to a whole course."
+   }
+  },
+  "typisierung__instrument_classes": {
+   "titel": {
+    "de": "Klasse eines Planungsinstruments",
+    "en": "Class of a planning instrument"
+   },
+   "beschreibung": {
+    "de": "Ob ein Eintrag eine Methode, ein Ablaufgerüst oder ein ausgearbeiteter Plan ist. Jeder Eintrag gehört zu genau einer Klasse.",
+    "en": "Whether an entry is a method, a sequence framework or a ready-made plan. Each entry belongs to exactly one class."
+   }
+  },
+  "typisierung__instrument_purposes": {
+   "titel": {
+    "de": "Einsatzzweck",
+    "en": "Purpose of use"
+   },
+   "beschreibung": {
+    "de": "Wofür eine Methode eingesetzt wird: dreizehn Zwecke mit Teilzwecken. Eine Methode hat ein bis drei Zwecke, der erste ist der wichtigste.",
+    "en": "What a method is used for: thirteen purposes with sub-purposes. A method has one to three purposes, the first being the most important."
+   }
+  },
+  "vorlauf": {
+   "titel": {
+    "de": "Vorbereitung vor der Stunde",
+    "en": "Preparation before the lesson"
+   },
+   "beschreibung": {
+    "de": "Erarbeiten die Lernenden vor der Stunde selbst Inhalt?",
+    "en": "Do the learners work through content on their own before the lesson?"
+   }
+  },
+  "vorwissen": {
+   "titel": {
+    "de": "Vorwissen",
+    "en": "Prior knowledge"
+   },
+   "beschreibung": {
+    "de": "Wie viel die Lerngruppe zum Thema schon weiß oder eine Methode voraussetzt.",
+    "en": "How much the learning group already knows about the topic or a method presupposes."
+   }
+  },
+  "weltbezug": {
+   "titel": {
+    "de": "Weltbezug",
+    "en": "Relation to the world"
+   },
+   "beschreibung": {
+    "de": "Womit setzen sich die Lernenden auseinander?",
+    "en": "What do the learners engage with?"
+   }
+  },
+  "zielart": {
+   "titel": {
+    "de": "Art des Lernziels",
+    "en": "Type of learning objective"
+   },
+   "beschreibung": {
+    "de": "Für welche Art von Lernziel ist die Stunde oder Methode gedacht?",
+    "en": "For which type of learning objective is the lesson or method intended?"
+   }
+  }
+ },
+ "begriffe": {
+  "actions/act.ask": {
+   "definition": {
+    "de": "Eigene Fragen zu einem Gegenstand stellen.",
+    "en": "Ask one's own questions about an object."
+   }
+  },
+  "actions/act.communicate": {
+   "definition": {
+    "de": "In einer bestimmten Sprache mit einem Gegenüber frei sprechen oder schreiben, um sich zu verständigen: ein Gespräch führen, nachfragen, reagieren.",
+    "en": "Speak or write freely with a counterpart in a particular language in order to communicate: hold a conversation, ask follow-up questions, respond."
+   }
+  },
+  "actions/act.compare": {
+   "definition": {
+    "de": "Mindestens zwei Gegenstände anhand gegebener oder selbst entwickelter Vergleichspunkte gegenüberstellen.",
+    "en": "Compare at least two objects using given points of comparison or ones developed by oneself."
+   }
+  },
+  "actions/act.create": {
+   "definition": {
+    "de": "Ein neues Ergebnis selbst entwerfen, gestalten oder herstellen.",
+    "en": "Design, create or produce a new result oneself."
+   }
+  },
+  "actions/act.execute_procedure": {
+   "definition": {
+    "de": "Ein festgelegtes Verfahren selbst praktisch oder rechnerisch durchführen.",
+    "en": "Carry out a defined procedure oneself, practically or by calculation."
+   }
+  },
+  "actions/act.explore": {
+   "definition": {
+    "de": "Einen Gegenstand, ein Material oder Ausdrucksmöglichkeiten erproben, ohne dass eine bestimmte Antwort oder ein festes Produkt verlangt ist.",
+    "en": "Try out an object, a material or means of expression without a particular answer or a fixed product being required."
+   }
+  },
+  "actions/act.give_feedback": {
+   "definition": {
+    "de": "Einer Person Rückmeldung zu ihrer Arbeit oder ihrem Vorgehen geben.",
+    "en": "Give a person feedback on their work or approach."
+   }
+  },
+  "actions/act.investigate": {
+   "definition": {
+    "de": "Eine Frage mit einer Untersuchung beantworten und dafür Befunde erheben oder auswerten.",
+    "en": "Answer a question through an investigation, collecting or analyzing findings for it."
+   }
+  },
+  "actions/act.listen_watch": {
+   "definition": {
+    "de": "Einen Vortrag, eine Vorführung, eine Ton- oder Videoaufnahme aufnehmen.",
+    "en": "Take in a talk, a demonstration, or an audio or video recording."
+   }
+  },
+  "actions/act.observe": {
+   "definition": {
+    "de": "Einen Gegenstand oder Vorgang gezielt wahrnehmen und wichtige Merkmale festhalten.",
+    "en": "Deliberately perceive an object or process and note its important features."
+   }
+  },
+  "actions/act.perform_artistic": {
+   "definition": {
+    "de": "Etwas Künstlerisches selbst ausführen, zum Beispiel singen, spielen oder darstellen.",
+    "en": "Perform something artistic oneself, for example singing, playing or acting."
+   }
+  },
+  "actions/act.perform_movement": {
+   "definition": {
+    "de": "Eine körperliche Bewegungsfolge selbst ausführen.",
+    "en": "Perform a physical movement sequence oneself."
+   }
+  },
+  "actions/act.present": {
+   "definition": {
+    "de": "Ein Ergebnis oder eine Darstellung einem Publikum zeigen.",
+    "en": "Show a result or representation to an audience."
+   }
+  },
+  "actions/act.read": {
+   "definition": {
+    "de": "Einen Text selbst lesen und seinen Inhalt erfassen.",
+    "en": "Read a text oneself and grasp its content."
+   }
+  },
+  "evidence_methods/evidence.performance": {
+   "definition": {
+    "de": "Eine Tätigkeit wird unter festgelegten Bedingungen beobachtet.",
+    "en": "An activity is observed under defined conditions."
+   }
+  },
+  "evidence_methods/evidence.response": {
+   "definition": {
+    "de": "Die Antwort auf eine Aufgabe oder Frage wird erfasst.",
+    "en": "The response to a task or question is recorded."
+   }
+  },
+  "evidence_methods/evidence.work_sample": {
+   "definition": {
+    "de": "Ein Produkt oder ein Ausschnitt daraus dient als Beleg.",
+    "en": "A product or an excerpt of it serves as evidence."
+   }
+  },
+  "support_types/support.access": {
+   "definition": {
+    "de": "Die Hilfe macht Material oder Ausdruck zugänglich. Die eigentliche Leistung bleibt bei der lernenden Person.",
+    "en": "The aid makes material or expression accessible. The actual achievement remains with the learner."
+   }
+  },
+  "support_types/support.delegation": {
+   "definition": {
+    "de": "Ein klar benannter Teil der Arbeit wird einer anderen Person oder einem Gerät übertragen.",
+    "en": "A clearly named part of the work is handed over to another person or a device."
+   }
+  },
+  "support_types/support.guidance": {
+   "definition": {
+    "de": "Die Hilfe gibt Informationen, Hinweise, Beispiele oder Schritte für die Bearbeitung.",
+    "en": "The aid provides information, hints, examples or steps for working on the task."
+   }
+  },
+  "support_types/support.scaffold": {
+   "definition": {
+    "de": "Die Hilfe übernimmt einen begrenzten Teil oder gibt ein fachliches Gerüst für die eigene Arbeit.",
+    "en": "The aid takes over a limited part or provides a subject-specific scaffold for one's own work."
+   }
+  },
+  "adaptivitaet/differenzierung": {
+   "name": {
+    "de": "Zeitpunkt der Anpassung",
+    "en": "Timing of adaptation"
+   },
+   "definition": {
+    "de": "Ob vorab oder während der Arbeit angepasst wird.",
+    "en": "Whether adaptation takes place in advance or during the work."
+   }
+  },
+  "adaptivitaet/diffgegenstand": {
+   "name": {
+    "de": "Gegenstand der Anpassung",
+    "en": "What is adapted"
+   },
+   "definition": {
+    "de": "Was für einzelne Lernende oder Gruppen verändert wird.",
+    "en": "What is changed for individual learners or groups."
+   }
+  },
+  "adaptivitaet/zugang": {
+   "name": {
+    "de": "Zugänge zur Wahl",
+    "en": "Choice of access"
+   },
+   "definition": {
+    "de": "Ob Lernende selbst zwischen Zugängen wählen können.",
+    "en": "Whether learners can choose between modes of access themselves."
+   }
+  },
+  "adaptivitaet/uniform": {
+   "name": {
+    "de": "keine Anpassung",
+    "en": "no adaptation"
+   }
+  },
+  "adaptivitaet/udl": {
+   "name": {
+    "de": "Wahlmöglichkeiten nach Universal Design for Learning (UDL)",
+    "en": "Options according to Universal Design for Learning (UDL)"
+   },
+   "definition": {
+    "de": "Vorab angebotene Wahl bei Darstellung, Ausdruck und Beteiligung.",
+    "en": "Choice offered in advance for representation, expression and engagement."
+   }
+  },
+  "agentenrolle/lehrkraftrolle": {
+   "name": {
+    "de": "Rolle der Lehrkraft",
+    "en": "Role of the teacher"
+   },
+   "definition": {
+    "de": "Was die Lehrkraft in der Methode überwiegend tut.",
+    "en": "What the teacher mainly does in the method."
+   }
+  },
+  "agentenrolle/instrukteur": {
+   "name": {
+    "de": "Erklärende Person",
+    "en": "Instructor"
+   },
+   "definition": {
+    "de": "Erklärt, macht vor und leitet an.",
+    "en": "Explains, demonstrates and instructs."
+   }
+  },
+  "agentenrolle/moderator": {
+   "name": {
+    "de": "Moderation",
+    "en": "Facilitator"
+   },
+   "definition": {
+    "de": "Leitet Gespräch und Austausch, ohne den Inhalt vorzugeben.",
+    "en": "Guides discussion and exchange without dictating the content."
+   }
+  },
+  "agentenrolle/coach": {
+   "name": {
+    "de": "Lernbegleitung",
+    "en": "Coach"
+   },
+   "definition": {
+    "de": "Begleitet und berät, während die Lernenden selbst arbeiten.",
+    "en": "Supports and advises while the learners work on their own."
+   }
+  },
+  "agentenrolle/ko-lernende": {
+   "name": {
+    "de": "Mitlernende Person",
+    "en": "Co-learner"
+   },
+   "definition": {
+    "de": "Arbeitet gleichberechtigt an einer offenen Frage mit.",
+    "en": "Works on an open question as an equal participant."
+   }
+  },
+  "agentenrolle/ki-rolle": {
+   "name": {
+    "de": "Rolle eines KI-Systems",
+    "en": "Role of an AI system"
+   },
+   "definition": {
+    "de": "Wozu eine KI oder ein anderes technisches System eingesetzt wird.",
+    "en": "What an AI or other technical system is used for."
+   }
+  },
+  "agentenrolle/ki-keine": {
+   "name": {
+    "de": "keine KI",
+    "en": "no AI"
+   },
+   "definition": {
+    "de": "Die Methode kommt ohne KI-System aus.",
+    "en": "The method works without an AI system."
+   }
+  },
+  "agentenrolle/werkzeug": {
+   "name": {
+    "de": "Werkzeug",
+    "en": "Tool"
+   },
+   "definition": {
+    "de": "Erzeugt, sucht oder verarbeitet Inhalte, die die Lernenden weiterverwenden.",
+    "en": "Generates, searches for or processes content that the learners go on to use."
+   }
+  },
+  "agentenrolle/dialogpartner": {
+   "name": {
+    "de": "Gesprächspartner",
+    "en": "Dialogue partner"
+   },
+   "definition": {
+    "de": "Führt mit den Lernenden ein Gespräch zum Inhalt.",
+    "en": "Holds a conversation about the content with the learners."
+   }
+  },
+  "agentenrolle/feedbackgeber": {
+   "name": {
+    "de": "Rückmeldung",
+    "en": "Feedback provider"
+   },
+   "definition": {
+    "de": "Gibt Rückmeldung zu einer Arbeit oder Antwort.",
+    "en": "Gives feedback on a piece of work or an answer."
+   }
+  },
+  "agentenrolle/simulationsrolle": {
+   "name": {
+    "de": "Simulierte Figur",
+    "en": "Simulated character"
+   },
+   "definition": {
+    "de": "Spielt eine Person oder Rolle, mit der die Lernenden umgehen.",
+    "en": "Plays a person or role that the learners interact with."
+   }
+  },
+  "agentenrolle/belehrbarer-agent": {
+   "definition": {
+    "de": "Lernende erklären dem System den Stoff und lernen dabei selbst.",
+    "en": "Learners explain the content to the system and learn by doing so."
+   }
+  },
+  "agentenrolle/antwortgeber": {
+   "definition": {
+    "de": "Gibt fertige Lösungen aus. Die Denkarbeit wird ausgelagert.",
+    "en": "Provides finished solutions. The thinking is outsourced."
+   }
+  },
+  "anfrage__modus/ablauf": {
+   "name": {
+    "de": "Ganzer Ablauf",
+    "en": "Whole sequence"
+   },
+   "definition": {
+    "de": "Eine Stunde oder Einheit mit allen Schritten.",
+    "en": "A lesson or unit with all steps."
+   }
+  },
+  "anfrage__modus/phase": {
+   "name": {
+    "de": "Einzelne Phase",
+    "en": "Single phase"
+   },
+   "definition": {
+    "de": "Methoden für einen einzelnen Schritt, etwa den Einstieg.",
+    "en": "Methods for a single step, such as the lesson opening."
+   }
+  },
+  "aufgabenstruktur/wissensart": {
+   "name": {
+    "de": "Wissensart",
+    "en": "Type of knowledge"
+   },
+   "definition": {
+    "de": "Welche Art von Wissen oder Können die Aufgabe anspricht.",
+    "en": "Which type of knowledge or skill the task addresses."
+   }
+  },
+  "aufgabenstruktur/fakten": {
+   "definition": {
+    "de": "Einzelne Kenntnisse, Namen, Daten, Vokabeln.",
+    "en": "Individual facts, names, dates, vocabulary."
+   }
+  },
+  "aufgabenstruktur/konzepte": {
+   "definition": {
+    "de": "Begriffe, Zusammenhänge und Modelle.",
+    "en": "Terms, relationships and models."
+   }
+  },
+  "aufgabenstruktur/prozeduren": {
+   "definition": {
+    "de": "Verfahren, Techniken und Rechenwege.",
+    "en": "Procedures, techniques and calculation methods."
+   }
+  },
+  "aufgabenstruktur/metakognitiv": {
+   "name": {
+    "de": "Metakognitives Wissen",
+    "en": "Metacognitive knowledge"
+   },
+   "definition": {
+    "de": "Wissen über das eigene Lernen und über Strategien.",
+    "en": "Knowledge about one's own learning and about strategies."
+   }
+  },
+  "aufgabenstruktur/einstellungen": {
+   "definition": {
+    "de": "Haltungen, Werte und Interessen.",
+    "en": "Attitudes, values and interests."
+   }
+  },
+  "aufgabenstruktur/psychomotorik": {
+   "definition": {
+    "de": "Bewegungen und Handgriffe.",
+    "en": "Movements and manual skills."
+   }
+  },
+  "aufgabenstruktur/anforderungsbereich": {
+   "definition": {
+    "de": "Wie anspruchsvoll die Aufgabe ist, nach den Anforderungsbereichen der Bildungsstandards. Eine Methode deckt meist mehrere ab.",
+    "en": "How demanding the task is, according to the requirement levels of the German educational standards. A method usually covers several."
+   }
+  },
+  "aufgabenstruktur/problemstruktur": {
+   "definition": {
+    "de": "Wie klar Ziel, Mittel und Lösung umrissen sind.",
+    "en": "How clearly goal, means and solution are defined."
+   }
+  },
+  "aufgabenstruktur/wohlstrukturiert": {
+   "definition": {
+    "de": "Ziel und Lösungsweg sind klar umrissen, es gibt eine richtige Lösung.",
+    "en": "Goal and solution path are clearly defined, and there is one correct solution."
+   }
+  },
+  "aufgabenstruktur/schlecht-strukturiert": {
+   "name": {
+    "de": "offen strukturiert",
+    "en": "ill-structured"
+   },
+   "definition": {
+    "de": "Ziel, Mittel oder Lösung sind offen, mehrere Lösungen sind vertretbar.",
+    "en": "Goal, means or solution are open, and several solutions are defensible."
+   }
+  },
+  "aufgabenstruktur/aufgabenkontext": {
+   "definition": {
+    "de": "In welchen Zusammenhang die Aufgabe gestellt ist.",
+    "en": "In which setting the task is placed."
+   }
+  },
+  "aufgabenstruktur/abstrakt": {
+   "definition": {
+    "de": "Rein fachlich, ohne Bezug zu einer Situation.",
+    "en": "Purely subject-related, without reference to a situation."
+   }
+  },
+  "aufgabenstruktur/fall": {
+   "definition": {
+    "de": "Ein beschriebener Einzelfall.",
+    "en": "A described individual case."
+   }
+  },
+  "aufgabenstruktur/simulation": {
+   "definition": {
+    "de": "Eine nachgebildete Situation, in der gehandelt wird.",
+    "en": "A recreated situation in which learners act."
+   }
+  },
+  "aufgabenstruktur/authentisch": {
+   "definition": {
+    "de": "Eine echte Situation oder Anforderung außerhalb des Unterrichts.",
+    "en": "A real situation or demand outside the classroom."
+   }
+  },
+  "begleitziel/selbstregulation": {
+   "definition": {
+    "de": "Lernende planen, überwachen und bewerten ihr Lernen.",
+    "en": "Learners plan, monitor and evaluate their learning."
+   }
+  },
+  "begleitziel/sozial": {
+   "definition": {
+    "de": "Lernende arbeiten zusammen und schauen auf ihr Miteinander.",
+    "en": "Learners work together and pay attention to how they interact."
+   }
+  },
+  "begleitziel/sprache": {
+   "definition": {
+    "de": "Lernende lesen, schreiben und sprechen in der Sprache des Fachs.",
+    "en": "Learners read, write and speak in the language of the subject."
+   }
+  },
+  "beschreibungsstufe/s2": {
+   "definition": {
+    "de": "Benannte Methode mit Kontext, Problem, Lösung und wesentlichen Bestandteilen.",
+    "en": "Named method with context, problem, solution and essential components."
+   }
+  },
+  "beschreibungsstufe/s3": {
+   "definition": {
+    "de": "Zusammengefasstes Bündel mehrerer Merkmale.",
+    "en": "Condensed bundle of several features."
+   }
+  },
+  "beschreibungsstufe/s4": {
+   "definition": {
+    "de": "Eine einzelne Ausprägung, zum Beispiel „offen-entdeckend“.",
+    "en": "A single value, for example “open discovery”."
+   }
+  },
+  "beschreibungsstufe/s5": {
+   "definition": {
+    "de": "Ein Merkmal mit mehreren Ausprägungen, zum Beispiel der Anleitungsgrad.",
+    "en": "A feature with several values, for example the degree of guidance."
+   }
+  },
+  "beschreibungsstufe/s6": {
+   "definition": {
+    "de": "Eine Gruppe zusammengehöriger Merkmale.",
+    "en": "A group of related features."
+   }
+  },
+  "evidenzgrad/A": {
+   "name": {
+    "de": "A: gut belegt",
+    "en": "A: well supported"
+   }
+  },
+  "evidenzgrad/B": {
+   "name": {
+    "de": "B: teilweise belegt",
+    "en": "B: partly supported"
+   }
+  },
+  "evidenzgrad/C": {
+   "name": {
+    "de": "C: vorläufig",
+    "en": "C: preliminary"
+   },
+   "definition": {
+    "de": "Einzelne Studien oder nur eine theoretische Begründung.",
+    "en": "Individual studies or only a theoretical rationale."
+   }
+  },
+  "feedback/quelle": {
+   "definition": {
+    "de": "Von wem oder wovon die Rückmeldung kommt.",
+    "en": "Who or what the feedback comes from."
+   }
+  },
+  "feedback/peer": {
+   "name": {
+    "de": "Mitlernende",
+    "en": "Peers"
+   }
+  },
+  "feedback/selbstkontrolle": {
+   "name": {
+    "de": "Lernende selbst",
+    "en": "Learners themselves"
+   },
+   "definition": {
+    "de": "Die Lernenden prüfen ihre Arbeit selbst.",
+    "en": "The learners check their own work."
+   }
+  },
+  "feedback/system": {
+   "name": {
+    "de": "Programm oder KI",
+    "en": "Program or AI"
+   }
+  },
+  "feedback/zeitpunkt": {
+   "definition": {
+    "de": "Wann die Rückmeldung kommt.",
+    "en": "When the feedback comes."
+   }
+  },
+  "feedback/unmittelbar": {
+   "definition": {
+    "de": "Während der Arbeit oder direkt danach.",
+    "en": "During the work or immediately afterwards."
+   }
+  },
+  "feedback/verzoegert": {
+   "definition": {
+    "de": "Mit zeitlichem Abstand.",
+    "en": "After a delay."
+   }
+  },
+  "feedback/ebene": {
+   "definition": {
+    "de": "Worauf sich die Rückmeldung richtet, nach Hattie und Timperley (2007).",
+    "en": "What the feedback is directed at, according to Hattie and Timperley (2007)."
+   }
+  },
+  "feedback/aufgabenebene": {
+   "definition": {
+    "de": "Auf das Ergebnis: richtig, falsch, vollständig.",
+    "en": "At the result: correct, incorrect, complete."
+   }
+  },
+  "feedback/prozessebene": {
+   "definition": {
+    "de": "Auf den Lösungsweg und die Strategie.",
+    "en": "At the solution path and the strategy."
+   }
+  },
+  "feedback/selbstregulationsebene": {
+   "definition": {
+    "de": "Auf das eigene Planen, Überwachen und Prüfen.",
+    "en": "At one's own planning, monitoring and checking."
+   }
+  },
+  "feedback/informationsgehalt": {
+   "definition": {
+    "de": "Was die Rückmeldung mitteilt.",
+    "en": "What the feedback communicates."
+   }
+  },
+  "feedback/fb-elaboriert": {
+   "name": {
+    "de": "ausführlich erklärend",
+    "en": "elaborated"
+   }
+  },
+  "feedback/funktion": {
+   "definition": {
+    "de": "Wozu die Rückmeldung dient.",
+    "en": "What the feedback is for."
+   }
+  },
+  "feedback/formativ": {
+   "definition": {
+    "de": "Hilft beim Weiterlernen, ohne zu benoten.",
+    "en": "Helps with further learning without grading."
+   }
+  },
+  "feedback/summativ": {
+   "definition": {
+    "de": "Stellt am Ende fest, was erreicht wurde.",
+    "en": "Establishes at the end what has been achieved."
+   }
+  },
+  "feedback/bezugsnorm": {
+   "definition": {
+    "de": "Womit eine Leistung verglichen wird.",
+    "en": "What an achievement is compared with."
+   }
+  },
+  "interaktion/einzel": {
+   "name": {
+    "de": "Einzelarbeit",
+    "en": "Individual work"
+   },
+   "definition": {
+    "de": "Jede Person arbeitet für sich.",
+    "en": "Each person works on their own."
+   }
+  },
+  "interaktion/partner": {
+   "name": {
+    "de": "Partnerarbeit",
+    "en": "Pair work"
+   },
+   "definition": {
+    "de": "Zwei Lernende arbeiten zusammen.",
+    "en": "Two learners work together."
+   }
+  },
+  "interaktion/kleingruppe-kooperativ": {
+   "definition": {
+    "de": "Feste Rollen oder Regeln sichern, dass jede Person beiträgt.",
+    "en": "Fixed roles or rules ensure that every person contributes."
+   }
+  },
+  "interaktion/kleingruppe-unstrukturiert": {
+   "definition": {
+    "de": "Die Gruppe regelt selbst, wie sie zusammenarbeitet.",
+    "en": "The group decides for itself how to work together."
+   }
+  },
+  "interaktion/plenum-lehrergeleitet": {
+   "definition": {
+    "de": "Alle arbeiten gemeinsam, die Lehrkraft führt.",
+    "en": "Everyone works together, led by the teacher."
+   }
+  },
+  "interaktion/plenum-lernendengeleitet": {
+   "definition": {
+    "de": "Alle arbeiten gemeinsam, Lernende führen.",
+    "en": "Everyone works together, led by learners."
+   }
+  },
+  "komplexitaet/gering": {
+   "definition": {
+    "de": "Wenige Elemente, die sich einzeln lernen lassen.",
+    "en": "Few elements that can be learned separately."
+   }
+  },
+  "komplexitaet/mittel": {
+   "definition": {
+    "de": "Mehrere Elemente mit einigen Verbindungen.",
+    "en": "Several elements with some connections."
+   }
+  },
+  "komplexitaet/hoch": {
+   "definition": {
+    "de": "Viele Elemente, die nur im Zusammenhang verständlich sind.",
+    "en": "Many elements that can only be understood in relation to each other."
+   }
+  },
+  "kompositionsoperator/sequenz": {
+   "name": {
+    "de": "Nacheinander",
+    "en": "In sequence"
+   },
+   "definition": {
+    "de": "Bausteine folgen aufeinander.",
+    "en": "Building blocks follow one another."
+   }
+  },
+  "kompositionsoperator/parallel": {
+   "name": {
+    "de": "Nebeneinander",
+    "en": "In parallel"
+   }
+  },
+  "kompositionsoperator/schachtelung": {
+   "name": {
+    "de": "Ineinander",
+    "en": "Nested"
+   },
+   "definition": {
+    "de": "Ein Baustein füllt eine Phase eines größeren Bausteins.",
+    "en": "A building block fills a phase of a larger one."
+   }
+  },
+  "kompositionsoperator/alternative": {
+   "name": {
+    "de": "Wahlweise",
+    "en": "Alternatively"
+   },
+   "definition": {
+    "de": "Je nach Lernstand oder Wahl geht es unterschiedlich weiter.",
+    "en": "Depending on learning level or choice, the sequence continues differently."
+   }
+  },
+  "kompositionsoperator/wiederkehr": {
+   "name": {
+    "de": "Wiederkehrend",
+    "en": "Recurring"
+   },
+   "definition": {
+    "de": "Ein Baustein kommt mit Abstand mehrmals vor.",
+    "en": "A building block occurs several times with intervals in between."
+   }
+  },
+  "kompositionsoperator/verweis": {
+   "name": {
+    "de": "Als Ganzes eingebunden",
+    "en": "Embedded as a whole"
+   },
+   "definition": {
+    "de": "Ein vollständiges Vorhaben wird Teil eines größeren, etwa eine Reihe in einem Kurs.",
+    "en": "A complete undertaking becomes part of a larger one, such as a series within a course."
+   }
+  },
+  "lernzielniveau/erinnern": {
+   "definition": {
+    "de": "Wissen abrufen und wiedererkennen.",
+    "en": "Retrieve and recognize knowledge."
+   }
+  },
+  "lernzielniveau/verstehen": {
+   "definition": {
+    "de": "Bedeutung erfassen, erklären, zusammenfassen.",
+    "en": "Grasp, explain and summarize meaning."
+   }
+  },
+  "lernzielniveau/anwenden": {
+   "definition": {
+    "de": "Ein Verfahren in einer Situation ausführen.",
+    "en": "Carry out a procedure in a situation."
+   }
+  },
+  "lernzielniveau/analysieren": {
+   "definition": {
+    "de": "In Teile zerlegen und Beziehungen bestimmen.",
+    "en": "Break down into parts and determine relationships."
+   }
+  },
+  "lernzielniveau/bewerten": {
+   "definition": {
+    "de": "Anhand von Kriterien urteilen.",
+    "en": "Judge on the basis of criteria."
+   }
+  },
+  "lernzielniveau/erschaffen": {
+   "definition": {
+    "de": "Elemente zu etwas Neuem zusammenfügen.",
+    "en": "Put elements together to form something new."
+   }
+  },
+  "problem.structure/well_defined": {
+   "name": {
+    "de": "klar umrissenes Problem",
+    "en": "well-defined problem"
+   },
+   "definition": {
+    "de": "Ziel und Lösungsweg stehen fest, es gibt eine richtige Lösung.",
+    "en": "Goal and solution path are fixed, and there is one correct solution."
+   }
+  },
+  "problem.structure/ill_defined": {
+   "name": {
+    "de": "offenes Problem",
+    "en": "ill-defined problem"
+   },
+   "definition": {
+    "de": "Ziel, Mittel oder Lösung sind nicht vorgegeben.",
+    "en": "Goal, means or solution are not given."
+   }
+  },
+  "problem.structure/investigative": {
+   "name": {
+    "de": "Untersuchungsfrage",
+    "en": "investigative problem"
+   },
+   "definition": {
+    "de": "Eine Frage wird mit eigenen Daten, Versuchen oder Quellen geklärt.",
+    "en": "A question is answered with one's own data, experiments or sources."
+   }
+  },
+  "problem.structure/diagnostic": {
+   "name": {
+    "de": "Diagnoseproblem",
+    "en": "diagnostic problem"
+   },
+   "definition": {
+    "de": "Die Ursache eines Fehlers oder Befunds wird gesucht.",
+    "en": "The cause of an error or finding is sought."
+   }
+  },
+  "problem.structure/design": {
+   "name": {
+    "de": "Gestaltungsproblem",
+    "en": "design problem"
+   },
+   "definition": {
+    "de": "Ein Produkt oder eine Lösung wird nach Anforderungen entworfen.",
+    "en": "A product or solution is designed to meet requirements."
+   }
+  },
+  "problem.structure/ideation": {
+   "name": {
+    "de": "Ideensuche",
+    "en": "ideation problem"
+   },
+   "definition": {
+    "de": "Möglichst viele verschiedene Ideen werden gesucht.",
+    "en": "As many different ideas as possible are sought."
+   }
+  },
+  "problem.structure/decision": {
+   "name": {
+    "de": "Entscheidungsproblem",
+    "en": "decision problem"
+   },
+   "definition": {
+    "de": "Zwischen mehreren Möglichkeiten wird begründet gewählt.",
+    "en": "A reasoned choice is made between several options."
+   }
+  },
+  "problem.structure/argumentative": {
+   "name": {
+    "de": "Streitfrage",
+    "en": "argumentative problem"
+   },
+   "definition": {
+    "de": "Positionen werden mit Gründen vertreten und abgewogen.",
+    "en": "Positions are defended with reasons and weighed up."
+   }
+  },
+  "raumtyp/fachraum": {
+   "definition": {
+    "de": "Labor, Werkstatt, Lehrküche, Musikraum oder Übungsraum mit fachlicher Ausstattung, ohne dass die Art näher bestimmt ist.",
+    "en": "Lab, workshop, teaching kitchen, music room or practice room with specialist equipment, without the type being specified."
+   }
+  },
+  "raumzeit/ort": {
+   "definition": {
+    "de": "Ob sich Lernende und Lehrkraft am selben Ort befinden.",
+    "en": "Whether learners and teacher are in the same location."
+   }
+  },
+  "raumzeit/zeit": {
+   "definition": {
+    "de": "Ob alle zur selben Zeit lernen.",
+    "en": "Whether everyone learns at the same time."
+   }
+  },
+  "raumzeit/asynchron": {
+   "definition": {
+    "de": "Zu verschiedenen Zeiten, jede Person im eigenen Takt.",
+    "en": "At different times, each person at their own pace."
+   }
+  },
+  "sequenzlogik/reihenfolge": {
+   "definition": {
+    "de": "Ob zuerst erklärt oder zuerst ein Problem bearbeitet wird.",
+    "en": "Whether explanation or work on a problem comes first."
+   }
+  },
+  "sequenzlogik/instruktion-vor-problem": {
+   "definition": {
+    "de": "Erst wird erklärt, dann angewendet.",
+    "en": "First explanation, then application."
+   }
+  },
+  "sequenzlogik/problem-vor-instruktion": {
+   "definition": {
+    "de": "Erst wird ein Problem versucht, dann erklärt.",
+    "en": "First an attempt at a problem, then explanation."
+   }
+  },
+  "sequenzlogik/blockung": {
+   "name": {
+    "de": "Mischung der Übungen",
+    "en": "Mixing of practice"
+   },
+   "definition": {
+    "de": "Ob gleiche oder verschiedene Aufgabentypen aufeinander folgen.",
+    "en": "Whether tasks of the same or of different types follow one another."
+   }
+  },
+  "sequenzlogik/geblockt": {
+   "definition": {
+    "de": "Gleiche Aufgabentypen hintereinander.",
+    "en": "Tasks of the same type one after another."
+   }
+  },
+  "sequenzlogik/verschachtelt": {
+   "definition": {
+    "de": "Verschiedene Aufgabentypen im Wechsel.",
+    "en": "Different task types in alternation."
+   }
+  },
+  "sequenzlogik/verteilung": {
+   "name": {
+    "de": "Verteilung über die Zeit",
+    "en": "Distribution over time"
+   },
+   "definition": {
+    "de": "Ob am Stück oder mit Abstand geübt wird.",
+    "en": "Whether practice takes place in one go or with intervals."
+   }
+  },
+  "sequenzlogik/massiert": {
+   "name": {
+    "de": "am Stück",
+    "en": "massed"
+   },
+   "definition": {
+    "de": "Das Üben liegt in einer zusammenhängenden Zeit.",
+    "en": "Practice is concentrated in one continuous period."
+   }
+  },
+  "sequenzlogik/verteilt": {
+   "definition": {
+    "de": "Das Üben ist auf mehrere Termine mit Abstand verteilt.",
+    "en": "Practice is spread over several sessions with intervals."
+   }
+  },
+  "sprachniveau/b1": {
+   "definition": {
+    "de": "Selbstständige Sprachverwendung, im Alltag sicher.",
+    "en": "Independent use of the language, secure in everyday life."
+   }
+  },
+  "sprachniveau/b2": {
+   "definition": {
+    "de": "Selbstständige Sprachverwendung, auch zu Fachthemen.",
+    "en": "Independent use of the language, including specialist topics."
+   }
+  },
+  "steuerungstraeger/geteilt": {
+   "name": {
+    "de": "gemeinsam",
+    "en": "jointly"
+   },
+   "definition": {
+    "de": "Lehrkraft und Lernende entscheiden zusammen.",
+    "en": "Teacher and learners decide together."
+   }
+  },
+  "vorwissen/gering": {
+   "definition": {
+    "de": "Das Thema ist weitgehend neu.",
+    "en": "The topic is largely new."
+   }
+  },
+  "vorwissen/mittel": {
+   "definition": {
+    "de": "Grundlagen sind vorhanden.",
+    "en": "The basics are in place."
+   }
+  },
+  "vorwissen/hoch": {
+   "definition": {
+    "de": "Das Thema ist gut bekannt.",
+    "en": "The topic is well known."
+   }
+  },
+  "weltbezug/gegenstand": {
+   "name": {
+    "de": "Gegenstand und Material",
+    "en": "Subject matter and material"
+   },
+   "definition": {
+    "de": "Mit einer Sache: Text, Material, Aufgabe, Phänomen.",
+    "en": "With a thing: text, material, task, phenomenon."
+   }
+  },
+  "weltbezug/andere": {
+   "name": {
+    "de": "Andere Menschen",
+    "en": "Other people"
+   },
+   "definition": {
+    "de": "Mit anderen Personen und dem Miteinander.",
+    "en": "With other people and how they interact."
+   }
+  },
+  "weltbezug/selbst": {
+   "name": {
+    "de": "Die eigene Person",
+    "en": "Oneself"
+   },
+   "definition": {
+    "de": "Mit sich selbst, dem eigenen Lernen oder Erleben.",
+    "en": "With oneself, one's own learning or experience."
+   }
+  },
+  "weltbezug/gesellschaft": {
+   "definition": {
+    "de": "Mit gesellschaftlichen Fragen und Gruppen außerhalb der Lerngruppe.",
+    "en": "With social issues and groups outside the learning group."
+   }
+  },
+  "zielart/fakten": {
+   "definition": {
+    "de": "Einzelne Kenntnisse behalten und abrufen.",
+    "en": "Retain and retrieve individual facts."
+   }
+  },
+  "zielart/konzepte": {
+   "definition": {
+    "de": "Begriffe und Zusammenhänge verstehen.",
+    "en": "Understand terms and relationships."
+   }
+  },
+  "zielart/prozeduren": {
+   "definition": {
+    "de": "Ein Verfahren sicher und geläufig ausführen.",
+    "en": "Carry out a procedure confidently and fluently."
+   }
+  },
+  "zielart/problemloesen": {
+   "definition": {
+    "de": "Für neue Probleme selbst einen Weg finden.",
+    "en": "Find one's own way to solve new problems."
+   }
+  },
+  "zielart/urteilen": {
+   "name": {
+    "de": "Urteilen und Werten",
+    "en": "Judging and valuing"
+   },
+   "definition": {
+    "de": "Zu einer strittigen Frage oder einem Werk begründet Stellung nehmen.",
+    "en": "Take a reasoned position on a controversial question or a work."
+   }
+  },
+  "zielart/gestalten": {
+   "definition": {
+    "de": "Ein eigenes Werk oder Produkt herstellen.",
+    "en": "Produce a work or product of one's own."
+   }
+  },
+  "zielart/handlung": {
+   "definition": {
+    "de": "Eine berufliche Aufgabe vollständig ausführen.",
+    "en": "Carry out a vocational task in full."
+   }
+  },
+  "zielart/bewegung": {
+   "definition": {
+    "de": "Eine Bewegung oder einen Handgriff lernen.",
+    "en": "Learn a movement or manual skill."
+   }
+  },
+  "zielart/kondition": {
+   "definition": {
+    "de": "Körperliche Leistungsfähigkeit verbessern.",
+    "en": "Improve physical performance."
+   }
+  },
+  "zielart/erfahrung": {
+   "definition": {
+    "de": "Eigene Erfahrungen und Haltungen zum Ausgangspunkt nehmen und überdenken.",
+    "en": "Take one's own experiences and attitudes as the starting point and reflect on them."
+   }
+  },
+  "zielart/rezeption": {
+   "definition": {
+    "de": "Ein Werk oder einen Text aufnehmen, verstehen und deuten.",
+    "en": "Take in, understand and interpret a work or text."
+   }
+  },
+  "zielart/simulation": {
+   "definition": {
+    "de": "In einer nachgebildeten Situation handeln und die Folgen auswerten.",
+    "en": "Act in a recreated situation and evaluate the consequences."
+   }
+  },
+  "typisierung__action_levels/ebene.block": {
+   "name": {
+    "de": "Block (mehrstündig)",
+    "en": "Block (several hours)"
+   }
+  },
+  "methode/flipped": {
+   "definition": {
+    "de": "Neuer Inhalt wird vorab selbstständig erarbeitet. Die gemeinsame Zeit beginnt mit einem kurzen Abruf und dient dann der aktiven Anwendung.",
+    "en": "New content is worked through independently beforehand. The shared time starts with brief retrieval and is then used for active application."
+   }
+  },
+  "methode/fuenf-e-zyklus": {
+   "definition": {
+    "de": "Fünf Phasen für naturwissenschaftliches und konzeptorientiertes Lernen, vom Erkunden über die Klärung bis zur Anwendung und Prüfung.",
+    "en": "Five phases for science and concept-oriented learning, from exploring through clarification to application and assessment."
+   }
+  },
+  "methode/ki-chat": {
+   "definition": {
+    "de": "Lernende lassen Aufgaben ohne Anleitung von einem KI-Chatbot lösen. Dient im Katalog als Vergleich, weil dabei kein verlässlicher Lernfortschritt entsteht.",
+    "en": "Learners have tasks solved by an AI chatbot without guidance. Included in the catalog for comparison, because it does not lead to reliable learning progress."
+   }
+  },
+  "methode/productive-failure": {
+   "definition": {
+    "de": "Lernende suchen zuerst selbst nach Lösungen, auch wenn sie dabei scheitern. Danach werden ihre Versuche verglichen und die richtige Lösung erklärt.",
+    "en": "Learners first look for solutions themselves, even if they fail. Their attempts are then compared and the correct solution is explained."
+   }
+  },
+  "methode/unangeleitete-gruppenarbeit": {
+   "definition": {
+    "de": "Kleingruppen arbeiten offen an einem Thema, ohne feste Rollen und ohne geregelten Ablauf. Dient im Katalog als Vergleich zum strukturierten kooperativen Lernen.",
+    "en": "Small groups work openly on a topic without fixed roles and without a regulated procedure. Included in the catalog for comparison with structured cooperative learning."
+   }
+  },
+  "merkmal/lernstandskenntnis/unbekannt": {
+   "name": {
+    "de": "nicht erhoben oder unbekannt",
+    "en": "not assessed or unknown"
+   }
+  },
+  "merkmal/zielstruktur/zieldifferent": {
+   "name": {
+    "de": "einzelne haben eigene Ziele",
+    "en": "some have their own goals"
+   }
+  },
+  "merkmal/unterschied/leistung": {
+   "name": {
+    "de": "verschieden leistungsstark, ohne nähere Angabe",
+    "en": "differing levels of performance, without further details"
+   }
+  },
+  "merkmal/verfahren/experiment": {
+   "name": {
+    "de": "ein Versuch",
+    "en": "an experiment"
+   }
+  },
+  "merkmal/verfahren/projekt": {
+   "name": {
+    "de": "eine Projektarbeit",
+    "en": "project work"
+   }
+  }
+ }
+}

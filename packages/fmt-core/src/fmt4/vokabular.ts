@@ -160,6 +160,23 @@ const vergleichstexte = (w: Wert): string[] => [
  */
 export const vokabularDatei = (id: string): string => id.replace(/[/:]/g, '__');
 
+/** Lesbare Seiten der veröffentlichten Vokabulare (Repo Szenariobaukasten-Vokabulare). Die Begriffe selbst heißen `<NS>vocab/…`. */
+export const VOKABULAR_SEITEN = 'https://vocabs.szenariobaukasten.de/';
+
+/** Gruppen mit eigenem veröffentlichtem Vokabular; die übrigen `gruppe__teil` stehen dort nur im Vokabular der Gruppe. */
+const EIGENE_TEILE = ['typisierung', 'anfrage'];
+
+/**
+ * Seite eines Vokabulars oder Begriffs (`datei` wie in {@link vokabularDatei}) auf {@link VOKABULAR_SEITEN}; undefined für
+ * Crosswalks, die dort durch Kopien der OpenEduHub-Vokabulare ersetzt sind.
+ */
+export function vokabularSeite(datei: string, code?: string): string | undefined {
+  const [gruppe, teil] = datei.split('__');
+  if (gruppe === 'crosswalk') return undefined;
+  const ordner = teil && !EIGENE_TEILE.includes(gruppe) ? gruppe : datei;
+  return `${VOKABULAR_SEITEN}${ordner}/${code ? encodeURIComponent(code) : ''}`;
+}
+
 export function createVokabulardienst(data: Fmt4Data, aufloesung: Pick<Begriffsaufloesung, 'aufloesen'>) {
   const facetten = new Map<string, Facette>([...data.facetten, ...data.szenarioFacetten].map((f) => [f.id, f]));
   const felder = new Map(data.anfragevertrag.map((a) => [a.feld, a]));

@@ -419,8 +419,8 @@ export function importArrangementJson(
     return {
       ok: true,
       arrangement: {
-        '@context': parsed['@context'] || 'https://w3id.org/fmt/context.jsonld',
-        '@id': parsed['@id'] || 'https://w3id.org/fmt/plan/import',
+        '@context': parsed['@context'] || 'https://w3id.org/szenariobaukasten/context.jsonld',
+        '@id': parsed['@id'] || 'https://w3id.org/szenariobaukasten/plan/import',
         typ: 'Arrangement',
         name: parsed.name || 'Importiertes Arrangement',
         reichweite: parsed.reichweite || 'r3',

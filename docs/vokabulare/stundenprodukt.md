@@ -8,8 +8,8 @@ Was steht am Ende der Hauptarbeit? Szenario-Merkmal der Stunde (Anfragefeld, Ket
 |---|---|---|---|
 | `ergebnissicherung` | Ergebnissicherung | Gemeinsam gesicherte Ergebnisse (Tafelbild, Merksatz, Merkblatt, Plakat mit Ergebnissen). |  |
 | `loesung` | Lösung | Gelöste Aufgaben oder ein gefundener Lösungsweg. |  |
-| `eigenes-werk` | Eigenes Werk | Ein Text, Objekt, Medienprodukt je Person oder Team. | `relatedMatch https://w3id.org/fmt/vocab/nachweisform/produkt` |
-| `gemeinsames-vorhaben` | Gemeinsames Vorhaben | Ein geplantes oder umgesetztes Projekt mit echtem Nutzen über die Stunde hinaus. | `relatedMatch https://w3id.org/fmt/vocab/nachweisform/produkt` |
+| `eigenes-werk` | Eigenes Werk | Ein Text, Objekt, Medienprodukt je Person oder Team. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/nachweisform/produkt` |
+| `gemeinsames-vorhaben` | Gemeinsames Vorhaben | Ein geplantes oder umgesetztes Projekt mit echtem Nutzen über die Stunde hinaus. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/nachweisform/produkt` |
 | `urteil` | Urteil | Eine begründete Position oder Entscheidung. |  |
 | `keines` | Kein Produkt | Weder etwas gesichert noch hergestellt (z. B. Training, Spiel, Gespräch ohne Sicherung). |  |
 

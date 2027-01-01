@@ -96,7 +96,7 @@ describe('React UI Components (PartiturView & TimelineBandSvg)', () => {
         typ: 'Sequenz',
         teile: [
           { typ: 'Einsatz', baustein: 'advance-organizer', dauerMin: 10 },
-          { typ: 'Verweis', arrangement: 'https://w3id.org/fmt/beispiel/dichte-reihe' },
+          { typ: 'Verweis', arrangement: 'https://w3id.org/szenariobaukasten/beispiel/dichte-reihe' },
           { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6 }
         ]
       }

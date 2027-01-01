@@ -2,10 +2,13 @@
  * FMT 4.1 – Lader: Facettenregister, Anfragevertrag, Profile und Vokabulare aus data/fmt4 (und den Quellen, auf die das
  * Register verweist).
  */
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { loadFmt4Data } from '../../src/fmt4/laden.js';
+import { MEASURE_EFFORT_ORDER, MEASURE_LEVEL_ORDER } from '../../src/differentiationMetadata.js';
+import { GRUNDLAGE_KLARTEXT } from '../../src/regeln.js';
 import { KATALOG } from '../neuaufnahmen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
@@ -29,6 +32,16 @@ describe('FMT 4.1 Lader', () => {
     expect(D.vokabulare['crosswalk:oeh-didacticPlanningTools'].werte).toHaveLength(240);
     expect(D.vokabulare.actions).toMatchObject({ quelle: 'vokabulardatei' });
     expect(D.vokabulare['typisierung:instrument_classes'].werte.map((w) => w.code)).toContain('klasse.methode');
+  });
+
+  it('Wertelisten außerhalb des Registers sind Vokabulare und vollständig', () => {
+    const codes = (id: string) => D.vokabulare[id].werte.map((w) => w.code).sort();
+    expect(codes('grundlage')).toEqual(Object.keys(GRUNDLAGE_KLARTEXT).sort());
+    expect(codes('umsetzungsebene')).toEqual(Object.keys(MEASURE_LEVEL_ORDER).sort());
+    expect(codes('vorbereitungsaufwand')).toEqual(Object.keys(MEASURE_EFFORT_ORDER).sort());
+    expect(D.vokabulare['w-feld'].werte).toHaveLength(9);
+    const ketten = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ketten.json'), 'utf8')) as Array<{ schritte: Array<{ aufgabentyp?: string[] }> }>;
+    expect([...new Set(ketten.flatMap((k) => k.schritte.flatMap((x) => x.aufgabentyp ?? [])))].sort()).toEqual(codes('aufgabentyp'));
   });
 
   it('Werte tragen Bezeichnung, Definition, altLabels und Verweise', () => {

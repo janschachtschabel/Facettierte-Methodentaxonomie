@@ -48,7 +48,12 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
     expect(von('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')).toBe('http://www.w3.org/1999/02/22-rdf-syntax-ns#Property');
     expect(von('http://www.w3.org/2000/01/rdf-schema#domain')).toBe(NS + 'ns#Evidenzaussage');
     expect(von('http://www.w3.org/2000/01/rdf-schema#comment')).toMatch(/methode, prinzip, programm/);
-    expect(readJson<{ '@context': Record<string, unknown> }>('context.jsonld')['@context'].evidenzBezug).toBe('fmt:evidenzBezug');
+    const ctx = readJson<{ '@context': Record<string, unknown> }>('context.jsonld')['@context'];
+    expect(ctx.evidenzBezug).toMatchObject({ '@id': 'fmt:evidenzBezug' });
+    // Kennungen mit Vokabular werden zu dessen Begriffen, nicht zu ns#-Termen oder bloßem Text
+    for (const [prop, schema] of [['lernzielniveau', 'lernzielniveau'], ['dqr', 'dqr'], ['handlung', 'actions'], ['handlungNeben', 'actions'], ['aufgabentyp', 'aufgabentyp'], ['schrittklasse', 'schrittklasse'], ['quelltyp', 'quelltyp'], ['evidenzBezug', 'evidenzbezug']]) {
+      expect(ctx[prop]).toMatchObject({ '@type': '@vocab', '@context': { '@vocab': `${NS}vocab/${schema}/` } });
+    }
   });
 
   it('parses all SKOS vocabularies and ontology as valid Turtle with creator & CC-BY 4.0 license', () => {
@@ -293,7 +298,7 @@ describe('SKOS-Export für SKOHub vollständig (U1)', () => {
     for (const id of ['materialbedarf', 'materialfunktion', 'materialherkunft', 'materialanforderung']) {
       const text = read(`vocabs/entwurf/${id}.ttl`);
       expect(text).toContain('Status: Entwurf');
-      expect(text).toContain(`<https://w3id.org/fmt/vocab/${id}/> a skos:ConceptScheme`);
+      expect(text).toContain(`<https://w3id.org/szenariobaukasten/vocab/${id}/> a skos:ConceptScheme`);
     }
     expect(read('vocabs/entwurf/materialfunktion.ttl')).toContain(
       'skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/'
