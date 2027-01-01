@@ -120,6 +120,7 @@ export const schrittwahl: {
   gelesen: boolean;
   phasenteil: boolean;
   schrittFaktor: number;
+  hauptschrittFrei: boolean;
   spezialRegel: 'an' | 'eng' | 'aus';
   leitmethode: 'aus' | 'erste' | 'summe' | 'minuten';
   leitAnzahl: number;
@@ -135,7 +136,11 @@ export const schrittwahl: {
   // Zeitregel je Schritt: Eine Methode gilt als passend für den Schritt, wenn ihre Mindestdauer höchstens das
   // schrittFaktor-Fache der Schrittzeit ist (FMT_SCHRITT_FAKTOR). 1,5 seit 31.12.: WLO-Methode im Plan 8,7 → 11,1 %,
   // Prüffälle 7,5 → 10,7 %, gesichert; Pläne nicht länger, keine Methode unter ihrer Mindestdauer (schrittwahl/ERGEBNIS.md 1b).
-  schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 1.5),
+  // 2 seit 1.1.2027, zusammen mit hauptschrittFrei: WLO +1,4 (0,6 bis 2,0), zurückgehaltene Abläufe +0,3 (0,2 bis 0,4), nirgends
+  // gesichert schlechter. 2,5 brächte an WLO mehr, aber gesichert mehr stumme Impulse (docs/qualitaet/2027-01-01-zeitregeln.md).
+  schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 2),
+  // Im Hauptschritt sperrt nur die restliche Stundenzeit, nicht die Schrittzeit (FMT_HAUPTSCHRITT_FREI=aus: auch dort der Faktor).
+  hauptschrittFrei: !(typeof process !== 'undefined' && process.env?.FMT_HAUPTSCHRITT_FREI === 'aus'),
   // Spezialisierte Methode ohne Anlass kommt in Arbeitsphasen nach hinten (Regel vom 11.12.). Seit 31.12. „eng“: nur noch für
   // SPEZIAL_NUR_MIT_ANLASS (FMT_SPEZIALREGEL=an alle, =aus keine). Gemessen: ×1,5 mit Regel aus WLO-Methode im Plan 8,7 → 16,0 %,
   // Prüffälle 7,5 → 14,6 %, gesichert; Gegenprobe (Sonnet, 257 Fälle): neu gewählte spezialisierte Methoden „passt gut“ 37,2 %
@@ -3129,7 +3134,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       };
       // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
       const schwach = (b: Baustein) => !currentMentions.has(b.kennung) && !gebunden(step) && fremd(b);
-      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap * schrittwahl.schrittFaktor;
+      const schrittzeitFrei = schrittwahl.hauptschrittFrei && step.rolle === 'haupt';
+      const passtSchritt = (b: Baustein) => stepCap == null || schrittzeitFrei || b.dauerMin <= stepCap * schrittwahl.schrittFaktor;
       const geordnet = cands.some(schwach)
         ? [
           ...cands.filter((b) => !stark(b) && !schwach(b) && passtSchritt(b)),
