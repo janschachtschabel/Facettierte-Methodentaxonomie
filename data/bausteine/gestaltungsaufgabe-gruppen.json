@@ -100,7 +100,7 @@
   "nachbedingung": [
     "transfer-gezeigt"
   ],
-  "dauerMin": 45,
+  "dauerMin": 30,
   "dauerMax": 90,
   "gruppeMin": 6,
   "gruppeMax": 35,

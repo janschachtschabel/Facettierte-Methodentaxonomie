@@ -33,7 +33,7 @@
   },
   "ausfuehrung": {
     "dauer": {
-      "min": 45,
+      "min": 30,
       "max": 90
     },
     "gruppe": {
@@ -1111,6 +1111,19 @@
             "quelle": "fmt2.1"
           }
         ]
+      },
+      {
+        "id": "H2-dauer",
+        "facette": "ausfuehrung.dauer.min",
+        "vorher": [
+          45
+        ],
+        "nachher": [
+          30
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Ein kleines Produkt entsteht in einem Schritt. Vorgeschlagen waren 20 min, für Entwurf, Umsetzung und Rückmeldung zu knapp."
       }
     ]
   }

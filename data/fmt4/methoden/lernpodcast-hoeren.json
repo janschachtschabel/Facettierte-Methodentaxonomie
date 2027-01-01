@@ -295,6 +295,16 @@
       "kraft": "hart"
     },
     {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "kraft": "hart",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "teacher.role",
       "wert": "coach",
       "rolle": "angebot",
@@ -913,6 +923,31 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt"
+      },
+      {
+        "id": "H2-delivery.time",
+        "facette": "delivery.time",
+        "vorher": [
+          "asynchron"
+        ],
+        "nachher": [
+          "asynchron",
+          "synchron"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Die Durchführung nennt gemeinsames Hören.",
+        "aussagen_vorher": [
+          {
+            "facette": "delivery.time",
+            "wert": "asynchron",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
       }
     ]
   }

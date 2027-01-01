@@ -15,7 +15,9 @@
   ],
   "fachbereich": [
     "nawi-technik",
-    "mathe-informatik"
+    "mathe-informatik",
+    "gesellschaft",
+    "sprachen"
   ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"

@@ -336,6 +336,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "task.demand_level",
       "wert": "afb1",
       "rolle": "angebot",
@@ -358,15 +367,6 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "fmt2.1"
-    },
-    {
-      "facette": "learning_state.requires",
-      "wert": "erstwissen-ungesichert",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
     },
     {
       "facette": "learning_state.produces",
@@ -412,33 +412,7 @@
     },
     {
       "facette": "education.sector",
-      "wert": "sek2",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "eignung": "not_recommended",
-      "grund": {
-        "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
-        "grundlage": "S"
-      }
-    },
-    {
-      "facette": "education.sector",
       "wert": "hochschule",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "eignung": "not_recommended",
-      "grund": {
-        "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
-        "grundlage": "S"
-      }
-    },
-    {
-      "facette": "education.sector",
-      "wert": "erwachsenenbildung",
       "rolle": "hinweis",
       "stand": "aktiv",
       "review": "entwurf",
@@ -911,6 +885,118 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Vergleich in Wettbewerb oder Rangfolge"
+      },
+      {
+        "id": "H2-learning_state.requires",
+        "facette": "learning_state.requires",
+        "vorher": [
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Das Spiel wiederholt auch Stoff früherer Stunden und steht dann am Anfang.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.requires",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
+      },
+      {
+        "id": "H2-education.sector",
+        "facette": "education.sector",
+        "vorher": [
+          "sek2",
+          "hochschule",
+          "erwachsenenbildung"
+        ],
+        "nachher": [
+          "hochschule"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Die Begründung nennt nur, wo Lernspiele üblich sind, kein Hindernis.",
+        "aussagen_vorher": [
+          {
+            "facette": "education.sector",
+            "wert": "sek2",
+            "rolle": "hinweis",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "eignung": "not_recommended",
+            "grund": {
+              "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
+              "grundlage": "S"
+            }
+          },
+          {
+            "facette": "education.sector",
+            "wert": "hochschule",
+            "rolle": "hinweis",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "eignung": "not_recommended",
+            "grund": {
+              "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
+              "grundlage": "S"
+            }
+          },
+          {
+            "facette": "education.sector",
+            "wert": "erwachsenenbildung",
+            "rolle": "hinweis",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "eignung": "not_recommended",
+            "grund": {
+              "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
+              "grundlage": "S"
+            }
+          }
+        ]
+      },
+      {
+        "id": "H2-task.knowledge_type",
+        "facette": "task.knowledge_type",
+        "vorher": [
+          "fakten",
+          "prozeduren"
+        ],
+        "nachher": [
+          "fakten",
+          "prozeduren",
+          "konzepte"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Zuordnungs- und Domino-Spiele üben auch Begriffe und Zusammenhänge.",
+        "aussagen_vorher": [
+          {
+            "facette": "task.knowledge_type",
+            "wert": "fakten",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "task.knowledge_type",
+            "wert": "prozeduren",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

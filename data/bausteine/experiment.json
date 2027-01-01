@@ -109,7 +109,7 @@
     "gefahrstoff-ungeschuetzt",
     "rechnerraum"
   ],
-  "dauerMin": 30,
+  "dauerMin": 20,
   "dauerMax": 90,
   "gruppeMin": 6,
   "gruppeMax": 32,

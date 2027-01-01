@@ -2645,5 +2645,10 @@
     "gruppe": "teilgruppen",
     "grund": "a",
     "beleg": "Gruppen-Karussell braucht Platz zum Umhergehen (Berichtigung 2026-12-26) und wird der Gruppe mit Bewegungseinschränkung nicht mehr vorgeschlagen, stattdessen das kooperative Skript"
+  },
+  {
+    "id": "lernspiel",
+    "grund": "a",
+    "beleg": "Ausschluss für Sekundarstufe II und Erwachsenenbildung zurückgenommen, Wissensart konzepte ergänzt (Berichtigung 2027-01-01, H2)"
   }
 ]
