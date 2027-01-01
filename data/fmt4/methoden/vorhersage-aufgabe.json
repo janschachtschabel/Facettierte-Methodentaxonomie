@@ -75,24 +75,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "subject.area",
-      "wert": "gesellschaft",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
-    },
-    {
-      "facette": "subject.area",
-      "wert": "sprachen",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
-    },
-    {
       "facette": "requirements.literacy",
       "wert": "schreibt",
       "rolle": "bedingung",
@@ -925,41 +907,6 @@
             "review": "entwurf",
             "quelle": "fmt2.1",
             "kraft": "hart"
-          }
-        ]
-      },
-      {
-        "id": "H2-subject.area",
-        "facette": "subject.area",
-        "vorher": [
-          "nawi-technik",
-          "mathe-informatik"
-        ],
-        "nachher": [
-          "nawi-technik",
-          "mathe-informatik",
-          "gesellschaft",
-          "sprachen"
-        ],
-        "angewendet": "2027-01-01",
-        "entschieden_von": "claude",
-        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Die Durchführung nennt Situation und Bild neben dem Versuchsaufbau.",
-        "aussagen_vorher": [
-          {
-            "facette": "subject.area",
-            "wert": "nawi-technik",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
-          },
-          {
-            "facette": "subject.area",
-            "wert": "mathe-informatik",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
           }
         ]
       }

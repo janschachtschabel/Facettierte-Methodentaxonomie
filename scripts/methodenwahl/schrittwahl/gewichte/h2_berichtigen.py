@@ -17,7 +17,8 @@ FACH, RAUM, ANLASS, STUFE = 'subject.area', 'requirements.space', 'selection.occ
 # Nicht übernommen, weil der Methodentext den heutigen Wert stützt oder die Pläne der Qualitätsfälle schlechter wurden; dort ist die Regel zu streng:
 #   messreihe-auswertung Raum (Messgeräte sind nötig), klassenspaziergang Raum (Hinweis nennt Bewegungsfläche; sonst Einstieg in der Lehrküche),
 #   brainstorming Anlass (sonst Einstieg in Übungsstunden zu Verfahren), gestaltungsaufgabe-gruppen Fach (verdrängt sonst Schreibaufgaben und fehlt in Kunst),
-#   kreatives-schreiben und vorhersage-aufgabe „übergreifend“ (verlieren sonst ihren Platz im Kernfach; stattdessen Fachbereiche ergänzt)
+#   kreatives-schreiben „übergreifend“ (verliert sonst seinen Platz im Kernfach; stattdessen Gesellschaft ergänzt),
+#   vorhersage-aufgabe Fach und tafelbild-entwicklung Lernfunktion (ändern viele Trainingspläne ohne Gewinn und verdrängen an zurückgehaltenen Abläufen passendere Methoden)
 # (Methode, Facette, Werte weg, Werte dazu, Grund)
 AUSSAGEN = [
     ('messreihe-auswertung', FACH, [], ['mathe-informatik'], 'Daten erheben und auswerten gehört auch zur Mathematik.'),
@@ -28,10 +29,8 @@ AUSSAGEN = [
     ('lernspiel', 'task.knowledge_type', [], ['konzepte'], 'Zuordnungs- und Domino-Spiele üben auch Begriffe und Zusammenhänge.'),
     ('schnitzeljagd', RAUM, ['aussenort'], [], 'Der Raumhinweis nennt Klassenraum, Schulgebäude oder Außengelände.'),
     ('kreatives-schreiben', FACH, [], ['gesellschaft'], 'Die Kurzbeschreibung nennt Fachinhalte neben literarischen Stoffen.'),
-    ('vorhersage-aufgabe', FACH, [], ['gesellschaft', 'sprachen'], 'Die Durchführung nennt Situation und Bild neben dem Versuchsaufbau.'),
     ('lernpodcast-hoeren', 'delivery.time', [], ['synchron'], 'Die Durchführung nennt gemeinsames Hören.'),
     ('gedankenexperiment', STUFE, ['primar'], [], 'Mit Bild oder Geschichte und Leitfragen wird es auch in der Grundschule eingesetzt.'),
-    ('tafelbild-entwicklung', 'method.function', [], ['verstehen'], 'Das Tafelbild ordnet Beziehungen zwischen Begriffen.'),
 ]
 # (Methode, neue Mindestdauer, Grund)
 DAUER = [

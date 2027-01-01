@@ -31,7 +31,7 @@ Daten: `evaluation/methodenwahl/schrittwahl/gewichte/h2/`.
 
 ## Berichtigte Katalogwerte
 
-Grundlage waren 21 Vorschläge, die an Beiträgen von mindestens zwei Anbietern auffielen. Jeder wurde am Text der Methode und an 212 Qualitätsfällen gegengeprüft. Übernommen sind 16 Angaben an 12 Methoden:
+Grundlage waren 21 Vorschläge, die an Beiträgen von mindestens zwei Anbietern auffielen. Jeder wurde am Text der Methode und an 212 Qualitätsfällen gegengeprüft. Übernommen sind 14 Angaben an 10 Methoden:
 
 | Methode | Angabe | vorher | jetzt |
 |---|---|---|---|
@@ -46,15 +46,31 @@ Grundlage waren 21 Vorschläge, die an Beiträgen von mindestens zwei Anbietern 
 | Lernspiel | Wissensart | Fakten, Verfahren | auch Konzepte |
 | Schnitzeljagd | Raum | Ort im Freien | keiner |
 | Kreatives Schreiben | Fachbereich | Sprachen | auch Gesellschaft |
-| Vorhersage-Aufgabe | Fachbereich | Naturwissenschaft, Mathematik | auch Gesellschaft, Sprachen |
 | Podcast hören | Zeitform | nur zeitversetzt | auch gemeinsam |
 | Gedankenexperiment | ungeeignet für | Grundschule | keine Angabe |
-| Tafelbild | Lernfunktion | Erwerb, Festigung | auch Verstehen |
 | Museumsgang | Nebenhandlung | ohne Erklären | auch Erklären, Beschreiben |
 
 Nicht übernommen wurden Vorschläge, die der Methodentext nicht stützt oder die Pläne verschlechterten. Beispiele: Brainstorming ohne Anlass eröffnete Übungsstunden zu festen Verfahren. Die Gestaltungsaufgabe als fachübergreifende Methode verdrängte Schreibaufgaben und fehlte dann in Kunst. Hier ist nicht die Angabe falsch, sondern die Regel zu streng.
 
+Zwei weitere Berichtigungen wurden nach der Kontrollmessung zurückgenommen: Vorhersage-Aufgabe auch für Gesellschaft und Sprachen, Tafelbild auch für das Verstehen. Siehe nächster Abschnitt.
+
 Die 51 Vorschläge aus nur einem Anbieter oder nur aus der Durchsicht der Methoden sind nicht übernommen. Liste und Gründe: `h2/katalogfehler.json`, Skript: `scripts/methodenwahl/schrittwahl/gewichte/h2_berichtigen.py`.
+
+### Wirkung
+
+Gemessen sind zuerst alle 16 Angaben gegen den Stand davor, jeweils mit Anfragetext und gepaart.
+
+| Datensatz | verwendete Methode im Plan | Methode „passt gut“ |
+|---|---|---|
+| WLO-Training, 1.113 Beiträge (zu günstig, die Korrekturen stammen daraus) | +4,9 (2,6 bis 8,3) | +4,3 (2,2 bis 7,0) |
+| 325 Prüffälle, Merkmale bekannt | +4,1 (2,0 bis 6,8): 23,3 → 27,4 % | +0,7 (−0,1 bis 1,6) |
+| 325 Prüffälle, Merkmale von GeistBERT gelesen | +2,6 (0,8 bis 4,9) | +0,2 (−0,8 bis 1,2) |
+| 325 Prüffälle, wie im Betrieb | +1,7 (0,4 bis 3,4) | −0,4 (−1,1 bis 0,3) |
+| 6.863 zurückgehaltene Abläufe | −0,10 (−0,17 bis −0,02) | +0,3 (0,1 bis 0,5) |
+
+An den zurückgehaltenen Abläufen war das Ergebnis damit knapp gesichert schlechter. Fast das ganze Minus kam von Tafelbild (442 neue Pläne, 26 Treffer weniger) und Vorhersage-Aufgabe (49 neue Pläne, 10 Treffer weniger). Beide änderten an den Trainingsbeiträgen viele Pläne (65 und 93) ohne Gewinn (−0,1 und 0,0) und sind deshalb zurückgenommen. Den Anstoß dazu gab aber die Kontrollmessung. Die Nachmessung ohne diese beiden Angaben ist deshalb keine unabhängige Bestätigung.
+
+Der Gewinn hängt an zwei Angaben: Mindestdauer des Experiments (+3,1 Punkte) und Voraussetzung des Lernspiels (+1,3). Alle übrigen liegen einzeln zwischen −0,1 und +0,1. Ein einzelner Anbieter trägt den Gewinn nicht. In 90 von 98 Beiträgen mit Experiment fehlt die Zeitangabe. Die App plant dann 45 Minuten, und 30 Minuten Mindestdauer passten dort kaum hinein.
 
 ## Lesefehler „online“ und „Distanz“
 
@@ -72,7 +88,9 @@ Gemessen ist eine Fassung ohne Sonderregeln je Anlass. Stattdessen gibt es einen
 | Methode „passt gut“ | 38,4 % | 37,8 % | −0,6 (−1,2 bis 0,3), nicht gesichert |
 | Pläne mit stummem Impuls | 16,2 % | 15,3 % | −0,9 (−1,5 bis 0,0) |
 
-Der Gewinn kommt fast ganz vom Wegfall der Sonderregeln. Der Abzug selbst ändert nur 12 Pläne. Die Regel ist noch nicht eingebaut; darüber entscheidet die Kontrollmessung.
+Der Gewinn kommt fast ganz vom Wegfall der Sonderregeln. Der Abzug selbst ändert nur 12 Pläne. Zusammen mit den berichtigten Katalogwerten bleibt das Bild gleich: +1,3 bei der verwendeten Methode, −0,3 bei „passt gut“ (nicht gesichert).
+
+Die Regel ist nicht eingebaut. Fast alle neuen Fehlbesetzungen kommen von Methoden ohne besonderen Bedarf, vor allem vom Brainstorming: 58-mal neu im Plan, davon 10-mal passend und 26-mal unpassend. Eine zweite Fassung, die auch unpassendes Material oder Produkt abzieht, ergab dieselben Pläne. Ein Abzug unterhalb der Sperre reicht gegen die hohe Wertung nicht aus.
 
 ## Grenzen
 

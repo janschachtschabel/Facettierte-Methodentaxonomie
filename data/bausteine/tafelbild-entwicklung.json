@@ -22,8 +22,7 @@
   "reichweite": "r1",
   "lernfunktion": [
     "erwerb",
-    "konsolidierung",
-    "verstehen"
+    "konsolidierung"
   ],
   "handlung": [
     "act.explain",

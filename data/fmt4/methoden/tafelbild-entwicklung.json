@@ -131,15 +131,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "method.function",
-      "wert": "verstehen",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
-    },
-    {
       "facette": "engagement.icap",
       "wert": "aktiv",
       "rolle": "angebot",
@@ -945,40 +936,6 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Inhalt Lehrkraft → geteilt; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
-      },
-      {
-        "id": "H2-method.function",
-        "facette": "method.function",
-        "vorher": [
-          "erwerb",
-          "konsolidierung"
-        ],
-        "nachher": [
-          "erwerb",
-          "konsolidierung",
-          "verstehen"
-        ],
-        "angewendet": "2027-01-01",
-        "entschieden_von": "claude",
-        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Das Tafelbild ordnet Beziehungen zwischen Begriffen.",
-        "aussagen_vorher": [
-          {
-            "facette": "method.function",
-            "wert": "erwerb",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
-          },
-          {
-            "facette": "method.function",
-            "wert": "konsolidierung",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
-          }
-        ]
       }
     ]
   }
