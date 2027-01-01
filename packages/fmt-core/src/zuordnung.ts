@@ -145,9 +145,10 @@ export const schrittwahl: {
   // Plan hält („erste“), oder der Plan mit der größten Wertsumme („summe“), nach Minuten gewichtet („minuten“).
   leitmethode: ((typeof process !== 'undefined' && process.env?.FMT_LEITMETHODE) || 'aus') as 'aus' | 'erste' | 'summe' | 'minuten',
   leitAnzahl: Number((typeof process !== 'undefined' && process.env?.FMT_LEIT_ANZAHL) || 5),
-  // Schrittwerte (data/schrittwerte.json, 2027-01-01): gelernte Tabelle aus Merkmalen von Schritt und Stunde je Methode, ersetzt
-  // Stunden- plus Phasenwert in der Ordnung der freien Kandidaten (FMT_SCHRITTWERTE=an).
-  schrittwerte: typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'an'
+  // Schrittwerte (data/schrittwerte.json, 2027-01-01): gelernte Werte aus Merkmalen des Schritts, mit kleinem Gewicht zu Stunden- und
+  // Phasenwert dazu. Gemessen: passt gut zur Anfrage +1,7 Punkte (0,9 bis 2,5), verwendete Methode nirgends gesichert schlechter
+  // (evaluation/methodenwahl/schrittwahl/lehrdaten/). FMT_SCHRITTWERTE=aus stellt die Ordnung davor her.
+  schrittwerte: !(typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'aus')
 };
 
 /**
@@ -3196,13 +3197,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const bisher = (b: Baustein) => wertAmSchritt(data.methodenwerte!, stunde, step.funktion, b, (x) => elementTeil(x, es), phaseWert);
           const sw = schrittwahl.schrittwerte ? data.schrittwerte : undefined;
           const zeilen = sw ? schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }) : [];
-          // Was die Tabelle nicht kennt (Großformen, neue Methoden), kommt nach allem, was sie kennt, in der bisherigen Ordnung.
+          // Was die Tabelle nicht kennt (neue Methoden vor dem nächsten Bauen), kommt danach in der bisherigen Ordnung.
           const UNBEKANNT = -1e6;
           wertHier = !sw
             ? bisher
-            : (b) =>
-                schrittwert(sw, zeilen, b.kennung, methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es), phasenwert(data.methodenwerte!, step.funktion, b.kennung)) ??
-                UNBEKANNT + bisher(b);
+            : (b) => {
+                const sonst = bisher(b);
+                const stundenwert = methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es);
+                const pw = phasenwert(data.methodenwerte!, step.funktion, b.kennung);
+                const w = schrittwert(sw, zeilen, b.kennung, stundenwert, pw);
+                // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
+                return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
+              };
           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
             const form = a.sozialformSchritt?.[step.id];
             for (const b of reihenfolge)
