@@ -72,6 +72,23 @@ class Einzelteile(unittest.TestCase):
         self.assertIsNone(ue.en("Wissens-ABC"))
         self.assertEqual(ue.fehlend, {})
 
+    def test_beschreibung_ohne_entwicklungsnotizen(self):
+        text = ('Worum geht es? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit '
+                'der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie (data/kettenwerte.json). '
+                'Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten. Fassung 3 (2026-12-17): geprüft (evaluation/x).')
+        self.assertEqual(v.beschreibung_saeubern(text),
+                         'Worum geht es? Beschreibt die Hauptarbeit der geplanten Stunde, nicht einzelne Methoden. '
+                         'Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten.')
+        self.assertEqual(v.beschreibung_saeubern("Bauweise (FMT 4.1, FMT 3.0 F11): Lernende legen offen."),
+                         "Bauweise: Lernende legen offen.")
+        self.assertEqual(v.beschreibung_saeubern("Wer mit wem (Facette C1)."), "Wer mit wem (Facette C1).")
+
+    def test_beschreibung_wird_vor_dem_uebersetzen_gesaeubert(self):
+        ue = v.Uebersetzung({"Bedarf: Geräte.": "Requirement: devices."})
+        aus = v.facetten_ergaenzen('  dct:description "Bedarf (FMT 4.1): Geräte."@de ;\n', ue, "x.ttl")
+        self.assertEqual(aus, '  dct:description "Bedarf: Geräte."@de ;\n  dct:description "Requirement: devices."@en ;\n')
+        self.assertEqual(ue.fehlend, {})
+
     def test_notationen(self):
         self.assertEqual(v.notationen(FACETTE), {"ea": "https://w3id.org/szenariobaukasten/vocab/sozialform/ea"})
 

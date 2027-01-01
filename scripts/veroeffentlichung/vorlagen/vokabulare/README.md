@@ -19,7 +19,8 @@ Stand: FMT {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App erz
 
 **Adressen.** Jeder Begriff hat eine dauerhafte Adresse unter `https://w3id.org/szenariobaukasten/`, zum Beispiel
 `https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/`. Die Adressen leiten auf diese Seiten weiter und bleiben gültig,
-auch wenn die Seiten umziehen.
+auch wenn die Seiten umziehen. Die Weiterleitung bei w3id.org ist noch nicht eingerichtet, bis dahin lassen sich die
+Adressen nicht aufrufen.
 
 **Lizenz.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Bitte so nennen:
 „Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/“. Ausnahme: Die Begriffe
@@ -48,6 +49,7 @@ Version: FMT {{VERSION}}. The files are generated from the development state of 
 
 **Identifiers.** Every concept has a persistent identifier under `https://w3id.org/szenariobaukasten/`, for example
 `https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/`. The identifiers redirect to these pages and stay valid if the pages move.
+The redirect at w3id.org is not set up yet, so the identifiers do not resolve until then.
 
 **License.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please attribute as:
 "Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/". Exception: the concepts

@@ -121,6 +121,22 @@ def schema_kopf(iri: str, titel_de: str, beschreibung_de: str, ue: Uebersetzung,
 # 1. Facetten-Vokabulare der App: Englisch ergänzen
 
 
+NOTIZEN = [  # Entwicklungsnotizen in den Beschreibungen der App, die in der Veröffentlichung nichts erklären
+    (re.compile(r"Szenario-Merkmal der Stunde \(Anfragefeld[^)]*\): beschreibt die Hauptarbeit der geplanten Stunde, "
+                r"nicht Methoden\. .*?(?=Verwandte Methodenmerkmale|$)"),
+     "Beschreibt die Hauptarbeit der geplanten Stunde, nicht einzelne Methoden. "),
+    (re.compile(r" Fassung \d+ \(\d{4}-\d\d-\d\d\): .*$"), ""),
+    (re.compile(r" \(FMT \d[^)]*\)"), ""),
+    (re.compile(r", das der Kern aus Text und Feldern liest\. Muster gelten .*$"), ", das die App aus Text und Feldern liest."),
+]
+
+
+def beschreibung_saeubern(text: str) -> str:
+    for muster, ersatz in NOTIZEN:
+        text = muster.sub(ersatz, text)
+    return text.strip()
+
+
 def facetten_ergaenzen(text: str, ue: Uebersetzung, datei: str) -> str:
     """Fügt zu jeder Zeile `praed "…"@de ;|.` die englische Zeile hinzu, wenn es eine Übersetzung gibt."""
     aus = []
@@ -130,6 +146,11 @@ def facetten_ergaenzen(text: str, ue: Uebersetzung, datei: str) -> str:
             aus.append(zeile)
             continue
         einr, praed, literal, ende = m.groups()
+        if praed == "dct:description":
+            sauber = beschreibung_saeubern(ttl_entschluesseln(literal))
+            if sauber != ttl_entschluesseln(literal):
+                literal = ttl_text(sauber)
+                zeile = f"{einr}{praed} {literal}@de {ende}"
         en = ue.en(ttl_entschluesseln(literal), f"{datei}: {praed}")
         if en is None:
             aus.append(zeile)
