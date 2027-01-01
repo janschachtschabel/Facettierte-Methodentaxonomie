@@ -28,6 +28,12 @@ const MIN_COMPOUND_TAIL = 9; // "experiment" may end a compound ("Schülerexperi
 const GENERIC_TAIL = new Set(['methode', 'diskussion', 'technik', 'runde', 'verfahren', 'activity', 'modell', 'prinzip']);
 // Everyday words that are a synonym of one specific method in the catalogue but usually mean something broader.
 const AMBIGUOUS = new Set(['vortrag', 'diskussion', 'ubung', 'projekt', 'prasentation', 'feedback', 'gesprach', 'vorlesen', 'spielform', 'gruppenarbeit', 'partnerarbeit', 'einzelarbeit', 'kontroverse']);
+/**
+ * Names of watching a film that also name making one: „Die Lernenden erstellen ein Erklärvideo“ is a product, not the method
+ * Erklärvideo. A verb of making within three words before or after the name rules the mention out.
+ */
+const SELBST_GEMACHT = new Set(['erklarvideo', 'erklarfilm', 'lernvideo']);
+const HERSTELLEN = /^(?:erstell|dreh|produzier|gestalt|entwerf|entwirf|entwickel|aufnehm|herstell|filmen|schneid|selbst|eigene)/;
 const INFLECTION = /^(?:e|en|er|es|s|n|ern|ens)?$/;
 // Leading adjectives that teachers usually leave out („Offenes Stationenlernen“ is called „Stationenlernen“).
 const LEADING_ADJECTIVE = /^(?:offen|strukturiert|klassisch|geleitet|frei|digital|kollaborativ|kooperativ|gemeinsam|dialogisch|kreativ)(?:e|er|es|en)?$/;
@@ -98,6 +104,7 @@ export function createMentionDetector(data: FmtData): FmtMentionDetector {
             j === n - 1 ? matchesWord(toks[i + j], w, n === 1) : toks[i + j] === w
           );
           if (!hit) continue;
+          if (n === 1 && SELBST_GEMACHT.has(entry.words[0]) && toks.slice(Math.max(0, i - 3), i + 4).some((w) => HERSTELLEN.test(w))) continue;
           for (let j = 0; j < n; j++) taken[i + j] = true;
           if (!found.some((f) => f.mention.kennung === entry.kennung)) {
             const mention: MethodMention = { kennung: entry.kennung, alias: entry.words.join(' '), main: entry.main };

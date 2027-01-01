@@ -68,6 +68,13 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
   const ERGAENZT = AUSZUG.alternativnamen_ergaenzt;
   // Bewusst entfernt (2026-12-23): „Präsentation“ führte bei jeder Ergebnispräsentation auf das Schülerreferat.
   const ENTFERNT: Record<string, string[]> = { referat: ['Präsentation'] };
+  // Übliche andere Namen aus der Lückenanalyse an WLO-Beiträgen (2027-01-01, evaluation/methodenwahl/schrittwahl/luecken/).
+  const ERGAENZT_2027: Record<string, string[]> = {
+    erklaervideo: ['Erklärvideo', 'Erklärfilm'],
+    experiment: ['Schülerversuch'],
+    'kreatives-schreiben': ['Kreatives Schreiben'],
+    schnitzeljagd: ['Escape-Spiel', 'Escape Game', 'Stadtrallye', 'Rätseljagd']
+  };
   const methodendatei = (k: string) => AUSZUG.namen[k];
 
   it('Name und Alternativnamen jedes Bausteins stimmen mit der 3.0-Methodendatei überein, ergänzt um die Alternativnamen der App (behaltene Methoden: Obermenge)', () => {
@@ -76,7 +83,7 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
       const m = methodendatei(b.kennung);
       if (m.name !== b.name) abweichend.push(`${b.kennung}: name`);
       const alt = b.alternativname || [];
-      const soll = [...m.alternativnamen, ...(ERGAENZT[b.kennung] ?? [])].filter((a) => !ENTFERNT[b.kennung]?.includes(a));
+      const soll = [...m.alternativnamen, ...(ERGAENZT[b.kennung] ?? []), ...(ERGAENZT_2027[b.kennung] ?? [])].filter((a) => !ENTFERNT[b.kennung]?.includes(a));
       if (BEHALTEN.has(b.kennung)) {
         if (!soll.every((a) => alt.includes(a))) abweichend.push(`${b.kennung}: alternativname ⊉ 3.0 + ergänzt`);
       } else if (JSON.stringify(soll) !== JSON.stringify(alt)) abweichend.push(`${b.kennung}: alternativname`);

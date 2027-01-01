@@ -27,8 +27,9 @@ Datensätze, Maße und Bootstrap wie in [Wahl der Methode je Schritt](2027-01-01
 | WLO | 44,7 % | 90,0 % | 3,5 % |
 | zurückgehaltene Abläufe | 55,2 % | 89,4 % | 2,8 % |
 
+- **Der Abstand zwischen App und Opus-Plan ist zu groß ausgewiesen.** Die App bekam in dieser Messung nur die Merkmale der Anfrage, der Opus-Plan und das Urteil auch ihren Wortlaut. Im Betrieb liest die App den Text mit (Methodennamen, Geräte, Thema). Ein Vergleich mit gleichen Eingaben steht aus. Die Vergleiche zwischen Fassungen der App betrifft das nicht, dort sind die Eingaben gleich.
 - „Gut oder mit Anpassung“ erreicht die App bei 90,5 %, der Opus-Plan bei 99,9 %.
-- Gegenprobe ohne Urteil: Die tatsächlich verwendete Methode steht an WLO in 17,2 % der App-Pläne und in 40,1 % der Opus-Pläne. Der Abstand besteht also auch unabhängig vom Urteil eines Sprachmodells.
+- Gegenprobe ohne Urteil: Die tatsächlich verwendete Methode steht an WLO in 17,2 % der App-Pläne und in 40,1 % der Opus-Pläne. Auch hier kannte nur Opus den Wortlaut.
 - Am Maß „Methode kommt im zurückgehaltenen Ablauf vor“ liegen beide gleich (18,9 und 18,6 %). Dieses Maß trennt gute Pläne dort nicht.
 
 ## Lernen
@@ -67,6 +68,7 @@ Keiner der früheren Messfälle enthielt eine Dauer, die App rechnete überall m
 
 ## Grenzen
 
+- Alle Messungen dieses Berichts geben der App nur Merkmale, nicht den Wortlaut der Anfrage. Sie zeigen die Wahl bei bekannten Merkmalen, nicht die App im Betrieb.
 - Lehrlisten (Opus) und Urteile (Sonnet) stammen von Modellen desselben Herstellers. Dass sie zusammenpassen, ist kein unabhängiger Beleg. Unabhängig ist nur die verwendete Methode in den WLO-Beiträgen.
 - Die verwendete Methode ist eine von mehreren guten Möglichkeiten. Der Anteil misst Nähe zur Praxis, nicht Richtigkeit.
 - Die Lehrbeispiele sind künstlich. Kein Mensch hat Listen oder Urteile geprüft.

@@ -1079,6 +1079,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /(?:ohne|keine?)\s+(?:digitale\s+)?(?:gerate|endgerate|technik|tablets?|ipads?|laptops?|computer|medien)\b|ohne\s+digitale\s+\w+|nur\s+(?:tafel|papier)|\banalog\b/,
       () => 't-keine'
     ],
+    // The phone as equipment ("mit dem Smartphone messen", "ein Smartphone je Gruppe"), not as the topic ("Umgang mit dem Handy").
+    ['maxTechnik', /\b(?:smartphones?|handys?|tablets?|gerate?|laptops?)\s+(?:je|pro)\s+(?:gruppe|team|paar|zweierteam|kleingruppe|tandem)\b/, () => 't-geteilt'],
+    [
+      'maxTechnik',
+      /(?<!\b(?:umgang|umgehen|erfahrung\w*|leben)\s+)\b(?:mit|per|am)\s+(?:de[mnr]\s+|ihre[mnr]?\s+|eine[mnr]?\s+)?(?:eigenen\s+)?(?:smartphones?|handys?)\b(?=(?:\s+[\w-]+){0,4}?\s+(?:messen|aufnehmen|filmen|fotografier\w*|scannen|recherchier\w*|suchen|erfassen|auswerten|bestimmen|dokumentier\w*|abstimmen))/,
+      () => 't-einzeln'
+    ],
     ['maxTechnik', /tablets?\b|laptops?\b|ipads?\b|computerraum|endgerat|eigene\w*\s+gerate\b|\balle\s+haben\s+(?:\w+\s+){0,3}?gerate\b|\b(?:am|an)\s+(?:eigenen\s+|einem\s+)?(?:rechner|computer|pc)\b/, () => 't-einzeln'],
     // "kein Beamer", "ohne Beamer und Smartboard" name no projection (FMT 4.1).
     ['maxTechnik', /(?<!\b(?:ohne|kein\w*)\s+(?:[\w-]+\s+){0,3})(?:beamer|projektor|smartboard|digitale\s+tafel)/, () => 't-projektion'],
