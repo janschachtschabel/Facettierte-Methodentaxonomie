@@ -974,15 +974,24 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   };
   const ZAHLWORT_RE = Object.keys(ZAHLWORT).join('|');
   const stageOfGrade = (n: number) => (n <= 4 ? 'primar' : n <= 10 ? 'sek1' : 'sek2');
-  /** Words of the Elementarbereich in folded text: Kita, Kindergarten, Krippe, Vorschule, children from one to five. */
+  /**
+   * Words of the Elementarbereich in folded text: Kita, Kindergarten, Krippe, Vorschule, children from one to five.
+   * An age counts only for children: before „Kinder“, „Mädchen“, „Jungen“ or as a noun after a preposition at the end of
+   * a phrase („mit Dreijährigen.“); „vierjährige Amtszeit“ or „einjährige Pflanzen“ do not count. „U3“ is left out:
+   * folded, „Ü3“ reads the same.
+   */
+  const ALTER_KITA = String.raw`(?:(?<![\d.,])[1-5]\s*-?\s*(?:-|–|bis)\s*[2-6]|(?<![\d.,])[1-5]|\b(?:ein|zwei|drei|vier|funf))\s*-?\s*jahrig(?:e|en)`;
   const KITA = new RegExp(
-    String.raw`\bkitas?\b|kindertages(?:statte|einrichtung|pflege)\w*|\bkindergarten\w*|kinderkrippe\w*|\bkrippen(?:kind|gruppe|alter)\w*|\bu3\b|` +
-      String.raw`\bvorschul\w*|elementarbereich\w*|elementarpadagog\w*|fruhpadagog\w*|\bfruhe\s+bildung\b|` +
-      String.raw`(?:(?<![\d.,])[1-5]\s*-?\s*(?:-|–|bis)\s*[2-6]|(?<![\d.,])[1-5]|\b(?:ein|zwei|drei|vier|funf))\s*-?\s*jahrig(?:e|en)\b(?!\s+(?:ausbildung|erfahrung|projekt\w*|studium|laufzeit|tatigkeit|zugehorigkeit))|` +
+    String.raw`\bkitas?\b|kindertages(?:statte|einrichtung|pflege)\w*|\bkindergarten\w*|kinderkrippe\w*|\bkrippen(?:kind|gruppe|alter)\w*|` +
+      String.raw`\bvorschul\w*|elementarbereich\w*|elementarpadagog\w*|fruhpadagog\w*|\bfruhe\s+bildung\b|\bkindern?\s+unter\s+(?:drei|3)\b|` +
+      String.raw`${ALTER_KITA}\s+(?:kinder|kindern|kind|madchen|jungen)\b|` +
+      String.raw`\b(?:mit|fur|bei|von|zwischen)\s+(?:(?:den|die)\s+)?${ALTER_KITA}(?=\s*(?:[.,;:!?)\n]|$|und\b|oder\b|in\b|im\b|am\b))|` +
       String.raw`\balter\s+von\s+[1-5]\s*-?\s*(?:-|–|bis)\s*[2-6]\s+jahren\b`
   );
-  /** Children under three (folded text): Krippe, U3, one- and two-year-olds. */
-  const UNTER_DREI = /kinderkrippe\w*|\bkrippen(?:kind|gruppe|alter)\w*|\bu3\b|\bkindern?\s+unter\s+(?:drei|3)\b|\bunter\s*(?:drei|3)\s*-?\s*jahr\w*|(?<![\d.,])[12]\s*-?\s*jahrig(?:e|en)\b|\b(?:ein|zwei)jahrig(?:e|en)\b/;
+  /** „U3“ in the raw text (not „Ü3“, which folding would turn into the same). */
+  const U3_ROH = /(?<![\wäöüß])u3\b/i;
+  /** Children under three (folded text): Krippe, one- and two-year-olds; „U3“ is checked in the raw text (U3_ROH). */
+  const UNTER_DREI = /kinderkrippe\w*|\bkrippen(?:kind|gruppe|alter)\w*|\bkindern?\s+unter\s+(?:drei|3)\b|\bunter\s*(?:drei|3)\s*-?\s*jahr\w*|(?<![\d.,])[12]\s*-?\s*jahrig(?:e|en)\b|\b(?:ein|zwei)jahrig(?:e|en)\b/;
   /** A written test after "Vorbereitung auf …", "Besprechung der …" and the like is none in this lesson (folded text). */
   const NICHT_NACH_VORBEREITUNG = String.raw`(?<!\b(?:vorbereitung|vorbereiten|nachbesprechung|besprechung|ruckgabe|berichtigung|korrektur|wiederholung|nach|vor)\s+(?:(?:auf|fur|der|des|die|den|das|dem|einer|eine|zur|zum)\s+){0,2})`;
   /** Nor is one that is to be prepared, discussed or practised ("Klausur vorbereiten"). */
@@ -1415,7 +1424,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     {
       const kopf = (tPos.split('\n')[0] || '').split(/(?<!\d)\.\s/)[0] || '';
       for (const [feld, re, fn] of RULES) {
-        if (feld !== 'bildungsstufe' || 'bildungsstufe' in kriterien) continue;
+        // Kita words in the opening sentence do not win over a level named later („Praktikum in der Kita. Erzieherausbildung“).
+        if (feld !== 'bildungsstufe' || re === KITA || 'bildungsstufe' in kriterien) continue;
         const m = re.exec(kopf);
         if (m) take(feld, fn(m), m[0].trim());
       }
@@ -4427,14 +4437,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // JMK/KMK 2004). Ohne anderes Ziel ein spielbasiertes Angebot statt des Konzeptaufbaus mit Transfer, der in ein kurzes
         // Angebot ohne Schrift nicht passt.
         // Für Kinder unter drei das Angebot der Krippe. Passt das Angebot nicht in den Rahmen, folgt die Erkundung (general).
-        const unterDrei = UNTER_DREI.test(fold(currentRawText));
+        const unterDrei = UNTER_DREI.test(currentRawText) || U3_ROH.test(given(anfrage.text) ? String(anfrage.text) : '');
         const elementarKette = chains.get(unterDrei ? 'angebot-unter-drei' : 'spielbasiert');
         if (!wahl && a.bildungsstufe === 'elementar' && elementarKette && !zielAusText) {
           regelGrund = 'elementar';
           zielAnnahmen.push({
             feld: 'zieltyp',
             wert: elementarKette.id,
-            grund: `Keine Zielart angegeben: im Elementarbereich ${unterDrei ? 'ein Angebot für Kinder unter drei' : 'ein spielbasiertes Angebot'} angenommen.`
+            grund: `${given(a.zielart) ? `Die Zielart „${label('zielart', String(a.zielart))}“ hat keine eigene Kette` : 'Keine Zielart angegeben'}: im Elementarbereich ${unterDrei ? 'ein Angebot für Kinder unter drei' : 'ein spielbasiertes Angebot'} angenommen.`
           });
           wahl = { kette: elementarKette, grund: 'angenommen' };
           chainGuessed = true;
@@ -4596,7 +4606,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const grund = res.pruefung?.gueltig && !zuLang(res)
             ? `Ablauf „${tried}“ ließ sich hier nur mit einer Methode eines anderen Fachs füllen`
             : `Ablauf „${tried}“ war mit diesem Rahmen nicht vollständig planbar`;
-          res = Object.assign(retry, { annahmen: [...(retry.annahmen || []), `${grund}; stattdessen „${general.label}“.`] });
+          const zeitDazu = zeitAngenommen && !(retry.annahmen || []).includes(zeitAnnahme) ? [zeitAnnahme] : [];
+          res = Object.assign(retry, { annahmen: [...(retry.annahmen || []), ...zeitDazu, `${grund}; stattdessen „${general.label}“.`] });
           ketten = [general];
         }
       }
