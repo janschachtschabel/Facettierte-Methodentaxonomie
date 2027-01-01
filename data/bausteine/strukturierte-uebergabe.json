@@ -95,7 +95,8 @@
   "nachbedingung": [],
   "ungeeignetBeiStufe": [
     "primar",
-    "sek1"
+    "sek1",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {

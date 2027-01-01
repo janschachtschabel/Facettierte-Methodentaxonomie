@@ -103,6 +103,15 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 60,
   "dauerMax": 270,
   "gruppeMin": 1,

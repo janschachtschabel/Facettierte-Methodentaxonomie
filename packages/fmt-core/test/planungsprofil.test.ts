@@ -19,14 +19,15 @@ const wahl = (a: Parameters<typeof waehlePlanungsprofil>[1]) => {
 };
 
 describe('Planungsprofile: Daten', () => {
-  it('fünf Profile und sieben Kernfelder', () => {
-    expect(P.map((p) => p.id)).toEqual(['schule', 'berufsschule', 'betrieb', 'hochschule', 'erwachsenenbildung']);
+  it('sechs Profile und sieben Kernfelder', () => {
+    expect(P.map((p) => p.id)).toEqual(['kita', 'schule', 'berufsschule', 'betrieb', 'hochschule', 'erwachsenenbildung']);
     expect(D.planungsprofile.kernfelder.map((k) => k.id)).toEqual([
       'rahmendaten', 'lernvoraussetzungen', 'ziele', 'einordnung', 'verlauf', 'lernerfolg', 'reflexion'
     ]);
   });
+  // Das Kita-Profil (2027-01-01) steht nicht im Regelsatz; die übrigen fünf folgen ihm wörtlich.
   it('jedes Profil nennt alle Begriffe wörtlich aus dem Regelsatz', () => {
-    P.forEach((p, i) => {
+    P.filter((p) => p.id !== 'kita').forEach((p, i) => {
       const q = quelle.bereiche[i];
       for (const k of ['bildungsstufe', 'einheit', 'groessereEinheit', 'dokument', 'lehrende', 'lernende', 'status'] as const) {
         expect(p[k], `${p.id}.${k}`).toEqual(q[k]);
@@ -38,7 +39,7 @@ describe('Planungsprofile: Daten', () => {
   it('Kernfelder stimmen mit dem Regelsatz überein', () => {
     expect(D.planungsprofile.kernfelder).toEqual(quelle.kernfelder);
   });
-  it('das Vokabular führt das Schema planungsprofil mit den fünf Kennungen', () => {
+  it('das Vokabular führt das Schema planungsprofil mit allen Kennungen', () => {
     const s = D.schemes.find((x) => x.id === 'planungsprofil')!;
     expect((s.werte || []).map((w) => w.id)).toEqual(P.map((p) => p.id));
   });

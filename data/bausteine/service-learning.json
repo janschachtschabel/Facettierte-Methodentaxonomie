@@ -110,6 +110,15 @@
     "transfer-gezeigt",
     "lernen-reflektiert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode ist eine Arbeitsform für Schule, Ausbildung oder Erwachsene (Arbeitsteilung, Zeittakt, Selbststeuerung oder Wettbewerb), die Kinder im Elementarbereich überfordert.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 270,
   "dauerMax": 1800,
   "gruppeMin": 6,

@@ -464,7 +464,7 @@ export function buildContext(D: FmtData) {
     eignungsgrund: {
       '@id': 'fmt:eignungsgrund',
       '@context': Object.fromEntries(
-        ['stufe', 'vorwissen', 'fachbereich'].map((art) => [
+        ['stufe', 'stufeElementar', 'vorwissen', 'fachbereich'].map((art) => [
           art,
           { '@id': `fmt:eignungsgrund_${art}`, '@context': { text: 'fmt:grundText', grundlage: 'fmt:grundlage', quelle: 'fmt:quelle' } }
         ])
@@ -627,7 +627,7 @@ export function buildSchema(D: FmtData) {
         type: 'object',
         additionalProperties: false,
         properties: Object.fromEntries(
-          ['stufe', 'vorwissen', 'fachbereich'].map((art) => [
+          ['stufe', 'stufeElementar', 'vorwissen', 'fachbereich'].map((art) => [
             art,
             {
               type: 'object',

@@ -542,6 +542,15 @@
       "quelle": "entscheidung:claude",
       "entschieden_von": "claude",
       "beleg": "Abstrakte mehrstufige Relevanzbaumanalyse überfordert Primarstufe sowie Lerngruppen mit geringen Deutsch-/Schriftsprachkenntnissen."
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "regel:elementar-wie-primar-2027-01-01",
+      "eignung": "not_recommended"
     }
   ],
   "komposition": {

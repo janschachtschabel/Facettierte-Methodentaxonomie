@@ -102,9 +102,16 @@
     "lernstand-diagnostiziert",
     "wissen-konsolidiert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
   "eignungsgrund": {
     "fachbereich": {
       "text": "Geschlossene Multiple-Choice-Tests erfassen weder gestalterische noch motorisch-praktische Kompetenzen in Kunst, Musik oder Sport.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Die Methode prüft, misst oder bewertet Leistung; im Elementarbereich wird beobachtet und dokumentiert, nicht geprüft.",
       "grundlage": "S"
     }
   },

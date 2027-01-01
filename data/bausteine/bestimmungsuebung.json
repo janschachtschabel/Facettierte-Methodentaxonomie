@@ -112,9 +112,16 @@
   "nachbedingung": [
     "prozedur-gelaeufig"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
   "eignungsgrund": {
     "fachbereich": {
       "text": "Gegenstand der Methode sind echte Naturobjekte und ein Bestimmungsschlüssel.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },

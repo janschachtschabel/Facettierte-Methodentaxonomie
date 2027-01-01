@@ -36,9 +36,9 @@ export interface Rahmen {
 /** Präfix vor jeder Eingabe, wie im Training (training.py, PRAEFIX). */
 export const PHASENTEXT_PRAEFIX = 'phasentext: ';
 
-/** Code der Bildungsstufe je Bereich der synthetischen Abläufe; der Elementarbereich hat in der App keinen. */
+/** Code der Bildungsstufe je Bereich der synthetischen Abläufe (Zeile „Stufe“ im Training). */
 export const STUFE_JE_BEREICH: Record<string, string> = {
-  Primarstufe: 'primar', 'Sekundarstufe I': 'sek1', 'Sekundarstufe II': 'sek2', 'Berufliche Bildung': 'berufsbildung', Hochschule: 'hochschule', Erwachsenenbildung: 'erwachsenenbildung'
+  Elementarbereich: 'elementar', Primarstufe: 'primar', 'Sekundarstufe I': 'sek1', 'Sekundarstufe II': 'sek2', 'Berufliche Bildung': 'berufsbildung', Hochschule: 'hochschule', Erwachsenenbildung: 'erwachsenenbildung'
 };
 const BEREICH_JE_STUFE = Object.fromEntries(Object.entries(STUFE_JE_BEREICH).map(([b, s]) => [s, b]));
 

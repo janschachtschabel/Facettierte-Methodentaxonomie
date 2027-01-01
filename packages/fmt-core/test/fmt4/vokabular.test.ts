@@ -15,11 +15,11 @@ const F4 = loadFmt4Data(path.join(ROOT, 'data'));
 const V = fmt4.createVokabulardienst(F4, createBegriffsaufloesung(D, M));
 
 describe('FMT 4.1 Vokabulardienst', () => {
-  it('Anfragefeld bildungsstufe: die sechs Stufen mit OEH-Verweis', () => {
+  it('Anfragefeld bildungsstufe: die sieben Stufen mit OEH-Verweis', () => {
     const v = V.vokabular('bildungsstufe')!;
-    expect(v.werte.map((w) => w.code)).toEqual(['primar', 'sek1', 'sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
+    expect(v.werte.map((w) => w.code)).toEqual(['elementar', 'primar', 'sek1', 'sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
     expect(v.werte.every((w) => w.verweise.some((x) => x.art === 'closeMatch' && x.uri.includes('openeduhub')))).toBe(true);
-    expect(v).toMatchObject({ id: 'bildungsstufe', gesamt: 6, seite: 1 });
+    expect(v).toMatchObject({ id: 'bildungsstufe', gesamt: 7, seite: 1 });
   });
 
   it('Facette method.approach = Schema ansatz', () => {
@@ -94,7 +94,7 @@ describe('FMT 4.1 Vokabulardienst', () => {
     const u = V.uebersicht();
     expect(u.anfragefelder).toHaveLength(58);
     expect(u.facetten).toHaveLength(65 + F4.szenarioFacetten.length);
-    expect(u.anfragefelder.find((a) => a.feld === 'bildungsstufe')).toMatchObject({ facette: 'scenario.sector', vokabular: 'bildungsstufe', werte: 6 });
+    expect(u.anfragefelder.find((a) => a.feld === 'bildungsstufe')).toMatchObject({ facette: 'scenario.sector', vokabular: 'bildungsstufe', werte: 7 });
     expect(u.anfragefelder.find((a) => a.feld === 'zeitMin')).toMatchObject({ typ: 'zahl', grenzen: { min: 1 } });
     expect(u.anfragefelder.find((a) => a.feld === 'maxTechnik')).toMatchObject({ vokabular: 'technikbedarf', werte: 4 });
     expect(u.facetten.find((f) => f.id === 'teacher.role')).toMatchObject({ vokabular: 'agentenrolle/lehrkraftrolle', werte: 4, traeger: 'methode' });

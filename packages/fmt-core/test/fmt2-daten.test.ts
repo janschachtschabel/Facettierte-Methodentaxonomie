@@ -192,6 +192,8 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
     expect(hilfen.map((b) => b.kennung).sort()).toEqual(['gamification', 'satzmuster-redemittel', 'scaffolding-hilfen', 'sprachvergleich', 'zielsetzung-planungsbogen']);
   });
 
+  const ohneElementar = (l: string[] | undefined) => (l ?? []).filter((s) => s !== 'elementar');
+
   it('die eingebaute Regel evidenz-geltung deckt die 18 entfallenen Stufen-Einträge', () => {
     expect(D.regeln.find((r) => r.id === 'evidenz-geltung')?.art).toBe('eingebaut');
     const GEDECKT = ['blended-learning', 'feynman-methode', 'ki-lernbegleiter-adaptiv', 'ki-prompt-werkstatt', 'ki-simulationsdialog',
@@ -201,7 +203,8 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
     expect(GEDECKT.length).toBe(18);
     for (const k of GEDECKT) {
       const b = D.bausteine.find((x) => x.kennung === k)!;
-      expect(b.ungeeignetBeiStufe, k).toBeUndefined();
+      // Der Elementarbereich (2027-01-01) hat eigene Einträge; für die Stufen der Durchsicht bleibt keiner.
+      expect(ohneElementar(b.ungeeignetBeiStufe), k).toEqual([]);
       expect(R.warnungen(b, { bildungsstufe: 'primar' }).map((m) => m.regel), k).toContain('evidenz-geltung');
     }
   });
@@ -209,7 +212,8 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
   it('die Regel problemloesen-vor-instruktion-primar deckt die vier entfallenen Stufen-Einträge', () => {
     for (const k of ['erfindungsaufgabe', 'forschendes-lernen', 'problemorientiertes-lernen', 'productive-failure']) {
       const b = D.bausteine.find((x) => x.kennung === k)!;
-      expect(b.ungeeignetBeiStufe, k).toBeUndefined();
+      // Der Elementarbereich (2027-01-01) hat eigene Einträge; für die Stufen der Durchsicht bleibt keiner.
+      expect(ohneElementar(b.ungeeignetBeiStufe), k).toEqual([]);
       expect(R.warnungen(b, { bildungsstufe: 'primar' }).map((m) => m.regel), k).toContain('problemloesen-vor-instruktion-primar');
     }
   });
@@ -217,7 +221,7 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
   it('übernimmt die übrigen Werte der Spalte final', () => {
     const b = (k: string) => D.bausteine.find((x) => x.kennung === k)!;
     expect(b('freispiel-primar').evidenz![0].geltung).toBe('Elementar- und früher Primarbereich');
-    expect(b('supervision-gruppe').ungeeignetBeiStufe).toEqual(['primar']);
+    expect(ohneElementar(b('supervision-gruppe').ungeeignetBeiStufe)).toEqual(['primar']);
     expect(b('supervision-gruppe').eignungsgrund?.stufe).toEqual({ text: 'Die Methode reflektiert berufliche Praxisphasen.', grundlage: 'S' });
     expect(b('loesungsbeispiele').eignungsgrund?.vorwissen).toEqual({
       text: 'Der Vorteil ausgearbeiteter Lösungsbeispiele kehrt sich mit wachsendem Vorwissen um (Expertise-Reversal).',

@@ -109,6 +109,15 @@
     "konzept-gesichert",
     "transfer-gezeigt"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode ist eine Arbeitsform für Schule, Ausbildung oder Erwachsene (Arbeitsteilung, Zeittakt, Selbststeuerung oder Wettbewerb), die Kinder im Elementarbereich überfordert.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 90,
   "dauerMax": 270,
   "gruppeMin": 8,

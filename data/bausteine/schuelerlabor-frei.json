@@ -110,11 +110,16 @@
   ],
   "ungeeignetBeiStufe": [
     "hochschule",
-    "erwachsenenbildung"
+    "erwachsenenbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Schülerlabor-Methode ist auf schulische Lerngruppen zugeschnitten und in erwachsenenbildung nicht empfohlen.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Die Methode ist eine Arbeitsform für Schule, Ausbildung oder Erwachsene (Arbeitsteilung, Zeittakt, Selbststeuerung oder Wettbewerb), die Kinder im Elementarbereich überfordert.",
       "grundlage": "S"
     }
   },

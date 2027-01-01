@@ -6,6 +6,7 @@ export type { Planungsprofil, Kernfeld, PlanungsprofileRegelsatz } from './types
 const BETRIEB = /(?<![\p{L}\p{N}])(betrieb(?:e|en|s)?|unterweisung(?:en)?|ausbilder(?:s|n|in|innen)?|lehrwerkst(?:att|ätten|atts)|am\s+arbeitsplatz)(?![\p{L}\p{N}])/iu;
 
 const NACH_STUFE: Record<string, Planungsprofil['id']> = {
+  elementar: 'kita',
   primar: 'schule',
   sek1: 'schule',
   sek2: 'schule',

@@ -650,6 +650,15 @@
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11",
       "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "regel:elementar-wie-primar-2027-01-01",
+      "eignung": "not_recommended"
     }
   ],
   "komposition": {
