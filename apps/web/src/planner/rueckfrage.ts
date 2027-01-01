@@ -55,7 +55,7 @@ export interface AusTextQuelle {
 /**
  * Zahlen, die der Text wirklich nennt: Klassengröße und Zeit aus den Kriterien der Planantwort, aber nur, wenn das Feld
  * weder unter pflichtangaben.fehlt noch unter pflichtangaben.angenommen steht (eine angenommene Zeit wie „Keine
- * Zeitangabe: 45 Minuten angenommen“ ist keine Angabe aus dem Text).
+ * Zeitangabe: eine Stunde von 45 Minuten angenommen“ ist keine Angabe aus dem Text).
  */
 export function ausTextWerte(res: AusTextQuelle | null | undefined): { gruppe?: number; zeitMin?: number } {
   if (!res) return {};

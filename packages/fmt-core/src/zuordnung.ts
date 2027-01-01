@@ -914,8 +914,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['450', 'Philosophie'],
     ['520', 'Religion']
   ]);
-  /** Lesson length assumed for a plan when the request names no time. */
+  /** Session length assumed for a plan when the request names no time: one lesson at school, a double period elsewhere. */
   const STANDARD_STUNDE_MIN = 45;
+  const STANDARD_DOPPELSTUNDE_MIN = 90;
+  const DOPPELSTUNDE_STUFEN = new Set(['berufsbildung', 'hochschule', 'erwachsenenbildung']);
+  const standardzeit = (stufe: unknown) => (DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN);
   /** Practical rooms of vocational education. */
   const PRAXISRAEUME = new Set(['werkraum', 'lehrkueche', 'fachraum']);
   /** Fields whose rules read negations themselves ("ohne Tablets", "ohne Vorbereitung"); all others read the text without negated phrases. */
@@ -4516,12 +4519,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           ...mitNachweis(nachweisWunsch(a, ketten[0]))
         });
       }
-      // Without a time frame a plan would take every method at full length; assume one lesson instead.
+      // Without a time frame a plan would take every method at full length; assume the usual session instead.
       const zeitAngenommen = !given(a.zeitMin);
-      if (zeitAngenommen) a.zeitMin = STANDARD_STUNDE_MIN;
+      const angenommeneZeit = standardzeit(a.bildungsstufe);
+      if (zeitAngenommen) a.zeitMin = angenommeneZeit;
       let res = ablauf(a, ketten[0]);
       res.kettenGrund = regelGrund || undefined;
-      const zeitAnnahme = `Keine Zeitangabe: eine Stunde von ${STANDARD_STUNDE_MIN} Minuten angenommen.`;
+      const zeitAnnahme = `Keine Zeitangabe: eine ${angenommeneZeit === STANDARD_STUNDE_MIN ? 'Stunde' : 'Doppelstunde'} von ${angenommeneZeit} Minuten angenommen.`;
       if (zeitAngenommen) res.annahmen = [...(res.annahmen || []), zeitAnnahme];
       // A chain guessed from a verb that the frame cannot fill (e.g. too few people) gives way to the general concept chain.
       const general = chains.get('konzeptaufbau');
@@ -4648,7 +4652,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ...mitNachweis(nachweisWunsch(a, ketten[0])),
         pflichtangaben: pflichtangaben(bewegungsKette(ketten[0]), [
           ...zielAnnahmen,
-          ...(zeitAngenommen ? [{ feld: 'zeit', wert: STANDARD_STUNDE_MIN, grund: zeitAnnahme }] : [])
+          ...(zeitAngenommen ? [{ feld: 'zeit', wert: angenommeneZeit, grund: zeitAnnahme }] : [])
         ])
       });
     } finally {

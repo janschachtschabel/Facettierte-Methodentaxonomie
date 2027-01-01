@@ -45,6 +45,18 @@ Auszählung an 1.113 WLO-Trainingsbeiträgen, je verwendete Einzelmethode, mit d
 - 152 der 180 Sperren durch die Stundenzeit fallen in Beiträge ohne Zeitangabe, dort gelten die angenommenen 45 Minuten.
 - Am häufigsten trifft die Stundenzeit das Experiment (73).
 
+## Standardzeit ohne Zeitangabe
+
+Nennt die Anfrage keine Zeit, nimmt die App die übliche Länge eines Termins im Bildungsbereich an und weist das im Plan aus.
+
+| Bildungsbereich | Annahme |
+|---|---|
+| Primarstufe, Sekundarstufe I und II | 45 Minuten |
+| Berufliche Bildung, Hochschule, Erwachsenenbildung | 90 Minuten |
+| nicht bekannt | 45 Minuten |
+
+Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. Die Wirkung je Bildungsbereich ist noch nicht gemessen.
+
 ## Geprüft und verworfen
 
 Gewählt wurde an 926 WLO-Trainingsbeiträgen und 2.000 Trainingsabläufen, getrennt von den Messdaten.

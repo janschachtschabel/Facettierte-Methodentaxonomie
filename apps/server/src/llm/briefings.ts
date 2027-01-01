@@ -927,7 +927,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       hinweis: phaseWort
         ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
         : zeitAngenommen
-          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${kuerzesterMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+          ? `Keine Dauer angegeben: Für einen Ablauf wurden ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${kuerzesterMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
           : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${zieltypAusText(ablauf) && ablauf.modus === 'ablauf' ? ` „${ablauf.kette?.label}“` : ''
           } (kürzester Vorschlag ${kuerzesterMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
       // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
