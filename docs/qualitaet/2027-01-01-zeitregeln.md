@@ -55,7 +55,25 @@ Nennt die Anfrage keine Zeit, nimmt die App die übliche Länge eines Termins im
 | Berufliche Bildung, Hochschule, Erwachsenenbildung | 90 Minuten |
 | nicht bekannt | 45 Minuten |
 
-Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. Die Wirkung je Bildungsbereich ist noch nicht gemessen.
+Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) ändert die Standardzeit 3 % der Pläne: verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7). Die Wirkung je Bildungsbereich ist noch nicht gemessen.
+
+## Gegenprobe wie im Betrieb
+
+Merkmale von GeistBERT gelesen, Ablauf von der App selbst gewählt, 325 Fälle von 75 Anbietern, gepaart, 2.000 Ziehungen über Anbieter.
+
+| | Verwendete Methode im Plan | „passt gut“ | Pläne mit stummem Impuls |
+|---|---|---|---|
+| bisherige Zeitregel | 16,1 % | 29,6 % | 11,7 % |
+| neue Zeitregel | 16,5 % | 31,1 % | 14,2 % |
+| Unterschied | +0,4 (−0,8; 1,7) | +1,5 (−0,2; 2,8) | |
+
+Die neue Zeitregel ist damit nicht gesichert schlechter. Mit bekannten Merkmalen steigt „passt gut“ an denselben Fällen gesichert um 1,3 Punkte (0,1; 2,0). Der stumme Impuls kommt häufiger vor. Zahlen: `evaluation/methodenwahl/schrittwahl/lesen-gegen-bekannt/`.
+
+## Lesefehler „online“
+
+Die Textregeln für Raum und Raum-Zeit-Modus lasen jedes „online“ und jedes „Distanz“ als Fernunterricht, auch in „Online-Quiz“, „online recherchieren“ oder „Distanz laufen“. An 1.113 WLO-Trainingsbeiträgen griff die Regel für den Raum-Zeit-Modus 70-mal. Von 25 gelesenen Fällen waren 2 wirklich Fernunterricht, 2 boten ihn wahlweise an, 21 waren Unterricht vor Ort. Dadurch schieden 54 verwendete Methoden aus, 33 davon nur aus diesem Grund.
+
+Jetzt zählt nur die Form des Termins, etwa „Online-Seminar“, „findet online statt“, „per Videokonferenz“ oder „Distanzunterricht“. Ein wahlweises Angebot („auch online“, „in Präsenz oder online“) schränkt die Auswahl nicht ein. Die Wirkung auf die Pläne ist noch nicht gemessen.
 
 ## Geprüft und verworfen
 
