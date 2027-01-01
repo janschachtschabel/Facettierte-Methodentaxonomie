@@ -37,6 +37,8 @@ const FELDER = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stund
 const SCHWELLE = 0.5;
 const DAUER: Record<string, number> = process.env.FMT_MESS_DAUER ? json(process.env.FMT_MESS_DAUER) : {};
 const LEIT = beste?.startsWith('leit:') ? beste.slice(5) : null;
+// FMT_MESS_BASIS=<variante>: Vergleich gegen diese Variante statt „aus“ (etwa M1 gegen M1+erste-5).
+const BASIS = process.env.FMT_MESS_BASIS ?? 'aus';
 // FMT_MESS_SW=T1=<gewichte.json>,…: gelernte Schrittwerte; mit leit:<variante> dann etwa leit:T1 oder leit:T1+erste-10.
 const SW_GEW: Record<string, any> = process.env.FMT_MESS_SW
   ? Object.fromEntries(process.env.FMT_MESS_SW.split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), JSON.parse(fs.readFileSync(x.slice(i + 1), 'utf8'))]; }))
@@ -97,7 +99,7 @@ for (let f = 0; f < 5; f++) {
       merkmalsverteilung: verteilung
     } as MatchRequest;
     const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
-    for (const art of LEIT ? ['aus', LEIT] : beste === 'phase' ? ['ohne', 'mit'] : ['heute', beste]) {
+    for (const art of LEIT ? [BASIS, LEIT] : beste === 'phase' ? ['ohne', 'mit'] : ['heute', beste]) {
       for (const gelesen of [false, true]) {
         // FMT_MESS_FOLGE=<pmi.json>:<λ>: „mit“ ist der Term „vorheriger Schritt“ (lokaler Messpunkt), nicht der Phasenteil.
         // FMT_MESS_MIT_REGEL=S2 …: „mit“ ist diese Lockerung (lokale Messpunkte), nicht der Phasenteil.
@@ -126,7 +128,7 @@ for (let f = 0; f < 5; f++) {
         const rang = stunde ? [...einzeln].map((b) => ({ k: b.kennung, w: methodenwert(t, stunde, b) })).sort((x, y) => y.w - x.w).map((x) => x.k) : [];
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
-        out.push(JSON.stringify({ fall: c.fall, gruppe: c.gruppe, art: LEIT ? (art === 'aus' ? 'ohne' : 'mit') : art, ...(LEIT ? { variante: art } : {}), gelesen, plan, einzel: ms.length,
+        out.push(JSON.stringify({ fall: c.fall, gruppe: c.gruppe, art: LEIT ? (art === BASIS ? 'ohne' : 'mit') : art, ...(LEIT ? { variante: art } : {}), gelesen, plan, einzel: ms.length,
           im_plan: ms.filter((k) => plan.includes(k)).length, neu: { plan: planNeu, im_plan: ms.filter((k) => planNeu.includes(k)).length }, rangfolge: Boolean(stunde),
           unter5: ms.filter((k) => rang.indexOf(k) >= 0 && rang.indexOf(k) < 5).length,
           beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, gesetzt: Object.keys(gesetzt).length,
