@@ -19,7 +19,7 @@
 | Gelesene Verteilung für die Methodenwerte (`FMT_WERTE_GELESEN`) | aus | kein gesicherter Gewinn, kein Schaden |
 | Phasenteil, wie zuerst gelernt (B-ohne) | aus | überall gesichert schlechter |
 | Phasenteil A, B, C (Stundenwert voll gewichtet) | aus | A an den App-Eingängen gesichert schlechter, B und C wirkungslos |
-| Phasenteil D (neu gelernt auf „verwendet“) | Regel erfüllt, Gewinn klein; Entscheidung offen | Abschnitt 2 |
+| Phasenteil D (neu gelernt auf „verwendet“) | aus, bis echte Abläufe mit Phasen vorliegen | Regel knapp erfüllt, verwendete Methode an WLO an der Grenze (−0,8; −1,4 bis 0,0); Abschnitt 2 |
 | Sozialform je Schritt, freiwillig | übernommen | „passt gut“ der Phase +6,5 bis +6,8 |
 | Abfolge der Sozialformen als Zusatz zum Wert | nicht übernommen | kein Maß bewegt sich |
 | Alternativen in der Ordnung der Wahl | übernommen | gesichert öfter eine gut passende dabei |
