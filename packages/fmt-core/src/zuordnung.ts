@@ -151,8 +151,9 @@ export const schrittwahl: {
   // (evaluation/methodenwahl/schrittwahl/lehrdaten/). FMT_SCHRITTWERTE=aus stellt die Ordnung davor her.
   schrittwerte: !(typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'aus'),
   // Zuschlag auf den Wert einer Methode, für die ein ähnlicher Ausdruck im Text steht (METHODENHINWEISE in mentions.ts; FMT_HINWEIS_GEWICHT).
-  // 0 = aus, bis die Höhe an Trainingsdaten bestimmt ist.
-  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 0)
+  // 4 an 926 WLO-Trainingsbeiträgen gewählt (Raster 0 bis 4), Wirkung klein: verwendete Methode im Plan +0,2 bis +0,3 Punkte,
+  // nirgends gesichert schlechter (evaluation/methodenwahl/schrittwahl/hinweis/). 0 schaltet ab.
+  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 4)
 };
 
 /**

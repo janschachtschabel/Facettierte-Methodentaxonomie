@@ -18,7 +18,7 @@ describe('ähnliche Ausdrücke als Hinweis auf eine Methode (Jan, 1.1.2027: mitt
   it.each([
     ['Die Gruppen gestalten ein Poster', 'lernplakat', 'Poster'],
     ['Karikaturen untersuchen zur Reichsgründung', 'karikatur-bildanalyse', 'Karikaturen'],
-    ['ein Dokumentarfilm über Gletscher', 'lehrfilm-rezeption', 'Dokumentarfilm'],
+    ['ein Filmausschnitt über Gletscher', 'lehrfilm-rezeption', 'Filmausschnitt'],
     ['im Plenum diskutieren', 'klassendiskussion', 'Plenum diskutieren']
   ])('%s', (text, kennung, ausdruck) => expect(hinweise.detect(text).get(kennung)).toBe(ausdruck));
 
@@ -26,6 +26,12 @@ describe('ähnliche Ausdrücke als Hinweis auf eine Methode (Jan, 1.1.2027: mitt
     const kennungen = new Set(data.bausteine.map((b) => b.kennung));
     expect(Object.keys(METHODENHINWEISE).filter((k) => !kennungen.has(k))).toEqual([]);
   });
+
+  it('Ausdrücke, mit denen die Methode nicht häufiger verwendet wird, sind kein Hinweis', () => {
+    expect([...hinweise.detect('Hypothesen prüfen, ein Dokumentarfilm, ein Parcours, ein Werturteil').keys()]).toEqual([]);
+  });
+
+  it('ist mit dem gemessenen Gewicht eingeschaltet', () => expect(standard).toBe(4));
 
   it('allgemeine Wörter der Methodennamen sind kein Hinweis', () => {
     expect([...hinweise.detect('Die Lernenden arbeiten im Unterricht mit einem Modell und lernen durch Beispiele historische Zusammenhänge').keys()]).toEqual([]);

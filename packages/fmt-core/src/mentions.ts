@@ -123,17 +123,18 @@ export function createMentionDetector(data: FmtData): FmtMentionDetector {
  * fester Wunsch, sondern nur ein Zuschlag auf den Wert der Methode (schrittwahl.hinweisGewicht). Ein Ausdruck ist eine Folge von
  * Wortanfängen (gefaltet, ohne Umlautpunkte) mit höchstens zwei Wörtern dazwischen; „*“ am Anfang findet auch das Ende einer
  * Zusammensetzung. Quelle: Lückenanalyse an WLO-Trainingsbeiträgen (evaluation/methodenwahl/schrittwahl/luecken/ausdruecke.json).
+ * Nicht aufgenommen, weil die Methode mit dem Ausdruck nicht häufiger verwendet wird (…/hinweis/hinweise-zaehlung.json):
+ * Parcours, Dokumentarfilm, Hypothese, Werturteil, „diskutieren im Plenum“.
  */
 export const METHODENHINWEISE: Readonly<Record<string, readonly string[]>> = {
   'bestimmungsuebung': ['arten bestimm', 'bestimmungsschlussel'],
-  'bewegungsparcours-primar': ['parcours'],
   'digitale-messwerterfassung': ['*sensor'],
   'experiment': ['*versuch durchfuhr', '*versuch aufbau'],
   'karikatur-bildanalyse': ['karikatur'],
   'klanggeschichte': ['vertonen'],
-  'klassendiskussion': ['plenum diskut', 'diskut plenum', 'klass diskut'],
-  'kriterienurteil': ['begrundet urteil', 'sachurteil', 'werturteil'],
-  'lehrfilm-rezeption': ['dokumentarfilm', 'filmausschnitt'],
+  'klassendiskussion': ['plenum diskut', 'klass diskut'],
+  'kriterienurteil': ['begrundet urteil', 'sachurteil'],
+  'lehrfilm-rezeption': ['filmausschnitt'],
   'lernplakat': ['poster', 'plakat'],
   'lernpodcast-hoeren': ['podcast'],
   'messreihe-auswertung': ['messung', 'messwert', 'mess berechn'],
@@ -142,7 +143,7 @@ export const METHODENHINWEISE: Readonly<Record<string, readonly string[]>> = {
   'schnitzeljagd': ['*rallye', 'escape'],
   'serious-game': ['computerspiel', 'browser lernspiel'],
   'standbild': ['eingefroren bild'],
-  'vermutungen-sammeln': ['vermutung', 'hypothese'],
+  'vermutungen-sammeln': ['vermutung'],
   'versuchsprotokoll': ['protokollier']
 };
 /** Wörter zwischen zwei Wortanfängen eines Ausdrucks. */
