@@ -99,11 +99,16 @@
     "fehlvorstellungen-sichtbar"
   ],
   "ungeeignetBeiStufe": [
-    "hochschule"
+    "hochschule",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Schulische 5-Minuten-Tageswiederholung (Rosenshine) wirkt in Hochschulseminaren und Master-Kolloquien verschult.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },

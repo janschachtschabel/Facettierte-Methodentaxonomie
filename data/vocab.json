@@ -1124,6 +1124,14 @@
       "beschreibung": "Eignung: Bildungsstufe der Lerngruppe. Abgleich mit dem OpenEduHub-Vokabular educationalContext über skos:closeMatch.",
       "werte": [
         {
+          "id": "elementar",
+          "label": "Elementarbereich",
+          "definition": "Kindertageseinrichtungen (Krippe, Kindergarten, Kita) bis zum Schuleintritt",
+          "rang": 0,
+          "klasseBis": 0,
+          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/elementarbereich"
+        },
+        {
           "id": "primar",
           "label": "Primarstufe",
           "rang": 1,
@@ -1640,8 +1648,12 @@
     {
       "id": "planungsprofil",
       "titel": "Planungsprofil",
-      "beschreibung": "Bereich, nach dessen Begriffen und Modulen ein Entwurf aufgebaut wird (Schule, Berufsschule, Betrieb, Hochschule, Erwachsenenbildung).",
+      "beschreibung": "Bereich, nach dessen Begriffen und Modulen ein Entwurf aufgebaut wird (Kita, Schule, Berufsschule, Betrieb, Hochschule, Erwachsenenbildung).",
       "werte": [
+        {
+          "id": "kita",
+          "label": "Kita"
+        },
         {
           "id": "schule",
           "label": "Schule"

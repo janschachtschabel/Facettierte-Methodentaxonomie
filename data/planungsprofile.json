@@ -57,6 +57,41 @@
   ],
   "profile": [
     {
+      "id": "kita",
+      "bildungsstufe": [
+        "elementar"
+      ],
+      "einheit": "Bildungsangebot",
+      "groessereEinheit": "Projekt, Themenschwerpunkt",
+      "dokument": "Planung eines Bildungsangebots",
+      "lehrende": "pädagogische Fachkraft",
+      "lernende": "Kinder",
+      "status": "üblich in Ausbildung und Praxis, Form frei; Orientierung an den Bildungsplänen der Länder (Gemeinsamer Rahmen der Länder für die frühe Bildung, JMK/KMK 2004)",
+      "formen": {
+        "einheit": "Bildungsangebot",
+        "derEinheit": "des Bildungsangebots",
+        "groessereEinheit": "Projekt",
+        "inGroessereEinheit": "in das Projekt",
+        "derLehrenden": "der pädagogischen Fachkraft",
+        "fuerLehrende": "für die pädagogische Fachkraft",
+        "derLernenden": "der Kinder"
+      },
+      "module": [
+        {
+          "id": "situationsanalyse",
+          "name": "Situationsanalyse: Interessen und Entwicklungsstand der Kinder"
+        },
+        {
+          "id": "bildungsbereich",
+          "name": "Bildungsbereich des Bildungsplans"
+        },
+        {
+          "id": "beobachtung",
+          "name": "Beobachtung und Dokumentation"
+        }
+      ]
+    },
+    {
       "id": "schule",
       "bildungsstufe": [
         "primar",

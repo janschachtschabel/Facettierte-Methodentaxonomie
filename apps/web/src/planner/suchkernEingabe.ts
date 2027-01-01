@@ -130,6 +130,7 @@ export function stufeLabel(w: string): string {
 
 /** Bildungsstufe 2.x → Bereich der Kategorie stufe (für eindeutige Bereiche ist das der Wert selbst). */
 const STUFE_AUS_2X: Record<string, string> = {
+  elementar: 'elementar',
   primar: 'primar',
   sek1: 'sek1',
   sek2: 'sek2',

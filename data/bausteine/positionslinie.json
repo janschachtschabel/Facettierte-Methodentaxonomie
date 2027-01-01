@@ -100,6 +100,15 @@
     "vorwissen-aktiviert",
     "problem-erschlossen"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+      "grundlage": "S"
+    }
+  },
   "exposition": [
     "positionierung"
   ],

@@ -106,6 +106,15 @@
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode prüft, misst oder bewertet Leistung; im Elementarbereich wird beobachtet und dokumentiert, nicht geprüft.",
+      "grundlage": "S"
+    }
+  },
   "einsatzposition": [
     "einstieg"
   ],

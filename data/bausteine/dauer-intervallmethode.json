@@ -99,7 +99,8 @@
     "leistung-trainiert"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {

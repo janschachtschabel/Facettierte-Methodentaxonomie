@@ -97,11 +97,16 @@
   "ungeeignetBeiStufe": [
     "sek2",
     "hochschule",
-    "erwachsenenbildung"
+    "erwachsenenbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Das spielerische Bingo-Format richtet sich an jüngere Lerngruppen und wirkt in Sekundarstufe II, Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },

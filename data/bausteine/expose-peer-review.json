@@ -116,7 +116,8 @@
   "ungeeignetBeiStufe": [
     "primar",
     "sek1",
-    "berufsbildung"
+    "berufsbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {

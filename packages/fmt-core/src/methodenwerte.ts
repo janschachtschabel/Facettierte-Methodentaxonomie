@@ -19,6 +19,8 @@ export interface Methodenwerte {
   grundNeu: number;
   /** Stundenmerkmal „feld=wert“ → Methodenmerkmal „feld=wert“ → Gewicht. */
   gewichte: Record<string, Record<string, number>>;
+  /** Faktor je Stundenmerkmal (Feld) auf seinen Beitrag (data/merkmalfaktoren.json, G6); ohne Eintrag 1. FMT_MERKMALFAKTOREN=aus schaltet sie ab. */
+  merkmalFaktoren?: Record<string, number>;
   /** In welcher Lernphase eine Methode steht, gezählt an den synthetischen Abläufen: Anteile je Lernfunktion. */
   phasen?: {
     basis: Record<string, number>;
@@ -93,6 +95,9 @@ export function stundeFuerWerte(
   return out;
 }
 
+/** Gewicht eines Stundenmerkmals „feld=wert“; gilt für den Wert und für die Begründung. */
+const faktor = (t: Methodenwerte, merkmal: string) => t.merkmalFaktoren?.[merkmal.slice(0, merkmal.indexOf('='))] ?? 1;
+
 /** Wert einer Methode für die Stunde; größer ist passender. */
 export function methodenwert(t: Methodenwerte, stunde: readonly StundenEintrag[], b: Baustein): number {
   const mm = methodenmerkmaleFuerWerte(b);
@@ -100,7 +105,9 @@ export function methodenwert(t: Methodenwerte, stunde: readonly StundenEintrag[]
   for (const x of stunde) {
     const [k, g] = eintrag(x);
     const zeile = t.gewichte[k];
-    if (zeile) for (const m of mm) s += g * (zeile[m] ?? 0);
+    if (!zeile) continue;
+    const f = faktor(t, k) * g;
+    for (const m of mm) s += f * (zeile[m] ?? 0);
   }
   return s;
 }
@@ -121,7 +128,7 @@ export const METHODENWERT_GRUND_MIN = 0.1;
 export function mittlereBeitraege(t: Methodenwerte, methoden: readonly Baustein[]): Record<string, number> {
   const mm = methoden.map(methodenmerkmaleFuerWerte);
   return Object.fromEntries(
-    Object.entries(t.gewichte).map(([x, zeile]) => [x, mm.reduce((s, m) => s + m.reduce((r, k) => r + (zeile[k] ?? 0), 0), 0) / (mm.length || 1)])
+    Object.entries(t.gewichte).map(([x, zeile]) => [x, (faktor(t, x) * mm.reduce((s, m) => s + m.reduce((r, k) => r + (zeile[k] ?? 0), 0), 0)) / (mm.length || 1)])
   );
 }
 
@@ -140,7 +147,7 @@ export function methodenwertGruende(
     const zeile = t.gewichte[x];
     if (!zeile) continue;
     const teile = mm.map((m) => ({ m, w: zeile[m] ?? 0 })).sort((a, c) => c.w - a.w);
-    const beitrag = g * (teile.reduce((s, y) => s + y.w, 0) - (mittel[x] ?? 0));
+    const beitrag = g * (faktor(t, x) * teile.reduce((s, y) => s + y.w, 0) - (mittel[x] ?? 0));
     const i = x.indexOf('=');
     if (beitrag > 0) out.push({ feld: x.slice(0, i), wert: x.slice(i + 1), beitrag, methodenmerkmal: teile[0].m });
   }

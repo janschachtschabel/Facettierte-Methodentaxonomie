@@ -128,7 +128,7 @@ export const WLO_PROD_ORIGIN = 'https://redaktion.openeduhub.net';
 const WLO_ENDPOINT = `${WLO_PROD_ORIGIN}/edu-sharing/rest/search/v1/queries/-home-/mds_oeh/ngsearch`;
 
 /** Codes der Bildungsstufe, nach denen die WLO-Suche filtern kann. */
-export const WLO_BILDUNGSSTUFEN = ['primar', 'sek1', 'sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung'] as const;
+export const WLO_BILDUNGSSTUFEN = ['elementar', 'primar', 'sek1', 'sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung'] as const;
 /**
  * Inhaltstypen (OEH-Vokabular new_lrt_aggregated), nach denen die WLO-Suche filtern oder vorsortieren kann. Die ersten
  * zehn gibt es seit Beginn; die übrigen kamen mit den Materialrollen der Methoden (data/crosswalk/wlo-materialrollen.json).
@@ -141,6 +141,7 @@ export const WLO_INHALTSTYPEN = [
 export type WloInhaltstyp = (typeof WLO_INHALTSTYPEN)[number];
 
 const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
+  elementar: 'http://w3id.org/openeduhub/vocabs/educationalContext/elementarbereich',
   primar: 'http://w3id.org/openeduhub/vocabs/educationalContext/grundschule',
   sek1: 'http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_1',
   sek2: 'http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_2',

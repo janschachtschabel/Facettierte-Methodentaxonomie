@@ -112,7 +112,8 @@
     "lernstand-diagnostiziert"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {

@@ -104,11 +104,11 @@ describe('REST-Pfade ohne Version, v1 als Alias, v3 beendet', () => {
 
   it('GET /api/vocabularies: Übersicht; /api/vocabularies/:id mit Definition, altLabels und Verweisen', async () => {
     const u = (await app.inject({ method: 'GET', url: '/api/vocabularies' })).json();
-    expect(u.anfragefelder.find((a: { feld: string }) => a.feld === 'bildungsstufe')).toMatchObject({ vokabular: 'bildungsstufe', werte: 6 });
+    expect(u.anfragefelder.find((a: { feld: string }) => a.feld === 'bildungsstufe')).toMatchObject({ vokabular: 'bildungsstufe', werte: 7 });
     const r = await app.inject({ method: 'GET', url: '/api/vocabularies/bildungsstufe' });
     expect(r.statusCode).toBe(200);
     const v = r.json();
-    expect(v.werte).toHaveLength(6);
+    expect(v.werte).toHaveLength(7);
     for (const w of v.werte) {
       expect(Array.isArray(w.altLabels)).toBe(true);
       expect(w.verweise.length).toBeGreaterThan(0);

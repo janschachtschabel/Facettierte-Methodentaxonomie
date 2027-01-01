@@ -320,6 +320,8 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const mwEinstellung = process.env.FMT_METHODENWERTE;
   if (mwEinstellung === 'aus') bundle.methodenwerte = undefined;
   else if (mwEinstellung) bundle.methodenwerte = JSON.parse(fs.readFileSync(mwEinstellung, 'utf8'));
+  // FMT_MERKMALFAKTOREN: "aus" gewichtet alle Stundenmerkmale gleich (data/merkmalfaktoren.json steckt im Katalog in methodenwerte).
+  if (process.env.FMT_MERKMALFAKTOREN === 'aus' && bundle.methodenwerte) bundle.methodenwerte = { ...bundle.methodenwerte, merkmalFaktoren: undefined };
   // FMT_ELEMENTGEWICHTE: "aus" ordnet ohne die Merkmale der Methoden, ein Dateipfad lädt andere Gewichte (Profile aus elementmerkmale.data.json).
   const ewEinstellung = process.env.FMT_ELEMENTGEWICHTE;
   if (ewEinstellung === 'aus') bundle.elementwahl = undefined;

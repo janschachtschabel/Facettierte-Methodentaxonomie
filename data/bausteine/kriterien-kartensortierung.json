@@ -95,6 +95,15 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 8,
   "dauerMax": 25,
   "gruppeMin": 2,

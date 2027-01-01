@@ -116,6 +116,15 @@
     "konzept-gesichert",
     "transfer-gezeigt"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 90,
   "dauerMax": 600,
   "gruppeMin": 6,
