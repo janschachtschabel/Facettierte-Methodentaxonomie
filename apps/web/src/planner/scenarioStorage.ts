@@ -543,6 +543,52 @@ function extractEmbeddedJsonFromHtml(raw: string): string | null {
   return null;
 }
 
+const GRUPPEN_FOKUS = new Set<LearnerGroup['focus']>(['basis', 'regel', 'vertiefung', 'sprachsensibel', 'custom']);
+const istObjekt = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const nurText = (v: unknown): Record<string, string> =>
+  istObjekt(v)
+    ? Object.fromEntries(Object.entries(v).filter(([k, x]) => !GEFAEHRLICHE_SCHLUESSEL.has(k) && typeof x === 'string') as Array<[string, string]>)
+    : {};
+
+/**
+ * Code-Audit 1.1.2027: Gruppen aus fremden Dateien. Die Oberfläche zeigt label und profile als Text; ein Objekt dort
+ * brächte die Seite zum Absturz. Einträge ohne Objekt fallen weg, fehlende Texte werden leer oder nummeriert.
+ */
+function bereinigeGruppen(raw: unknown[]): LearnerGroup[] {
+  return raw.filter(istObjekt).map((g, i) => ({
+    ...(g as unknown as LearnerGroup),
+    id: typeof g.id === 'string' && g.id ? g.id : `grp-${i}`,
+    label: typeof g.label === 'string' && g.label ? g.label : `Gruppe ${i + 1}`,
+    profile: typeof g.profile === 'string' ? g.profile : '',
+    focus: GRUPPEN_FOKUS.has(g.focus as LearnerGroup['focus']) ? (g.focus as LearnerGroup['focus']) : 'custom',
+    active: g.active !== false,
+    count: typeof g.count === 'number' && Number.isFinite(g.count) ? g.count : undefined,
+    personaId: typeof g.personaId === 'string' ? g.personaId : undefined,
+    matrixValues: istObjekt(g.matrixValues) ? nurText(g.matrixValues) : undefined
+  }));
+}
+
+/** Phasenzeilen aus fremden Dateien: nur Zeilen mit Schlüssel, Texte als Text, Dauer als Zahl. */
+function bereinigeZeilen(raw: unknown[]): ThematicPhaseRow[] {
+  const text = (v: unknown) => (typeof v === 'string' ? v : '');
+  return raw
+    .filter((z): z is Record<string, unknown> => istObjekt(z) && typeof z.key === 'string')
+    .map((z) => ({
+      ...(z as unknown as ThematicPhaseRow),
+      key: z.key as string,
+      orderLabel: text(z.orderLabel),
+      phaseLabel: text(z.phaseLabel),
+      durationMin: typeof z.durationMin === 'number' && Number.isFinite(z.durationMin) ? z.durationMin : 0,
+      methodId: text(z.methodId),
+      methodName: text(z.methodName),
+      methodProcedure: text(z.methodProcedure),
+      teacherAction: text(z.teacherAction),
+      learnerAction: text(z.learnerAction),
+      groupAdaptations: nurText(z.groupAdaptations),
+      materialsAndOer: text(z.materialsAndOer)
+    }));
+}
+
 export function importScenarioProjectJson(
   raw: string
 ):
@@ -581,7 +627,7 @@ export function importScenarioProjectJson(
     >;
 
     // Normalize groups from either SavedScenario.groups OR API/MCP lerngruppenUndMatrix
-    let groups: LearnerGroup[] | undefined = Array.isArray(parsed.groups) ? (parsed.groups as LearnerGroup[]) : undefined;
+    let groups: LearnerGroup[] | undefined = Array.isArray(parsed.groups) ? bereinigeGruppen(parsed.groups) : undefined;
     if (!groups && Array.isArray(parsed.lerngruppenUndMatrix)) {
       groups = (parsed.lerngruppenUndMatrix as Array<Record<string, unknown>>).map((g, i) => ({
         id: String(g.id || `grp-${i}`),
@@ -610,13 +656,14 @@ export function importScenarioProjectJson(
     }
 
     // Normalize thematicRows from either thematicRows, thematischeTabelle (API/MCP), or maschinenlesbar.thematicRows
-    const thematicRows = Array.isArray(parsed.thematicRows)
-      ? (parsed.thematicRows as ThematicPhaseRow[])
+    const rohZeilen = Array.isArray(parsed.thematicRows)
+      ? parsed.thematicRows
       : Array.isArray(parsed.thematischeTabelle)
-        ? (parsed.thematischeTabelle as ThematicPhaseRow[])
+        ? parsed.thematischeTabelle
         : Array.isArray(maschinenlesbar?.thematicRows)
-          ? (maschinenlesbar!.thematicRows as ThematicPhaseRow[])
+          ? (maschinenlesbar!.thematicRows as unknown[])
           : null;
+    const thematicRows = rohZeilen ? bereinigeZeilen(rohZeilen) : null;
 
     // Normalize OER from either oerByStep OR API/MCP wloOerRessourcen
     // Imported files may come from anyone: keep only OER entries with http(s)/mailto links.

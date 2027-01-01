@@ -76,6 +76,13 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     exposedHeaders: ['Deprecation', 'Link', 'Mcp-Session-Id']
   });
 
+  // Code-Audit 1.1.2027: every answer forbids content sniffing, and links out of the app pass on only the origin
+  // (plan texts can sit in URLs of the app). A route may set its own values (the preview image sets its CSP).
+  app.addHook('onSend', async (_req, reply) => {
+    if (!reply.hasHeader('X-Content-Type-Options')) reply.header('X-Content-Type-Options', 'nosniff');
+    if (!reply.hasHeader('Referrer-Policy')) reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+  });
+
   await app.register(compress, { global: true, threshold: 1024 });
 
   // Compute endpoints without their own (LLM) limit get a generous per-IP limit. Must be added before the

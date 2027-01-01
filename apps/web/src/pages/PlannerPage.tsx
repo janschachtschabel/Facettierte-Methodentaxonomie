@@ -501,9 +501,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [sozialformJeSchritt, setSozialformJeSchritt] = useState<Record<string, string>>({});
   // Der letzte Tausch über „Methode tauschen“: zurücknehmbar, solange der Ablauf genau der nach dem Tausch ist.
   const [letzterTausch, setLetzterTausch] = useState<{ vorher: Arrangement; nachher: Arrangement; text: string } | null>(null);
-  const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
-  const [neueSpur, setNeueSpur] = useState<string | null>(null);
   const [entwurfAuf, setEntwurfAuf] = useState(false);
   // Small model for the phase texts on the server (no KI); the planner offers it first.
   const phasentextModell = usePhasentextModell();
@@ -961,7 +959,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     setGeladeneAngaben(null);
     setAbgelehnt(new Set());
     setTauschFuer(null);
-    setZelleAktiv(null);
   };
 
   const subgroups = activeSubgroups(groups);
@@ -1949,7 +1946,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       const geprueft = Boolean(pruefungJetzt?.antworten.some((a) => a.groupId === g.id));
       return {
         gruppe: g,
-        neu: g.id === neueSpur || undefined,
         ...(ohneProfil.has(g.id) ? { hinweis: 'Für diese Teilgruppe fehlt ein Profil; ohne Profil gibt es nichts zu prüfen.' } : {}),
         spur: teilgruppenSpur({
           groupId: g.id,
@@ -2003,7 +1999,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   /** Auswahl bewegen (Pfeiltasten, Pos1, Ende): öffnet in der schmalen Ansicht kein Blatt. */
   const bewegePhase = (key: string) => {
     setFocusedStepKey(key);
-    setZelleAktiv(null);
     if (tauschFuer && tauschFuer !== key) setTauschFuer(null);
   };
   /** Phase wählen (Klick, Enter, Leertaste): in der schmalen Ansicht öffnet sich das Blatt. */

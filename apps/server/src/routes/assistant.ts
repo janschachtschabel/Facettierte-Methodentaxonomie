@@ -170,18 +170,6 @@ function readByokHeaders(req: FastifyRequest, bodyObj?: Record<string, unknown> 
 /** Subject and topic of a free-text request; the logic lives in @fmt/core so server and web agree. */
 export const extractSubjectAndTopicFromText = extractSubjectAndTopic;
 
-function collectUsedBlocks(node: unknown, out = new Set<string>()): Set<string> {
-  if (!node || typeof node !== 'object') return out;
-  const n = node as Record<string, unknown>;
-  if (typeof n.baustein === 'string') out.add(n.baustein);
-  if (Array.isArray(n.teile)) n.teile.forEach((x) => collectUsedBlocks(x, out));
-  if (Array.isArray(n.begleitend)) n.begleitend.forEach((x) => collectUsedBlocks(x, out));
-  if (Array.isArray(n.optionen)) n.optionen.forEach((x) => collectUsedBlocks(x, out));
-  if (Array.isArray(n.belegung)) n.belegung.forEach((x) => collectUsedBlocks((x as { inhalt?: unknown }).inhalt, out));
-  if (n.haupt) collectUsedBlocks(n.haupt, out);
-  return out;
-}
-
 export function extractScheduledPhases(
   store: CatalogStore,
   arrangement: Arrangement

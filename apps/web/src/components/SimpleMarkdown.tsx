@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { markdownToHtml, renderInlineMarkdownHtml } from '../planner/markdownMath.js';
 
 export function SimpleMarkdown({ content }: { content: string }) {

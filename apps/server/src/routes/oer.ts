@@ -746,6 +746,8 @@ export function isWloPreviewUrl(raw: string): boolean {
 }
 
 const PREVIEW_MAX_BYTES = 2 * 1024 * 1024;
+/** Code-Audit 1.1.2027: only small thumbnails are kept, so 200 entries stay under about 50 MB (before: up to 400 MB). */
+const PREVIEW_CACHE_MAX_BYTES = 256 * 1024;
 // Thumbnails are small; a short cache keeps repeated views from reaching WLO again.
 const previewCache = new LruTtlCache<{ type: string; buf: Buffer }>(200, 60 * 60 * 1000);
 
@@ -807,7 +809,7 @@ export function registerOerRoutes(app: FastifyInstance, config: ServerConfig, ma
         const buf = await readCapped(res, PREVIEW_MAX_BYTES);
         if (!buf) return reply.code(404).send({ fehler: 'Vorschaubild zu groß.' });
         const img = { type, buf };
-        previewCache.set(raw, img);
+        if (buf.length <= PREVIEW_CACHE_MAX_BYTES) previewCache.set(raw, img);
         return send(img);
       } catch {
         return reply.code(502).send({ fehler: 'Vorschaubild nicht erreichbar.' });

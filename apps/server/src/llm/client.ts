@@ -151,7 +151,8 @@ export async function callChatCompletionMitEnde(
       let detail = '';
       try {
         const errJson = (await res.json()) as { error?: { message?: string } };
-        if (errJson?.error?.message) detail = `: ${errJson.error.message.slice(0, 240)}`;
+        // Only with the visitor's own key: the provider's text about the server key (e.g. a masked key) stays in the log.
+        if (errJson?.error?.message && target.isByok) detail = `: ${errJson.error.message.slice(0, 240)}`;
       } catch {
         // ignore non-json upstream error body
       }
@@ -267,7 +268,8 @@ export async function callChatCompletionStream(
       let detail = '';
       try {
         const errJson = (await res.json()) as { error?: { message?: string } };
-        if (errJson?.error?.message) detail = `: ${errJson.error.message.slice(0, 240)}`;
+        // Only with the visitor's own key: the provider's text about the server key (e.g. a masked key) stays in the log.
+        if (errJson?.error?.message && target.isByok) detail = `: ${errJson.error.message.slice(0, 240)}`;
       } catch {
         // ignore non-json upstream error body
       }

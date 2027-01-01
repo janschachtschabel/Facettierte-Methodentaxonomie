@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { suchkern, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
+import { suchkern, istHilfe, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { KachelListe } from '../components/Kachel.js';
 import { AnsichtWahl } from '../components/AnsichtWahl.js';
