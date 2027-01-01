@@ -55,7 +55,17 @@ Nennt die Anfrage keine Zeit, nimmt die App die übliche Länge eines Termins im
 | Berufliche Bildung, Hochschule, Erwachsenenbildung | 90 Minuten |
 | nicht bekannt | 45 Minuten |
 
-Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) ändert die Standardzeit 3 % der Pläne: verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7). Die Wirkung je Bildungsbereich ist noch nicht gemessen.
+Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) ändert die Standardzeit 3 % der Pläne: verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7).
+
+Je Bildungsbereich gemessen an Trainingsabläufen, aus deren Text die Zeit entfernt wurde, gegen 45 Minuten für alle:
+
+| Bildungsbereich | Fälle | Verwendete Methode im Plan | „passt gut“ | Pläne mit stummem Impuls |
+|---|---|---|---|---|
+| Berufliche Bildung | 263 | +1,0 (−0,7; 2,6) | −0,3 (−2,2; 1,7) | +4,6 (0,4; 8,7) |
+| Hochschule | 278 | +1,9 (0,4; 3,5) | −1,5 (−3,6; 0,6) | +4,7 (1,4; 8,3) |
+| Erwachsenenbildung | 300 | +2,1 (0,8; 3,5) | −1,2 (−2,7; 0,3) | −1,0 (nicht gesichert) |
+
+Die Schulstufen bleiben unverändert. Die Pläne enthalten 0,2 bis 0,4 Methoden mehr. Je Planmethode gerechnet ist der Gewinn nur in der Erwachsenenbildung gesichert. In echten WLO-Beiträgen ohne Zeitangabe kommen diese Bereiche kaum vor (35 von 843).
 
 ## Gegenprobe wie im Betrieb
 
@@ -73,7 +83,7 @@ Die neue Zeitregel ist damit nicht gesichert schlechter. Mit bekannten Merkmalen
 
 Die Textregeln für Raum und Raum-Zeit-Modus lasen jedes „online“ und jedes „Distanz“ als Fernunterricht, auch in „Online-Quiz“, „online recherchieren“ oder „Distanz laufen“. An 1.113 WLO-Trainingsbeiträgen griff die Regel für den Raum-Zeit-Modus 70-mal. Von 25 gelesenen Fällen waren 2 wirklich Fernunterricht, 2 boten ihn wahlweise an, 21 waren Unterricht vor Ort. Dadurch schieden 54 verwendete Methoden aus, 33 davon nur aus diesem Grund.
 
-Jetzt zählt nur die Form des Termins, etwa „Online-Seminar“, „findet online statt“, „per Videokonferenz“ oder „Distanzunterricht“. Ein wahlweises Angebot („auch online“, „in Präsenz oder online“) schränkt die Auswahl nicht ein. Die Wirkung auf die Pläne ist noch nicht gemessen.
+Jetzt zählt nur die Form des Termins, etwa „Online-Seminar“, „findet online statt“, „per Videokonferenz“ oder „Distanzunterricht“. Auch „zu Hause am Rechner“ zählt als Fernunterricht, eine Hausaufgabe oder ein Rückblick nicht. Ein wahlweises Angebot („auch online“, „in Präsenz oder online“) schränkt die Auswahl nicht ein. Die Wirkung auf die Pläne ist noch nicht gemessen.
 
 ## Geprüft und verworfen
 

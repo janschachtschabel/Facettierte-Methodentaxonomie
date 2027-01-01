@@ -6,6 +6,8 @@ import { foldDe } from './semantic.js';
 // a course that is the topic ("Einführung in den Online-Kurs") leave the lesson in the room.
 const NICHT_WAHLWEISE = String.raw`(?<!\b(?:auch|oder|alternativ|bzw\.?|prasenz-?\s*und|prasenz-?\s*/)\s*(?:(?:im|als|per|in|auf)\s+)?(?:eine[rmn]?\s+)?)`;
 const NICHT_THEMA = String.raw`(?<!\b(?:einfuhrung|einstieg)\s+in\s+(?:den|einen|das|ein)\s+)`;
+// A look back or the topic itself ("aus der Zeit im Distanzlernen", "Schreiben über Distanzunterricht") is no setting either.
+const KEIN_RUECKBLICK = String.raw`(?<!\b(?:zeit|erfahrung\w*|erlebnisse?)\s+(?:im|in|mit|mit\s+dem|des|vom)\s+|\b(?:uber(?!\s+(?:zoom|ms\s*teams))|zum|thema:?)\s+)`;
 const KEINE_ALTERNATIVE = String.raw`(?!\s*(?:oder|und|bzw\.?|/)\s*(?:in\s+|als\s+)?(?:prasen[tz]|vor\s+ort))`;
 const TERMINFORM =
   'vorlesung|seminar|workshop|kurs|vertretung\\w*|unterricht|stunde|schulung|fortbildung|training|veranstaltung|meeting|sitzung|lehre|termin|treffen|tutorium|sprechstunde|coaching|phase';
@@ -13,6 +15,7 @@ const TERMINFORM =
 export const ONLINE_TERMIN = new RegExp(
   NICHT_WAHLWEISE +
     NICHT_THEMA +
+    KEIN_RUECKBLICK +
     '(?:' +
     [
       `\\bonline-?\\s?(?:${TERMINFORM})(?:en|e|s)?\\b`,
@@ -25,7 +28,9 @@ export const ONLINE_TERMIN = new RegExp(
       '\\bremote\\b',
       '\\bdistanz-?(?:unterricht|lehre|lernen|phase|stunde)\\b',
       '\\b(?:auf|in)\\s+distanz\\b',
-      '\\bfernunterricht\\b'
+      '\\b(?:fernunterricht|homeschooling)\\b',
+      '(?<!\\bhausaufgabe\\w*\\b[^.;\\n]{0,40})\\bzu\\s*hause\\s+(?:online|(?:am|an\\s+(?:ihrem|seinem|dem))\\s+(?:rechner|computer|pc|laptop|tablet))\\b',
+      '\\bonline\\b[^.;\\n]{0,60}\\bvon\\s+zu\\s*hause\\b'
     ].join('|') +
     ')' +
     KEINE_ALTERNATIVE

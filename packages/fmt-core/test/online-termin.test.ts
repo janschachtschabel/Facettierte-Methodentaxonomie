@@ -24,7 +24,11 @@ describe('Online als Termin oder als Werkzeug', () => {
     'Sport Klasse 10: Distanz laufen und Tempo halten',
     'Musik Klasse 8: Rhythmus in Gruppen, auch online durchführbar',
     'Fortbildung zu KI, präsent oder online',
-    'Englisch Klasse 8: Dialoge üben, auch im Distanzunterricht möglich'
+    'Englisch Klasse 8: Dialoge üben, auch im Distanzunterricht möglich',
+    'Ethik Klasse 9: Erfahrungen aus der Zeit im Distanzlernen besprechen',
+    'Erdkunde Klasse 7: Klima, Hausaufgabe: zu Hause am Rechner recherchieren',
+    'Chemie Klasse 8: Versuch zu Hause mit Haushaltsmaterial',
+    'Deutsch Klasse 7: Schreiben über Distanzunterricht während der Pandemie'
   ])('Präsenz bleibt möglich: %s', (text) => {
     const k = lies(text);
     expect(k.raumzeit ?? []).not.toContain('distanz');
@@ -43,7 +47,11 @@ describe('Online als Termin oder als Werkzeug', () => {
     'Erdkunde Klasse 7 Plattentektonik im Distanzunterricht',
     'Englisch Klasse 10 per Videokonferenz',
     'Mathematik Klasse 8 im Fernunterricht',
-    'Mathematik Klasse 8 auf Distanz'
+    'Mathematik Klasse 8 auf Distanz',
+    'Politik Klasse 9: in Sechserteams von zu Hause online arbeiten',
+    'Erdkunde Klasse 7: jedes Kind recherchiert zu Hause am Rechner',
+    'Geschichte Klasse 8 im Homeschooling',
+    'Geschichte Klasse 9: Quellenarbeit über Zoom'
   ])('Distanz: %s', (text) => {
     const k = lies(text);
     expect(k.raumzeit).toContain('distanz');
