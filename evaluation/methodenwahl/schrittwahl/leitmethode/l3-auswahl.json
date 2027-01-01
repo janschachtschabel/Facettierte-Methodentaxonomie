@@ -1,0 +1,24 @@
+{
+ "wlo": {
+  "faelle": 1675,
+  "mit_dauer": 521,
+  "ohne_einzelmethode": 32,
+  "nennt_methode": 16,
+  "ohne_anfrage": 0,
+  "ersatz_ohne_schrittplan": 0,
+  "ohne_schrittplan_ersetzt": 1,
+  "auswahlbar": 473,
+  "gewaehlt": 150
+ },
+ "zurueck": {
+  "faelle": 6863,
+  "mit_dauer": 6836,
+  "ohne_einzelmethode": 54,
+  "nennt_methode": 213,
+  "ohne_anfrage": 0,
+  "ersatz_ohne_schrittplan": 3,
+  "ohne_schrittplan_ersetzt": 16,
+  "auswahlbar": 6569,
+  "gewaehlt": 150
+ }
+}

@@ -1,0 +1,854 @@
+{
+ "quelle": "m1c-dauer.jsonl",
+ "bereich": "[Wert, 2,5 %, 97,5 %], 2.000 Ziehungen über Anbieter (WLO) bzw. Abläufe, Seed 42",
+ "varianten": [
+  "ohne",
+  "dauer"
+ ],
+ "saetze": {
+  "wlo": {
+   "gesamt": {
+    "faelle": 521,
+    "gruppen": 99,
+    "varianten": {
+     "ohne": {
+      "mass1": [
+       18.9,
+       11.0,
+       26.4
+      ],
+      "mass2_passt_gut": [
+       43.5,
+       32.6,
+       54.1
+      ],
+      "mass2_deckung": 22.7,
+      "stummer_impuls_anteil_plaene": 15.7,
+      "verschiedene_methoden": 126,
+      "schritte_je_plan": 4.41,
+      "leere_plaene": 0,
+      "minuten_mittel": 47.9
+     },
+     "dauer": {
+      "mass1": [
+       18.1,
+       11.6,
+       22.5
+      ],
+      "mass2_passt_gut": [
+       41.5,
+       36.4,
+       45.1
+      ],
+      "mass2_deckung": 26.5,
+      "stummer_impuls_anteil_plaene": 19.8,
+      "verschiedene_methoden": 153,
+      "schritte_je_plan": 4.48,
+      "leere_plaene": 6,
+      "minuten_mittel": 68.7,
+      "mass1_gegen_ohne": [
+       -0.8,
+       -13.3,
+       6.5
+      ],
+      "mass2_gegen_ohne_je_fall": [
+       -2.9,
+       -14.2,
+       4.9
+      ],
+      "mass2_faelle_gepaart": 325,
+      "stummer_impuls_gegen_ohne": [
+       4.0,
+       -0.9,
+       8.3
+      ],
+      "schritte_gegen_ohne": [
+       0.07,
+       -0.03,
+       0.14
+      ],
+      "plan_gleich": 35.9
+     }
+    }
+   },
+   "je_dauerband": {
+    "bis45": {
+     "faelle": 247,
+     "gruppen": 60,
+     "varianten": {
+      "ohne": {
+       "mass1": [
+        24.2,
+        12.7,
+        35.5
+       ],
+       "mass2_passt_gut": [
+        47.8,
+        31.3,
+        64.0
+       ],
+       "mass2_deckung": 25.0,
+       "stummer_impuls_anteil_plaene": 10.9,
+       "verschiedene_methoden": 106,
+       "schritte_je_plan": 4.37,
+       "leere_plaene": 0,
+       "minuten_mittel": 47.8
+      },
+      "dauer": {
+       "mass1": [
+        12.4,
+        6.2,
+        18.2
+       ],
+       "mass2_passt_gut": [
+        36.7,
+        29.8,
+        41.9
+       ],
+       "mass2_deckung": 21.0,
+       "stummer_impuls_anteil_plaene": 12.6,
+       "verschiedene_methoden": 108,
+       "schritte_je_plan": 4.26,
+       "leere_plaene": 6,
+       "minuten_mittel": 42.1,
+       "mass1_gegen_ohne": [
+        -11.8,
+        -28.2,
+        0.0
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -11.4,
+        -30.6,
+        -0.2
+       ],
+       "mass2_faelle_gepaart": 151,
+       "stummer_impuls_gegen_ohne": [
+        1.6,
+        -2.8,
+        5.0
+       ],
+       "schritte_gegen_ohne": [
+        -0.11,
+        -0.27,
+        -0.03
+       ],
+       "plan_gleich": 65.6
+      }
+     }
+    },
+    "46-90": {
+     "faelle": 248,
+     "gruppen": 60,
+     "varianten": {
+      "ohne": {
+       "mass1": [
+        14.9,
+        8.9,
+        18.5
+       ],
+       "mass2_passt_gut": [
+        37.8,
+        28.2,
+        46.2
+       ],
+       "mass2_deckung": 21.0,
+       "stummer_impuls_anteil_plaene": 18.1,
+       "verschiedene_methoden": 107,
+       "schritte_je_plan": 4.48,
+       "leere_plaene": 0,
+       "minuten_mittel": 48.1
+      },
+      "dauer": {
+       "mass1": [
+        23.2,
+        15.3,
+        28.1
+       ],
+       "mass2_passt_gut": [
+        44.1,
+        36.8,
+        50.7
+       ],
+       "mass2_deckung": 31.1,
+       "stummer_impuls_anteil_plaene": 25.8,
+       "verschiedene_methoden": 124,
+       "schritte_je_plan": 4.71,
+       "leere_plaene": 0,
+       "minuten_mittel": 88.9,
+       "mass1_gegen_ohne": [
+        8.4,
+        4.2,
+        12.2
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        5.4,
+        0.6,
+        11.1
+       ],
+       "mass2_faelle_gepaart": 160,
+       "stummer_impuls_gegen_ohne": [
+        7.7,
+        0.0,
+        16.7
+       ],
+       "schritte_gegen_ohne": [
+        0.23,
+        0.12,
+        0.31
+       ],
+       "plan_gleich": 9.7
+      }
+     }
+    },
+    "91-180": {
+     "faelle": 26,
+     "gruppen": 15,
+     "varianten": {
+      "ohne": {
+       "mass1": [
+        10.0,
+        0.0,
+        20.0
+       ],
+       "mass2_passt_gut": [
+        52.6,
+        35.3,
+        75.0
+       ],
+       "mass2_deckung": 17.3,
+       "stummer_impuls_anteil_plaene": 38.5,
+       "verschiedene_methoden": 42,
+       "schritte_je_plan": 4.23,
+       "leere_plaene": 0,
+       "minuten_mittel": 46.5
+      },
+      "dauer": {
+       "mass1": [
+        20.0,
+        8.7,
+        28.9
+       ],
+       "mass2_passt_gut": [
+        45.7,
+        31.8,
+        61.9
+       ],
+       "mass2_deckung": 30.2,
+       "stummer_impuls_anteil_plaene": 30.8,
+       "verschiedene_methoden": 56,
+       "schritte_je_plan": 4.46,
+       "leere_plaene": 0,
+       "minuten_mittel": 128.8,
+       "mass1_gegen_ohne": [
+        10.0,
+        -4.2,
+        20.7
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -6.0,
+        -24.2,
+        7.6
+       ],
+       "mass2_faelle_gepaart": 14,
+       "stummer_impuls_gegen_ohne": [
+        -7.7,
+        -35.0,
+        12.9
+       ],
+       "schritte_gegen_ohne": [
+        0.23,
+        0.11,
+        0.38
+       ],
+       "plan_gleich": 3.8
+      }
+     }
+    }
+   }
+  },
+  "d2": {
+   "gesamt": {
+    "faelle": 88,
+    "gruppen": 34,
+    "varianten": {
+     "ohne": {
+      "mass1": [
+       17.3,
+       6.2,
+       24.9
+      ],
+      "mass2_passt_gut": [
+       39.1,
+       26.2,
+       51.6
+      ],
+      "mass2_deckung": 22.1,
+      "stummer_impuls_anteil_plaene": 18.2,
+      "verschiedene_methoden": 69,
+      "schritte_je_plan": 4.48,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.8
+     },
+     "dauer": {
+      "mass1": [
+       23.6,
+       14.8,
+       28.8
+      ],
+      "mass2_passt_gut": [
+       42.5,
+       34.3,
+       49.4
+      ],
+      "mass2_deckung": 28.2,
+      "stummer_impuls_anteil_plaene": 18.2,
+      "verschiedene_methoden": 81,
+      "schritte_je_plan": 4.56,
+      "leere_plaene": 0,
+      "minuten_mittel": 71.0,
+      "mass1_gegen_ohne": [
+       6.3,
+       -0.8,
+       15.1
+      ],
+      "mass2_gegen_ohne_je_fall": [
+       2.6,
+       -6.2,
+       11.1
+      ],
+      "mass2_faelle_gepaart": 57,
+      "stummer_impuls_gegen_ohne": [
+       0.0,
+       -10.5,
+       9.7
+      ],
+      "schritte_gegen_ohne": [
+       0.08,
+       0.04,
+       0.14
+      ],
+      "plan_gleich": 37.5
+     }
+    }
+   },
+   "je_dauerband": {
+    "bis45": {
+     "faelle": 39,
+     "gruppen": 20,
+     "varianten": {
+      "ohne": {
+       "mass1": [
+        19.6,
+        3.3,
+        27.4
+       ],
+       "mass2_passt_gut": [
+        42.6,
+        25.0,
+        63.0
+       ],
+       "mass2_deckung": 27.3,
+       "stummer_impuls_anteil_plaene": 15.4,
+       "verschiedene_methoden": 46,
+       "schritte_je_plan": 4.41,
+       "leere_plaene": 0,
+       "minuten_mittel": 48.7
+      },
+      "dauer": {
+       "mass1": [
+        15.7,
+        0.0,
+        25.6
+       ],
+       "mass2_passt_gut": [
+        35.6,
+        18.2,
+        47.8
+       ],
+       "mass2_deckung": 26.2,
+       "stummer_impuls_anteil_plaene": 10.3,
+       "verschiedene_methoden": 48,
+       "schritte_je_plan": 4.41,
+       "leere_plaene": 0,
+       "minuten_mittel": 45.3,
+       "mass1_gegen_ohne": [
+        -3.9,
+        -12.5,
+        0.0
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -5.2,
+        -16.7,
+        0.0
+       ],
+       "mass2_faelle_gepaart": 29,
+       "stummer_impuls_gegen_ohne": [
+        -5.1,
+        -17.7,
+        0.0
+       ],
+       "schritte_gegen_ohne": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "plan_gleich": 74.4
+      }
+     }
+    },
+    "46-90": {
+     "faelle": 46,
+     "gruppen": 18,
+     "varianten": {
+      "ohne": {
+       "mass1": [
+        16.9,
+        6.2,
+        26.7
+       ],
+       "mass2_passt_gut": [
+        31.6,
+        15.8,
+        41.7
+       ],
+       "mass2_deckung": 18.3,
+       "stummer_impuls_anteil_plaene": 17.4,
+       "verschiedene_methoden": 64,
+       "schritte_je_plan": 4.52,
+       "leere_plaene": 0,
+       "minuten_mittel": 48.9
+      },
+      "dauer": {
+       "mass1": [
+        29.6,
+        18.8,
+        38.3
+       ],
+       "mass2_passt_gut": [
+        45.2,
+        36.4,
+        52.0
+       ],
+       "mass2_deckung": 28.8,
+       "stummer_impuls_anteil_plaene": 26.1,
+       "verschiedene_methoden": 69,
+       "schritte_je_plan": 4.67,
+       "leere_plaene": 0,
+       "minuten_mittel": 88.6,
+       "mass1_gegen_ohne": [
+        12.7,
+        3.4,
+        23.4
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        11.5,
+        -0.8,
+        26.5
+       ],
+       "mass2_faelle_gepaart": 26,
+       "stummer_impuls_gegen_ohne": [
+        8.7,
+        -7.1,
+        23.9
+       ],
+       "schritte_gegen_ohne": [
+        0.15,
+        0.08,
+        0.24
+       ],
+       "plan_gleich": 8.7
+      }
+     }
+    },
+    "91-180": {
+     "faelle": 3,
+     "gruppen": 3,
+     "varianten": {
+      "ohne": {
+       "mass1": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "mass2_passt_gut": [
+        100.0,
+        0.0,
+        100.0
+       ],
+       "mass2_deckung": 14.3,
+       "stummer_impuls_anteil_plaene": 66.7,
+       "verschiedene_methoden": 13,
+       "schritte_je_plan": 4.67,
+       "leere_plaene": 0,
+       "minuten_mittel": 46.7
+      },
+      "dauer": {
+       "mass1": [
+        20.0,
+        0.0,
+        100.0
+       ],
+       "mass2_passt_gut": [
+        66.7,
+        0.0,
+        100.0
+       ],
+       "mass2_deckung": 42.9,
+       "stummer_impuls_anteil_plaene": 0.0,
+       "verschiedene_methoden": 11,
+       "schritte_je_plan": 4.67,
+       "leere_plaene": 0,
+       "minuten_mittel": 137.3,
+       "mass1_gegen_ohne": [
+        20.0,
+        0.0,
+        100.0
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "mass2_faelle_gepaart": 2,
+       "stummer_impuls_gegen_ohne": [
+        -66.7,
+        -100.0,
+        0.0
+       ],
+       "schritte_gegen_ohne": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "plan_gleich": 0.0
+      }
+     }
+    }
+   }
+  },
+  "zurueck": {
+   "gesamt": {
+    "faelle": 3447,
+    "gruppen": 3447,
+    "varianten": {
+     "ohne": {
+      "mass4": [
+       17.0,
+       16.5,
+       17.6
+      ],
+      "mass2_passt_gut": [
+       65.7,
+       64.7,
+       66.7
+      ],
+      "mass2_deckung": 50.3,
+      "stummer_impuls_anteil_plaene": 20.9,
+      "verschiedene_methoden": 156,
+      "schritte_je_plan": 5.1,
+      "leere_plaene": 0,
+      "minuten_mittel": 49.0
+     },
+     "dauer": {
+      "mass4": [
+       17.6,
+       17.1,
+       18.2
+      ],
+      "mass2_passt_gut": [
+       63.7,
+       62.7,
+       64.7
+      ],
+      "mass2_deckung": 52.8,
+      "stummer_impuls_anteil_plaene": 17.0,
+      "verschiedene_methoden": 207,
+      "schritte_je_plan": 4.82,
+      "leere_plaene": 328,
+      "minuten_mittel": 65.3,
+      "mass4_gegen_ohne": [
+       0.6,
+       0.2,
+       0.9
+      ],
+      "mass2_gegen_ohne_je_fall": [
+       -1.5,
+       -2.2,
+       -0.7
+      ],
+      "mass2_faelle_gepaart": 2956,
+      "stummer_impuls_gegen_ohne": [
+       -3.9,
+       -4.9,
+       -2.8
+      ],
+      "schritte_gegen_ohne": [
+       -0.28,
+       -0.33,
+       -0.23
+      ],
+      "plan_gleich": 34.0
+     }
+    }
+   },
+   "je_dauerband": {
+    "bis45": {
+     "faelle": 1436,
+     "gruppen": 1436,
+     "varianten": {
+      "ohne": {
+       "mass4": [
+        15.7,
+        14.9,
+        16.6
+       ],
+       "mass2_passt_gut": [
+        66.5,
+        64.9,
+        68.0
+       ],
+       "mass2_deckung": 49.4,
+       "stummer_impuls_anteil_plaene": 23.5,
+       "verschiedene_methoden": 135,
+       "schritte_je_plan": 5.02,
+       "leere_plaene": 0,
+       "minuten_mittel": 48.9
+      },
+      "dauer": {
+       "mass4": [
+        17.6,
+        16.7,
+        18.5
+       ],
+       "mass2_passt_gut": [
+        66.3,
+        64.6,
+        68.1
+       ],
+       "mass2_deckung": 48.2,
+       "stummer_impuls_anteil_plaene": 11.7,
+       "verschiedene_methoden": 135,
+       "schritte_je_plan": 3.92,
+       "leere_plaene": 328,
+       "minuten_mittel": 33.8,
+       "mass4_gegen_ohne": [
+        1.9,
+        1.4,
+        2.4
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -0.2,
+        -0.9,
+        0.5
+       ],
+       "mass2_faelle_gepaart": 1038,
+       "stummer_impuls_gegen_ohne": [
+        -11.8,
+        -13.5,
+        -10.0
+       ],
+       "schritte_gegen_ohne": [
+        -1.1,
+        -1.21,
+        -1.0
+       ],
+       "plan_gleich": 60.6
+      }
+     }
+    },
+    "46-90": {
+     "faelle": 1575,
+     "gruppen": 1575,
+     "varianten": {
+      "ohne": {
+       "mass4": [
+        18.4,
+        17.6,
+        19.1
+       ],
+       "mass2_passt_gut": [
+        65.4,
+        64.0,
+        66.7
+       ],
+       "mass2_deckung": 51.1,
+       "stummer_impuls_anteil_plaene": 13.9,
+       "verschiedene_methoden": 136,
+       "schritte_je_plan": 5.23,
+       "leere_plaene": 0,
+       "minuten_mittel": 49.3
+      },
+      "dauer": {
+       "mass4": [
+        18.2,
+        17.4,
+        19.0
+       ],
+       "mass2_passt_gut": [
+        62.8,
+        61.4,
+        64.2
+       ],
+       "mass2_deckung": 55.2,
+       "stummer_impuls_anteil_plaene": 16.5,
+       "verschiedene_methoden": 171,
+       "schritte_je_plan": 5.52,
+       "leere_plaene": 0,
+       "minuten_mittel": 79.2,
+       "mass4_gegen_ohne": [
+        -0.2,
+        -0.7,
+        0.3
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -2.3,
+        -3.4,
+        -1.2
+       ],
+       "mass2_faelle_gepaart": 1497,
+       "stummer_impuls_gegen_ohne": [
+        2.6,
+        1.5,
+        3.6
+       ],
+       "schritte_gegen_ohne": [
+        0.29,
+        0.27,
+        0.32
+       ],
+       "plan_gleich": 17.3
+      }
+     }
+    },
+    "91-180": {
+     "faelle": 426,
+     "gruppen": 426,
+     "varianten": {
+      "ohne": {
+       "mass4": [
+        16.4,
+        14.9,
+        17.9
+       ],
+       "mass2_passt_gut": [
+        63.9,
+        61.0,
+        66.6
+       ],
+       "mass2_deckung": 50.2,
+       "stummer_impuls_anteil_plaene": 36.9,
+       "verschiedene_methoden": 94,
+       "schritte_je_plan": 4.91,
+       "leere_plaene": 0,
+       "minuten_mittel": 48.1
+      },
+      "dauer": {
+       "mass4": [
+        15.6,
+        14.1,
+        17.1
+       ],
+       "mass2_passt_gut": [
+        61.1,
+        58.5,
+        63.6
+       ],
+       "mass2_deckung": 54.6,
+       "stummer_impuls_anteil_plaene": 35.7,
+       "verschiedene_methoden": 115,
+       "schritte_je_plan": 5.29,
+       "leere_plaene": 0,
+       "minuten_mittel": 117.6,
+       "mass4_gegen_ohne": [
+        -0.8,
+        -2.1,
+        0.5
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -1.3,
+        -4.5,
+        1.7
+       ],
+       "mass2_faelle_gepaart": 411,
+       "stummer_impuls_gegen_ohne": [
+        -1.2,
+        -4.7,
+        2.3
+       ],
+       "schritte_gegen_ohne": [
+        0.38,
+        0.33,
+        0.42
+       ],
+       "plan_gleich": 6.8
+      }
+     }
+    },
+    "ueber180": {
+     "faelle": 10,
+     "gruppen": 10,
+     "varianten": {
+      "ohne": {
+       "mass4": [
+        14.3,
+        7.7,
+        20.9
+       ],
+       "mass2_passt_gut": [
+        81.0,
+        65.2,
+        100.0
+       ],
+       "mass2_deckung": 42.9,
+       "stummer_impuls_anteil_plaene": 70.0,
+       "verschiedene_methoden": 18,
+       "schritte_je_plan": 4.9,
+       "leere_plaene": 0,
+       "minuten_mittel": 48.0
+      },
+      "dauer": {
+       "mass4": [
+        10.7,
+        1.9,
+        20.7
+       ],
+       "mass2_passt_gut": [
+        65.4,
+        50.0,
+        82.6
+       ],
+       "mass2_deckung": 46.4,
+       "stummer_impuls_anteil_plaene": 70.0,
+       "verschiedene_methoden": 26,
+       "schritte_je_plan": 5.6,
+       "leere_plaene": 0,
+       "minuten_mittel": 172.3,
+       "mass4_gegen_ohne": [
+        -3.6,
+        -13.7,
+        5.9
+       ],
+       "mass2_gegen_ohne_je_fall": [
+        -15.5,
+        -32.0,
+        0.7
+       ],
+       "mass2_faelle_gepaart": 10,
+       "stummer_impuls_gegen_ohne": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "schritte_gegen_ohne": [
+        0.7,
+        0.4,
+        1.0
+       ],
+       "plan_gleich": 0.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

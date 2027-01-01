@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createMatcher, createValidator, elementwahlAus, type FmtData, type MatchRequest } from '../../../packages/fmt-core/src/index.js';
 import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
-import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
+import { passtSozialform, schrittwahl, ZAHL_GRENZEN } from '../../../packages/fmt-core/src/zuordnung.js';
 import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
 
 // FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
@@ -39,7 +39,19 @@ const TAFELN: Record<string, any> = opt.tafeln ? Object.fromEntries(String(opt.t
 const FOLGE = opt.folge ? (() => { const i = String(opt.folge).lastIndexOf(':'); return { pmi: JSON.parse(fs.readFileSync(String(opt.folge).slice(0, i), 'utf8')), l: String(opt.folge).slice(i + 1).split(',') }; })() : null;
 // --regeln=S1.5,S2,S99,X,S1.5X: Lockerung über lokale Messpunkte in zuordnung.ts (Schrittzeit-Faktor S…, X = „spezialisiert ohne Anlass“ aus).
 const REGELN = opt.regeln ? String(opt.regeln).split(',') : null;
-const VARIANTEN: readonly string[] = REGELN ? ['ohne', ...REGELN] : FOLGE ? ['ohne', ...FOLGE.l.map((l) => 'F' + l)] : opt.tafeln ? ['ohne', ...Object.keys(TAFELN)] : 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
+// --dauer=<dauer.json> ({fall: Minuten}, dauer/dauer_faelle.py): Varianten ohne (wie bisher, die App nimmt 45 Minuten an) und
+// dauer (zeitMin = echte Dauer). Nur Fälle mit bekannter Dauer im erlaubten Bereich (ZAHL_GRENZEN.zeitMin) werden gerechnet.
+const DAUER: Record<string, number> | null = opt.dauer ? json(String(opt.dauer)) : null;
+let ZEIT: number | undefined;
+const zeitVon = (fall: string) => { const m = DAUER?.[fall]; return m != null && m >= ZAHL_GRENZEN.zeitMin.min && m <= ZAHL_GRENZEN.zeitMin.max! ? Math.round(m) : undefined; };
+// --zeitfest=45,60,90: Empfindlichkeit, zeitMin fest für alle Fälle (Varianten ohne, Z45, Z60, Z90).
+const ZEITFEST = opt.zeitfest ? String(opt.zeitfest).split(',').map(Number) : null;
+// --leit=aus,erste-5,summe-3,…: Leitmethode zuerst (schrittwahl.leitmethode, leitAnzahl), leitmethode/PLAN.md.
+const LEIT = opt.leit ? String(opt.leit).split(',') : null;
+// --mitdauer=<dauer.json>: zeitMin = echte Dauer in allen Varianten, wo bekannt (sonst keine Angabe, die App nimmt 45 Minuten an).
+const MITDAUER: Record<string, number> | null = opt.mitdauer ? json(String(opt.mitdauer)) : null;
+const mitZeit = (fall: string) => { const m = MITDAUER?.[fall]; return m != null && m >= ZAHL_GRENZEN.zeitMin.min && m <= ZAHL_GRENZEN.zeitMin.max! ? Math.round(m) : undefined; };
+const VARIANTEN: readonly string[] = LEIT ? LEIT : DAUER ? ['ohne', 'dauer'] : ZEITFEST ? ['ohne', ...ZEITFEST.map((z) => 'Z' + z)] : REGELN ? ['ohne', ...REGELN] : FOLGE ? ['ohne', ...FOLGE.l.map((l) => 'F' + l)] : opt.tafeln ? ['ohne', ...Object.keys(TAFELN)] : 'phase' in opt ? ['ohne', 'mit'] : ['heute', 'v1', 'v2', 'v3'];
 const formen = (b: any) => (FOLGE?.pmi.formen as string[]).filter((f) => passtSozialform(b, f));
 const folgeTerm = (lam: number) => (p: any, b: any) => {
   if (!p) return 0;
@@ -49,7 +61,16 @@ const folgeTerm = (lam: number) => (p: any, b: any) => {
   for (const x of fp) for (const y of fb) s += FOLGE!.pmi.pmi[x][y];
   return (lam * s) / (fp.length * fb.length);
 };
-const setze = (v: string) => {
+const setze = (v: string, fall?: string) => {
+  if (LEIT) {
+    const [art, k] = v.split('-');
+    schrittwahl.leitmethode = art as any;
+    if (k) schrittwahl.leitAnzahl = Number(k);
+    ZEIT = fall ? mitZeit(fall) : undefined;
+    return;
+  }
+  if (DAUER) { ZEIT = v === 'dauer' && fall ? zeitVon(fall) : undefined; return; }
+  if (ZEITFEST) { ZEIT = v === 'ohne' ? undefined : Number(v.slice(1)); return; }
   if (REGELN) {
     const m = /^S([\d.]+)/.exec(v);
     (globalThis as any).__fmtSchrittFaktor = v !== 'ohne' && m ? Number(m[1]) : undefined;
@@ -66,6 +87,7 @@ const abw = opt.ab ? Number(opt.ab) : 0;
 const abz = opt.abz ? Number(opt.abz) : 0;
 const nz = opt.nz ? Number(opt.nz) : undefined;
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
+const ROLLEN = new Map<string, { id: string; rolle?: string }[]>((D as any).ketten.map((k: any) => [k.id, k.schritte]));
 const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
 const em = json(path.join(ROOT, 'data/elementmerkmale.json'));
 const elementIds = new Set<string>(em.merkmale.map((m: any) => m.id));
@@ -102,6 +124,7 @@ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, str
     ...rest,
     ...(fachbereich && fachbereich[0] !== 'uebergreifend' ? { fachbereich: EINZELN ? fachbereich[0] : fachbereich } : {}),
     ...(kette ? { zieltyp: kette[0] } : {}),
+    ...(ZEIT != null ? { zeitMin: ZEIT } : {}),
     ...(c.merkmale && Object.keys(c.merkmale).length ? { merkmale: c.merkmale } : {})
   } as MatchRequest;
 }
@@ -110,15 +133,35 @@ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, str
 function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<string, string[]> }) {
   for (let i = 0; i < 30; i++) {
     try {
+      const t0 = performance.now();
       const r: any = m.zuordnen(anfrage(c));
+      const ms = performance.now() - t0;
       const teile = (r.arrangement?.ablauf?.teile || []).filter((t: any) => t.baustein);
+      const kette = ROLLEN.get(r.kette?.id ?? r.arrangement?.kette);
+      const rollen: Record<string, number> = {};
+      for (const t of teile) {
+        const i = kette ? kette.findIndex((x) => x.id === t.kettenschritt) : -1;
+        const ro = i < 0 ? 'zusatz' : kette![i].rolle === 'rand' ? (i === 0 ? 'einstieg' : 'abschluss') : kette![i].rolle ?? 'ohne';
+        rollen[ro] = (rollen[ro] ?? 0) + (Number(t.dauerMin) || 0);
+      }
       // FMT_MESS_BAUM=1: verschachtelte Teile (Großformen und ihre Plätze) als Baum mitschreiben.
       const knoten = (t: any): any => t.baustein && !t.ablauf && !t.teile ? t.baustein
         : { ...Object.fromEntries(Object.entries(t).filter(([, v]) => typeof v === 'string')), teile: (t.ablauf?.teile ?? t.teile ?? []).map(knoten) };
       return {
         ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
         plan: teile.map((t: any) => t.baustein as string),
-        minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0)
+        minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
+        // FMT_MESS_SCHRITTE=1: Schritte des Plans mit Aufgabe und Minuten (für die volle Beurteilung, leitmethode/l3_*.py).
+        ...(process.env.FMT_MESS_SCHRITTE ? { kette: r.kette?.id ?? null, schrittliste: (r.schritte || []).map((x: any) => {
+          const k = kette?.find((y: any) => y.id === x.schritt) as any;
+          return { schritt: x.schritt, label: x.label, ziel: x.ziel, baustein: x.baustein, rolle: k?.rolle ?? null, funktion: k?.funktion ?? [],
+            minuten: teile.filter((t: any) => t.kettenschritt === x.schritt).reduce((q: number, t: any) => q + (Number(t.dauerMin) || 0), 0) };
+        }) } : {}),
+        // FMT_MESS_WK=1: Art jedes Teils im Plan (Wiederkehr außerhalb des Budgets mit „*“), zur Prüfung der Minuten und Maße.
+        ...(process.env.FMT_MESS_WK ? { typen: teile.map((t: any) => `${t.typ}${t.ausserhalbBudget ? '*' : ''}${t.kettenschritt ? '' : '+'}`),
+          wk_min: teile.map((t: any) => Number(t.dauerMin) || 0) } : {}),
+        ...(LEIT ? { rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
+          gueltig: r.pruefung?.gueltig ?? null, offen: (r.offen || []).length } : {})
       };
     } catch (e: any) {
       const x = /Feld „([^“]+)“: unbekannter Wert „([^“]+)“/.exec(String(e?.message));
@@ -144,6 +187,8 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
 const out = fs.createWriteStream(aus);
 const schreib = (x: unknown) => out.write(JSON.stringify(x) + '\n');
 const n = opt.n ? Number(opt.n) : Infinity;
+// --faelle=<auswahl.json> ({wlo: [...], zurueck: [...]}): nur diese Fälle (leitmethode/l3_auswahl.py).
+const NUR: Record<string, Set<string>> | null = opt.faelle ? Object.fromEntries(Object.entries(json(String(opt.faelle))).map(([k, v]) => [k, new Set(v as string[])])) : null;
 
 if (SAETZE.includes('wlo')) {
   const urteil = new Map<string, Record<string, number>>(
@@ -155,13 +200,15 @@ if (SAETZE.includes('wlo')) {
     const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl };
     const M = matcherJe(d);
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(abw, abw + n)) {
+      if (DAUER && zeitVon(c.fall) == null) continue;
+      if (NUR && !NUR.wlo?.has(c.fall)) continue;
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
-        setze(v);
-        const { plan, minuten, baum } = planen(M[v], c) as any;
+        setze(v, c.fall);
+        const { plan, minuten, baum, ...mehr } = planen(M[v], c) as any;
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
-        schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}),
+        schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(c.fall) } : {}), ...(LEIT ? { zeit: mitZeit(c.fall) ?? null, ...mehr } : {}), schritte: plan.length,
           einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length,
           beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length });
       }
@@ -181,15 +228,20 @@ if (SAETZE.includes('zurueck')) {
     urteil.set(d.fall, u);
   }
   let i = 0;
-  for (const f of zeilen(path.join(daten, `faelle${zs}.jsonl`)).slice(abz, abz + (nz ?? n))) {
+  // --train=<stichprobe.json>: genau diese Fälle (mit --zsatz=train, etwa die 2.000 zufälligen mit Seed 42).
+  const alleZ = zeilen(path.join(daten, `faelle${zs}.jsonl`));
+  const wahlZ = opt.train ? (() => { const je = new Map(alleZ.map((f) => [f.fall, f])); return (json(String(opt.train)) as string[]).map((k) => je.get(k)); })() : alleZ;
+  for (const f of wahlZ.slice(abz, abz + (nz ?? n))) {
+    if (DAUER && zeitVon(f.fall) == null) continue;
+    if (NUR && !NUR.zurueck?.has(f.fall)) continue;
     const c = teilen(f.m);
     const verwendet = new Set<string>(f.verwendet ?? []);
     for (const v of VARIANTEN) {
-      setze(v);
-      const { plan, minuten, baum } = planen(M[v], c) as any;
+      setze(v, f.fall);
+      const { plan, minuten, baum, ...mehr } = planen(M[v], c) as any;
       const u = urteil.get(f.fall) ?? {};
       const beurteilt = plan.filter((k) => k in u);
-      schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten, ...(baum ? { baum } : {}),
+      schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(f.fall) } : {}), ...(LEIT ? { zeit: mitZeit(f.fall) ?? null, ...mehr } : {}),
         schritte: plan.length, im_ablauf: plan.filter((k) => verwendet.has(k)).length,
         beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length });
     }
