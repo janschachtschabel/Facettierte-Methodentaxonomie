@@ -1,0 +1,1014 @@
+{
+ "hinweis": "H3: warum andere Methoden gewinnen. Nur WLO-Training (1.113 Anfragen), nichts an zurückgehaltenen, D2 oder L3 gewählt. Basis K2 (21ca8d01) bzw. für brainstorming K mit der generischen anlass-Regel (KR). Wertanteile aus dem Messpunkt in messpatch.patch (gilt auf dadd0f40 mit den K2-Daten); Auswertung h3_zerlegen.py und h3_vergleich.py. passt gut mit allen Urteilen, neue Paare blind von Sonnet 5.5. Bereiche: 2.000 Ziehungen über Anbieter, gepaart, Seed 42.",
+ "brainstorming_in_KR": {
+  "beschreibung": "Schritte, die brainstorming gewinnt, gegen den besten anderen freien Kandidaten; Stundenwert in Grundwert und Stundenmerkmale zerlegt (mw:)",
+  "ergebnis": {
+   "schritte": 64,
+   "sieger": {
+    "brainstorming": 64
+   },
+   "gegner": {
+    "vermutungen-sammeln": 24,
+    "tps": 18,
+    "stummer-impuls": 8,
+    "bild-leitfrage": 4,
+    "murmelgruppe": 2,
+    "lernspiel": 2,
+    "gespraechskreis": 1,
+    "mind-mapping": 1,
+    "interaktives-whiteboard": 1,
+    "kontrastvergleich": 1,
+    "bildkarten-zuordnung": 1,
+    "live-abstimmung": 1
+   },
+   "anteile": {
+    "gesamt": {
+     "mittel": 0.794,
+     "dafuer": 64,
+     "faelle": 64
+    },
+    "methodenwert": {
+     "mittel": 0.747,
+     "dafuer": 54,
+     "faelle": 64
+    },
+    "mw:vorlauf": {
+     "mittel": 0.612,
+     "dafuer": 40,
+     "faelle": 64
+    },
+    "mw:bildungsstufe": {
+     "mittel": -0.58,
+     "dafuer": 12,
+     "faelle": 55
+    },
+    "mw:phasenfolge": {
+     "mittel": 0.369,
+     "dafuer": 48,
+     "faelle": 61
+    },
+    "elementteil": {
+     "mittel": 0.308,
+     "dafuer": 49,
+     "faelle": 64
+    },
+    "mw:bewegungsmuster": {
+     "mittel": 0.198,
+     "dafuer": 21,
+     "faelle": 23
+    },
+    "mw:grund": {
+     "mittel": 0.194,
+     "dafuer": 38,
+     "faelle": 64
+    },
+    "el:kompetenzbereich": {
+     "mittel": -0.189,
+     "dafuer": 0,
+     "faelle": 54
+    },
+    "mw:rueckmeldung": {
+     "mittel": -0.165,
+     "dafuer": 4,
+     "faelle": 10
+    },
+    "mw:vorwissen": {
+     "mittel": -0.159,
+     "dafuer": 2,
+     "faelle": 14
+    },
+    "el:bildungsstufe": {
+     "mittel": -0.159,
+     "dafuer": 0,
+     "faelle": 4
+    },
+    "el:unterstuetzung": {
+     "mittel": -0.156,
+     "dafuer": 0,
+     "faelle": 7
+    },
+    "phasenwert": {
+     "mittel": -0.153,
+     "dafuer": 15,
+     "faelle": 64
+    },
+    "el:stundenprodukt": {
+     "mittel": 0.153,
+     "dafuer": 49,
+     "faelle": 64
+    },
+    "mw:fachbereich": {
+     "mittel": -0.151,
+     "dafuer": 17,
+     "faelle": 62
+    },
+    "mw:kette": {
+     "mittel": -0.148,
+     "dafuer": 26,
+     "faelle": 63
+    },
+    "mw:zielart": {
+     "mittel": -0.135,
+     "dafuer": 25,
+     "faelle": 64
+    },
+    "mw:lernzielniveau": {
+     "mittel": 0.134,
+     "dafuer": 44,
+     "faelle": 59
+    },
+    "el:ausgangspunkt": {
+     "mittel": 0.132,
+     "dafuer": 49,
+     "faelle": 63
+    },
+    "el:fachbereich": {
+     "mittel": -0.129,
+     "dafuer": 0,
+     "faelle": 64
+    },
+    "mw:differenzierungsart": {
+     "mittel": -0.129,
+     "dafuer": 1,
+     "faelle": 26
+    },
+    "mw:problemfunktion": {
+     "mittel": 0.128,
+     "dafuer": 15,
+     "faelle": 18
+    },
+    "mw:rueckmeldeform": {
+     "mittel": -0.126,
+     "dafuer": 1,
+     "faelle": 10
+    },
+    "mw:facharbeitsweise": {
+     "mittel": -0.125,
+     "dafuer": 19,
+     "faelle": 62
+    },
+    "el:lernzielniveau": {
+     "mittel": 0.12,
+     "dafuer": 53,
+     "faelle": 58
+    },
+    "mw:unterstuetzung": {
+     "mittel": -0.119,
+     "dafuer": 1,
+     "faelle": 7
+    },
+    "mw:aktivierung": {
+     "mittel": 0.115,
+     "dafuer": 27,
+     "faelle": 34
+    },
+    "mw:ausdruck": {
+     "mittel": 0.113,
+     "dafuer": 37,
+     "faelle": 52
+    },
+    "mw:sozialformwechsel": {
+     "mittel": -0.112,
+     "dafuer": 10,
+     "faelle": 33
+    },
+    "mw:praxis": {
+     "mittel": -0.112,
+     "dafuer": 5,
+     "faelle": 57
+    },
+    "mw:planungsprofil": {
+     "mittel": 0.111,
+     "dafuer": 40,
+     "faelle": 63
+    },
+    "mw:lernstandskenntnis": {
+     "mittel": 0.108,
+     "dafuer": 1,
+     "faelle": 1
+    },
+    "z:ziel": {
+     "mittel": 0.107,
+     "dafuer": 64,
+     "faelle": 64
+    },
+    "el:weltbezug": {
+     "mittel": 0.105,
+     "dafuer": 64,
+     "faelle": 64
+    },
+    "mw:beurteilung": {
+     "mittel": 0.104,
+     "dafuer": 2,
+     "faelle": 4
+    },
+    "el:wissensart": {
+     "mittel": 0.103,
+     "dafuer": 56,
+     "faelle": 56
+    },
+    "el:informationsfluss": {
+     "mittel": -0.103,
+     "dafuer": 2,
+     "faelle": 22
+    },
+    "mw:konzentration": {
+     "mittel": -0.103,
+     "dafuer": 1,
+     "faelle": 9
+    },
+    "mw:stundenfunktion": {
+     "mittel": -0.1,
+     "dafuer": 27,
+     "faelle": 64
+    },
+    "el:fehlvorstellungen": {
+     "mittel": -0.098,
+     "dafuer": 0,
+     "faelle": 4
+    },
+    "el:rueckmeldeform": {
+     "mittel": -0.097,
+     "dafuer": 0,
+     "faelle": 5
+    },
+    "mw:uebung": {
+     "mittel": 0.097,
+     "dafuer": 32,
+     "faelle": 41
+    },
+    "el:vorliebe": {
+     "mittel": 0.096,
+     "dafuer": 12,
+     "faelle": 17
+    },
+    "mw:anlass": {
+     "mittel": 0.091,
+     "dafuer": 37,
+     "faelle": 57
+    },
+    "el:lernprozess": {
+     "mittel": -0.089,
+     "dafuer": 9,
+     "faelle": 60
+    },
+    "el:entdeckbarkeit": {
+     "mittel": 0.084,
+     "dafuer": 21,
+     "faelle": 24
+    },
+    "mw:arbeitsteilung": {
+     "mittel": -0.084,
+     "dafuer": 12,
+     "faelle": 46
+    },
+    "mw:stoffumfang": {
+     "mittel": 0.083,
+     "dafuer": 49,
+     "faelle": 64
+    },
+    "el:transfer": {
+     "mittel": -0.078,
+     "dafuer": 2,
+     "faelle": 12
+    },
+    "el:komplexitaet": {
+     "mittel": 0.078,
+     "dafuer": 9,
+     "faelle": 9
+    },
+    "mw:lernwegorganisation": {
+     "mittel": 0.077,
+     "dafuer": 45,
+     "faelle": 55
+    },
+    "mw:reflexion": {
+     "mittel": 0.075,
+     "dafuer": 17,
+     "faelle": 23
+    },
+    "mw:fehlvorstellungen": {
+     "mittel": 0.073,
+     "dafuer": 3,
+     "faelle": 4
+    },
+    "mw:sicherheit": {
+     "mittel": -0.073,
+     "dafuer": 0,
+     "faelle": 1
+    },
+    "z:stelle": {
+     "mittel": -0.072,
+     "dafuer": 7,
+     "faelle": 64
+    },
+    "mw:problemstruktur": {
+     "mittel": 0.07,
+     "dafuer": 19,
+     "faelle": 27
+    },
+    "mw:darstellungsform": {
+     "mittel": 0.067,
+     "dafuer": 17,
+     "faelle": 29
+    },
+    "el:anleitung": {
+     "mittel": 0.067,
+     "dafuer": 37,
+     "faelle": 64
+    },
+    "z:dauer": {
+     "mittel": -0.061,
+     "dafuer": 11,
+     "faelle": 64
+    },
+    "el:begleitziel": {
+     "mittel": -0.059,
+     "dafuer": 0,
+     "faelle": 11
+    },
+    "mw:anwendungsfeld": {
+     "mittel": -0.057,
+     "dafuer": 25,
+     "faelle": 62
+    },
+    "mw:sprachanforderung": {
+     "mittel": -0.057,
+     "dafuer": 12,
+     "faelle": 36
+    },
+    "mw:verfahren": {
+     "mittel": 0.057,
+     "dafuer": 38,
+     "faelle": 63
+    },
+    "mw:heterogenitaet": {
+     "mittel": 0.056,
+     "dafuer": 2,
+     "faelle": 3
+    },
+    "mw:strittigkeit": {
+     "mittel": 0.056,
+     "dafuer": 37,
+     "faelle": 44
+    },
+    "mw:loesungsweg": {
+     "mittel": -0.055,
+     "dafuer": 0,
+     "faelle": 3
+    },
+    "mw:begleitziel": {
+     "mittel": -0.055,
+     "dafuer": 5,
+     "faelle": 15
+    },
+    "el:zerlegbarkeit": {
+     "mittel": 0.054,
+     "dafuer": 2,
+     "faelle": 2
+    },
+    "mw:anleitung": {
+     "mittel": 0.054,
+     "dafuer": 36,
+     "faelle": 64
+    },
+    "mw:zuweisung": {
+     "mittel": 0.053,
+     "dafuer": 1,
+     "faelle": 1
+    },
+    "mw:anforderungsbereich": {
+     "mittel": -0.053,
+     "dafuer": 20,
+     "faelle": 60
+    },
+    "mw:sicherung": {
+     "mittel": -0.051,
+     "dafuer": 1,
+     "faelle": 3
+    },
+    "z:kette": {
+     "mittel": -0.051,
+     "dafuer": 10,
+     "faelle": 64
+    },
+    "el:zielart": {
+     "mittel": -0.05,
+     "dafuer": 25,
+     "faelle": 53
+    },
+    "el:arbeitsgegenstand": {
+     "mittel": 0.05,
+     "dafuer": 39,
+     "faelle": 51
+    },
+    "el:sicherung": {
+     "mittel": -0.05,
+     "dafuer": 0,
+     "faelle": 1
+    },
+    "mw:abhaengigkeit": {
+     "mittel": 0.049,
+     "dafuer": 33,
+     "faelle": 51
+    },
+    "el:stoffumfang": {
+     "mittel": 0.049,
+     "dafuer": 31,
+     "faelle": 61
+    },
+    "mw:lernprozess": {
+     "mittel": 0.048,
+     "dafuer": 43,
+     "faelle": 64
+    },
+    "mw:oeffentlichkeit": {
+     "mittel": 0.047,
+     "dafuer": 25,
+     "faelle": 33
+    },
+    "mw:nachbereitung": {
+     "mittel": -0.047,
+     "dafuer": 0,
+     "faelle": 3
+    },
+    "mw:zerlegbarkeit": {
+     "mittel": -0.047,
+     "dafuer": 14,
+     "faelle": 38
+    },
+    "el:hauptarbeitsform": {
+     "mittel": -0.047,
+     "dafuer": 17,
+     "faelle": 47
+    },
+    "mw:input": {
+     "mittel": -0.045,
+     "dafuer": 17,
+     "faelle": 38
+    },
+    "mw:produktart": {
+     "mittel": -0.043,
+     "dafuer": 18,
+     "faelle": 46
+    },
+    "mw:untersuchung": {
+     "mittel": 0.042,
+     "dafuer": 29,
+     "faelle": 35
+    },
+    "el:gruppenbildung": {
+     "mittel": 0.04,
+     "dafuer": 9,
+     "faelle": 22
+    },
+    "el:sozialform": {
+     "mittel": 0.039,
+     "dafuer": 22,
+     "faelle": 64
+    },
+    "mw:ergebnistraeger": {
+     "mittel": -0.039,
+     "dafuer": 19,
+     "faelle": 40
+    },
+    "mw:ansatz": {
+     "mittel": -0.038,
+     "dafuer": 24,
+     "faelle": 64
+    },
+    "el:material": {
+     "mittel": 0.037,
+     "dafuer": 34,
+     "faelle": 49
+    },
+    "mw:lernort": {
+     "mittel": -0.037,
+     "dafuer": 8,
+     "faelle": 19
+    },
+    "mw:sozialform": {
+     "mittel": 0.036,
+     "dafuer": 35,
+     "faelle": 64
+    },
+    "el:informationsverteilung": {
+     "mittel": 0.036,
+     "dafuer": 31,
+     "faelle": 60
+    },
+    "mw:beteiligung": {
+     "mittel": 0.035,
+     "dafuer": 15,
+     "faelle": 25
+    },
+    "mw:granularitaet": {
+     "mittel": 0.034,
+     "dafuer": 18,
+     "faelle": 32
+    },
+    "mw:zusammenarbeit": {
+     "mittel": -0.033,
+     "dafuer": 14,
+     "faelle": 38
+    },
+    "mw:erfahrungslernen": {
+     "mittel": 0.033,
+     "dafuer": 29,
+     "faelle": 47
+    },
+    "el:reihenfolge": {
+     "mittel": 0.032,
+     "dafuer": 9,
+     "faelle": 18
+    },
+    "el:anwendungsfeld": {
+     "mittel": 0.032,
+     "dafuer": 3,
+     "faelle": 3
+    },
+    "mw:stundenprodukt": {
+     "mittel": 0.032,
+     "dafuer": 37,
+     "faelle": 64
+    },
+    "mw:zusammenfuehrung": {
+     "mittel": 0.032,
+     "dafuer": 20,
+     "faelle": 30
+    },
+    "el:heterogenitaet": {
+     "mittel": 0.031,
+     "dafuer": 2,
+     "faelle": 3
+    },
+    "el:facharbeitsweise": {
+     "mittel": -0.031,
+     "dafuer": 5,
+     "faelle": 62
+    },
+    "mw:material": {
+     "mittel": 0.03,
+     "dafuer": 37,
+     "faelle": 58
+    },
+    "z:funktion": {
+     "mittel": -0.03,
+     "dafuer": 11,
+     "faelle": 64
+    },
+    "mw:weltbezug": {
+     "mittel": 0.03,
+     "dafuer": 36,
+     "faelle": 64
+    },
+    "mw:wissensart": {
+     "mittel": 0.03,
+     "dafuer": 42,
+     "faelle": 62
+    },
+    "z:aufgabentyp": {
+     "mittel": -0.029,
+     "dafuer": 7,
+     "faelle": 64
+    },
+    "mw:gruppenbildung": {
+     "mittel": -0.028,
+     "dafuer": 7,
+     "faelle": 22
+    },
+    "el:rueckmeldung": {
+     "mittel": 0.028,
+     "dafuer": 4,
+     "faelle": 10
+    },
+    "el:kreativitaet": {
+     "mittel": -0.028,
+     "dafuer": 2,
+     "faelle": 37
+    },
+    "z:rolle": {
+     "mittel": 0.028,
+     "dafuer": 54,
+     "faelle": 64
+    },
+    "el:lernort": {
+     "mittel": 0.027,
+     "dafuer": 11,
+     "faelle": 21
+    },
+    "el:sozialformwechsel": {
+     "mittel": -0.027,
+     "dafuer": 3,
+     "faelle": 35
+    },
+    "el:gruppensituation": {
+     "mittel": 0.026,
+     "dafuer": 1,
+     "faelle": 2
+    },
+    "mw:spielform": {
+     "mittel": 0.026,
+     "dafuer": 25,
+     "faelle": 45
+    },
+    "el:perspektiven": {
+     "mittel": -0.026,
+     "dafuer": 1,
+     "faelle": 35
+    },
+    "mw:aktivitaet": {
+     "mittel": -0.025,
+     "dafuer": 28,
+     "faelle": 61
+    },
+    "el:repraesentation": {
+     "mittel": -0.024,
+     "dafuer": 5,
+     "faelle": 63
+    },
+    "mw:ausgangspunkt": {
+     "mittel": -0.024,
+     "dafuer": 33,
+     "faelle": 64
+    },
+    "mw:rolle": {
+     "mittel": 0.023,
+     "dafuer": 27,
+     "faelle": 48
+    },
+    "mw:lernendenrolle": {
+     "mittel": 0.022,
+     "dafuer": 29,
+     "faelle": 43
+    },
+    "el:sprachanforderung": {
+     "mittel": -0.022,
+     "dafuer": 7,
+     "faelle": 36
+    },
+    "el:produktart": {
+     "mittel": 0.022,
+     "dafuer": 21,
+     "faelle": 46
+    },
+    "mw:entscheidungsrecht": {
+     "mittel": -0.021,
+     "dafuer": 8,
+     "faelle": 28
+    },
+    "mw:repraesentation": {
+     "mittel": 0.02,
+     "dafuer": 42,
+     "faelle": 63
+    }
+   }
+  },
+  "rand_schritte_mit_brainstorming_frei": 951,
+  "davon_gewonnen": 64
+ },
+ "falsche_sieger_K": {
+  "beschreibung": "Schritte, in denen die gewählte freie Methode mit 0 beurteilt ist und ein mit 2 beurteilter Kandidat frei war: Sieger gegen besten passenden Kandidaten",
+  "ergebnis": {
+   "schritte": 85,
+   "sieger": {
+    "versuchsplanung": 10,
+    "bild-leitfrage": 9,
+    "lehrfilm-rezeption": 7,
+    "freihandexperiment": 6,
+    "stummer-impuls": 5,
+    "mind-mapping": 5,
+    "fishbowl": 4,
+    "tps": 3,
+    "bedingung-veraendern": 3,
+    "vermutungen-sammeln": 2,
+    "live-abstimmung": 2,
+    "quelleninterpretation": 2
+   },
+   "gegner": {
+    "vorhersage-aufgabe": 9,
+    "experiment": 6,
+    "partnerarbeit": 5,
+    "storytelling": 4,
+    "debriefing-deroling": 4,
+    "messreihe-auswertung": 4,
+    "hoeren-hoerauftraege": 3,
+    "gespraechskreis": 3,
+    "lehrfilm-rezeption": 3,
+    "bild-leitfrage": 3,
+    "demonstrationsexperiment": 3,
+    "klassendiskussion": 2
+   },
+   "anteile": {
+    "gesamt": {
+     "mittel": 0.748,
+     "dafuer": 82,
+     "faelle": 85
+    },
+    "phasenwert": {
+     "mittel": 0.734,
+     "dafuer": 73,
+     "faelle": 85
+    },
+    "methodenwert": {
+     "mittel": -0.154,
+     "dafuer": 37,
+     "faelle": 85
+    },
+    "el:beurteilung": {
+     "mittel": -0.117,
+     "dafuer": 0,
+     "faelle": 1
+    },
+    "el:gruppensituation": {
+     "mittel": 0.1,
+     "dafuer": 2,
+     "faelle": 2
+    },
+    "el:fehlvorstellungen": {
+     "mittel": -0.062,
+     "dafuer": 0,
+     "faelle": 3
+    },
+    "el:vorliebe": {
+     "mittel": -0.062,
+     "dafuer": 2,
+     "faelle": 9
+    },
+    "el:transfer": {
+     "mittel": 0.048,
+     "dafuer": 13,
+     "faelle": 28
+    },
+    "el:bildungsstufe": {
+     "mittel": 0.041,
+     "dafuer": 22,
+     "faelle": 49
+    },
+    "el:sozialform": {
+     "mittel": -0.038,
+     "dafuer": 15,
+     "faelle": 85
+    },
+    "el:problemfunktion": {
+     "mittel": 0.036,
+     "dafuer": 5,
+     "faelle": 19
+    },
+    "z:dauer": {
+     "mittel": 0.036,
+     "dafuer": 50,
+     "faelle": 85
+    },
+    "z:ziel": {
+     "mittel": 0.034,
+     "dafuer": 49,
+     "faelle": 85
+    },
+    "z:aufgabentyp": {
+     "mittel": 0.032,
+     "dafuer": 45,
+     "faelle": 85
+    },
+    "z:wissensart": {
+     "mittel": 0.031,
+     "dafuer": 31,
+     "faelle": 53
+    },
+    "z:stelle": {
+     "mittel": 0.029,
+     "dafuer": 51,
+     "faelle": 85
+    },
+    "el:loesungsweg": {
+     "mittel": -0.028,
+     "dafuer": 0,
+     "faelle": 15
+    },
+    "el:untersuchung": {
+     "mittel": -0.027,
+     "dafuer": 6,
+     "faelle": 49
+    },
+    "el:unterschied": {
+     "mittel": -0.027,
+     "dafuer": 0,
+     "faelle": 2
+    },
+    "el:zuweisung": {
+     "mittel": -0.025,
+     "dafuer": 2,
+     "faelle": 7
+    },
+    "el:lernort": {
+     "mittel": 0.022,
+     "dafuer": 14,
+     "faelle": 55
+    },
+    "el:stundenprodukt": {
+     "mittel": -0.021,
+     "dafuer": 18,
+     "faelle": 85
+    },
+    "el:konzentration": {
+     "mittel": 0.021,
+     "dafuer": 2,
+     "faelle": 7
+    },
+    "el:informationsfluss": {
+     "mittel": -0.021,
+     "dafuer": 6,
+     "faelle": 16
+    },
+    "el:zielart": {
+     "mittel": -0.02,
+     "dafuer": 19,
+     "faelle": 84
+    },
+    "el:anleitung": {
+     "mittel": -0.02,
+     "dafuer": 8,
+     "faelle": 85
+    }
+   }
+  }
+ },
+ "varianten_gegen_basis": {
+  "material_produktart_x2": {
+   "basis": "K",
+   "geaendert": 84,
+   "mass1": [
+    -0.1,
+    -0.2,
+    0.0
+   ],
+   "passt_gut": [
+    0.3,
+    -0.0,
+    0.8
+   ]
+  },
+  "material_produktart_x4": {
+   "basis": "K",
+   "geaendert": 182,
+   "mass1": [
+    -0.4,
+    -0.9,
+    0.1
+   ],
+   "passt_gut": [
+    -0.1,
+    -0.7,
+    0.5
+   ]
+  },
+  "alle_stundenmerkmale_zentriert": {
+   "basis": "K2",
+   "geaendert": 951,
+   "mass1": [
+    -6.6,
+    -8.5,
+    -4.3
+   ],
+   "passt_gut": "nicht beurteilt (Maß 1 gesichert schlechter)"
+  },
+  "fast_konstante_zentriert_p_ab_0_8": {
+   "basis": "K2",
+   "merkmale": [
+    "anleitung=geleitet",
+    "phasenfolge=teilweise",
+    "planungsprofil=schule",
+    "repraesentation=symbolisch",
+    "vorlauf=keiner",
+    "weltbezug=gegenstand"
+   ],
+   "geaendert": 535,
+   "mass1": [
+    -1.8,
+    -3.0,
+    -0.7
+   ],
+   "stummer_impuls": -3.4
+  },
+  "elementteil_zentriert": {
+   "basis": "K2",
+   "geaendert": 213,
+   "mass1": [
+    0.4,
+    -0.5,
+    1.0
+   ],
+   "passt_gut": [
+    -1.1,
+    -2.5,
+    -0.2
+   ],
+   "kreuzweise_passt_gut": [
+    [
+     -0.7,
+     -2.8,
+     0.4
+    ],
+    [
+     -1.4,
+     -3.6,
+     -0.2
+    ]
+   ],
+   "stummer_impuls": -1.2
+  },
+  "schrittwerte_zentriert": {
+   "befund": "Tabelle T1 hat keine Zeilen zu Stunden- oder Elementmerkmalen; Zentrieren ändert nichts"
+  },
+  "phasenwert_x0_5": {
+   "basis": "K2",
+   "geaendert": 294,
+   "neue_paare": 353,
+   "mass1": [
+    0.2,
+    -0.4,
+    0.6
+   ],
+   "passt_gut": [
+    1.5,
+    0.2,
+    2.6
+   ],
+   "kreuzweise_passt_gut": [
+    [
+     1.6,
+     -0.2,
+     3.7
+    ],
+    [
+     1.3,
+     -0.7,
+     2.6
+    ]
+   ],
+   "kreuzweise_mass1": [
+    [
+     0.1,
+     -0.7,
+     0.8
+    ],
+    [
+     0.2,
+     -0.6,
+     0.7
+    ]
+   ],
+   "stummer_impuls": 1.1,
+   "neu": {
+    "vorhersage-aufgabe": [
+     65,
+     51,
+     1
+    ],
+    "ergebnissicherung-plenum": [
+     33,
+     23,
+     1
+    ],
+    "lehrgespraech": [
+     20,
+     8,
+     2
+    ],
+    "stummer-impuls": [
+     18,
+     2,
+     5
+    ]
+   },
+   "weg": {
+    "ergebnissicherung-plenum": [
+     55,
+     42,
+     0
+    ],
+    "partnerarbeit": [
+     28,
+     11,
+     3
+    ],
+    "codierendes-lesen": [
+     17,
+     3,
+     6
+    ]
+   },
+   "neu_weg_format": "[Anzahl, passt gut, passt nicht]"
+  },
+  "phasenwert_x0": {
+   "basis": "K2",
+   "geaendert": 582,
+   "mass1": [
+    -0.3,
+    -1.1,
+    0.7
+   ],
+   "stummer_impuls": 2.4
+  }
+ }
+}

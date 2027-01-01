@@ -1,11 +1,12 @@
 """Neue Paare (WLO-Beitrag, Methode) für „passt gut“: Methoden in den Plänen, die urteile-wlo.jsonl und frühere Nachurteile nicht kennen.
 
-  python urteil_neu_wlo.py <eingaben-wlo.jsonl> <urteile.jsonl,…> <plaene.jsonl,…> <aus-eingaben.jsonl> [--nur=<fall,…>|--d2=<faelle-wlo.jsonl>]
+  python urteil_neu_wlo.py <eingaben-wlo.jsonl> <urteile.jsonl,…> <plaene.jsonl,…> <aus-eingaben.jsonl> [--nur=<fall,…>|--d2=<faelle-wlo.jsonl>] [--allephasen]
 
 eingaben-wlo.jsonl: die Eingaben der Nachbewertung (Kopf und Text je Beitrag). urteile: urteile-wlo.jsonl und schon vorhandene
 Nachurteile. plaene: Ausgaben von messen.mts oder lesen_probe.mts (fall, plan). Schreibt je Beitrag eine Eingabe für urteile.py
 (gleiche Anweisung, gleiche Form) mit nur den neuen Methoden als Kandidaten, in fester Reihenfolge gemischt (Seed 42). Alles privat.
-Großformen (r3, r4) und Hilfen bleiben draußen, wie im Maß.
+Großformen (r3, r4) und Hilfen bleiben draußen, wie im Maß. --allephasen: für Trainingsabläufe (eingaben.jsonl, urteile.jsonl) alle
+Phasen, je Phase dieselben neuen Kandidaten; bekannt ist eine Methode, wenn eine Phase sie beurteilt hat.
 """
 import glob
 import hashlib
@@ -27,7 +28,8 @@ for p in sorted(glob.glob(os.path.join(REPO, 'data', 'bausteine', '*.json'))):
 bekannt = {}
 for p in urteile_p.split(','):
     for d in zeilen(p):
-        bekannt.setdefault(d['fall'], set()).update(d['phasen'][0]['u'])
+        for ph in (d['phasen'] if 'allephasen' in opt else d['phasen'][:1]):
+            bekannt.setdefault(d['fall'], set()).update(ph['u'])
 NUR = set(opt['nur'].split(',')) if 'nur' in opt else ({d['fall'] for d in zeilen(opt['d2']) if d.get('d2')} if 'd2' in opt else None)
 neu = {}
 for p in plaene_p.split(','):
@@ -48,7 +50,8 @@ for f in sorted(neu):
     random.Random(saat(42, f)).shuffle(ks)
     e = E[f]
     out.append({'fall': f, 'kopf': e['kopf'], 'kandidaten': {k: kat[k] for k in ks},
-                'phasen': [{'nr': 0, 'text': e['phasen'][0]['text'], 'k': ks}]})
+                'phasen': [{'nr': ph['nr'], 'text': ph['text'], 'k': ks} for ph in e['phasen']] if 'allephasen' in opt else
+                [{'nr': 0, 'text': e['phasen'][0]['text'], 'k': ks}]})
 random.Random(42).shuffle(out)
 with open(aus, 'w', encoding='utf8') as g:
     for x in out:

@@ -33,6 +33,17 @@ AUSSAGEN = [
     ('lernpodcast-hoeren', 'delivery.time', [], ['synchron'], 'Die Durchführung nennt gemeinsames Hören.'),
     ('gedankenexperiment', STUFE, ['primar'], [], 'Mit Bild oder Geschichte und Leitfragen wird es auch in der Grundschule eingesetzt.'),
 ]
+# Lernstand nach der Methode, mit einem Maßstab an allen 37 kurzen Einstiegen ohne Voraussetzung geprüft: Sie zeigt ein konkretes Phänomen, Bild oder
+# Problem und endet mit Vermutungen, Deutungen oder offenen Fragen dazu, wie schon beim stummen Impuls und Freihandexperiment.
+# Nicht: tps, brainstorming, murmelgruppe, abc-liste (bringen selbst kein Problem mit), ampelspiel (auch bloße Richtig-Falsch-Abfrage), erotematik (endet mit Ergebnis).
+BELEG_ZIEL = 'Gleicher Maßstab wie beim stummen Impuls (evaluation/methodenwahl/schrittwahl/gewichte/g1/stummer-impuls.json). '
+ZIELE = [
+    ('vermutungen-sammeln', 'Frage oder Phänomen wird gezeigt, Vermutungen dazu bleiben sichtbar stehen.'),
+    ('vorhersage-aufgabe', 'Situation oder Versuchsaufbau wird gezeigt, die begründete Vorhersage bleibt offen.'),
+    ('bild-leitfrage', 'Ein Bild mit offener Leitfrage wird gedeutet, offene Fragen werden festgehalten.'),
+    ('concept-cartoon', 'Widerstreitende Aussagen zu einem Phänomen werden abgewogen und bleiben offen.'),
+    ('figurenimpuls', 'Die Figur bringt ein Problem mit, das beschrieben und aus ihrer Sicht geklärt wird.'),
+]
 # (Methode, neue Mindestdauer, Grund)
 DAUER = [
     ('messreihe-auswertung', 25, 'Eine kurze Messreihe oder die Auswertung vorgegebener Daten (Variante) füllt nur einen Schritt.'),
@@ -49,7 +60,8 @@ def main():
     def vermerke(p, eintrag):
         p.setdefault('provenienz', {}).setdefault('korrekturen_4_0', []).append(eintrag)
 
-    for m, facette, weg, dazu, grund in AUSSAGEN:
+    ziele = [(m, 'learning_state.produces', [], ['problem-erschlossen'], BELEG_ZIEL + grund) for m, grund in ZIELE]
+    for m, facette, weg, dazu, grund in [(*a[:4], BELEG + a[4]) for a in AUSSAGEN] + ziele:
         p = hole(m)
         alt = [a for a in p['aussagen'] if a['facette'] == facette and a['stand'] == 'aktiv']
         raus = [a for a in alt if a['wert'] in weg]
@@ -62,7 +74,7 @@ def main():
         p['aussagen'] = [a for a in p['aussagen'] if not any(a is r for r in raus)]
         jetzt = [a['wert'] for a in p['aussagen'] if a['facette'] == facette and a['stand'] == 'aktiv']
         vermerke(p, {'id': f'H2-{facette}', 'facette': facette, 'vorher': [a['wert'] for a in alt], 'nachher': jetzt, 'angewendet': '2027-01-01',
-                     'entschieden_von': 'claude', 'begruendung': BELEG + grund, 'aussagen_vorher': alt})
+                     'entschieden_von': 'claude', 'begruendung': grund, 'aussagen_vorher': alt})
     for m, minuten, grund in DAUER:
         p = hole(m)
         dauer = p['ausfuehrung']['dauer']

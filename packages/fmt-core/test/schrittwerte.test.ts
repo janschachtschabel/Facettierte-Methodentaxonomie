@@ -9,8 +9,10 @@ import type { AblaufMatchResult, MatchRequest } from '../src/types.js';
 
 const data = loadFmtData(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data'));
 const standard = schrittwahl.schrittwerte;
+const standardPhase = schrittwahl.phasenwertFaktor;
 afterEach(() => {
   schrittwahl.schrittwerte = standard;
+  schrittwahl.phasenwertFaktor = standardPhase;
 });
 
 const t: Schrittwerte = {
@@ -63,6 +65,29 @@ describe('Schrittwerte (gelernt an Lehrlisten, evaluation/methodenwahl/schrittwa
     schrittwahl.schrittwerte = true;
     expect(ids()).toContain(liebling);
   });
+});
+
+describe('Phasenwert zählt halb', () => {
+  // Nur der Phasenwert zählt (beta 0), ein Liebling mit festem Vorsprung tritt gegen die in der Phase häufigen Methoden an.
+  const liebling = 'fishbowl';
+  const methoden = data.bausteine.filter((b) => b.eintragsart !== 'hilfe').map((b) => b.kennung);
+  const plan = (gamma: number, vorsprung: number) => {
+    const eigene: Schrittwerte = { version: 1, variante: 'T1', beta: 0, gamma, teiler: 1, methoden, grund: methoden.map((k) => (k === liebling ? vorsprung : 0)), zeilen: {} };
+    const d = { ...data, schrittwerte: eigene };
+    return (createMatcher(d, createValidator(d)).zuordnen({
+      modus: 'ablauf', text: 'Politik, Klasse 9, 90 Minuten: Die Lernenden beurteilen, ob ein Tempolimit sinnvoll ist.',
+      ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen'
+    } as unknown as MatchRequest) as AblaufMatchResult).schritte!.map((s) => s.baustein);
+  };
+
+  it('ist der Standard', () => expect(schrittwahl.phasenwertFaktor).toBe(0.5));
+
+  it('wirkt wie ein halb so großes Gewicht in der Tabelle', () => {
+    const halb = plan(1, 0.25);
+    schrittwahl.phasenwertFaktor = 1;
+    expect(halb).toEqual(plan(0.5, 0.25));
+    expect(halb).not.toEqual(plan(1, 0.25));
+  }, 20000);
 });
 
 describe('Tabelle bauen', () => {

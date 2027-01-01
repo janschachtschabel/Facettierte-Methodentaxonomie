@@ -1,0 +1,604 @@
+diff --git a/packages/fmt-core/src/elementgewichte.ts b/packages/fmt-core/src/elementgewichte.ts
+index 096d7df5..246a22c9 100644
+--- a/packages/fmt-core/src/elementgewichte.ts
++++ b/packages/fmt-core/src/elementgewichte.ts
+@@ -88,6 +88,8 @@ export interface ElementGrund {
+   beitrag: number;
+ }
+ 
++// LOKALER MESSPATCH (H3): FMT_EL_FAKTOR=material:3,produktart:3 verstärkt den Beitrag dieser Merkmale für alle Elemente.
++const EL_FAKTOR: Record<string, number> = Object.fromEntries(String(process.env.FMT_EL_FAKTOR || '').split(',').filter(Boolean).map((x) => { const [k, v] = x.split(':'); return [k, Number(v)]; }));
+ function beitraege(gewichte: Record<string, [number, number]>, profil: Record<string, readonly string[]> | undefined, stunde: Stundenwerte): ElementGrund[] {
+   if (!profil) return [];
+   const out: ElementGrund[] = [];
+@@ -97,7 +99,7 @@ function beitraege(gewichte: Record<string, [number, number]>, profil: Record<st
+     if (!am?.length || !werte) continue;
+     const [p, w] = passung(werte, am);
+     const wert = Object.entries(werte).sort((a, b) => b[1] - a[1])[0][0];
+-    out.push({ merkmal, wert, beitrag: gp * p + gw * w });
++    out.push({ merkmal, wert, beitrag: (gp * p + gw * w) * (EL_FAKTOR[merkmal] ?? 1) }); // LOKALER MESSPATCH (H3: FMT_EL_FAKTOR)
+   }
+   return out;
+ }
+diff --git a/packages/fmt-core/src/kontextmalus.ts b/packages/fmt-core/src/kontextmalus.ts
+index cc1611c8..0fa7d85d 100644
+--- a/packages/fmt-core/src/kontextmalus.ts
++++ b/packages/fmt-core/src/kontextmalus.ts
+@@ -1,3 +1,4 @@
++import fs from 'node:fs'; // LOKALER MESSPATCH (H2)
+ import type { Baustein, Scheme, VocabValue } from './types.js';
+ import type { Signale } from './situationssignale.js';
+ 
+@@ -67,7 +68,34 @@ export interface MalusKontext {
+   werte: RegelWerte;
+ }
+ 
++// LOKALER MESSPATCH (M2), nicht committen: Regeln des Kontextmalus mitschreiben.
++const mit = (name: string, w: number) => { if ((globalThis as any).__fmtRegelAus?.has(name)) return 0; if (w) (globalThis as any).__fmtMalusSpur?.push(name); return w; }; // LOKALER MESSPATCH (H2: Regel aus)
+ const HOHE_STUFEN = new Set(['sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
++// LOKALER MESSPATCH (H2: generische anlass-Fassung), nicht committen. FMT_ANLASS_GENERISCH=<Abzug>: statt der Signalregeln je
++// Anlass gilt ein Abzug, wenn die Methode einen Kernwert von material, technik oder produktart braucht (data/elementmerkmale.json,
++// Wert ohne Zeichen, ausgenommen ohne/keine/keines) und die Anfrage ihn weder als Merkmal noch (Technik) als Frage nach Technik hergibt.
++const ANLASS_GENERISCH = process.env.FMT_ANLASS_GENERISCH ? Number(process.env.FMT_ANLASS_GENERISCH) : null;
++const EM_ELEMENTE: Record<string, Record<string, string[]>> = ANLASS_GENERISCH != null
++  ? JSON.parse(fs.readFileSync(new URL('../../../data/elementmerkmale.json', import.meta.url), 'utf8')).elemente : {};
++const LEER = new Set(['ohne', 'keine', 'keines']);
++function bedarfFehlt(b: Baustein, k: MalusKontext): boolean {
++  const e = EM_ELEMENTE['methode:' + b.kennung] || {};
++  const anf = (k as any).__anf || {};
++  const hat = (f: string) => {
++    const v = anf.merkmale?.[f] ?? anf[f];
++    const l = Array.isArray(v) ? v : v ? [v] : [];
++    const vt = anf.merkmalsverteilung?.[f];
++    return new Set<string>([...l, ...(vt ? Object.keys(vt) : [])]);
++  };
++  for (const f of ['material', 'technik', 'produktart']) {
++    const kern = (e[f] || []).filter((w) => !/^[+-]/.test(w) && !LEER.has(w));
++    if (!kern.length) continue;
++    if (f === 'technik' && anf.techAsked) continue;
++    const da = hat(f);
++    if (!kern.some((w) => da.has(w))) return true;
++  }
++  return false;
++}
+ const ERWACHSENE = new Set(['hochschule', 'erwachsenenbildung']);
+ 
+ /** A teacher-led presentation or instruction in the plenary. */
+@@ -75,7 +103,7 @@ const plenumsInstruktion = (b: Baustein, darbietung: (b: Baustein) => boolean) =
+   darbietung(b) || ((b.ansatz || []).includes('instruktion') && b.lernfunktion.includes('erwerb') && (b.interaktion || []).includes('plenum-lehrergeleitet'));
+ 
+ export function kontextMalus(b: Baustein, k: MalusKontext): number {
+-  if (k.verwendet.has(b.kennung)) return KONTEXT_GEWICHT.bereitsVerwendet;
++  if (k.verwendet.has(b.kennung)) return mit('bereitsVerwendet', KONTEXT_GEWICHT.bereitsVerwendet);
+   if (k.genannt.has(b.kennung)) return 0;
+   return malusAusDaten(b, k) + malusAusRegeln(b, k);
+ }
+@@ -85,28 +113,30 @@ function malusAusDaten(b: Baustein, k: MalusKontext): number {
+   let p = 0;
+   const gewicht = (scheme: RegelScheme, code: string) => k.werte(scheme, code)?.gewicht ?? 0;
+   for (const c of b.einsatzposition || []) {
+-    if (c === 'einstieg' && k.idx > 0) p += gewicht('einsatzposition', c);
+-    if (c === 'abschluss' && k.idx < k.schritte - 1) p += gewicht('einsatzposition', c);
++    if (c === 'einstieg' && k.idx > 0) p += mit('einsatzposition-einstieg', gewicht('einsatzposition', c));
++    if (c === 'abschluss' && k.idx < k.schritte - 1) p += mit('einsatzposition-abschluss', gewicht('einsatzposition', c));
+   }
+   const gesperrt = (scheme: RegelScheme, codes: readonly string[] | undefined) => {
+     for (const c of codes || []) {
+       const w = k.werte(scheme, c);
+-      if (w?.gesperrtBei?.some((s) => k.signale.gilt(s))) p += w.gewicht ?? 0;
++      if (w?.gesperrtBei?.some((s) => k.signale.gilt(s))) p += mit(scheme + '-' + c, w.gewicht ?? 0);
+     }
+   };
+   gesperrt('exposition', b.exposition);
+   gesperrt('kanal', b.kanal);
+   gesperrt('geraetearbeit', b.geraetearbeit);
+   for (const f of b.familie || []) {
+-    if ([...k.verwendet].some((kennung) => kennung !== b.kennung && k.bausteine.get(kennung)?.familie?.includes(f))) p += gewicht('methodenfamilie', f);
++    if ([...k.verwendet].some((kennung) => kennung !== b.kennung && k.bausteine.get(kennung)?.familie?.includes(f))) p += mit('methodenfamilie', gewicht('methodenfamilie', f));
+   }
+-  for (const s of b.anlass || []) if (!k.signale.gilt(s)) p += gewicht('situationssignal', s);
+-  for (const s of b.anlassUnpassend || []) if (k.signale.gilt(s)) p += gewicht('situationssignal', s);
++  if (ANLASS_GENERISCH != null) { // LOKALER MESSPATCH (H2: generische anlass-Fassung)
++    if ((b.anlass || []).length && bedarfFehlt(b, k)) p += mit('anlass-generisch', ANLASS_GENERISCH);
++  } else for (const s of b.anlass || []) if (!k.signale.gilt(s)) p += mit('anlass-fehlt-' + s, gewicht('situationssignal', s));
++  for (const s of b.anlassUnpassend || []) if (k.signale.gilt(s)) p += mit('anlass-unpassend-' + s, gewicht('situationssignal', s));
+   if (b.mindestKlasse != null) {
+     const klasse = k.signale.klasse ?? k.werte('bildungsstufe', k.bildungsstufe)?.klasseBis;
+-    if (klasse != null && klasse < b.mindestKlasse) p += KONTEXT_GEWICHT.mindestKlasse;
++    if (klasse != null && klasse < b.mindestKlasse) p += mit('mindestKlasse', KONTEXT_GEWICHT.mindestKlasse);
+   }
+-  if (b.schulgepraegt && ERWACHSENE.has(k.bildungsstufe)) p += KONTEXT_GEWICHT.schulgepraegt;
++  if (b.schulgepraegt && ERWACHSENE.has(k.bildungsstufe)) p += mit('schulgepraegt', KONTEXT_GEWICHT.schulgepraegt);
+   return p;
+ }
+ 
+@@ -117,41 +147,41 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
+   const liestUndSchreibt = schrift.includes('liest') && schrift.includes('schreibt');
+   let p = 0;
+   // A method marked unsuitable for the level does not leak into Sek I or the higher levels.
+-  if (k.bildungsstufe === 'sek1' && (b.ungeeignetBeiStufe || []).includes('sek1')) p += KONTEXT_GEWICHT.stufeSek1;
++  if (k.bildungsstufe === 'sek1' && (b.ungeeignetBeiStufe || []).includes('sek1')) p += mit('stufeSek1', KONTEXT_GEWICHT.stufeSek1);
+   if (HOHE_STUFEN.has(k.bildungsstufe) && ((b.ungeeignetBeiStufe || []).includes('hochschule') || (b.ungeeignetBeiStufe || []).includes('erwachsenenbildung'))) {
+-    p += KONTEXT_GEWICHT.stufeHoch;
++    p += mit('stufeHoch', KONTEXT_GEWICHT.stufeHoch);
+   }
+   if (
+     k.budget != null &&
+     k.budget <= 120 &&
+     ((b.termineMin ?? 1) >= 2 || ((b.raumzeit || []).includes('asynchron') && !(b.raumzeit || []).includes('synchron')))
+   ) {
+-    p += KONTEXT_GEWICHT.mehrtaegigImKurzbudget;
++    p += mit('mehrtaegigImKurzbudget', KONTEXT_GEWICHT.mehrtaegigImKurzbudget);
+   }
+   const motorisch = s.gilt('praktisch-motorisch');
+-  if (!motorisch && (b.aufgabe || []).includes('psychomotorik') && !(b.fachbereich || []).includes('uebergreifend')) p += KONTEXT_GEWICHT.motorikOhneKontext;
++  if (!motorisch && (b.aufgabe || []).includes('psychomotorik') && !(b.fachbereich || []).includes('uebergreifend')) p += mit('motorikOhneKontext', KONTEXT_GEWICHT.motorikOhneKontext);
+   if (
+     s.gilt('praxis-handwerk') &&
+     (b.ansatz || []).includes('diskurs') &&
+     !(b.aufgabe || []).includes('psychomotorik') &&
+     !b.lernfunktion.includes('anwendung')
+   ) {
+-    p += KONTEXT_GEWICHT.diskursInDerPraxis;
++    p += mit('diskursInDerPraxis', KONTEXT_GEWICHT.diskursInDerPraxis);
+   }
+-  if (!s.gilt('test') && (b.feedback || []).includes('summativ')) p += KONTEXT_GEWICHT.summativOhneTest;
+-  if (s.klasse === 1 && ((b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) || liestUndSchreibt)) p += KONTEXT_GEWICHT.klasse1;
+-  if (s.gilt('schrift-gering') && schrift.includes('schreibt') && b.dauerMin >= 15) p += KONTEXT_GEWICHT.schriftGering;
++  if (!s.gilt('test') && (b.feedback || []).includes('summativ')) p += mit('summativOhneTest', KONTEXT_GEWICHT.summativOhneTest);
++  if (s.klasse === 1 && ((b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) || liestUndSchreibt)) p += mit('klasse1', KONTEXT_GEWICHT.klasse1);
++  if (s.gilt('schrift-gering') && schrift.includes('schreibt') && b.dauerMin >= 15) p += mit('schriftGering', KONTEXT_GEWICHT.schriftGering);
+   // Methods with an auditory channel already lose through their `kanal` value; this covers the other presentations.
+-  if (s.gilt('hoerbeeintraechtigung') && k.darbietung(b) && !(b.kanal || []).includes('auditiv')) p += KONTEXT_GEWICHT.hoerenDarbietung;
+-  if (k.budget != null && k.schritte >= 2 && b.dauerMin > Math.round(k.budget * 0.75)) p += KONTEXT_GEWICHT.monolith;
+-  if (s.gilt('kein-pc') && b.fachausstattungArt === 'rechner') p += KONTEXT_GEWICHT.rechnerOhnePc;
++  if (s.gilt('hoerbeeintraechtigung') && k.darbietung(b) && !(b.kanal || []).includes('auditiv')) p += mit('hoerenDarbietung', KONTEXT_GEWICHT.hoerenDarbietung);
++  if (k.budget != null && k.schritte >= 2 && b.dauerMin > Math.round(k.budget * 0.75)) p += mit('monolith', KONTEXT_GEWICHT.monolith);
++  if (s.gilt('kein-pc') && b.fachausstattungArt === 'rechner') p += mit('rechnerOhnePc', KONTEXT_GEWICHT.rechnerOhnePc);
+   // Digital polling, AI or internet tools only when the request asks for equipment and is online.
+   if ((s.gilt('technik-nicht-gefragt') || s.gilt('kein-pc') || k.ohneInternet) && (Boolean(b.internet) || (b.ansatz || []).includes('digital-ki'))) {
+-    p += KONTEXT_GEWICHT.digitalOhneTechnik;
++    p += mit('digitalOhneTechnik', KONTEXT_GEWICHT.digitalOhneTechnik);
+   }
+   // A method bound to one area (e.g. only nawi-technik) needs that area or a word that anchors it in the request.
+   const fb = b.fachbereich || [];
+-  if (fb.length === 1 && fb[0] !== k.bereich && hatFachanker(k, fb[0]) && !s.gilt(`fachanker-${fb[0]}`)) p += KONTEXT_GEWICHT.fachfremdOhneAnker;
++  if (fb.length === 1 && fb[0] !== k.bereich && hatFachanker(k, fb[0]) && !s.gilt(`fachanker-${fb[0]}`)) p += mit('fachfremdOhneAnker', KONTEXT_GEWICHT.fachfremdOhneAnker);
+   // Never two teacher-led presentation blocks in one lesson. Demonstrations in practical or motor lessons are exempt:
+   // showing and correcting a movement twice is the method there, not a second lecture (FMT 4.1).
+   const motorikVormachen = (b.aufgabe || []).includes('psychomotorik');
+@@ -160,7 +190,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
+       const ub = k.bausteine.get(kennung);
+       return Boolean(ub && plenumsInstruktion(ub, k.darbietung));
+     });
+-    if (schonDa) p += KONTEXT_GEWICHT.doppelteInstruktion;
++    if (schonDa) p += mit('doppelteInstruktion', KONTEXT_GEWICHT.doppelteInstruktion);
+   }
+   return p;
+ }
+diff --git a/packages/fmt-core/src/methodenwerte.ts b/packages/fmt-core/src/methodenwerte.ts
+index d0bd6b30..52042432 100644
+--- a/packages/fmt-core/src/methodenwerte.ts
++++ b/packages/fmt-core/src/methodenwerte.ts
+@@ -93,10 +93,24 @@ export function stundeFuerWerte(
+   return out;
+ }
+ 
++const ZENTRUM: { mw?: Record<string, number>; sw?: Record<string, number> } | null = process.env.FMT_ZENTRUM
++  ? (() => { const z = JSON.parse((process as any).getBuiltinModule('fs').readFileSync(process.env.FMT_ZENTRUM, 'utf8')); const teil = process.env.FMT_ZENTRUM_TEIL || 'beide';
++      const min = Number(process.env.FMT_ZENTRUM_MIN || 0); const mw = Object.fromEntries(Object.entries(z.mw as Record<string, number>).filter(([, p]) => p >= min));
++      return { mw: teil === 'el' ? undefined : mw, sw: teil !== 'mw' && teil !== 'el' ? z.sw : undefined }; })()
++  : null;
++export const ZENTRUM_SW = ZENTRUM?.sw;
++const ZENTRUM_CACHE = new WeakMap<object, Map<string, number>>();
+ /** Wert einer Methode für die Stunde; größer ist passender. */
+ export function methodenwert(t: Methodenwerte, stunde: readonly StundenEintrag[], b: Baustein): number {
+   const mm = methodenmerkmaleFuerWerte(b);
+   let s = t.grund[b.kennung] ?? t.grundNeu;
++  // LOKALER MESSPATCH (H3): Stundenmerkmale gegen ihren Mittelwert über die Trainingsanfragen zentriert (FMT_ZENTRUM, Teil mw).
++  if (ZENTRUM?.mw) {
++    let c = ZENTRUM_CACHE.get(t); if (!c) ZENTRUM_CACHE.set(t, (c = new Map()));
++    let o = c.get(b.kennung);
++    if (o == null) { o = 0; for (const [k, p] of Object.entries(ZENTRUM.mw)) { const zeile = t.gewichte[k]; if (zeile) for (const m of mm) o += p * (zeile[m] ?? 0); } c.set(b.kennung, o); }
++    s -= o;
++  }
+   for (const x of stunde) {
+     const [k, g] = eintrag(x);
+     const zeile = t.gewichte[k];
+diff --git a/packages/fmt-core/src/schrittwerte.ts b/packages/fmt-core/src/schrittwerte.ts
+index 3c91177a..7af2555a 100644
+--- a/packages/fmt-core/src/schrittwerte.ts
++++ b/packages/fmt-core/src/schrittwerte.ts
+@@ -1,3 +1,4 @@
++import { ZENTRUM_SW } from './methodenwerte.js'; // LOKALER MESSPATCH (H3)
+ /**
+  * Schrittwerte der Methodenwahl (2027-01-01): eine feste Tabelle, gelernt an Lehrlisten über den ganzen Katalog. Für 3.000
+  * künstliche Trainingsabläufe nannte ein Sprachmodell einmalig je Schritt bis zu fünf gut passende Methoden; daraus sind die
+@@ -53,6 +54,7 @@ export function schrittZeilen(
+   return out;
+ }
+ 
++const PW_FAKTOR = Number(process.env.FMT_PW_FAKTOR ?? 1); // LOKALER MESSPATCH (H3)
+ const platzJe = new WeakMap<Schrittwerte, Map<string, number>>();
+ 
+ /** Wert einer Methode am Schritt; null, wenn die Tabelle die Methode nicht kennt. */
+@@ -63,7 +65,12 @@ export function schrittwert(t: Schrittwerte, zeilen: readonly Zeile[], kennung:
+   if (i == null) return null;
+   let s = t.grund[i];
+   for (const [x, g] of zeilen) s += g * (t.zeilen[x]?.[i] ?? 0);
+-  return t.beta * stundenwert + t.gamma * phasenwert + s / t.teiler;
++  if (ZENTRUM_SW) { // LOKALER MESSPATCH (H3)
++    let o = (t as any).__zo as number[] | undefined;
++    if (!o) { o = t.methoden.map((_, j) => Object.entries(ZENTRUM_SW!).reduce((a, [x, p]) => a + p * (t.zeilen[x]?.[j] ?? 0), 0)); (t as any).__zo = o; }
++    s -= o[i];
++  }
++  return t.beta * stundenwert + t.gamma * phasenwert * PW_FAKTOR + s / t.teiler; // LOKALER MESSPATCH (H3: FMT_PW_FAKTOR)
+ }
+ 
+ /** Gelernte Gewichte Merkmal des Schritts oder der Stunde × Merkmal der Methode (Ausgabe von lernen_lehrlisten.py). */
+diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
+index 3bd75577..fcfb1dd6 100644
+--- a/packages/fmt-core/src/zuordnung.ts
++++ b/packages/fmt-core/src/zuordnung.ts
+@@ -4,7 +4,7 @@ import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
+ import { modellUmordnen } from './methodenmodell.js';
+ import { schrittwert, schrittZeilen } from './schrittwerte.js';
+ import { stelleImPlan } from './phasenteil.js';
+-import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
++import { METHODENWERT_GRUND_MIN, methodenmerkmaleFuerWerte, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
+ import { elementGruende, elementteil, merkmalAmElement, merkmaleFehler, stundenwerte, type Stundenwerte } from './elementgewichte.js';
+ import { nurMethoden } from './eintragsart.js';
+ import type {
+@@ -126,6 +126,9 @@ export const schrittwahl: {
+   leitAnzahl: number;
+   schrittwerte: boolean;
+   hinweisGewicht: number;
++  hauptAnteil: number; // LOKALER MESSPATCH (G5-Zeit d)
++  schrittSperreHaupt: 'immer' | 'stunde'; // LOKALER MESSPATCH (G5-Zeit d)
++  stundeNurMitZeit: boolean; // LOKALER MESSPATCH (G5-Zeit d)
+ } = {
+   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
+   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
+@@ -158,7 +161,10 @@ export const schrittwahl: {
+   // Zuschlag auf den Wert einer Methode, für die ein ähnlicher Ausdruck im Text steht (METHODENHINWEISE in mentions.ts; FMT_HINWEIS_GEWICHT).
+   // 4 an 926 WLO-Trainingsbeiträgen gewählt (Raster 0 bis 4), Wirkung klein: verwendete Methode im Plan +0,2 bis +0,3 Punkte,
+   // nirgends gesichert schlechter (evaluation/methodenwahl/schrittwahl/hinweis/). 0 schaltet ab.
+-  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 4)
++  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 4),
++  hauptAnteil: 1,
++  schrittSperreHaupt: 'immer',
++  stundeNurMitZeit: false
+ };
+ 
+ /**
+@@ -2606,7 +2612,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+   }
+ 
+   /** Part of a method's value from the features of the method (data/elementgewichte.json); 0 without the data. */
+-  const elementTeil = (b: Baustein, es: Stundenwerte) => (data.elementwahl ? elementteil(data.elementwahl.gewichte, data.elementwahl.profile[b.kennung], es) : 0);
++  const elementTeilRoh = (b: Baustein, es: Stundenwerte) => (data.elementwahl ? elementteil(data.elementwahl.gewichte, data.elementwahl.profile[b.kennung], es) : 0);
++  // LOKALER MESSPATCH (H3): Elementteil gegen seinen Mittelwert über die Trainingsanfragen zentriert (FMT_ZENTRUM_EL=stunde-train.jsonl).
++  const G0 = globalThis as any;
++  if (process.env.FMT_ZENTRUM_EL && !G0.__fmtElStunden) G0.__fmtElStunden = String((process as any).getBuiltinModule('fs').readFileSync(process.env.FMT_ZENTRUM_EL, 'utf8')).split('\n').filter(Boolean).map((z) => {
++    const es: Record<string, Record<string, number>> = {};
++    for (const [x, g] of JSON.parse(z).se as [string, number][]) if (x.startsWith('E:')) { const [f, w] = x.slice(2).split('='); (es[f] ??= {})[w] = g; }
++    return es;
++  });
++  const elMittel = new Map<string, number>();
++  const elementTeil = (b: Baustein, es: Stundenwerte) => {
++    const roh = elementTeilRoh(b, es);
++    if (!G0.__fmtElStunden) return roh;
++    let m = elMittel.get(b.kennung);
++    if (m == null) { const L = G0.__fmtElStunden as Stundenwerte[]; m = L.reduce((s, x) => s + elementTeilRoh(b, x), 0) / L.length; elMittel.set(b.kennung, m); }
++    return roh - m;
++  };
+ 
+   /** Features of the lesson that speak most for the method in the weight table (methodenwerte.ts), in plain words. */
+   function merkmaleFuer(b: Baustein, stunde: readonly StundenEintrag[], es: Stundenwerte = {}): string[] {
+@@ -2688,6 +2709,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       .filter((x) => !gesehen.has(x.kennung) && gesehen.add(x.kennung))
+       .slice(0, schrittwahl.leitAnzahl);
+     let best = basis;
++    const leitSpur: any[] | undefined = (globalThis as any).__fmtLeitSpur; // LOKALER MESSPATCH (L4)
++    if (leitSpur) leitSpur.push({ alle: [...spur.vorschlaege].sort((x, y) => y.wert - x.wert).map((x) => [x.kennung, x.schritt, Math.round(x.wert * 1000) / 1000]) });
+     for (const v of vorschlaege) {
+       // Steht sie an diesem Schritt schon im Plan, ist er der Versuch.
+       const schonDa = (basis.schritte || []).some((s) => s.schritt === v.schritt && s.baustein === v.kennung);
+@@ -2699,9 +2722,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+         } finally {
+           currentLeit = null;
+         }
+-        if (!(r.schritte || []).some((s) => s.schritt === v.schritt && s.baustein === v.kennung) || !haelt(r)) continue;
+-      }
+-      if (schrittwahl.leitmethode === 'erste') return r;
++        const amSchritt = (r.schritte || []).some((s) => s.schritt === v.schritt && s.baustein === v.kennung);
++        if (leitSpur) leitSpur.push({ k: v.kennung, s: v.schritt, amSchritt, nein: amSchritt ? [
++          r.offen.length > basis.offen.length && 'offen',
++          !(r.pruefung?.gueltig === true || basis.pruefung?.gueltig !== true) && 'gueltig',
++          (r.pruefung?.meldungen?.length ?? 0) > (basis.pruefung?.meldungen?.length ?? 0) && 'meldungen',
++          (r.ablaufBefunde?.length ?? 0) > (basis.ablaufBefunde?.length ?? 0) && 'befunde',
++          !(dauer(r) <= Math.max(budget, dauer(basis))) && 'dauer'].filter(Boolean) : [] });
++        if (!amSchritt || !haelt(r)) continue;
++      } else if (leitSpur) leitSpur.push({ k: v.kennung, s: v.schritt, schonDa: true });
++      if (schrittwahl.leitmethode === 'erste') { if (leitSpur) leitSpur.push({ gewaehlt: v.kennung }); return r; }
+       if (planwert(r) > planwert(best)) best = r;
+     }
+     return best;
+@@ -2776,7 +2806,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+     const judge = (teile: ArrangementNode[], abschluss = false) => {
+       const r = validator.validate(wrap(teile));
+       const rel = r.meldungen.filter((m) => !imAufbauErwartet(m) || (abschluss && m.regel === 'R-05'));
+-      return { fehler: rel.filter((m) => m.schwere === 'Fehler').length, warnungen: rel.length, zustand: new Set(r.endzustand) };
++      return { fehler: rel.filter((m) => m.schwere === 'Fehler').length, warnungen: rel.length, zustand: new Set(r.endzustand), fehlerRegeln: rel.filter((m) => m.schwere === 'Fehler').map((m) => m.regel) }; // LOKALER MESSPATCH (H2): fehlerRegeln
+     };
+ 
+     /**
+@@ -2938,7 +2968,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       const others = steps.reduce((x, _st, i) => x + (i === checkAt ? 0 : Math.max(minStep, floors[i] ?? 0)), 0);
+       if (need && need + others <= totalBudget - reserveRec) floors[checkAt] = need;
+     }
+-    const budgets = totalBudget != null ? phaseBudgets(steps, totalBudget - reserveRec, floors, minStep) : null;
++    const budgetSchritte = schrittwahl.hauptAnteil !== 1
++      ? steps.map((st) => (st.rolle === 'haupt' && st.zeitanteil && st.zeitanteil > 0 ? { ...st, zeitanteil: st.zeitanteil * schrittwahl.hauptAnteil } : st))
++      : steps; // LOKALER MESSPATCH (G5-Zeit d)
++    const budgets = totalBudget != null ? phaseBudgets(budgetSchritte, totalBudget - reserveRec, floors, minStep) : null;
+     const anchoredAt = new Map<string, string>();
+ 
+     steps.forEach((step, idx) => {
+@@ -3002,6 +3035,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+         darbietung,
+         werte: regelwerte
+       };
++      (malusKontext as any).__anf = { ...(a as any), techAsked: currentTechAsked }; // LOKALER MESSPATCH (H2: generische anlass-Fassung)
+       const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
+       const fremdVorab = (b: Baustein) =>
+         Boolean(currentArea) &&
+@@ -3054,7 +3088,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       const zurueckgestellt = filteredPrimary.length ? rawPrimaryCands.filter((c) => !filteredPrimary.includes(c)) : [];
+       const fallbackCands = rawFallbackCands;
+       const isCheck = (b: Baustein) => b.lernfunktion[0] === 'diagnose';
+-      const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap;
++      const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap ||
++        (schrittwahl.stundeNurMitZeit && Boolean((a as any).__zeitAngenommen)); // LOKALER MESSPATCH (G5-Zeit d)
+       // Few methods carry psychomotorik, and after Tor D2 only vier-stufen-methode of them names nawi-technik (it does not
+       // deliver Erstwissen). In a bound step, carrying methods of the lesson's subject come first; when none of them fits
+       // here, a practice method whose subject areas name the lesson's subject comes before a carrying method of another
+@@ -3175,6 +3210,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       let werteStunde: StundenEintrag[] | null = null;
+       let werteElemente: Stundenwerte = {};
+       let werteFest: ReadonlySet<string> = new Set();
++      let ohneZeitMenge: ReadonlySet<string> = new Set(); // LOKALER MESSPATCH
+       let wertHier: ((b: Baustein) => number) | null = null;
+       const platzNachRegeln = new Map(reihenfolge.map((b, i) => [b.kennung, i + 1]));
+       if (messHaken.umordnen) {
+@@ -3217,12 +3253,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+               .map((b) => b.kennung)
+           );
+           werteFest = new Set(reihenfolge.filter((b) => ohneZeit.has(b.kennung) || !passtSchritt(b) || !passtZeit(b)).map((b) => b.kennung));
++          ohneZeitMenge = ohneZeit;
+           const es = werteElemente;
+           const phaseWert = phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length));
+           const stunde = werteStunde;
+           const bisher = (b: Baustein) => wertAmSchritt(data.methodenwerte!, stunde, step.funktion, b, (x) => elementTeil(x, es), phaseWert);
+           const sw = schrittwahl.schrittwerte ? data.schrittwerte : undefined;
+           const zeilen = sw ? schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }) : [];
++          // LOKALER MESSPATCH (H3 Zentrierung): Stundenmerkmale je Anfrage einmal mitschreiben (FMT_STUNDE_DATEI)
++          if (process.env.FMT_STUNDE_DATEI && stunde) { const G = globalThis as any; G.__fmtStundeGesehen ??= new Set(); const f = G.__fmtFall;
++            if (!G.__fmtStundeGesehen.has(f)) { G.__fmtStundeGesehen.add(f);
++              const se = schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }).filter(([x]) => x.startsWith('S:') || x.startsWith('E:'));
++              (process as any).getBuiltinModule('fs').appendFileSync(process.env.FMT_STUNDE_DATEI, JSON.stringify({ fall: f, stunde, se }) + '\n'); } }
+           // Was die Tabelle nicht kennt (neue Methoden vor dem nächsten Bauen), kommt danach in der bisherigen Ordnung.
+           const UNBEKANNT = -1e6;
+           const ohneHinweis: (b: Baustein) => number = !sw
+@@ -3237,6 +3279,33 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+               };
+           const mitHinweis = (b: Baustein) => ohneHinweis(b) + (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0);
+           wertHier = mitHinweis;
++          // LOKALER MESSPATCH (H3): Wertanteile je Kandidat (FMT_ZERL_DATEI)
++          if (process.env.FMT_ZERL_DATEI) (globalThis as any).__fmtZerlFn = { idx, id: step.id, fn: (b: Baustein) => {
++            const mw = methodenwert(data.methodenwerte!, stunde, b), el = elementTeil(b, es), pw = phasenwert(data.methodenwerte!, step.funktion, b.kennung);
++            const teile: Record<string, number> = { methodenwert: mw, elementteil: el, phasenwert: pw, phase_sozialform: bisher(b) - mw - el - pw, hinweis: currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0 };
++            if (sw) {
++              const i = sw.methoden.indexOf(b.kennung);
++              if (i >= 0) {
++                teile.grund = sw.grund[i] / sw.teiler;
++                for (const [x, g] of zeilen) {
++                  const gruppe = x.startsWith('E:') || x.startsWith('S:') ? x.split('=')[0] : x.split('=')[0];
++                  teile['z:' + gruppe] = (teile['z:' + gruppe] ?? 0) + g * (sw.zeilen[x]?.[i] ?? 0) / sw.teiler;
++                }
++              }
++            }
++            if (data.elementwahl) for (const [m, g] of Object.entries(data.elementwahl.gewichte)) { const x = elementteil({ [m]: g }, data.elementwahl.profile[b.kennung], es); if (x) teile['el:' + m] = x; }
++            { const T = data.methodenwerte!, mm = methodenmerkmaleFuerWerte(b); teile['mw:grund'] = T.grund[b.kennung] ?? T.grundNeu;
++              for (const x of stunde) { const [k, g] = typeof x === 'string' ? [x, 1] : x; const zz = T.gewichte[k]; if (!zz) continue; let v = 0; for (const m of mm) v += g * (zz[m] ?? 0); if (v) teile['mw:' + k.split('=')[0]] = (teile['mw:' + k.split('=')[0]] ?? 0) + v; } }
++            for (const k of Object.keys(teile)) teile[k] = Math.round(teile[k] * 1000) / 1000;
++            return { w: Math.round(mitHinweis(b) * 1000) / 1000, t: teile };
++          } };
++          // LOKALER MESSPATCH (H1 „auto“): passt die Methode mit dem höchsten Wert an einem Hauptschritt (Zeitsperren außer Acht)
++          // nicht in die angenommene Stunde, merkt sich das der Messpunkt; messen.mts plant dann mit 90 Minuten neu.
++          if ((globalThis as any).__fmtAutoSpur && (a as any).__zeitAngenommen && step.rolle === 'haupt') {
++            const frei = reihenfolge.filter((b) => !ohneZeit.has(b.kennung));
++            const best = frei.reduce<Baustein | null>((x, b) => (x == null || mitHinweis(b) > mitHinweis(x) ? b : x), null);
++            if (best && !passtZeit(best)) (globalThis as any).__fmtAutoSpur.zuLang = true;
++          }
+           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
+             const form = a.sozialformSchritt?.[step.id];
+             for (const b of reihenfolge)
+@@ -3298,6 +3367,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       let chosen: EinsatzNode | null = null;
+       /** Why methods tried before the chosen one were not taken (begruendung). */
+       const verworfen = new Map<string, string>();
++      const verworfenDetail = new Map<string, unknown>(); // LOKALER MESSPATCH (H2)
+       for (const b of versuche) {
+         for (const onlyMandatory of [true, false]) {
+           if (!onlyMandatory && !(b.slot || []).some((s) => !s.pflicht)) continue;
+@@ -3320,9 +3390,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+           const j = judge(teile.concat(n), idx === steps.length - 1);
+           if (j.fehler) {
+             verworfen.set(b.kennung, 'verletzt an dieser Stelle eine Regel des Ablaufs');
++            verworfenDetail.set(b.kennung, j.fehlerRegeln); // LOKALER MESSPATCH (H2)
+             continue;
+           }
+-          if (!j.zustand.has(step.ziel)) verworfen.set(b.kennung, 'erreicht hier das Ziel des Schritts nicht');
++          if (!j.zustand.has(step.ziel)) { verworfen.set(b.kennung, 'erreicht hier das Ziel des Schritts nicht'); verworfenDetail.set(b.kennung, { ziel: step.ziel, nach: b.nachbedingung || [] }); } // LOKALER MESSPATCH (H2)
+           else {
+             if (!passtMindest(n)) {
+               zuLang = true;
+@@ -3344,6 +3415,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       }
+       const gewaehlt = blocks.get(chosen.baustein)!;
+       const folge = [...new Set(versuche)];
++      { // LOKALER MESSPATCH (H3)
++        const Z = (globalThis as any).__fmtZerlFn;
++        if (process.env.FMT_ZERL_DATEI && Z && Z.idx === idx && Z.id === step.id) {
++          const frei = folge.filter((b) => !werteFest.has(b.kennung));
++          const wahl = [...new Set([...frei.slice(0, 5), ...frei.filter((b) => b.kennung === 'brainstorming'), gewaehlt])];
++          (process as any).getBuiltinModule('fs').appendFileSync(process.env.FMT_ZERL_DATEI, JSON.stringify({ fall: (globalThis as any).__fmtFall, i: idx, s: step.id, r: step.rolle ?? null,
++            gew: gewaehlt.kennung, fest: werteFest.has(gewaehlt.kennung), k: Object.fromEntries(wahl.map((b) => [b.kennung, { ...Z.fn(b), fest: werteFest.has(b.kennung), v: verworfen.get(b.kennung) ?? null }])) }) + '\n');
++        }
++        (globalThis as any).__fmtZerlFn = undefined;
++      }
+       const platz = folge.indexOf(gewaehlt);
+       const gruende = gruendeFuer(gewaehlt, a, step, step.id === checkStepId && formPasst(gewaehlt));
+       const merkmale = werteStunde && !werteFest.has(gewaehlt.kennung) ? merkmaleFuer(gewaehlt, werteStunde, werteElemente) : [];
+@@ -3356,6 +3437,111 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+         davor: folge.slice(0, platz).slice(0, 3).map((b) => ({ name: b.name, grund: verworfen.get(b.kennung) ?? '' })),
+         danach: folge.slice(platz + 1, platz + 4).map((b) => b.name)
+       };
++      // LOKALER MESSPATCH (Verlust M2, Obergrenze M3), nicht committen
++      if ((globalThis as any).__fmtVerlust) {
++        const ziel: Set<string> = (globalThis as any).__fmtZiel ?? new Set();
++        const gr = (b: Baustein) => Object.entries({
++          genannt: currentMentions.has(b.kennung), schrittzeit: !passtSchritt(b), zeit: !passtZeit(b), stark: stark(b),
++          spezial: spezialOhneAnlass(b), handlung: handlungFremd(b) === 'fremd', verneint: verneint(b), warnt: warnt(b, a),
++          gegenbeleg: hasNegativeEvidence(b), taxonomie: taxonomieKonflikt(b, a) > 0, raum: raumFehlt(b, currentSituation).length > 0,
++          technik: needsUnaskedTech(b), schon_im_plan: used.has(b.kennung), zurueckgestellt: zurueckgestellt.includes(b), fremd_fach: fremd(b)
++        }).filter(([, v]) => v).map(([k]) => k);
++        // H2 (LOKALER MESSPATCH): Einzelheiten der Sperrgründe
++        const grDetail = (b: Baustein) => {
++          const d: Record<string, unknown> = {};
++          if (warnt(b, a)) d.warnt = [...passung(b, a).filter((m) => !regeln.regel(m.regel)?.keinTausch).map((m) => m.regel), ...(!currentKiAsked && setztKiEin(b) ? ['ki'] : [])];
++          if (stark(b)) {
++            const braucht = brauchtVorprodukt(b);
++            d.stark = braucht && !vorprodukte.has(braucht) ? 'vorprodukt:' + braucht
++              : step.rolle === 'haupt' && (b.engagement || []).length > 0 && (b.engagement || []).every((e) => e === 'passiv') ? 'passiv'
++              : kurzFuerArbeitsphase(b) ? 'kurz' : 'lernstand';
++          }
++          const rf = raumFehlt(b, currentSituation);
++          if (rf.length) d.raum = rf;
++          if (handlungFremd(b) === 'fremd') d.handlung = { schritt: [...currentStepHandlung], methode: b.handlung || [], kooperativ: currentKetteAnsatz.includes('kooperativ') };
++          if (fremd(b)) d.fach = { anfrage: currentArea, methode: b.fachbereich || [] };
++          if (needsUnaskedTech(b)) d.technik = { technik: b.technik, internet: Boolean(b.internet), ki: setztKiEin(b) };
++          if (taxonomieKonflikt(b, a) > 0) d.taxonomie = taxonomieKonflikt(b, a);
++          return d;
++        };
++        const malus = (b: Baustein) => {
++          const sp: string[] = [];
++          (globalThis as any).__fmtMalusSpur = sp;
++          const w = phaseAndContextPenalty(b);
++          (globalThis as any).__fmtMalusSpur = undefined;
++          return { w: Math.round(w * 100) / 100, regeln: sp, fremdVorab: fremdVorab(b) };
++        };
++        // L4 (LOKALER MESSPATCH): die drei Methoden mit dem höchsten Stundenwert im Katalog (ohne r3/r4), einmal je Plan.
++        const G = globalThis as any;
++        if (G.__fmtTop && !G.__fmtTopListe && werteStunde && data.methodenwerte) {
++          const t = data.methodenwerte, ws = werteStunde, es = werteElemente;
++          G.__fmtTopListe = methoden.filter((b) => !['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe')
++            .map((b) => ({ k: b.kennung, w: methodenwert(t, ws, b) + elementTeil(b, es) }))
++            .sort((x, y) => y.w - x.w).slice(0, G.__fmtTop);
++        }
++        let top: any = null;
++        if (G.__fmtTop && G.__fmtTopListe) {
++          const t = data.methodenwerte, ws = werteStunde, es = werteElemente;
++          const stw = (b: Baustein) => (t && ws ? methodenwert(t, ws, b) + elementTeil(b, es) : null);
++          top = Object.fromEntries((G.__fmtTopListe as { k: string }[]).map(({ k }) => {
++            const b = blocks.get(k)!;
++            const j = folge.indexOf(b);
++            if (j >= 0) return [k, { j, v: verworfen.get(k) ?? '', vd: verworfenDetail.get(k) ?? null, gd: grDetail(b), g: gr(b), ...(zurueckgestellt.includes(b) ? { malus: malus(b) } : {}),
++              wert: wertHier ? wertHier(b) : null, wertG: wertHier ? wertHier(gewaehlt) : null, stw: stw(b), stwG: stw(gewaehlt),
++              pw: t ? phasenwert(t, step.funktion, k) : null, pwG: t ? phasenwert(t, step.funktion, gewaehlt.kennung) : null,
++              fest: werteFest.has(k), festG: werteFest.has(gewaehlt.kennung), regel: platzNachRegeln.get(k) ?? null, regelG: platzNachRegeln.get(gewaehlt.kennung) ?? null }];
++            return [k, { nk: {
++              lf: b.lernfunktion.some((f) => step.funktion.includes(f)), ziel: closure(b.nachbedingung || []).has(step.ziel), traegt: traegt(b, step), wa: { schritt: step.wissensart || [], methode: (b.aufgabe || []) }, stufeA: a.bildungsstufe ?? null, zielS: step.ziel, nach: b.nachbedingung || [], lfS: step.funktion, lfM: b.lernfunktion,
++              rahmen: rahmen(b, a), stufe: given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)) && !currentMentions.has(k),
++              nurTypisch: currentStepNurTypisch && !currentStepMethoden.has(k) && !currentMentions.has(k),
++              inReihe: reihenfolge.includes(b), schon: used.has(k) } }];
++          }));
++        }
++        const ziele = Object.fromEntries(folge.map((b, j) => [b.kennung, j] as const).filter(([k]) => ziel.has(k)).map(([k, j]) => {
++          const b = blocks.get(k)!;
++          return [k, { j, v: verworfen.get(k) ?? '', g: gr(b), regel: platzNachRegeln.get(k) ?? null, ...(zurueckgestellt.includes(b) ? { malus: malus(b) } : {}) }];
++        }));
++        // M3: Werte wie nachMethodenwert (Stunde + Elemente + Phase der Funktion), nur Hauptschritte mit Methodenwerten.
++        let m3: any = null;
++        if (step.rolle === 'haupt' && werteStunde && data.methodenwerte) {
++          const t = data.methodenwerte, ws = werteStunde, es = werteElemente;
++          const wert = (b: Baustein) => methodenwert(t, ws, b) + elementTeil(b, es) + phasenwert(t, step.funktion, b.kennung);
++          const nurSchrittzeit = (b: Baustein) => gr(b).every((x) => x === 'schrittzeit');
++          const frei = folge.filter(nurSchrittzeit).map((b) => ({ k: b.kennung, w: wert(b) }));
++          const katalog = methoden.filter((b) => !['r3', 'r4'].includes(b.reichweite)).map((b) => ({ k: b.kennung, w: wert(b) }));
++          const rangIn = (l: { k: string; w: number }[], k: string) => { const x = l.find((y) => y.k === k); return x ? 1 + l.filter((y) => y.w > x.w).length : null; };
++          m3 = { n: frei.length, nk: katalog.length, z: Object.fromEntries([...ziel].map((k) => [k, [rangIn(frei, k), rangIn(katalog, k)]])) };
++        }
++        // L7 (LOKALER MESSPATCH): Lehrdaten je Schritt — Stunde, Schritt, freie Kandidaten vor/nach der Wertordnung, alle wählbaren
++        // Methoden (ohne r3/r4, Stufe und Rahmen erlaubt) mit Stundenwert und Phasenwert.
++        let lehr: any = null;
++        if (G.__fmtLehr && data.methodenwerte) {
++          const t = data.methodenwerte, ws = werteStunde, es = werteElemente;
++          const frei = reihenfolge.filter((b) => !werteFest.has(b.kennung));
++          const vor = [...frei].sort((x, y) => (platzNachRegeln.get(x.kennung) ?? 0) - (platzNachRegeln.get(y.kennung) ?? 0));
++          const waehlbar = methoden.filter((b) => !['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe' && !rahmen(b, a) &&
++            !(given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)) && !currentMentions.has(b.kennung)));
++          const r3 = (x: number) => Math.round(x * 10000) / 10000;
++          lehr = {
++            stunde: ws, elemente: es, stelle: [idx, steps.length], zeitSchritt: stepCap ?? null, funktion: step.funktion, ziel: step.ziel,
++            rolle: step.rolle ?? null, wissensart: step.wissensart ?? [], aufgabentyp: (step as any).aufgabentyp ?? [], handlung: step.handlung ?? [],
++            kette: kette.id, werte: Boolean(ws), art: schrittwahl.art,
++            frei_vor: vor.map((b) => b.kennung), frei_nach: frei.map((b) => b.kennung), fest: reihenfolge.filter((b) => werteFest.has(b.kennung)).map((b) => b.kennung),
++            folge: folge.map((b) => b.kennung),
++            zeit: Object.fromEntries(reihenfolge.map((b) => [b.kennung, [b.dauerMin, passtSchritt(b) ? 1 : 0, passtZeit(b) ? 1 : 0, ohneZeitMenge.has(b.kennung) ? 1 : 0]])),
++            zeitStunde: hardCap ?? null,
++            // H2 (LOKALER MESSPATCH): vom Vorfilter zurückgestellte Kandidaten mit den Regeln ihres Malus
++            zr: Object.fromEntries(zurueckgestellt.map((b) => [b.kennung, malus(b).regeln])),
++            w: Object.fromEntries(waehlbar.map((b) => [b.kennung, [ws ? r3(methodenwert(t, ws, b) + elementTeil(b, es)) : null, r3(phasenwert(t, step.funktion, b.kennung)),
++              wertHier ? r3(wertHier(b)) : null]])),
++            // freie Kandidaten außerhalb der wählbaren (Großformen): dieselben drei Werte, nur für die Prüfwerte
++            wg: Object.fromEntries(frei.filter((b) => !waehlbar.includes(b)).map((b) => [b.kennung, [ws ? r3(methodenwert(t, ws, b) + elementTeil(b, es)) : null,
++              r3(phasenwert(t, step.funktion, b.kennung)), wertHier ? r3(wertHier(b)) : null]]))
++          };
++        }
++        (globalThis as any).__fmtVerlust({ ...(lehr ? { lehr } : {}), i: idx, f: step.funktion, z: step.ziel, r: step.rolle, w: Boolean(werteStunde), n: folge.length, platz,
++          gewaehlt: gewaehlt.kennung, zeitSchritt: stepCap ?? null, budget: totalBudget, ziele, ...(m3 ? { m3 } : {}), s: step.id, ...(top ? { top } : {}) });
++      }
+       if (wertHier) planWerte.push({ kennung: chosen.baustein, wert: wertHier(gewaehlt) });
+       teile.push(chosen);
+       if (step.id === checkStepId) checkBaustein = chosen.baustein;
+@@ -4191,6 +4377,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+         list(a.ansatz).includes('digital-ki') ||
+         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
+         /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||
++        // LOKALER MESSPATCH (H2, zweite Fassung): Medien und Geräte, die ein Gerät brauchen, gelten als Frage nach Technik.
++        (Boolean(process.env.FMT_TECHNIK_WORTE) && /\b(?:video\w*|film\w*|clips?|simulation\w*|sensor\w*|computer\w*|rechner|pcs?|smartboard\w*|podcast\w*|audio\w*|h(?:o|ö)rbeitrag\w*|software|website\w*|webseite\w*)\b/i.test(currentRawText)) ||
+         KI_ALS_WERKZEUG.test(currentRawText);
+       const fromText = (feld: string) => (given(anfrage[feld]) ? undefined : gelesen.erkannt.find((e) => e.feld === feld));
+       const guessedFn = Boolean(fromText('lernfunktion')?.beleg.startsWith('semantisch'));
+@@ -4523,6 +4711,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+       const zeitAngenommen = !given(a.zeitMin);
+       const angenommeneZeit = standardzeit(a.bildungsstufe);
+       if (zeitAngenommen) a.zeitMin = angenommeneZeit;
++      (a as any).__zeitAngenommen = zeitAngenommen; // LOKALER MESSPATCH (G5-Zeit d)
+       let res = ablauf(a, ketten[0]);
+       res.kettenGrund = regelGrund || undefined;
+       const zeitAnnahme = `Keine Zeitangabe: eine ${angenommeneZeit === STANDARD_STUNDE_MIN ? 'Stunde' : 'Doppelstunde'} von ${angenommeneZeit} Minuten angenommen.`;
+diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
+index b1b29106..2dff5ecb 100644
+--- a/scripts/methodenwahl/schrittwahl/messen.mts
++++ b/scripts/methodenwahl/schrittwahl/messen.mts
+@@ -292,6 +292,7 @@ if (SAETZE.includes('wlo')) {
+       for (const v of VARIANTEN) {
+         setze(v, c.fall);
+         VERB_ZIELE = VERBLEIB && v === VARIANTEN[0] ? ms : null;
++        (globalThis as any).__fmtFall = (c as any).fall; // LOKALER MESSPATCH (H3)
+         const { plan, minuten, baum, wk, ...mehr } = planen(M[v], c) as any;
+         const u = urteil.get(c.fall) ?? {};
+         const beurteilt = plan.filter((k) => k in u);

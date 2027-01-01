@@ -94,7 +94,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar",
-    "vorwissen-aktiviert"
+    "vorwissen-aktiviert",
+    "problem-erschlossen"
   ],
   "dauerMin": 5,
   "dauerMax": 10,
