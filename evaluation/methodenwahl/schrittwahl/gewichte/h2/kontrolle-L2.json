@@ -1,0 +1,388 @@
+{
+ "hinweis": "Einmalige Kontrolle L2 (Lesen verbessert, d7d33988, auf K2 21ca8d01) gegen K2 und gegen heute (main 803d59e9). Vorher an WLO-Training (1.113): L2 gegen K2 Maß 1 +1,2 (0,4; 2,2), passt gut +0,5 (0,1; 1,1), 45 Pläne geändert, keine KI-Methode ungefragt. Eine erste Kontrolle mit L (69acddee) wurde vor jedem Ergebnis angehalten. Zurückgehaltene Abläufe 6.863: Maß 4 und passt gut aus den Urteilen der Abläufe, je Fall gepaart. D2 325 Prüffälle: Text, GeistBERT C (Server mit Kette, Stufe, Fach) und D (Betrieb); passt gut mit allen Urteilen, neue Paare blind von Sonnet 5.5 (13). Bereiche: 2.000 Ziehungen über Anbieter bzw. Abläufe, gepaart, Seed 42. Nur gemessen, nichts gewählt.",
+ "training": {
+  "L2_gegen_K2": {
+   "mass1": [
+    1.2,
+    0.4,
+    2.2
+   ],
+   "passt_gut": [
+    0.5,
+    0.1,
+    1.1
+   ],
+   "geaendert": 45
+  }
+ },
+ "zurueckgehaltene": {
+  "faelle": 6863,
+  "varianten": {
+   "heute": {
+    "mass4": [
+     17.7,
+     17.3,
+     18.1
+    ],
+    "mass2_passt_gut": [
+     67.1,
+     66.4,
+     67.8
+    ],
+    "stummer_impuls_anteil_plaene": 15.6,
+    "verschiedene_methoden": 242
+   },
+   "K2": {
+    "mass4": [
+     17.7,
+     17.3,
+     18.1
+    ],
+    "mass2_passt_gut": [
+     67.0,
+     66.3,
+     67.7
+    ],
+    "stummer_impuls_anteil_plaene": 15.6,
+    "verschiedene_methoden": 240
+   },
+   "L2": {
+    "mass4": [
+     17.7,
+     17.3,
+     18.1
+    ],
+    "mass2_passt_gut": [
+     66.9,
+     66.2,
+     67.6
+    ],
+    "stummer_impuls_anteil_plaene": 15.9,
+    "verschiedene_methoden": 241
+   }
+  },
+  "L2_gegen_heute": {
+   "mass4": [
+    0.0,
+    -0.0,
+    0.1
+   ],
+   "passt_gut_je_fall": [
+    -0.1,
+    -0.2,
+    0.1
+   ],
+   "plan_gleich": 95.0
+  },
+  "L2_gegen_K2": {
+   "mass4": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "passt_gut_je_fall": [
+    -0.096,
+    -0.169,
+    -0.021
+   ],
+   "stummer_impuls": [
+    0.3,
+    0.2,
+    0.4
+   ],
+   "plan_gleich": 98.7,
+   "geaendert": 91
+  },
+  "neu_gegen_K2": {
+   "blitzlicht": 21,
+   "stummer-impuls": 20,
+   "karikatur-bildanalyse": 18,
+   "planspiel-simulation-computer": 14,
+   "lehrgespraech": 9,
+   "erklaervideo": 8
+  },
+  "weg_gegen_K2": {
+   "blitz-anwendung": 12,
+   "transferaufgabe": 8,
+   "vermutungen-sammeln": 7,
+   "ankerfall": 7,
+   "tps": 6
+  }
+ },
+ "d2": {
+  "gegen_heute": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     23.3,
+     19.6,
+     27.4
+    ],
+    "mass1_L2": [
+     27.8,
+     23.2,
+     32.6
+    ],
+    "mass1_gegen_heute": [
+     4.5,
+     2.3,
+     7.1
+    ],
+    "passt_gut_heute": [
+     33.0,
+     30.1,
+     35.6
+    ],
+    "passt_gut_L2": [
+     33.9,
+     31.0,
+     36.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.9,
+     0.2,
+     1.7
+    ],
+    "deckung_heute": 1429,
+    "deckung_L2": 1428,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     19.7,
+     20.3
+    ],
+    "vielfalt": [
+     131,
+     129
+    ],
+    "plan_gleich": 78.8
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     18.8,
+     15.2,
+     24.3
+    ],
+    "mass1_L2": [
+     21.6,
+     18.0,
+     27.2
+    ],
+    "mass1_gegen_heute": [
+     2.8,
+     0.7,
+     5.3
+    ],
+    "passt_gut_heute": [
+     31.0,
+     27.3,
+     34.2
+    ],
+    "passt_gut_L2": [
+     32.2,
+     28.9,
+     35.0
+    ],
+    "passt_gut_gegen_heute": [
+     1.1,
+     0.4,
+     2.0
+    ],
+    "deckung_heute": 1451,
+    "deckung_L2": 1452,
+    "geaenderte_ohne_urteil": 1,
+    "stummer_impuls": [
+     14.5,
+     14.5
+    ],
+    "vielfalt": [
+     126,
+     128
+    ],
+    "plan_gleich": 90.5
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     16.9,
+     13.4,
+     21.8
+    ],
+    "mass1_L2": [
+     18.8,
+     15.6,
+     23.9
+    ],
+    "mass1_gegen_heute": [
+     1.9,
+     0.4,
+     3.9
+    ],
+    "passt_gut_heute": [
+     31.7,
+     28.8,
+     34.0
+    ],
+    "passt_gut_L2": [
+     32.5,
+     29.6,
+     34.9
+    ],
+    "passt_gut_gegen_heute": [
+     0.8,
+     0.2,
+     1.5
+    ],
+    "deckung_heute": 1364,
+    "deckung_L2": 1364,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     12.6,
+     12.6
+    ],
+    "vielfalt": [
+     123,
+     126
+    ],
+    "plan_gleich": 92.6
+   }
+  },
+  "gegen_K2": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     27.0,
+     22.9,
+     31.7
+    ],
+    "mass1_L2": [
+     27.8,
+     23.2,
+     32.6
+    ],
+    "mass1_gegen_heute": [
+     0.9,
+     0.0,
+     1.6
+    ],
+    "passt_gut_heute": [
+     34.2,
+     31.4,
+     37.0
+    ],
+    "passt_gut_L2": [
+     33.9,
+     31.0,
+     36.8
+    ],
+    "passt_gut_gegen_heute": [
+     -0.3,
+     -0.6,
+     -0.1
+    ],
+    "deckung_heute": 1428,
+    "deckung_L2": 1428,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     19.7,
+     20.3
+    ],
+    "vielfalt": [
+     128,
+     129
+    ],
+    "plan_gleich": 95.4
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     21.4,
+     17.8,
+     27.2
+    ],
+    "mass1_L2": [
+     21.6,
+     18.0,
+     27.2
+    ],
+    "mass1_gegen_heute": [
+     0.2,
+     -0.6,
+     0.7
+    ],
+    "passt_gut_heute": [
+     32.0,
+     28.8,
+     34.9
+    ],
+    "passt_gut_L2": [
+     32.2,
+     28.9,
+     35.0
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     -0.1,
+     0.4
+    ],
+    "deckung_heute": 1452,
+    "deckung_L2": 1452,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     14.5,
+     14.5
+    ],
+    "vielfalt": [
+     128,
+     128
+    ],
+    "plan_gleich": 98.2
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     18.6,
+     15.5,
+     23.9
+    ],
+    "mass1_L2": [
+     18.8,
+     15.6,
+     23.9
+    ],
+    "mass1_gegen_heute": [
+     0.2,
+     0.0,
+     0.6
+    ],
+    "passt_gut_heute": [
+     32.3,
+     29.4,
+     34.7
+    ],
+    "passt_gut_L2": [
+     32.5,
+     29.6,
+     34.9
+    ],
+    "passt_gut_gegen_heute": [
+     0.2,
+     0.0,
+     0.4
+    ],
+    "deckung_heute": 1364,
+    "deckung_L2": 1364,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     12.6,
+     12.6
+    ],
+    "vielfalt": [
+     125,
+     126
+    ],
+    "plan_gleich": 98.2
+   }
+  }
+ }
+}
