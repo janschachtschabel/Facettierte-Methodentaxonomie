@@ -96,3 +96,19 @@ Probe an den ersten 200 der 2.000 (gepaart, Maß 4 gegen „aus“, Punkte, 95-%
 ν ändert nichts Messbares (Treffer 1 in den Lehrlisten unterscheidet sich um höchstens 0,03 Punkte), daher nur ν = 0.
 Aussichtslos und nicht weiter verfolgt: μ ≥ 0,35 (stummer Impuls gesichert über +2), beide Ausgleiche (-a: Maß 4 gesichert
 schlechter; -h: 11 % weniger verschiedene Methoden). An den 2.000 gemessen werden T1 und T2 mit μ 0,1 und 0,2.
+
+### Wahl an den 2.000 Trainingsabläufen (vor der Messung an WLO, D2 und den zurückgehaltenen Abläufen)
+
+Gepaart gegen „aus“ (Maß 4 heute 19,6 %, stummer Impuls in 15,4 % der Pläne, 172 verschiedene Methoden); Treffer 1 in den
+Lehrlisten in der Stichprobe (heute 55,4 %). Datei: `messung/mischung/a-wahl-2000.json`.
+
+| Fassung | Maß 4 | stummer Impuls | verschiedene | Treffer 1 Lehrlisten | Nebenbedingungen |
+|---|---|---|---|---|---|
+| T1 μ 0,1 | +0,3 (0,1; 0,5) | +1,0 (0,5; 1,5) | 169 | 59,2 | erfüllt |
+| T1 μ 0,2 | +0,4 (0,1; 0,7) | +2,2 (1,5; 3,0) | 171 | 62,3 | stummer Impuls über +2 |
+| T2 μ 0,1 | +0,7 (0,5; 1,0) | +1,1 (0,5; 1,6) | 171 | 59,9 | erfüllt |
+| T2 μ 0,2 | +1,0 (0,7; 1,3) | +2,2 (1,4; 3,0) | 173 | 63,8 | stummer Impuls über +2 |
+
+**Gewählt:** T2 μ 0,1 (größtes Maß 4 unter den zulässigen) und T1 μ 0,1 (die einfachere Familie). Beide ν = 0, ohne Ausgleich.
+Sie werden je einmal gemessen: WLO und D2 (Maß 1, mit und ohne Dauer), zurückgehaltene Abläufe (Maß 2 und 4), App-Eingänge,
+Vielfalt, stummer Impuls, Rechenzeit und das L3-Urteil. Die Entscheidungsregel oben bleibt unverändert.
