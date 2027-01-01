@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createMatcher, schrittwahl } from '../src/zuordnung.js';
+import { createMatcher, schrittwahl, SPEZIAL_NUR_MIT_ANLASS } from '../src/zuordnung.js';
 import { createValidator } from '../src/validate.js';
 import { loadFmtData } from '../src/load-data.js';
 import type { AblaufMatchResult, MatchRequest } from '../src/types.js';
@@ -27,8 +27,12 @@ afterEach(() => {
 });
 
 describe('Zeitregel je Schritt (Messung 31.12., schrittwahl/ERGEBNIS.md Abschnitt 1b)', () => {
-  it('lässt Methoden bis zum 1,5-Fachen der Schrittzeit zu', () => {
+  it('lässt Methoden bis zum 1,5-Fachen der Schrittzeit zu, ohne die Spezialregel', () => {
     expect(schrittwahl.schrittFaktor).toBe(1.5);
+    // Gegenprobe 31.12.: neu gewählte spezialisierte Methoden „passt gut“ nicht seltener als die übrigen (+9,8 Punkte).
+    // Eng: Die Regel bleibt nur für Methoden, die in der Gegenprobe oft danebenlagen.
+    expect(schrittwahl.spezialRegel).toBe('eng');
+    expect([...SPEZIAL_NUR_MIT_ANLASS].sort()).toEqual(['ablaufkarten', 'input-anwendungs-wechsel', 'referenz-selbstabgleich', 'soll-ist-folgerung']);
   });
 
   it('die Lockerung wirkt, und keine Methode läuft unter ihrer Mindestdauer oder über die Stunde', () => {

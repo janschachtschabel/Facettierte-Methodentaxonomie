@@ -11,7 +11,7 @@ index 2040e036..e1b49020 100644
    if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
    else frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
 diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
-index ebd507f1..48ab4e16 100644
+index ebd507f1..27ba956d 100644
 --- a/packages/fmt-core/src/zuordnung.ts
 +++ b/packages/fmt-core/src/zuordnung.ts
 @@ -3000,7 +3000,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
@@ -27,7 +27,7 @@ index ebd507f1..48ab4e16 100644
        // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
        // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
        const spezialOhneAnlass = (b: Baustein) =>
-+        !(globalThis as any).__fmtOhneSpezial && // LOKALER MESSPATCH
++        !((globalThis as any).__fmtOhneSpezial && !(globalThis as any).__fmtSpezialBleibt?.has(b.kennung)) && // LOKALER MESSPATCH
          (step.rolle === 'haupt' || step.rolle === 'sicherung' || (step.rolle === 'rand' && idx > 0)) &&
          step.id !== checkStepId &&
          Boolean(b.spezialisiert) &&
