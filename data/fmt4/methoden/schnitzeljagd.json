@@ -10,7 +10,11 @@
     "Escape Room",
     "Breakout",
     "Schatzsuche",
-    "QR-Code-Rallye"
+    "QR-Code-Rallye",
+    "Escape-Spiel",
+    "Escape Game",
+    "Stadtrallye",
+    "Rätseljagd"
   ],
   "eintragsart": "methode",
   "status": "entwurf",

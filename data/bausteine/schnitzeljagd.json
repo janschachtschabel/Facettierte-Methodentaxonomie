@@ -8,7 +8,11 @@
     "Escape Room",
     "Breakout",
     "Schatzsuche",
-    "QR-Code-Rallye"
+    "QR-Code-Rallye",
+    "Escape-Spiel",
+    "Escape Game",
+    "Stadtrallye",
+    "Rätseljagd"
   ],
   "status": "entwurf",
   "kurzbeschreibung": "Teams lösen an aufeinanderfolgenden Stationen fachliche Rätsel, deren Lösungen den Hinweis oder Code für die nächste Station liefern.",
