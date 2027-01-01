@@ -8,12 +8,12 @@ gruppen.json: {fall: Gruppe} (WLO: Anbieter, Abläufe: der Fall selbst). Je Satz
 """
 import collections, json, re, sys
 import numpy as np
-qd, ud, gd, aus = sys.argv[1:5]
+qd, ud, gd, aus = [a for a in sys.argv[1:] if not a.startswith('--')][:4]
 zeilen = lambda p: [json.loads(z) for z in open(p, encoding='utf8') if z.strip()]
 Q = {d['fall']: d for d in zeilen(qd)}
 U = {d['fall']: {x['nr']: x['u'] for x in d['schritte']} for d in zeilen(ud)}
 G = json.load(open(gd, encoding='utf8'))
-QUELLEN = ['aus', 'var', 'opus', 'zufall']
+QUELLEN = ['aus', 'var', 'opus', 'zufall'] + [x for x in next((a[10:] for a in sys.argv if a.startswith('--quellen=')), '').split(',') if x]
 STOPP = set('der die das und oder zu zum zur für im in ist nicht kein keine eine ein einen mit von auf bei als nur sehr zu hier passt schritt methode'.split())
 
 
