@@ -31,7 +31,7 @@ ORDNUNG = ['im_plan', 'frei', 'nur_schrittzeit', 'stundenzeit', 'andere_sperre_m
 Z = {'bekannt': collections.Counter(), 'angenommen_45': collections.Counter()}
 je_methode = collections.defaultdict(collections.Counter)
 faelle = collections.Counter()
-for x in zeilen(lp):
+for x in (json.loads(z) for z in open(lp, encoding="utf8") if z.strip()):
     dauer = 'bekannt' if x.get('zeit') else 'angenommen_45'
     faelle[dauer] += 1
     plan = {k for _, k in x['schrittplan']}

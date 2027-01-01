@@ -71,17 +71,18 @@ const SW_GEW: Record<string, any> = SW_ROH ? Object.fromEntries(SW_ROH.split(','
 // „…+h<x>“: Zuschlag für ähnliche Ausdrücke im Text (schrittwahl.hinweisGewicht, ab 146f5661; ohne: Standard des Kerns), etwa „M1+text+h0“.
 // G5-Zeit d (lokaler Messpatch in zuordnung.ts): „sf<x>“ Schrittfaktor, „ha<x>“ Zeitanteil der Hauptschritte ×x, „sh“ Schrittzeit-
 // Sperre am Hauptschritt nur über die Stundenzeit, „p10“ dauerMin der Methoden aus --p10=<g5-zeit-a.json> (zu_hoch) auf das
-// 10. Perzentil (auf 5 Minuten gerundet, mindestens 5).
+// 10. Perzentil (auf 5 Minuten gerundet, mindestens 5), „sz“ restliche Stundenzeit sperrt nur, wenn eine Zeit genannt ist (sonst
+// nimmt die App 45 Minuten an).
 const teileVariante = (v: string) => {
   const teil = v.split('+');
   const tab = teil.find((x) => x in SW_GEW) ?? null;
   const hw = teil.find((x) => /^h[\d.]+$/.test(x));
   const sf = teil.find((x) => /^sf[\d.]+$/.test(x));
   const ha = teil.find((x) => /^ha[\d.]+$/.test(x));
-  const zeitTeile = new Set([hw, sf, ha, 'sh', 'p10']);
+  const zeitTeile = new Set([hw, sf, ha, 'sh', 'p10', 'sz']);
   const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text' && !zeitTeile.has(x)) ?? 'aus';
   return { tab, leit, text: teil.includes('text'), hinweis: hw ? Number(hw.slice(1)) : H0, schrittFaktor: sf ? Number(sf.slice(2)) : SF0,
-    hauptAnteil: ha ? Number(ha.slice(2)) : 1, sperreHaupt: teil.includes('sh'), p10: teil.includes('p10') };
+    hauptAnteil: ha ? Number(ha.slice(2)) : 1, sperreHaupt: teil.includes('sh'), p10: teil.includes('p10'), nurMitZeit: teil.includes('sz') };
 };
 const TEXTE = new Map<string, string>();
 if (LEIT?.some((v) => v.split('+').includes('text')))
@@ -99,7 +100,8 @@ if (LEIT?.some((v) => v.split('+').includes('text')))
 let TEXT: string | undefined;
 const setze = (v: string, fall?: string) => {
   if (LEIT) {
-    const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10 } = teileVariante(v);
+    const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit } = teileVariante(v);
+    if ('stundeNurMitZeit' in schrittwahl) (schrittwahl as any).stundeNurMitZeit = nurMitZeit;
     schrittwahl.schrittFaktor = schrittFaktor;
     if ('hauptAnteil' in schrittwahl) (schrittwahl as any).hauptAnteil = hauptAnteil;
     if ('schrittSperreHaupt' in schrittwahl) (schrittwahl as any).schrittSperreHaupt = sperreHaupt ? 'stunde' : 'immer';

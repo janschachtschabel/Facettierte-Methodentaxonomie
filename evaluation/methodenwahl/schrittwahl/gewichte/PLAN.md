@@ -40,3 +40,20 @@ Anbieter; G2 Faktor je Stundenmerkmal (L2 um 1, Benjamini-Hochberg 5 %); G3 Merk
 nach Wertabstand erster/zweiter Kandidat in zehn Klassen; G5 übrige Schwellen und Regeln einzeln (Nachbarwerte); G6 eine
 Fassung aus gesicherten Befunden, geschachtelte Falten nach Anbieter, vor der Messung hier festgehalten. Der Plan für G1 bis G4
 wird vor der ersten Rechnung hier ergänzt.
+
+## Ergebnis G5-Zeit a bis d (1.1.2027, Kern 1af99eba mit lokalem Messpatch, M1 mit Text)
+
+Nur Trainingsdaten: 2.000 Trainingsabläufe (Seed 43), WLO-Trainingsbeiträge (Pool 926 für d, 1.113 für die Zählung).
+Dateien hier: g5-zeit-a.json, g5-zeit-zaehlung.json, g5-zeit-bc.json, g5-zeit-c-wlo-bekannt.json, g5-zeit-c-wlo-unbekannt.json,
+a-d-*.json (sieben Varianten), a-dk-*.json (Kombinationen), a-dz-*.json (Stundensperre nur bei genannter Zeit, „sz“).
+Lehrdaten der Trainingsabläufe Teil 1 bis 3 noch mit Kern 41dae0db, Teil 4 und alle d-Läufe mit 1af99eba.
+
+- Zählung: von den verwendeten Einzelmethoden der WLO-Beiträge scheitern 95 nur an der Schrittzeit, 180 an der restlichen
+  Stundenzeit, davon 152 in Beiträgen ohne Zeitangabe (die App nimmt 45 Minuten an); 257 im Plan, 455 frei und nicht gewählt.
+- b: längste echte Phase im Median 22 % der Stunde, längster Hauptschritt der App 38 %; mehr Hauptanteil nicht begründet.
+- c: Trainingsabläufe: gesperrte Kandidaten gesichert schlechter als freie im selben Wertzehntel (passt gut Schrittzeit −19,2,
+  Stundenzeit −13,0 Punkte). WLO: nicht schlechter, bei angenommenen 45 Minuten besser; „sz“ bringt dennoch keinen Gewinn
+  (Maß 1 WLO −0,3, Bereich −1,6 bis 0,4).
+- d, gewählt für die einmalige Messung: Schrittfaktor 2 mit Hauptschritt-Sperre nur bei „passt nicht in die Stunde“ (sf2+sh)
+  und dasselbe mit Faktor 2,5 (sf2.5+sh). Ausgeschieden: Hauptanteil 1,25/1,5 (passt gut gesichert schlechter bzw. ohne Gewinn),
+  dauerMin = 10. Perzentil (passt gut Training gesichert schlechter, −1,5), sz.
