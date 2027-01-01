@@ -1,0 +1,304 @@
+{
+ "hinweis": "Schalter FMT_ZURUECK_HINTEN (Commit e186b462): vom Ordnen nach Wert ausgenommene Methoden hinter die freien Kandidaten. Training: Z2 (e186b462 + karikatur) an gegen aus, 1.113 WLO-Trainingsbeiträge, 274 neue Paare blind beurteilt. Kontrolle: Z1 (e186b462) an gegen aus; zurückgehaltene Abläufe 6.863 (passt gut aus der Annotation), D2 325 mit Text, GeistBERT C, D. In den D2-Einträgen heißt „heute“ Z1 mit Schalter aus. Nur Zählungen und Maße.",
+ "training_Z2_an_gegen_aus": {
+  "plaene_geaendert": 282,
+  "mass1": [
+   -0.1,
+   -0.4,
+   0.2
+  ],
+  "passt_gut": [
+   1.1,
+   0.7,
+   1.6
+  ],
+  "haelfte_A": {
+   "mass1": [
+    -0.1,
+    -0.7,
+    0.2
+   ],
+   "passt_gut": [
+    0.9,
+    0.4,
+    1.6
+   ]
+  },
+  "haelfte_B": {
+   "mass1": [
+    -0.1,
+    -0.5,
+    0.4
+   ],
+   "passt_gut": [
+    1.2,
+    0.5,
+    2.1
+   ]
+  },
+  "stummer_impuls": 0.0,
+  "vielfalt": [
+   183,
+   183
+  ],
+  "kette_anders": 0,
+  "rollenskript_leitfaden_plaene": {
+   "aus": 80,
+   "an": 4,
+   "main": 11
+  },
+  "neu_gut_von": {
+   "aktives-zuhoeren": [
+    3,
+    69
+   ],
+   "bedingung-veraendern": [
+    15,
+    65
+   ],
+   "schreiben-mit-schreibrahmen": [
+    2,
+    20
+   ],
+   "entdeckendes-lernen": [
+    13,
+    19
+   ]
+  },
+  "weg_gut_von": {
+   "rollenskript-leitfaden": [
+    0,
+    76
+   ],
+   "kompetenzraster-diagnose": [
+    1,
+    65
+   ],
+   "transferaufgabe": [
+    4,
+    25
+   ],
+   "gedankenexperiment": [
+    0,
+    19
+   ]
+  }
+ },
+ "training_Z2_an_gegen_main": {
+  "mass1": [
+   2.9,
+   1.1,
+   4.5
+  ],
+  "passt_gut": [
+   0.6,
+   -0.3,
+   1.4
+  ]
+ },
+ "kontrolle_zurueckgehalten_Z1_an_gegen_aus": {
+  "Z1": {
+   "mass4": [
+    18.5,
+    18.1,
+    18.9
+   ],
+   "mass2_passt_gut": [
+    68.4,
+    67.7,
+    69.1
+   ],
+   "mass2_deckung": 56.2,
+   "stummer_impuls_anteil_plaene": 5.9,
+   "verschiedene_methoden": 239
+  },
+  "Z1h": {
+   "mass4": [
+    18.5,
+    18.1,
+    18.9
+   ],
+   "mass2_passt_gut": [
+    67.9,
+    67.2,
+    68.5
+   ],
+   "mass2_deckung": 56.8,
+   "stummer_impuls_anteil_plaene": 5.9,
+   "verschiedene_methoden": 239,
+   "mass4_gegen_Z1": [
+    0.0,
+    -0.1,
+    0.1
+   ],
+   "mass2_gegen_Z1_je_fall": [
+    -0.5,
+    -0.8,
+    -0.3
+   ],
+   "stummer_impuls_gegen_Z1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "schritte_gegen_Z1": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "plan_gleich": 79.5
+  },
+  "plaene_geaendert": 1408,
+  "neu": {
+   "gradual-release": 230,
+   "versuchsplanung": 216,
+   "soll-ist-folgerung": 166,
+   "transferaufgabe": 164,
+   "world-cafe": 163
+  },
+  "weg": {
+   "entdeckendes-lernen": 319,
+   "partneruebung-rollenwechsel": 252,
+   "rollenskript-leitfaden": 192,
+   "schreiben-mit-schreibrahmen": 131,
+   "unangeleitete-gruppenarbeit": 118
+  }
+ },
+ "kontrolle_d2_Z1_an_gegen_aus": {
+  "text": {
+   "faelle": 325,
+   "mass1_heute": [
+    30.6,
+    26.1,
+    35.5
+   ],
+   "mass1_Z1h": [
+    31.0,
+    26.6,
+    35.8
+   ],
+   "mass1_gegen_heute": [
+    0.4,
+    0.0,
+    1.1
+   ],
+   "passt_gut_heute": [
+    36.2,
+    33.7,
+    38.8
+   ],
+   "passt_gut_Z1h": [
+    36.9,
+    34.3,
+    39.8
+   ],
+   "passt_gut_gegen_heute": [
+    0.7,
+    0.1,
+    1.3
+   ],
+   "deckung_heute": 1472,
+   "deckung_Z1h": 1471,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    7.4,
+    7.4
+   ],
+   "vielfalt": [
+    134,
+    129
+   ],
+   "plan_gleich": 76.0
+  },
+  "geistbert_C": {
+   "faelle": 325,
+   "mass1_heute": [
+    23.6,
+    19.6,
+    28.2
+   ],
+   "mass1_Z1h": [
+    24.4,
+    20.2,
+    29.4
+   ],
+   "mass1_gegen_heute": [
+    0.9,
+    0.2,
+    1.8
+   ],
+   "passt_gut_heute": [
+    33.6,
+    30.4,
+    36.8
+   ],
+   "passt_gut_Z1h": [
+    34.4,
+    31.4,
+    37.8
+   ],
+   "passt_gut_gegen_heute": [
+    0.8,
+    0.3,
+    1.5
+   ],
+   "deckung_heute": 1478,
+   "deckung_Z1h": 1478,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    1.8,
+    1.8
+   ],
+   "vielfalt": [
+    119,
+    115
+   ],
+   "plan_gleich": 76.9
+  },
+  "geistbert_D_betrieb": {
+   "faelle": 325,
+   "mass1_heute": [
+    21.8,
+    18.7,
+    25.9
+   ],
+   "mass1_Z1h": [
+    22.3,
+    19.1,
+    26.6
+   ],
+   "mass1_gegen_heute": [
+    0.4,
+    0.0,
+    1.4
+   ],
+   "passt_gut_heute": [
+    33.4,
+    30.3,
+    36.4
+   ],
+   "passt_gut_Z1h": [
+    34.3,
+    31.2,
+    37.2
+   ],
+   "passt_gut_gegen_heute": [
+    0.9,
+    0.3,
+    1.5
+   ],
+   "deckung_heute": 1385,
+   "deckung_Z1h": 1385,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    1.5,
+    1.5
+   ],
+   "vielfalt": [
+    122,
+    122
+   ],
+   "plan_gleich": 80.0
+  }
+ }
+}
