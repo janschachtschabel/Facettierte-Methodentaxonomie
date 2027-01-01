@@ -6,7 +6,7 @@
 
 Dieses Repository enthält die kontrollierten Vokabulare des [Szenariobaukastens](https://szenariobaukasten.de/) und
 seines Methodenkatalogs als SKOS im Turtle-Format, auf Deutsch und Englisch. Aus den Dateien baut
-[SkoHub Vocabs](https://skohub.io/) lesbare Webseiten, die auf GitHub Pages liegen.
+[SkoHub Vocabs](https://skohub.io/) lesbare Webseiten: <https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/>.
 
 Stand: Version {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App erzeugt und hier nicht von Hand geändert.
 
@@ -39,7 +39,8 @@ SkoHub-Container und legt sie auf GitHub Pages. Einen Server braucht es dafür n
 
 This repository contains the controlled vocabularies of the [Szenariobaukasten](https://szenariobaukasten.de/)
 ("scenario construction kit", a lesson planning app) and of its method catalog as SKOS in Turtle, in
-German and English. [SkoHub Vocabs](https://skohub.io/) turns the files into browsable web pages on GitHub Pages.
+German and English. [SkoHub Vocabs](https://skohub.io/) turns the files into browsable web pages:
+<https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/>.
 
 Version: {{VERSION}}. The files are generated from the development state of the app and are not edited here by hand.
 
