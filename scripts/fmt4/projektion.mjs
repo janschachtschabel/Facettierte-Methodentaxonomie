@@ -65,7 +65,9 @@ export function projiziere21(p, opt = {}) {
     const feld = a.eignung === 'not_recommended' && l.ungeeignet ? l.ungeeignet : l.feld;
     if (SKALAR.has(feld)) b[feld] = a.wert;
     else (b[feld] ||= []).push(a.wert);
-    if (a.grund) eignungsgrund[l.grund || (l.ungeeignet ? 'fachbereich' : feld)] = a.grund;
+    // The Elementarbereich keeps its own reason, so that the reason shown for the other levels stays as it was.
+    const grundArt = l.grund === 'stufe' && a.wert === 'elementar' ? 'stufeElementar' : l.grund || (l.ungeeignet ? 'fachbereich' : feld);
+    if (a.grund) eignungsgrund[grundArt] = a.grund;
   }
   if (Object.keys(eignungsgrund).length) b.eignungsgrund = eignungsgrund;
   // Schrittpassung (Entwurf, data/entwurf/schrittpassung.json): Kern-/Nebenhandlungen, Aufgabentyp und Klasse je Methode

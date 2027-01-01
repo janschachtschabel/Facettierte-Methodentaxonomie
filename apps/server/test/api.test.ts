@@ -71,7 +71,7 @@ describe('FMT Unified Server: REST API, Caching, Linked Data & Content Negotiati
 
   it('/meta liefert die Planungsprofile mit Begriffen und Modulen (Fix-Welle D, Punkt 6)', async () => {
     const meta = (await app.inject({ method: 'GET', url: '/api/v1/meta' })).json();
-    expect(meta.planungsprofile.profile.map((p: { id: string }) => p.id)).toEqual(['schule', 'berufsschule', 'betrieb', 'hochschule', 'erwachsenenbildung']);
+    expect(meta.planungsprofile.profile.map((p: { id: string }) => p.id)).toEqual(['kita', 'schule', 'berufsschule', 'betrieb', 'hochschule', 'erwachsenenbildung']);
     expect(meta.planungsprofile.kernfelder).toHaveLength(7);
     const hs = meta.planungsprofile.profile.find((p: { id: string }) => p.id === 'hochschule');
     expect(hs.lernende).toBe('Studierende');

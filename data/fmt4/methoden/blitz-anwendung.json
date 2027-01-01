@@ -552,6 +552,19 @@
       "kraft": "hart",
       "entschieden_von": "claude",
       "beleg": "Schnelle, rein lautsprachliche Tempo-Formate schließen Lernende mit Unterstützter Kommunikation (UK/Talker) aus."
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude:elementar-2027-01-01",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

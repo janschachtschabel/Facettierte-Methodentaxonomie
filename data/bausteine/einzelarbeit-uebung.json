@@ -103,6 +103,15 @@
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Längeres stilles Zuhören oder Stillarbeit überfordert die Aufmerksamkeit von Kindern im Elementarbereich.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 5,
   "dauerMax": 20,
   "gruppeMin": 1,

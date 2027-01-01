@@ -267,7 +267,7 @@ describe('Befund 5: Kleinigkeiten', () => {
     expect(j.gesamt).toBe(414);
     expect(j.hinweis).toMatch(/describe_vocabulary/);
     const klein = JSON.parse(((await client.readResource({ uri: 'fmt://vocab/bildungsstufe' })).contents[0] as { text: string }).text);
-    expect(klein.werte).toHaveLength(6);
+    expect(klein.werte).toHaveLength(7);
     expect(klein.hinweis).toBeUndefined();
   });
 

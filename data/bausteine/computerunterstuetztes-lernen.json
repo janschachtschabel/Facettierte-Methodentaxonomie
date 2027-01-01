@@ -106,6 +106,15 @@
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Digitale Werkzeuge oder Bildschirmmedien sind hier der Kern; im Elementarbereich stehen Handeln, Spiel und Gespräch im Vordergrund.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 15,
   "dauerMax": 45,
   "gruppeMin": 1,

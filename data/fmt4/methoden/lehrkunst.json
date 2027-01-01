@@ -544,6 +544,19 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude:elementar-2027-01-01",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die Methode setzt abstraktes Begründen, Fachsprache oder das Arbeiten mit Regeln und Lösungswegen voraus, das Kinder im Elementarbereich noch nicht tragen.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

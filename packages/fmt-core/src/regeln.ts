@@ -124,7 +124,8 @@ export function erstelleRegeln(regeln: Passungsregel[], label?: (schema: string,
       standard: string
     ) => {
       if (!wert || !liste?.includes(wert)) return;
-      const g = b.eignungsgrund?.[art];
+      const elementar = art === 'stufe' && wert === 'elementar';
+      const g = elementar ? (b.eignungsgrund?.stufeElementar ?? (liste.includes('primar') ? b.eignungsgrund?.stufe : undefined)) : b.eignungsgrund?.[art];
       const grundlage: Grundlage = g?.grundlage ?? 'A';
       const text = g ? `${standard} ${g.text}` : `${standard} (Setzung der Redaktion)`;
       aus.push({ regel, wirkung: 'warnt', grundlage, ...(g?.quelle ? { quelle: g.quelle } : {}), text, baustein: b.kennung });

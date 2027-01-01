@@ -317,10 +317,10 @@ describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
     expect(screen.getByText(BUNDLE.teilgruppen.gesperrtText, { exact: false })).toBeTruthy();
   });
 
-  it('Planungsprofile: fünf Bereiche mit Einheit, Dokument und Modulen, sieben Kernfelder', () => {
+  it('Planungsprofile: sechs Bereiche mit Einheit, Dokument und Modulen, sieben Kernfelder', () => {
     zeige();
     const tabelle = screen.getByRole('table', { name: 'Planungsprofile' });
-    expect(within(tabelle).getAllByRole('row').slice(1).length).toBe(5);
+    expect(within(tabelle).getAllByRole('row').slice(1).length).toBe(6);
     for (const p of BUNDLE.planungsprofile.profile) {
       const z = within(tabelle).getByRole('rowheader', { name: new RegExp(` ${p.id}$`) }).closest('tr') as HTMLElement;
       expect(z.textContent).toContain(p.einheit);

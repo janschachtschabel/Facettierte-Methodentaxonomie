@@ -631,6 +631,15 @@
       "quelle": "entscheidung:claude",
       "regel": "Komplexe Text- und Kärtchensynthese mit mehrstufigen Kausalketten überfordert die Grundschule und ersetzt kein handelndes Experiment.",
       "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "regel:elementar-wie-primar-2027-01-01",
+      "eignung": "not_recommended"
     }
   ],
   "komposition": {

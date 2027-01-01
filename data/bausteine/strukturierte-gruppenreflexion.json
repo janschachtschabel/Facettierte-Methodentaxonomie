@@ -84,6 +84,15 @@
   "nachbedingung": [
     "lernen-reflektiert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Die Methode ist eine Arbeitsform für Schule, Ausbildung oder Erwachsene (Arbeitsteilung, Zeittakt, Selbststeuerung oder Wettbewerb), die Kinder im Elementarbereich überfordert.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 5,
   "dauerMax": 10,
   "gruppeMin": 4,

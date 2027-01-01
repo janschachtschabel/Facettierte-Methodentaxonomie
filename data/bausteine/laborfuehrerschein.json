@@ -104,11 +104,16 @@
   ],
   "ungeeignetBeiStufe": [
     "hochschule",
-    "erwachsenenbildung"
+    "erwachsenenbildung",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Der schulische Laborführerschein richtet sich an Sekundarstufe I/II, nicht an Hochschul- oder Erwachsenenbildung.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Die Methode prüft, misst oder bewertet Leistung; im Elementarbereich wird beobachtet und dokumentiert, nicht geprüft.",
       "grundlage": "S"
     }
   },

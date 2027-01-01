@@ -545,6 +545,19 @@
       "quelle": "entscheidung:claude",
       "regel": "Schriftliche Multiple-Choice-Tests setzen sicheres sinnentnehmendes Lesen ab Klasse 3 voraus.",
       "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude:elementar-2027-01-01",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die Methode prüft, misst oder bewertet Leistung; im Elementarbereich wird beobachtet und dokumentiert, nicht geprüft.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

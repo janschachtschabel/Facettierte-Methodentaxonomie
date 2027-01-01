@@ -490,6 +490,19 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN182"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "elementar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude:elementar-2027-01-01",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

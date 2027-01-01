@@ -95,6 +95,15 @@
   "nachbedingung": [
     "erstwissen-ungesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Längeres stilles Zuhören oder Stillarbeit überfordert die Aufmerksamkeit von Kindern im Elementarbereich.",
+      "grundlage": "S"
+    }
+  },
   "kanal": [
     "auditiv"
   ],

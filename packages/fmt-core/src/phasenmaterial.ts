@@ -211,6 +211,7 @@ export function gehoertZumThema(thema: string, treffer: Pick<PhasenmaterialTreff
 
 /** Bezeichnungen der Bildungsstufen in WLO je Code der FMT. */
 const STUFE_IN_WLO: Record<string, RegExp> = {
+  elementar: /elementar|vorschul|kindergarten|\bkita\b/i,
   primar: /primar|grundschule/i,
   sek1: /sekundarstufe i(?!i)/i,
   sek2: /sekundarstufe ii/i,
@@ -227,7 +228,7 @@ const STUFENPLATZ: Array<[RegExp, number]> = [
   [/sekundarstufe ii|beruf/i, 3],
   [/hochschul/i, 4]
 ];
-const PLATZ_JE_STUFE: Record<string, number> = { primar: 1, sek1: 2, sek2: 3, berufsbildung: 3, hochschule: 4 };
+const PLATZ_JE_STUFE: Record<string, number> = { elementar: 0, primar: 1, sek1: 2, sek2: 3, berufsbildung: 3, hochschule: 4 };
 
 function stufeWiderspricht(stufe: string | undefined, material: readonly string[]): boolean {
   const eigene = eigen(PLATZ_JE_STUFE, stufe ?? '');

@@ -6,6 +6,7 @@ Eignung: Bildungsstufe der Lerngruppe. Abgleich mit dem OpenEduHub-Vokabular edu
 
 | Notation | Bezeichnung | Definition | Abbildungen |
 |---|---|---|---|
+| `elementar` | Elementarbereich | Kindertageseinrichtungen (Krippe, Kindergarten, Kita) bis zum Schuleintritt | `closeMatch http://w3id.org/openeduhub/vocabs/educationalContext/elementarbereich` |
 | `primar` | Primarstufe |  | `closeMatch http://w3id.org/openeduhub/vocabs/educationalContext/grundschule` |
 | `sek1` | Sekundarstufe I |  | `closeMatch http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_1` |
 | `sek2` | Sekundarstufe II |  | `closeMatch http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_2` |

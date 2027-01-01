@@ -102,6 +102,15 @@
   "nachbedingung": [
     "lernen-reflektiert"
   ],
+  "ungeeignetBeiStufe": [
+    "elementar"
+  ],
+  "eignungsgrund": {
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 10,
   "dauerMax": 60,
   "gruppeMin": 2,

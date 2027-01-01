@@ -87,11 +87,16 @@
     "erstwissen-ungesichert"
   ],
   "ungeeignetBeiStufe": [
-    "hochschule"
+    "hochschule",
+    "elementar"
   ],
   "eignungsgrund": {
     "stufe": {
       "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    },
+    "stufeElementar": {
+      "text": "Kinder im Elementarbereich lesen und schreiben noch nicht; die Methode lebt von geschriebenem Text, Stichworten oder Bögen.",
       "grundlage": "S"
     }
   },
