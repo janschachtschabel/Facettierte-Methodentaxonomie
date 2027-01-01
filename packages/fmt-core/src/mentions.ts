@@ -117,3 +117,76 @@ export function createMentionDetector(data: FmtData): FmtMentionDetector {
     }
   };
 }
+
+/**
+ * Ähnliche Ausdrücke (Jan, 1.1.2027): Sie sprechen für eine Methode, nennen sie aber nicht. Anders als ein Name sind sie kein
+ * fester Wunsch, sondern nur ein Zuschlag auf den Wert der Methode (schrittwahl.hinweisGewicht). Ein Ausdruck ist eine Folge von
+ * Wortanfängen (gefaltet, ohne Umlautpunkte) mit höchstens zwei Wörtern dazwischen; „*“ am Anfang findet auch das Ende einer
+ * Zusammensetzung. Quelle: Lückenanalyse an WLO-Trainingsbeiträgen (evaluation/methodenwahl/schrittwahl/luecken/ausdruecke.json).
+ */
+export const METHODENHINWEISE: Readonly<Record<string, readonly string[]>> = {
+  'bestimmungsuebung': ['arten bestimm', 'bestimmungsschlussel'],
+  'bewegungsparcours-primar': ['parcours'],
+  'digitale-messwerterfassung': ['*sensor'],
+  'experiment': ['*versuch durchfuhr', '*versuch aufbau'],
+  'karikatur-bildanalyse': ['karikatur'],
+  'klanggeschichte': ['vertonen'],
+  'klassendiskussion': ['plenum diskut', 'diskut plenum', 'klass diskut'],
+  'kriterienurteil': ['begrundet urteil', 'sachurteil', 'werturteil'],
+  'lehrfilm-rezeption': ['dokumentarfilm', 'filmausschnitt'],
+  'lernplakat': ['poster', 'plakat'],
+  'lernpodcast-hoeren': ['podcast'],
+  'messreihe-auswertung': ['messung', 'messwert', 'mess berechn'],
+  'modellexperiment': ['modellversuch', 'versuch modell'],
+  'planspiel-simulation-computer': ['*simulation'],
+  'schnitzeljagd': ['*rallye', 'escape'],
+  'serious-game': ['computerspiel', 'browser lernspiel'],
+  'standbild': ['eingefroren bild'],
+  'vermutungen-sammeln': ['vermutung', 'hypothese'],
+  'versuchsprotokoll': ['protokollier']
+};
+/** Wörter zwischen zwei Wortanfängen eines Ausdrucks. */
+const HINWEIS_LUECKE = 2;
+
+export interface FmtHintDetector {
+  /** Kennung der Methode → gefundener Ausdruck, wie er im Text steht, je Methode der erste. */
+  detect(text: string): Map<string, string>;
+}
+
+export function createHintDetector(data: FmtData): FmtHintDetector {
+  const bekannt = new Set(data.bausteine.filter((b) => !istHilfe(b)).map((b) => b.kennung));
+  const eintraege = Object.entries(METHODENHINWEISE)
+    .filter(([kennung]) => bekannt.has(kennung))
+    .map(([kennung, ausdruecke]) => ({ kennung, folgen: ausdruecke.map((x) => x.split(' ')) }));
+  const trifft = (wort: string, anfang: string) => (anfang.startsWith('*') ? wort.includes(anfang.slice(1)) : wort.startsWith(anfang));
+  return {
+    detect(text) {
+      const imText = (text || '').match(/[\p{L}\p{N}]+/gu) ?? [];
+      const toks = imText.map((w) => foldDe(w));
+      const gefunden = new Map<string, string>();
+      const suche = (folge: string[]): string | null => {
+        for (let i = 0; i < toks.length; i++) {
+          if (!trifft(toks[i], folge[0])) continue;
+          const woerter = [imText[i]];
+          let at = i;
+          for (const teil of folge.slice(1)) {
+            const rel = toks.slice(at + 1, at + 2 + HINWEIS_LUECKE).findIndex((w) => trifft(w, teil));
+            if (rel < 0) break;
+            at += 1 + rel;
+            woerter.push(imText[at]);
+          }
+          if (woerter.length === folge.length) return woerter.join(' ');
+        }
+        return null;
+      };
+      for (const { kennung, folgen } of eintraege)
+        for (const folge of folgen) {
+          const treffer = suche(folge);
+          if (!treffer) continue;
+          gefunden.set(kennung, treffer);
+          break;
+        }
+      return gefunden;
+    }
+  };
+}

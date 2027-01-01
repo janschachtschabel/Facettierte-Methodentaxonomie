@@ -37,7 +37,7 @@ import { createSemanticClassifier } from './semantic.js';
 import { detectMatrixTraitsFromText, scoreMethodForGroup } from './differentiationMatrix.js';
 import type { MatrixScoreResult } from './differentiationMatrix.js';
 import { teilgruppeOhneSchrift } from './adaptScenario.js';
-import { createMentionDetector } from './mentions.js';
+import { createMentionDetector, createHintDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
 import { pickOrder, rankingGrade, softScore } from './ranking.js';
 import {
@@ -124,6 +124,7 @@ export const schrittwahl: {
   leitmethode: 'aus' | 'erste' | 'summe' | 'minuten';
   leitAnzahl: number;
   schrittwerte: boolean;
+  hinweisGewicht: number;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -148,7 +149,10 @@ export const schrittwahl: {
   // Schrittwerte (data/schrittwerte.json, 2027-01-01): gelernte Werte aus Merkmalen des Schritts, mit kleinem Gewicht zu Stunden- und
   // Phasenwert dazu. Gemessen: passt gut zur Anfrage +1,7 Punkte (0,9 bis 2,5), verwendete Methode nirgends gesichert schlechter
   // (evaluation/methodenwahl/schrittwahl/lehrdaten/). FMT_SCHRITTWERTE=aus stellt die Ordnung davor her.
-  schrittwerte: !(typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'aus')
+  schrittwerte: !(typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'aus'),
+  // Zuschlag auf den Wert einer Methode, für die ein ähnlicher Ausdruck im Text steht (METHODENHINWEISE in mentions.ts; FMT_HINWEIS_GEWICHT).
+  // 0 = aus, bis die Höhe an Trainingsdaten bestimmt ist.
+  hinweisGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_HINWEIS_GEWICHT) || 0)
 };
 
 /**
@@ -1651,6 +1655,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentE50: MatrixScoreResult | null = null;
   let currentSemanticScores = new Map<string, number>();
   let currentMentions = new Set<string>();
+  /** Ähnliche Ausdrücke im Text je Methode: Zuschlag auf den Wert, kein Wunsch (schrittwahl.hinweisGewicht). */
+  let currentHints = new Map<string, string>();
   /** Helps named in the request (eintragsart 'hilfe'): no wish for a phase, only a note (genannteHilfen). */
   let currentNamedHelps: string[] = [];
   /** Named methods dropped because the subject marks them unsuitable, with the reason (for nichtVerankert). */
@@ -1733,6 +1739,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /** Minutes a check method should fill in the current step (graded test as the lesson); 0 otherwise. */
   let currentPruefMindestMin = 0;
   const mentionDetector = createMentionDetector(data);
+  const hintDetector = createHintDetector(data);
   type Ranked = { b: Baustein; hard: number[]; soft: number; vorn?: boolean };
   const order = (items: Ranked[], tolerance?: number): Baustein[] =>
     pickOrder(
@@ -2518,6 +2525,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const handlungen = (codes: string[] | undefined) =>
       (codes || []).filter((h) => currentStepHandlung.has(h)).map(handlungName);
     if (genannt) dafuer.push('im Text genannt');
+    else if (currentHints.has(b.kennung)) dafuer.push(`ähnlicher Ausdruck im Text: „${currentHints.get(b.kennung)}“`);
     if (typisch) dafuer.push('typische Methode für diesen Schritt');
     if (closure(b.nachbedingung || []).has(step.ziel)) dafuer.push(`führt zum Ziel des Schritts: ${label('lernzustand', step.ziel)}`);
     else dagegen.push('führt selbst nicht zum Ziel des Schritts, das schon vorher erreicht ist');
@@ -3206,7 +3214,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const zeilen = sw ? schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }) : [];
           // Was die Tabelle nicht kennt (neue Methoden vor dem nächsten Bauen), kommt danach in der bisherigen Ordnung.
           const UNBEKANNT = -1e6;
-          wertHier = !sw
+          const ohneHinweis: (b: Baustein) => number = !sw
             ? bisher
             : (b) => {
                 const sonst = bisher(b);
@@ -3216,11 +3224,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
                 return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
               };
+          const mitHinweis = (b: Baustein) => ohneHinweis(b) + (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0);
+          wertHier = mitHinweis;
           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
             const form = a.sozialformSchritt?.[step.id];
             for (const b of reihenfolge)
               if (!ohneZeit.has(b.kennung) && !istGrossform(b) && (!form || passtSozialform(b, form)))
-                leitVorschlaege.push({ kennung: b.kennung, schritt: step.id, wert: wertHier(b) });
+                leitVorschlaege.push({ kennung: b.kennung, schritt: step.id, wert: mitHinweis(b) });
           }
           reihenfolge.splice(
             0,
@@ -4128,6 +4138,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentNegatedMethods = negatedMethods(currentRawText);
       // A method named only to rule it out ("kein Lehrervortrag") is no wish for it.
       currentMentions = new Set([...currentMentions].filter((id) => !currentNegatedMethods.has(id)));
+      currentHints = new Map(
+        schrittwahl.hinweisGewicht && given(anfrage.text)
+          ? [...hintDetector.detect(withoutNegated(currentRawText))].filter(([id]) => !currentMentions.has(id) && !currentNegatedMethods.has(id))
+          : []
+      );
       // A name that also has an everyday meaning ("Leistungsmessung" in maths) is no wish for a method that does not fit the subject or room.
       currentMentions = new Set(
         [...currentMentions].filter((id) => {
@@ -4635,6 +4650,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentRawText = '';
       currentSemanticScores = new Map();
       currentMentions = new Set();
+      currentHints = new Map();
       currentNamedHelps = [];
       currentDroppedMentions = [];
       currentAnchorStep = new Map();
