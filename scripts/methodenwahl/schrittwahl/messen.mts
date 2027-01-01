@@ -66,16 +66,33 @@ const folgeTerm = (lam: number) => (p: any, b: any) => {
 // heißen die Varianten dann etwa aus, T1, T2, T1+erste-10: Tabelle (oder keine) und Leitmethode (ohne Angabe aus).
 const SW_ROH = argv.find((x) => x.startsWith('--sw='))?.slice(5);
 const SW_GEW: Record<string, any> = SW_ROH ? Object.fromEntries(SW_ROH.split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), json(x.slice(i + 1))]; })) : {};
+// Mit --leit: Variante „…+text“ gibt der App dazu den Text der Anfrage (anfrage.text = „Ziel (Anfrage)“ aus texte*.jsonl, wie im
+// Opus-Plan und im Urteil von L3); Merkmale, Stufe, Fach, Dauer und Kette bleiben gesetzt wie ohne Text (2027-01-01).
 const teileVariante = (v: string) => {
   const teil = v.split('+');
   const tab = teil.find((x) => x in SW_GEW) ?? null;
-  const leit = teil.find((x) => !(x in SW_GEW)) ?? 'aus';
-  return { tab, leit };
+  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text') ?? 'aus';
+  return { tab, leit, text: teil.includes('text') };
 };
+const TEXTE = new Map<string, string>();
+if (LEIT?.some((v) => v.split('+').includes('text')))
+  for (const t of [...(SAETZE.includes('wlo') ? ['texte-wlo'] : []), ...(SAETZE.includes('zurueck') ? [opt.zsatz === 'train' ? 'texte' : 'texte-zurueck'] : [])]) {
+    const p = path.join(daten, `${t}.jsonl`);
+    if (!fs.existsSync(p)) continue;
+    for (const z of fs.readFileSync(p, 'utf8').split('\n')) {
+      if (!z.trim()) continue;
+      const d = JSON.parse(z);
+      const k: string = d.kopf ?? '';
+      const i = k.indexOf('Ziel (Anfrage):');
+      if (i >= 0) TEXTE.set(d.fall, k.slice(i + 'Ziel (Anfrage):'.length).trim());
+    }
+  }
+let TEXT: string | undefined;
 const setze = (v: string, fall?: string) => {
   if (LEIT) {
-    const { tab, leit } = teileVariante(v);
+    const { tab, leit, text } = teileVariante(v);
     schrittwahl.schrittwerte = tab != null;
+    TEXT = text && fall ? TEXTE.get(fall) : undefined;
     const [art, k] = leit.split('-');
     schrittwahl.leitmethode = art as any;
     if (k) schrittwahl.leitAnzahl = Number(k);
@@ -142,7 +159,8 @@ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, str
     ...(fachbereich && fachbereich[0] !== 'uebergreifend' ? { fachbereich: EINZELN ? fachbereich[0] : fachbereich } : {}),
     ...(kette ? { zieltyp: kette[0] } : {}),
     ...(ZEIT != null ? { zeitMin: ZEIT } : {}),
-    ...(c.merkmale && Object.keys(c.merkmale).length ? { merkmale: c.merkmale } : {})
+    ...(c.merkmale && Object.keys(c.merkmale).length ? { merkmale: c.merkmale } : {}),
+    ...(TEXT ? { text: TEXT } : {})
   } as MatchRequest;
 }
 
@@ -177,7 +195,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
         // FMT_MESS_WK=1: Art jedes Teils im Plan (Wiederkehr außerhalb des Budgets mit „*“), zur Prüfung der Minuten und Maße.
         ...(process.env.FMT_MESS_WK ? { typen: teile.map((t: any) => `${t.typ}${t.ausserhalbBudget ? '*' : ''}${t.kettenschritt ? '' : '+'}`),
           wk_min: teile.map((t: any) => Number(t.dauerMin) || 0) } : {}),
-        ...(LEIT ? { wk: teile.map((t: any) => Boolean(t.ausserhalbBudget)), rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
+        ...(LEIT ? { wk: teile.map((t: any) => Boolean(t.ausserhalbBudget)), kid: r.kette?.id ?? r.arrangement?.kette ?? null, mit_text: TEXT != null, rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
           gueltig: r.pruefung?.gueltig ?? null, offen: (r.offen || []).length } : {})
       };
     } catch (e: any) {
