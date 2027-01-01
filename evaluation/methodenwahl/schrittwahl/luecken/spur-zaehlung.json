@@ -1,0 +1,18 @@
+{
+ "zaehlung": {
+  "faelle": 300,
+  "sichere_methoden": 368,
+  "zu_urteilen": 300,
+  "im_plan": 52,
+  "woertlich": 16
+ },
+ "stand": {
+  "gesperrt": 210,
+  "kein_kandidat": 19,
+  "frei_ueberstimmt": 43,
+  "verworfen": 35,
+  "ohne_spur": 2,
+  "frei_feste_gewaehlt": 7
+ },
+ "faelle_zu_urteilen": 248
+}
