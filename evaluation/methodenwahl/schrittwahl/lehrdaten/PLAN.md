@@ -59,3 +59,40 @@ Maß 2 und Maß 4 an den zurückgehaltenen Abläufen werden berichtet, entscheid
 
 - Lehrlisten, Merkmale und Urteile stammen von Claude-Modellen. Maß 1 an WLO ist die einzige Kennzahl, die auf tatsächlich gehaltenem oder veröffentlichtem Unterricht beruht.
 - Die Trainingsabläufe sind künstlich. Ob das Gelernte auf echte Beiträge übertragbar ist, entscheidet sich an WLO.
+
+## Nachtrag 1.1.2027: Familie „Mischung“ (vor der Messung festgelegt)
+
+Anlass: T1 ist an WLO und D2 bei Maß 1 gesichert schlechter als heute (−3,4 und −3,6 Punkte) und an den zurückgehaltenen
+Abläufen bei Maß 4 (−3,3). Dabei wählt es den stummen Impuls in 37 statt 16 % der WLO-Pläne, und die Zahl verschiedener
+Methoden sinkt von 180 auf 161. Die Mischung behält den heutigen Wert und nimmt nur einen Teil der gelernten Zeilen dazu.
+
+- Wert = Stundenwert + Phasenwert + μ·c·(Σ Zeilen + ν·grund) (+ Ausgleich), Zeilen aus T1 bzw. T2 (λ 3·10⁻²), c gleicht die
+  Streuung der Zeilensumme unter den freien Kandidaten der Streuung des heutigen Werts an (T1: 1,22; T2: 1,37).
+  Rechnung: `scripts/methodenwahl/schrittwahl/lehrdaten/l7_mischung.py`. Der Kern bleibt unverändert (beta = gamma = 1).
+- μ ∈ {0,1; 0,2; 0,35; 0,5; 0,7; 1,0}, ν ∈ {0; 0,5}. Häufigkeitsausgleich: grund[m] −= κ·σ·max(0, log(Anteil erster Plätze /
+  Anteil in den gewichteten Lehrlisten)), κ = 0,5, drei Runden (Fassungen „-a“). Zusätzlich mit dem heutigen Anteil erster
+  Plätze als Bezug (Fassungen „-h“).
+- Wahl nur an Trainingsabläufen: 2.000 zufällige (Seed 42) mit bekannter Dauer, nicht unter den 3.000 Lehrfällen
+  (`l7_stichprobe.py`), im fertigen Plan gegen „aus“. Zielgröße Maß 4 (neue Zählweise, Wiederkehr außerhalb des Budgets zählt
+  nicht). Nebenbedingungen: stummer Impuls höchstens +2 Punkte gegen „aus“, Zahl verschiedener Methoden höchstens 3 % kleiner.
+  Zweite Zahl: Treffer 1 in den Lehrlisten (in der Stichprobe, die Tabellen sind aus allen 3.000 Lehrfällen gelernt).
+  Höchstens zwei Fassungen werden gewählt und danach einmal an WLO, D2, den zurückgehaltenen Abläufen, den App-Eingängen und
+  im L3-Urteil gemessen.
+
+Probe an den ersten 200 der 2.000 (gepaart, Maß 4 gegen „aus“, Punkte, 95-%-Bereich; stummer Impuls in Punkten der Pläne):
+
+| Fassung | Maß 4 | stummer Impuls | verschiedene (aus 97) |
+|---|---|---|---|
+| T1 μ 0,1 | +0,5 (−0,3; 1,4) | +2,0 | 94 |
+| T1 μ 0,2 | +0,2 (−0,7; 1,2) | +2,5 | 92 |
+| T1 μ 0,35 | +0,6 (−0,7; 1,9) | +4,5 (2,0; 7,5) | 92 |
+| T1 μ 0,5 / 0,7 / 1,0 | +1,1 / +0,5 / −1,1 | +7,5 / +12,0 / +17,5 | 89 / 88 / 91 |
+| T1 mit Ausgleich „-a“, μ 0,1 bis 1,0 | −3,5 bis −5,3, gesichert | +8,0 bis +10,0 | 105 bis 117 |
+| T1 mit Ausgleich „-h“, μ 0,35 bis 1,0 | +0,1 bis +1,1 | +0,5 bis +1,0 | 86 |
+| T2 μ 0,1 | +0,7 (0,0; 1,6) | +1,5 | 93 |
+| T2 μ 0,2 | +0,7 (−0,2; 1,8) | +2,5 | 91 |
+| T2 μ 0,35 / 0,5 / 0,7 / 1,0 | +1,3 / +1,0 / +0,8 / −1,1 | +6,5 / +7,5 / +8,0 / +10,5 | 92 / 94 / 95 / 100 |
+
+ν ändert nichts Messbares (Treffer 1 in den Lehrlisten unterscheidet sich um höchstens 0,03 Punkte), daher nur ν = 0.
+Aussichtslos und nicht weiter verfolgt: μ ≥ 0,35 (stummer Impuls gesichert über +2), beide Ausgleiche (-a: Maß 4 gesichert
+schlechter; -h: 11 % weniger verschiedene Methoden). An den 2.000 gemessen werden T1 und T2 mit μ 0,1 und 0,2.
