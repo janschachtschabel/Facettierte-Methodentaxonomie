@@ -4,7 +4,7 @@
 
 **Lehr- und Lernszenarien planen, didaktisch begründet.** Der Szenariobaukasten setzt aus einer kurzen Beschreibung
 einer Stunde einen Ablauf mit passenden Methoden zusammen, passt ihn an Teilgruppen an und schlägt Material vor.
-Grundlage ist die **Facettierte Methodentaxonomie (FMT)**, ein offener, maschinenlesbarer Methodenkatalog.
+Grundlage ist ein offener, maschinenlesbarer Methodenkatalog.
 
 - App: https://szenariobaukasten.de/
 - Vokabulare (SKOS, Deutsch und Englisch): https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare,

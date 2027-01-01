@@ -89,6 +89,18 @@ class Einzelteile(unittest.TestCase):
         self.assertEqual(aus, '  dct:description "Bedarf: Geräte."@de ;\n  dct:description "Requirement: devices."@en ;\n')
         self.assertEqual(ue.fehlend, {})
 
+    def test_kein_fmt_in_der_veroeffentlichung(self):
+        ue = v.Uebersetzung({"Vokabular „X“ des Szenariobaukastens.": "Vocabulary “X” of the Szenariobaukasten."})
+        aus = v.facetten_ergaenzen(
+            '@prefix fmt: <https://w3id.org/szenariobaukasten/ns#> .\n'
+            '  dct:description "Vokabular „X“ der Facettierten Methodentaxonomie."@de ;\n'
+            '  fmt:rang 1 .\n', ue, "x.ttl")
+        self.assertIn("@prefix sbk: <https://w3id.org/szenariobaukasten/ns#> .", aus)
+        self.assertIn("  sbk:rang 1 .", aus)
+        self.assertIn('"Vocabulary “X” of the Szenariobaukasten."@en', aus)
+        self.assertNotRegex(aus, r"(?i)fmt|methodentaxonomie")
+        self.assertEqual(v.beschreibung_saeubern("Beispiel der FMT-Gefahrenzone (offen)."), "Beispiel der Gefahrenzone (offen).")
+
     def test_notationen(self):
         self.assertEqual(v.notationen(FACETTE), {"ea": "https://w3id.org/szenariobaukasten/vocab/sozialform/ea"})
 

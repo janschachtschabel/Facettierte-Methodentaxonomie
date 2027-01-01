@@ -127,6 +127,9 @@ NOTIZEN = [  # Entwicklungsnotizen in den Beschreibungen der App, die in der Ver
      "Beschreibt die Hauptarbeit der geplanten Stunde, nicht einzelne Methoden. "),
     (re.compile(r" Fassung \d+ \(\d{4}-\d\d-\d\d\): .*$"), ""),
     (re.compile(r" \(FMT \d[^)]*\)"), ""),
+    # Jan, 2027-01-01: Die Vokabulare heißen nach dem Szenariobaukasten, nicht nach der Taxonomie.
+    (re.compile(r"der Facettierten Methodentaxonomie"), "des Szenariobaukastens"),
+    (re.compile(r"\bFMT-"), ""),
     (re.compile(r", das der Kern aus Text und Feldern liest\. Muster gelten .*$"), ", das die App aus Text und Feldern liest."),
 ]
 
@@ -143,7 +146,7 @@ def facetten_ergaenzen(text: str, ue: Uebersetzung, datei: str) -> str:
     for zeile in text.splitlines():
         m = ZEILE_DE.match(zeile)
         if not m:
-            aus.append(zeile)
+            aus.append(re.sub(r"^(@prefix |\s*)fmt:", r"\1sbk:", zeile))
             continue
         einr, praed, literal, ende = m.groups()
         if praed == "dct:description":
@@ -272,7 +275,7 @@ def methoden_schema(katalog: dict, ns: str, version: str, ue: Uebersetzung, mate
                 gesehen.add(en)
             z += zeilen
         if b.get("kurzbeschreibung"):
-            z += beschriftung("skos:definition", b["kurzbeschreibung"], ue, f"Kurzbeschreibung {b['kennung']}")
+            z += beschriftung("skos:definition", beschreibung_saeubern(b["kurzbeschreibung"]), ue, f"Kurzbeschreibung {b['kennung']}")
         z.append(f"  skos:notation {ttl_text(b['kennung'])} ;")
         for kategorie in b.get("kategorie") or []:  # Klasse in den OEH-Planungsinstrumenten
             z.append(f"  skos:broadMatch <{kategorie}> ;")

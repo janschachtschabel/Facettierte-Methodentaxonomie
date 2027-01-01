@@ -4,11 +4,13 @@ Aufruf: python3 -I scripts/veroeffentlichung/pruefe_vokabulare.py <ordner>
 
 - Titel, Beschreibung, Bezeichnung und Definition höchstens einmal je Sprache (sonst bricht SkoHub beim Bauen ab).
 - Jeder Begriff und jedes Vokabular hat eine deutsche und eine englische Bezeichnung bzw. einen Titel.
+- Kein „FMT“ und keine „Methodentaxonomie“ in Turtle, README und übrigen Textdateien.
 - Keine Adresse wird in zwei Dateien als Begriff oder Vokabular beschrieben.
 Endet mit Code 1 bei Befunden.
 """
 import collections
 import pathlib
+import re
 import sys
 
 import rdflib
@@ -16,6 +18,7 @@ from rdflib import RDF, Literal
 
 SKOS = rdflib.Namespace("http://www.w3.org/2004/02/skos/core#")
 DCT = rdflib.Namespace("http://purl.org/dc/terms/")
+ALTER_NAME = re.compile(r"fmt|methodentaxonomie|method taxonomy", re.I)
 EINMAL = [SKOS.prefLabel, SKOS.definition, DCT.title, DCT.description]
 
 
@@ -35,6 +38,11 @@ def pruefen(ordner: pathlib.Path) -> list[str]:
             for (s, sprache), n in zaehler.items():
                 if n > 1:
                     befunde.append(f"{name}: {s} hat {n}× {p.split('/')[-1].split('#')[-1]}@{sprache}")
+    for datei in sorted(ordner.rglob("*")):
+        if datei.suffix in {".ttl", ".md", ".cff", ".yaml", ".yml", ".json"} and ".git" not in datei.relative_to(ordner).parts:
+            for nr, zeile in enumerate(datei.read_text(encoding="utf-8").splitlines(), 1):
+                if ALTER_NAME.search(zeile):
+                    befunde.append(f"{datei.relative_to(ordner)}:{nr} nennt den alten Namen: {zeile.strip()[:120]}")
     for s, dateien in herkunft.items():
         if len(set(dateien)) > 1:
             befunde.append(f"{s} steht in mehreren Dateien: {sorted(set(dateien))}")

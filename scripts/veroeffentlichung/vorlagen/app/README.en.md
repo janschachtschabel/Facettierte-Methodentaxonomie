@@ -4,7 +4,7 @@
 
 **Plan teaching and learning scenarios on sound didactic grounds.** The Szenariobaukasten ("scenario construction
 kit") builds a lesson sequence with suitable teaching methods from a short description of a lesson, adapts it to
-subgroups of learners and suggests materials. It is based on the **Faceted Method Taxonomy (FMT)**, an open,
+subgroups of learners and suggests materials. It is based on an open,
 machine-readable catalog of teaching methods. The user interface is in German.
 
 - App: https://szenariobaukasten.de/
