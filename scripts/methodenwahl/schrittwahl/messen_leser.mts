@@ -68,7 +68,7 @@ const folgeTerm = (p: any, b: any) => {
 const zahl = { ohne_lesung: 0, gesetzt: 0, felder: 0 };
 for (let f = 0; f < 5; f++) {
   const t = json(path.join(ordner, `werte-${f}.json`));
-  const d = { ...D, methodenwerte: t, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
+  const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...t }, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
   // FMT_MESS_TAFEL=<datei>: Phasenteil aus dieser Tabelle statt data/phasenteil.json (Fehlersuche, PLAN.md).
   const dt = process.env.FMT_MESS_TAFEL ? { ...d, phasenteil: JSON.parse(fs.readFileSync(process.env.FMT_MESS_TAFEL, 'utf8')) } : d;
   const m = createMatcher(dt, createValidator(dt));

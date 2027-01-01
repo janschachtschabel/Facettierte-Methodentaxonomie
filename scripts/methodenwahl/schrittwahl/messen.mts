@@ -283,7 +283,7 @@ if (SAETZE.includes('wlo')) {
   const d2 = new Set(zeilen(path.join(daten, 'faelle-wlo.jsonl')).filter((d) => d.d2).map((d) => d.fall));
   for (let f = 0; f < 5; f++) {
     const elementwahl = elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`)));
-    const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl };
+    const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl };
     const M = matcherJe(d);
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(abw, abw + n)) {
       if (DAUER && zeitVon(c.fall) == null) continue;

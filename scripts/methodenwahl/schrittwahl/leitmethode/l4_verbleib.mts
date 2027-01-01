@@ -71,7 +71,7 @@ const VARIANTEN = L5B ? ['aus'] : ['aus', LEIT];
 if (SAETZE.includes('wlo')) {
   const d2 = new Set(zeilen(path.join(daten, 'faelle-wlo.jsonl')).filter((d) => d.d2).map((d) => d.fall));
   for (let f = 0; f < 5; f++) {
-    const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
+    const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
     const m = createMatcher(d, createValidator(d));
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
       if (zeitVon(c.fall) == null && !('ohnedauer' in opt)) continue;

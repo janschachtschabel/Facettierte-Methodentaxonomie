@@ -155,7 +155,7 @@ const VARIANTEN = ALLE.filter((_, i) => i % TN === TI);
 console.log('Varianten', VARIANTEN.length, 'Ersatzköpfe', ERSATZ.length);
 
 for (let f = 0; f < 5; f++) {
-  const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
+  const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
   const m = createMatcher(d, createValidator(d));
   for (const c0 of alleFaelle.filter((x) => x.falte === f)) {
     const g = G.get(c0.fall);

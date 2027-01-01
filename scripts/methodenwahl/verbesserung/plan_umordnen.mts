@@ -46,7 +46,7 @@ for (const v of ['app', 'wert', 'haelfte']) {
   const zahl = new Map<string, number>();
   for (let f = 0; f < 5; f++) {
     const elementwahl = elementwahlAus(json(path.join(ROOT, 'data/elementmerkmale.json')), json(path.join(ordner, `elementgewichte-${f}.json`)));
-    const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl };
+    const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl };
     const m = createMatcher(d, createValidator(d));
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
       const ms = (c.methoden as string[]).filter((k) => !gross.has(k));
