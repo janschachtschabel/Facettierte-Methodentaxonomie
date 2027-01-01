@@ -1,0 +1,139 @@
+"""Tests für vokabulare.py (ohne Netz, ohne rdflib). Aufruf: python3 -m unittest discover -s scripts/veroeffentlichung"""
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import vokabulare as v  # noqa: E402
+
+NS = "https://w3id.org/fmt/"
+
+FACETTE = """@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/fmt/vocab/sozialform/> a skos:ConceptScheme ;
+  dct:title "Sozialform"@de ;
+  skos:hasTopConcept <https://w3id.org/fmt/vocab/sozialform/ea> .
+
+<https://w3id.org/fmt/vocab/sozialform/ea> a skos:Concept ;
+  skos:prefLabel "Einzelarbeit"@de ;
+  skos:definition "Jede und jeder für sich, mit \\"Ruhe\\"."@de ;
+  skos:notation "ea" ;
+  skos:inScheme <https://w3id.org/fmt/vocab/sozialform/> .
+"""
+
+EM = {
+    "merkmale": [
+        {"id": "sozialform", "name": "Sozialform", "frage": "Wer arbeitet mit wem?", "gruppe": "Zusammenarbeit",
+         "facette": "x", "werte": {"ea": "Einzelarbeit", "plenum": "Plenum"}},
+        {"id": "anlass", "name": "Anlass", "frage": "Was stößt an?", "gruppe": "Anstoß und Weg",
+         "facette": "y", "werte": {"fachinhalt": "Fachinhalt"}},
+    ]
+}
+
+KATALOG = {
+    "NS": NS, "version": "4.1.0",
+    "bausteine": [
+        {"kennung": "abc-liste", "name": "ABC-Liste", "alternativname": ["Wissens-ABC"], "kurzbeschreibung": "Begriffe zu A bis Z."},
+    ],
+}
+
+EN = {"Einzelarbeit": "Individual work", "Sozialform": "Grouping format", "Zusammenarbeit": "Collaboration",
+      "Jede und jeder für sich, mit \"Ruhe\".": "Everyone on their own, \"quietly\"."}
+
+
+class Einzelteile(unittest.TestCase):
+    def test_kennung(self):
+        self.assertEqual(v.kennung("Anstoß und Weg zum Wissen"), "anstoss-und-weg-zum-wissen")
+        self.assertEqual(v.kennung("Ergebnis & Rückmeldung"), "ergebnis-rueckmeldung")
+
+    def test_ttl_text_und_zurueck(self):
+        s = 'Er sagt "ja"\\nein'
+        self.assertEqual(v.ttl_entschluesseln(v.ttl_text(s)), s)
+
+    def test_facetten_ergaenzen_fuegt_englisch_hinzu_und_behaelt_ende(self):
+        ue = v.Uebersetzung(EN)
+        aus = v.facetten_ergaenzen(FACETTE, ue, "sozialform.ttl")
+        self.assertIn('  skos:prefLabel "Einzelarbeit"@de ;\n  skos:prefLabel "Individual work"@en ;', aus)
+        self.assertIn('"Everyone on their own, \\"quietly\\"."@en ;', aus)
+        self.assertIn('  dct:title "Sozialform"@de ;\n  dct:title "Grouping format"@en ;', aus)
+        self.assertEqual(ue.fehlend, {})
+
+    def test_fehlende_uebersetzung_bleibt_deutsch_und_wird_gemerkt(self):
+        ue = v.Uebersetzung({})
+        aus = v.facetten_ergaenzen(FACETTE, ue, "sozialform.ttl")
+        self.assertNotIn("@en", aus)
+        self.assertIn("Einzelarbeit", ue.fehlend)
+
+    def test_leerer_wert_heisst_bewusst_ohne_englisch(self):
+        ue = v.Uebersetzung({"Wissens-ABC": ""})
+        self.assertIsNone(ue.en("Wissens-ABC"))
+        self.assertEqual(ue.fehlend, {})
+
+    def test_notationen(self):
+        self.assertEqual(v.notationen(FACETTE), {"ea": "https://w3id.org/fmt/vocab/sozialform/ea"})
+
+    def test_bestes_facettenvokabular_braucht_80_prozent(self):
+        fac = {"sozialform": {"ea": "iri-ea"}}
+        self.assertIsNone(v.bestes_facettenvokabular({"ea", "plenum"}, fac))
+        self.assertEqual(v.bestes_facettenvokabular({"ea"}, fac), {"ea": "iri-ea"})
+
+
+class Gesamtlauf(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = pathlib.Path(self.tmp.name)
+        self.repo = root / "repo"
+        (self.repo / "dist-data" / "vocabs" / "entwurf").mkdir(parents=True)
+        (self.repo / "data" / "uebersetzung").mkdir(parents=True)
+        (self.repo / "dist-data" / "vocabs" / "sozialform.ttl").write_text(FACETTE, encoding="utf-8")
+        (self.repo / "dist-data" / "vocabs" / "entwurf" / "x.ttl").write_text("# Entwurf", encoding="utf-8")
+        (self.repo / "dist-data" / "catalog.bundle.json").write_text(json.dumps(KATALOG), encoding="utf-8")
+        (self.repo / "data" / "elementmerkmale.json").write_text(json.dumps(EM), encoding="utf-8")
+        (self.repo / "data" / "uebersetzung" / "en.json").write_text(json.dumps(EN), encoding="utf-8")
+        self.ziel = root / "ziel"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_erzeugt_alle_teile_ohne_entwurf(self):
+        e = v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        self.assertEqual((e["facetten"], e["merkmale"], e["methoden"]), (1, 2, 1))
+        self.assertTrue((self.ziel / "facetten" / "sozialform.ttl").is_file())
+        self.assertFalse((self.ziel / "facetten" / "entwurf").exists())
+        liste = (self.ziel / "merkmale" / "merkmale.ttl").read_text(encoding="utf-8")
+        self.assertIn("<https://w3id.org/fmt/vocab/merkmale/gruppe-zusammenarbeit> a skos:Concept", liste)
+        self.assertIn('"Collaboration"@en', liste)
+        self.assertIn("rdfs:seeAlso <https://w3id.org/fmt/vocab/merkmal/sozialform/>", liste)
+        self.assertTrue(liste.rstrip().endswith("."))
+
+    def test_werte_verweisen_auf_facette_nur_bei_gleicher_notation(self):
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        sf = (self.ziel / "merkmale" / "sozialform.ttl").read_text(encoding="utf-8")
+        # 1 von 2 Werten (50 %) reicht nicht für einen Verweis
+        self.assertNotIn("skos:exactMatch", sf)
+        self.assertIn("<https://w3id.org/fmt/vocab/merkmal/sozialform/plenum> a skos:Concept", sf)
+
+    def test_methoden_mit_verweis_auf_baustein(self):
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        m = (self.ziel / "methoden" / "methoden.ttl").read_text(encoding="utf-8")
+        self.assertIn('skos:altLabel "Wissens-ABC"@de', m)
+        self.assertIn("rdfs:seeAlso <https://w3id.org/fmt/baustein/abc-liste>", m)
+
+    def test_vorlagen_werden_mit_version_kopiert(self):
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        readme = (self.ziel / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("{{VERSION}}", readme)
+        self.assertTrue((self.ziel / ".github" / "workflows" / "veroeffentlichen.yml").is_file())
+
+    def test_zweiter_lauf_ersetzt_alte_dateien(self):
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        (self.ziel / "merkmale" / "veraltet.ttl").write_text("alt", encoding="utf-8")
+        v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
+        self.assertFalse((self.ziel / "merkmale" / "veraltet.ttl").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

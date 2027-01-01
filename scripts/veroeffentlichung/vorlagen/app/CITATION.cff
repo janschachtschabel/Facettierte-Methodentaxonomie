@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Bitte so zitieren / Please cite as below."
+title: "Szenariobaukasten"
+type: software
+authors:
+  - family-names: Schachtschabel
+    given-names: Jan
+license: Apache-2.0
+url: "https://szenariobaukasten.de/"
+repository-code: "https://github.com/janschachtschabel/Szenariobaukasten"
+keywords:
+  - Unterrichtsplanung
+  - lesson planning
+  - teaching methods
+  - taxonomy
+  - SKOS

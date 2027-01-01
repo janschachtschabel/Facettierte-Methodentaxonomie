@@ -1,0 +1,43 @@
+{
+  "hinweis": "Was aus dem Entwicklungs-Repo in das öffentliche Repo Szenariobaukasten kommt. Pfade sind Präfixe der versionierten Dateien (git ls-files). 'weglassen' schlägt 'aufnehmen'. 'ersetzen' sind Dateien aus vorlagen/app/, die den gleichnamigen Pfad überschreiben oder neu anlegen.",
+  "aufnehmen": [
+    "apps/",
+    "packages/",
+    "data/",
+    "vokabulare/",
+    "docs/vokabulare/",
+    "docs/api/",
+    "docs/DEPLOYMENT-UND-KONFIGURATION.md",
+    "scripts/download-m2v.mjs",
+    "scripts/download-textmodell.mjs",
+    "scripts/vokabulare/",
+    "scripts/szenariotest/",
+    "scripts/fmt4/",
+    "scripts/phasentexte/bausteine.mjs",
+    "scripts/veroeffentlichung/",
+    "evaluation/einfluss/alle-merkmale.json",
+    ".dockerignore",
+    ".env.example",
+    ".gitignore",
+    "Dockerfile",
+    "docker-compose.yml",
+    "docker-compose.build.yml",
+    "LICENSE",
+    "LICENSE-CONTENT.md",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.base.json"
+  ],
+  "weglassen": [
+    "scripts/veroeffentlichung/oeh-quelle/",
+    ".github/workflows/"
+  ],
+  "ersetzen": [
+    "README.md",
+    "README.en.md",
+    "CITATION.cff",
+    ".github/workflows/ci.yml"
+  ],
+  "alte_adresse": "github.com/janschachtschabel/Facettierte-Methodentaxonomie",
+  "neue_adresse": "github.com/janschachtschabel/Szenariobaukasten"
+}

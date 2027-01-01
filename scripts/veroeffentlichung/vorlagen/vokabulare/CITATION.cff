@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Bitte so zitieren / Please cite as below."
+title: "Szenariobaukasten – Vokabulare / Vocabularies"
+version: "{{VERSION}}"
+type: dataset
+authors:
+  - family-names: Schachtschabel
+    given-names: Jan
+license: CC-BY-4.0
+url: "https://w3id.org/fmt/vocab/"
+repository-code: "https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare"
+keywords:
+  - SKOS
+  - Unterrichtsplanung
+  - lesson planning
+  - teaching methods
+  - taxonomy

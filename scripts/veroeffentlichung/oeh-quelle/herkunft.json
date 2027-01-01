@@ -1,0 +1,30 @@
+{
+ "abgerufen": "2027-01-01",
+ "lizenz": "CC0 1.0",
+ "dateien": {
+  "discipline": {
+   "url": "https://raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/discipline.ttl",
+   "sha256": "6e4c46ceffa8a8e5cd334b8a7487c96c9fe3bb169d763bedf26e8647bf241f96"
+  },
+  "hochschulfaechersystematik": {
+   "url": "https://raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/hochschulfaechersystematik.ttl",
+   "sha256": "dd1765578e25850aae9bf90bbf3eb14d55de2212fce08baaba52d5831919bb43"
+  },
+  "educationalContext": {
+   "url": "https://raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/educationalContext.ttl",
+   "sha256": "0dcb222666eb3bfef733a56f9a1528d438af8fc887f26bd1b4f6e34e5059c22c"
+  },
+  "new_lrt": {
+   "url": "https://raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/new_lrt.ttl",
+   "sha256": "dbb8906958eb5595b9249b30fd46c22ad183ad34aa9ac71a7ad25de0619aeaca"
+  },
+  "new_lrt_aggregated": {
+   "url": "https://raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/new_lrt_aggregated.ttl",
+   "sha256": "ebe456d4c4a5b717090b278f081d8753450a90aad4a6f4c8fc68ca031ed5664d"
+  },
+  "didacticPlanningTools": {
+   "url": "https://raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/didacticPlanningTools.ttl",
+   "sha256": "68baf9dd590fd727e8e766e05c6af9de4ea2358372e34c45c55678123690a2f7"
+  }
+ }
+}
