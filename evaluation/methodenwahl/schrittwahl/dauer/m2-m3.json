@@ -1,0 +1,2768 @@
+{
+ "quellen": [
+  "m2-wlo.jsonl",
+  "m2-train.jsonl"
+ ],
+ "saetze": {
+  "wlo": {
+   "ohne": {
+    "m2": {
+     "faelle": 1675,
+     "ziele": 2364,
+     "stand": {
+      "gewaehlt": [
+       373,
+       15.8
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       265,
+       11.2
+      ],
+      "danach_frei_2_5": [
+       259,
+       11.0
+      ],
+      "danach_frei_6_15": [
+       126,
+       5.3
+      ],
+      "danach_frei_ab_16": [
+       44,
+       1.9
+      ],
+      "danach_zurueckgestellt": [
+       1179,
+       49.9
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       98,
+       4.1
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       20,
+       0.8
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       864,
+       73.3
+      ],
+      "zurueckgestellt": [
+       499,
+       42.3
+      ],
+      "zeit": [
+       434,
+       36.8
+      ],
+      "technik": [
+       123,
+       10.4
+      ],
+      "fremd_fach": [
+       101,
+       8.6
+      ],
+      "raum": [
+       96,
+       8.1
+      ],
+      "handlung": [
+       73,
+       6.2
+      ],
+      "warnt": [
+       60,
+       5.1
+      ],
+      "stark": [
+       31,
+       2.6
+      ],
+      "taxonomie": [
+       12,
+       1.0
+      ],
+      "spezial": [
+       11,
+       0.9
+      ],
+      "gegenbeleg": [
+       2,
+       0.2
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       240,
+       20.4
+      ],
+      "zurueckgestellt": [
+       80,
+       6.8
+      ],
+      "zeit": [
+       43,
+       3.6
+      ],
+      "warnt": [
+       24,
+       2.0
+      ],
+      "handlung": [
+       16,
+       1.4
+      ],
+      "spezial": [
+       8,
+       0.7
+      ],
+      "stark": [
+       7,
+       0.6
+      ],
+      "raum": [
+       5,
+       0.4
+      ],
+      "gegenbeleg": [
+       1,
+       0.1
+      ],
+      "technik": [
+       1,
+       0.1
+      ],
+      "fremd_fach": [
+       1,
+       0.1
+      ]
+     },
+     "kontext": {
+      "ziele": 499,
+      "regeln_mehrfach": {
+       "monolith": [
+        120,
+        24.0
+       ],
+       "digitalOhneTechnik": [
+        103,
+        20.6
+       ],
+       "anlass-fehlt-karikatur": [
+        66,
+        13.2
+       ],
+       "anlass-fehlt-kreativ": [
+        58,
+        11.6
+       ],
+       "anlass-fehlt-medienproduktion": [
+        56,
+        11.2
+       ],
+       "anlass-fehlt-rechnerraum": [
+        48,
+        9.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        24,
+        4.8
+       ],
+       "anlass-fehlt-kontroverse": [
+        23,
+        4.6
+       ],
+       "fachfremdOhneAnker": [
+        21,
+        4.2
+       ],
+       "anlass-fehlt-debatte": [
+        12,
+        2.4
+       ],
+       "anlass-fehlt-programmieren": [
+        10,
+        2.0
+       ],
+       "anlass-fehlt-theater": [
+        6,
+        1.2
+       ],
+       "summativOhneTest": [
+        5,
+        1.0
+       ],
+       "geraetearbeit": [
+        4,
+        0.8
+       ],
+       "stufeHoch": [
+        3,
+        0.6
+       ],
+       "motorikOhneKontext": [
+        1,
+        0.2
+       ],
+       "doppelteInstruktion": [
+        1,
+        0.2
+       ]
+      },
+      "allein": {
+       "monolith": [
+        100,
+        20.0
+       ],
+       "anlass-fehlt-karikatur": [
+        66,
+        13.2
+       ],
+       "anlass-fehlt-kreativ": [
+        45,
+        9.0
+       ],
+       "fremdVorab": [
+        34,
+        6.8
+       ],
+       "anlass-fehlt-rechnerraum": [
+        33,
+        6.6
+       ],
+       "digitalOhneTechnik": [
+        24,
+        4.8
+       ],
+       "anlass-fehlt-kontroverse": [
+        23,
+        4.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        13,
+        2.6
+       ],
+       "anlass-fehlt-medienproduktion": [
+        11,
+        2.2
+       ],
+       "anlass-fehlt-programmieren": [
+        9,
+        1.8
+       ],
+       "anlass-fehlt-debatte": [
+        8,
+        1.6
+       ],
+       "anlass-fehlt-theater": [
+        6,
+        1.2
+       ],
+       "stufeHoch": [
+        3,
+        0.6
+       ],
+       "doppelteInstruktion": [
+        1,
+        0.2
+       ],
+       "summativOhneTest": [
+        1,
+        0.2
+       ],
+       "fachfremdOhneAnker": [
+        1,
+        0.2
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        73,
+        14.6
+       ],
+       "malus_unter_3": [
+        34,
+        6.8
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 2337,
+     "im_plan": [
+      373,
+      16.0
+     ],
+     "kandidat": [
+      842,
+      36.0
+     ],
+     "kandidaten_bis_1": [
+      391,
+      16.7
+     ],
+     "katalog_bis_1": [
+      714,
+      30.6
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      545,
+      23.3
+     ],
+     "kandidaten_bis_3": [
+      570,
+      24.4
+     ],
+     "katalog_bis_3": [
+      1227,
+      52.5
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      699,
+      29.9
+     ],
+     "kandidaten_bis_5": [
+      659,
+      28.2
+     ],
+     "katalog_bis_5": [
+      1442,
+      61.7
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      777,
+      33.2
+     ],
+     "kandidaten_bis_10": [
+      743,
+      31.8
+     ],
+     "katalog_bis_10": [
+      1715,
+      73.4
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      854,
+      36.5
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 27
+    }
+   },
+   "ohne_bekannt": {
+    "m2": {
+     "faelle": 521,
+     "ziele": 739,
+     "stand": {
+      "gewaehlt": [
+       140,
+       18.9
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       63,
+       8.5
+      ],
+      "danach_frei_2_5": [
+       84,
+       11.4
+      ],
+      "danach_frei_6_15": [
+       38,
+       5.1
+      ],
+      "danach_frei_ab_16": [
+       15,
+       2.0
+      ],
+      "danach_zurueckgestellt": [
+       371,
+       50.2
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       23,
+       3.1
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       5,
+       0.7
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       266,
+       71.7
+      ],
+      "zurueckgestellt": [
+       170,
+       45.8
+      ],
+      "zeit": [
+       99,
+       26.7
+      ],
+      "technik": [
+       49,
+       13.2
+      ],
+      "fremd_fach": [
+       39,
+       10.5
+      ],
+      "handlung": [
+       27,
+       7.3
+      ],
+      "raum": [
+       26,
+       7.0
+      ],
+      "warnt": [
+       22,
+       5.9
+      ],
+      "stark": [
+       14,
+       3.8
+      ],
+      "spezial": [
+       2,
+       0.5
+      ],
+      "gegenbeleg": [
+       1,
+       0.3
+      ],
+      "taxonomie": [
+       1,
+       0.3
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       80,
+       21.6
+      ],
+      "zurueckgestellt": [
+       27,
+       7.3
+      ],
+      "warnt": [
+       9,
+       2.4
+      ],
+      "handlung": [
+       6,
+       1.6
+      ],
+      "zeit": [
+       5,
+       1.3
+      ],
+      "stark": [
+       3,
+       0.8
+      ],
+      "spezial": [
+       1,
+       0.3
+      ],
+      "fremd_fach": [
+       1,
+       0.3
+      ],
+      "raum": [
+       1,
+       0.3
+      ]
+     },
+     "kontext": {
+      "ziele": 170,
+      "regeln_mehrfach": {
+       "digitalOhneTechnik": [
+        39,
+        22.9
+       ],
+       "anlass-fehlt-karikatur": [
+        27,
+        15.9
+       ],
+       "monolith": [
+        27,
+        15.9
+       ],
+       "anlass-fehlt-medienproduktion": [
+        25,
+        14.7
+       ],
+       "anlass-fehlt-kreativ": [
+        16,
+        9.4
+       ],
+       "anlass-fehlt-kontroverse": [
+        14,
+        8.2
+       ],
+       "anlass-fehlt-rechnerraum": [
+        14,
+        8.2
+       ],
+       "mehrtaegigImKurzbudget": [
+        8,
+        4.7
+       ],
+       "anlass-fehlt-debatte": [
+        7,
+        4.1
+       ],
+       "fachfremdOhneAnker": [
+        6,
+        3.5
+       ],
+       "anlass-fehlt-programmieren": [
+        5,
+        2.9
+       ],
+       "geraetearbeit": [
+        2,
+        1.2
+       ],
+       "anlass-fehlt-theater": [
+        2,
+        1.2
+       ],
+       "stufeHoch": [
+        1,
+        0.6
+       ]
+      },
+      "allein": {
+       "anlass-fehlt-karikatur": [
+        27,
+        15.9
+       ],
+       "monolith": [
+        19,
+        11.2
+       ],
+       "fremdVorab": [
+        16,
+        9.4
+       ],
+       "anlass-fehlt-kontroverse": [
+        14,
+        8.2
+       ],
+       "anlass-fehlt-kreativ": [
+        12,
+        7.1
+       ],
+       "anlass-fehlt-rechnerraum": [
+        9,
+        5.3
+       ],
+       "digitalOhneTechnik": [
+        6,
+        3.5
+       ],
+       "anlass-fehlt-programmieren": [
+        5,
+        2.9
+       ],
+       "anlass-fehlt-medienproduktion": [
+        4,
+        2.4
+       ],
+       "anlass-fehlt-debatte": [
+        4,
+        2.4
+       ],
+       "mehrtaegigImKurzbudget": [
+        3,
+        1.8
+       ],
+       "anlass-fehlt-theater": [
+        2,
+        1.2
+       ],
+       "stufeHoch": [
+        1,
+        0.6
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        30,
+        17.6
+       ],
+       "malus_unter_3": [
+        16,
+        9.4
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 731,
+     "im_plan": [
+      140,
+      19.2
+     ],
+     "kandidat": [
+      276,
+      37.8
+     ],
+     "kandidaten_bis_1": [
+      138,
+      18.9
+     ],
+     "katalog_bis_1": [
+      211,
+      28.9
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      190,
+      26.0
+     ],
+     "kandidaten_bis_3": [
+      186,
+      25.4
+     ],
+     "katalog_bis_3": [
+      360,
+      49.2
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      230,
+      31.5
+     ],
+     "kandidaten_bis_5": [
+      220,
+      30.1
+     ],
+     "katalog_bis_5": [
+      428,
+      58.5
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      259,
+      35.4
+     ],
+     "kandidaten_bis_10": [
+      243,
+      33.2
+     ],
+     "katalog_bis_10": [
+      522,
+      71.4
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      280,
+      38.3
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 8
+    }
+   },
+   "dauer": {
+    "m2": {
+     "faelle": 521,
+     "ziele": 739,
+     "stand": {
+      "gewaehlt": [
+       134,
+       18.1
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       82,
+       11.1
+      ],
+      "danach_frei_2_5": [
+       93,
+       12.6
+      ],
+      "danach_frei_6_15": [
+       48,
+       6.5
+      ],
+      "danach_frei_ab_16": [
+       18,
+       2.4
+      ],
+      "danach_zurueckgestellt": [
+       331,
+       44.8
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       23,
+       3.1
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       10,
+       1.4
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       188,
+       56.8
+      ],
+      "zurueckgestellt": [
+       156,
+       47.1
+      ],
+      "zeit": [
+       71,
+       21.5
+      ],
+      "technik": [
+       49,
+       14.8
+      ],
+      "fremd_fach": [
+       38,
+       11.5
+      ],
+      "handlung": [
+       25,
+       7.6
+      ],
+      "raum": [
+       25,
+       7.6
+      ],
+      "warnt": [
+       21,
+       6.3
+      ],
+      "stark": [
+       16,
+       4.8
+      ],
+      "spezial": [
+       2,
+       0.6
+      ],
+      "gegenbeleg": [
+       1,
+       0.3
+      ],
+      "taxonomie": [
+       1,
+       0.3
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       51,
+       15.4
+      ],
+      "zurueckgestellt": [
+       39,
+       11.8
+      ],
+      "warnt": [
+       10,
+       3.0
+      ],
+      "stark": [
+       8,
+       2.4
+      ],
+      "zeit": [
+       5,
+       1.5
+      ],
+      "handlung": [
+       4,
+       1.2
+      ],
+      "raum": [
+       4,
+       1.2
+      ],
+      "spezial": [
+       1,
+       0.3
+      ],
+      "fremd_fach": [
+       1,
+       0.3
+      ],
+      "technik": [
+       1,
+       0.3
+      ]
+     },
+     "kontext": {
+      "ziele": 156,
+      "regeln_mehrfach": {
+       "digitalOhneTechnik": [
+        39,
+        25.0
+       ],
+       "anlass-fehlt-karikatur": [
+        27,
+        17.3
+       ],
+       "anlass-fehlt-medienproduktion": [
+        25,
+        16.0
+       ],
+       "anlass-fehlt-kreativ": [
+        16,
+        10.3
+       ],
+       "anlass-fehlt-kontroverse": [
+        14,
+        9.0
+       ],
+       "anlass-fehlt-rechnerraum": [
+        14,
+        9.0
+       ],
+       "mehrtaegigImKurzbudget": [
+        8,
+        5.1
+       ],
+       "monolith": [
+        8,
+        5.1
+       ],
+       "anlass-fehlt-debatte": [
+        7,
+        4.5
+       ],
+       "fachfremdOhneAnker": [
+        6,
+        3.8
+       ],
+       "anlass-fehlt-programmieren": [
+        5,
+        3.2
+       ],
+       "geraetearbeit": [
+        2,
+        1.3
+       ],
+       "anlass-fehlt-theater": [
+        2,
+        1.3
+       ],
+       "stufeHoch": [
+        1,
+        0.6
+       ]
+      },
+      "allein": {
+       "anlass-fehlt-karikatur": [
+        27,
+        17.3
+       ],
+       "fremdVorab": [
+        17,
+        10.9
+       ],
+       "anlass-fehlt-kontroverse": [
+        14,
+        9.0
+       ],
+       "anlass-fehlt-kreativ": [
+        12,
+        7.7
+       ],
+       "anlass-fehlt-rechnerraum": [
+        9,
+        5.8
+       ],
+       "digitalOhneTechnik": [
+        6,
+        3.8
+       ],
+       "monolith": [
+        6,
+        3.8
+       ],
+       "anlass-fehlt-programmieren": [
+        5,
+        3.2
+       ],
+       "anlass-fehlt-medienproduktion": [
+        4,
+        2.6
+       ],
+       "anlass-fehlt-debatte": [
+        4,
+        2.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        3,
+        1.9
+       ],
+       "anlass-fehlt-theater": [
+        2,
+        1.3
+       ],
+       "stufeHoch": [
+        1,
+        0.6
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        29,
+        18.6
+       ],
+       "malus_unter_3": [
+        17,
+        10.9
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 725,
+     "im_plan": [
+      134,
+      18.5
+     ],
+     "kandidat": [
+      276,
+      38.1
+     ],
+     "kandidaten_bis_1": [
+      131,
+      18.1
+     ],
+     "katalog_bis_1": [
+      207,
+      28.6
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      191,
+      26.3
+     ],
+     "kandidaten_bis_3": [
+      186,
+      25.7
+     ],
+     "katalog_bis_3": [
+      356,
+      49.1
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      231,
+      31.9
+     ],
+     "kandidaten_bis_5": [
+      215,
+      29.7
+     ],
+     "katalog_bis_5": [
+      424,
+      58.5
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      256,
+      35.3
+     ],
+     "kandidaten_bis_10": [
+      246,
+      33.9
+     ],
+     "katalog_bis_10": [
+      517,
+      71.3
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      284,
+      39.2
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 6,
+     "ziele_nicht_im_katalog": 7
+    }
+   }
+  },
+  "wlo_d2": {
+   "ohne": {
+    "m2": {
+     "faelle": 325,
+     "ziele": 467,
+     "stand": {
+      "gewaehlt": [
+       70,
+       15.0
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       50,
+       10.7
+      ],
+      "danach_frei_2_5": [
+       58,
+       12.4
+      ],
+      "danach_frei_6_15": [
+       29,
+       6.2
+      ],
+      "danach_frei_ab_16": [
+       9,
+       1.9
+      ],
+      "danach_zurueckgestellt": [
+       230,
+       49.3
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       18,
+       3.9
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       3,
+       0.6
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       153,
+       66.5
+      ],
+      "zurueckgestellt": [
+       107,
+       46.5
+      ],
+      "zeit": [
+       75,
+       32.6
+      ],
+      "technik": [
+       30,
+       13.0
+      ],
+      "handlung": [
+       18,
+       7.8
+      ],
+      "fremd_fach": [
+       18,
+       7.8
+      ],
+      "raum": [
+       16,
+       7.0
+      ],
+      "warnt": [
+       13,
+       5.7
+      ],
+      "stark": [
+       4,
+       1.7
+      ],
+      "taxonomie": [
+       3,
+       1.3
+      ],
+      "spezial": [
+       3,
+       1.3
+      ],
+      "gegenbeleg": [
+       1,
+       0.4
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       44,
+       19.1
+      ],
+      "zurueckgestellt": [
+       22,
+       9.6
+      ],
+      "zeit": [
+       7,
+       3.0
+      ],
+      "warnt": [
+       5,
+       2.2
+      ],
+      "handlung": [
+       3,
+       1.3
+      ],
+      "spezial": [
+       3,
+       1.3
+      ],
+      "stark": [
+       1,
+       0.4
+      ],
+      "raum": [
+       1,
+       0.4
+      ],
+      "technik": [
+       1,
+       0.4
+      ]
+     },
+     "kontext": {
+      "ziele": 107,
+      "regeln_mehrfach": {
+       "digitalOhneTechnik": [
+        23,
+        21.5
+       ],
+       "monolith": [
+        21,
+        19.6
+       ],
+       "anlass-fehlt-kreativ": [
+        18,
+        16.8
+       ],
+       "anlass-fehlt-medienproduktion": [
+        16,
+        15.0
+       ],
+       "anlass-fehlt-karikatur": [
+        10,
+        9.3
+       ],
+       "anlass-fehlt-kontroverse": [
+        9,
+        8.4
+       ],
+       "anlass-fehlt-rechnerraum": [
+        9,
+        8.4
+       ],
+       "mehrtaegigImKurzbudget": [
+        4,
+        3.7
+       ],
+       "anlass-fehlt-programmieren": [
+        3,
+        2.8
+       ],
+       "fachfremdOhneAnker": [
+        3,
+        2.8
+       ],
+       "summativOhneTest": [
+        2,
+        1.9
+       ],
+       "motorikOhneKontext": [
+        1,
+        0.9
+       ],
+       "doppelteInstruktion": [
+        1,
+        0.9
+       ],
+       "anlass-fehlt-debatte": [
+        1,
+        0.9
+       ]
+      },
+      "allein": {
+       "monolith": [
+        18,
+        16.8
+       ],
+       "anlass-fehlt-kreativ": [
+        13,
+        12.1
+       ],
+       "anlass-fehlt-karikatur": [
+        10,
+        9.3
+       ],
+       "anlass-fehlt-kontroverse": [
+        9,
+        8.4
+       ],
+       "fremdVorab": [
+        8,
+        7.5
+       ],
+       "anlass-fehlt-rechnerraum": [
+        7,
+        6.5
+       ],
+       "digitalOhneTechnik": [
+        4,
+        3.7
+       ],
+       "anlass-fehlt-programmieren": [
+        3,
+        2.8
+       ],
+       "mehrtaegigImKurzbudget": [
+        3,
+        2.8
+       ],
+       "anlass-fehlt-medienproduktion": [
+        2,
+        1.9
+       ],
+       "doppelteInstruktion": [
+        1,
+        0.9
+       ],
+       "anlass-fehlt-debatte": [
+        1,
+        0.9
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        16,
+        15.0
+       ],
+       "malus_unter_3": [
+        8,
+        7.5
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 464,
+     "im_plan": [
+      70,
+      15.1
+     ],
+     "kandidat": [
+      178,
+      38.4
+     ],
+     "kandidaten_bis_1": [
+      78,
+      16.8
+     ],
+     "katalog_bis_1": [
+      135,
+      29.1
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      107,
+      23.1
+     ],
+     "kandidaten_bis_3": [
+      119,
+      25.6
+     ],
+     "katalog_bis_3": [
+      236,
+      50.9
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      140,
+      30.2
+     ],
+     "kandidaten_bis_5": [
+      137,
+      29.5
+     ],
+     "katalog_bis_5": [
+      272,
+      58.6
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      155,
+      33.4
+     ],
+     "kandidaten_bis_10": [
+      156,
+      33.6
+     ],
+     "katalog_bis_10": [
+      333,
+      71.8
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      173,
+      37.3
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 3
+    }
+   },
+   "ohne_bekannt": {
+    "m2": {
+     "faelle": 88,
+     "ziele": 127,
+     "stand": {
+      "gewaehlt": [
+       22,
+       17.3
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       11,
+       8.7
+      ],
+      "danach_frei_2_5": [
+       16,
+       12.6
+      ],
+      "danach_frei_6_15": [
+       7,
+       5.5
+      ],
+      "danach_frei_ab_16": [
+       5,
+       3.9
+      ],
+      "danach_zurueckgestellt": [
+       62,
+       48.8
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       3,
+       2.4
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       1,
+       0.8
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       41,
+       66.1
+      ],
+      "zurueckgestellt": [
+       28,
+       45.2
+      ],
+      "zeit": [
+       16,
+       25.8
+      ],
+      "technik": [
+       12,
+       19.4
+      ],
+      "handlung": [
+       5,
+       8.1
+      ],
+      "fremd_fach": [
+       4,
+       6.5
+      ],
+      "warnt": [
+       3,
+       4.8
+      ],
+      "stark": [
+       3,
+       4.8
+      ],
+      "raum": [
+       2,
+       3.2
+      ],
+      "gegenbeleg": [
+       1,
+       1.6
+      ],
+      "taxonomie": [
+       1,
+       1.6
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       15,
+       24.2
+      ],
+      "zurueckgestellt": [
+       7,
+       11.3
+      ],
+      "stark": [
+       1,
+       1.6
+      ],
+      "zeit": [
+       1,
+       1.6
+      ]
+     },
+     "kontext": {
+      "ziele": 28,
+      "regeln_mehrfach": {
+       "digitalOhneTechnik": [
+        8,
+        28.6
+       ],
+       "anlass-fehlt-medienproduktion": [
+        7,
+        25.0
+       ],
+       "anlass-fehlt-kreativ": [
+        6,
+        21.4
+       ],
+       "anlass-fehlt-kontroverse": [
+        4,
+        14.3
+       ],
+       "monolith": [
+        3,
+        10.7
+       ],
+       "anlass-fehlt-programmieren": [
+        2,
+        7.1
+       ],
+       "anlass-fehlt-rechnerraum": [
+        1,
+        3.6
+       ],
+       "anlass-fehlt-karikatur": [
+        1,
+        3.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        1,
+        3.6
+       ]
+      },
+      "allein": {
+       "anlass-fehlt-kreativ": [
+        4,
+        14.3
+       ],
+       "anlass-fehlt-kontroverse": [
+        4,
+        14.3
+       ],
+       "digitalOhneTechnik": [
+        2,
+        7.1
+       ],
+       "anlass-fehlt-programmieren": [
+        2,
+        7.1
+       ],
+       "fremdVorab": [
+        2,
+        7.1
+       ],
+       "monolith": [
+        2,
+        7.1
+       ],
+       "anlass-fehlt-medienproduktion": [
+        1,
+        3.6
+       ],
+       "anlass-fehlt-rechnerraum": [
+        1,
+        3.6
+       ],
+       "anlass-fehlt-karikatur": [
+        1,
+        3.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        1,
+        3.6
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        4,
+        14.3
+       ],
+       "malus_unter_3": [
+        2,
+        7.1
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 127,
+     "im_plan": [
+      22,
+      17.3
+     ],
+     "kandidat": [
+      54,
+      42.5
+     ],
+     "kandidaten_bis_1": [
+      24,
+      18.9
+     ],
+     "katalog_bis_1": [
+      33,
+      26.0
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      33,
+      26.0
+     ],
+     "kandidaten_bis_3": [
+      32,
+      25.2
+     ],
+     "katalog_bis_3": [
+      60,
+      47.2
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      38,
+      29.9
+     ],
+     "kandidaten_bis_5": [
+      40,
+      31.5
+     ],
+     "katalog_bis_5": [
+      66,
+      52.0
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      43,
+      33.9
+     ],
+     "kandidaten_bis_10": [
+      44,
+      34.6
+     ],
+     "katalog_bis_10": [
+      85,
+      66.9
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      47,
+      37.0
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 0
+    }
+   },
+   "dauer": {
+    "m2": {
+     "faelle": 88,
+     "ziele": 127,
+     "stand": {
+      "gewaehlt": [
+       30,
+       23.6
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       12,
+       9.4
+      ],
+      "danach_frei_2_5": [
+       19,
+       15.0
+      ],
+      "danach_frei_6_15": [
+       8,
+       6.3
+      ],
+      "danach_frei_ab_16": [
+       5,
+       3.9
+      ],
+      "danach_zurueckgestellt": [
+       50,
+       39.4
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       3,
+       2.4
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       0,
+       0.0
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "zurueckgestellt": [
+       28,
+       56.0
+      ],
+      "schrittzeit": [
+       26,
+       52.0
+      ],
+      "technik": [
+       12,
+       24.0
+      ],
+      "zeit": [
+       8,
+       16.0
+      ],
+      "handlung": [
+       5,
+       10.0
+      ],
+      "stark": [
+       4,
+       8.0
+      ],
+      "fremd_fach": [
+       4,
+       8.0
+      ],
+      "warnt": [
+       3,
+       6.0
+      ],
+      "raum": [
+       2,
+       4.0
+      ],
+      "gegenbeleg": [
+       1,
+       2.0
+      ],
+      "taxonomie": [
+       1,
+       2.0
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       7,
+       14.0
+      ],
+      "zurueckgestellt": [
+       7,
+       14.0
+      ],
+      "stark": [
+       2,
+       4.0
+      ],
+      "zeit": [
+       1,
+       2.0
+      ]
+     },
+     "kontext": {
+      "ziele": 28,
+      "regeln_mehrfach": {
+       "digitalOhneTechnik": [
+        8,
+        28.6
+       ],
+       "anlass-fehlt-medienproduktion": [
+        7,
+        25.0
+       ],
+       "anlass-fehlt-kreativ": [
+        6,
+        21.4
+       ],
+       "anlass-fehlt-kontroverse": [
+        4,
+        14.3
+       ],
+       "anlass-fehlt-programmieren": [
+        2,
+        7.1
+       ],
+       "monolith": [
+        2,
+        7.1
+       ],
+       "anlass-fehlt-rechnerraum": [
+        1,
+        3.6
+       ],
+       "anlass-fehlt-karikatur": [
+        1,
+        3.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        1,
+        3.6
+       ]
+      },
+      "allein": {
+       "anlass-fehlt-kreativ": [
+        4,
+        14.3
+       ],
+       "anlass-fehlt-kontroverse": [
+        4,
+        14.3
+       ],
+       "digitalOhneTechnik": [
+        2,
+        7.1
+       ],
+       "anlass-fehlt-programmieren": [
+        2,
+        7.1
+       ],
+       "fremdVorab": [
+        2,
+        7.1
+       ],
+       "monolith": [
+        2,
+        7.1
+       ],
+       "anlass-fehlt-medienproduktion": [
+        1,
+        3.6
+       ],
+       "anlass-fehlt-rechnerraum": [
+        1,
+        3.6
+       ],
+       "anlass-fehlt-karikatur": [
+        1,
+        3.6
+       ],
+       "mehrtaegigImKurzbudget": [
+        1,
+        3.6
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        4,
+        14.3
+       ],
+       "malus_unter_3": [
+        2,
+        7.1
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 127,
+     "im_plan": [
+      30,
+      23.6
+     ],
+     "kandidat": [
+      59,
+      46.5
+     ],
+     "kandidaten_bis_1": [
+      26,
+      20.5
+     ],
+     "katalog_bis_1": [
+      33,
+      26.0
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      36,
+      28.3
+     ],
+     "kandidaten_bis_3": [
+      36,
+      28.3
+     ],
+     "katalog_bis_3": [
+      60,
+      47.2
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      43,
+      33.9
+     ],
+     "kandidaten_bis_5": [
+      45,
+      35.4
+     ],
+     "katalog_bis_5": [
+      66,
+      52.0
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      50,
+      39.4
+     ],
+     "kandidaten_bis_10": [
+      52,
+      40.9
+     ],
+     "katalog_bis_10": [
+      85,
+      66.9
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      57,
+      44.9
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 0
+    }
+   }
+  },
+  "train": {
+   "ohne": {
+    "m2": {
+     "faelle": 2000,
+     "ziele": 8683,
+     "stand": {
+      "gewaehlt": [
+       1685,
+       19.4
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       836,
+       9.6
+      ],
+      "danach_frei_2_5": [
+       1403,
+       16.2
+      ],
+      "danach_frei_6_15": [
+       747,
+       8.6
+      ],
+      "danach_frei_ab_16": [
+       270,
+       3.1
+      ],
+      "danach_zurueckgestellt": [
+       2436,
+       28.1
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       787,
+       9.1
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       519,
+       6.0
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       1297,
+       53.2
+      ],
+      "zurueckgestellt": [
+       776,
+       31.9
+      ],
+      "zeit": [
+       476,
+       19.5
+      ],
+      "handlung": [
+       348,
+       14.3
+      ],
+      "stark": [
+       204,
+       8.4
+      ],
+      "warnt": [
+       159,
+       6.5
+      ],
+      "fremd_fach": [
+       145,
+       6.0
+      ],
+      "technik": [
+       117,
+       4.8
+      ],
+      "spezial": [
+       94,
+       3.9
+      ],
+      "raum": [
+       48,
+       2.0
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       730,
+       30.0
+      ],
+      "zurueckgestellt": [
+       380,
+       15.6
+      ],
+      "handlung": [
+       185,
+       7.6
+      ],
+      "warnt": [
+       84,
+       3.4
+      ],
+      "zeit": [
+       67,
+       2.8
+      ],
+      "spezial": [
+       65,
+       2.7
+      ],
+      "stark": [
+       38,
+       1.6
+      ],
+      "fremd_fach": [
+       9,
+       0.4
+      ],
+      "raum": [
+       8,
+       0.3
+      ]
+     },
+     "kontext": {
+      "ziele": 776,
+      "regeln_mehrfach": {
+       "einsatzposition-abschluss": [
+        361,
+        46.5
+       ],
+       "digitalOhneTechnik": [
+        117,
+        15.1
+       ],
+       "geraetearbeit": [
+        116,
+        14.9
+       ],
+       "fachfremdOhneAnker": [
+        72,
+        9.3
+       ],
+       "monolith": [
+        54,
+        7.0
+       ],
+       "motorikOhneKontext": [
+        44,
+        5.7
+       ],
+       "anlass-fehlt-kreativ": [
+        35,
+        4.5
+       ],
+       "doppelteInstruktion": [
+        24,
+        3.1
+       ],
+       "anlass-fehlt-kontroverse": [
+        23,
+        3.0
+       ],
+       "stufeHoch": [
+        20,
+        2.6
+       ],
+       "anlass-fehlt-debatte": [
+        5,
+        0.6
+       ],
+       "anlass-fehlt-karikatur": [
+        4,
+        0.5
+       ],
+       "mindestKlasse": [
+        2,
+        0.3
+       ]
+      },
+      "allein": {
+       "einsatzposition-abschluss": [
+        361,
+        46.5
+       ],
+       "monolith": [
+        35,
+        4.5
+       ],
+       "fremdVorab": [
+        35,
+        4.5
+       ],
+       "anlass-fehlt-kreativ": [
+        35,
+        4.5
+       ],
+       "doppelteInstruktion": [
+        24,
+        3.1
+       ],
+       "anlass-fehlt-kontroverse": [
+        23,
+        3.0
+       ],
+       "motorikOhneKontext": [
+        22,
+        2.8
+       ],
+       "stufeHoch": [
+        19,
+        2.4
+       ],
+       "fachfremdOhneAnker": [
+        18,
+        2.3
+       ],
+       "anlass-fehlt-debatte": [
+        5,
+        0.6
+       ],
+       "anlass-fehlt-karikatur": [
+        3,
+        0.4
+       ],
+       "mindestKlasse": [
+        2,
+        0.3
+       ],
+       "digitalOhneTechnik": [
+        1,
+        0.1
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        103,
+        13.3
+       ],
+       "malus_unter_3": [
+        35,
+        4.5
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 8216,
+     "im_plan": [
+      1685,
+      20.5
+     ],
+     "kandidat": [
+      2788,
+      33.9
+     ],
+     "kandidaten_bis_1": [
+      654,
+      8.0
+     ],
+     "katalog_bis_1": [
+      693,
+      8.4
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      2096,
+      25.5
+     ],
+     "kandidaten_bis_3": [
+      1196,
+      14.6
+     ],
+     "katalog_bis_3": [
+      1614,
+      19.6
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      2559,
+      31.1
+     ],
+     "kandidaten_bis_5": [
+      1493,
+      18.2
+     ],
+     "katalog_bis_5": [
+      2187,
+      26.6
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      2818,
+      34.3
+     ],
+     "kandidaten_bis_10": [
+      2054,
+      25.0
+     ],
+     "katalog_bis_10": [
+      3102,
+      37.8
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      3276,
+      39.9
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 467
+    }
+   },
+   "ohne_bekannt": {
+    "m2": {
+     "faelle": 987,
+     "ziele": 4215,
+     "stand": {
+      "gewaehlt": [
+       790,
+       18.7
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       428,
+       10.2
+      ],
+      "danach_frei_2_5": [
+       684,
+       16.2
+      ],
+      "danach_frei_6_15": [
+       364,
+       8.6
+      ],
+      "danach_frei_ab_16": [
+       131,
+       3.1
+      ],
+      "danach_zurueckgestellt": [
+       1156,
+       27.4
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       413,
+       9.8
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       249,
+       5.9
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "schrittzeit": [
+       598,
+       51.7
+      ],
+      "zurueckgestellt": [
+       368,
+       31.8
+      ],
+      "zeit": [
+       219,
+       18.9
+      ],
+      "handlung": [
+       171,
+       14.8
+      ],
+      "stark": [
+       122,
+       10.6
+      ],
+      "warnt": [
+       90,
+       7.8
+      ],
+      "fremd_fach": [
+       69,
+       6.0
+      ],
+      "technik": [
+       53,
+       4.6
+      ],
+      "spezial": [
+       48,
+       4.2
+      ],
+      "raum": [
+       32,
+       2.8
+      ]
+     },
+     "gruende_allein": {
+      "schrittzeit": [
+       326,
+       28.2
+      ],
+      "zurueckgestellt": [
+       178,
+       15.4
+      ],
+      "handlung": [
+       88,
+       7.6
+      ],
+      "warnt": [
+       44,
+       3.8
+      ],
+      "spezial": [
+       33,
+       2.9
+      ],
+      "zeit": [
+       29,
+       2.5
+      ],
+      "stark": [
+       24,
+       2.1
+      ],
+      "raum": [
+       6,
+       0.5
+      ],
+      "fremd_fach": [
+       3,
+       0.3
+      ]
+     },
+     "kontext": {
+      "ziele": 368,
+      "regeln_mehrfach": {
+       "einsatzposition-abschluss": [
+        174,
+        47.3
+       ],
+       "digitalOhneTechnik": [
+        53,
+        14.4
+       ],
+       "geraetearbeit": [
+        52,
+        14.1
+       ],
+       "fachfremdOhneAnker": [
+        37,
+        10.1
+       ],
+       "motorikOhneKontext": [
+        25,
+        6.8
+       ],
+       "monolith": [
+        25,
+        6.8
+       ],
+       "anlass-fehlt-kreativ": [
+        14,
+        3.8
+       ],
+       "doppelteInstruktion": [
+        13,
+        3.5
+       ],
+       "anlass-fehlt-kontroverse": [
+        8,
+        2.2
+       ],
+       "stufeHoch": [
+        6,
+        1.6
+       ],
+       "anlass-fehlt-karikatur": [
+        2,
+        0.5
+       ],
+       "anlass-fehlt-debatte": [
+        2,
+        0.5
+       ],
+       "mindestKlasse": [
+        1,
+        0.3
+       ]
+      },
+      "allein": {
+       "einsatzposition-abschluss": [
+        174,
+        47.3
+       ],
+       "fremdVorab": [
+        19,
+        5.2
+       ],
+       "motorikOhneKontext": [
+        14,
+        3.8
+       ],
+       "monolith": [
+        14,
+        3.8
+       ],
+       "anlass-fehlt-kreativ": [
+        14,
+        3.8
+       ],
+       "doppelteInstruktion": [
+        13,
+        3.5
+       ],
+       "fachfremdOhneAnker": [
+        9,
+        2.4
+       ],
+       "anlass-fehlt-kontroverse": [
+        8,
+        2.2
+       ],
+       "stufeHoch": [
+        6,
+        1.6
+       ],
+       "anlass-fehlt-debatte": [
+        2,
+        0.5
+       ],
+       "anlass-fehlt-karikatur": [
+        1,
+        0.3
+       ],
+       "mindestKlasse": [
+        1,
+        0.3
+       ],
+       "digitalOhneTechnik": [
+        1,
+        0.3
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        53,
+        14.4
+       ],
+       "malus_unter_3": [
+        19,
+        5.2
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 3992,
+     "im_plan": [
+      790,
+      19.8
+     ],
+     "kandidat": [
+      1382,
+      34.6
+     ],
+     "kandidaten_bis_1": [
+      313,
+      7.8
+     ],
+     "katalog_bis_1": [
+      349,
+      8.7
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      990,
+      24.8
+     ],
+     "kandidaten_bis_3": [
+      581,
+      14.6
+     ],
+     "katalog_bis_3": [
+      801,
+      20.1
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      1219,
+      30.5
+     ],
+     "kandidaten_bis_5": [
+      737,
+      18.5
+     ],
+     "katalog_bis_5": [
+      1075,
+      26.9
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      1355,
+      33.9
+     ],
+     "kandidaten_bis_10": [
+      1006,
+      25.2
+     ],
+     "katalog_bis_10": [
+      1531,
+      38.4
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      1575,
+      39.5
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 0,
+     "ziele_nicht_im_katalog": 223
+    }
+   },
+   "dauer": {
+    "m2": {
+     "faelle": 987,
+     "ziele": 4215,
+     "stand": {
+      "gewaehlt": [
+       804,
+       19.1
+      ],
+      "vor_der_gewaehlten_verworfen": [
+       399,
+       9.5
+      ],
+      "danach_frei_2_5": [
+       735,
+       17.4
+      ],
+      "danach_frei_6_15": [
+       434,
+       10.3
+      ],
+      "danach_frei_ab_16": [
+       211,
+       5.0
+      ],
+      "danach_zurueckgestellt": [
+       959,
+       22.8
+      ],
+      "kein_kandidat_lernfunktion_passt": [
+       215,
+       5.1
+      ],
+      "kein_kandidat_lernfunktion_passt_nicht": [
+       458,
+       10.9
+      ],
+      "kein_kandidat_unbekannt": [
+       0,
+       0.0
+      ]
+     },
+     "gruende_mehrfach": {
+      "zurueckgestellt": [
+       374,
+       39.0
+      ],
+      "schrittzeit": [
+       338,
+       35.2
+      ],
+      "handlung": [
+       180,
+       18.8
+      ],
+      "stark": [
+       161,
+       16.8
+      ],
+      "zeit": [
+       156,
+       16.3
+      ],
+      "warnt": [
+       90,
+       9.4
+      ],
+      "fremd_fach": [
+       62,
+       6.5
+      ],
+      "technik": [
+       53,
+       5.5
+      ],
+      "spezial": [
+       48,
+       5.0
+      ],
+      "raum": [
+       33,
+       3.4
+      ]
+     },
+     "gruende_allein": {
+      "zurueckgestellt": [
+       190,
+       19.8
+      ],
+      "schrittzeit": [
+       152,
+       15.8
+      ],
+      "handlung": [
+       67,
+       7.0
+      ],
+      "warnt": [
+       50,
+       5.2
+      ],
+      "stark": [
+       41,
+       4.3
+      ],
+      "spezial": [
+       33,
+       3.4
+      ],
+      "zeit": [
+       10,
+       1.0
+      ],
+      "raum": [
+       8,
+       0.8
+      ],
+      "fremd_fach": [
+       6,
+       0.6
+      ]
+     },
+     "kontext": {
+      "ziele": 374,
+      "regeln_mehrfach": {
+       "einsatzposition-abschluss": [
+        196,
+        52.4
+       ],
+       "digitalOhneTechnik": [
+        53,
+        14.2
+       ],
+       "geraetearbeit": [
+        52,
+        13.9
+       ],
+       "fachfremdOhneAnker": [
+        31,
+        8.3
+       ],
+       "motorikOhneKontext": [
+        21,
+        5.6
+       ],
+       "monolith": [
+        13,
+        3.5
+       ],
+       "anlass-fehlt-kreativ": [
+        13,
+        3.5
+       ],
+       "doppelteInstruktion": [
+        11,
+        2.9
+       ],
+       "anlass-fehlt-kontroverse": [
+        8,
+        2.1
+       ],
+       "stufeHoch": [
+        6,
+        1.6
+       ],
+       "anlass-fehlt-karikatur": [
+        2,
+        0.5
+       ],
+       "anlass-fehlt-debatte": [
+        2,
+        0.5
+       ],
+       "methodenfamilie": [
+        1,
+        0.3
+       ],
+       "mindestKlasse": [
+        1,
+        0.3
+       ]
+      },
+      "allein": {
+       "einsatzposition-abschluss": [
+        196,
+        52.4
+       ],
+       "fremdVorab": [
+        16,
+        4.3
+       ],
+       "anlass-fehlt-kreativ": [
+        13,
+        3.5
+       ],
+       "monolith": [
+        12,
+        3.2
+       ],
+       "doppelteInstruktion": [
+        11,
+        2.9
+       ],
+       "motorikOhneKontext": [
+        10,
+        2.7
+       ],
+       "fachfremdOhneAnker": [
+        10,
+        2.7
+       ],
+       "anlass-fehlt-kontroverse": [
+        8,
+        2.1
+       ],
+       "stufeHoch": [
+        6,
+        1.6
+       ],
+       "anlass-fehlt-debatte": [
+        2,
+        0.5
+       ],
+       "anlass-fehlt-karikatur": [
+        1,
+        0.3
+       ],
+       "methodenfamilie": [
+        1,
+        0.3
+       ],
+       "mindestKlasse": [
+        1,
+        0.3
+       ],
+       "digitalOhneTechnik": [
+        1,
+        0.3
+       ]
+      },
+      "fremdVorab_und_malus": {
+       "fremdVorab": [
+        50,
+        13.4
+       ],
+       "malus_unter_3": [
+        16,
+        4.3
+       ]
+      }
+     }
+    },
+    "m3": {
+     "ziele": 3760,
+     "im_plan": [
+      800,
+      21.3
+     ],
+     "kandidat": [
+      1261,
+      33.5
+     ],
+     "kandidaten_bis_1": [
+      287,
+      7.6
+     ],
+     "katalog_bis_1": [
+      324,
+      8.6
+     ],
+     "plan_oder_kandidaten_bis_1": [
+      951,
+      25.3
+     ],
+     "kandidaten_bis_3": [
+      560,
+      14.9
+     ],
+     "katalog_bis_3": [
+      728,
+      19.4
+     ],
+     "plan_oder_kandidaten_bis_3": [
+      1166,
+      31.0
+     ],
+     "kandidaten_bis_5": [
+      709,
+      18.9
+     ],
+     "katalog_bis_5": [
+      981,
+      26.1
+     ],
+     "plan_oder_kandidaten_bis_5": [
+      1294,
+      34.4
+     ],
+     "kandidaten_bis_10": [
+      952,
+      25.3
+     ],
+     "katalog_bis_10": [
+      1387,
+      36.9
+     ],
+     "plan_oder_kandidaten_bis_10": [
+      1494,
+      39.7
+     ],
+     "faelle_ohne_werte_im_hauptschritt": 110,
+     "ziele_nicht_im_katalog": 214
+    }
+   }
+  }
+ }
+}
