@@ -70,6 +70,17 @@ Gemessen sind zuerst alle 16 Angaben gegen den Stand davor, jeweils mit Anfraget
 
 An den zurückgehaltenen Abläufen war das Ergebnis damit knapp gesichert schlechter. Fast das ganze Minus kam von Tafelbild (442 neue Pläne, 26 Treffer weniger) und Vorhersage-Aufgabe (49 neue Pläne, 10 Treffer weniger). Beide änderten an den Trainingsbeiträgen viele Pläne (65 und 93) ohne Gewinn (−0,1 und 0,0) und sind deshalb zurückgenommen. Den Anstoß dazu gab aber die Kontrollmessung. Die Nachmessung ohne diese beiden Angaben ist deshalb keine unabhängige Bestätigung.
 
+Die Fassung mit den verbleibenden 14 Angaben gegen den Stand davor:
+
+| Datensatz | verwendete Methode im Plan | Methode „passt gut“ |
+|---|---|---|
+| 325 Prüffälle, Merkmale bekannt | +3,6 (1,8 bis 6,2) | +1,2 (0,5 bis 2,1) |
+| 325 Prüffälle, Merkmale von GeistBERT gelesen | +2,6 (0,8 bis 4,9) | +1,0 (0,4 bis 1,8) |
+| 325 Prüffälle, wie im Betrieb | +1,7 (0,4 bis 3,4) | +0,6 (0,1 bis 1,2) |
+| 6.863 zurückgehaltene Abläufe | 0,0 (−0,0 bis 0,1) | 0,0 (−0,1 bis 0,2) |
+
+Sie ist nirgends gesichert schlechter und an den Prüffällen überall gesichert besser.
+
 Der Gewinn hängt an zwei Angaben: Mindestdauer des Experiments (+3,1 Punkte) und Voraussetzung des Lernspiels (+1,3). Alle übrigen liegen einzeln zwischen −0,1 und +0,1. Ein einzelner Anbieter trägt den Gewinn nicht. In 90 von 98 Beiträgen mit Experiment fehlt die Zeitangabe. Die App plant dann 45 Minuten, und 30 Minuten Mindestdauer passten dort kaum hinein.
 
 ## Lesefehler „online“ und „Distanz“
