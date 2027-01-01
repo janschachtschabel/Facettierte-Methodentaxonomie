@@ -17,6 +17,14 @@ T0: heutiger Wert am Schritt. H: Häufigkeit der Methoden in den Lehrlisten je L
 Kennzahlen je Schritt: erster freier Kandidat der App (nach dem Modell geordnet) in der Lehrliste (treffer1), einer der ersten
 vier darin (treffer4), Anteil der ersten vier darin (anteil4); dasselbe über alle wählbaren Methoden (ohne Sperren).
 Fünf Falten über die Abläufe (Seed 42); L2 je Variante nach dem Mittel von treffer1 über die Falten.
+
+F, echte Stunden (lehrdaten/PLAN.md, Abschnitt F): --wlo-lernen=<lehrdaten-wlo.jsonl> --wlo-ziele=<wlo-ziele.jsonl>
+--omega=1,3,10 [--mu=0.1,0.2,0.35,0.5] [--lambda=1e-3] [--wlo-tabellen=<präfix>] [--varianten=]
+  WLO-Schritte lernen mit Gewicht ω neben den Lehrlisten (Ziel je Schritt gleich verteilt über die verwendeten Methoden).
+  Falten: WLO nach der Falte des Falls (falten-a2, nach Anbieter), Lehrfälle wie oben; Falte f lernt an Lehrfällen und
+  WLO-Fällen außerhalb von f und misst an beiden in f. Kennzahlen je ω (ω = 0: nur Lehrlisten): Treffer 1 an WLO und an den
+  Lehrlisten, für das gelernte Modell und für die Mischung „heute + μ·c·Zeilen“ (c wie l7_mischung.py). Mit --wlo-tabellen
+  je ω die Tabellen der fünf Falten (<präfix>-w<ω>-f<f>.json) und an allen Fällen (<präfix>-w<ω>-alle.json), Rechenweise T1.
 """
 import collections
 import hashlib
@@ -31,7 +39,7 @@ from scipy.optimize import minimize
 arg = [x for x in sys.argv[1:] if not x.startswith('--')]
 opt = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
 daten_p, listen_p, merk_p, aus_p = arg[:4]
-VARIANTEN = opt.get('varianten', 'T0,H,T1,T2').split(',')
+VARIANTEN = [v for v in opt.get('varianten', 'T0,H,T1,T2').split(',') if v]
 GITTER = [float(x) for x in opt.get('gitter', '1e-5,1e-4,1e-3,1e-2,1e-1').split(',')]
 KURVE = [int(x) for x in opt.get('kurve', '').split(',') if x]
 t0_uhr = time.time()
@@ -42,6 +50,12 @@ for lp in listen_p.split(','):
     for z in open(lp, encoding='utf8'):
         d = json.loads(z)
         listen[d['fall']] = {x['nr']: x['k'] for x in d['schritte']}
+GLEICH = set()  # Fälle mit gleich verteiltem Ziel (WLO: verwendete Methoden ohne Rangfolge)
+for lp in [x for x in opt.get('wlo-ziele', '').split(',') if x]:
+    for z in open(lp, encoding='utf8'):
+        d = json.loads(z)
+        listen[d['fall']] = {x['nr']: x['k'] for x in d['schritte']}
+        GLEICH.add(d['fall'])
 MM = json.load(open(merk_p, encoding='utf8'))
 METH = sorted(MM)
 MI = {k: i for i, k in enumerate(METH)}
@@ -64,7 +78,7 @@ def stelle(i, n):
 schritte = []  # je Schritt: fall, x_schritt, x_stunde, waehlbar, stw, pw, wert, frei_vor, frei_nach, ziel
 zaehl = collections.Counter()
 QUELLEN = [(p, 'train') for p in daten_p.split(',')] + [(p, 'wlo') for p in opt.get('wlo', '').split(',') if p] + \
-    [(p, 'mess') for p in opt.get('mess', '').split(',') if p]
+    [(p, 'mess') for p in opt.get('mess', '').split(',') if p] + [(p, 'wlol') for p in opt.get('wlo-lernen', '').split(',') if p]
 for p, rolle in QUELLEN:
     for z in open(p, encoding='utf8'):
         d = json.loads(z)
@@ -99,7 +113,7 @@ for p, rolle in QUELLEN:
 zaehl['schritte_gelernt'] = len(schritte)
 faelle = sorted({s['fall'] for s in schritte if s['rolle'] == 'train'})
 zaehl['faelle'] = len(faelle)
-for r in ('wlo', 'mess'):
+for r in ('wlo', 'mess', 'wlol'):
     zaehl[f'schritte_{r}'] = sum(s['rolle'] == r for s in schritte)
     zaehl[f'faelle_{r}'] = len({s['fall'] for s in schritte if s['rolle'] == r})
 print(dict(zaehl), f'{time.time() - t0_uhr:.0f}s', flush=True)
@@ -144,7 +158,7 @@ for i, s in enumerate(schritte):
         T0W[i, j] = c if c is not None else (a or 0) + b
     for r, k in enumerate(s['frei_vor']):
         FREI[i, MI[k]] = r
-    z = np.array([1 / (r + 1) for r in range(len(s['ziel']))])
+    z = np.ones(len(s['ziel'])) if s['fall'] in GLEICH else np.array([1 / (r + 1) for r in range(len(s['ziel']))])
     for k, g in zip(s['ziel'], z / z.sum()):
         Q[i, MI[k]] = g
 ZIEL = Q > 0
@@ -220,12 +234,14 @@ def kennzahlen(score, idx):
 
 
 # ---------------------------------------------------------------- Lernen
-def lerne(X, idx, lam):
-    """β, γ, b (K), G (Dx × Df) an den Schritten idx; gibt eine Wertfunktion für alle Schritte zurück."""
+def lerne(X, idx, lam, gew=None):
+    """β, γ, b (K), G (Dx × Df) an den Schritten idx (gew: Gewicht je Schritt, sonst 1); Wertfunktion für alle Schritte."""
     Xi, Mk, Qi, Mi = X[idx], M, Q[idx], MASK[idx]
     S0, P0 = STW[idx], PW[idx]
     dx, df = X.shape[1], M.shape[1]
-    n = len(idx)
+    wi = np.ones(len(idx)) if gew is None else np.asarray(gew, float)
+    Qi = Qi * wi[:, None]
+    n = float(wi.sum())
     MTc = Mk.T.tocsr()  # df × K
     XiT = Xi.T.tocsr()
 
@@ -243,7 +259,7 @@ def lerne(X, idx, lam):
         P = E / Z
         logp = S - mx - np.log(Z)
         loss = -float(np.sum(np.where(Qi > 0, Qi * logp, 0))) / n + lam * (float((G * G).sum()) + float((b * b).sum()))
-        R = (P - Qi) / n
+        R = (P * wi[:, None] - Qi) / n
         R[~Mi] = 0
         gW = np.asarray(XiT @ R)  # dx × K
         gG = np.asarray(MTc @ gW.T).T + 2 * lam * G  # dx × df
@@ -377,6 +393,71 @@ if 'tabelle' in opt:
         for ziel in [opt['tabelle'].replace('.json', f'-{v}.json')] + ([opt['tabelle']] if v == bester else []):
             json.dump(tab, open(ziel, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)
         ergebnis['tabelle'][v] = {'zeilen': len(gew), 'gewichte': sum(len(z) for z in gew.values()), 'iter': m['iter']}
+
+if 'omega' in opt:
+    # ------------------------------------------------------------ F: echte Stunden neben den Lehrlisten
+    lam = float(opt.get('lambda', 1e-3))
+    MU = [float(x) for x in opt.get('mu', '0.1,0.2,0.35,0.5').split(',')]
+    OMEGA = [0.0] + [float(x) for x in opt['omega'].split(',')]
+    IST_W = ROLLE == 'wlol'
+    FREIM = np.isfinite(FREI)
+
+    def faktor_c(R, idx):
+        vh, vr = [], []
+        for i in idx:
+            j = FREIM[i]
+            if j.sum() > 1:
+                vh.append(T0W[i, j].var())
+                vr.append(R[i, j].var())
+        return float(np.sqrt(np.mean(vh)) / np.sqrt(max(np.mean(vr), 1e-12)))
+
+    def tabelle_t1(m, omega, c):
+        G = m['G']
+        gew = {}
+        for i, x in enumerate(XS):
+            zeile = {FEAT[j]: round(float(G[i, j]), 4) for j in np.nonzero(G[i])[0]}
+            if zeile:
+                gew[x] = dict(sorted(zeile.items(), key=lambda z: -abs(z[1])))
+        return {'version': 1, 'variante': 'T1', 'lambda': lam, 'omega': omega, 'c': round(c, 4), 'faelle': len(faelle), 'schritte': N,
+                'beta': round(float(m['beta']), 4), 'gamma': round(float(m['gamma']), 4),
+                'hinweis': 'T1 mit echten WLO-Stunden (Gewicht omega) neben den Lehrlisten; Rechenweise RECHENWEISE.md, Mischung l7_mischung.py',
+                'grund': {METH[j]: round(float(m['b'][j]), 4) for j in range(K)}, 'gewichte': gew}
+
+    fw = {}
+    base_w = [kennzahlen(T0W, np.where(IST_W & (WFALTE == fo))[0])['frei']['treffer1'] for fo in range(5)]
+    base_l = [kennzahlen(T0W, np.where(S_FALTE == fo)[0])['frei']['treffer1'] for fo in range(5)]
+    fw['heute'] = {'wlo_treffer1': round(float(np.mean(base_w)), 2), 'lehr_treffer1': round(float(np.mean(base_l)), 2),
+                   'wlo_falten': base_w}
+    for om in OMEGA:
+        e = {'rein': {'wlo': [], 'lehr': []}, **{f'mu{mu:g}': {'wlo': [], 'lehr': []} for mu in MU}, 'c': []}
+        for fo in range(5):
+            lern = np.where(((S_FALTE != fo) & (S_FALTE >= 0)) | (IST_W & (WFALTE != fo) & (WFALTE >= 0) & (om > 0)))[0]
+            tw, tl = np.where(IST_W & (WFALTE == fo))[0], np.where(S_FALTE == fo)[0]
+            m = lerne(X1, lern, lam, np.where(IST_W[lern], om, 1.0))
+            R = np.asarray(X1 @ np.asarray(M @ m['G'].T).T)
+            c = faktor_c(R, lern[~IST_W[lern]])
+            e['c'].append(round(c, 4))
+            sc = werte(m, X1)
+            e['rein']['wlo'].append(kennzahlen(sc, tw)['frei']['treffer1'])
+            e['rein']['lehr'].append(kennzahlen(sc, tl)['frei']['treffer1'])
+            for mu in MU:
+                sm = T0W + mu * c * R
+                e[f'mu{mu:g}']['wlo'].append(kennzahlen(sm, tw)['frei']['treffer1'])
+                e[f'mu{mu:g}']['lehr'].append(kennzahlen(sm, tl)['frei']['treffer1'])
+            if 'wlo-tabellen' in opt and om > 0:
+                json.dump(tabelle_t1(m, om, c), open(f"{opt['wlo-tabellen']}-w{om:g}-f{fo}.json", 'w', encoding='utf8', newline='\n'), ensure_ascii=False)
+            print('F', om, fo, e['rein']['wlo'][-1], e['rein']['lehr'][-1], f'{time.time() - t0_uhr:.0f}s', flush=True)
+        fw[f'omega{om:g}'] = {k: ({q: {'mittel': round(float(np.mean(v[q])), 2), 'falten': v[q]} for q in v} if k != 'c' else v) for k, v in e.items()}
+        print('F', om, json.dumps({k: (v['wlo']['mittel'], v['lehr']['mittel']) for k, v in fw[f'omega{om:g}'].items() if k != 'c'}), flush=True)
+        if 'wlo-tabellen' in opt and om > 0:
+            alle = np.where((S_FALTE >= 0) | (IST_W & (WFALTE >= 0)))[0]
+            m = lerne(X1, alle, lam, np.where(IST_W[alle], om, 1.0))
+            R = np.asarray(X1 @ np.asarray(M @ m['G'].T).T)
+            c = faktor_c(R, alle[~IST_W[alle]])
+            json.dump(tabelle_t1(m, om, c), open(f"{opt['wlo-tabellen']}-w{om:g}-alle.json", 'w', encoding='utf8', newline='\n'), ensure_ascii=False)
+    ergebnis['echte_stunden'] = {'lambda': lam, 'wlo_schritte': int(IST_W.sum()), 'wlo_faelle': len({s['fall'] for s in schritte if s['rolle'] == 'wlol'}),
+                                 'hinweis': 'Treffer 1 (frei): erster freier Kandidat unter den Zielen; WLO: verwendete Methoden des Beitrags '
+                                            'mit passender Lernfunktion; gemessen nur in der zurückgehaltenen Falte', **fw}
 
 ergebnis['sekunden'] = round(time.time() - t0_uhr)
 json.dump(ergebnis, open(aus_p, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)

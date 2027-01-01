@@ -1,0 +1,36 @@
+{
+ "leser-M1-neu": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 9.96,
+   "mit": 9.63,
+   "gegen": [
+    -0.33,
+    -1.69,
+    0.63
+   ],
+   "faelle_geaendert": 4,
+   "passt_gut_gepaart": [
+    183,
+    39.8,
+    40.0
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 10.45,
+   "mit": 10.45,
+   "gegen": [
+    0.0,
+    -0.88,
+    0.76
+   ],
+   "faelle_geaendert": 3,
+   "passt_gut_gepaart": [
+    186,
+    40.1,
+    40.9
+   ]
+  }
+ }
+}

@@ -1,0 +1,1687 @@
+{
+ "bereich": "[Wert, 2,5 %, 97,5 %] in Prozent bzw. Prozentpunkten, 2.000 Ziehungen über Anbieter (WLO) bzw. Abläufe, Seed 42",
+ "saetze": {
+  "wlo": {
+   "faelle": 150,
+   "alle_schritte": {
+    "aus": {
+     "schritte": 629,
+     "passt_gut": [
+      44.7,
+      36.0,
+      53.4
+     ],
+     "gut_oder_anpassung": [
+      90.1,
+      85.7,
+      93.8
+     ]
+    },
+    "var": {
+     "schritte": 629,
+     "passt_gut": [
+      46.4,
+      38.0,
+      54.6
+     ],
+     "gut_oder_anpassung": [
+      91.4,
+      87.1,
+      94.6
+     ],
+     "gegen_aus_passt_gut": [
+      1.7,
+      0.0,
+      3.7
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.3,
+      -0.5,
+      2.7
+     ],
+     "gleich_wie_aus": 89.0
+    },
+    "opus": {
+     "schritte": 629,
+     "passt_gut": [
+      90.0,
+      87.0,
+      91.9
+     ],
+     "gut_oder_anpassung": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "gegen_aus_passt_gut": [
+      45.3,
+      35.6,
+      54.0
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      9.9,
+      6.2,
+      14.3
+     ],
+     "gleich_wie_aus": 20.2
+    },
+    "zufall": {
+     "schritte": 629,
+     "passt_gut": [
+      3.5,
+      2.1,
+      5.8
+     ],
+     "gut_oder_anpassung": [
+      32.9,
+      29.4,
+      39.0
+     ],
+     "gegen_aus_passt_gut": [
+      -41.2,
+      -48.9,
+      -33.1
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      -57.2,
+      -61.1,
+      -51.1
+     ],
+     "gleich_wie_aus": 0.0
+    },
+    "M2": {
+     "schritte": 629,
+     "passt_gut": [
+      46.6,
+      37.8,
+      54.8
+     ],
+     "gut_oder_anpassung": [
+      90.8,
+      86.0,
+      94.5
+     ],
+     "gegen_aus_passt_gut": [
+      1.9,
+      0.5,
+      3.5
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.6,
+      -0.1,
+      1.5
+     ],
+     "gleich_wie_aus": 94.0
+    },
+    "M1": {
+     "schritte": 629,
+     "passt_gut": [
+      45.9,
+      36.6,
+      54.7
+     ],
+     "gut_oder_anpassung": [
+      90.9,
+      86.1,
+      94.4
+     ],
+     "gegen_aus_passt_gut": [
+      1.3,
+      0.0,
+      2.2
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.8,
+      0.0,
+      1.3
+     ],
+     "gleich_wie_aus": 93.8
+    }
+   },
+   "hauptschritte": {
+    "aus": {
+     "schritte": 291,
+     "passt_gut": [
+      39.9,
+      29.4,
+      51.2
+     ],
+     "gut_oder_anpassung": [
+      84.2,
+      79.0,
+      89.2
+     ]
+    },
+    "var": {
+     "schritte": 291,
+     "passt_gut": [
+      41.9,
+      30.9,
+      53.5
+     ],
+     "gut_oder_anpassung": [
+      86.3,
+      80.5,
+      91.3
+     ],
+     "gegen_aus_passt_gut": [
+      2.1,
+      0.0,
+      4.4
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      2.1,
+      -1.2,
+      5.0
+     ],
+     "gleich_wie_aus": 81.1
+    },
+    "opus": {
+     "schritte": 291,
+     "passt_gut": [
+      88.3,
+      83.9,
+      91.4
+     ],
+     "gut_oder_anpassung": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "gegen_aus_passt_gut": [
+      48.5,
+      36.0,
+      59.0
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      15.8,
+      10.8,
+      21.0
+     ],
+     "gleich_wie_aus": 21.0
+    },
+    "zufall": {
+     "schritte": 291,
+     "passt_gut": [
+      3.1,
+      1.6,
+      4.9
+     ],
+     "gut_oder_anpassung": [
+      24.1,
+      19.5,
+      29.0
+     ],
+     "gegen_aus_passt_gut": [
+      -36.8,
+      -47.4,
+      -27.0
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      -60.1,
+      -66.2,
+      -54.2
+     ],
+     "gleich_wie_aus": 0.0
+    },
+    "M2": {
+     "schritte": 291,
+     "passt_gut": [
+      41.9,
+      31.6,
+      54.1
+     ],
+     "gut_oder_anpassung": [
+      85.2,
+      79.4,
+      90.7
+     ],
+     "gegen_aus_passt_gut": [
+      2.1,
+      0.7,
+      4.5
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.0,
+      -0.5,
+      2.6
+     ],
+     "gleich_wie_aus": 94.2
+    },
+    "M1": {
+     "schritte": 291,
+     "passt_gut": [
+      40.9,
+      29.9,
+      52.9
+     ],
+     "gut_oder_anpassung": [
+      85.6,
+      79.9,
+      90.4
+     ],
+     "gegen_aus_passt_gut": [
+      1.0,
+      -0.4,
+      2.8
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.4,
+      0.0,
+      2.5
+     ],
+     "gleich_wie_aus": 93.8
+    }
+   },
+   "gruende_passt_nicht_woerter": {
+    "aus": [
+     [
+      "einzelarbeit",
+      7
+     ],
+     [
+      "ziel",
+      5
+     ],
+     [
+      "wiederkehrendes",
+      5
+     ],
+     [
+      "quelle",
+      4
+     ],
+     [
+      "ohne",
+      4
+     ],
+     [
+      "verfehlt",
+      4
+     ],
+     [
+      "ersetzt",
+      4
+     ],
+     [
+      "text",
+      3
+     ],
+     [
+      "film",
+      3
+     ],
+     [
+      "unpassend",
+      3
+     ],
+     [
+      "widerspricht",
+      3
+     ],
+     [
+      "äußern",
+      3
+     ]
+    ],
+    "var": [
+     [
+      "film",
+      6
+     ],
+     [
+      "quelle",
+      5
+     ],
+     [
+      "wiederkehrendes",
+      5
+     ],
+     [
+      "minuten",
+      4
+     ],
+     [
+      "ersetzt",
+      4
+     ],
+     [
+      "einzelarbeit",
+      4
+     ],
+     [
+      "text",
+      3
+     ],
+     [
+      "unpassend",
+      3
+     ],
+     [
+      "verfehlt",
+      3
+     ],
+     [
+      "äußern",
+      3
+     ],
+     [
+      "format",
+      3
+     ],
+     [
+      "streitfrage",
+      3
+     ]
+    ],
+    "opus": [],
+    "zufall": [
+     [
+      "minuten",
+      65
+     ],
+     [
+      "verfehlt",
+      45
+     ],
+     [
+      "ziel",
+      30
+     ],
+     [
+      "aufwendig",
+      29
+     ],
+     [
+      "zeit",
+      27
+     ],
+     [
+      "unpassend",
+      24
+     ],
+     [
+      "lang",
+      22
+     ],
+     [
+      "fünf",
+      21
+     ],
+     [
+      "bezug",
+      14
+     ],
+     [
+      "thema",
+      14
+     ],
+     [
+      "ohne",
+      14
+     ],
+     [
+      "einzelarbeit",
+      14
+     ]
+    ],
+    "M2": [
+     [
+      "einzelarbeit",
+      6
+     ],
+     [
+      "ziel",
+      5
+     ],
+     [
+      "wiederkehrendes",
+      5
+     ],
+     [
+      "quelle",
+      4
+     ],
+     [
+      "ohne",
+      4
+     ],
+     [
+      "minuten",
+      4
+     ],
+     [
+      "verfehlt",
+      4
+     ],
+     [
+      "ersetzt",
+      4
+     ],
+     [
+      "text",
+      3
+     ],
+     [
+      "film",
+      3
+     ],
+     [
+      "bildbetrachtung",
+      3
+     ],
+     [
+      "äußern",
+      3
+     ]
+    ],
+    "M1": [
+     [
+      "einzelarbeit",
+      7
+     ],
+     [
+      "ziel",
+      5
+     ],
+     [
+      "wiederkehrendes",
+      5
+     ],
+     [
+      "quelle",
+      4
+     ],
+     [
+      "ohne",
+      4
+     ],
+     [
+      "verfehlt",
+      4
+     ],
+     [
+      "ersetzt",
+      4
+     ],
+     [
+      "text",
+      3
+     ],
+     [
+      "film",
+      3
+     ],
+     [
+      "unpassend",
+      3
+     ],
+     [
+      "minuten",
+      3
+     ],
+     [
+      "widerspricht",
+      3
+     ]
+    ]
+   }
+  },
+  "zurueck": {
+   "faelle": 150,
+   "alle_schritte": {
+    "aus": {
+     "schritte": 714,
+     "passt_gut": [
+      55.2,
+      51.6,
+      58.9
+     ],
+     "gut_oder_anpassung": [
+      90.8,
+      89.0,
+      92.6
+     ]
+    },
+    "var": {
+     "schritte": 714,
+     "passt_gut": [
+      55.5,
+      52.0,
+      59.2
+     ],
+     "gut_oder_anpassung": [
+      91.2,
+      89.4,
+      92.9
+     ],
+     "gegen_aus_passt_gut": [
+      0.3,
+      -0.7,
+      1.3
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.4,
+      -0.1,
+      1.0
+     ],
+     "gleich_wie_aus": 97.6
+    },
+    "opus": {
+     "schritte": 714,
+     "passt_gut": [
+      89.4,
+      87.0,
+      91.6
+     ],
+     "gut_oder_anpassung": [
+      99.7,
+      99.3,
+      100.0
+     ],
+     "gegen_aus_passt_gut": [
+      34.2,
+      29.4,
+      38.9
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      9.0,
+      7.1,
+      10.8
+     ],
+     "gleich_wie_aus": 25.6
+    },
+    "zufall": {
+     "schritte": 714,
+     "passt_gut": [
+      2.8,
+      1.6,
+      4.1
+     ],
+     "gut_oder_anpassung": [
+      31.0,
+      27.5,
+      34.4
+     ],
+     "gegen_aus_passt_gut": [
+      -52.4,
+      -56.5,
+      -48.7
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      -59.8,
+      -63.9,
+      -55.7
+     ],
+     "gleich_wie_aus": 0.0
+    },
+    "M2": {
+     "schritte": 714,
+     "passt_gut": [
+      56.4,
+      52.9,
+      60.1
+     ],
+     "gut_oder_anpassung": [
+      91.3,
+      89.5,
+      93.2
+     ],
+     "gegen_aus_passt_gut": [
+      1.3,
+      0.3,
+      2.4
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.6,
+      0.1,
+      1.1
+     ],
+     "gleich_wie_aus": 94.7
+    },
+    "M1": {
+     "schritte": 714,
+     "passt_gut": [
+      57.3,
+      53.5,
+      61.2
+     ],
+     "gut_oder_anpassung": [
+      91.6,
+      89.9,
+      93.3
+     ],
+     "gegen_aus_passt_gut": [
+      2.1,
+      0.8,
+      3.4
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.8,
+      0.3,
+      1.5
+     ],
+     "gleich_wie_aus": 94.8
+    }
+   },
+   "hauptschritte": {
+    "aus": {
+     "schritte": 331,
+     "passt_gut": [
+      46.2,
+      41.1,
+      51.6
+     ],
+     "gut_oder_anpassung": [
+      83.4,
+      79.7,
+      87.1
+     ]
+    },
+    "var": {
+     "schritte": 331,
+     "passt_gut": [
+      47.1,
+      42.0,
+      52.4
+     ],
+     "gut_oder_anpassung": [
+      84.6,
+      81.0,
+      88.1
+     ],
+     "gegen_aus_passt_gut": [
+      0.9,
+      -1.2,
+      3.1
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.2,
+      0.3,
+      2.4
+     ],
+     "gleich_wie_aus": 95.5
+    },
+    "opus": {
+     "schritte": 331,
+     "passt_gut": [
+      90.3,
+      87.2,
+      93.3
+     ],
+     "gut_oder_anpassung": [
+      99.7,
+      99.1,
+      100.0
+     ],
+     "gegen_aus_passt_gut": [
+      44.1,
+      37.5,
+      50.1
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      16.3,
+      12.5,
+      20.1
+     ],
+     "gleich_wie_aus": 23.9
+    },
+    "zufall": {
+     "schritte": 331,
+     "passt_gut": [
+      2.4,
+      0.9,
+      4.1
+     ],
+     "gut_oder_anpassung": [
+      26.3,
+      21.2,
+      31.5
+     ],
+     "gegen_aus_passt_gut": [
+      -43.8,
+      -49.5,
+      -38.3
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      -57.1,
+      -63.7,
+      -50.3
+     ],
+     "gleich_wie_aus": 0.0
+    },
+    "M2": {
+     "schritte": 331,
+     "passt_gut": [
+      48.6,
+      43.4,
+      54.1
+     ],
+     "gut_oder_anpassung": [
+      84.3,
+      80.7,
+      87.9
+     ],
+     "gegen_aus_passt_gut": [
+      2.4,
+      0.6,
+      4.3
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.9,
+      0.0,
+      2.1
+     ],
+     "gleich_wie_aus": 94.3
+    },
+    "M1": {
+     "schritte": 331,
+     "passt_gut": [
+      49.8,
+      44.6,
+      55.4
+     ],
+     "gut_oder_anpassung": [
+      84.9,
+      81.4,
+      88.3
+     ],
+     "gegen_aus_passt_gut": [
+      3.6,
+      1.5,
+      5.9
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.5,
+      0.3,
+      2.8
+     ],
+     "gleich_wie_aus": 93.1
+    }
+   },
+   "gruende_passt_nicht_woerter": {
+    "aus": [
+     [
+      "gesprächsvorbereitung",
+      10
+     ],
+     [
+      "verfehlt",
+      8
+     ],
+     [
+      "rollenspiel",
+      8
+     ],
+     [
+      "rechnen",
+      6
+     ],
+     [
+      "ziel",
+      5
+     ],
+     [
+      "rollenspielvorbereitung",
+      4
+     ],
+     [
+      "maßstab",
+      3
+     ],
+     [
+      "vorbereitung",
+      3
+     ],
+     [
+      "fall",
+      3
+     ],
+     [
+      "aufgabe",
+      3
+     ],
+     [
+      "abstrakt",
+      2
+     ],
+     [
+      "kinder",
+      2
+     ]
+    ],
+    "var": [
+     [
+      "gesprächsvorbereitung",
+      9
+     ],
+     [
+      "verfehlt",
+      8
+     ],
+     [
+      "rollenspiel",
+      8
+     ],
+     [
+      "ziel",
+      5
+     ],
+     [
+      "rechnen",
+      5
+     ],
+     [
+      "rollenspielvorbereitung",
+      4
+     ],
+     [
+      "maßstab",
+      3
+     ],
+     [
+      "vorbereitung",
+      3
+     ],
+     [
+      "fall",
+      3
+     ],
+     [
+      "wiederkehrendes",
+      3
+     ],
+     [
+      "aufgabe",
+      3
+     ],
+     [
+      "abstrakt",
+      2
+     ]
+    ],
+    "opus": [
+     [
+      "einführungsstunde",
+      1
+     ],
+     [
+      "vorwissen",
+      1
+     ],
+     [
+      "letzten",
+      1
+     ],
+     [
+      "stunden",
+      1
+     ],
+     [
+      "abrufbar",
+      1
+     ],
+     [
+      "niveaustufen",
+      1
+     ],
+     [
+      "unnötig",
+      1
+     ],
+     [
+      "gruppen",
+      1
+     ],
+     [
+      "sollen",
+      1
+     ],
+     [
+      "gemeinsam",
+      1
+     ],
+     [
+      "wechselnde",
+      1
+     ],
+     [
+      "plätze",
+      1
+     ]
+    ],
+    "zufall": [
+     [
+      "minuten",
+      78
+     ],
+     [
+      "verfehlt",
+      52
+     ],
+     [
+      "aufwendig",
+      45
+     ],
+     [
+      "unpassend",
+      42
+     ],
+     [
+      "ohne",
+      29
+     ],
+     [
+      "klasse",
+      27
+     ],
+     [
+      "vorwissen",
+      24
+     ],
+     [
+      "bezug",
+      23
+     ],
+     [
+      "lang",
+      22
+     ],
+     [
+      "ziel",
+      20
+     ],
+     [
+      "zeit",
+      20
+     ],
+     [
+      "fünf",
+      19
+     ]
+    ],
+    "M2": [
+     [
+      "gesprächsvorbereitung",
+      10
+     ],
+     [
+      "verfehlt",
+      8
+     ],
+     [
+      "rollenspiel",
+      8
+     ],
+     [
+      "ziel",
+      6
+     ],
+     [
+      "rechnen",
+      6
+     ],
+     [
+      "rollenspielvorbereitung",
+      4
+     ],
+     [
+      "maßstab",
+      3
+     ],
+     [
+      "vorbereitung",
+      3
+     ],
+     [
+      "fall",
+      3
+     ],
+     [
+      "aufgabe",
+      3
+     ],
+     [
+      "kinder",
+      2
+     ],
+     [
+      "maßstabsvergleich",
+      2
+     ]
+    ],
+    "M1": [
+     [
+      "gesprächsvorbereitung",
+      10
+     ],
+     [
+      "rollenspiel",
+      8
+     ],
+     [
+      "verfehlt",
+      7
+     ],
+     [
+      "ziel",
+      5
+     ],
+     [
+      "rechnen",
+      5
+     ],
+     [
+      "rollenspielvorbereitung",
+      4
+     ],
+     [
+      "maßstab",
+      3
+     ],
+     [
+      "vorbereitung",
+      3
+     ],
+     [
+      "fall",
+      3
+     ],
+     [
+      "aufgabe",
+      3
+     ],
+     [
+      "kinder",
+      2
+     ],
+     [
+      "maßstabsvergleich",
+      2
+     ]
+    ]
+   }
+  },
+  "alle": {
+   "faelle": 300,
+   "alle_schritte": {
+    "aus": {
+     "schritte": 1343,
+     "passt_gut": [
+      50.3,
+      45.5,
+      55.1
+     ],
+     "gut_oder_anpassung": [
+      90.5,
+      88.3,
+      92.4
+     ]
+    },
+    "var": {
+     "schritte": 1343,
+     "passt_gut": [
+      51.2,
+      46.7,
+      55.8
+     ],
+     "gut_oder_anpassung": [
+      91.3,
+      89.3,
+      93.0
+     ],
+     "gegen_aus_passt_gut": [
+      1.0,
+      -0.1,
+      2.0
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.8,
+      0.0,
+      1.7
+     ],
+     "gleich_wie_aus": 93.6
+    },
+    "opus": {
+     "schritte": 1343,
+     "passt_gut": [
+      89.7,
+      87.7,
+      91.2
+     ],
+     "gut_oder_anpassung": [
+      99.9,
+      99.6,
+      100.0
+     ],
+     "gegen_aus_passt_gut": [
+      39.4,
+      33.8,
+      44.3
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      9.4,
+      7.4,
+      11.6
+     ],
+     "gleich_wie_aus": 23.1
+    },
+    "zufall": {
+     "schritte": 1343,
+     "passt_gut": [
+      3.1,
+      2.2,
+      4.2
+     ],
+     "gut_oder_anpassung": [
+      31.9,
+      29.4,
+      34.7
+     ],
+     "gegen_aus_passt_gut": [
+      -47.1,
+      -51.9,
+      -42.9
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      -58.6,
+      -61.5,
+      -55.4
+     ],
+     "gleich_wie_aus": 0.0
+    },
+    "M2": {
+     "schritte": 1343,
+     "passt_gut": [
+      51.8,
+      47.2,
+      56.7
+     ],
+     "gut_oder_anpassung": [
+      91.1,
+      88.8,
+      93.0
+     ],
+     "gegen_aus_passt_gut": [
+      1.6,
+      0.7,
+      2.5
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.6,
+      0.2,
+      1.1
+     ],
+     "gleich_wie_aus": 94.3
+    },
+    "M1": {
+     "schritte": 1343,
+     "passt_gut": [
+      52.0,
+      46.9,
+      57.1
+     ],
+     "gut_oder_anpassung": [
+      91.3,
+      89.0,
+      93.2
+     ],
+     "gegen_aus_passt_gut": [
+      1.7,
+      0.9,
+      2.5
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      0.8,
+      0.4,
+      1.3
+     ],
+     "gleich_wie_aus": 94.3
+    }
+   },
+   "hauptschritte": {
+    "aus": {
+     "schritte": 622,
+     "passt_gut": [
+      43.2,
+      37.6,
+      49.1
+     ],
+     "gut_oder_anpassung": [
+      83.8,
+      80.9,
+      86.7
+     ]
+    },
+    "var": {
+     "schritte": 622,
+     "passt_gut": [
+      44.7,
+      39.1,
+      50.8
+     ],
+     "gut_oder_anpassung": [
+      85.4,
+      82.4,
+      88.3
+     ],
+     "gegen_aus_passt_gut": [
+      1.4,
+      -0.2,
+      3.0
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.6,
+      0.0,
+      3.2
+     ],
+     "gleich_wie_aus": 88.7
+    },
+    "opus": {
+     "schritte": 622,
+     "passt_gut": [
+      89.4,
+      86.9,
+      91.6
+     ],
+     "gut_oder_anpassung": [
+      99.8,
+      99.4,
+      100.0
+     ],
+     "gegen_aus_passt_gut": [
+      46.1,
+      39.8,
+      52.1
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      16.1,
+      13.1,
+      19.0
+     ],
+     "gleich_wie_aus": 22.5
+    },
+    "zufall": {
+     "schritte": 622,
+     "passt_gut": [
+      2.7,
+      1.7,
+      4.0
+     ],
+     "gut_oder_anpassung": [
+      25.2,
+      22.0,
+      28.7
+     ],
+     "gegen_aus_passt_gut": [
+      -40.5,
+      -46.3,
+      -35.1
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      -58.5,
+      -63.0,
+      -53.8
+     ],
+     "gleich_wie_aus": 0.0
+    },
+    "M2": {
+     "schritte": 622,
+     "passt_gut": [
+      45.5,
+      39.6,
+      51.5
+     ],
+     "gut_oder_anpassung": [
+      84.7,
+      81.6,
+      87.6
+     ],
+     "gegen_aus_passt_gut": [
+      2.3,
+      1.1,
+      3.8
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.0,
+      0.2,
+      1.8
+     ],
+     "gleich_wie_aus": 94.2
+    },
+    "M1": {
+     "schritte": 622,
+     "passt_gut": [
+      45.7,
+      39.4,
+      52.0
+     ],
+     "gut_oder_anpassung": [
+      85.2,
+      82.2,
+      88.0
+     ],
+     "gegen_aus_passt_gut": [
+      2.4,
+      1.0,
+      4.1
+     ],
+     "gegen_aus_gut_oder_anpassung": [
+      1.4,
+      0.6,
+      2.3
+     ],
+     "gleich_wie_aus": 93.4
+    }
+   },
+   "gruende_passt_nicht_woerter": {
+    "aus": [
+     [
+      "verfehlt",
+      12
+     ],
+     [
+      "ziel",
+      10
+     ],
+     [
+      "gesprächsvorbereitung",
+      10
+     ],
+     [
+      "rollenspiel",
+      9
+     ],
+     [
+      "einzelarbeit",
+      7
+     ],
+     [
+      "wiederkehrendes",
+      7
+     ],
+     [
+      "rechnen",
+      6
+     ],
+     [
+      "ohne",
+      5
+     ],
+     [
+      "unpassend",
+      5
+     ],
+     [
+      "fall",
+      5
+     ],
+     [
+      "quelle",
+      4
+     ],
+     [
+      "widerspricht",
+      4
+     ]
+    ],
+    "var": [
+     [
+      "verfehlt",
+      11
+     ],
+     [
+      "gesprächsvorbereitung",
+      9
+     ],
+     [
+      "wiederkehrendes",
+      8
+     ],
+     [
+      "rollenspiel",
+      8
+     ],
+     [
+      "ziel",
+      7
+     ],
+     [
+      "film",
+      6
+     ],
+     [
+      "quelle",
+      5
+     ],
+     [
+      "minuten",
+      5
+     ],
+     [
+      "unpassend",
+      5
+     ],
+     [
+      "streitfrage",
+      5
+     ],
+     [
+      "rechnen",
+      5
+     ],
+     [
+      "ersetzt",
+      4
+     ]
+    ],
+    "opus": [
+     [
+      "einführungsstunde",
+      1
+     ],
+     [
+      "vorwissen",
+      1
+     ],
+     [
+      "letzten",
+      1
+     ],
+     [
+      "stunden",
+      1
+     ],
+     [
+      "abrufbar",
+      1
+     ],
+     [
+      "niveaustufen",
+      1
+     ],
+     [
+      "unnötig",
+      1
+     ],
+     [
+      "gruppen",
+      1
+     ],
+     [
+      "sollen",
+      1
+     ],
+     [
+      "gemeinsam",
+      1
+     ],
+     [
+      "wechselnde",
+      1
+     ],
+     [
+      "plätze",
+      1
+     ]
+    ],
+    "zufall": [
+     [
+      "minuten",
+      143
+     ],
+     [
+      "verfehlt",
+      97
+     ],
+     [
+      "aufwendig",
+      74
+     ],
+     [
+      "unpassend",
+      66
+     ],
+     [
+      "ziel",
+      50
+     ],
+     [
+      "zeit",
+      47
+     ],
+     [
+      "lang",
+      44
+     ],
+     [
+      "ohne",
+      43
+     ],
+     [
+      "fünf",
+      40
+     ],
+     [
+      "bezug",
+      37
+     ],
+     [
+      "klasse",
+      33
+     ],
+     [
+      "vorwissen",
+      28
+     ]
+    ],
+    "M2": [
+     [
+      "verfehlt",
+      12
+     ],
+     [
+      "ziel",
+      11
+     ],
+     [
+      "gesprächsvorbereitung",
+      10
+     ],
+     [
+      "rollenspiel",
+      9
+     ],
+     [
+      "wiederkehrendes",
+      7
+     ],
+     [
+      "einzelarbeit",
+      6
+     ],
+     [
+      "rechnen",
+      6
+     ],
+     [
+      "ohne",
+      5
+     ],
+     [
+      "minuten",
+      5
+     ],
+     [
+      "fall",
+      5
+     ],
+     [
+      "quelle",
+      4
+     ],
+     [
+      "unpassend",
+      4
+     ]
+    ],
+    "M1": [
+     [
+      "verfehlt",
+      11
+     ],
+     [
+      "ziel",
+      10
+     ],
+     [
+      "gesprächsvorbereitung",
+      10
+     ],
+     [
+      "rollenspiel",
+      9
+     ],
+     [
+      "einzelarbeit",
+      7
+     ],
+     [
+      "wiederkehrendes",
+      7
+     ],
+     [
+      "ohne",
+      5
+     ],
+     [
+      "unpassend",
+      5
+     ],
+     [
+      "fall",
+      5
+     ],
+     [
+      "rechnen",
+      5
+     ],
+     [
+      "quelle",
+      4
+     ],
+     [
+      "minuten",
+      4
+     ]
+    ]
+   }
+  }
+ },
+ "wiederholung": {
+  "urteile": 486,
+  "gleich": 86.0,
+  "kappa": 0.787,
+  "gut_gleich": 90.1
+ }
+}

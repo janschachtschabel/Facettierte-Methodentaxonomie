@@ -1,0 +1,58 @@
+{
+ "hinweis": "E: 300 L3-Fälle, WLO-Hälfte; Treffer (verwendete Einzelmethode im Plan), die der Opus-Plan hat und weder die App heute noch T2. Nur Diagnose. Rechnung: l7_opus_treffer.py",
+ "mass1_mittel": {
+  "opus": 39.7,
+  "aus": 16.4,
+  "T2": 14.1
+ },
+ "zaehlung": {
+  "nur_opus": 67,
+  "faelle": 150,
+  "merkmal_spricht_dafuer": 55
+ },
+ "hinweis_in_der_anfrage": {
+  "kein_hinweis": 9,
+  "stichwort+merkmal": 15,
+  "kein_hinweis+merkmal": 40,
+  "stichwort": 3
+ },
+ "merkmal_zufallsniveau": 31.0,
+ "merkmal_felder": {
+  "material": 43,
+  "sozialform": 18,
+  "arbeitsgegenstand": 23,
+  "darstellungsform": 11
+ },
+ "rolle": {
+  "haupt": 50,
+  "rand": 13,
+  "sicherung": 4
+ },
+ "methoden": {
+  "erklaervideo": 10,
+  "lehrfilm-rezeption": 5,
+  "kreatives-schreiben": 5,
+  "lernspiel": 3,
+  "planspiel-simulation-computer": 3,
+  "quelleninterpretation": 3,
+  "karikatur-bildanalyse": 3,
+  "standbild": 2,
+  "interaktives-whiteboard": 2,
+  "mystery-methode": 2,
+  "rollenspiel": 2,
+  "modellexperiment": 2,
+  "digitale-messwerterfassung": 2,
+  "positionslinie": 2,
+  "serious-game": 2,
+  "sq3r-lesemethode": 1,
+  "pantomime-ratespiel": 1,
+  "vorlesen-lesung": 1,
+  "lehrgespraech": 1,
+  "anfangs-abschlussritual": 1,
+  "godly-play": 1,
+  "museumsgang": 1,
+  "vermutungen-sammeln": 1,
+  "debriefing-deroling": 1,
+  "brainstorming": 1
+ }
+}
