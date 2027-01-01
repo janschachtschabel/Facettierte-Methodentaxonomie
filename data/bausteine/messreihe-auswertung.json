@@ -12,7 +12,8 @@
     "forschend"
   ],
   "fachbereich": [
-    "nawi-technik"
+    "nawi-technik",
+    "mathe-informatik"
   ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
@@ -113,7 +114,7 @@
       "grundlage": "S"
     }
   },
-  "dauerMin": 45,
+  "dauerMin": 25,
   "dauerMax": 90,
   "gruppeMin": 2,
   "gruppeMax": 32,

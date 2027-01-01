@@ -33,7 +33,7 @@
   },
   "ausfuehrung": {
     "dauer": {
-      "min": 30,
+      "min": 20,
       "max": 90
     },
     "gruppe": {
@@ -1244,6 +1244,19 @@
             "quelle": "fmt2.1"
           }
         ]
+      },
+      {
+        "id": "H2-dauer",
+        "facette": "ausfuehrung.dauer.min",
+        "vorher": [
+          30
+        ],
+        "nachher": [
+          20
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Kurze Schülerversuche mit Auswertung füllen nur einen Schritt."
       }
     ]
   }

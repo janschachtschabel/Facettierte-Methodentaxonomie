@@ -71,7 +71,13 @@ function rahmen(c: any, mit: boolean): Partial<MatchRequest> {
 }
 
 /** Anfrage in der Form des Servers: Felder, Verteilung; `ersetzt` = Köpfe, die bekannt statt gelesen eingehen. */
-function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt', ersetzt?: string): MatchRequest {
+/**
+ * Zusatz (Rückfrage 1.1.): liste = gelesene Köpfe, die Elementmerkmale sind, zusätzlich als Liste in merkmale:
+ * { p: x } alle Werte mit p ≥ x aus top3 (C1), { erster: true } nur der erste Wert bei p ≥ 0,5 (C2). schwelle: für die neun Felder (C4).
+ */
+type Zusatz = { liste?: { p?: number; erster?: boolean }; schwelle?: number };
+function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt', ersetzt?: string, z: Zusatz = {}): MatchRequest {
+  const merk: Record<string, string[]> = {};
   const felder: Record<string, string> = {};
   const vert: Record<string, Record<string, number>> = {};
   for (const k of leserKoepfe(g)) {
@@ -86,10 +92,14 @@ function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt'
       const l = g[k];
       const v = vertG(l);
       if (Object.keys(v).length) vert[k] = v;
-      if (NEUN.includes(k) && l.p >= SCHWELLE && l.wert !== KA) felder[k] = l.wert;
+      if (NEUN.includes(k) && l.p >= (z.schwelle ?? SCHWELLE) && l.wert !== KA) felder[k] = l.wert;
+      if (z.liste && elementIds.has(k)) {
+        const ws = z.liste.erster ? (l.p >= SCHWELLE && l.wert !== KA ? [l.wert] : []) : (l.top3 as [string, number][]).filter(([w, p]) => w !== KA && p >= (z.liste!.p ?? 0.3)).map(([w]) => w);
+        if (ws.length) merk[k] = ws;
+      }
     }
   }
-  return { ...felder, merkmalsverteilung: vert } as MatchRequest;
+  return { ...felder, merkmalsverteilung: vert, ...(Object.keys(merk).length ? { merkmale: merk } : {}) } as MatchRequest;
 }
 
 function ausW(c: any): MatchRequest {
@@ -105,8 +115,28 @@ function ausW(c: any): MatchRequest {
   return { ...gesetzt, merkmalsverteilung: vert } as MatchRequest;
 }
 
+/**
+ * Zerlegung von A − A1 (Rückfrage 1.1.): Köpfe, die in A belegt sind, aber kein Kopf des Stundenlesers (und kein Rahmen).
+ *   A0  A ohne diese Köpfe (sonst unverändert: alle Werte, gleiche Form)
+ *   A0e wie A0, je Merkmal nur der erste Wert
+ *   A-<kopf>  A ohne nur diesen einen Kopf (Rangfolge)
+ */
+const belegt = (v: unknown) => Array.isArray(v) ? v.some((w) => w != null && w !== KA) : v != null && v !== KA;
+const fehlend = (c: any, g: Record<string, any>): string[] => {
+  const lk = new Set(leserKoepfe(g));
+  const ks = new Set<string>([...Object.keys(c.m ?? {}), ...Object.keys(c.merkmale ?? {})]);
+  return [...ks].filter((k) => !lk.has(k) && !RAHMEN.includes(k) && (belegt(c.m?.[k]) || belegt(c.merkmale?.[k]))).sort();
+};
+function ohneKoepfe(c: any, ks: Set<string>, erster = false) {
+  const m: Record<string, string[]> = {}, merk: Record<string, string[]> = {};
+  for (const [k, v] of Object.entries(c.m as Record<string, string[]>)) if (!ks.has(k)) m[k] = erster && Array.isArray(v) ? v.slice(0, 1) : v;
+  for (const [k, v] of Object.entries((c.merkmale ?? {}) as Record<string, string[]>)) if (!ks.has(k)) merk[k] = erster && Array.isArray(v) ? v.slice(0, 1) : v;
+  return { m, merkmale: merk };
+}
 const basisVarianten = String(opt.varianten || 'A,A1,B,B1,C,D').split(',').filter(Boolean);
 const out = fs.createWriteStream(aus);
+const FEHLT: Record<string, { faelle: number; werte: number; mehr_als_einer: number; ort: string }> = {};
+const MEHR: { faelle: number; geliefert_mehr: Record<string, number> } = { faelle: 0, geliefert_mehr: {} };
 const zahl: Record<string, number> = { faelle: 0, ohne_lesung: 0, fehler: 0 };
 // Köpfe für --ersatz: erst zählen, in wie vielen Fällen der erste gelesene Wert vom bekannten abweicht.
 const alleFaelle: any[] = [];
@@ -137,16 +167,38 @@ for (let f = 0; f < 5; f++) {
     const zeit = zeitVon(c0.fall);
     setzeZeit(zeit);
     try { planen(m, c); } catch { zahl.fehler++; } // abgelehnte bekannte Werte entfernen wie messen.mts
+    for (const k of fehlend(c, g)) {
+      FEHLT[k] ??= { faelle: 0, werte: 0, mehr_als_einer: 0, ort: k in c.m ? 'feld' : 'merkmale' };
+      const v = (c.m as any)[k] ?? (c.merkmale as any)[k];
+      const n = Array.isArray(v) ? v.filter((w: string) => w !== KA).length : 1;
+      FEHLT[k].faelle++; FEHLT[k].werte += n; FEHLT[k].mehr_als_einer += +(n > 1);
+    }
+    MEHR.faelle++; for (const [k, v] of Object.entries(c.merkmale as Record<string, string[]>)) if (!fehlend(c, g).includes(k) && Array.isArray(v) && v.filter((w) => w !== KA).length > 1) MEHR.geliefert_mehr[k] = (MEHR.geliefert_mehr[k] ?? 0) + 1;
     for (const v of VARIANTEN) {
       const [art, ...zusatz] = v.split('+');
       const hw = zusatz.find((x) => /^h[\d.]+$/.test(x));
       if ('hinweisGewicht' in schrittwahl) (schrittwahl as any).hinweisGewicht = hw ? Number(hw.slice(1)) : H0;
       let a: MatchRequest;
-      if (art === 'A' || art === 'B') {
+      if (art === 'A0' || art === 'A0e') a = anfrage(ohneKoepfe(c, new Set(fehlend(c, g)), art === 'A0e'));
+      else if (art.startsWith('A-')) a = anfrage(ohneKoepfe(c, new Set([art.slice(2)])));
+      else if (art === 'A' || art === 'B') {
         const x: any = anfrage(c);
         if (art === 'B') { delete x.zieltyp; delete x.bildungsstufe; delete x.fachbereich; }
         a = x;
       } else if (art === 'A1' || art === 'B1') a = { ...ausLesung(c0, g, 'bekannt'), ...rahmen(c0, art === 'A1') } as MatchRequest;
+      else if (/^C[1-4](:[\d.]+)?$/.test(art)) {
+        const [n, x] = art.slice(1).split(':');
+        const zs: Zusatz = n === '1' ? { liste: { p: x ? Number(x) : 0.3 } } : n === '2' ? { liste: { erster: true } } : n === '4' ? { schwelle: x ? Number(x) : 0.35 } : {};
+        a = { ...ausLesung(c0, g, 'gelesen', undefined, zs), ...rahmen(c0, true) } as MatchRequest;
+        if (n === '3') {
+          // C plus die bekannten Köpfe, die der Leser nicht liefert, in der Form von A (Felder erster Wert, Elementmerkmale als Liste).
+          const fk = new Set(fehlend(c, g));
+          const nur = (o: Record<string, string[]>) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => fk.has(k)));
+          const x: any = anfrage({ m: nur(c.m), merkmale: nur(c.merkmale) });
+          const { merkmale: xm, zieltyp: _z, zeitMin: _t, fachbereich: _f, ...xf } = x;
+          a = { ...a, ...xf, ...(xm ? { merkmale: { ...((a as any).merkmale ?? {}), ...xm } } : {}) } as MatchRequest;
+        }
+      }
       else if (art === 'C' || art === 'D') a = { ...ausLesung(c0, g, 'gelesen'), ...rahmen(c0, art === 'C') } as MatchRequest;
       else if (art.startsWith('C~')) a = { ...ausLesung(c0, g, 'gelesen', art.slice(2)), ...rahmen(c0, true) } as MatchRequest;
       else if (art === 'W' || art === 'WB') a = { ...ausW(c0), ...rahmen(c0, art === 'W') } as MatchRequest;
@@ -179,5 +231,5 @@ for (const c of alleFaelle) {
     x.n++; x.gleich += +(g[k].wert === w); x.sicher += +(g[k].p >= SCHWELLE); x.sicher_gleich += +(g[k].p >= SCHWELLE && g[k].wert === w);
   }
 }
-fs.writeFileSync(aus.replace(/\.jsonl$/, '-guete.json'), JSON.stringify({ zahl, abweichend: abw, guete }, null, 1) + '\n');
+fs.writeFileSync(aus.replace(/\.jsonl$/, '-guete.json'), JSON.stringify({ zahl, abweichend: abw, guete, fehlende_koepfe: FEHLT, mehrere_werte: MEHR }, null, 1) + '\n');
 console.log('fertig', JSON.stringify(zahl));

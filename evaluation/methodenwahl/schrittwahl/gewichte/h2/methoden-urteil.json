@@ -1,0 +1,235 @@
+{
+ "hinweis": "H2: Einordnung der 46 Methoden, die in den WLO-Trainingsbeiträgen mindestens dreimal verwendet und nie in den Plan übernommen werden (Kern d5ec4e81). Klassen wie einordnung.json, dazu W: keine Regel sperrt, die Methode verliert in der Wertung.",
+ "methoden": [
+  {
+   "methode": "digitale-messwerterfassung",
+   "k": "A+B",
+   "haupt": "kf:zeit"
+  },
+  {
+   "methode": "museumsgang",
+   "k": "C",
+   "haupt": "kf:stark"
+  },
+  {
+   "methode": "gespraechskreis",
+   "k": "A",
+   "haupt": "uv:Ziel"
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "k": "A",
+   "haupt": "kf:zeit/zr:monolith/kf:fremd_fach"
+  },
+  {
+   "methode": "ablaufkarten",
+   "k": "B+W",
+   "haupt": "kf:spezial/ueberstimmt"
+  },
+  {
+   "methode": "position-vorher-nachher",
+   "k": "W+A",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "impulsreferat",
+   "k": "W/D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "serious-game",
+   "k": "D",
+   "haupt": "kf:schrittzeit"
+  },
+  {
+   "methode": "scaffolding-hilfen",
+   "k": "D",
+   "haupt": "kk:ziel_des_schritts"
+  },
+  {
+   "methode": "aussagen-pruefen",
+   "k": "W+C",
+   "haupt": "ueberstimmt/kf:handlung"
+  },
+  {
+   "methode": "lernpodcast-hoeren",
+   "k": "A",
+   "haupt": "zr:mehrtaegigImKurzbudget"
+  },
+  {
+   "methode": "placemat",
+   "k": "A+W",
+   "haupt": "uv:Ziel/ueberstimmt"
+  },
+  {
+   "methode": "satzmuster-redemittel",
+   "k": "D",
+   "haupt": "kk:ziel_des_schritts"
+  },
+  {
+   "methode": "schneeball-verfahren",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "heimexperiment",
+   "k": "B",
+   "haupt": "kf:taxonomie/zr:mehrtaegigImKurzbudget"
+  },
+  {
+   "methode": "sinneserkundung",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "schreibgespraech",
+   "k": "A",
+   "haupt": "kf:stark"
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "stilleuebung",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "referat",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "modellexperiment",
+   "k": "A",
+   "haupt": "kf:zeit"
+  },
+  {
+   "methode": "entdeckendes-lernen",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "kriterienurteil",
+   "k": "A",
+   "haupt": "uv:Ziel/kf:fremd_fach"
+  },
+  {
+   "methode": "wirkungskette",
+   "k": "A",
+   "haupt": "uv:Ziel"
+  },
+  {
+   "methode": "punktabfrage",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "hoeren-hoerauftraege",
+   "k": "A",
+   "haupt": "kf:fremd_fach"
+  },
+  {
+   "methode": "soziometrie-aufstellung",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "peer-feedback-rubric",
+   "k": "C+A",
+   "haupt": "kf:stark/kf:zeit"
+  },
+  {
+   "methode": "quellenkritik-faktencheck",
+   "k": "C",
+   "haupt": "kk:wissensart"
+  },
+  {
+   "methode": "kriterien-kartensortierung",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "gefuehlskarten",
+   "k": "A",
+   "haupt": "uv:Ziel"
+  },
+  {
+   "methode": "podiumsdiskussion",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "concept-mapping",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "kugellager",
+   "k": "A",
+   "haupt": "kf:raum"
+  },
+  {
+   "methode": "vbe",
+   "k": "C",
+   "haupt": "kf:schrittzeit"
+  },
+  {
+   "methode": "klassenspaziergang",
+   "k": "A",
+   "haupt": "kf:raum/zr:stufeHoch"
+  },
+  {
+   "methode": "meldekette",
+   "k": "D",
+   "haupt": "uv:Ziel"
+  },
+  {
+   "methode": "murmelgruppe",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "world-cafe",
+   "k": "A",
+   "haupt": "kf:zeit/zr:monolith"
+  },
+  {
+   "methode": "stop-motion-erklaerfilm",
+   "k": "C+B",
+   "haupt": "kk:rahmen:braucht mindestens N min"
+  },
+  {
+   "methode": "revision-zweitversuch",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "bestimmungsuebung",
+   "k": "B+W",
+   "haupt": "kf:raum"
+  },
+  {
+   "methode": "partnerabgleich",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "fehleranalyse",
+   "k": "D",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "informationsluecke",
+   "k": "W",
+   "haupt": "ueberstimmt"
+  },
+  {
+   "methode": "materialarbeit-enaktiv",
+   "k": "A",
+   "haupt": "kk:stufe"
+  }
+ ]
+}

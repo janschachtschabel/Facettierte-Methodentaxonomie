@@ -27,6 +27,10 @@ describe('Online als Termin oder als Werkzeug', () => {
     'Englisch Klasse 8: Dialoge üben, auch im Distanzunterricht möglich',
     'Ethik Klasse 9: Erfahrungen aus der Zeit im Distanzlernen besprechen',
     'Erdkunde Klasse 7: Klima, Hausaufgabe: zu Hause am Rechner recherchieren',
+    'Physik Klasse 9: Wirkung einer Kraft auf Distanz prüfen',
+    'Seminar: Wie plant man Online-Lehre? Merkmale sammeln',
+    'Deutsch Klasse 9: Werbung in verschiedenen Medien (Radio, online, Plakat)',
+    'Wirtschaft: Anzeigen vergleichen: print, online, social media',
     'Chemie Klasse 8: Versuch zu Hause mit Haushaltsmaterial',
     'Deutsch Klasse 7: Schreiben über Distanzunterricht während der Pandemie'
   ])('Präsenz bleibt möglich: %s', (text) => {
@@ -47,7 +51,7 @@ describe('Online als Termin oder als Werkzeug', () => {
     'Erdkunde Klasse 7 Plattentektonik im Distanzunterricht',
     'Englisch Klasse 10 per Videokonferenz',
     'Mathematik Klasse 8 im Fernunterricht',
-    'Mathematik Klasse 8 auf Distanz',
+    'Geschichte, 20 Teilnehmende, online',
     'Politik Klasse 9: in Sechserteams von zu Hause online arbeiten',
     'Erdkunde Klasse 7: jedes Kind recherchiert zu Hause am Rechner',
     'Geschichte Klasse 8 im Homeschooling',

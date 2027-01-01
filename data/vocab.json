@@ -2215,7 +2215,7 @@
           "alle": [
             "praktisch-motorisch"
           ],
-          "muster": "(?:kochkurs|lehrküche|kochen|backen|sport|schwimmen|werkstatt|handwerk|fahrrad)"
+          "muster": "\\b(?:kochkurs|lehrküche|kochen|backen|(?:schul|ball)?sport|schwimmen|handwerk|fahrrad)|(?<!schreib|lese|lern|text|ideen|zukunfts|geschichts)werkstatt"
         },
         {
           "id": "klasse-1",

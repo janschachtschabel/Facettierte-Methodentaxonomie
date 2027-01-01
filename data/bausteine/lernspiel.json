@@ -84,6 +84,7 @@
   "aufgabe": [
     "fakten",
     "prozeduren",
+    "konzepte",
     "afb1",
     "wohlstrukturiert"
   ],
@@ -94,16 +95,12 @@
     "erinnern",
     "anwenden"
   ],
-  "vorbedingung": [
-    "erstwissen-ungesichert"
-  ],
+  "vorbedingung": [],
   "nachbedingung": [
     "wissen-konsolidiert"
   ],
   "ungeeignetBeiStufe": [
-    "sek2",
-    "hochschule",
-    "erwachsenenbildung"
+    "hochschule"
   ],
   "eignungsgrund": {
     "stufe": {

@@ -10,7 +10,7 @@ const NICHT_THEMA = String.raw`(?<!\b(?:einfuhrung|einstieg)\s+in\s+(?:den|einen
 const KEIN_RUECKBLICK = String.raw`(?<!\b(?:zeit|erfahrung\w*|erlebnisse?)\s+(?:im|in|mit|mit\s+dem|des|vom)\s+|\b(?:uber(?!\s+(?:zoom|ms\s*teams))|zum|thema:?)\s+)`;
 const KEINE_ALTERNATIVE = String.raw`(?!\s*(?:oder|und|bzw\.?|/)\s*(?:in\s+|als\s+)?(?:prasen[tz]|vor\s+ort))`;
 const TERMINFORM =
-  'vorlesung|seminar|workshop|kurs|vertretung\\w*|unterricht|stunde|schulung|fortbildung|training|veranstaltung|meeting|sitzung|lehre|termin|treffen|tutorium|sprechstunde|coaching|phase';
+  'vorlesung|seminar|workshop|kurs|vertretung\\w*|unterricht|stunde|schulung|fortbildung|training|veranstaltung|meeting|sitzung|termin|treffen|tutorium|sprechstunde|coaching|phase';
 /** A session held online or at a distance (folded text). Shared by the fields raum (digital) and raumzeit (distanz). */
 export const ONLINE_TERMIN = new RegExp(
   NICHT_WAHLWEISE +
@@ -19,15 +19,16 @@ export const ONLINE_TERMIN = new RegExp(
     '(?:' +
     [
       `\\bonline-?\\s?(?:${TERMINFORM})(?:en|e|s)?\\b`,
-      '(?:^|[,;:|]\\s*)online(?=\\s*(?:[,;.:|]|$))',
+      // A bare item counts only among the frame data ("Klasse 10, online, 45 Minuten"), not in a list of media ("print, online").
+      '(?:^|[,;:|]\\s*)online(?=\\s*[,;|]\\s*(?:ca\\.?\\s*)?\\d)',
+      '(?:\\bklasse\\s+\\d+|\\b\\d+\\s+[a-z]+)\\s*[,;|]\\s*online(?=\\s*(?:[,;.|]|$))',
       '\\bonline\\s+(?:statt|durchgefuhrt|unterricht\\w*|per|uber|via|mit\\s+(?:zoom|teams|bbb|webex|jitsi|\\d+))\\b',
       '\\b(?:rein|nur|komplett|vollstandig|findet|lauft|unterricht|seminar|workshop|kurs|sitzung|treffen)\\s+online\\b(?!-)',
       '\\bvideokonferenz(?:en)?\\b',
       '\\bper\\s+(?:zoom|teams|miro|bbb|webex|jitsi)\\b',
       '\\b(?:zoom|ms\\s*teams|miro/zoom|webinar)\\b',
       '\\bremote\\b',
-      '\\bdistanz-?(?:unterricht|lehre|lernen|phase|stunde)\\b',
-      '\\b(?:auf|in)\\s+distanz\\b',
+      '\\bdistanz-?(?:unterricht|lernen|phase|stunde)\\b',
       '\\b(?:fernunterricht|homeschooling)\\b',
       '(?<!\\bhausaufgabe\\w*\\b[^.;\\n]{0,40})\\bzu\\s*hause\\s+(?:online|(?:am|an\\s+(?:ihrem|seinem|dem))\\s+(?:rechner|computer|pc|laptop|tablet))\\b',
       '\\bonline\\b[^.;\\n]{0,60}\\bvon\\s+zu\\s*hause\\b'

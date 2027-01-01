@@ -1,0 +1,144 @@
+{
+ "hinweis": "H2: Lesefehler (Klasse B) je Feld und Textregel, gelesene Fälle (Stichprobe je Sperrregel). Nur Zählungen.",
+ "gelesen_B": 107,
+ "je_feld": {
+  "technik": 17,
+  "situationssignal": 1,
+  "raumzeit": 7,
+  "zeitMin": 3,
+  "raum": 2,
+  "bildungsstufe": 1
+ },
+ "je_textregel": [
+  {
+   "feld": "technik",
+   "textregel": "Technikfrage (Wortliste digital/online/internet/app)",
+   "faelle": 17,
+   "anbieter": 11,
+   "sperrregeln": {
+    "kf:technik": 13,
+    "zr:digitalOhneTechnik": 12
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal rechnerraum",
+   "faelle": 15,
+   "anbieter": 10,
+   "sperrregeln": {
+    "zr:anlass-fehlt-rechnerraum": 15
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal karikatur",
+   "faelle": 14,
+   "anbieter": 5,
+   "sperrregeln": {
+    "zr:anlass-fehlt-karikatur": 14
+   }
+  },
+  {
+   "feld": "raumzeit",
+   "textregel": "Textregel raumzeit (online/distanz, alt)",
+   "faelle": 13,
+   "anbieter": 9,
+   "sperrregeln": {
+    "kk:rahmen:nicht vorgesehen für: Distanz": 13
+   }
+  },
+  {
+   "feld": "raumzeit",
+   "textregel": "asynchron: Heimarbeit nicht gelesen",
+   "faelle": 7,
+   "anbieter": 1,
+   "sperrregeln": {
+    "zr:mehrtaegigImKurzbudget": 7,
+    "kf:taxonomie": 7
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal kreativ",
+   "faelle": 6,
+   "anbieter": 5,
+   "sperrregeln": {
+    "zr:anlass-fehlt-kreativ": 6
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Textbezug spezialisierter Methoden",
+   "faelle": 4,
+   "anbieter": 4,
+   "sperrregeln": {
+    "kf:spezial": 4
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal praxis-handwerk (Themenwörter)",
+   "faelle": 4,
+   "anbieter": 2,
+   "sperrregeln": {
+    "zr:diskursInDerPraxis": 4
+   }
+  },
+  {
+   "feld": "zeitMin",
+   "textregel": "Zeitangabe",
+   "faelle": 3,
+   "anbieter": 2,
+   "sperrregeln": {
+    "kf:zeit": 1,
+    "zr:monolith": 1,
+    "kk:rahmen:braucht mindestens N min": 1
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal kontroverse",
+   "faelle": 3,
+   "anbieter": 3,
+   "sperrregeln": {
+    "zr:anlass-fehlt-kontroverse": 3
+   }
+  },
+  {
+   "feld": "raum",
+   "textregel": "Raumwörter",
+   "faelle": 2,
+   "anbieter": 2,
+   "sperrregeln": {
+    "kf:raum": 2
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal theater",
+   "faelle": 2,
+   "anbieter": 1,
+   "sperrregeln": {
+    "zr:anlass-fehlt-theater": 2
+   }
+  },
+  {
+   "feld": "bildungsstufe",
+   "textregel": "Klassenspanne",
+   "faelle": 1,
+   "anbieter": 1,
+   "sperrregeln": {
+    "kk:stufe": 1
+   }
+  },
+  {
+   "feld": "situationssignal",
+   "textregel": "Signal medienproduktion",
+   "faelle": 1,
+   "anbieter": 1,
+   "sperrregeln": {
+    "zr:anlass-fehlt-medienproduktion": 1
+   }
+  }
+ ]
+}

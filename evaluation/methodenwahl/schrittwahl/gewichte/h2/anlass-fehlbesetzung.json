@@ -1,0 +1,117 @@
+{
+ "hinweis": "H2: neue Methoden im Plan je Anlass (allgemeine Regel gegen ohne), Urteile blind, nur Zählungen. trennung: neue Methoden mit Anlass, passt gut je nachdem, ob ein Kernwert der Methode zum Merkmal der Anfrage passt.",
+ "je_anlass": {
+  "kreativ": {
+   "neu": 83,
+   "beurteilt": 83,
+   "passt_gut": 11,
+   "passt_nicht": 42
+  },
+  "(kein Anlass)": {
+   "neu": 65,
+   "beurteilt": 65,
+   "passt_gut": 13,
+   "passt_nicht": 19
+  },
+  "theater": {
+   "neu": 55,
+   "beurteilt": 55,
+   "passt_gut": 11,
+   "passt_nicht": 14
+  },
+  "rechnerraum": {
+   "neu": 22,
+   "beurteilt": 22,
+   "passt_gut": 17,
+   "passt_nicht": 2
+  },
+  "kontroverse": {
+   "neu": 15,
+   "beurteilt": 15,
+   "passt_gut": 4,
+   "passt_nicht": 3
+  },
+  "programmieren": {
+   "neu": 14,
+   "beurteilt": 14,
+   "passt_gut": 2,
+   "passt_nicht": 11
+  },
+  "karikatur": {
+   "neu": 7,
+   "beurteilt": 7,
+   "passt_gut": 1,
+   "passt_nicht": 4
+  },
+  "theorie-wirtschaft-ethik": {
+   "neu": 1,
+   "beurteilt": 1,
+   "passt_gut": 0,
+   "passt_nicht": 0
+  },
+  "medienproduktion": {
+   "neu": 1,
+   "beurteilt": 1,
+   "passt_gut": 0,
+   "passt_nicht": 1
+  }
+ },
+ "verdraengt": {
+  "beurteilt": 264,
+  "passt_gut": 66
+ },
+ "trennung": {
+  "arbeitsgegenstand": {
+   "passt_nicht": {
+    "n": 141,
+    "gut": 28
+   },
+   "passt": {
+    "n": 57,
+    "gut": 18
+   }
+  },
+  "darstellungsform": {
+   "ohne_angabe": {
+    "n": 124,
+    "gut": 36
+   },
+   "passt_nicht": {
+    "n": 54,
+    "gut": 6
+   },
+   "passt": {
+    "n": 20,
+    "gut": 4
+   }
+  },
+  "produktart": {
+   "ohne_angabe": {
+    "n": 41,
+    "gut": 14
+   },
+   "passt_nicht": {
+    "n": 103,
+    "gut": 15
+   },
+   "passt": {
+    "n": 54,
+    "gut": 17
+   }
+  },
+  "material": {
+   "passt_nicht": {
+    "n": 130,
+    "gut": 20
+   },
+   "ohne_angabe": {
+    "n": 24,
+    "gut": 6
+   },
+   "passt": {
+    "n": 44,
+    "gut": 20
+   }
+  }
+ }
+}

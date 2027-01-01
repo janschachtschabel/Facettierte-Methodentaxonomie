@@ -85,6 +85,18 @@ Die Textregeln für Raum und Raum-Zeit-Modus lasen jedes „online“ und jedes 
 
 Jetzt zählt nur die Form des Termins, etwa „Online-Seminar“, „findet online statt“, „per Videokonferenz“ oder „Distanzunterricht“. Auch „zu Hause am Rechner“ zählt als Fernunterricht, eine Hausaufgabe oder ein Rückblick nicht. Ein wahlweises Angebot („auch online“, „in Präsenz oder online“) schränkt die Auswahl nicht ein. Die Wirkung auf die Pläne ist noch nicht gemessen.
 
+## Woher der Verlust bei der Erkennung kommt
+
+Mit den bekannten Merkmalen liegt Maß 1 an 325 Prüffällen um 4,3 Punkte höher als mit den Merkmalen, die der Leser liefern kann. Zerlegt:
+
+| Ursache | Anteil |
+|---|---|
+| Merkmale, die der Leser nicht liefert | +2,4 (0,5 bis 4,5), gesichert |
+| andere Form der Übergabe | +1,9 (−0,6 bis 3,4) |
+| nur ein Wert je Merkmal | 0,0 (−1,2 bis 1,1) |
+
+Gibt man der App zu den gelesenen Merkmalen die fehlenden richtig dazu, steigt Maß 1 nur um 0,4 Punkte (−2,5 bis 2,3). Das ist die Obergrenze für ein Nachtraining mit weiteren Merkmalen. Den größten Beitrag hat „Eigener Ablauf“. Dieses Merkmal ist zu 83 % gleich belegt und wurde aus der ganzen Stunde samt Methoden gelesen. Ein direktes Verraten der Methode zeigt sich nicht, ganz auszuschließen ist es nicht. „Bekannt“ heißt hier: von einem Sprachmodell aus der vollständigen Stunde gelesen, nicht von Lehrkräften angegeben.
+
 ## Geprüft und verworfen
 
 Gewählt wurde an 926 WLO-Trainingsbeiträgen und 2.000 Trainingsabläufen, getrennt von den Messdaten.

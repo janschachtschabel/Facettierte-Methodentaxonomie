@@ -98,15 +98,6 @@
     "fehlvorstellungen-sichtbar",
     "loesungsversuche"
   ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Rein abstraktes hypothetisch-deduktives Durchspielen ohne Anschauungsmaterial überfordert das konkret-operationale Denken in der Grundschule.",
-      "grundlage": "S"
-    }
-  },
   "anlass": [
     "fachanker-nawi-technik"
   ],
