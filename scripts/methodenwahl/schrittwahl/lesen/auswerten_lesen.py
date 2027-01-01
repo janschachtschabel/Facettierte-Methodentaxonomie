@@ -101,6 +101,12 @@ for p in vor:
             out['vergleiche'][f'{v} gegen {p}:{v}'] = vergleich(v, f'{p}:{v}')
         if f'{p}:{v}' in VAR and f'{v}+h0' in VAR:
             out['vergleiche'][f'{v}+h0 gegen {p}:{v}'] = vergleich(f'{v}+h0', f'{p}:{v}')
+# Präfixe untereinander (etwa zwei neue Kernstände), je Variante.
+for i, p in enumerate(vor):
+    for q in vor[i + 1:]:
+        for v in ('W', 'WB', 'C', 'D'):
+            if f'{p}:{v}' in VAR and f'{q}:{v}' in VAR:
+                out['vergleiche'][f'{p}:{v} gegen {q}:{v}'] = vergleich(f'{p}:{v}', f'{q}:{v}')
 # Ersatz je Kopf: C mit einem Kopf bekannt statt gelesen gegen C.
 G = json.load(open(opt['guete'], encoding='utf8')) if 'guete' in opt else {}
 ers = []
