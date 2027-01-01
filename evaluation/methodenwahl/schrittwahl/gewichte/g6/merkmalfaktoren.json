@@ -1,0 +1,357 @@
+{
+ "hinweis": "G6: Faktoren je Stundenmerkmal auf den Methodenwert, heute = main 32e7ef44 (= E). Faktoren geschachtelt nach den fünf Anbieterfalten (falten-a2), Roh-Faktor 1 + delta/Skala aus dem konditionalen Logit, zur 1 geschrumpft (x0,5), auf 0,5 bis 2 begrenzt, alle Merkmale. Zwei Fassungen an WLO-Training (1.113, 501 neue Paare blind von Sonnet 5.5), die bessere (a) einmal kontrolliert (zurückgehaltene 6.863, D2 325 mit 106 neuen Paaren). Bereiche: 2.000 Ziehungen über Anbieter bzw. Abläufe, gepaart, Seed 42. Schalter: FMT_MERKMALFAKTOREN=an, Daten data/merkmalfaktoren.json (Fit an allem Training).",
+ "auswahlverzerrung": {
+  "anteil_beurteilter_freier_kandidaten_je_schritt_median": 0.08,
+  "p90": 0.22,
+  "verhaeltnis_zum_stundenteil_passt_gut": {
+   "alle_wahlmengen_3812": {
+    "grund": [
+     0.57,
+     0.4,
+     0.73
+    ],
+    "phasenwert": [
+     -0.68,
+     -0.9,
+     -0.55
+    ],
+    "elementteil": [
+     0.25,
+     -0.12,
+     0.89
+    ],
+    "zeilen": [
+     1.87,
+     1.48,
+     2.33
+    ]
+   },
+   "ab_6_kandidaten_762": {
+    "grund": [
+     0.65,
+     0.38,
+     0.75
+    ],
+    "phasenwert": [
+     -0.78,
+     -1.45,
+     -0.51
+    ],
+    "elementteil": [
+     1.15,
+     0.56,
+     1.66
+    ],
+    "zeilen": [
+     1.78,
+     0.75,
+     2.53
+    ]
+   }
+  },
+  "schluss": "Urteile decken nur einen kleinen Teil der Kandidaten; Logit-Gewichte von Grund- und Phasenwert sind daher nur Hinweise, entschieden wird am Plan."
+ },
+ "faktoren": {
+  "a_passt_gut": {
+   "an_0.5": 14,
+   "an_2": 8,
+   "merkmale": 96
+  },
+  "b_beide": {
+   "an_0.5": 16,
+   "an_2": 7
+  }
+ },
+ "training": {
+  "a_passt_gut": {
+   "geaendert": 632,
+   "mass1": [
+    -1.2,
+    -2.4,
+    0.3
+   ],
+   "passt_gut": [
+    2.2,
+    1.4,
+    3.1
+   ],
+   "passt_gut_abs": [
+    40.3,
+    42.5
+   ],
+   "stummer_impuls": [
+    -6.2,
+    -8.7,
+    -3.6
+   ],
+   "vielfalt": [
+    180,
+    178
+   ],
+   "kreuzweise": {
+    "A": {
+     "mass1": [
+      -1.3,
+      -2.8,
+      0.2
+     ],
+     "passt_gut": [
+      2.4,
+      1.1,
+      3.6
+     ]
+    },
+    "B": {
+     "mass1": [
+      -1.1,
+      -2.8,
+      1.7
+     ],
+     "passt_gut": [
+      2.0,
+      0.7,
+      3.8
+     ]
+    }
+   }
+  },
+  "b_beide": {
+   "geaendert": 584,
+   "mass1": [
+    -0.5,
+    -1.5,
+    0.6
+   ],
+   "passt_gut": [
+    1.2,
+    0.3,
+    2.2
+   ],
+   "stummer_impuls": [
+    -5.3,
+    -7.9,
+    -2.6
+   ],
+   "vielfalt": [
+    180,
+    173
+   ],
+   "kreuzweise": {
+    "A": {
+     "mass1": [
+      -0.9,
+      -2.3,
+      0.3
+     ],
+     "passt_gut": [
+      0.9,
+      -0.2,
+      2.5
+     ]
+    },
+    "B": {
+     "mass1": [
+      -0.2,
+      -1.6,
+      2.1
+     ],
+     "passt_gut": [
+      1.6,
+      0.1,
+      2.7
+     ]
+    }
+   }
+  },
+  "gewaehlt": "a",
+  "kette_anders": 0
+ },
+ "kontrolle_a": {
+  "zurueckgehaltene": {
+   "E": {
+    "mass4": [
+     18.2,
+     17.8,
+     18.6
+    ],
+    "mass2_passt_gut": [
+     67.2,
+     66.5,
+     67.9
+    ],
+    "mass2_deckung": 55.5,
+    "stummer_impuls_anteil_plaene": 11.5,
+    "verschiedene_methoden": 236
+   },
+   "G6": {
+    "mass4": [
+     18.5,
+     18.1,
+     18.9
+    ],
+    "mass2_passt_gut": [
+     68.4,
+     67.7,
+     69.1
+    ],
+    "mass2_deckung": 54.4,
+    "stummer_impuls_anteil_plaene": 5.9,
+    "verschiedene_methoden": 241
+   },
+   "mass4": [
+    0.281,
+    0.091,
+    0.48
+   ],
+   "passt_gut_je_fall": [
+    1.071,
+    0.614,
+    1.518
+   ],
+   "stummer_impuls": [
+    -5.5,
+    -6.1,
+    -5.0
+   ],
+   "plan_gleich": 52.2,
+   "kette_anders": 0
+  },
+  "d2": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     27.6,
+     23.4,
+     32.6
+    ],
+    "mass1_G6": [
+     27.6,
+     23.3,
+     32.3
+    ],
+    "mass1_gegen_heute": [
+     0.0,
+     -1.6,
+     1.5
+    ],
+    "passt_gut_heute": [
+     34.7,
+     32.1,
+     37.8
+    ],
+    "passt_gut_G6": [
+     35.9,
+     33.3,
+     38.2
+    ],
+    "passt_gut_gegen_heute": [
+     1.2,
+     -0.5,
+     2.6
+    ],
+    "deckung_heute": 1467,
+    "deckung_G6": 1469,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     16.6,
+     7.4
+    ],
+    "vielfalt": [
+     138,
+     135
+    ],
+    "plan_gleich": 47.1
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     21.4,
+     18.1,
+     26.8
+    ],
+    "mass1_G6": [
+     21.6,
+     18.2,
+     26.3
+    ],
+    "mass1_gegen_heute": [
+     0.2,
+     -2.2,
+     1.9
+    ],
+    "passt_gut_heute": [
+     32.9,
+     29.6,
+     35.9
+    ],
+    "passt_gut_G6": [
+     33.2,
+     29.9,
+     36.5
+    ],
+    "passt_gut_gegen_heute": [
+     0.4,
+     -0.9,
+     1.6
+    ],
+    "deckung_heute": 1475,
+    "deckung_G6": 1474,
+    "geaenderte_ohne_urteil": 2,
+    "stummer_impuls": [
+     6.2,
+     1.8
+    ],
+    "vielfalt": [
+     128,
+     120
+    ],
+    "plan_gleich": 61.8
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     19.5,
+     16.3,
+     23.7
+    ],
+    "mass1_G6": [
+     20.1,
+     17.1,
+     23.8
+    ],
+    "mass1_gegen_heute": [
+     0.6,
+     -1.5,
+     2.3
+    ],
+    "passt_gut_heute": [
+     33.3,
+     30.3,
+     35.7
+    ],
+    "passt_gut_G6": [
+     33.3,
+     29.9,
+     36.2
+    ],
+    "passt_gut_gegen_heute": [
+     0.0,
+     -1.2,
+     1.1
+    ],
+    "deckung_heute": 1382,
+    "deckung_G6": 1381,
+    "geaenderte_ohne_urteil": 1,
+    "stummer_impuls": [
+     6.2,
+     1.5
+    ],
+    "vielfalt": [
+     125,
+     125
+    ],
+    "plan_gleich": 64.9
+   }
+  }
+ }
+}
