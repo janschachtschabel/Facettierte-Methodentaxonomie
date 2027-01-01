@@ -12,7 +12,7 @@ Aufruf: python3 -I scripts/veroeffentlichung/pruefe_vokabulare.py <ordner> [--ap
 - Keine Leerbeschreibungen („Vokabular „X“ …“), keine internen Codes oder Anweisungen fürs Beschriften, keine rohen
   Schlüssel als Bezeichnung; jede Erklärung gibt es auf Deutsch und Englisch, jedes eigene Vokabular hat eine Beschreibung.
 - Keine Adresse wird in zwei Dateien als Begriff oder Vokabular beschrieben.
-- Mit --app: Jeder Begriff, den die App in Turtle oder JSON-LD nennt, ist hier veröffentlicht.
+- Mit --app: Jeder Begriff, den die App in Turtle oder JSON-LD nennt, und jede Werteliste ihrer Datenschemata ist hier veröffentlicht.
 Endet mit Code 1 bei Befunden.
 """
 import collections
@@ -117,7 +117,36 @@ def app_pruefen(ordner: pathlib.Path, app: pathlib.Path) -> list[str]:
         d = {**json.loads(f.read_text(encoding="utf-8")), "@context": kontext}
         genannt |= {str(x): f.name for t in lesen(json.dumps(d), format="json-ld") for x in t
                     if isinstance(x, rdflib.URIRef) and str(x).startswith(EIGENE)}
-    return [f"App, {ort}: {x} ist nicht veröffentlicht" for x, ort in sorted(genannt.items()) if x not in oeffentlich]
+    befunde = [f"App, {ort}: {x} ist nicht veröffentlicht" for x, ort in sorted(genannt.items()) if x not in oeffentlich]
+    return befunde + listen_ohne_vokabular(app, oeffentlich)
+
+
+# Werte der Datenschemata ohne eigenen Begriff: Bearbeitungsstand und frühere Namen von Zielarten, die die Anfrage noch annimmt.
+OHNE_BEGRIFF = {"kuratiert", "entwurf", "metakognitiv", "einstellungen", "psychomotorik"}
+
+
+def listen_ohne_vokabular(app: pathlib.Path, oeffentlich: set[str]) -> list[str]:
+    """Jede geschlossene Werteliste der Datenschemata steht ganz in einem veröffentlichten Vokabular."""
+    werte = collections.defaultdict(set)
+    for x in oeffentlich:
+        schema, _, code = x.rpartition("/")
+        werte[schema].add(code)
+    befunde = []
+
+    def suche(knoten, pfad):
+        if isinstance(knoten, dict):
+            liste = {str(w).rsplit("/", 1)[-1] for w in knoten.get("enum", []) if w is not None} - OHNE_BEGRIFF
+            if liste and not any(liste <= codes for codes in werte.values()):
+                befunde.append(f"App, {pfad}: Werteliste ohne Vokabular: {sorted(liste)[:8]}")
+            for name, kind in knoten.items():
+                suche(kind, f"{pfad}/{name}")
+        elif isinstance(knoten, list):
+            for kind in knoten:
+                suche(kind, pfad)
+
+    for f in sorted(app.glob("*.schema.json")):
+        suche(json.loads(f.read_text(encoding="utf-8")), f.name)
+    return befunde
 
 
 def main() -> int:

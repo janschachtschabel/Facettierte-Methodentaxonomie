@@ -36,7 +36,7 @@ dazu die Merkmale, nach denen sie ausgewählt werden.
 | Vokabular | Was man findet | Beispiele |
 |---|---|---|
 | Merkmale (`merkmale/`) | {{MERKMALE}} Merkmale in acht Gruppen, jedes mit Leitfrage (`merkmale.ttl`) und eigener Werteliste. {{GETEILT}} davon nutzen die Werteliste der gleichnamigen Facette, damit nichts doppelt ist | Wissensart, Rolle der Lehrkraft, Form der Rückmeldung |
-| Facetten (`facetten/`) | {{FACETTEN}} Wertelisten, mit denen Methoden, Abläufe und Anfragen in der App beschrieben sind | Bildungsstufe, Sozialform, Fachbereich, Funktion im Lernprozess, Raumbedarf |
+| Facetten (`facetten/`) | {{FACETTEN}} Wertelisten, mit denen Methoden, Abläufe und Anfragen in der App beschrieben sind | Bildungsstufe, Sozialform, Fachbereich, Funktion im Lernprozess, Aufgabentyp eines Schritts, W-Fragen der Planung |
 
 **Merkmal oder Facette?** Merkmale beschreiben Stunden und alle Elemente der App in einfachen Worten, damit beides verglichen
 werden kann. Facetten beschreiben vor allem Methoden und Abläufe genauer. Deshalb gibt es zu manchen Themen beides, zum
@@ -103,7 +103,7 @@ features used to select them.
 | Vocabulary | What you will find | Examples |
 |---|---|---|
 | Features (`merkmale/`) | {{MERKMALE}} features in eight groups, each with a guiding question (`merkmale.ttl`) and its own list of values. {{GETEILT}} of them use the value list of the facet with the same name so that nothing appears twice | type of knowledge, role of the teacher, form of feedback |
-| Facets (`facetten/`) | {{FACETTEN}} value lists that describe methods, sequences and requests in the app | educational level, grouping format, subject area, function in the learning process, room requirements |
+| Facets (`facetten/`) | {{FACETTEN}} value lists that describe methods, sequences and requests in the app | educational level, grouping format, subject area, function in the learning process, task type of a step, questions of lesson planning |
 
 **Feature or facet?** Features describe lessons and all elements of the app in simple words so that the two can be compared.
 Facets describe mainly methods and sequences in more detail. This is why some topics have both, for example room requirements.

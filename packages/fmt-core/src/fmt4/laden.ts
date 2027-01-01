@@ -69,13 +69,13 @@ function crosswalkVokabular(dataDir: string, datei: string): Vokabular {
  * Vokabulardateien, die das Register nennt (Handlungen, Hilfen, Lösungsweg, Evidenzmethode, Typisierung): `datei` liegt
  * unter data/fmt4/vokabulare; `vokabular` wählt ein Vokabular einer Sammeldatei (`vocabularies`).
  */
-function dateiVokabular(dataDir: string, datei: string, vokabular?: string): Vokabular {
+function dateiVokabular(dataDir: string, datei: string, vokabular?: string, id = vokabular && `typisierung:${vokabular}`): Vokabular {
   const j = lies(path.join(dataDir, 'fmt4', 'vokabulare', datei));
   const v = vokabular ? (j.vocabularies as Json[]).find((x) => x.id === vokabular) : j;
   if (!v) throw new Error(`FMT 4.1: Vokabular ${vokabular} fehlt in ${datei}`);
   const alias = (a: unknown): string | undefined => (typeof a === 'string' ? a : (a as Json | null)?.label_de);
   return {
-    id: vokabular ? `typisierung:${vokabular}` : String(v.id),
+    id: id || String(v.id),
     label: v.label_de ?? v.id,
     ...(v.notes_de ? { definition: v.notes_de } : {}),
     quelle: 'vokabulardatei',
@@ -88,6 +88,17 @@ function dateiVokabular(dataDir: string, datei: string, vokabular?: string): Vok
         verweise: []
       })
     )
+  };
+}
+
+/** W-Fragen der Systematik (data/vocab.json, `wfelder`) als Vokabular. */
+function wFragenVokabular(dataDir: string): Vokabular {
+  return {
+    id: 'w-feld',
+    label: 'W-Fragen der Planung',
+    definition: 'Die neun Fragen, nach denen die Merkmale von Stunde und Methode geordnet sind.',
+    quelle: 'register',
+    werte: (lies(path.join(dataDir, 'vocab.json')).wfelder as Json[]).map((w) => ({ code: w.id, label: w.name, definition: w.frage, altLabels: [], verweise: [] }))
   };
 }
 
@@ -190,6 +201,8 @@ export function loadFmt4Data(dataDir: string): Fmt4Data {
   }
   neu(ablaufmusterVokabular(basis));
   ANFRAGE_LISTEN.forEach(neu);
+  for (const { id } of lies(path.join(basis, 'vokabulare', 'angaben.json')).vocabularies as Json[]) neu(dateiVokabular(dataDir, 'angaben.json', id, id));
+  neu(wFragenVokabular(dataDir));
 
   const methodenDir = path.join(basis, 'methoden');
   const methoden = fs

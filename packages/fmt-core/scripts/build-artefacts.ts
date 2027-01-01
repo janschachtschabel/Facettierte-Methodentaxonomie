@@ -374,20 +374,20 @@ export function ontologyTtl(D: FmtData): string {
     out += `fmt:${p} a rdf:Property ;\n  rdfs:domain fmt:${dom} ;\n  rdfs:range ${rng.includes(':') ? rng : 'fmt:' + rng} .\n\n`;
   });
   out += `fmt:status a rdf:Property ;\n  rdfs:domain fmt:Baustein ;\n  rdfs:range xsd:string .\n\n`;
-  out += `fmt:quelltyp a rdf:Property ;\n  rdfs:domain fmt:Quelle ;\n  rdfs:range xsd:string .\n\n`;
-  out += `fmt:evidenzBezug a rdf:Property ;\n  rdfs:label ${lit('Evidenzbezug')}@de ;\n  rdfs:domain fmt:Evidenzaussage ;\n  rdfs:range xsd:string ;\n  rdfs:comment ${lit('Worauf sich der Befund bezieht: methode, prinzip, programm')}@de .\n\n`;
+  out += `fmt:quelltyp a rdf:Property ;\n  rdfs:domain fmt:Quelle ;\n  rdfs:range skos:Concept .\n\n`;
+  out += `fmt:evidenzBezug a rdf:Property ;\n  rdfs:label ${lit('Evidenzbezug')}@de ;\n  rdfs:domain fmt:Evidenzaussage ;\n  rdfs:range skos:Concept ;\n  rdfs:comment ${lit('Worauf sich der Befund bezieht: methode, prinzip, programm')}@de .\n\n`;
   return out;
 }
 
 export function buildContext(D: FmtData) {
   const NS = D.NS;
-  /** Mehrwertige Eigenschaft, deren Kennungen Begriffe des Vokabulars `schema` sind. */
-  const ausVokabular = (prop: string, schema = prop) => ({
+  /** Eigenschaft, deren Kennungen Begriffe des Vokabulars `schema` sind; `ausVokabular` für mehrere Werte. */
+  const einVokabular = (prop: string, schema = prop) => ({
     '@id': `fmt:${prop}`,
     '@type': '@vocab',
-    '@context': { '@vocab': `${NS}vocab/${schema}/` },
-    '@container': '@set'
+    '@context': { '@vocab': `${NS}vocab/${schema}/` }
   });
+  const ausVokabular = (prop: string, schema = prop) => ({ ...einVokabular(prop, schema), '@container': '@set' });
   const ctx: Record<string, unknown> = {
     '@version': 1.1,
     '@vocab': NS + 'ns#',
@@ -405,12 +405,12 @@ export function buildContext(D: FmtData) {
     quellen: { '@id': 'dct:source', '@container': '@set' },
     titel: 'dct:title',
     url: { '@id': 'schema:url', '@type': '@id' },
-    quelltyp: 'fmt:quelltyp',
+    quelltyp: einVokabular('quelltyp'),
     lizenz: 'dct:license',
     hinweis: 'fmt:hinweis',
     geltung: 'fmt:geltung',
     umstritten: 'fmt:umstritten',
-    evidenzBezug: 'fmt:evidenzBezug',
+    evidenzBezug: einVokabular('evidenzBezug', 'evidenzbezug'),
     alternativname: { '@id': 'skos:altLabel', '@container': '@set' },
     problem: 'fmt:problem',
     raumhinweis: 'fmt:raumhinweis',
@@ -465,15 +465,15 @@ export function buildContext(D: FmtData) {
     baustein: { '@id': 'fmt:baustein', '@type': '@vocab', '@context': { '@vocab': NS + 'baustein/' } },
     handlung: ausVokabular('handlung', 'actions'),
     handlungNeben: ausVokabular('handlungNeben', 'actions'),
-    aufgabentyp: { '@id': 'fmt:aufgabentyp', '@container': '@set' },
-    schrittklasse: { '@id': 'fmt:schrittklasse' },
+    aufgabentyp: ausVokabular('aufgabentyp'),
+    schrittklasse: einVokabular('schrittklasse'),
     // Reasons of the Eignung statements: the inner keys name the statement, not the vocabulary of the same name.
     eignungsgrund: {
       '@id': 'fmt:eignungsgrund',
       '@context': Object.fromEntries(
         ['stufe', 'stufeElementar', 'vorwissen', 'fachbereich'].map((art) => [
           art,
-          { '@id': `fmt:eignungsgrund_${art}`, '@context': { text: 'fmt:grundText', grundlage: 'fmt:grundlage', quelle: 'fmt:quelle' } }
+          { '@id': `fmt:eignungsgrund_${art}`, '@context': { text: 'fmt:grundText', grundlage: einVokabular('grundlage'), quelle: 'fmt:quelle' } }
         ])
       )
     },

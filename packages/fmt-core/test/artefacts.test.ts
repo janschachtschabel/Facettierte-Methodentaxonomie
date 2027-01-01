@@ -49,9 +49,9 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
     expect(von('http://www.w3.org/2000/01/rdf-schema#domain')).toBe(NS + 'ns#Evidenzaussage');
     expect(von('http://www.w3.org/2000/01/rdf-schema#comment')).toMatch(/methode, prinzip, programm/);
     const ctx = readJson<{ '@context': Record<string, unknown> }>('context.jsonld')['@context'];
-    expect(ctx.evidenzBezug).toBe('fmt:evidenzBezug');
+    expect(ctx.evidenzBezug).toMatchObject({ '@id': 'fmt:evidenzBezug' });
     // Kennungen mit Vokabular werden zu dessen Begriffen, nicht zu ns#-Termen oder bloßem Text
-    for (const [prop, schema] of [['lernzielniveau', 'lernzielniveau'], ['dqr', 'dqr'], ['handlung', 'actions'], ['handlungNeben', 'actions']]) {
+    for (const [prop, schema] of [['lernzielniveau', 'lernzielniveau'], ['dqr', 'dqr'], ['handlung', 'actions'], ['handlungNeben', 'actions'], ['aufgabentyp', 'aufgabentyp'], ['schrittklasse', 'schrittklasse'], ['quelltyp', 'quelltyp'], ['evidenzBezug', 'evidenzbezug']]) {
       expect(ctx[prop]).toMatchObject({ '@type': '@vocab', '@context': { '@vocab': `${NS}vocab/${schema}/` } });
     }
   });

@@ -1,4 +1,5 @@
 """Tests für vokabulare.py (ohne Netz, ohne rdflib). Aufruf: python3 -m unittest discover -s scripts/veroeffentlichung"""
+import importlib.util
 import json
 import pathlib
 import re
@@ -89,6 +90,17 @@ class Elemente(unittest.TestCase):
 
 
 class Einzelteile(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("rdflib"), "rdflib fehlt")
+    def test_werteliste_ohne_vokabular_wird_gemeldet(self):
+        import pruefe_vokabulare
+
+        with tempfile.TemporaryDirectory() as t:
+            app = pathlib.Path(t)
+            (app / "a.schema.json").write_text(json.dumps({"x": {"enum": ["a", "b"]}, "y": {"enum": ["a", "c"]}}), encoding="utf-8")
+            befunde = pruefe_vokabulare.listen_ohne_vokabular(app, {"ns/s/a", "ns/s/b", "ns/t/c"})
+        self.assertEqual(len(befunde), 1)
+        self.assertIn("/y", befunde[0])
+
     def test_kennung(self):
         self.assertEqual(v.kennung("Anstoß und Weg zum Wissen"), "anstoss-und-weg-zum-wissen")
         self.assertEqual(v.kennung("Ergebnis & Rückmeldung"), "ergebnis-rueckmeldung")
