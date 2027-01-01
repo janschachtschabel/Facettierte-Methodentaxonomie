@@ -6,7 +6,7 @@
 
 Dieses Repository enthält die kontrollierten Vokabulare des [Szenariobaukastens](https://szenariobaukasten.de/) und
 seines Methodenkatalogs als SKOS im Turtle-Format, auf Deutsch und Englisch. Aus den Dateien baut
-[SkoHub Vocabs](https://skohub.io/) lesbare Webseiten: <https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/>.
+[SkoHub Vocabs](https://skohub.io/) lesbare Webseiten: <https://vocabs.szenariobaukasten.de/>.
 
 Stand: Version {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App erzeugt und hier nicht von Hand geändert.
 
@@ -60,7 +60,7 @@ bei w3id.org ist noch nicht eingerichtet, bis dahin lassen sich die Adressen nic
 
 **Lizenz.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Bitte so nennen:
 „Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/“. Ausnahme: Die Begriffe
-in `oeh/` stammen von OpenEduHub / WirLernenOnline und stehen unter CC0 1.0, siehe [LICENSE.md](LICENSE.md).
+in `oeh/` stammen von OpenEduHub / WirLernenOnline und stehen unter CC0 1.0, siehe [LIZENZHINWEISE.md](LIZENZHINWEISE.md).
 
 **Englische Bezeichnungen.** Die englischen Texte sind Übersetzungen der deutschen Fassung, die mit Hilfe eines
 KI-Sprachmodells entstanden sind. Maßgeblich ist die deutsche Fassung.
@@ -73,7 +73,7 @@ SkoHub-Container und legt sie auf GitHub Pages. Einen Server braucht es dafür n
 This repository contains the controlled vocabularies of the [Szenariobaukasten](https://szenariobaukasten.de/)
 ("scenario construction kit", a lesson planning app) and of its method catalog as SKOS in Turtle, in
 German and English. [SkoHub Vocabs](https://skohub.io/) turns the files into browsable web pages:
-<https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/>.
+<https://vocabs.szenariobaukasten.de/>.
 
 Version: {{VERSION}}. The files are generated from the development state of the app and are not edited here by hand.
 
@@ -126,7 +126,7 @@ set up yet, so the identifiers do not resolve until then.
 
 **License.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please attribute as:
 "Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/". Exception: the concepts
-in `oeh/` come from OpenEduHub / WirLernenOnline and are CC0 1.0, see [LICENSE.md](LICENSE.md).
+in `oeh/` come from OpenEduHub / WirLernenOnline and are CC0 1.0, see [LIZENZHINWEISE.md](LIZENZHINWEISE.md).
 
 **English labels.** The English texts are translations of the German version, produced with the help of an AI
 language model. The German version is authoritative.

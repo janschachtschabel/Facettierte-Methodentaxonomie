@@ -1,4 +1,4 @@
-# Lizenz / License
+# Lizenzhinweise / License notes
 
 Die Vokabulare in diesem Repository stehen unter der Lizenz
 **Creative Commons Namensnennung 4.0 International (CC BY 4.0)**.
@@ -9,7 +9,7 @@ Rechteinhaber / Licensor: Jan Schachtschabel
 
 - Deutsch: https://creativecommons.org/licenses/by/4.0/deed.de
 - English: https://creativecommons.org/licenses/by/4.0/
-- Lizenztext / Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+- Lizenztext / Legal code: [LICENSE](LICENSE)
 
 Namensnennung / Attribution:
 

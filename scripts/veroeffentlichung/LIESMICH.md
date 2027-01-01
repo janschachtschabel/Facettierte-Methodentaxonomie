@@ -44,9 +44,9 @@ Alle Begriffe haben Adressen unter `https://w3id.org/szenariobaukasten/`. Der w3
 
 ```apache
 RewriteEngine on
-# Vokabulare → SkoHub-Seiten auf GitHub Pages
-RewriteRule ^vocab/?$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/ [R=302,L]
-RewriteRule ^vocab/(.*)$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/$1 [R=302,L]
+# Vokabulare → SkoHub-Seiten (GitHub Pages, eigene Domain)
+RewriteRule ^vocab/?$ https://vocabs.szenariobaukasten.de/ [R=302,L]
+RewriteRule ^vocab/(.*)$ https://vocabs.szenariobaukasten.de/$1 [R=302,L]
 # Alles andere (Bausteine, Ontologie, JSON-LD-Kontext) → App
 RewriteRule ^(.*)$ https://szenariobaukasten.de/$1 [R=302,L]
 ```
