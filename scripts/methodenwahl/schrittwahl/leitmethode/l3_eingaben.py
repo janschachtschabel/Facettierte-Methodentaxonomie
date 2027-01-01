@@ -32,7 +32,8 @@ def kopfzeile(fall):
     k = kopf[fall]
     feld = lambda n: (re.search(n + r': ([^;]*);', k) or [None, ''])[1]
     anfrage = k[k.find('Ziel (Anfrage):') + len('Ziel (Anfrage):'):]
-    return f'Bildungsstufe: {glatt(feld("Bildungsstufe"))}; Fach: {glatt(feld("Fach"))}; Dauer: {round(dauer[fall])} min; Anfrage: {glatt(anfrage)}'
+    d = f'{round(dauer[fall])} min' if fall in dauer else 'keine Angabe (geplant mit 45 min)'
+    return f'Bildungsstufe: {glatt(feld("Bildungsstufe"))}; Fach: {glatt(feld("Fach"))}; Dauer: {d}; Anfrage: {glatt(anfrage)}'
 
 
 os.makedirs(aus, exist_ok=True)

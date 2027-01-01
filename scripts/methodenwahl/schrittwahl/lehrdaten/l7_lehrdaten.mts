@@ -7,6 +7,7 @@
  *     --faelle=<liste.json> [--satz=train|zurueck|wlo] [--abz=0] [--nz=…]
  *   … --merkmale=<aus.json>   nur die Merkmale aller Methoden (methodenmerkmaleFuerWerte und Elementprofil)
  *
+ * --ohnedauer: auch Fälle ohne bekannte Dauer (die App plant dann mit 45 Minuten).
  * Ausgabe je Fall: fall, satz, zeit, schrittplan, schritte (je Schritt des zurückgegebenen Plans: nr, s, gewaehlt, lehr).
  * Die Stufe der Trainingsabläufe steht in der Kennung. Texte und verwendete Methoden schreibt das Skript nicht.
  */
@@ -47,14 +48,14 @@ const SATZ = String(opt.satz ?? 'train');
 const abz = Number(opt.abz ?? 0);
 const nz = opt.nz ? Number(opt.nz) : undefined;
 const { teilen, planen, anfrage, weg, setzeZeit } = await import('../messen_teile.mts');
-const DAUER: Record<string, number> = json(dauerDatei);
+const DAUER: Record<string, number> = dauerDatei && dauerDatei !== '-' ? json(dauerDatei) : {};
 const zeitVon = (fall: string) => { const m = DAUER[fall]; return m != null && m >= 1 && m <= 20000 ? Math.round(m) : undefined; };
 const G = globalThis as any;
 let spur: any[] = [];
 G.__fmtVerlust = (x: any) => spur.push(x);
 G.__fmtLehr = true;
 schrittwahl.leitmethode = 'aus';
-const liste: string[] = json(String(opt.faelle));
+const liste: string[] = opt.faelle ? json(String(opt.faelle)) : [];
 const out: string[] = [];
 const einmal = (m: any, c: any, fall: string) => {
   setzeZeit(zeitVon(fall));
@@ -69,14 +70,47 @@ const einmal = (m: any, c: any, fall: string) => {
     schritte: schrittplan.map(([s, k], i) => ({ nr: i + 1, s, gewaehlt: k, lehr: je.get(s)?.lehr ?? null, platz: je.get(s)?.platz ?? null }))
   };
 };
-if (SATZ === 'wlo') {
+if (opt.kuenstlich) {
+  // Künstliche Anfragen für den Abgleich mit dem Kern (pruefwerte.json): Werte zufällig (Seed 42) aus den Zeilen der
+  // ausgelieferten Tabelle data/methodenwerte.json, keine Fälle aus den Daten. Die Anfrage steht mit in der Ausgabe.
+  let z = 42;
+  const zufall = () => { z = (z + 0x6d2b79f5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const wahl = <T,>(xs: T[]) => xs[Math.floor(zufall() * xs.length)];
+  const werteJe = new Map<string, string[]>();
+  for (const k of Object.keys((D as any).methodenwerte.gewichte)) {
+    const [f, w] = k.split('=');
+    werteJe.set(f, [...(werteJe.get(f) ?? []), w]);
+  }
+  const STUNDENFELDER = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'zielart',
+    'lernzielniveau', 'wissensart', 'kompetenzbereich', 'lernprozess', 'erkenntnisweg', 'darstellungsform'].filter((f) => werteJe.has(f));
+  const m = createMatcher(D, createValidator(D));
+  for (let i = 0; i < Number(opt.kuenstlich); i++) {
+    const felder: Record<string, string[]> = {
+      bildungsstufe: [wahl(werteJe.get('bildungsstufe')!)], fach: [wahl(werteJe.get('fach')!)], kette: [wahl(werteJe.get('kette')!)]
+    };
+    const zahl = 3 + Math.floor(zufall() * 4);
+    for (const f of [...STUNDENFELDER].sort(() => zufall() - 0.5).slice(0, zahl)) felder[f] = [wahl(werteJe.get(f)!)];
+    const c = teilen(felder);
+    const zeit = wahl([30, 45, 60, 90]);
+    setzeZeit(zeit);
+    planen(m, c);
+    const anf = anfrage(c);
+    spur = [];
+    const r: any = m.zuordnen(anf);
+    const schrittplan: [string, string][] = (r.schritte || []).map((s: any) => [s.schritt, s.baustein]);
+    const je = new Map<string, any>();
+    for (const x of spur) if (schrittplan.some(([s, k]) => s === x.s && k === x.gewaehlt)) je.set(x.s, x);
+    out.push(JSON.stringify({ fall: `k-${String(i + 1).padStart(3, '0')}`, satz: 'kuenstlich', zeit, anfrage: anf, schrittplan,
+      schritte: schrittplan.map(([s, k], j) => ({ nr: j + 1, s, gewaehlt: k, lehr: je.get(s)?.lehr ?? null })) }));
+  }
+} else if (SATZ === 'wlo') {
   for (let f = 0; f < 5; f++) {
     const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
     const m = createMatcher(d, createValidator(d));
     const nur = new Set(liste);
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
-      if (!nur.has(c.fall) || zeitVon(c.fall) == null) continue;
-      out.push(JSON.stringify({ fall: c.fall, satz: 'wlo', falte: f, zeit: zeitVon(c.fall), ...einmal(m, c, c.fall) }));
+      if (!nur.has(c.fall) || (zeitVon(c.fall) == null && !opt.ohnedauer)) continue;
+      out.push(JSON.stringify({ fall: c.fall, satz: 'wlo', falte: f, gruppe: c.gruppe, zeit: zeitVon(c.fall), ...einmal(m, c, c.fall) }));
     }
   }
 } else {
@@ -86,7 +120,7 @@ if (SATZ === 'wlo') {
   let i = 0;
   for (const k of liste.slice(abz, abz + (nz ?? 1e9))) {
     const f = je.get(k);
-    if (!f || zeitVon(k) == null) continue;
+    if (!f || (zeitVon(k) == null && !opt.ohnedauer)) continue;
     out.push(JSON.stringify({ fall: k, satz: SATZ, zeit: zeitVon(k), ...einmal(m, teilen(f.m), k) }));
     if (++i % 200 === 0) console.log(i);
   }

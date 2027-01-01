@@ -38,9 +38,10 @@ t0_uhr = time.time()
 
 # ---------------------------------------------------------------- Daten
 listen = {}
-for z in open(listen_p, encoding='utf8'):
-    d = json.loads(z)
-    listen[d['fall']] = {x['nr']: x['k'] for x in d['schritte']}
+for lp in listen_p.split(','):
+    for z in open(lp, encoding='utf8'):
+        d = json.loads(z)
+        listen[d['fall']] = {x['nr']: x['k'] for x in d['schritte']}
 MM = json.load(open(merk_p, encoding='utf8'))
 METH = sorted(MM)
 MI = {k: i for i, k in enumerate(METH)}
@@ -62,7 +63,9 @@ def stelle(i, n):
 
 schritte = []  # je Schritt: fall, x_schritt, x_stunde, waehlbar, stw, pw, wert, frei_vor, frei_nach, ziel
 zaehl = collections.Counter()
-for p in daten_p.split(','):
+QUELLEN = [(p, 'train') for p in daten_p.split(',')] + [(p, 'wlo') for p in opt.get('wlo', '').split(',') if p] + \
+    [(p, 'mess') for p in opt.get('mess', '').split(',') if p]
+for p, rolle in QUELLEN:
     for z in open(p, encoding='utf8'):
         d = json.loads(z)
         L = listen.get(d['fall'])
@@ -89,12 +92,16 @@ for p in daten_p.split(','):
             st = le['stunde'] or stunde_fall or []
             xh = [(x, 1.0) if isinstance(x, str) else (x[0], float(x[1])) for x in st]
             xh += [(f'E:{feld}={w}', float(g)) for feld, ws in (le['elemente'] or elem_fall).items() for w, g in ws.items()]
-            schritte.append({'fall': d['fall'], 'stufe': d['fall'].split('-')[1], 'xs': xs, 'xh': xh, 'w': le['w'],
+            schritte.append({'fall': d['fall'], 'rolle': rolle, 'wfalte': d.get('falte', -1) if d.get('satz') == 'wlo' else -1,
+                             'satz': d.get('satz'), 'gruppe': d.get('gruppe'), 'xs': xs, 'xh': xh, 'w': le['w'],
                              'frei_vor': [k for k in le['frei_vor'] if k in le['w']], 'frei_nach': [k for k in le['frei_nach'] if k in le['w']],
                              'frei_alle': le['frei_vor'], 'ziel': ziel, 'funktion': le['funktion'][0] if le['funktion'] else '-'})
 zaehl['schritte_gelernt'] = len(schritte)
-faelle = sorted({s['fall'] for s in schritte})
+faelle = sorted({s['fall'] for s in schritte if s['rolle'] == 'train'})
 zaehl['faelle'] = len(faelle)
+for r in ('wlo', 'mess'):
+    zaehl[f'schritte_{r}'] = sum(s['rolle'] == r for s in schritte)
+    zaehl[f'faelle_{r}'] = len({s['fall'] for s in schritte if s['rolle'] == r})
 print(dict(zaehl), f'{time.time() - t0_uhr:.0f}s', flush=True)
 
 # ---------------------------------------------------------------- Prüfung T0: Ordnung der freien Kandidaten wie die App
@@ -141,6 +148,8 @@ for i, s in enumerate(schritte):
     for k, g in zip(s['ziel'], z / z.sum()):
         Q[i, MI[k]] = g
 ZIEL = Q > 0
+for s in schritte:  # Speicher: die Werte stehen jetzt in den Matrizen
+    s.pop('w', None)
 
 
 def xmatrix(namen, idx, gew):
@@ -159,11 +168,35 @@ XHI = {x: i for i, x in enumerate(XH)}
 X1 = xmatrix(XS, XSI, lambda s: [(x, 1.0) for x in s['xs']])
 X2 = sparse.hstack([X1, xmatrix(XH, XHI, lambda s: s['xh'])]).tocsr()
 fa_index = {f: i for i, f in enumerate(faelle)}
-FALL = np.array([fa_index[s['fall']] for s in schritte])
+FALL = np.array([fa_index.get(s['fall'], -1) for s in schritte])
 perm = np.random.default_rng(42).permutation(len(faelle))
 FALTE = np.empty(len(faelle), int)
 FALTE[perm] = np.arange(len(faelle)) % 5
-S_FALTE = FALTE[FALL]
+S_FALTE = np.where(FALL >= 0, FALTE[np.maximum(FALL, 0)], -1)  # -1: kein Trainingsablauf (WLO, nur Messung)
+ROLLE = np.array([s['rolle'] for s in schritte])
+WFALTE = np.array([s['wfalte'] for s in schritte])
+
+# T3: Ähnlichkeit Anfrage–Methode (Textmodell der App, die 40 ähnlichsten mit Kosinus, sonst 0), Gewicht je Lernfunktion
+LF = sorted({f for s in schritte for f in [x.split('=', 1)[1] for x in s['xs'] if x.startswith('funktion=')]})
+LFM = sparse.csr_matrix(([1.0 for s in schritte for x in s['xs'] if x.startswith('funktion=')],
+                         ([i for i, s in enumerate(schritte) for x in s['xs'] if x.startswith('funktion=')],
+                          [LF.index(x.split('=', 1)[1]) for s in schritte for x in s['xs'] if x.startswith('funktion=')])), shape=(len(schritte), len(LF)))
+C = np.zeros((len(schritte), len(METH)))
+if 'aehnlich' in opt:
+    AE = {}
+    for z in open(opt['aehnlich'], encoding='utf8'):
+        d = json.loads(z)
+        AE[d['fall']] = d['m']
+    ohne = 0
+    for i, s in enumerate(schritte):
+        a = AE.get(s['fall'])
+        if a is None:
+            ohne += 1
+            continue
+        for k, c in a.items():
+            if k in MI:
+                C[i, MI[k]] = c
+    zaehl['schritte_ohne_aehnlichkeit'] = ohne
 
 
 # ---------------------------------------------------------------- Kennzahlen
@@ -193,16 +226,17 @@ def lerne(X, idx, lam):
     S0, P0 = STW[idx], PW[idx]
     dx, df = X.shape[1], M.shape[1]
     n = len(idx)
-    MT = Mk.T.tocsc()
+    MTc = Mk.T.tocsr()  # df × K
+    XiT = Xi.T.tocsr()
 
     def zerlege(th):
         return th[0], th[1], th[2:2 + K], th[2 + K:].reshape(dx, df)
 
     def f(th):
         be, ga, b, G = zerlege(th)
-        U = Xi @ G  # n × df
-        S = be * S0 + ga * P0 + b[None, :] + np.asarray(U @ MT)  # MT: M transponiert (df × K)
-        S = np.where(Mi, S, -np.inf)
+        W = np.asarray(Mk @ G.T).T  # dx × K: Wert jeder Zeile für jede Methode
+        S = be * S0 + ga * P0 + b[None, :] + np.asarray(Xi @ W)
+        S = np.where(Mi, S, -1e30)
         mx = S.max(1, keepdims=True)
         E = np.exp(S - mx)
         Z = E.sum(1, keepdims=True)
@@ -211,8 +245,8 @@ def lerne(X, idx, lam):
         loss = -float(np.sum(np.where(Qi > 0, Qi * logp, 0))) / n + lam * (float((G * G).sum()) + float((b * b).sum()))
         R = (P - Qi) / n
         R[~Mi] = 0
-        gU = np.asarray(R @ Mk)  # n × df   (R: n × K, M: K × df)
-        gG = np.asarray(Xi.T @ gU) + 2 * lam * G
+        gW = np.asarray(XiT @ R)  # dx × K
+        gG = np.asarray(MTc @ gW.T).T + 2 * lam * G  # dx × df
         gb = R.sum(0) + 2 * lam * b
         gbe = float((R * S0).sum())
         gga = float((R * P0).sum())
@@ -226,7 +260,7 @@ def lerne(X, idx, lam):
 
 
 def werte(modell, X):
-    return modell['beta'] * STW + modell['gamma'] * PW + modell['b'][None, :] + np.asarray((X @ modell['G']) @ M.T)
+    return modell['beta'] * STW + modell['gamma'] * PW + modell['b'][None, :] + np.asarray(X @ np.asarray(M @ modell['G'].T).T)
 
 
 def haeufigkeit(idx_lern):
@@ -246,7 +280,7 @@ def falten_lauf(variante, lam=None, faelle_max=None):
     """Kennzahlen gemittelt über fünf Falten (Lernen an vier, Messen an der fünften)."""
     erg = []
     for fo in range(5):
-        lern = np.where(S_FALTE != fo)[0]
+        lern = np.where((S_FALTE != fo) & (S_FALTE >= 0))[0]
         test = np.where(S_FALTE == fo)[0]
         if faelle_max:
             erlaubt_faelle = set(perm[:faelle_max].tolist())
@@ -272,7 +306,7 @@ for v in VARIANTEN:
     if v in ('T0', 'H'):
         ergebnis['varianten'][v] = {'kennzahlen': falten_lauf(v)}
     else:
-        gitter = list(GITTER)
+        gitter = [float(opt['lambda'])] if 'lambda' in opt else list(GITTER)
         je = {}
         while True:
             for lam in gitter:
@@ -280,6 +314,8 @@ for v in VARIANTEN:
                     je[lam] = falten_lauf(v, lam)
                     print(v, lam, je[lam]['frei']['treffer1'], je[lam]['waehlbar']['treffer1'], f'{time.time() - t0_uhr:.0f}s', flush=True)
             best = max(je, key=lambda l: je[l]['frei']['treffer1'])
+            if 'lambda' in opt:
+                break
             if best == min(je) and best / 10 >= 1e-8:
                 gitter = [best / 10]
             elif best == max(je) and best * 10 <= 10:
@@ -298,25 +334,48 @@ if KURVE:
         ergebnis['lernkurve'][v] = {str(n): falten_lauf(v, lam, n)['frei']['treffer1'] for n in KURVE if n <= len(faelle)}
 
 if 'tabelle' in opt:
-    # Tabelle der besten gelernten Variante (nach treffer1 frei) an allen Fällen
-    v = max((x for x in VARIANTEN if x.startswith('T') and x != 'T0'), key=lambda x: ergebnis['varianten'][x]['kennzahlen']['frei']['treffer1'])
-    X = X1 if v == 'T1' else X2
-    m = lerne(X, np.arange(N), ergebnis['varianten'][v]['lambda'])
-    namen = XS if v == 'T1' else XS + XH
-    G = m['G']
-    gew = {}
-    for i, x in enumerate(namen):
-        zeile = {FEAT[j]: round(float(G[i, j]), 3) for j in np.nonzero(np.abs(G[i]) >= 0.0005)[0]}
-        if zeile:
-            gew[x] = dict(sorted(zeile.items(), key=lambda z: -abs(z[1])))
-    tab = {'version': 1, 'variante': v, 'lambda': ergebnis['varianten'][v]['lambda'], 'faelle': len(faelle), 'schritte': N,
-           'beta': round(m['beta'], 4), 'gamma': round(m['gamma'], 4),
-           'hinweis': 'Wert(m, s) = beta·Stundenwert + gamma·Phasenwert + Σ gewichte[x][f] + grund[m]; x: Merkmal des Schritts '
-                      '(funktion=, ziel=, rolle=, kette=, stelle=, dauer=, aufgabentyp=, wissensart=) oder der Stunde (Tabelle, E: Elementangabe); '
-                      'f: methodenmerkmaleFuerWerte oder Elementprofil (el:, el+:, el-:).',
-           'grund': {METH[j]: round(float(m['b'][j]), 3) for j in range(K)}, 'gewichte': gew}
-    json.dump(tab, open(opt['tabelle'], 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)
-    ergebnis['tabelle'] = {'variante': v, 'zeilen': len(gew), 'gewichte': sum(len(z) for z in gew.values())}
+    # Tabelle jeder gelernten Variante an allen Fällen (<tabelle>-T1.json, …); die beste nach treffer1 (frei) auch unter <tabelle>
+    gelernt = [x for x in VARIANTEN if x.startswith('T') and x != 'T0']
+    bester = max(gelernt, key=lambda x: ergebnis['varianten'][x]['kennzahlen']['frei']['treffer1'])
+    ergebnis['tabelle'] = {'beste': bester}
+    for v in gelernt:
+        X = X1 if v == 'T1' else X2
+        m = lerne(X, np.arange(N), ergebnis['varianten'][v]['lambda'])
+        namen = XS if v == 'T1' else XS + XH
+        G = m['G']
+        gew = {}
+        for i, x in enumerate(namen):
+            zeile = {FEAT[j]: round(float(G[i, j]), 4) for j in np.nonzero(G[i])[0]}  # vier Stellen, ohne Schwelle (schrittwerte_bauen.mts)
+            if zeile:
+                gew[x] = dict(sorted(zeile.items(), key=lambda z: -abs(z[1])))
+        tab = {'version': 1, 'variante': v, 'lambda': ergebnis['varianten'][v]['lambda'], 'faelle': len(faelle), 'schritte': N,
+               'beta': round(float(m['beta']), 4), 'gamma': round(float(m['gamma']), 4),
+               'hinweis': 'Wert(m, s) = beta·Stundenwert + gamma·Phasenwert + grund[m] + Σ gewichte[x][f]; Rechenweise: '
+                          'evaluation/methodenwahl/schrittwahl/lehrdaten/RECHENWEISE.md',
+               'grund': {METH[j]: round(float(m['b'][j]), 4) for j in range(K)}, 'gewichte': gew}
+        # Abgleich: Wert aus der gerundeten Tabelle (Rechenweise des Kerns) gegen den Wert des Modells, an 200 Schritten
+        W = werte(m, X)
+        abw, gleich, zahl = 0.0, 0, 0
+        for i in range(min(300, N)):
+            zl = [(x, 1.0) for x in schritte[i]['xs']] + (schritte[i]['xh'] if v != 'T1' else [])
+            frei = np.nonzero(np.isfinite(FREI[i]))[0]
+            if not len(frei):
+                continue
+            tw = {}
+            for j in frei:
+                f = set(MM[METH[j]]['m'] + MM[METH[j]]['el'])
+                tw[j] = tab['beta'] * STW[i, j] + tab['gamma'] * PW[i, j] + tab['grund'].get(METH[j], 0.0) + \
+                    sum(g * sum(w for ff, w in gew.get(x, {}).items() if ff in f) for x, g in zl)
+                abw = max(abw, abs(tw[j] - W[i, j]))
+            zahl += 1
+            gleich += max(frei, key=lambda j: (tw[j], -FREI[i, j])) == max(frei, key=lambda j: (W[i, j], -FREI[i, j]))
+        ergebnis.setdefault('abgleich_erster_gleich', {})[v] = [int(gleich), zahl]
+        print('Erster freier Kandidat gleich', v, gleich, 'von', zahl, flush=True)
+        ergebnis.setdefault('abgleich_tabelle_modell_max', {})[v] = round(abw, 4)
+        print('Abgleich Tabelle gegen Modell', v, round(abw, 4), flush=True)
+        for ziel in [opt['tabelle'].replace('.json', f'-{v}.json')] + ([opt['tabelle']] if v == bester else []):
+            json.dump(tab, open(ziel, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)
+        ergebnis['tabelle'][v] = {'zeilen': len(gew), 'gewichte': sum(len(z) for z in gew.values()), 'iter': m['iter']}
 
 ergebnis['sekunden'] = round(time.time() - t0_uhr)
 json.dump(ergebnis, open(aus_p, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)
