@@ -1,6 +1,8 @@
 """Leitmethode zuerst (evaluation/methodenwahl/schrittwahl/leitmethode/PLAN.md): Auswertung von messen.mts --leit.
 
   python auswerten_leit.py <aus.json> <plaene.jsonl> [<plaene.jsonl> …] [--waehlen]
+  … [--nur=<faelle.json>] [--ohne=<faelle.json>]   nur diese Fälle bzw. ohne diese (Liste von Kennungen)
+  … [--basis=<Variante>]   gepaart gegen diese Variante statt gegen die erste
 
 Je Satz (wlo, d2, zurueck) und Variante die Maße wie dauer/auswerten_dauer.py, gepaart gegen die erste Variante („aus“),
 dazu Meldungen und Befunde der Ablaufprüfung je Plan, offene Schritte, Minuten je Rolle des Schritts und Rechenzeit.
@@ -60,15 +62,19 @@ def waehlen(x, VAR):
             'passt_gut': {v: vs[v]['mass2_passt_gut'] for v in VAR}, 'passt_gut_gegen_aus_je_fall': {v: vs[v].get('mass2_gegen_' + h + '_je_fall') for v in VAR[1:]}}
 
 
-def main(aus, *ein, wahl=False):
+def main(aus, *ein, wahl=False, nur=None, ohne=None, basis=None):
     R = collections.defaultdict(dict)
     VAR = []
     for p in ein:
         for z in open(p, encoding='utf8'):
             d = json.loads(z)
+            if (nur is not None and d['fall'] not in nur) or (ohne is not None and d['fall'] in ohne):
+                continue
             R[(d['satz'], d['fall'])][d['v']] = d
             if d['v'] not in VAR:
                 VAR.append(d['v'])
+    if basis:
+        VAR = [basis] + [v for v in VAR if v != basis]
     erg = {'quellen': [p.replace('\\', '/').split('/')[-1] for p in ein], 'varianten': VAR,
            'bereich': '[Wert, 2,5 %, 97,5 %], 2.000 Ziehungen über Anbieter (WLO) bzw. Abläufe, Seed 42', 'saetze': {}}
     for satz, quelle, teil in (('wlo', 'wlo', lambda d: True), ('d2', 'wlo', lambda d: d.get('d2')), ('zurueck', 'zurueck', lambda d: True)):
@@ -87,4 +93,6 @@ def main(aus, *ein, wahl=False):
 
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
-    main(*a, wahl='--waehlen' in sys.argv)
+    o = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--') and '=' in x)
+    liste = lambda k: set(json.load(open(o[k], encoding='utf8'))) if k in o else None
+    main(*a, wahl='--waehlen' in sys.argv, nur=liste('nur'), ohne=liste('ohne'), basis=o.get('basis'))

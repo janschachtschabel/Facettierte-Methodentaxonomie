@@ -68,11 +68,13 @@ const SW_ROH = argv.find((x) => x.startsWith('--sw='))?.slice(5);
 const SW_GEW: Record<string, any> = SW_ROH ? Object.fromEntries(SW_ROH.split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), json(x.slice(i + 1))]; })) : {};
 // Mit --leit: Variante „…+text“ gibt der App dazu den Text der Anfrage (anfrage.text = „Ziel (Anfrage)“ aus texte*.jsonl, wie im
 // Opus-Plan und im Urteil von L3); Merkmale, Stufe, Fach, Dauer und Kette bleiben gesetzt wie ohne Text (2027-01-01).
+// „…+h<x>“: Zuschlag für ähnliche Ausdrücke im Text (schrittwahl.hinweisGewicht, ab 146f5661; sonst 0), etwa „M1+text+h4“.
 const teileVariante = (v: string) => {
   const teil = v.split('+');
   const tab = teil.find((x) => x in SW_GEW) ?? null;
-  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text') ?? 'aus';
-  return { tab, leit, text: teil.includes('text') };
+  const hw = teil.find((x) => /^h[\d.]+$/.test(x));
+  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text' && x !== hw) ?? 'aus';
+  return { tab, leit, text: teil.includes('text'), hinweis: hw ? Number(hw.slice(1)) : 0 };
 };
 const TEXTE = new Map<string, string>();
 if (LEIT?.some((v) => v.split('+').includes('text')))
@@ -90,7 +92,8 @@ if (LEIT?.some((v) => v.split('+').includes('text')))
 let TEXT: string | undefined;
 const setze = (v: string, fall?: string) => {
   if (LEIT) {
-    const { tab, leit, text } = teileVariante(v);
+    const { tab, leit, text, hinweis } = teileVariante(v);
+    if ('hinweisGewicht' in schrittwahl) (schrittwahl as any).hinweisGewicht = hinweis;
     schrittwahl.schrittwerte = tab != null;
     TEXT = text && fall ? TEXTE.get(fall) : undefined;
     const [art, k] = leit.split('-');
