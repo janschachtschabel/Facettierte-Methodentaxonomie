@@ -1,0 +1,973 @@
+{
+ "hinweis": "H2: Katalogfehler (Klasse A) aus selbst gelesenen Fällen der WLO-Trainingsbeiträge (Kern c1461cbf/d5ec4e81, M1 mit Text). Vorschläge, nicht geprüft; keine Texte. mehrere_anbieter: derselbe Fehler in Beiträgen von mindestens zwei Anbietern; ein_anbieter: nur ein Anbieter oder nur aus der Methodenprüfung. Rechnung scripts/methodenwahl/schrittwahl/gewichte/h2_katalog.py.",
+ "zahl": 72,
+ "je_feld": {
+  "nachbedingung": 14,
+  "fachbereich": 13,
+  "ungeeignetBeiStufe": 8,
+  "dauerMin": 7,
+  "aufgabe": 6,
+  "raumbedarf": 5,
+  "raumzeit": 4,
+  "handlungNeben": 4,
+  "lernfunktion": 3,
+  "anlass": 2,
+  "durchfuehrung": 2,
+  "vorbedingung": 1,
+  "technik": 1,
+  "termineMin": 1,
+  "interaktion": 1
+ },
+ "mehrere_anbieter": [
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "dauerMin",
+   "heute": "45",
+   "vorschlag": "25",
+   "faelle": 9,
+   "anbieter": 7,
+   "regeln": [
+    "kf:zeit",
+    "kk:rahmen:braucht mindestens N min",
+    "zr:monolith"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "brainstorming",
+   "feld": "anlass",
+   "heute": "kreativ",
+   "vorschlag": "(leer)",
+   "faelle": 7,
+   "anbieter": 6,
+   "regeln": [
+    "zr:anlass-fehlt-kreativ"
+   ],
+   "begruendung": "Anlass zu streng; die Methode wird ohne diesen Anlass verwendet",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lernspiel",
+   "feld": "vorbedingung",
+   "heute": "erstwissen-ungesichert",
+   "vorschlag": "(leer) oder vorwissen-aktiviert",
+   "faelle": 6,
+   "anbieter": 6,
+   "regeln": [
+    "uv:verletzt an dieser Stelle eine Regel des Ablaufs"
+   ],
+   "begruendung": "Vorbedingung zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "schnitzeljagd",
+   "feld": "raumbedarf",
+   "heute": "aussenort",
+   "vorschlag": "(leer)",
+   "faelle": 6,
+   "anbieter": 6,
+   "regeln": [
+    "kf:raum",
+    "kk:rahmen:braucht: Ort außerhalb des Gebäudes"
+   ],
+   "begruendung": "Raumbedarf zu streng; geht im üblichen Raum",
+   "quelle": "fall"
+  },
+  {
+   "methode": "kreatives-schreiben",
+   "feld": "fachbereich",
+   "heute": "sprachen",
+   "vorschlag": "uebergreifend",
+   "faelle": 11,
+   "anbieter": 4,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "feld": "fachbereich",
+   "heute": "aesthetik",
+   "vorschlag": "uebergreifend",
+   "faelle": 6,
+   "anbieter": 4,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:fachfremdOhneAnker",
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "erklaervideo",
+   "feld": "anlass",
+   "heute": "medienproduktion",
+   "vorschlag": "(leer)",
+   "faelle": 5,
+   "anbieter": 4,
+   "regeln": [
+    "zr:anlass-fehlt-medienproduktion"
+   ],
+   "begruendung": "Anlass zu streng; die Methode wird ohne diesen Anlass verwendet",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lernpodcast-hoeren",
+   "feld": "raumzeit",
+   "heute": "distanz, praesenz, asynchron",
+   "vorschlag": "+synchron",
+   "faelle": 5,
+   "anbieter": 4,
+   "regeln": [
+    "zr:mehrtaegigImKurzbudget"
+   ],
+   "begruendung": "Raum-Zeit-Form zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lernspiel",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "sek2, hochschule, erwachsenenbildung",
+   "vorschlag": "(leer) oder hochschule",
+   "faelle": 4,
+   "anbieter": 4,
+   "regeln": [
+    "kk:stufe"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "gedankenexperiment",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "primar",
+   "vorschlag": "(leer)",
+   "faelle": 4,
+   "anbieter": 3,
+   "regeln": [
+    "kk:stufe"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "feld": "dauerMin",
+   "heute": "45",
+   "vorschlag": "20",
+   "faelle": 4,
+   "anbieter": 3,
+   "regeln": [
+    "kf:zeit",
+    "zr:monolith"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "experiment",
+   "feld": "dauerMin",
+   "heute": "30",
+   "vorschlag": "20",
+   "faelle": 3,
+   "anbieter": 3,
+   "regeln": [
+    "kf:zeit"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lernspiel",
+   "feld": "aufgabe",
+   "heute": "fakten, prozeduren, afb1, wohlstrukturiert",
+   "vorschlag": "+konzepte",
+   "faelle": 3,
+   "anbieter": 3,
+   "regeln": [
+    "kk:wissensart"
+   ],
+   "begruendung": "Wissensart zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "schnitzeljagd",
+   "feld": "raumbedarf",
+   "heute": "aussenort",
+   "vorschlag": "(leer) oder bewegungsflaeche",
+   "faelle": 3,
+   "anbieter": 3,
+   "regeln": [
+    "kf:raum",
+    "kk:rahmen:braucht: Ort außerhalb des Gebäudes"
+   ],
+   "begruendung": "Raumbedarf zu streng; geht im üblichen Raum",
+   "quelle": "fall"
+  },
+  {
+   "methode": "tafelbild-entwicklung",
+   "feld": "lernfunktion",
+   "heute": "erwerb, konsolidierung",
+   "vorschlag": "+verstehen",
+   "faelle": 3,
+   "anbieter": 3,
+   "regeln": [
+    "uv:verletzt an dieser Stelle eine Regel des Ablaufs"
+   ],
+   "begruendung": "Lernfunktion zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "erklaervideo",
+   "feld": "technik",
+   "heute": "t-einzeln",
+   "vorschlag": "t-lehrkraft",
+   "faelle": 2,
+   "anbieter": 2,
+   "regeln": [
+    "kk:rahmen:braucht: Gerät je Person"
+   ],
+   "begruendung": "Technikbedarf zu hoch; ein Gerät für die Lehrkraft genügt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "klassenspaziergang",
+   "feld": "raumbedarf",
+   "heute": "stellflaeche, bewegungsflaeche",
+   "vorschlag": "stellflaeche",
+   "faelle": 2,
+   "anbieter": 2,
+   "regeln": [
+    "kf:raum"
+   ],
+   "begruendung": "Raumbedarf zu streng; geht im üblichen Raum",
+   "quelle": "fall"
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "fachbereich",
+   "heute": "nawi-technik",
+   "vorschlag": "+mathe-informatik",
+   "faelle": 2,
+   "anbieter": 2,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:fachfremdOhneAnker"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "feld": "raumbedarf",
+   "heute": "fachausstattung, schreibplatz",
+   "vorschlag": "schreibplatz",
+   "faelle": 2,
+   "anbieter": 2,
+   "regeln": [
+    "kf:raum"
+   ],
+   "begruendung": "Raumbedarf zu streng; geht im üblichen Raum",
+   "quelle": "fall"
+  },
+  {
+   "methode": "museumsgang",
+   "feld": "handlungNeben",
+   "heute": "ask, monitor_adjust, observe, present",
+   "vorschlag": "+act.explain, +act.describe",
+   "faelle": 2,
+   "anbieter": 2,
+   "regeln": [
+    "kf:handlung"
+   ],
+   "begruendung": "Nebenhandlungen unvollständig",
+   "quelle": "fall"
+  },
+  {
+   "methode": "vorhersage-aufgabe",
+   "feld": "fachbereich",
+   "heute": "nawi-technik, mathe-informatik",
+   "vorschlag": "uebergreifend",
+   "faelle": 2,
+   "anbieter": 2,
+   "regeln": [
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  }
+ ],
+ "ein_anbieter": [
+  {
+   "methode": "darstellungswechsel",
+   "feld": "fachbereich",
+   "heute": "mathe-informatik, nawi-technik",
+   "vorschlag": "+gesellschaft",
+   "faelle": 2,
+   "anbieter": 1,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "gespraechskreis",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "hochschule",
+   "vorschlag": "(leer)",
+   "faelle": 2,
+   "anbieter": 1,
+   "regeln": [
+    "zr:stufeHoch"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lernplakat",
+   "feld": "dauerMin",
+   "heute": "35",
+   "vorschlag": "25",
+   "faelle": 2,
+   "anbieter": 1,
+   "regeln": [
+    "zr:monolith"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "position-vorher-nachher",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "lernen-reflektiert, vorwissen-aktiviert",
+   "faelle": 2,
+   "anbieter": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "referenz-selbstabgleich",
+   "feld": "aufgabe",
+   "heute": "wohlstrukturiert, abstrakt, afb2, prozeduren",
+   "vorschlag": "+konzepte",
+   "faelle": 2,
+   "anbieter": 1,
+   "regeln": [
+    "kk:wissensart"
+   ],
+   "begruendung": "Wissensart zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "schreibgespraech",
+   "feld": "durchfuehrung",
+   "heute": "Plakate mit Leitfragen …",
+   "vorschlag": "wie oben",
+   "faelle": 2,
+   "anbieter": 1,
+   "regeln": [
+    "kf:stark"
+   ],
+   "begruendung": "Beschreibung liest sich als Bedarf an einem Vorprodukt, den es nicht gibt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "aufwaermen",
+   "feld": "fachbereich",
+   "heute": "sport",
+   "vorschlag": "+aesthetik",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "bewegungsspiel-signal",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "wissen-konsolidiert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "bewegungsspiel-signal",
+   "feld": "aufgabe",
+   "heute": "wohlstrukturiert, abstrakt, afb1, psychomotorik",
+   "vorschlag": "+fakten",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:wissensart"
+   ],
+   "begruendung": "Wissensart zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "bild-leitfrage",
+   "feld": "nachbedingung",
+   "heute": "vorwissen-aktiviert",
+   "vorschlag": "+problem-erschlossen",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "bildkarten-zuordnung",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "sek2, hochschule, sek1",
+   "vorschlag": "sek2, hochschule",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:stufe"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "freie-internetrecherche",
+   "feld": "raumzeit",
+   "heute": "praesenz, distanz, asynchron",
+   "vorschlag": "+synchron",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:mehrtaegigImKurzbudget"
+   ],
+   "begruendung": "Raum-Zeit-Form zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "gespraechskreis",
+   "feld": "nachbedingung",
+   "heute": "lernen-reflektiert",
+   "vorschlag": "+vorwissen-aktiviert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "gruppenpuzzle",
+   "feld": "dauerMin",
+   "heute": "45",
+   "vorschlag": "35",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:monolith"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "hoeren-hoerauftraege",
+   "feld": "fachbereich",
+   "heute": "sprachen",
+   "vorschlag": "uebergreifend",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "karikatur-bildanalyse",
+   "feld": "nachbedingung",
+   "heute": "problem-erschlossen, transfer-gezeigt",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "klanggeschichte",
+   "feld": "fachbereich",
+   "heute": "aesthetik",
+   "vorschlag": "+sprachen",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:fachfremdOhneAnker"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "klassendiskussion",
+   "feld": "nachbedingung",
+   "heute": "problem-erschlossen",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "klassenspaziergang",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "hochschule",
+   "vorschlag": "(leer); oder stufeHoch nur bei gleicher Stufe",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:stufeHoch"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "kontrastvergleich",
+   "feld": "lernfunktion",
+   "heute": "verstehen",
+   "vorschlag": "+erwerb, +orientierung",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:keine_lernfunktion"
+   ],
+   "begruendung": "Lernfunktion zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "kriteriengeleitete-beobachtung",
+   "feld": "fachbereich",
+   "heute": "nawi-technik",
+   "vorschlag": "uebergreifend",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:fachfremdOhneAnker"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "kriterienurteil",
+   "feld": "nachbedingung",
+   "heute": "wissen-konsolidiert",
+   "vorschlag": "+transfer-gezeigt",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lautleseverfahren",
+   "feld": "termineMin",
+   "heute": "2",
+   "vorschlag": "(leer)",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:taxonomie"
+   ],
+   "begruendung": "geht in einem Termin",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lern-bingo",
+   "feld": "handlungNeben",
+   "heute": "justify, listen_watch",
+   "vorschlag": "+act.observe, +act.investigate",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:handlung"
+   ],
+   "begruendung": "Nebenhandlungen unvollständig",
+   "quelle": "fall"
+  },
+  {
+   "methode": "live-coding-uebung",
+   "feld": "fachbereich",
+   "heute": "mathe-informatik",
+   "vorschlag": "+beruf-praxis",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:fremd_fach",
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "live-coding-uebung",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "primar",
+   "vorschlag": "(leer)",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:stufe"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "lueckentext",
+   "feld": "raumzeit",
+   "heute": "praesenz, synchron",
+   "vorschlag": "+distanz, asynchron",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:rahmen:nicht vorgesehen für: Distanz"
+   ],
+   "begruendung": "Raum-Zeit-Form zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "materialarbeit-enaktiv",
+   "feld": "fachbereich",
+   "heute": "mathe-informatik",
+   "vorschlag": "+aesthetik",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "modellbildung",
+   "feld": "fachbereich",
+   "heute": "nawi-technik",
+   "vorschlag": "+gesellschaft",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:fremd_fach"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "wissen-konsolidiert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:ziel_des_schritts"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "feld": "aufgabe",
+   "heute": "wohlstrukturiert, abstrakt, afb1, konzepte, fakten",
+   "vorschlag": "+einstellungen",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:wissensart"
+   ],
+   "begruendung": "Wissensart zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "peer-feedback-rubric",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "primar",
+   "vorschlag": "(leer)",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:stufe"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "pinnwandmoderation",
+   "feld": "interaktion",
+   "heute": "einzel, plenum-lehrergeleitet",
+   "vorschlag": "+kleingruppe-kooperativ",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:handlung"
+   ],
+   "begruendung": "Interaktionsform unvollständig",
+   "quelle": "fall"
+  },
+  {
+   "methode": "reflexionsprompt",
+   "feld": "aufgabe",
+   "heute": "metakognitiv, afb3",
+   "vorschlag": "+einstellungen",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:wissensart"
+   ],
+   "begruendung": "Wissensart zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "rollenspiel",
+   "feld": "nachbedingung",
+   "heute": "transfer-gezeigt, lernen-reflektiert",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "rollenspiel",
+   "feld": "fachbereich",
+   "heute": "gesellschaft, sprachen, beruf-praxis",
+   "vorschlag": "uebergreifend",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "zr:ohne_regel"
+   ],
+   "begruendung": "wird über den eingetragenen Fachbereich hinaus verwendet; Fachbereich zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "schneeball-verfahren",
+   "feld": "handlungNeben",
+   "heute": "create, judge, present",
+   "vorschlag": "+act.ask, +act.describe",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:handlung"
+   ],
+   "begruendung": "Nebenhandlungen unvollständig",
+   "quelle": "fall"
+  },
+  {
+   "methode": "schnitzeljagd",
+   "feld": "aufgabe",
+   "heute": "fakten, konzepte, afb2, wohlstrukturiert, fall",
+   "vorschlag": "+prozeduren",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:wissensart"
+   ],
+   "begruendung": "Wissensart zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "schreibgespraech",
+   "feld": "durchfuehrung",
+   "heute": "Plakate mit Leitfragen oder Provokationen auslegen",
+   "vorschlag": "Bögen mit Leitfragen oder Provokationen auslegen (oder BRAUCHT_PRODUKT ohne „auslegen“)",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:stark"
+   ],
+   "begruendung": "Beschreibung liest sich als Bedarf an einem Vorprodukt, den es nicht gibt",
+   "quelle": "fall"
+  },
+  {
+   "methode": "vermutungen-sammeln",
+   "feld": "nachbedingung",
+   "heute": "vorwissen-aktiviert",
+   "vorschlag": "+fehlvorstellungen-sichtbar",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "uv:erreicht hier das Ziel des Schritts nicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "world-cafe",
+   "feld": "raumzeit",
+   "heute": "praesenz, synchron",
+   "vorschlag": "+distanz",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:rahmen:nicht vorgesehen für: Distanz"
+   ],
+   "begruendung": "Raum-Zeit-Form zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "world-cafe",
+   "feld": "handlungNeben",
+   "heute": "justify, compare, present, listen_watch",
+   "vorschlag": "+act.describe, +act.ask",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kf:handlung"
+   ],
+   "begruendung": "Nebenhandlungen unvollständig",
+   "quelle": "fall"
+  },
+  {
+   "methode": "zielsetzung-planungsbogen",
+   "feld": "lernfunktion",
+   "heute": "metakognition",
+   "vorschlag": "+orientierung",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:keine_lernfunktion"
+   ],
+   "begruendung": "Lernfunktion zu eng",
+   "quelle": "fall"
+  },
+  {
+   "methode": "zielsetzung-planungsbogen",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "problem-erschlossen, lernen-reflektiert",
+   "faelle": 1,
+   "anbieter": 1,
+   "regeln": [
+    "kk:ziel_nicht_erreicht"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "fall"
+  },
+  {
+   "methode": "digitale-messwerterfassung",
+   "feld": "dauerMin",
+   "heute": "zu lang für einen Experimentierschritt",
+   "vorschlag": "kürzen",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "kf:zeit"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "methodenpruefung"
+  },
+  {
+   "methode": "gefuehlskarten",
+   "feld": "nachbedingung",
+   "heute": "(leer)",
+   "vorschlag": "lernen-reflektiert, konzept-gesichert",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "uv:Ziel"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "methodenpruefung"
+  },
+  {
+   "methode": "kugellager",
+   "feld": "raumbedarf",
+   "heute": "bewegungsflaeche",
+   "vorschlag": "stellflaeche",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "kf:raum"
+   ],
+   "begruendung": "Raumbedarf zu streng; geht im üblichen Raum",
+   "quelle": "methodenpruefung"
+  },
+  {
+   "methode": "materialarbeit-enaktiv",
+   "feld": "ungeeignetBeiStufe",
+   "heute": "sek1",
+   "vorschlag": "(leer)",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "kk:stufe"
+   ],
+   "begruendung": "in dieser Stufe verwendet; Ausschluss zu streng",
+   "quelle": "methodenpruefung"
+  },
+  {
+   "methode": "modellexperiment",
+   "feld": "dauerMin",
+   "heute": "zu lang",
+   "vorschlag": "kürzen",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "kf:zeit"
+   ],
+   "begruendung": "Mindestdauer zu lang für den Einsatz als einzelner Schritt",
+   "quelle": "methodenpruefung"
+  },
+  {
+   "methode": "placemat",
+   "feld": "nachbedingung",
+   "heute": "vorwissen-aktiviert, fehlvorstellungen-sichtbar",
+   "vorschlag": "+erstwissen-ungesichert",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "uv:Ziel/ueberstimmt"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "methodenpruefung"
+  },
+  {
+   "methode": "wirkungskette",
+   "feld": "nachbedingung",
+   "heute": "erstwissen-ungesichert",
+   "vorschlag": "+konzept-gesichert",
+   "faelle": null,
+   "anbieter": null,
+   "regeln": [
+    "uv:Ziel"
+   ],
+   "begruendung": "Nachbedingung fehlt oder zu eng; die Methode erreicht diesen Stand",
+   "quelle": "methodenpruefung"
+  }
+ ]
+}
