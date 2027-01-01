@@ -64,7 +64,8 @@ const folgeTerm = (lam: number) => (p: any, b: any) => {
 };
 // --sw=T1=<gewichte.json>,T2=<…>: gelernte Schrittwerte (lernen_lehrlisten.py --tabelle, gebaut mit baueSchrittwerte). Mit --leit
 // heißen die Varianten dann etwa aus, T1, T2, T1+erste-10: Tabelle (oder keine) und Leitmethode (ohne Angabe aus).
-const SW_GEW: Record<string, any> = opt.sw ? Object.fromEntries(String(opt.sw).split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), json(x.slice(i + 1))]; })) : {};
+const SW_ROH = argv.find((x) => x.startsWith('--sw='))?.slice(5);
+const SW_GEW: Record<string, any> = SW_ROH ? Object.fromEntries(SW_ROH.split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), json(x.slice(i + 1))]; })) : {};
 const teileVariante = (v: string) => {
   const teil = v.split('+');
   const tab = teil.find((x) => x in SW_GEW) ?? null;
