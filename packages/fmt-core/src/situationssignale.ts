@@ -51,10 +51,17 @@ interface KompilierteBedingung {
  */
 export const faltMuster = (muster: string) => muster.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 
+/**
+ * A signal word counts at the start of a word only: „Haltung“ is not in „Wechselschaltung“, „sucht“ not in „untersucht“,
+ * „Tanz“ not in „Distanz“. Where compounds count as well („Medienethik“, „Drogensucht“), the pattern says so itself, with \w* or
+ * the first parts it accepts.
+ */
+const amWortanfang = (muster: string) => new RegExp(`(?<![a-z0-9])(?:${faltMuster(muster)})`, 'i');
+
 const kompiliere = (b: SignalBedingung): KompilierteBedingung => ({
   b,
-  ...(b.muster ? { muster: new RegExp(faltMuster(b.muster), 'i') } : {}),
-  ...(b.nichtMuster ? { nichtMuster: new RegExp(faltMuster(b.nichtMuster), 'i') } : {})
+  ...(b.muster ? { muster: amWortanfang(b.muster) } : {}),
+  ...(b.nichtMuster ? { nichtMuster: amWortanfang(b.nichtMuster) } : {})
 });
 
 const feldGilt = (wert: unknown, soll: string | boolean | number) => (Array.isArray(wert) ? wert.includes(soll) : wert === soll);
