@@ -3,7 +3,7 @@
  * App-Eingänge und Betriebsprobe. Immer mit dem Text der Anfrage.
  *
  *   npx tsx scripts/methodenwahl/schrittwahl/lesen_probe.mts <falten-a2> <daten> <aus.jsonl> --varianten=A,A1,B,B1,C,D,W,WB,… \
- *     [--mitdauer=<dauer.json>] [--ersatz]
+ *     [--mitdauer=<dauer.json>] [--ersatz] [--teil=i/n]
  *
  * Varianten (je Fall gepaart; „+h<x>“ hängt ein Hinweisgewicht an, etwa C+h0):
  *   A   bekannt, alle Felder und Elementmerkmale (wie messen.mts), Kette, Stufe und Fach vorgegeben
@@ -118,7 +118,10 @@ for (const c of alleFaelle) {
   for (const k of leserKoepfe(g)) { const w = bekannt(c, k); if (w != null && w !== g[k].wert) abw[k] = (abw[k] ?? 0) + 1; }
 }
 const ERSATZ = 'ersatz' in opt ? Object.entries(abw).filter(([k, n]) => n >= 30 && !RAHMEN.includes(k)).map(([k]) => k).sort() : [];
-const VARIANTEN = [...basisVarianten, ...ERSATZ.map((k) => `C~${k}`)];
+const ALLE = [...basisVarianten, ...ERSATZ.map((k) => `C~${k}`)];
+// --teil=i/n: nur jede n-te Variante ab i (Fälle und Pläne sind je Variante dieselben; die Auswertung legt die Teile zusammen).
+const [TI, TN] = String(opt.teil || '0/1').split('/').map(Number);
+const VARIANTEN = ALLE.filter((_, i) => i % TN === TI);
 console.log('Varianten', VARIANTEN.length, 'Ersatzköpfe', ERSATZ.length);
 
 for (let f = 0; f < 5; f++) {

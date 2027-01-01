@@ -1,0 +1,469 @@
+{
+ "stand": "Kern 1af99eba mit lokalem Messpatch (sf2+sh = F2, sf2.5+sh = F2,5), M1 mit Text, Hinweisgewicht 4; Bereiche [Wert, 2,5 %, 97,5 %], 2.000 Ziehungen über Anbieter bzw. Abläufe, Seed 42, gepaart gegen M1+text",
+ "quellen": {
+  "wlo": "a-wlo-dauer.json (mit Dauer), a-wlo-ohne.json (ohne Dauer), beide ohne E300; a-wlo-dauer-E.json (E300)",
+  "zurueck": "a-zur.json",
+  "l3": "l3-auswertung.json"
+ },
+ "saetze": {
+  "wlo_mit_dauer": {
+   "faelle": 1375,
+   "M1+text": {
+    "mass1": 18.9,
+    "passt_gut": 44.1,
+    "stummer_impuls": 19.9,
+    "verschiedene": 203,
+    "rechenzeit_ms": {
+     "mittel": 269,
+     "median": 256,
+     "p95": 417
+    },
+    "meldungen_je_plan": 0.079,
+    "befunde_je_plan": 0.292
+   },
+   "M1+text+sf2+sh": {
+    "mass1_gegen": [
+     1.4,
+     0.6,
+     2.0
+    ],
+    "passt_gut_gegen": [
+     0.3,
+     -0.9,
+     1.4
+    ],
+    "stummer_impuls_gegen": [
+     0.4,
+     -1.1,
+     1.4
+    ],
+    "verschiedene": 198,
+    "plan_gleich": 70.5,
+    "rechenzeit_ms": {
+     "mittel": 289,
+     "median": 282,
+     "p95": 434
+    },
+    "meldungen_je_plan": 0.101,
+    "befunde_je_plan": 0.274
+   },
+   "M1+text+sf2.5+sh": {
+    "mass1_gegen": [
+     2.5,
+     1.0,
+     4.8
+    ],
+    "passt_gut_gegen": [
+     1.2,
+     -0.6,
+     3.7
+    ],
+    "stummer_impuls_gegen": [
+     5.5,
+     1.5,
+     10.4
+    ],
+    "verschiedene": 198,
+    "plan_gleich": 64.9,
+    "rechenzeit_ms": {
+     "mittel": 295,
+     "median": 287,
+     "p95": 443
+    },
+    "meldungen_je_plan": 0.098,
+    "befunde_je_plan": 0.246
+   }
+  },
+  "wlo_ohne_dauer": {
+   "faelle": 1375,
+   "M1+text": {
+    "mass1": 19.0,
+    "passt_gut": 44.2,
+    "stummer_impuls": 20.1,
+    "verschiedene": 202,
+    "rechenzeit_ms": {
+     "mittel": 240,
+     "median": 229,
+     "p95": 382
+    },
+    "meldungen_je_plan": 0.079,
+    "befunde_je_plan": 0.289
+   },
+   "M1+text+sf2+sh": {
+    "mass1_gegen": [
+     1.4,
+     0.5,
+     2.0
+    ],
+    "passt_gut_gegen": [
+     0.3,
+     -1.0,
+     1.3
+    ],
+    "stummer_impuls_gegen": [
+     0.3,
+     -1.3,
+     1.3
+    ],
+    "verschiedene": 197,
+    "plan_gleich": 70.3,
+    "rechenzeit_ms": {
+     "mittel": 259,
+     "median": 247,
+     "p95": 413
+    },
+    "meldungen_je_plan": 0.101,
+    "befunde_je_plan": 0.272
+   },
+   "M1+text+sf2.5+sh": {
+    "mass1_gegen": [
+     2.4,
+     1.0,
+     4.8
+    ],
+    "passt_gut_gegen": [
+     1.1,
+     -0.7,
+     3.6
+    ],
+    "stummer_impuls_gegen": [
+     5.5,
+     1.3,
+     10.3
+    ],
+    "verschiedene": 197,
+    "plan_gleich": 64.7,
+    "rechenzeit_ms": {
+     "mittel": 265,
+     "median": 255,
+     "p95": 412
+    },
+    "meldungen_je_plan": 0.098,
+    "befunde_je_plan": 0.244
+   }
+  },
+  "d2_mit_dauer": {
+   "faelle": 325,
+   "M1+text": {
+    "mass1": 21.2,
+    "passt_gut": 43.3,
+    "stummer_impuls": 20.3,
+    "verschiedene": 138,
+    "rechenzeit_ms": {
+     "mittel": 272,
+     "median": 261,
+     "p95": 425
+    },
+    "meldungen_je_plan": 0.077,
+    "befunde_je_plan": 0.258
+   },
+   "M1+text+sf2+sh": {
+    "mass1_gegen": [
+     1.3,
+     0.0,
+     2.9
+    ],
+    "passt_gut_gegen": [
+     0.9,
+     -0.9,
+     2.2
+    ],
+    "stummer_impuls_gegen": [
+     0.0,
+     -1.9,
+     1.9
+    ],
+    "verschiedene": 134,
+    "plan_gleich": 73.8,
+    "rechenzeit_ms": {
+     "mittel": 292,
+     "median": 282,
+     "p95": 430
+    },
+    "meldungen_je_plan": 0.102,
+    "befunde_je_plan": 0.277
+   },
+   "M1+text+sf2.5+sh": {
+    "mass1_gegen": [
+     1.3,
+     0.0,
+     2.9
+    ],
+    "passt_gut_gegen": [
+     1.0,
+     -0.7,
+     2.3
+    ],
+    "stummer_impuls_gegen": [
+     4.0,
+     -0.6,
+     8.8
+    ],
+    "verschiedene": 134,
+    "plan_gleich": 68.3,
+    "rechenzeit_ms": {
+     "mittel": 298,
+     "median": 290,
+     "p95": 442
+    },
+    "meldungen_je_plan": 0.098,
+    "befunde_je_plan": 0.237
+   }
+  },
+  "d2_ohne_dauer": {
+   "faelle": 325,
+   "M1+text": {
+    "mass1": 21.2,
+    "passt_gut": 43.3,
+    "stummer_impuls": 20.6,
+    "verschiedene": 138,
+    "rechenzeit_ms": {
+     "mittel": 241,
+     "median": 231,
+     "p95": 379
+    },
+    "meldungen_je_plan": 0.077,
+    "befunde_je_plan": 0.258
+   },
+   "M1+text+sf2+sh": {
+    "mass1_gegen": [
+     1.1,
+     -0.2,
+     2.6
+    ],
+    "passt_gut_gegen": [
+     0.9,
+     -0.9,
+     2.2
+    ],
+    "stummer_impuls_gegen": [
+     -0.3,
+     -2.7,
+     1.7
+    ],
+    "verschiedene": 134,
+    "plan_gleich": 73.5,
+    "rechenzeit_ms": {
+     "mittel": 259,
+     "median": 246,
+     "p95": 413
+    },
+    "meldungen_je_plan": 0.102,
+    "befunde_je_plan": 0.277
+   },
+   "M1+text+sf2.5+sh": {
+    "mass1_gegen": [
+     1.1,
+     -0.2,
+     2.6
+    ],
+    "passt_gut_gegen": [
+     1.0,
+     -0.7,
+     2.3
+    ],
+    "stummer_impuls_gegen": [
+     3.7,
+     -1.1,
+     8.6
+    ],
+    "verschiedene": 134,
+    "plan_gleich": 68.0,
+    "rechenzeit_ms": {
+     "mittel": 265,
+     "median": 253,
+     "p95": 409
+    },
+    "meldungen_je_plan": 0.098,
+    "befunde_je_plan": 0.237
+   }
+  },
+  "e300": {
+   "faelle": 300,
+   "M1+text": {
+    "mass1": 17.1,
+    "passt_gut": 42.8,
+    "stummer_impuls": 15.0,
+    "verschiedene": 144,
+    "rechenzeit_ms": {
+     "mittel": 262,
+     "median": 254,
+     "p95": 401
+    },
+    "meldungen_je_plan": 0.137,
+    "befunde_je_plan": 0.223
+   },
+   "M1+text+sf2+sh": {
+    "mass1_gegen": [
+     1.7,
+     0.5,
+     3.0
+    ],
+    "passt_gut_gegen": [
+     -0.1,
+     -2.5,
+     2.3
+    ],
+    "stummer_impuls_gegen": [
+     -1.0,
+     -2.5,
+     0.4
+    ],
+    "verschiedene": 140,
+    "plan_gleich": 77.3,
+    "rechenzeit_ms": {
+     "mittel": 283,
+     "median": 278,
+     "p95": 441
+    },
+    "meldungen_je_plan": 0.147,
+    "befunde_je_plan": 0.207
+   },
+   "M1+text+sf2.5+sh": {
+    "mass1_gegen": [
+     1.9,
+     0.7,
+     3.3
+    ],
+    "passt_gut_gegen": [
+     0.3,
+     -2.2,
+     3.0
+    ],
+    "stummer_impuls_gegen": [
+     1.0,
+     -1.2,
+     3.5
+    ],
+    "verschiedene": 141,
+    "plan_gleich": 74.7,
+    "rechenzeit_ms": {
+     "mittel": 288,
+     "median": 282,
+     "p95": 449
+    },
+    "meldungen_je_plan": 0.147,
+    "befunde_je_plan": 0.203
+   }
+  },
+  "zurueck": {
+   "faelle": 6863,
+   "M1+text": {
+    "mass4": 17.3,
+    "passt_gut": 66.7,
+    "stummer_impuls": 15.2,
+    "verschiedene": 256,
+    "rechenzeit_ms": {
+     "mittel": 235,
+     "median": 237,
+     "p95": 368
+    },
+    "meldungen_je_plan": 0.13,
+    "befunde_je_plan": 0.283
+   },
+   "M1+text+sf2+sh": {
+    "mass4_gegen": [
+     0.3,
+     0.2,
+     0.4
+    ],
+    "passt_gut_gegen": [
+     0.8,
+     0.5,
+     1.1
+    ],
+    "stummer_impuls_gegen": [
+     0.3,
+     -0.0,
+     0.7
+    ],
+    "verschiedene": 244,
+    "plan_gleich": 83.5,
+    "rechenzeit_ms": {
+     "mittel": 250,
+     "median": 254,
+     "p95": 387
+    },
+    "meldungen_je_plan": 0.144,
+    "befunde_je_plan": 0.246
+   },
+   "M1+text+sf2.5+sh": {
+    "mass4_gegen": [
+     0.2,
+     0.1,
+     0.4
+    ],
+    "passt_gut_gegen": [
+     0.8,
+     0.5,
+     1.1
+    ],
+    "stummer_impuls_gegen": [
+     1.0,
+     0.6,
+     1.5
+    ],
+    "verschiedene": 246,
+    "plan_gleich": 81.4,
+    "rechenzeit_ms": {
+     "mittel": 255,
+     "median": 258,
+     "p95": 401
+    },
+    "meldungen_je_plan": 0.144,
+    "befunde_je_plan": 0.239
+   }
+  }
+ },
+ "l3_passt_gut_je_schritt": {
+  "neue_paare_sonnet": 76,
+  "M1+text+sf2+sh|wlo": {
+   "schritte": 626,
+   "passt_gut_gegen": [
+    0.3,
+    -2.0,
+    2.3
+   ]
+  },
+  "M1+text+sf2+sh|zurueck": {
+   "schritte": 714,
+   "passt_gut_gegen": [
+    1.8,
+    0.6,
+    3.2
+   ]
+  },
+  "M1+text+sf2+sh|alle": {
+   "schritte": 1340,
+   "passt_gut_gegen": [
+    1.1,
+    -0.2,
+    2.3
+   ]
+  },
+  "M1+text+sf2.5+sh|wlo": {
+   "schritte": 626,
+   "passt_gut_gegen": [
+    0.5,
+    -2.2,
+    2.3
+   ]
+  },
+  "M1+text+sf2.5+sh|zurueck": {
+   "schritte": 714,
+   "passt_gut_gegen": [
+    1.7,
+    0.4,
+    3.2
+   ]
+  },
+  "M1+text+sf2.5+sh|alle": {
+   "schritte": 1340,
+   "passt_gut_gegen": [
+    1.1,
+    -0.1,
+    2.2
+   ]
+  }
+ }
+}
