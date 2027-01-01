@@ -79,3 +79,14 @@ describe('Tabelle bauen', () => {
     expect(schrittwert(t, [['rolle=haupt', 1]], 'fishbowl', 2, 1)).toBeCloseTo(2 + 0.5 + 0.25 + 0.625, 2);
   });
 });
+
+describe('ausgelieferte Tabelle (data/schrittwerte.json)', () => {
+  it('ist eingeschaltet, kennt jede wählbare Methode und rechnet den heutigen Wert unverändert mit', () => {
+    expect(standard).toBe(true);
+    const t = data.schrittwerte!;
+    expect(data.bausteine.filter((b) => b.eintragsart !== 'hilfe').map((b) => b.kennung).filter((k) => !t.methoden.includes(k))).toEqual([]);
+    expect([t.beta, t.gamma]).toEqual([1, 1]);
+    for (const z of [t.grund, ...Object.values(t.zeilen)]) expect(z.length).toBe(t.methoden.length);
+    expect(Object.keys(t.zeilen)).toEqual(expect.arrayContaining(['rolle=haupt', 'stelle=erste', 'dauer=bis20']));
+  });
+});
