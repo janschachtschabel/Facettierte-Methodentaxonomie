@@ -69,7 +69,7 @@ import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
-import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
+import { rangfolgeFuer, sozialformenFuer, tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { methodeFuerSozialform, schrittIdFuer, SOZIALFORM_LABEL } from '../planner/sozialformSchritt.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
@@ -140,6 +140,7 @@ import {
   DIFF_HANDOFF_KEY,
   exportScenarioProjectJson,
   importScenarioProjectJson,
+  bereinigeSozialformSchritt,
   bereinigeSubgroupMethods,
   clearActivePlannerDraft,
   GEFAEHRLICHE_SCHLUESSEL,
@@ -500,9 +501,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [sozialformJeSchritt, setSozialformJeSchritt] = useState<Record<string, string>>({});
   // Der letzte Tausch über „Methode tauschen“: zurücknehmbar, solange der Ablauf genau der nach dem Tausch ist.
   const [letzterTausch, setLetzterTausch] = useState<{ vorher: Arrangement; nachher: Arrangement; text: string } | null>(null);
-  const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
-  const [neueSpur, setNeueSpur] = useState<string | null>(null);
   const [entwurfAuf, setEntwurfAuf] = useState(false);
   // Small model for the phase texts on the server (no KI); the planner offers it first.
   const phasentextModell = usePhasentextModell();
@@ -569,6 +568,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       }
     }
     setSubgroupMethods(entscheidungen);
+    setSozialformJeSchritt(draft.sozialformSchritt ?? {});
     setAutoAdjustments([]);
     setAdjustedFor(null);
     setPruefung(null);
@@ -704,9 +704,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       thematicRows,
       elaboration,
       aiDiffByStep,
-      subgroupMethods
+      subgroupMethods,
+      ...(Object.keys(sozialformJeSchritt).length ? { sozialformSchritt: sozialformJeSchritt } : {})
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods, sozialformJeSchritt]);
 
   useEffect(() => {
     if (matchAuftrag) void vorschlagenRef.current?.(matchAuftrag);
@@ -958,7 +959,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     setGeladeneAngaben(null);
     setAbgelehnt(new Set());
     setTauschFuer(null);
-    setZelleAktiv(null);
   };
 
   const subgroups = activeSubgroups(groups);
@@ -1564,6 +1564,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     aiDiffByStep,
     oerByStep,
     subgroupMethods,
+    sozialformSchritt: Object.keys(sozialformJeSchritt).length ? sozialformJeSchritt : undefined,
     generatedMaterials,
     thematicRows,
     elaboration,
@@ -1624,6 +1625,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (p.aiDiffByStep) setAiDiffByStep(p.aiDiffByStep);
     if (p.oerByStep) setOerByStep(p.oerByStep);
     setSubgroupMethods(bereinigeSubgroupMethods(p.subgroupMethods));
+    setSozialformJeSchritt(bereinigeSozialformSchritt(p.sozialformSchritt));
     setAutoAdjustments([]);
     setAdjustedFor(null);
     setPruefung(null);
@@ -1944,7 +1946,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       const geprueft = Boolean(pruefungJetzt?.antworten.some((a) => a.groupId === g.id));
       return {
         gruppe: g,
-        neu: g.id === neueSpur || undefined,
         ...(ohneProfil.has(g.id) ? { hinweis: 'Für diese Teilgruppe fehlt ein Profil; ohne Profil gibt es nichts zu prüfen.' } : {}),
         spur: teilgruppenSpur({
           groupId: g.id,
@@ -1998,7 +1999,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   /** Auswahl bewegen (Pfeiltasten, Pos1, Ende): öffnet in der schmalen Ansicht kein Blatt. */
   const bewegePhase = (key: string) => {
     setFocusedStepKey(key);
-    setZelleAktiv(null);
     if (tauschFuer && tauschFuer !== key) setTauschFuer(null);
   };
   /** Phase wählen (Klick, Enter, Leertaste): in der schmalen Ansicht öffnet sich das Blatt. */
@@ -2035,7 +2035,18 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     return {
       offen: true,
       kandidaten: ausgewaehlterBlock
-        ? tauschKandidaten(roh, { aktuell: ausgewaehlterBlock, blocksById, dauerMin: ausgewaehlteRow.durationMin, klassengroesse: classSize, klasseVon })
+        ? tauschKandidaten(roh, {
+          aktuell: ausgewaehlterBlock,
+          blocksById,
+          dauerMin: ausgewaehlteRow.durationMin,
+          klassengroesse: classSize,
+          klasseVon,
+          rangfolge: rangfolgeFuer(
+            matchResult,
+            Number(/^step-(\d+)$/.exec(ausgewaehlteRow.key)![1]),
+            getMainSequence(arrangement).seq.teile.length
+          )
+        })
         : []
     };
   })();
@@ -2437,7 +2448,19 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       tausch={tauschZustand}
       onTauschOeffnen={() => setTauschFuer((t) => (t === ausgewaehlteRow?.key ? null : (ausgewaehlteRow?.key ?? null)))}
       onTauschen={tausche}
-      sozialform={sozialformOrt ? { wert: sozialformJeSchritt[sozialformOrt.id] ?? '', onWahl: sozialformWaehlen } : undefined}
+      sozialform={
+        sozialformOrt
+          ? {
+              wert: sozialformJeSchritt[sozialformOrt.id] ?? '',
+              onWahl: sozialformWaehlen,
+              // Hinweis nur zu selbst eingegebener Anzahl oder selbst gewähltem Raum, nie zu aus dem Text gelesenen.
+              moeglich: sozialformenFuer(matchResult, sozialformOrt.index, getMainSequence(arrangement).seq.teile.length, {
+                eingegeben: Boolean(Number(gruppeSize) || raum)
+              }),
+              rahmen: [Number(gruppeSize) ? `${Number(gruppeSize)} Lernende` : '', raum ? labelOf('raumtyp', raum) : ''].filter(Boolean).join(', ') || undefined
+            }
+          : undefined
+      }
       onUebernehmen={abweichungUebernehmen}
       onNichtUebernehmen={abweichungAblehnen}
       onZuruecknehmen={abweichungZuruecknehmen}

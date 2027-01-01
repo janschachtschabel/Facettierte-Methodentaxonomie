@@ -2,9 +2,10 @@
  * „Methode tauschen“ in der Seitenleiste (Paket 7): aus den Ersatzkandidaten des Kerns (search.ersatz: nur Methoden,
  * Bindung des Kettenschritts, Bedarf in Raum und Technik gedeckt, Ablauf bleibt gültig) nur die, die auch in den Rahmen
  * dieser Phase gehen: gleiche Lernfunktion, Dauer ohne große Verschiebung, Gruppengröße. Methoden mit der Klasse
- * „Konflikt“ der Methodensuche entfallen; sortiert nach Zusageklasse. Was nicht in den Rahmen geht, wird nicht gezeigt.
+ * „Konflikt“ der Methodensuche entfallen. Sortiert nach der Rangfolge, in der der Plan den Schritt gewählt hat
+ * (Methodenwerte, Sozialform; seit 31.12.), der Rest nach Zusageklasse. Was nicht in den Rahmen geht, wird nicht gezeigt.
  */
-import type { Baustein, ReplacementCandidate } from '@fmt/core';
+import type { Baustein, MatchResult, ReplacementCandidate } from '@fmt/core';
 
 export interface TauschKandidat {
   baustein: string;
@@ -27,6 +28,8 @@ export function tauschKandidaten(
     klassengroesse?: number;
     /** Zusageklasse der Methode aus der letzten Methodensuche; ohne Suche unbekannt. */
     klasseVon?: (kennung: string) => string | undefined;
+    /** Kandidaten des Schritts in der Ordnung, in der der Plan gewählt hat (AblaufSchrittResult.rangfolge). */
+    rangfolge?: readonly string[];
     max?: number;
   }
 ): TauschKandidat[] {
@@ -46,7 +49,30 @@ export function tauschKandidaten(
     out.push({ baustein: b.kennung, name: b.name, dauerMin: eingepasst, ...(klasse ? { klasse } : {}), warnungen: c.warnungen });
   }
   const rang = (k?: string) => (k === undefined ? 5 : (KLASSEN_RANG[k] ?? 5));
+  const platz = new Map((opts.rangfolge ?? []).map((k, i) => [k, i]));
+  const imPlan = (k: string) => platz.get(k) ?? Infinity;
   return out
-    .sort((x, y) => rang(x.klasse) - rang(y.klasse) || x.warnungen.length - y.warnungen.length || x.name.localeCompare(y.name, 'de'))
+    .sort((x, y) => imPlan(x.baustein) - imPlan(y.baustein) || rang(x.klasse) - rang(y.klasse) || x.warnungen.length - y.warnungen.length || x.name.localeCompare(y.name, 'de'))
     .slice(0, opts.max ?? 6);
+}
+
+/** Rangfolge des Plans für die Phase `index`; leer, wenn der Ablauf nicht mehr so viele Phasen hat wie der Vorschlag. */
+export function rangfolgeFuer(ergebnis: MatchResult | null, index: number, phasenImAblauf: number): string[] {
+  if (!ergebnis || ergebnis.modus !== 'ablauf' || !ergebnis.schritte || ergebnis.schritte.length !== phasenImAblauf) return [];
+  return ergebnis.schritte[index]?.rangfolge ?? [];
+}
+
+/**
+ * Sozialformen, die Anzahl und Raum für diese Phase zulassen; undefined, wenn der Ablauf nicht mehr zum Vorschlag passt
+ * oder die Lehrkraft weder Anzahl noch Raum selbst angegeben hat (aus dem Text gelesen ist es zu unsicher für einen Hinweis:
+ * ob die Gruppengröße genannt ist, lesen zwei Läufe oft verschieden, Messung 31.12.).
+ */
+export function sozialformenFuer(
+  ergebnis: MatchResult | null,
+  index: number,
+  phasenImAblauf: number,
+  { eingegeben = true }: { eingegeben?: boolean } = {}
+): string[] | undefined {
+  if (!eingegeben || !ergebnis || ergebnis.modus !== 'ablauf' || !ergebnis.schritte || ergebnis.schritte.length !== phasenImAblauf) return undefined;
+  return ergebnis.schritte[index]?.sozialformen;
 }

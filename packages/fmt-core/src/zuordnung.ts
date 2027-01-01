@@ -43,7 +43,6 @@ import {
   anspruchsbandAusNiveau,
   bandPassungScore,
   methodenMaxBand,
-  pruefeHandlungBandPlausibilitaet,
   type Anspruchsband
 } from './niveau.js';
 import { KennungIndex } from './kennung.js';
@@ -115,16 +114,52 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
  * Standard seit 2026-12-31 ist v3 (evaluation/methodenwahl/schrittwahl/ERGEBNIS.md: verwendete WLO-Methode im Plan 6,3 → 8,7 %,
  * Planschritte „passt gut“ an zurückgehaltenen Abläufen 49,6 → 57,9 %, beides gesichert). FMT_SCHRITTWAHL=heute stellt den alten Stand her.
  */
-export const schrittwahl: { art: 'heute' | 'v1' | 'v2' | 'v3'; gelesen: boolean; phasenteil: boolean } = {
+export const schrittwahl: {
+  art: 'heute' | 'v1' | 'v2' | 'v3';
+  gelesen: boolean;
+  phasenteil: boolean;
+  schrittFaktor: number;
+  spezialRegel: 'an' | 'eng' | 'aus';
+} = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
   gelesen: typeof process !== 'undefined' && process.env?.FMT_WERTE_GELESEN === 'an',
   // Gelernter Phasenteil (data/phasenteil.json): Lernfunktion und Stelle des Schritts × Merkmal der Methode (FMT_PHASENTEIL=an).
-  phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an'
+  // Bleibt aus: im Plan gemessen (31.12.) überall gesichert schlechter, WLO 8,7 → 4,7 %, „passt gut“ 57,9 → 54,0 % (schrittwahl/ERGEBNIS.md).
+  phasenteil: typeof process !== 'undefined' && process.env?.FMT_PHASENTEIL === 'an',
+  // Zeitregel je Schritt: Eine Methode gilt als passend für den Schritt, wenn ihre Mindestdauer höchstens das
+  // schrittFaktor-Fache der Schrittzeit ist (FMT_SCHRITT_FAKTOR). 1,5 seit 31.12.: WLO-Methode im Plan 8,7 → 11,1 %,
+  // Prüffälle 7,5 → 10,7 %, gesichert; Pläne nicht länger, keine Methode unter ihrer Mindestdauer (schrittwahl/ERGEBNIS.md 1b).
+  schrittFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_SCHRITT_FAKTOR) || 1.5),
+  // Spezialisierte Methode ohne Anlass kommt in Arbeitsphasen nach hinten (Regel vom 11.12.). Seit 31.12. „eng“: nur noch für
+  // SPEZIAL_NUR_MIT_ANLASS (FMT_SPEZIALREGEL=an alle, =aus keine). Gemessen: ×1,5 mit Regel aus WLO-Methode im Plan 8,7 → 16,0 %,
+  // Prüffälle 7,5 → 14,6 %, gesichert; Gegenprobe (Sonnet, 257 Fälle): neu gewählte spezialisierte Methoden „passt gut“ 37,2 %
+  // gegen 27,4 % der übrigen ohne Urteil; „eng“ an den App-Eingängen 4,8 → 9,5 % (schrittwahl/ERGEBNIS.md).
+  spezialRegel: (((typeof process !== 'undefined' && process.env?.FMT_SPEZIALREGEL) || 'eng') as 'an' | 'eng' | 'aus')
 };
+
+/**
+ * Spezialisierte Methoden, die ohne Anlass nach hinten kommen, auch wenn die Spezialregel sonst nicht gilt: In der Gegenprobe
+ * (31.12.) lagen sie oft daneben (Ablaufkarten 22 von 29, Soll-Ist-Folgerung 26 von 67 „passt nicht“), Referenz-Selbstabgleich
+ * landete in kuratierten Szenarien im letzten Schritt. Die Großform „Kurzinput und Anwendung im Wechsel“ rückt sonst in den
+ * zweiten Schritt und wird schlecht gefüllt (Bewegungsdemonstration in Wirtschaft, Szenariotest Reihe 5).
+ */
+export const SPEZIAL_NUR_MIT_ANLASS: ReadonlySet<string> = new Set(['ablaufkarten', 'soll-ist-folgerung', 'referenz-selbstabgleich', 'input-anwendungs-wechsel']);
 
 /** Sozialformen, die ein Schritt im Baukasten frei bekommen kann (Werte der Nachbewertung je Phase, 2026-12-31). */
 export const SOZIALFORMEN_SCHRITT = ['einzeln', 'partner', 'gruppen-gleich', 'gruppen-arbeitsteilig', 'stationen', 'plenum'] as const;
+/**
+ * Wie viele Lernende eine Sozialform mindestens braucht (Setzung 31.12.): Gruppenarbeit heißt mindestens zwei Gruppen zu
+ * zwei. Die Mindestgrößen der Methoden reichen dafür nicht, viele Gruppenmethoden nennen 2.
+ */
+export const MINDEST_LERNENDE_JE_SOZIALFORM: Readonly<Record<string, number>> = {
+  einzeln: 1,
+  partner: 2,
+  'gruppen-gleich': 4,
+  'gruppen-arbeitsteilig': 4,
+  stationen: 1,
+  plenum: 2
+};
 const INTERAKTION_JE_SOZIALFORM: Record<string, readonly string[]> = {
   einzeln: ['einzel'],
   partner: ['partner'],
@@ -3000,7 +3035,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       };
       // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
       const schwach = (b: Baustein) => !currentMentions.has(b.kennung) && !gebunden(step) && fremd(b);
-      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap;
+      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap * schrittwahl.schrittFaktor;
       const geordnet = cands.some(schwach)
         ? [
           ...cands.filter((b) => !stark(b) && !schwach(b) && passtSchritt(b)),
@@ -3013,6 +3048,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
       // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
       const spezialOhneAnlass = (b: Baustein) =>
+        (schrittwahl.spezialRegel === 'an' || (schrittwahl.spezialRegel === 'eng' && SPEZIAL_NUR_MIT_ANLASS.has(b.kennung))) &&
         (step.rolle === 'haupt' || step.rolle === 'sicherung' || (step.rolle === 'rand' && idx > 0)) &&
         step.id !== checkStepId &&
         Boolean(b.spezialisiert) &&
@@ -3087,11 +3123,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           );
         }
       }
-      // Frei gewählte Sozialform des Schritts: Methoden in dieser Form zuerst, genannte bleiben an ihrem Platz.
+      // Rahmen der Klasse: Gruppengröße der Methode und Raumbedarf (für die Wahl der Sozialform, 31.12.).
+      const rahmenPasst = (b: Baustein) =>
+        (!given(a.gruppe) || ((b.gruppeMin ?? 1) <= Number(a.gruppe) && (b.gruppeMax == null || b.gruppeMax >= Number(a.gruppe)))) &&
+        raumFehlt(b, currentSituation).length === 0;
+      // Frei gewählte Sozialform des Schritts: Methoden in dieser Form zuerst, darunter die, die in den Rahmen passen;
+      // genannte bleiben an ihrem Platz.
       const sfWahl = a.sozialformSchritt?.[step.id];
       if (sfWahl) {
         const frei = reihenfolge.filter((b) => !currentMentions.has(b.kennung));
-        const geordnet = [...frei.filter((b) => passtSozialform(b, sfWahl)), ...frei.filter((b) => !passtSozialform(b, sfWahl))];
+        const inForm = (b: Baustein) => passtSozialform(b, sfWahl);
+        const geordnet = [
+          ...frei.filter((b) => inForm(b) && rahmenPasst(b)),
+          ...frei.filter((b) => inForm(b) && !rahmenPasst(b)),
+          ...frei.filter((b) => !inForm(b))
+        ];
         let j = 0;
         reihenfolge.splice(0, reihenfolge.length, ...reihenfolge.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++])));
       }
@@ -3200,10 +3246,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             const inner = x.inhalt as EinsatzNode;
             return { slot: x.slotKennung, baustein: inner.baustein, name: blocks.get(inner.baustein)!.name };
           }),
-        alternativen: cands
-          .filter((b) => b.kennung !== chosen!.baustein)
-          .slice(0, 3)
-          .map((b) => b.name),
+        // In der Ordnung, in der der Schritt gewählt hat (Methodenwerte, Sozialform), nicht in der Regelreihenfolge (31.12.).
+        alternativen: folge.slice(platz + 1, platz + 4).map((b) => b.name),
+        rangfolge: folge.slice(platz + 1, platz + 11).map((b) => b.kennung),
+        // Formen, die die Klasse zulässt und für die unter den Kandidaten eine Methode im Rahmen steht (oder die gewählte).
+        sozialformen: SOZIALFORMEN_SCHRITT.filter(
+          (f) =>
+            (!given(a.gruppe) || Number(a.gruppe) >= MINDEST_LERNENDE_JE_SOZIALFORM[f]) &&
+            (passtSozialform(gewaehlt, f) || folge.some((b) => passtSozialform(b, f) && rahmenPasst(b)))
+        ),
         begruendung
       });
     });
