@@ -153,6 +153,20 @@ describe('Methodenwerte in der Planung', () => {
     }
   });
 
+  it('Schalter handlungFrei: eine Methode mit anderer Lernhandlung gewinnt nur über ihren Wert', () => {
+    const versuch = { text: 'Chemie Klasse 9, Schülerversuch zu Säuren und Basen', zieltyp: 'experiment', ausgangspunkt: 'sachfrage', sozialform: 'gruppen-gleich', vorlauf: 'keiner' } as MatchRequest;
+    const vorher = schrittwahl.handlungFrei;
+    try {
+      schrittwahl.handlungFrei = false;
+      expect(methoden(plan(mit, versuch))).toContain('rollenskript-leitfaden');
+      // „Rollenskript“ verlangt Planen und Begründen, der Schritt Untersuchen und Beobachten; sein Wert ist klein.
+      schrittwahl.handlungFrei = true;
+      expect(methoden(plan(mit, versuch))).not.toContain('rollenskript-leitfaden');
+    } finally {
+      schrittwahl.handlungFrei = vorher;
+    }
+  });
+
   it('Schrittwahl: v3 ist der Standard (Messung 31.12.), die Arten ändern nur die Methoden, nicht die Schritte', () => {
     expect(schrittwahl.art).toBe('v3');
     const v3 = plan(mit, anfrage);

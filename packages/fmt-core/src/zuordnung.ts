@@ -129,6 +129,7 @@ export const schrittwahl: {
   hinweisGewicht: number;
   phasenwertFaktor: number;
   zurueckHinten: boolean;
+  handlungFrei: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -171,7 +172,11 @@ export const schrittwahl: {
   // die freien Kandidaten, statt ihren Platz aus der Regelordnung zu behalten (FMT_ZURUECK_HINTEN=an). Genannte Methoden bleiben vorn.
   // Aus: an 325 Prüffällen „passt gut“ +0,7 bis +0,9 gesichert, an 6.863 zurückgehaltenen Abläufen aber −0,5 (−0,8 bis −0,3)
   // gesichert schlechter (evaluation/methodenwahl/schrittwahl/gewichte/zurueck-hinten.json).
-  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an'
+  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an',
+  // Methoden, deren Lernhandlung der Schritt nicht verlangt, werden wie die übrigen nach ihrem Wert geordnet, statt ihren Platz aus
+  // der Regelordnung zu behalten (FMT_HANDLUNG_FREI=an). In Schritten einer kooperativen Kette bleibt eine Methode ohne Partner- oder
+  // Gruppenform ausgenommen.
+  handlungFrei: typeof process !== 'undefined' && process.env?.FMT_HANDLUNG_FREI === 'an'
 };
 
 /**
@@ -1767,11 +1772,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   // Only in the work steps (main and securing): an opening or closing step is open to many actions, and there the
   // phase judgement found the methods fitting already (Phasenurteil 2026-12-12: rand 62 % „passt“).
   const arbeitsSchritt = () => currentStepRole === 'haupt' || currentStepRole === 'sicherung';
+  const kooperationFehlt = (b: Baustein) =>
+    currentStepRole === 'haupt' && currentKetteAnsatz.includes('kooperativ') && !(b.interaktion || []).some((i) => KOOPERATIVE_FORMEN.has(i));
   const handlungFremd = (b: Baustein): 'neben' | 'fremd' | undefined => {
     // Eine Kette mit kooperativem Ansatz verlangt im Hauptschritt Zusammenarbeit: eine Methode ohne Partner- oder
     // Gruppenform tut dort nicht, was der Schritt verlangt (Kettenfix 2026-12-17: ein Vortrag füllte „Kooperative Erarbeitung“).
-    if (currentStepRole === 'haupt' && currentKetteAnsatz.includes('kooperativ') && !(b.interaktion || []).some((i) => KOOPERATIVE_FORMEN.has(i)))
-      return 'fremd';
+    if (kooperationFehlt(b)) return 'fremd';
     if (!arbeitsSchritt() || !currentStepHandlung.size || !b.handlung?.length) return undefined;
     if (b.handlung.some((h) => currentStepHandlung.has(h))) return undefined;
     return b.handlungNeben?.some((h) => currentStepHandlung.has(h)) ? 'neben' : 'fremd';
@@ -3251,7 +3257,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                   (currentStepMethoden.has(b.kennung) && (schrittwahl.art === 'heute' || schrittwahl.art === 'v1')) ||
                   stark(b) ||
                   spezialOhneAnlass(b) ||
-                  handlungFremd(b) === 'fremd' ||
+                  (schrittwahl.handlungFrei ? kooperationFehlt(b) : handlungFremd(b) === 'fremd') ||
                   // What a hard tier of the ranking (rankOf) moved back, the features do not bring forward.
                   verneint(b) ||
                   warnt(b, a) ||
