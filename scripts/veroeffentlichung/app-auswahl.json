@@ -16,6 +16,7 @@
     "scripts/phasentexte/bausteine.mjs",
     "scripts/veroeffentlichung/",
     "evaluation/einfluss/alle-merkmale.json",
+    "evaluation/fmt4/app-etappe2.json",
     ".dockerignore",
     ".env.example",
     ".gitignore",
