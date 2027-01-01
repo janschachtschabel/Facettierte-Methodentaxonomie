@@ -1,0 +1,209 @@
+{
+ "hinweis": "Nachmessung K2 (Katalog berichtigt ohne die Angaben zu tafelbild-entwicklung und vorhersage-aufgabe, 21ca8d01) gegen heute (main 803d59e9). Die Rücknahme geht auf die Kontrollmessung von K zurück; diese Nachmessung ist deshalb keine unabhängige Bestätigung. Zurückgehaltene Abläufe 6.863: Maß 4 und passt gut aus den Urteilen der Abläufe. D2 325 Prüffälle mit Text und mit GeistBERT-Lesung (C wie im Server mit Kette, Stufe, Fach; D wie im Betrieb). passt gut D2: vorhandene Urteile plus 2 neue Paare blind von Sonnet 5.5. Bereiche: 2.000 Ziehungen über Anbieter bzw. Abläufe, gepaart, Seed 42. Nur gemessen, nichts gewählt.",
+ "zurueckgehaltene": {
+  "faelle": 6863,
+  "varianten": {
+   "heute": {
+    "mass4": [
+     17.7,
+     17.3,
+     18.1
+    ],
+    "mass2_passt_gut": [
+     67.1,
+     66.4,
+     67.8
+    ],
+    "stummer_impuls_anteil_plaene": 15.6,
+    "verschiedene_methoden": 242
+   },
+   "K": {
+    "mass4": [
+     17.6,
+     17.1,
+     18.0
+    ],
+    "mass2_passt_gut": [
+     67.4,
+     66.7,
+     68.1
+    ],
+    "mass4_gegen_heute": [
+     -0.1,
+     -0.2,
+     -0.0
+    ],
+    "mass2_gegen_heute_je_fall": [
+     0.3,
+     0.1,
+     0.5
+    ],
+    "stummer_impuls_anteil_plaene": 15.6,
+    "verschiedene_methoden": 240,
+    "plan_gleich": 88.7
+   },
+   "K2": {
+    "mass4": [
+     17.7,
+     17.3,
+     18.1
+    ],
+    "mass2_passt_gut": [
+     67.0,
+     66.3,
+     67.7
+    ],
+    "mass4_gegen_heute": [
+     0.0,
+     -0.0,
+     0.1
+    ],
+    "mass2_gegen_heute_je_fall": [
+     0.0,
+     -0.1,
+     0.2
+    ],
+    "stummer_impuls_anteil_plaene": 15.6,
+    "verschiedene_methoden": 240,
+    "plan_gleich": 96.2
+   }
+  }
+ },
+ "d2": {
+  "text": {
+   "faelle": 325,
+   "mass1_heute": [
+    23.3,
+    19.6,
+    27.4
+   ],
+   "mass1_K2": [
+    27.0,
+    22.9,
+    31.7
+   ],
+   "mass1_gegen_heute": [
+    3.6,
+    1.8,
+    6.2
+   ],
+   "passt_gut_heute": [
+    33.0,
+    30.2,
+    35.6
+   ],
+   "passt_gut_K2": [
+    34.2,
+    31.5,
+    37.1
+   ],
+   "passt_gut_gegen_heute": [
+    1.2,
+    0.5,
+    2.1
+   ],
+   "deckung_heute": 1427,
+   "deckung_K2": 1426,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    19.7,
+    19.7
+   ],
+   "vielfalt": [
+    131,
+    128
+   ],
+   "plan_gleich": 83.1
+  },
+  "geistbert_C": {
+   "faelle": 325,
+   "mass1_heute": [
+    18.8,
+    15.2,
+    24.3
+   ],
+   "mass1_K2": [
+    21.4,
+    17.8,
+    27.2
+   ],
+   "mass1_gegen_heute": [
+    2.6,
+    0.8,
+    4.9
+   ],
+   "passt_gut_heute": [
+    31.0,
+    27.3,
+    34.2
+   ],
+   "passt_gut_K2": [
+    32.0,
+    28.8,
+    34.9
+   ],
+   "passt_gut_gegen_heute": [
+    1.0,
+    0.4,
+    1.8
+   ],
+   "deckung_heute": 1451,
+   "deckung_K2": 1452,
+   "geaenderte_ohne_urteil": 1,
+   "stummer_impuls": [
+    14.5,
+    14.5
+   ],
+   "vielfalt": [
+    126,
+    128
+   ],
+   "plan_gleich": 92.3
+  },
+  "geistbert_D_betrieb": {
+   "faelle": 325,
+   "mass1_heute": [
+    16.9,
+    13.4,
+    21.8
+   ],
+   "mass1_K2": [
+    18.6,
+    15.5,
+    23.9
+   ],
+   "mass1_gegen_heute": [
+    1.7,
+    0.4,
+    3.4
+   ],
+   "passt_gut_heute": [
+    31.7,
+    28.8,
+    34.0
+   ],
+   "passt_gut_K2": [
+    32.3,
+    29.4,
+    34.7
+   ],
+   "passt_gut_gegen_heute": [
+    0.6,
+    0.1,
+    1.2
+   ],
+   "deckung_heute": 1364,
+   "deckung_K2": 1364,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    12.6,
+    12.6
+   ],
+   "vielfalt": [
+    123,
+    125
+   ],
+   "plan_gleich": 94.5
+  }
+ }
+}
