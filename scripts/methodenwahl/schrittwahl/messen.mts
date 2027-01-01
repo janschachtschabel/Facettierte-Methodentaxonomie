@@ -15,6 +15,7 @@ import { createMatcher, createValidator, elementwahlAus, type FmtData, type Matc
 import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
 import { passtSozialform, schrittwahl, ZAHL_GRENZEN } from '../../../packages/fmt-core/src/zuordnung.js';
 import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
+import { baueSchrittwerte } from '../../../packages/fmt-core/src/schrittwerte.js';
 
 // FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
 if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
@@ -61,9 +62,20 @@ const folgeTerm = (lam: number) => (p: any, b: any) => {
   for (const x of fp) for (const y of fb) s += FOLGE!.pmi.pmi[x][y];
   return (lam * s) / (fp.length * fb.length);
 };
+// --sw=T1=<gewichte.json>,T2=<…>: gelernte Schrittwerte (lernen_lehrlisten.py --tabelle, gebaut mit baueSchrittwerte). Mit --leit
+// heißen die Varianten dann etwa aus, T1, T2, T1+erste-10: Tabelle (oder keine) und Leitmethode (ohne Angabe aus).
+const SW_GEW: Record<string, any> = opt.sw ? Object.fromEntries(String(opt.sw).split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), json(x.slice(i + 1))]; })) : {};
+const teileVariante = (v: string) => {
+  const teil = v.split('+');
+  const tab = teil.find((x) => x in SW_GEW) ?? null;
+  const leit = teil.find((x) => !(x in SW_GEW)) ?? 'aus';
+  return { tab, leit };
+};
 const setze = (v: string, fall?: string) => {
   if (LEIT) {
-    const [art, k] = v.split('-');
+    const { tab, leit } = teileVariante(v);
+    schrittwahl.schrittwerte = tab != null;
+    const [art, k] = leit.split('-');
     schrittwahl.leitmethode = art as any;
     if (k) schrittwahl.leitAnzahl = Number(k);
     ZEIT = fall ? mitZeit(fall) : undefined;
@@ -82,7 +94,11 @@ const setze = (v: string, fall?: string) => {
   else schrittwahl.art = v as any;
 };
 /** Je Variante ein Matcher; bei --tafeln mit der Tabelle der Variante. */
-const matcherJe = (d: FmtData) => Object.fromEntries(VARIANTEN.map((v) => { const x = v in TAFELN ? { ...d, phasenteil: TAFELN[v] } : d; return [v, createMatcher(x, createValidator(x))]; }));
+const matcherJe = (d: FmtData) => Object.fromEntries(VARIANTEN.map((v) => {
+  const tab = LEIT ? teileVariante(v).tab : null;
+  const x = v in TAFELN ? { ...d, phasenteil: TAFELN[v] } : tab ? { ...d, schrittwerte: baueSchrittwerte(SW_GEW[tab], d.bausteine, d.elementwahl?.profile) } : d;
+  return [v, createMatcher(x as FmtData, createValidator(x as FmtData))];
+}));
 const abw = opt.ab ? Number(opt.ab) : 0;
 const abz = opt.abz ? Number(opt.abz) : 0;
 const nz = opt.nz ? Number(opt.nz) : undefined;
@@ -160,7 +176,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
         // FMT_MESS_WK=1: Art jedes Teils im Plan (Wiederkehr außerhalb des Budgets mit „*“), zur Prüfung der Minuten und Maße.
         ...(process.env.FMT_MESS_WK ? { typen: teile.map((t: any) => `${t.typ}${t.ausserhalbBudget ? '*' : ''}${t.kettenschritt ? '' : '+'}`),
           wk_min: teile.map((t: any) => Number(t.dauerMin) || 0) } : {}),
-        ...(LEIT ? { rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
+        ...(LEIT ? { wk: teile.map((t: any) => Boolean(t.ausserhalbBudget)), rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
           gueltig: r.pruefung?.gueltig ?? null, offen: (r.offen || []).length } : {})
       };
     } catch (e: any) {
@@ -205,12 +221,16 @@ if (SAETZE.includes('wlo')) {
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
         setze(v, c.fall);
-        const { plan, minuten, baum, ...mehr } = planen(M[v], c) as any;
+        const { plan, minuten, baum, wk, ...mehr } = planen(M[v], c) as any;
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
+        // Neue Zählweise (2027-01-01): Wiederkehr außerhalb des Budgets ist kein Planschritt; die alte steht in den Feldern oben.
+        const pn: string[] = wk ? plan.filter((_: string, i: number) => !wk[i]) : plan;
+        const bn = pn.filter((k) => k in u);
+        const neu = { plan: pn, schritte: pn.length, im_plan: ms.filter((k) => pn.includes(k)).length, beurteilt: bn.length, gut: bn.filter((k) => u[k] === 2).length };
         schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(c.fall) } : {}), ...(LEIT ? { zeit: mitZeit(c.fall) ?? null, ...mehr } : {}), schritte: plan.length,
           einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length,
-          beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length });
+          beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
       }
     }
     console.log('WLO Falte', f, 'fertig');
@@ -238,12 +258,15 @@ if (SAETZE.includes('zurueck')) {
     const verwendet = new Set<string>(f.verwendet ?? []);
     for (const v of VARIANTEN) {
       setze(v, f.fall);
-      const { plan, minuten, baum, ...mehr } = planen(M[v], c) as any;
+      const { plan, minuten, baum, wk, ...mehr } = planen(M[v], c) as any;
       const u = urteil.get(f.fall) ?? {};
       const beurteilt = plan.filter((k) => k in u);
+      const pn: string[] = wk ? plan.filter((_: string, i: number) => !wk[i]) : plan;
+      const bn = pn.filter((k) => k in u);
+      const neu = { plan: pn, schritte: pn.length, im_ablauf: pn.filter((k) => verwendet.has(k)).length, beurteilt: bn.length, gut: bn.filter((k) => u[k] === 2).length };
       schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(f.fall) } : {}), ...(LEIT ? { zeit: mitZeit(f.fall) ?? null, ...mehr } : {}),
         schritte: plan.length, im_ablauf: plan.filter((k) => verwendet.has(k)).length,
-        beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length });
+        beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
     }
     if (++i % 1000 === 0) console.log('zurückgehalten', i);
   }

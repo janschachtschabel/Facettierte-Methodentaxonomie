@@ -19,6 +19,7 @@ import { createMatcher, createValidator, elementwahlAus, type FmtData, type Matc
 import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
 import { passtSozialform, schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
 import { methodenwert, stundeFuerWerte } from '../../../packages/fmt-core/src/methodenwerte.js';
+import { baueSchrittwerte } from '../../../packages/fmt-core/src/schrittwerte.js';
 
 // FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
 if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
@@ -36,6 +37,11 @@ const FELDER = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stund
 const SCHWELLE = 0.5;
 const DAUER: Record<string, number> = process.env.FMT_MESS_DAUER ? json(process.env.FMT_MESS_DAUER) : {};
 const LEIT = beste?.startsWith('leit:') ? beste.slice(5) : null;
+// FMT_MESS_SW=T1=<gewichte.json>,…: gelernte Schrittwerte; mit leit:<variante> dann etwa leit:T1 oder leit:T1+erste-10.
+const SW_GEW: Record<string, any> = process.env.FMT_MESS_SW
+  ? Object.fromEntries(process.env.FMT_MESS_SW.split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), JSON.parse(fs.readFileSync(x.slice(i + 1), 'utf8'))]; }))
+  : {};
+const teileVariante = (v: string) => ({ tab: v.split('+').find((x) => x in SW_GEW) ?? null, leit: v.split('+').find((x) => !(x in SW_GEW)) ?? 'aus' });
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
 const methoden = D.bausteine.filter((b) => b.eintragsart !== 'hilfe');
 const istGross = new Set(methoden.filter((b) => ['r3', 'r4'].includes(b.reichweite)).map((b) => b.kennung));
@@ -64,6 +70,10 @@ for (let f = 0; f < 5; f++) {
   // FMT_MESS_TAFEL=<datei>: Phasenteil aus dieser Tabelle statt data/phasenteil.json (Fehlersuche, PLAN.md).
   const dt = process.env.FMT_MESS_TAFEL ? { ...d, phasenteil: JSON.parse(fs.readFileSync(process.env.FMT_MESS_TAFEL, 'utf8')) } : d;
   const m = createMatcher(dt, createValidator(dt));
+  const mSw: Record<string, any> = Object.fromEntries(Object.entries(SW_GEW).map(([k, g]) => {
+    const x = { ...dt, schrittwerte: baueSchrittwerte(g, dt.bausteine, dt.elementwahl?.profile) } as FmtData;
+    return [k, createMatcher(x, createValidator(x))];
+  }));
   for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
     if (!d2.has(c.fall)) continue;
     const l = W.get(c.fall);
@@ -96,18 +106,28 @@ for (let f = 0; f < 5; f++) {
           (globalThis as any).__fmtSchrittFaktor = art === 'mit' && mm ? Number(mm[1]) : undefined;
           (globalThis as any).__fmtOhneSpezial = art === 'mit' && r.includes('X');
         } else if (beste === 'phase' && process.env.FMT_MESS_FOLGE) (globalThis as any).__fmtFolge = art === 'mit' ? folgeTerm : undefined;
-        else if (LEIT) { const [x, k] = art.split('-'); schrittwahl.leitmethode = x as any; if (k) schrittwahl.leitAnzahl = Number(k); }
+        else if (LEIT) {
+          const { tab, leit } = teileVariante(art);
+          schrittwahl.schrittwerte = tab != null;
+          const [x, k] = leit.split('-');
+          schrittwahl.leitmethode = x as any;
+          if (k) schrittwahl.leitAnzahl = Number(k);
+        }
         else if (beste === 'phase') schrittwahl.phasenteil = art === 'mit';
         else schrittwahl.art = art as any;
         schrittwahl.gelesen = gelesen;
-        const r: any = m.zuordnen(a);
-        const plan = (r.arrangement?.ablauf?.teile || []).filter((x: any) => x.baustein).map((x: any) => x.baustein as string);
+        const tabJetzt = LEIT ? teileVariante(art).tab : null;
+        const r: any = (tabJetzt ? mSw[tabJetzt] : m).zuordnen(a);
+        const teileP = (r.arrangement?.ablauf?.teile || []).filter((x: any) => x.baustein);
+        const plan = teileP.map((x: any) => x.baustein as string);
+        // Neue Zählweise (2027-01-01): Wiederkehr außerhalb des Budgets ist kein Planschritt.
+        const planNeu = teileP.filter((x: any) => !x.ausserhalbBudget).map((x: any) => x.baustein as string);
         const stunde = stundeFuerWerte(a as any, kette ?? r.zieltyp ?? '', {}, gelesen ? verteilung : undefined);
         const rang = stunde ? [...einzeln].map((b) => ({ k: b.kennung, w: methodenwert(t, stunde, b) })).sort((x, y) => y.w - x.w).map((x) => x.k) : [];
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
         out.push(JSON.stringify({ fall: c.fall, gruppe: c.gruppe, art: LEIT ? (art === 'aus' ? 'ohne' : 'mit') : art, ...(LEIT ? { variante: art } : {}), gelesen, plan, einzel: ms.length,
-          im_plan: ms.filter((k) => plan.includes(k)).length, rangfolge: Boolean(stunde),
+          im_plan: ms.filter((k) => plan.includes(k)).length, neu: { plan: planNeu, im_plan: ms.filter((k) => planNeu.includes(k)).length }, rangfolge: Boolean(stunde),
           unter5: ms.filter((k) => rang.indexOf(k) >= 0 && rang.indexOf(k) < 5).length,
           beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, gesetzt: Object.keys(gesetzt).length,
           ...(LEIT ? { zeit: a.zeitMin ?? null, meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0 } : {}) }));
