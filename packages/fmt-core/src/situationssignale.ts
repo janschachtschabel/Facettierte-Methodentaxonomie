@@ -1,4 +1,3 @@
-import type { Stundenwerte } from './elementgewichte.js';
 import type { Scheme, SignalBedingung, Situationssignal } from './types.js';
 
 /**
@@ -22,8 +21,6 @@ export interface SignalKontext {
   technikNichtGefragt: boolean;
   /** Knowledge types of the chain step being filled. */
   schrittWissensart: readonly string[];
-  /** Lesson features, stated or read; without them only the other conditions count. */
-  stunde?: Stundenwerte;
 }
 
 /** Signals of one request at one step; evaluated lazily, each at most once. */
@@ -62,12 +59,6 @@ const kompiliere = (b: SignalBedingung): KompilierteBedingung => ({
 
 const feldGilt = (wert: unknown, soll: string | boolean | number) => (Array.isArray(wert) ? wert.includes(soll) : wert === soll);
 
-/** Whether the values carry at least half of the feature's weight: always for a stated value, for a read one from 50 %. */
-function merkmalGilt(werte: Record<string, number> | undefined, soll: readonly string[]): boolean {
-  const summe = Object.values(werte ?? {}).reduce((s, g) => s + g, 0);
-  return summe > 0 && soll.reduce((s, w) => s + (werte?.[w] ?? 0), 0) >= summe / 2;
-}
-
 /**
  * Compiles the scheme `situationssignal` once. Throws when a signal refers to an unknown signal, so a data error fails
  * at load time instead of silently never matching.
@@ -96,7 +87,6 @@ export function compileSituationssignale(schemes: readonly Scheme[]): (k: Signal
       if (b.zustand === 'kettePruefung' && !k.kettePruefung) return false;
       if (b.zustand === 'technikNichtGefragt' && !k.technikNichtGefragt) return false;
       if (b.schrittWissensart && !k.schrittWissensart.includes(b.schrittWissensart)) return false;
-      if (b.merkmale && !Object.entries(b.merkmale).every(([m, soll]) => merkmalGilt(k.stunde?.[m], soll))) return false;
       if (b.alle && !b.alle.every(gilt)) return false;
       if (b.keins && b.keins.some(gilt)) return false;
       return true;

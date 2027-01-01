@@ -129,7 +129,6 @@ export const schrittwahl: {
   hinweisGewicht: number;
   phasenwertFaktor: number;
   zurueckHinten: boolean;
-  anlassMerkmale: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -172,10 +171,7 @@ export const schrittwahl: {
   // die freien Kandidaten, statt ihren Platz aus der Regelordnung zu behalten (FMT_ZURUECK_HINTEN=an). Genannte Methoden bleiben vorn.
   // Aus: an 325 Prüffällen „passt gut“ +0,7 bis +0,9 gesichert, an 6.863 zurückgehaltenen Abläufen aber −0,5 (−0,8 bis −0,3)
   // gesichert schlechter (evaluation/methodenwahl/schrittwahl/gewichte/zurueck-hinten.json).
-  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an',
-  // Ein Anlass (Situationssignal) gilt auch, wenn die Merkmale der Stunde ihn zeigen, nicht nur Wörter im Text
-  // (FMT_ANLASS_MERKMALE=an). Aus bis zur Messung.
-  anlassMerkmale: typeof process !== 'undefined' && process.env?.FMT_ANLASS_MERKMALE === 'an'
+  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an'
 };
 
 /**
@@ -2991,7 +2987,6 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const budgets = totalBudget != null ? phaseBudgets(steps, totalBudget - reserveRec, floors, minStep) : null;
     const anchoredAt = new Map<string, string>();
 
-    const anlassStunde = schrittwahl.anlassMerkmale ? elementStunde(a) : undefined;
     steps.forEach((step, idx) => {
       currentStepIndex = idx;
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
@@ -3037,8 +3032,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         bereich: currentArea,
         kettePruefung: Boolean(checkStepId),
         technikNichtGefragt: !currentTechAsked,
-        schrittWissensart: step.wissensart || [],
-        ...(anlassStunde ? { stunde: anlassStunde } : {})
+        schrittWissensart: step.wissensart || []
       });
       const malusKontext: MalusKontext = {
         bildungsstufe: String(a.bildungsstufe || ''),

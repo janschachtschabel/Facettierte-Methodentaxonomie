@@ -107,8 +107,6 @@ export interface SignalBedingung {
   zustand?: 'kettePruefung' | 'technikNichtGefragt';
   /** The chain step being filled carries this knowledge type. */
   schrittWissensart?: string;
-  /** Lesson features (data/elementmerkmale.json): for each one, the listed values carry at least half of what is stated or read. */
-  merkmale?: Record<string, string[]>;
   /** All of these signals hold. */
   alle?: string[];
   /** None of these signals holds. */

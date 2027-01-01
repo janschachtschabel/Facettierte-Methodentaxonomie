@@ -2161,26 +2161,9 @@
         {
           "id": "medienproduktion",
           "label": "Medienproduktion gewünscht",
-          "definition": "Die Anfrage nennt ein Medienprodukt (Podcast, Film, Erklärvideo), oder es wird ein digitales Produkt gestaltet.",
-          "gewicht": 3.5,
-          "oder": [
-            {
-              "muster": "\\b(?:podcast\\w*|audio\\w*|film\\w*|video\\w*|erklärvideo\\w*|stop[- ]?motion|medienproduktion|verton\\w*|drehbuch)\\b"
-            },
-            {
-              "merkmale": {
-                "produktart": [
-                  "digital"
-                ],
-                "zielart": [
-                  "gestalten"
-                ]
-              },
-              "keins": [
-                "programmieren"
-              ]
-            }
-          ]
+          "definition": "Die Anfrage nennt ein Medienprodukt (Podcast, Film, Erklärvideo).",
+          "muster": "\\b(?:podcast\\w*|audio\\w*|film\\w*|video\\w*|erklärvideo\\w*|stop[- ]?motion|medienproduktion|verton\\w*|drehbuch)\\b",
+          "gewicht": 3.5
         },
         {
           "id": "schrift-gering",
@@ -2192,7 +2175,7 @@
         {
           "id": "kreativ",
           "label": "Ideenfindung gewünscht",
-          "definition": "Die Anfrage verlangt Ideen, Kreativität oder Erfindung, oder die Lernenden entwickeln etwas Neues.",
+          "definition": "Die Anfrage verlangt Ideen, Kreativität oder Erfindung.",
           "oder": [
             {
               "feld": {
@@ -2201,13 +2184,6 @@
             },
             {
               "muster": "(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)"
-            },
-            {
-              "merkmale": {
-                "kreativitaet": [
-                  "eigenes"
-                ]
-              }
             }
           ],
           "gewicht": 3.2
@@ -2286,34 +2262,9 @@
         {
           "id": "kontroverse",
           "label": "Kontroverse oder Meinungsfrage",
-          "definition": "Das Thema verlangt Positionen, Werturteile oder eine Debatte, oder die Stunde arbeitet an einer strittigen Sache.",
-          "gewicht": 3.2,
-          "oder": [
-            {
-              "muster": "(?:meinung|position|kontrovers|dilemma|ethik|ethisch|debatte|diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|politik|moral|gerechtigkeit|verantwortung|bewert|kritisch\\s+(?:reflektier|beurteil|diskutier))"
-            },
-            {
-              "merkmale": {
-                "strittigkeit": [
-                  "strittig"
-                ]
-              }
-            },
-            {
-              "merkmale": {
-                "ausgangspunkt": [
-                  "streitfrage"
-                ]
-              }
-            },
-            {
-              "merkmale": {
-                "arbeitsgegenstand": [
-                  "positionen"
-                ]
-              }
-            }
-          ]
+          "definition": "Das Thema verlangt Positionen, Werturteile oder eine Debatte.",
+          "muster": "(?:meinung|position|kontrovers|dilemma|ethik|ethisch|debatte|diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|politik|moral|gerechtigkeit|verantwortung|bewert|kritisch\\s+(?:reflektier|beurteil|diskutier))",
+          "gewicht": 3.2
         },
         {
           "id": "theorie-wirtschaft-ethik",
@@ -2355,42 +2306,16 @@
         {
           "id": "theater",
           "label": "Theater oder Szene",
-          "definition": "Der Text nennt Theater, Szene oder Rollenspiel, oder in der Stunde werden Personen oder Figuren gespielt.",
-          "gewicht": 3.5,
-          "oder": [
-            {
-              "muster": "(?:theater|darstellend|bühne|szene|szenisch|rollenspiel|ballade|drama|schauspiel)"
-            },
-            {
-              "merkmale": {
-                "spielform": [
-                  "rolle"
-                ]
-              }
-            }
-          ]
+          "definition": "Der Text nennt Theater, Szene oder Rollenspiel.",
+          "muster": "(?:theater|darstellend|bühne|szene|szenisch|rollenspiel|ballade|drama|schauspiel)",
+          "gewicht": 3.5
         },
         {
           "id": "karikatur",
           "label": "Karikatur oder Bildanalyse",
-          "definition": "Der Text nennt Karikatur, Satire oder Bildanalyse, oder die Stunde erschließt Bilder als Werk oder Quelle.",
-          "gewicht": 3.0,
-          "oder": [
-            {
-              "muster": "(?:karikatur|satire|cartoon|bildanalyse|plakat)"
-            },
-            {
-              "merkmale": {
-                "material": [
-                  "bild-film"
-                ],
-                "arbeitsgegenstand": [
-                  "werk-medium",
-                  "quelle-daten"
-                ]
-              }
-            }
-          ]
+          "definition": "Der Text nennt Karikatur, Satire oder Bildanalyse.",
+          "muster": "(?:karikatur|satire|cartoon|bildanalyse|plakat)",
+          "gewicht": 3.0
         },
         {
           "id": "tandem",
