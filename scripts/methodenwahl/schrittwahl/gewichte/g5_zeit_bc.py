@@ -1,6 +1,7 @@
 """G5-Zeit b) und c) (gewichte/PLAN.md). Nur aggregierte Zahlen.
 
   python g5_zeit_bc.py <lehr.jsonl>[,<lehr.jsonl>…] <faelle.jsonl> <phasen-train.parquet> <aus.json> [--dauer=bekannt|unbekannt]
+  … --regeln=monolith,…   dazu je Regel die vom Vorfilter zurückgestellten Kandidaten gegen freie im selben Wertzehntel (H2)
   … --wlo=<falten-a2> --urteile=<urteile-wlo.jsonl>   WLO-Lehrdaten; --dauer=bekannt|unbekannt wählt die Fälle mit bzw. ohne Zeitangabe
 
 <lehr.jsonl> aus l7_lehrdaten.mts (Trainingsabläufe, mit lokalem Messpunkt: je Schritt „zeit“ = Kennung → [dauerMin,
@@ -77,6 +78,7 @@ else:
             URT[f][key] = max(URT[f].get(key, -1), int(x['urteil']))
 
 zeilen_c = []  # (fall, art, wert, verwendet, gut|None)
+REGELN = set(opt['regeln'].split(',')) if opt.get('regeln') else set()
 
 
 # c) gesperrt gegen frei: Zeilen je Kandidat
@@ -108,6 +110,16 @@ def c_zeilen(x):
             us = [URT[f][(x, k)] for x in fn if (x, k) in URT[f]]
             u = max(us) if us else None
             zeilen_c.append((f, art, w[k][2], verw, None if u is None else u == 2))
+        # H2 (--regeln=…): vom Vorfilter zurückgestellte Kandidaten je Regel ihres Malus (Lehrdaten mit „zr“, lokaler Messpatch)
+        for k, regeln in (le.get('zr') or {}).items():
+            if k not in w or w[k][2] is None:
+                continue
+            fn = set(le['funktion'] if isinstance(le['funktion'], list) else [le['funktion']])
+            verw = k in VERW.get(f, ()) and bool(fn & LF.get(k, set()))
+            us = [URT[f][(x, k)] for x in fn if (x, k) in URT[f]]
+            u = max(us) if us else None
+            for r in set(regeln) & REGELN:
+                zeilen_c.append((f, 'zr:' + r, w[k][2], verw, None if u is None else u == 2))
 
 # b) Zeitaufteilung
 b_echt, b_app, b_diff = [], [], []
@@ -162,7 +174,7 @@ def unterschied(S):
 
 rng = np.random.default_rng(42)
 erg['c'] = {}
-for art in ('schritt', 'stunde'):
+for art in ('schritt', 'stunde', *sorted('zr:' + r for r in REGELN)):
     for ziel in ('verwendet', 'passt_gut'):
         S = vergleich(art, 'verwendet' if ziel == 'verwendet' else 'gut')
         u = unterschied(S)

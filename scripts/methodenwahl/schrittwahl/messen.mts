@@ -73,16 +73,21 @@ const SW_GEW: Record<string, any> = SW_ROH ? Object.fromEntries(SW_ROH.split(','
 // Sperre am Hauptschritt nur über die Stundenzeit, „p10“ dauerMin der Methoden aus --p10=<g5-zeit-a.json> (zu_hoch) auf das
 // 10. Perzentil (auf 5 Minuten gerundet, mindestens 5), „sz“ restliche Stundenzeit sperrt nur, wenn eine Zeit genannt ist (sonst
 // nimmt die App 45 Minuten an).
+// H1 (lokaler Messpatch): „st<n>“ angenommene Stundenlänge ohne Zeitangabe n Minuten (sonst 45), „stauto“ 45, aber 90, wenn am
+// Hauptschritt die Methode mit dem höchsten Wert (ohne Zeitsperren) nicht in 45 Minuten passt; „stber“ Standard je Bildungsbereich.
+// H2 (lokaler Messpatch in kontextmalus.ts): „aus:<regel>“ schaltet eine Kontextregel ab, etwa „M1+text+aus:monolith“.
 const teileVariante = (v: string) => {
   const teil = v.split('+');
   const tab = teil.find((x) => x in SW_GEW) ?? null;
   const hw = teil.find((x) => /^h[\d.]+$/.test(x));
   const sf = teil.find((x) => /^sf[\d.]+$/.test(x));
   const ha = teil.find((x) => /^ha[\d.]+$/.test(x));
-  const zeitTeile = new Set([hw, sf, ha, 'sh', 'p10', 'sz']);
-  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text' && !zeitTeile.has(x)) ?? 'aus';
+  const st = teil.find((x) => /^st(\d+|auto|ber)$/.test(x));
+  const zeitTeile = new Set([hw, sf, ha, 'sh', 'p10', 'sz', st]);
+  const regelAus = teil.filter((x) => x.startsWith('aus:')).map((x) => x.slice(4));
+  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text' && !zeitTeile.has(x) && !x.startsWith('aus:')) ?? 'aus';
   return { tab, leit, text: teil.includes('text'), hinweis: hw ? Number(hw.slice(1)) : H0, schrittFaktor: sf ? Number(sf.slice(2)) : SF0,
-    hauptAnteil: ha ? Number(ha.slice(2)) : 1, sperreHaupt: teil.includes('sh'), p10: teil.includes('p10'), nurMitZeit: teil.includes('sz') };
+    hauptAnteil: ha ? Number(ha.slice(2)) : 1, sperreHaupt: teil.includes('sh'), p10: teil.includes('p10'), nurMitZeit: teil.includes('sz'), stunde: st ? st.slice(2) : null, regelAus };
 };
 const TEXTE = new Map<string, string>();
 if (LEIT?.some((v) => v.split('+').includes('text')))
@@ -98,9 +103,17 @@ if (LEIT?.some((v) => v.split('+').includes('text')))
     }
   }
 let TEXT: string | undefined;
+let STUNDE_AUTO = false;
+const STUFE_KENNUNG: Record<string, string> = { B2: 'primar', B3: 'sek1', B4: 'sek2', B5: 'berufsbildung', B6: 'hochschule', B7: 'erwachsenenbildung' };
+// H1 „stber“ (Jan 1.1.2027): ohne Zeitangabe Schule 45 Minuten, Berufsbildung, Hochschule und Erwachsenenbildung 90.
+const STANDARD_JE_BEREICH: Record<string, number> = { primar: 45, sek1: 45, sek2: 45, berufsbildung: 90, hochschule: 90, erwachsenenbildung: 90 };
 const setze = (v: string, fall?: string) => {
   if (LEIT) {
-    const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit } = teileVariante(v);
+    const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit, stunde, regelAus } = teileVariante(v);
+    (globalThis as any).__fmtRegelAus = regelAus.length ? new Set(regelAus) : undefined;
+    STUNDE_AUTO = stunde === 'auto';
+    (globalThis as any).__fmtStandardMin = stunde && stunde !== 'auto' && stunde !== 'ber' ? Number(stunde) : undefined;
+    (globalThis as any).__fmtStandardJe = stunde === 'ber' ? STANDARD_JE_BEREICH : undefined;
     if ('stundeNurMitZeit' in schrittwahl) (schrittwahl as any).stundeNurMitZeit = nurMitZeit;
     schrittwahl.schrittFaktor = schrittFaktor;
     if ('hauptAnteil' in schrittwahl) (schrittwahl as any).hauptAnteil = hauptAnteil;
@@ -109,6 +122,8 @@ const setze = (v: string, fall?: string) => {
     if ('hinweisGewicht' in schrittwahl) (schrittwahl as any).hinweisGewicht = hinweis;
     schrittwahl.schrittwerte = tab != null;
     TEXT = text && fall ? TEXTE.get(fall) : undefined;
+    // --text-ohne-zeit (H1): Zeitangaben aus dem Text nehmen („30 Minuten“, „Doppelstunde“), damit die App keine Zeit liest.
+    if (TEXT && 'text-ohne-zeit' in opt) TEXT = TEXT.replace(/,?\s*\b\d{1,3}(?:\s*(?:-|–|bis)\s*\d{1,3})?\s*(?:Minuten|Min\.|min)\b/gi, '').replace(/,?\s*\b(?:Doppel|Einzel)stunden?\b/gi, '');
     const [art, k] = leit.split('-');
     schrittwahl.leitmethode = art as any;
     if (k) schrittwahl.leitAnzahl = Number(k);
@@ -184,12 +199,26 @@ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, str
   } as MatchRequest;
 }
 
+// --verbleib: für die erste Variante je Schritt der Messpunkt des lokalen Patches (globalThis.__fmtVerlust, __fmtTop) mit den
+// verwendeten Methoden des Falls als Liste: Rang, Wert und Sperrgründe, wo sie Kandidat sind, sonst die Gründe, warum nicht
+// (gewichte/g0_verbleib.py). Braucht den lokalen Messpatch in zuordnung.ts, der nicht zur App gehört.
+const VERBLEIB = 'verbleib' in opt;
+let VERB_ZIELE: string[] | null = null;
 /** Plant; lehnt die App einen Wert ab, wird er entfernt (im Fall selbst, gilt dann für alle Varianten). */
 function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<string, string[]> }) {
+  const G = globalThis as any;
   for (let i = 0; i < 30; i++) {
     try {
+      const spur: any[] = [];
+      if (VERB_ZIELE) { G.__fmtVerlust = (x: any) => spur.push(x); G.__fmtTop = 1; G.__fmtZiel = new Set(VERB_ZIELE); G.__fmtTopListe = VERB_ZIELE.map((k) => ({ k, w: null })); }
       const t0 = performance.now();
-      const r: any = m.zuordnen(anfrage(c));
+      let r: any;
+      let auto90 = false;
+      try {
+        if (STUNDE_AUTO) { G.__fmtStandardMin = 45; G.__fmtAutoSpur = { zuLang: false }; }
+        r = m.zuordnen(anfrage(c));
+        if (STUNDE_AUTO && G.__fmtAutoSpur.zuLang) { auto90 = true; G.__fmtAutoSpur = undefined; G.__fmtStandardMin = 90; r = m.zuordnen(anfrage(c)); }
+      } finally { G.__fmtVerlust = G.__fmtTop = G.__fmtZiel = G.__fmtTopListe = G.__fmtAutoSpur = undefined; if (STUNDE_AUTO) G.__fmtStandardMin = undefined; }
       const ms = performance.now() - t0;
       const teile = (r.arrangement?.ablauf?.teile || []).filter((t: any) => t.baustein);
       const kette = ROLLEN.get(r.kette?.id ?? r.arrangement?.kette);
@@ -203,6 +232,8 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
       const knoten = (t: any): any => t.baustein && !t.ablauf && !t.teile ? t.baustein
         : { ...Object.fromEntries(Object.entries(t).filter(([, v]) => typeof v === 'string')), teile: (t.ablauf?.teile ?? t.teile ?? []).map(knoten) };
       return {
+        ...(STUNDE_AUTO ? { auto90 } : {}),
+        ...(VERB_ZIELE ? { verbleib: { ziele: VERB_ZIELE, schrittplan: (r.schritte || []).map((x: any) => [x.schritt, x.baustein]), schrittspur: spur } } : {}),
         ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
         plan: teile.map((t: any) => t.baustein as string),
         minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
@@ -215,7 +246,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
         // FMT_MESS_WK=1: Art jedes Teils im Plan (Wiederkehr außerhalb des Budgets mit „*“), zur Prüfung der Minuten und Maße.
         ...(process.env.FMT_MESS_WK ? { typen: teile.map((t: any) => `${t.typ}${t.ausserhalbBudget ? '*' : ''}${t.kettenschritt ? '' : '+'}`),
           wk_min: teile.map((t: any) => Number(t.dauerMin) || 0) } : {}),
-        ...(LEIT ? { wk: teile.map((t: any) => Boolean(t.ausserhalbBudget)), kid: r.kette?.id ?? r.arrangement?.kette ?? null, mit_text: TEXT != null, rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
+        ...(LEIT ? { wk: teile.map((t: any) => Boolean(t.ausserhalbBudget)), kid: r.kette?.id ?? r.arrangement?.kette ?? null, mit_text: TEXT != null, zeitAnnahme: (r.annahmen || []).find((x: string) => /Zeitangabe/.test(x)) ?? null, rollen, ms: Math.round(ms), meldungen: r.pruefung?.meldungen?.length ?? 0, befunde: r.ablaufBefunde?.length ?? 0,
           gueltig: r.pruefung?.gueltig ?? null, offen: (r.offen || []).length } : {})
       };
     } catch (e: any) {
@@ -260,6 +291,7 @@ if (SAETZE.includes('wlo')) {
       const ms = (c.methoden as string[]).filter((k) => !istGross.has(k));
       for (const v of VARIANTEN) {
         setze(v, c.fall);
+        VERB_ZIELE = VERBLEIB && v === VARIANTEN[0] ? ms : null;
         const { plan, minuten, baum, wk, ...mehr } = planen(M[v], c) as any;
         const u = urteil.get(c.fall) ?? {};
         const beurteilt = plan.filter((k) => k in u);
@@ -294,9 +326,12 @@ if (SAETZE.includes('zurueck')) {
     if (DAUER && zeitVon(f.fall) == null) continue;
     if (NUR && !NUR.zurueck?.has(f.fall)) continue;
     const c = teilen(f.m);
+    // --stufe-kennung (H1): Stufe der Trainingsabläufe aus der Kennung als Anfragefeld (sonst kennt die App sie nicht).
+    if ('stufe-kennung' in opt) { const st = STUFE_KENNUNG[String(f.fall).split('-')[1]]; if (st) c.m.bildungsstufe = [st]; }
     const verwendet = new Set<string>(f.verwendet ?? []);
     for (const v of VARIANTEN) {
       setze(v, f.fall);
+      VERB_ZIELE = VERBLEIB && v === VARIANTEN[0] ? [...verwendet].filter((k) => !istGross.has(k)) : null;
       const { plan, minuten, baum, wk, ...mehr } = planen(M[v], c) as any;
       const u = urteil.get(f.fall) ?? {};
       const beurteilt = plan.filter((k) => k in u);
