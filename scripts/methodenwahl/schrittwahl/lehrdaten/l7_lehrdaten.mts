@@ -8,7 +8,8 @@
  *   … --merkmale=<aus.json>   nur die Merkmale aller Methoden (methodenmerkmaleFuerWerte und Elementprofil)
  *
  * --ohnedauer: auch Fälle ohne bekannte Dauer (die App plant dann mit 45 Minuten).
- * Ausgabe je Fall: fall, satz, zeit, schrittplan, schritte (je Schritt des zurückgegebenen Plans: nr, s, gewaehlt, lehr).
+ * --text: die App bekommt dazu den Text der Anfrage („Ziel (Anfrage)“ aus texte-wlo, texte bzw. texte-zurueck im Datenordner).
+ * Ausgabe je Fall: fall, satz, zeit, schrittplan, teile (Kettenschritt, Methode, Minuten), schritte (je Schritt des zurückgegebenen Plans: nr, s, gewaehlt, lehr).
  * Die Stufe der Trainingsabläufe steht in der Kennung. Texte und verwendete Methoden schreibt das Skript nicht.
  */
 import fs from 'node:fs';
@@ -57,16 +58,29 @@ G.__fmtLehr = true;
 schrittwahl.leitmethode = 'aus';
 const liste: string[] = opt.faelle ? json(String(opt.faelle)) : [];
 const out: string[] = [];
+const TEXTE = new Map<string, string>();
+if ('text' in opt)
+  for (const t of ['texte-wlo', 'texte', 'texte-zurueck']) {
+    const p = path.join(daten, `${t}.jsonl`);
+    if (!fs.existsSync(p)) continue;
+    for (const d of zeilen(p)) {
+      const k: string = d.kopf ?? '';
+      const i = k.indexOf('Ziel (Anfrage):');
+      if (i >= 0 && !TEXTE.has(d.fall)) TEXTE.set(d.fall, k.slice(i + 15).split('\n')[0].trim());
+    }
+  }
 const einmal = (m: any, c: any, fall: string) => {
   setzeZeit(zeitVon(fall));
   planen(m, c); // abgelehnte Werte entfernen (wie messen_teile)
   spur = [];
-  const r: any = m.zuordnen(anfrage(c));
+  const t = TEXTE.get(fall);
+  const r: any = m.zuordnen({ ...anfrage(c), ...(t ? { text: t } : {}) });
   const schrittplan: [string, string][] = (r.schritte || []).map((s: any) => [s.schritt, s.baustein]);
   const je = new Map<string, any>();
   for (const x of spur) if (schrittplan.some(([s, k]) => s === x.s && k === x.gewaehlt)) je.set(x.s, x);
   return {
     schrittplan,
+    teile: (r.arrangement?.ablauf?.teile || []).filter((t: any) => t.baustein).map((t: any) => [t.kettenschritt ?? null, t.baustein, Number(t.dauerMin) || 0]),
     schritte: schrittplan.map(([s, k], i) => ({ nr: i + 1, s, gewaehlt: k, lehr: je.get(s)?.lehr ?? null, platz: je.get(s)?.platz ?? null }))
   };
 };
@@ -109,7 +123,7 @@ if (opt.kuenstlich) {
     const m = createMatcher(d, createValidator(d));
     const nur = new Set(liste);
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
-      if (!nur.has(c.fall) || (zeitVon(c.fall) == null && !opt.ohnedauer)) continue;
+      if (!nur.has(c.fall) || (zeitVon(c.fall) == null && !('ohnedauer' in opt))) continue;
       out.push(JSON.stringify({ fall: c.fall, satz: 'wlo', falte: f, gruppe: c.gruppe, zeit: zeitVon(c.fall), ...einmal(m, c, c.fall) }));
     }
   }
@@ -120,7 +134,7 @@ if (opt.kuenstlich) {
   let i = 0;
   for (const k of liste.slice(abz, abz + (nz ?? 1e9))) {
     const f = je.get(k);
-    if (!f || (zeitVon(k) == null && !opt.ohnedauer)) continue;
+    if (!f || (zeitVon(k) == null && !('ohnedauer' in opt))) continue;
     out.push(JSON.stringify({ fall: k, satz: SATZ, zeit: zeitVon(k), ...einmal(m, teilen(f.m), k) }));
     if (++i % 200 === 0) console.log(i);
   }
