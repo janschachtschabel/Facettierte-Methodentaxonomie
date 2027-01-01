@@ -405,8 +405,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const group = (id: string, groupId: string): VocabValue[] =>
     (scheme(id).gruppen || []).find((g) => g.id === groupId)!.werte;
   const label = (id: string, code: string) => {
-    const w = values(scheme(id)).find((x) => x.id === code);
-    return w ? w.label : code;
+    // Ein Feld ohne Vokabular zeigt seinen Wert: Ein Anzeigetext darf die Planung nie abbrechen.
+    const s = data.schemes.find((x) => x.id === id);
+    return (s && values(s).find((x) => x.id === code)?.label) ?? code;
   };
   const regeln = erstelleRegeln(data.regeln, label);
   const rang = new Map((scheme('reichweite').werte || []).map((w) => [w.id, w.rang ?? 0]));
@@ -4441,6 +4442,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const werteWahl = given(anfrage.zieltyp) ? null : nachMerkmalen;
       // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
       const grundText = ({ feld, wert }: { feld: string; wert: string }) => {
+        // Das Fach liest der Stundenleser als Klartext, es hat kein Vokabular.
+        if (feld === 'fach') return `Fach „${wert}“`;
         // Merkmale, die nur der Stundenleser mit 85 Köpfen liest, tragen ihre Bezeichnung aus data/elementmerkmale.json.
         const amElement = FELD_BEZEICHNUNG[feld] ? undefined : data.elementwahl?.merkmale[merkmalAmElement(feld)];
         if (amElement) return `${amElement.name} „${amElement.werte[wert] ?? wert}“`;
