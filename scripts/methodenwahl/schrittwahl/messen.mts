@@ -68,13 +68,20 @@ const SW_ROH = argv.find((x) => x.startsWith('--sw='))?.slice(5);
 const SW_GEW: Record<string, any> = SW_ROH ? Object.fromEntries(SW_ROH.split(',').map((x) => { const i = x.indexOf('='); return [x.slice(0, i), json(x.slice(i + 1))]; })) : {};
 // Mit --leit: Variante „…+text“ gibt der App dazu den Text der Anfrage (anfrage.text = „Ziel (Anfrage)“ aus texte*.jsonl, wie im
 // Opus-Plan und im Urteil von L3); Merkmale, Stufe, Fach, Dauer und Kette bleiben gesetzt wie ohne Text (2027-01-01).
-// „…+h<x>“: Zuschlag für ähnliche Ausdrücke im Text (schrittwahl.hinweisGewicht, ab 146f5661; sonst 0), etwa „M1+text+h4“.
+// „…+h<x>“: Zuschlag für ähnliche Ausdrücke im Text (schrittwahl.hinweisGewicht, ab 146f5661; ohne: Standard des Kerns), etwa „M1+text+h0“.
+// G5-Zeit d (lokaler Messpatch in zuordnung.ts): „sf<x>“ Schrittfaktor, „ha<x>“ Zeitanteil der Hauptschritte ×x, „sh“ Schrittzeit-
+// Sperre am Hauptschritt nur über die Stundenzeit, „p10“ dauerMin der Methoden aus --p10=<g5-zeit-a.json> (zu_hoch) auf das
+// 10. Perzentil (auf 5 Minuten gerundet, mindestens 5).
 const teileVariante = (v: string) => {
   const teil = v.split('+');
   const tab = teil.find((x) => x in SW_GEW) ?? null;
   const hw = teil.find((x) => /^h[\d.]+$/.test(x));
-  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text' && x !== hw) ?? 'aus';
-  return { tab, leit, text: teil.includes('text'), hinweis: hw ? Number(hw.slice(1)) : 0 };
+  const sf = teil.find((x) => /^sf[\d.]+$/.test(x));
+  const ha = teil.find((x) => /^ha[\d.]+$/.test(x));
+  const zeitTeile = new Set([hw, sf, ha, 'sh', 'p10']);
+  const leit = teil.find((x) => !(x in SW_GEW) && x !== 'text' && !zeitTeile.has(x)) ?? 'aus';
+  return { tab, leit, text: teil.includes('text'), hinweis: hw ? Number(hw.slice(1)) : H0, schrittFaktor: sf ? Number(sf.slice(2)) : SF0,
+    hauptAnteil: ha ? Number(ha.slice(2)) : 1, sperreHaupt: teil.includes('sh'), p10: teil.includes('p10') };
 };
 const TEXTE = new Map<string, string>();
 if (LEIT?.some((v) => v.split('+').includes('text')))
@@ -92,7 +99,11 @@ if (LEIT?.some((v) => v.split('+').includes('text')))
 let TEXT: string | undefined;
 const setze = (v: string, fall?: string) => {
   if (LEIT) {
-    const { tab, leit, text, hinweis } = teileVariante(v);
+    const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10 } = teileVariante(v);
+    schrittwahl.schrittFaktor = schrittFaktor;
+    if ('hauptAnteil' in schrittwahl) (schrittwahl as any).hauptAnteil = hauptAnteil;
+    if ('schrittSperreHaupt' in schrittwahl) (schrittwahl as any).schrittSperreHaupt = sperreHaupt ? 'stunde' : 'immer';
+    for (const b of D.bausteine) if (DM0.has(b.kennung)) b.dauerMin = p10 && P10.has(b.kennung) ? P10.get(b.kennung)! : DM0.get(b.kennung)!;
     if ('hinweisGewicht' in schrittwahl) (schrittwahl as any).hinweisGewicht = hinweis;
     schrittwahl.schrittwerte = tab != null;
     TEXT = text && fall ? TEXTE.get(fall) : undefined;
@@ -124,6 +135,10 @@ const abw = opt.ab ? Number(opt.ab) : 0;
 const abz = opt.abz ? Number(opt.abz) : 0;
 const nz = opt.nz ? Number(opt.nz) : undefined;
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
+const SF0 = schrittwahl.schrittFaktor;
+const H0 = Number((schrittwahl as any).hinweisGewicht ?? 0);
+const P10 = new Map<string, number>(opt.p10 ? (json(String(opt.p10)).zu_hoch as any[]).map((z) => [z.methode, Math.max(5, Math.round(z.p10 / 5) * 5)]) : []);
+const DM0 = new Map<string, number>(D.bausteine.filter((b) => P10.has(b.kennung)).map((b) => [b.kennung, b.dauerMin]));
 const ROLLEN = new Map<string, { id: string; rolle?: string }[]>((D as any).ketten.map((k: any) => [k.id, k.schritte]));
 const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
 const em = json(path.join(ROOT, 'data/elementmerkmale.json'));
