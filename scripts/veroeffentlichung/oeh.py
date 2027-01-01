@@ -1,6 +1,6 @@
 """Übernimmt die OpenEduHub-Vokabulare, die der Szenariobaukasten nutzt, in das Vokabular-Repo und verknüpft sie.
 
-Jeder übernommene Begriff bekommt eine eigene Adresse unter `https://w3id.org/fmt/vocab/oeh/<vokabular>/<kennung>`,
+Jeder übernommene Begriff bekommt eine eigene Adresse unter `https://w3id.org/szenariobaukasten/vocab/oeh/<vokabular>/<kennung>`,
 behält Bezeichnungen, Definitionen und Hierarchie des Originals und verweist mit `skos:exactMatch` auf den
 OpenEduHub-Begriff. So sieht man auf jeder Seite, woher der Begriff kommt. Wo FMT-Vokabulare auf OpenEduHub abbilden
 (z. B. Fachbereich → Schulfach, Bildungsstufe → educationalContext), steht die Gegenrichtung am übernommenen Begriff.

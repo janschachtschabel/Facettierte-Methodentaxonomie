@@ -1,5 +1,5 @@
 {
-  "@id": "https://w3id.org/fmt/beispiel/modul-stoffe",
+  "@id": "https://w3id.org/szenariobaukasten/beispiel/modul-stoffe",
   "typ": "Arrangement",
   "name": "Modul „Stoffe und ihre Eigenschaften“",
   "reichweite": "r4",
@@ -15,7 +15,7 @@
     "teile": [
       {
         "typ": "Verweis",
-        "arrangement": "https://w3id.org/fmt/beispiel/dichte-reihe"
+        "arrangement": "https://w3id.org/szenariobaukasten/beispiel/dichte-reihe"
       },
       {
         "typ": "Einsatz",

@@ -655,7 +655,7 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     mockBehavior = 'valid';
     const callsBefore = mockCalls;
     const arrangement = {
-      '@context': 'https://w3id.org/fmt/context.jsonld',
+      '@context': 'https://w3id.org/szenariobaukasten/context.jsonld',
       typ: 'Arrangement',
       name: 'Sehr lange Reihe',
       ablauf: { typ: 'Sequenz', teile: Array.from({ length: 60 }, () => ({ typ: 'Einsatz', baustein: 'abrufquiz' })) }

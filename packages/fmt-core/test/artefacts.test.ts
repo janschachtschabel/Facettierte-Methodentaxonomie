@@ -293,7 +293,7 @@ describe('SKOS-Export für SKOHub vollständig (U1)', () => {
     for (const id of ['materialbedarf', 'materialfunktion', 'materialherkunft', 'materialanforderung']) {
       const text = read(`vocabs/entwurf/${id}.ttl`);
       expect(text).toContain('Status: Entwurf');
-      expect(text).toContain(`<https://w3id.org/fmt/vocab/${id}/> a skos:ConceptScheme`);
+      expect(text).toContain(`<https://w3id.org/szenariobaukasten/vocab/${id}/> a skos:ConceptScheme`);
     }
     expect(read('vocabs/entwurf/materialfunktion.ttl')).toContain(
       'skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/'

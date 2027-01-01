@@ -7,7 +7,7 @@ authors:
   - family-names: Schachtschabel
     given-names: Jan
 license: CC-BY-4.0
-url: "https://w3id.org/fmt/vocab/"
+url: "https://w3id.org/szenariobaukasten/vocab/"
 repository-code: "https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare"
 keywords:
   - SKOS

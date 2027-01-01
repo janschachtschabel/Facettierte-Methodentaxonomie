@@ -927,7 +927,7 @@ export function ApiMcpPage() {
       <section style={{ marginTop: 12 }}>
         <Klappe kopf={<h3>Linked Data, SKOS &amp; JSON-LD (CC BY 4.0)</h3>} kurz="Kanonische Adressen und Dateien zum Herunterladen.">
           <p style={{ fontSize: 15 }}>
-            Kanonische <code>w3id.org/fmt/</code>-Pfade (<code>/baustein/:kennung</code>, <code>/vocab/:scheme/</code>,{' '}
+            Kanonische <code>w3id.org/szenariobaukasten/</code>-Pfade (<code>/baustein/:kennung</code>, <code>/vocab/:scheme/</code>,{' '}
             <code>/ns</code>) unterstützen <code>Accept</code>-Content-Negotiation (<code>application/ld+json</code>,{' '}
             <code>text/turtle</code>, <code>text/html</code>). Jedes Vokabular steht als SKOS unter{' '}
             <code>/vocabs/&lt;id&gt;.ttl</code>, mit Definition, <code>altLabel</code> und Verweisen; in der ID werden{' '}

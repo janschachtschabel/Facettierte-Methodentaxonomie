@@ -69,7 +69,7 @@ export function registerLinkedDataRoutes(app: FastifyInstance, store: CatalogSto
     return sendCached(req, reply, 'application/ld+json; charset=utf-8', ld);
   });
 
-  // Canonical w3id.org/fmt/ IRI dereferencing with Accept content negotiation
+  // Canonical w3id.org/szenariobaukasten/ IRI dereferencing with Accept content negotiation
   app.get('/baustein/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const kennung = resolveKennung(req.params.kennung, store.bundle.weiterleitungen);
     const ld = store.bausteineJsonld.get(kennung);

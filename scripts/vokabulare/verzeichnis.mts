@@ -98,7 +98,7 @@ export function erzeugeVerzeichnis(rootDir: string): Map<string, string> {
     '',
     'Dieses Verzeichnis wird aus den SKOS-Exporten erzeugt (`npm run build:data`, dann `npm run build:vokabulare`). Jede Datei unter `dist-data/vocabs/` ist ein SKOS-ConceptScheme, wird von der App unter `/vocabs/<datei>.ttl` ausgeliefert und in der CI gegen die SKOHub-SHACL-Regeln geprüft (`scripts/vokabulare/pruefe_skos.py`).',
     '',
-    'Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). Lizenz: vorläufig CC BY 4.0, noch nicht festgeschrieben. Von OEH werden nur Bildungsstufe, Fach und Inhaltstyp als Abbildungsziel genutzt.',
+    'Namensraum: `https://w3id.org/szenariobaukasten/vocab/` (w3id-Eintrag noch nicht beantragt). Lizenz: vorläufig CC BY 4.0, noch nicht festgeschrieben. Von OEH werden nur Bildungsstufe, Fach und Inhaltstyp als Abbildungsziel genutzt.',
     '',
     '## Vokabulare in Gebrauch',
     '',

@@ -13,7 +13,7 @@ Rechteinhaber / Licensor: Jan Schachtschabel
 
 Namensnennung / Attribution:
 
-> Szenariobaukasten – Vokabulare / Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/
+> Szenariobaukasten – Vokabulare / Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/
 
 ## Ordner `oeh/` / Folder `oeh/`
 

@@ -8,7 +8,7 @@ Grundlage ist die **Facettierte Methodentaxonomie (FMT)**, ein offener, maschine
 
 - App: https://szenariobaukasten.de/
 - Vokabulare (SKOS, Deutsch und Englisch): https://github.com/janschachtschabel/Szenariobaukasten-Vokabulare,
-  dauerhafte Adressen unter `https://w3id.org/fmt/`
+  dauerhafte Adressen unter `https://w3id.org/szenariobaukasten/`
 - Autor: Jan Schachtschabel
 
 ## Was die App kann

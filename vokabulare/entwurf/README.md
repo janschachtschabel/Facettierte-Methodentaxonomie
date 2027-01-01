@@ -14,6 +14,6 @@ Stand: 11.12.2026. Jan hat das Vorabkonzept zur Materialanbindung angenommen und
 - **Quelle:** `data/entwurf/materialvokabulare.json`. Die TTL-Dateien hier sind Abbilder des App-Exports: `npm run build:data`, dann `npm run build:vokabulare` (ein Test meldet, wenn sie veraltet sind). Verzeichnis aller Vokabulare: `docs/vokabulare/`.
 - **Format:** SKOS/Turtle, ein ConceptScheme je Datei, im Stil der App-Exporte (`npm run build:data` → `dist-data/vocabs/`). Die CI prüft alle Exporte gegen die SKOHub-SHACL-Regeln (`scripts/vokabulare/pruefe_skos.py`, Regeln aus `skohub-io/shapes`).
 - **Bezug zu OEH:** nur `materialfunktion` verweist per `skos:relatedMatch` auf OEH `new_lrt` (Inhaltstyp), weil WLO nur darüber suchen kann. Von OEH werden sonst nur Bildungsstufe und Fach als Abbildungsziel genutzt.
-- **Offen:** Lizenz (vorläufig CC BY 4.0 wie die App-Exporte; Empfehlung CC0) und Namensraum (`https://w3id.org/fmt/vocab/`; w3id-Eintrag noch nicht beantragt).
+- **Offen:** Lizenz (vorläufig CC BY 4.0 wie die App-Exporte; Empfehlung CC0) und Namensraum (`https://w3id.org/szenariobaukasten/vocab/`; w3id-Eintrag noch nicht beantragt).
 
 Konzept und Begründung: `docs/konzepte/materialanbindung/`.

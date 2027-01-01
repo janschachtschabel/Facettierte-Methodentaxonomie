@@ -6,12 +6,12 @@ An welcher Stelle des Lernwegs steht die Stunde? Szenario-Merkmal der Stunde (An
 
 | Notation | Bezeichnung | Definition | Abbildungen |
 |---|---|---|---|
-| `einfuehrung` | Einführung | Die Stunde führt hin, weckt Interesse und klärt Vorwissen; der neue Inhalt selbst wird noch nicht erarbeitet. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/orientierung` |
-| `erarbeitung` | Erarbeitung | Neuer Inhalt wird in dieser Stunde erarbeitet, auch wenn es die erste Stunde zum Thema ist. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/erwerb`<br>`relatedMatch https://w3id.org/fmt/vocab/lernfunktion/verstehen` |
-| `ueben` | Üben | Bekanntes wird geübt und gefestigt. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/konsolidierung` |
-| `vertiefung` | Vertiefung | Bekanntes wird vertieft, erweitert, überarbeitet oder verbessert. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/verstehen` |
-| `transfer` | Transfer | Bekanntes wird auf eine neue Situation übertragen. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/problemloesen`<br>`relatedMatch https://w3id.org/fmt/vocab/lernfunktion/anwendung` |
-| `pruefungsvorbereitung` | Prüfungsvorbereitung | Gezielte Vorbereitung auf eine Prüfung, Klausur oder einen Test. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/konsolidierung` |
-| `diagnose` | Diagnose | Lernstand erheben und daraus Förderung ableiten. | `relatedMatch https://w3id.org/fmt/vocab/lernfunktion/diagnose` |
+| `einfuehrung` | Einführung | Die Stunde führt hin, weckt Interesse und klärt Vorwissen; der neue Inhalt selbst wird noch nicht erarbeitet. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/orientierung` |
+| `erarbeitung` | Erarbeitung | Neuer Inhalt wird in dieser Stunde erarbeitet, auch wenn es die erste Stunde zum Thema ist. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/erwerb`<br>`relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/verstehen` |
+| `ueben` | Üben | Bekanntes wird geübt und gefestigt. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/konsolidierung` |
+| `vertiefung` | Vertiefung | Bekanntes wird vertieft, erweitert, überarbeitet oder verbessert. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/verstehen` |
+| `transfer` | Transfer | Bekanntes wird auf eine neue Situation übertragen. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/problemloesen`<br>`relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/anwendung` |
+| `pruefungsvorbereitung` | Prüfungsvorbereitung | Gezielte Vorbereitung auf eine Prüfung, Klausur oder einen Test. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/konsolidierung` |
+| `diagnose` | Diagnose | Lernstand erheben und daraus Förderung ableiten. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/lernfunktion/diagnose` |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

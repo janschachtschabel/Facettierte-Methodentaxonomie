@@ -98,7 +98,7 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
   });
 
   const reihe = (n: number, name: string) => ({
-    '@context': 'https://w3id.org/fmt/context.jsonld',
+    '@context': 'https://w3id.org/szenariobaukasten/context.jsonld',
     typ: 'Arrangement',
     name,
     kontext: { bildungsstufe: 'sek1' },

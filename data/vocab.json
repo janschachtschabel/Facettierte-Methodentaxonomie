@@ -2474,7 +2474,7 @@
           "label": "Eigenes Lernen",
           "definition": "Der eigene Lernstand, das Vorwissen, Lernstrategien oder der eigene Lern- und Arbeitsprozess.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/metakognition"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/metakognition"
           ]
         }
       ],
@@ -2489,7 +2489,7 @@
           "label": "Zuhören und erarbeiten",
           "definition": "Lehrkraft oder Medium bietet Inhalt dar; die Lernenden nehmen auf und erarbeiten ihn im gelenkten Gespräch oder mit Arbeitsblatt, auch fragend-entwickelnd.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.listen_watch"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.listen_watch"
           ]
         },
         {
@@ -2497,8 +2497,8 @@
           "label": "Lesen und deuten",
           "definition": "Die Lernenden lesen, analysieren oder interpretieren selbst einen Text, ein Werk oder eine Quelle.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.read",
-            "https://w3id.org/fmt/vocab/actions/act.analyse"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.read",
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.analyse"
           ]
         },
         {
@@ -2506,8 +2506,8 @@
           "label": "Diskutieren und abwägen",
           "definition": "Positionen werden ausgetauscht und begründet abgewogen; nicht jedes Unterrichtsgespräch.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.justify",
-            "https://w3id.org/fmt/vocab/actions/act.judge"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.justify",
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.judge"
           ]
         },
         {
@@ -2515,7 +2515,7 @@
           "label": "Experimentieren",
           "definition": "Eigene Versuche planen, durchführen, auswerten.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.investigate"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.investigate"
           ]
         },
         {
@@ -2523,8 +2523,8 @@
           "label": "Erkunden",
           "definition": "Etwas selbst entdecken, beobachten, vor Ort oder am Material erkunden, ohne festen Versuchsplan.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.explore",
-            "https://w3id.org/fmt/vocab/actions/act.observe"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.explore",
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.observe"
           ]
         },
         {
@@ -2532,7 +2532,7 @@
           "label": "Üben und anwenden",
           "definition": "Aufgaben bearbeiten, ein Verfahren anwenden und festigen.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.execute_procedure"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.execute_procedure"
           ]
         },
         {
@@ -2540,7 +2540,7 @@
           "label": "Trainieren",
           "definition": "Körperliches oder sportliches Training, Belastung und Erholung.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.perform_movement"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.perform_movement"
           ]
         },
         {
@@ -2548,7 +2548,7 @@
           "label": "Sprechen üben",
           "definition": "Sprechen in einer (Fremd-)Sprache üben.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.communicate"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.communicate"
           ]
         },
         {
@@ -2556,7 +2556,7 @@
           "label": "Gestalten und bauen",
           "definition": "Etwas herstellen, schreiben, gestalten, bauen, programmieren.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.create"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.create"
           ]
         },
         {
@@ -2574,7 +2574,7 @@
           "label": "Recherchieren und präsentieren",
           "definition": "Selbst recherchieren und die Ergebnisse vorstellen.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.present"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.present"
           ]
         },
         {
@@ -2582,7 +2582,7 @@
           "label": "Austauschen und reflektieren",
           "definition": "Über Erfahrungen, Gefühle oder das eigene Lernen sprechen.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/actions/act.monitor_adjust"
+            "https://w3id.org/szenariobaukasten/vocab/actions/act.monitor_adjust"
           ]
         }
       ],
@@ -2607,7 +2607,7 @@
           "label": "Eigenes Werk",
           "definition": "Ein Text, Objekt, Medienprodukt je Person oder Team.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/nachweisform/produkt"
+            "https://w3id.org/szenariobaukasten/vocab/nachweisform/produkt"
           ]
         },
         {
@@ -2615,7 +2615,7 @@
           "label": "Gemeinsames Vorhaben",
           "definition": "Ein geplantes oder umgesetztes Projekt mit echtem Nutzen über die Stunde hinaus.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/nachweisform/produkt"
+            "https://w3id.org/szenariobaukasten/vocab/nachweisform/produkt"
           ]
         },
         {
@@ -2640,7 +2640,7 @@
           "label": "Einführung",
           "definition": "Die Stunde führt hin, weckt Interesse und klärt Vorwissen; der neue Inhalt selbst wird noch nicht erarbeitet.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/orientierung"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/orientierung"
           ]
         },
         {
@@ -2648,8 +2648,8 @@
           "label": "Erarbeitung",
           "definition": "Neuer Inhalt wird in dieser Stunde erarbeitet, auch wenn es die erste Stunde zum Thema ist.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/erwerb",
-            "https://w3id.org/fmt/vocab/lernfunktion/verstehen"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/erwerb",
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/verstehen"
           ]
         },
         {
@@ -2657,7 +2657,7 @@
           "label": "Üben",
           "definition": "Bekanntes wird geübt und gefestigt.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/konsolidierung"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/konsolidierung"
           ]
         },
         {
@@ -2665,7 +2665,7 @@
           "label": "Vertiefung",
           "definition": "Bekanntes wird vertieft, erweitert, überarbeitet oder verbessert.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/verstehen"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/verstehen"
           ]
         },
         {
@@ -2673,8 +2673,8 @@
           "label": "Transfer",
           "definition": "Bekanntes wird auf eine neue Situation übertragen.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/problemloesen",
-            "https://w3id.org/fmt/vocab/lernfunktion/anwendung"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/problemloesen",
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/anwendung"
           ]
         },
         {
@@ -2682,7 +2682,7 @@
           "label": "Prüfungsvorbereitung",
           "definition": "Gezielte Vorbereitung auf eine Prüfung, Klausur oder einen Test.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/konsolidierung"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/konsolidierung"
           ]
         },
         {
@@ -2690,7 +2690,7 @@
           "label": "Diagnose",
           "definition": "Lernstand erheben und daraus Förderung ableiten.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/lernfunktion/diagnose"
+            "https://w3id.org/szenariobaukasten/vocab/lernfunktion/diagnose"
           ]
         }
       ],
@@ -2705,8 +2705,8 @@
           "label": "Plenum",
           "definition": "Die ganze Lerngruppe arbeitet gemeinsam.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/interaktion/plenum-lehrergeleitet",
-            "https://w3id.org/fmt/vocab/interaktion/plenum-lernendengeleitet"
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/plenum-lehrergeleitet",
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/plenum-lernendengeleitet"
           ]
         },
         {
@@ -2714,7 +2714,7 @@
           "label": "Einzelarbeit",
           "definition": "Jede Person arbeitet für sich.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/interaktion/einzel"
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/einzel"
           ]
         },
         {
@@ -2722,7 +2722,7 @@
           "label": "Partnerarbeit",
           "definition": "Zu zweit.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/interaktion/partner"
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/partner"
           ]
         },
         {
@@ -2730,8 +2730,8 @@
           "label": "Gruppenarbeit, gleiche Aufgabe",
           "definition": "Alle Gruppen bearbeiten dieselbe Aufgabe.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/interaktion/kleingruppe-unstrukturiert",
-            "https://w3id.org/fmt/vocab/interaktion/kleingruppe-kooperativ"
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/kleingruppe-unstrukturiert",
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/kleingruppe-kooperativ"
           ]
         },
         {
@@ -2739,7 +2739,7 @@
           "label": "Gruppenarbeit, arbeitsteilig",
           "definition": "Gruppen bearbeiten Teilbereiche oder werden zu Expertengruppen.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/interaktion/kleingruppe-kooperativ"
+            "https://w3id.org/szenariobaukasten/vocab/interaktion/kleingruppe-kooperativ"
           ]
         },
         {
@@ -2764,8 +2764,8 @@
           "label": "Selbstlernphase",
           "definition": "Die Lernenden haben den Input vor der Stunde selbstständig aufgenommen (Video, Text, Lernmodul); die Stunde baut darauf auf.",
           "relatedMatch": [
-            "https://w3id.org/fmt/vocab/raumzeit/distanz",
-            "https://w3id.org/fmt/vocab/raumzeit/asynchron"
+            "https://w3id.org/szenariobaukasten/vocab/raumzeit/distanz",
+            "https://w3id.org/szenariobaukasten/vocab/raumzeit/asynchron"
           ]
         }
       ],

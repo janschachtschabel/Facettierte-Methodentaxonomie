@@ -17,12 +17,12 @@ Stand: FMT {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App erz
 | `methoden/` | Die Methoden des Katalogs mit Namen, Alternativnamen und Kurzbeschreibung, mit Verweisen auf ihre Klasse in den OpenEduHub-Planungsinstrumenten und auf die Materialtypen, die sie brauchen |
 | `oeh/` | Kopien der OpenEduHub-Vokabulare, die der Baukasten nutzt: Schulfächer, Hochschulfächer, Bildungsstufe, Materialtyp (fein und zusammengefasst) und didaktische Planungsinstrumente. Jeder Begriff verweist mit `skos:exactMatch` auf das Original und zeigt, welche Begriffe des Baukastens ihm entsprechen |
 
-**Adressen.** Jeder Begriff hat eine dauerhafte Adresse unter `https://w3id.org/fmt/`, zum Beispiel
-`https://w3id.org/fmt/vocab/merkmal/sozialform/`. Die Adressen leiten auf diese Seiten weiter und bleiben gültig,
+**Adressen.** Jeder Begriff hat eine dauerhafte Adresse unter `https://w3id.org/szenariobaukasten/`, zum Beispiel
+`https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/`. Die Adressen leiten auf diese Seiten weiter und bleiben gültig,
 auch wenn die Seiten umziehen.
 
 **Lizenz.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Bitte so nennen:
-„Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/“. Ausnahme: Die Begriffe
+„Szenariobaukasten – Vokabulare, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/“. Ausnahme: Die Begriffe
 in `oeh/` stammen von OpenEduHub / WirLernenOnline und stehen unter CC0 1.0, siehe [LICENSE.md](LICENSE.md).
 
 **Englische Bezeichnungen.** Die englischen Texte sind Übersetzungen der deutschen Fassung, die mit Hilfe eines
@@ -46,11 +46,11 @@ Version: FMT {{VERSION}}. The files are generated from the development state of 
 | `methoden/` | The methods of the catalog with name, alternative names and short description, linked to their class in the OpenEduHub didactic planning tools and to the material types they need |
 | `oeh/` | Copies of the OpenEduHub vocabularies the kit uses: school subjects, university subjects, educational level, learning resource type (detailed and aggregated) and didactic planning tools. Every concept points to the original with `skos:exactMatch` and shows which concepts of the kit correspond to it |
 
-**Identifiers.** Every concept has a persistent identifier under `https://w3id.org/fmt/`, for example
-`https://w3id.org/fmt/vocab/merkmal/sozialform/`. The identifiers redirect to these pages and stay valid if the pages move.
+**Identifiers.** Every concept has a persistent identifier under `https://w3id.org/szenariobaukasten/`, for example
+`https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/`. The identifiers redirect to these pages and stay valid if the pages move.
 
 **License.** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please attribute as:
-"Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/fmt/vocab/". Exception: the concepts
+"Szenariobaukasten – Vocabularies, Jan Schachtschabel, CC BY 4.0, https://w3id.org/szenariobaukasten/vocab/". Exception: the concepts
 in `oeh/` come from OpenEduHub / WirLernenOnline and are CC0 1.0, see [LICENSE.md](LICENSE.md).
 
 **English labels.** The English texts are translations of the German version, produced with the help of an AI

@@ -1,5 +1,5 @@
 {
-  "@id": "https://w3id.org/fmt/beispiel/fehlerhafte-reihe",
+  "@id": "https://w3id.org/szenariobaukasten/beispiel/fehlerhafte-reihe",
   "typ": "Arrangement",
   "name": "Absichtlich fehlerhafte Reihe (Testfall)",
   "reichweite": "r3",

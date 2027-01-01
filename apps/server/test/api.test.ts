@@ -408,7 +408,7 @@ describe('FMT Unified Server: REST API, Caching, Linked Data & Content Negotiati
     });
     expect(ld.statusCode).toBe(200);
     expect(ld.headers['content-type']).toContain('application/ld+json');
-    expect(ld.json()['@id']).toBe('https://w3id.org/fmt/baustein/gruppenpuzzle');
+    expect(ld.json()['@id']).toBe('https://w3id.org/szenariobaukasten/baustein/gruppenpuzzle');
 
     // Canonical w3id.org IRI /baustein/:kennung with HTML Accept redirects to SPA detail page
     const htmlRedirect = await app.inject({

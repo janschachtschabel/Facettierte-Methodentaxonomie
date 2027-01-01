@@ -8,20 +8,20 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import vokabulare as v  # noqa: E402
 
-NS = "https://w3id.org/fmt/"
+NS = "https://w3id.org/szenariobaukasten/"
 
 FACETTE = """@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://w3id.org/fmt/vocab/sozialform/> a skos:ConceptScheme ;
+<https://w3id.org/szenariobaukasten/vocab/sozialform/> a skos:ConceptScheme ;
   dct:title "Sozialform"@de ;
-  skos:hasTopConcept <https://w3id.org/fmt/vocab/sozialform/ea> .
+  skos:hasTopConcept <https://w3id.org/szenariobaukasten/vocab/sozialform/ea> .
 
-<https://w3id.org/fmt/vocab/sozialform/ea> a skos:Concept ;
+<https://w3id.org/szenariobaukasten/vocab/sozialform/ea> a skos:Concept ;
   skos:prefLabel "Einzelarbeit"@de ;
   skos:definition "Jede und jeder für sich, mit \\"Ruhe\\"."@de ;
   skos:notation "ea" ;
-  skos:inScheme <https://w3id.org/fmt/vocab/sozialform/> .
+  skos:inScheme <https://w3id.org/szenariobaukasten/vocab/sozialform/> .
 """
 
 EM = {
@@ -73,7 +73,7 @@ class Einzelteile(unittest.TestCase):
         self.assertEqual(ue.fehlend, {})
 
     def test_notationen(self):
-        self.assertEqual(v.notationen(FACETTE), {"ea": "https://w3id.org/fmt/vocab/sozialform/ea"})
+        self.assertEqual(v.notationen(FACETTE), {"ea": "https://w3id.org/szenariobaukasten/vocab/sozialform/ea"})
 
     def test_bestes_facettenvokabular_braucht_80_prozent(self):
         fac = {"sozialform": {"ea": "iri-ea"}}
@@ -104,9 +104,9 @@ class Gesamtlauf(unittest.TestCase):
         self.assertTrue((self.ziel / "facetten" / "sozialform.ttl").is_file())
         self.assertFalse((self.ziel / "facetten" / "entwurf").exists())
         liste = (self.ziel / "merkmale" / "merkmale.ttl").read_text(encoding="utf-8")
-        self.assertIn("<https://w3id.org/fmt/vocab/merkmale/gruppe-zusammenarbeit> a skos:Concept", liste)
+        self.assertIn("<https://w3id.org/szenariobaukasten/vocab/merkmale/gruppe-zusammenarbeit> a skos:Concept", liste)
         self.assertIn('"Collaboration"@en', liste)
-        self.assertIn("rdfs:seeAlso <https://w3id.org/fmt/vocab/merkmal/sozialform/>", liste)
+        self.assertIn("rdfs:seeAlso <https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/>", liste)
         self.assertTrue(liste.rstrip().endswith("."))
 
     def test_werte_verweisen_auf_facette_nur_bei_gleicher_notation(self):
@@ -114,13 +114,13 @@ class Gesamtlauf(unittest.TestCase):
         sf = (self.ziel / "merkmale" / "sozialform.ttl").read_text(encoding="utf-8")
         # 1 von 2 Werten (50 %) reicht nicht für einen Verweis
         self.assertNotIn("skos:exactMatch", sf)
-        self.assertIn("<https://w3id.org/fmt/vocab/merkmal/sozialform/plenum> a skos:Concept", sf)
+        self.assertIn("<https://w3id.org/szenariobaukasten/vocab/merkmal/sozialform/plenum> a skos:Concept", sf)
 
     def test_methoden_mit_verweis_auf_baustein(self):
         v.erzeugen(self.repo, self.ziel, self.repo / "data" / "uebersetzung" / "en.json")
         m = (self.ziel / "methoden" / "methoden.ttl").read_text(encoding="utf-8")
         self.assertIn('skos:altLabel "Wissens-ABC"@de', m)
-        self.assertIn("rdfs:seeAlso <https://w3id.org/fmt/baustein/abc-liste>", m)
+        self.assertIn("rdfs:seeAlso <https://w3id.org/szenariobaukasten/baustein/abc-liste>", m)
 
     def test_methoden_verweisen_auf_materialtypen(self):
         (self.repo / "data" / "crosswalk").mkdir()

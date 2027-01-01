@@ -7,6 +7,6 @@ Arbeiten die Lernenden vor der Stunde selbst Inhalt auf? Szenario-Merkmal der St
 | Notation | Bezeichnung | Definition | Abbildungen |
 |---|---|---|---|
 | `keiner` | Kein Vorlauf | Nein, oder nur übliche Hausaufgaben und Vorwissen aus früheren Stunden. |  |
-| `selbstlernphase` | Selbstlernphase | Die Lernenden haben den Input vor der Stunde selbstständig aufgenommen (Video, Text, Lernmodul); die Stunde baut darauf auf. | `relatedMatch https://w3id.org/fmt/vocab/raumzeit/distanz`<br>`relatedMatch https://w3id.org/fmt/vocab/raumzeit/asynchron` |
+| `selbstlernphase` | Selbstlernphase | Die Lernenden haben den Input vor der Stunde selbstständig aufgenommen (Video, Text, Lernmodul); die Stunde baut darauf auf. | `relatedMatch https://w3id.org/szenariobaukasten/vocab/raumzeit/distanz`<br>`relatedMatch https://w3id.org/szenariobaukasten/vocab/raumzeit/asynchron` |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

@@ -1,7 +1,7 @@
 {
   "titel": "Materialvokabulare (Entwurf)",
   "beschreibung": "Vier FMT-Vokabulare für die Materialanbindung (Vorabkonzept vom 11.12.2026, docs/konzepte/materialanbindung). Entwurf: wirkt nicht auf Suche und Planung.",
-  "ns": "https://w3id.org/fmt/vocab/",
+  "ns": "https://w3id.org/szenariobaukasten/vocab/",
   "creator": "Jan Schachtschabel",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "version": "0.1.0-vorschlag",

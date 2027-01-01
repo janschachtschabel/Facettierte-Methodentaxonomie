@@ -36,14 +36,14 @@ python3 -I scripts/veroeffentlichung/app_repo.py --ziel ../Szenariobaukasten
 
 ## Adressen
 
-Alle Begriffe haben Adressen unter `https://w3id.org/fmt/`. Der w3id-Eintrag ist noch nicht beantragt. Vorschlag für
-`ids/fmt/.htaccess` im Repo [perma-id/w3id.org](https://github.com/perma-id/w3id.org):
+Alle Begriffe haben Adressen unter `https://w3id.org/szenariobaukasten/`. Der w3id-Eintrag ist noch nicht beantragt. Vorschlag für
+`szenariobaukasten/.htaccess` im Repo [perma-id/w3id.org](https://github.com/perma-id/w3id.org):
 
 ```apache
 RewriteEngine on
 # Vokabulare → SkoHub-Seiten auf GitHub Pages
 RewriteRule ^vocab/?$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/ [R=302,L]
-RewriteRule ^vocab/(.*)$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/w3id.org/fmt/vocab/$1 [R=302,L]
+RewriteRule ^vocab/(.*)$ https://janschachtschabel.github.io/Szenariobaukasten-Vokabulare/w3id.org/szenariobaukasten/vocab/$1 [R=302,L]
 # Alles andere (Bausteine, Ontologie, JSON-LD-Kontext) → App
 RewriteRule ^(.*)$ https://szenariobaukasten.de/$1 [R=302,L]
 ```
