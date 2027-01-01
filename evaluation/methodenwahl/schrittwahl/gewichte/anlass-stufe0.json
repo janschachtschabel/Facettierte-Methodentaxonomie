@@ -1,0 +1,162 @@
+{
+ "hinweis": "G5 Stufe 0 auf main 585f0de1 + Commit 19854bce (PR 217), FMT_ZURUECK_HINTEN aus, G6 je Falte, 1.113 WLO-Trainingsbeiträge mit Text. A0 Schalter aus; A1 FMT_ANLASS_MERKMALE=an; A2 Gewicht monolith 3,5 auf 2,5 (lokal); A3 fremdVorab nur an gebundenen Schritten (lokal). Maß 1 und passt gut gegen A0, Bootstrap über Anbieter; passt gut mit 46 neuen Paaren (blind, Sonnet). „nie Kandidat“ wie gewichte/nie-kandidat-gruende.json. Anlass-Anteile: Anteil der Fälle (1.107 mit Messpunkt), in denen der Anlass gilt, ohne und mit Merkmalen der Stunde. Nur Zählungen und Maße.",
+ "A0": {
+  "nie_kandidat": 223,
+  "stummer_impuls_plaene": 61,
+  "vielfalt": 182
+ },
+ "A1": {
+  "plaene_geaendert": 59,
+  "kette_anders": 0,
+  "mass1": [
+   0.5,
+   0.1,
+   0.8
+  ],
+  "passt_gut": [
+   0.3,
+   0.1,
+   0.5
+  ],
+  "haelfte_A": {
+   "mass1": [
+    0.5,
+    0.0,
+    0.9
+   ],
+   "passt_gut": [
+    0.3,
+    0.1,
+    0.6
+   ]
+  },
+  "haelfte_B": {
+   "mass1": [
+    0.5,
+    0.0,
+    0.9
+   ],
+   "passt_gut": [
+    0.4,
+    0.0,
+    0.7
+   ]
+  },
+  "stummer_impuls": [
+   -0.4,
+   -0.9,
+   0.0
+  ],
+  "stummer_impuls_plaene": 57,
+  "vielfalt": 184,
+  "nie_kandidat": 187,
+  "werden_kandidat": 36,
+  "davon_im_plan": 7,
+  "neu_gut_von": {
+   "karikatur-bildanalyse": [
+    5,
+    16
+   ],
+   "brainstorming": [
+    5,
+    13
+   ],
+   "partnerarbeit": [
+    4,
+    11
+   ],
+   "positionslinie": [
+    2,
+    7
+   ],
+   "kreatives-schreiben": [
+    1,
+    6
+   ],
+   "switch-rollentausch": [
+    2,
+    5
+   ],
+   "standbild": [
+    2,
+    5
+   ]
+  },
+  "weg_gut_von": {
+   "blitz-anwendung": [
+    1,
+    17
+   ],
+   "transferaufgabe": [
+    2,
+    11
+   ],
+   "vermutungen-sammeln": [
+    0,
+    7
+   ],
+   "bild-leitfrage": [
+    2,
+    4
+   ],
+   "stummer-impuls": [
+    3,
+    4
+   ]
+  }
+ },
+ "A2": {
+  "plaene_geaendert": 0,
+  "nie_kandidat": 202,
+  "werden_kandidat": 21,
+  "davon_im_plan": 0
+ },
+ "A3": {
+  "plaene_geaendert": 5,
+  "mass1": [
+   -0.1,
+   -0.2,
+   0.0
+  ],
+  "passt_gut": [
+   -0.0,
+   -0.1,
+   0.0
+  ],
+  "stummer_impuls_plaene": 62,
+  "vielfalt": 182,
+  "nie_kandidat": 215,
+  "werden_kandidat": 8,
+  "davon_im_plan": 0
+ },
+ "anlass_anteil_prozent": {
+  "kreativ": [
+   8.2,
+   21.6
+  ],
+  "kontroverse": [
+   24.6,
+   28.8
+  ],
+  "debatte": [
+   24.6,
+   28.8
+  ],
+  "theater": [
+   1.7,
+   4.5
+  ],
+  "karikatur": [
+   4.5,
+   12.8
+  ],
+  "medienproduktion": [
+   9.5,
+   10.1
+  ],
+  "irgendein_anlass": [
+   40.7,
+   55.3
+  ]
+ }
+}
