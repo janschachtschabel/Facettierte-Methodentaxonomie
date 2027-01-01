@@ -50,7 +50,7 @@ import { KennungIndex } from './kennung.js';
 import { raumBietet, raumFehlt, setztKiEin, ungedeckterBedarf, type BedarfLuecke } from './bedarf.js';
 import { baueSituation, raumKlasse, type Annahme, type Situation } from './situation.js';
 import { extractSubjectAndTopic, FACHBEREICH_ZU_FACH } from './thema.js';
-import { RAUM_REGELN } from './raumwoerter.js';
+import { ONLINE_TERMIN, RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
 import { FUNCTION_SHARE, phaseBudgets, stretch } from './zeitverteilung.js';
@@ -1120,7 +1120,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
     ['raumzeit', /asynchron|selbstlernphase/, () => ['asynchron']],
-    ['raumzeit', /online|distanz|videokonferenz|fernunterricht/, () => ['distanz']],
+    ['raumzeit', ONLINE_TERMIN, () => ['distanz']],
     // Number of sessions of a unit ("über 4 Termine", "6 Sitzungen", "3 Doppelstunden").
     [
       'termine',
@@ -1253,7 +1253,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Endurance, strength or fitness training follows the training chain, not "demonstrate – practise – apply".
     [
       'zielart',
-      /\b(?:ausdauer|kondition|kraft|fitness|intervall|zirkel)\w*training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkondition(?:straining|sschulung)?\b|\bcooper-?test\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bkraftigung\w*|\bfunktionsgymnastik\w*/,
+      /\b(?:ausdauer|kondition|kraft|fitness|intervall|zirkel)\w*training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\b(?:langstrecken|tempo)lauf\w*|\b(?:distanz|langstrecken?)\s+laufen\b|\bkondition(?:straining|sschulung)?\b|\bcooper-?test\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bkraftigung\w*|\bfunktionsgymnastik\w*/,
       () => 'kondition'
     ],
     // A product must be named: "schreiben", "zeichnen" or "gestalten" alone are everyday verbs.
