@@ -1,0 +1,400 @@
+{
+ "wlo": {
+  "faelle": 1675,
+  "bekannt": 30,
+  "baender": {
+   "46-90": 15,
+   "bis45": 10,
+   "91-180": 5
+  },
+  "median": 90,
+  "p10_p90": [
+   40,
+   180
+  ],
+  "genau_45": 4,
+  "genau_90": 15
+ },
+ "wlo-ohne-reihen": {
+  "faelle": 1659,
+  "bekannt": 29,
+  "baender": {
+   "46-90": 14,
+   "bis45": 10,
+   "91-180": 5
+  },
+  "median": 90,
+  "p10_p90": [
+   30,
+   180
+  ],
+  "genau_45": 4,
+  "genau_90": 14
+ },
+ "wlo-reihen": {
+  "faelle": 16,
+  "bekannt": 1,
+  "baender": {
+   "46-90": 1
+  },
+  "median": 90,
+  "p10_p90": [
+   90,
+   90
+  ],
+  "genau_45": 0,
+  "genau_90": 1
+ },
+ "d2": {
+  "faelle": 325,
+  "bekannt": 3,
+  "baender": {
+   "46-90": 1,
+   "91-180": 1,
+   "bis45": 1
+  },
+  "median": 90,
+  "p10_p90": [
+   30,
+   180
+  ],
+  "genau_45": 0,
+  "genau_90": 1
+ },
+ "wlo-nur-leser": {
+  "faelle": 1675,
+  "bekannt": 514,
+  "baender": {
+   "46-90": 246,
+   "bis45": 246,
+   "91-180": 22
+  },
+  "median": 60,
+  "p10_p90": [
+   30,
+   90
+  ],
+  "genau_45": 151,
+  "genau_90": 223
+ },
+ "_abgleich_leser": {
+  "mit_dauer_min": 30,
+  "leser_findet": 23,
+  "gleich": 18,
+  "verschieden": 5,
+  "paare_verschieden": [
+   [
+    30,
+    45
+   ],
+   [
+    45,
+    90
+   ],
+   [
+    90,
+    120
+   ],
+   [
+    180,
+    90
+   ],
+   [
+    180,
+    90
+   ]
+  ]
+ },
+ "wlo-leser": {
+  "faelle": 1675,
+  "bekannt": 521,
+  "baender": {
+   "46-90": 248,
+   "bis45": 247,
+   "91-180": 26
+  },
+  "median": 60,
+  "p10_p90": [
+   30,
+   90
+  ],
+  "genau_45": 151,
+  "genau_90": 225
+ },
+ "wlo-leser-ohne-reihen": {
+  "faelle": 1659,
+  "bekannt": 512,
+  "baender": {
+   "46-90": 243,
+   "bis45": 243,
+   "91-180": 26
+  },
+  "median": 60,
+  "p10_p90": [
+   30,
+   90
+  ],
+  "genau_45": 147,
+  "genau_90": 220
+ },
+ "wlo-leser-reihen": {
+  "faelle": 16,
+  "bekannt": 9,
+  "baender": {
+   "46-90": 5,
+   "bis45": 4
+  },
+  "median": 90,
+  "p10_p90": [
+   45,
+   90
+  ],
+  "genau_45": 4,
+  "genau_90": 5
+ },
+ "d2-leser": {
+  "faelle": 325,
+  "bekannt": 88,
+  "baender": {
+   "46-90": 46,
+   "bis45": 39,
+   "91-180": 3
+  },
+  "median": 85,
+  "p10_p90": [
+   40,
+   90
+  ],
+  "genau_45": 28,
+  "genau_90": 40
+ },
+ "zurueck": {
+  "faelle": 6863,
+  "bekannt": 3447,
+  "baender": {
+   "bis45": 1436,
+   "46-90": 1575,
+   "91-180": 426,
+   "ueber180": 10
+  },
+  "median": 60.0,
+  "p10_p90": [
+   20.0,
+   120.0
+  ],
+  "genau_45": 751,
+  "genau_90": 791
+ },
+ "train-2000": {
+  "faelle": 2000,
+  "bekannt": 1131,
+  "baender": {
+   "bis45": 1128,
+   "46-90": 3
+  },
+  "median": 15.0,
+  "p10_p90": [
+   10.0,
+   30.0
+  ],
+  "genau_45": 0,
+  "genau_90": 0
+ },
+ "train": {
+  "faelle": 27826,
+  "bekannt": 14035,
+  "baender": {
+   "bis45": 5729,
+   "46-90": 6509,
+   "91-180": 1760,
+   "ueber180": 37
+  },
+  "median": 60.0,
+  "p10_p90": [
+   20.0,
+   120.0
+  ],
+  "genau_45": 2895,
+  "genau_90": 3224
+ },
+ "train-stichprobe-2000": {
+  "faelle": 2000,
+  "bekannt": 987,
+  "baender": {
+   "46-90": 447,
+   "bis45": 425,
+   "91-180": 112,
+   "ueber180": 3
+  },
+  "median": 60.0,
+  "p10_p90": [
+   15.0,
+   115.0
+  ],
+  "genau_45": 215,
+  "genau_90": 241
+ },
+ "_trainingsauswahl": {
+  "erste_1000 (Wahl von λ A–C, c für D, λ der Abfolge)": {
+   "bildungsstufe": {
+    "keine": 1000
+   },
+   "kennung": {
+    "B1": 1000
+   }
+  },
+  "erste_2000 (verlust.mts bisher)": {
+   "bildungsstufe": {
+    "keine": 2000
+   },
+   "kennung": {
+    "B1": 2000
+   }
+  },
+  "stichprobe_2000_seed42": {
+   "bildungsstufe": {
+    "sek1": 301,
+    "keine": 291,
+    "hochschule": 282,
+    "erwachsenenbildung": 299,
+    "primar": 260,
+    "sek2": 274,
+    "berufsbildung": 293
+   },
+   "kennung": {
+    "B6": 301,
+    "B1": 291,
+    "B7": 282,
+    "B3": 299,
+    "B2": 260,
+    "B5": 274,
+    "B4": 293
+   }
+  },
+  "alle": {
+   "bildungsstufe": {
+    "keine": 4008,
+    "primar": 3930,
+    "erwachsenenbildung": 3975,
+    "berufsbildung": 3959,
+    "sek2": 3973,
+    "sek1": 3980,
+    "hochschule": 4001
+   },
+   "kennung": {
+    "B1": 4008,
+    "B2": 3930,
+    "B3": 3975,
+    "B4": 3959,
+    "B5": 3973,
+    "B6": 3980,
+    "B7": 4001
+   }
+  }
+ },
+ "_pruefung": {
+  "wlo_ohne_auswahl": 0,
+  "wlo_typen": {
+   "Unterrichtsplanung": 506,
+   "Lernspiel": 86,
+   "Unterrichtsbaustein": 258,
+   "Unterrichtsidee": 156,
+   "Unterrichtsbaustein; Unterrichtsidee": 43,
+   "Unterrichtsbaustein; Unterrichtsreihe; Unterrichtsplanung": 1,
+   "Unterrichtseinheit": 77,
+   "Recherche-/Lernauftrag": 2,
+   "suche:Doppelstunde": 26,
+   "suche:Unterrichtsentwurf": 4,
+   "Unterrichtsplanung; Unterrichtsidee": 7,
+   "Unterrichtsbaustein; Unterrichtseinheit; Unterrichtsidee": 5,
+   "Unterrichtsreihe; Unterrichtseinheit; Entdeckendes Lernen; Projekt": 1,
+   "Unterrichtseinheit; Entdeckendes Lernen; Projekt": 3,
+   "Methode; Lernspiel": 2,
+   "Unterrichtsreihe": 4,
+   "Lernpfad/Lernobjekt": 81,
+   "Unterrichtseinheit; Unterrichtsplanung; Lernspiel": 2,
+   "suche:Stundenentwurf": 1,
+   "Projekt": 11,
+   "Rollenspiel": 3,
+   "Experiment": 101,
+   "suche:Verlaufsplan": 8,
+   "Unterrichtseinheit; Unterrichtsidee": 3,
+   "Unterrichtsbaustein; Unterrichtseinheit": 4,
+   "Unterrichtsbaustein; Experiment": 24,
+   "Lernspiel; Rollenspiel": 3,
+   "Unterrichtsbaustein; Lernspiel": 7,
+   "Unterrichtsbaustein; Unterrichtseinheit; Experiment": 1,
+   "Unterrichtsreihe; Unterrichtseinheit; Unterrichtsplanung; Unterrichtsidee": 1,
+   "Unterrichtsbaustein; Unterrichtsidee; Entdeckendes Lernen": 2,
+   "suche:Stundenplanung": 1,
+   "suche:Unterrichtsstunde": 13,
+   "Unterrichtsbaustein; Unterrichtsreihe": 1,
+   "Unterrichtseinheit; Unterrichtsplanung; Methode; Projekt": 2,
+   "Unterrichtseinheit; Unterrichtsplanung; Projekt": 2,
+   "Experiment; Lernspiel": 1,
+   "Unterrichtseinheit; Unterrichtsplanung; Methode": 29,
+   "Unterrichtseinheit; Unterrichtsplanung": 37,
+   "Methode": 4,
+   "Lernspiel; Projekt": 7,
+   "anbieter:Lehrer-Online": 20,
+   "Unterrichtseinheit; Lernspiel; Entdeckendes Lernen": 1,
+   "Unterrichtseinheit; Lernspiel": 2,
+   "Unterrichtsplanung; Lernspiel": 1,
+   "unterrichtsplan": 2,
+   "Unterrichtseinheit; Entdeckendes Lernen": 7,
+   "Unterrichtseinheit; Experiment": 4,
+   "Unterrichtsidee; Experiment": 6,
+   "Unterrichtsreihe; Unterrichtsplanung; Unterrichtsgerüst": 1,
+   "Unterrichtseinheit; Methode": 7,
+   "Unterrichtsplanung; Experiment": 1,
+   "Unterrichtseinheit; Unterrichtsplanung; Methode; Recherche-/Lernauftrag": 1,
+   "Unterrichtsidee; Lernspiel": 1,
+   "Unterrichtsplanung; Entdeckendes Lernen": 1,
+   "Unterrichtsbaustein; Unterrichtsidee; Lernspiel": 4,
+   "Experiment; Entdeckendes Lernen": 1,
+   "Unterrichtsbaustein; Unterrichtsplanung; Unterrichtsidee": 1,
+   "Unterrichtsbaustein; Unterrichtseinheit; Unterrichtsplanung; Unterrichtsidee": 1,
+   "Unterrichtseinheit; Methode; Experiment": 1,
+   "Unterrichtseinheit; Methode; Recherche-/Lernauftrag": 3,
+   "Unterrichtseinheit; Projekt": 2,
+   "Unterrichtsidee; Entdeckendes Lernen; Projekt": 1,
+   "Unterrichtseinheit; Recherche-/Lernauftrag; Entdeckendes Lernen; Rollenspiel": 1,
+   "Unterrichtseinheit; Unterrichtsplanung; Rollenspiel; Projekt": 1,
+   "Unterrichtseinheit; Unterrichtsplanung; Entdeckendes Lernen": 1,
+   "suche:Ablaufplan": 6,
+   "Unterrichtsbaustein; Unterrichtsplanung": 3,
+   "Unterrichtseinheit; Experiment; Entdeckendes Lernen": 2,
+   "unterrichtsplan-tief": 2,
+   "Unterrichtsbaustein; Rollenspiel": 1,
+   "Unterrichtsbaustein; Lernspiel; Entdeckendes Lernen": 1,
+   "Unterrichtsplanung; Experiment; Projekt": 1,
+   "Unterrichtsgerüst": 3,
+   "Lernpfad/Lernobjekt; Entdeckendes Lernen": 1,
+   "Unterrichtsbaustein; Unterrichtsreihe; Unterrichtsplanung; Unterrichtsidee": 2,
+   "Unterrichtsbaustein; Unterrichtsidee; Recherche-/Lernauftrag; Entdeckendes Lernen": 1,
+   "suche:Einstieg Erarbeitung Sicherung": 6,
+   "Recherche-/Lernauftrag; Entdeckendes Lernen": 1,
+   "suche:Unterrichtsverlauf": 2,
+   "suche:Stundenablauf": 3,
+   "Unterrichtsreihe; Unterrichtseinheit; Unterrichtsplanung": 1,
+   "Unterrichtsbaustein; Unterrichtsidee; Experiment": 25,
+   "suche:Sozialform": 3,
+   "Unterrichtsbaustein; Unterrichtsreihe; Unterrichtseinheit; Unterrichtsplanung; Unterrichtsidee; Projekt; Unterrichtsgerüst": 1,
+   "Unterrichtsbaustein; Unterrichtseinheit; Unterrichtsidee; Methode": 2,
+   "Unterrichtseinheit; Unterrichtsplanung; Unterrichtsidee": 1,
+   "Entdeckendes Lernen": 2,
+   "Unterrichtsbaustein; Unterrichtsreihe; Unterrichtseinheit": 1,
+   "Unterrichtsbaustein; Unterrichtsreihe; Unterrichtseinheit; Unterrichtsplanung; Unterrichtsidee; Recherche-/Lernauftrag; Lernpfad/Lernobjekt": 1,
+   "Unterrichtsreihe; Unterrichtseinheit; Unterrichtsplanung; Unterrichtsidee; Rollenspiel": 1
+  },
+  "zurueck_ohne_plan": 0,
+  "zurueck_phase_ohne_minuten": 3416,
+  "zurueck_splits": {
+   "validation": 3422,
+   "test": 3441
+  },
+  "train_splits": {
+   "train": 27826
+  }
+ }
+}

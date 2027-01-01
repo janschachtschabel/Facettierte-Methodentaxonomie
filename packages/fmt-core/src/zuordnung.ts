@@ -2,8 +2,9 @@ import { modellDarf, modellKette } from './kettenmodell.js';
 import { ansatzVorschlaege, KEINER } from './ansatzwerte.js';
 import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
+import { schrittwert, schrittZeilen } from './schrittwerte.js';
 import { stelleImPlan } from './phasenteil.js';
-import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte, type StundenEintrag } from './methodenwerte.js';
+import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte, wertAmSchritt, type StundenEintrag } from './methodenwerte.js';
 import { elementGruende, elementteil, merkmalAmElement, merkmaleFehler, stundenwerte, type Stundenwerte } from './elementgewichte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
@@ -120,6 +121,9 @@ export const schrittwahl: {
   phasenteil: boolean;
   schrittFaktor: number;
   spezialRegel: 'an' | 'eng' | 'aus';
+  leitmethode: 'aus' | 'erste' | 'summe' | 'minuten';
+  leitAnzahl: number;
+  schrittwerte: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -135,7 +139,16 @@ export const schrittwahl: {
   // SPEZIAL_NUR_MIT_ANLASS (FMT_SPEZIALREGEL=an alle, =aus keine). Gemessen: ×1,5 mit Regel aus WLO-Methode im Plan 8,7 → 16,0 %,
   // Prüffälle 7,5 → 14,6 %, gesichert; Gegenprobe (Sonnet, 257 Fälle): neu gewählte spezialisierte Methoden „passt gut“ 37,2 %
   // gegen 27,4 % der übrigen ohne Urteil; „eng“ an den App-Eingängen 4,8 → 9,5 % (schrittwahl/ERGEBNIS.md).
-  spezialRegel: (((typeof process !== 'undefined' && process.env?.FMT_SPEZIALREGEL) || 'eng') as 'an' | 'eng' | 'aus')
+  spezialRegel: (((typeof process !== 'undefined' && process.env?.FMT_SPEZIALREGEL) || 'eng') as 'an' | 'eng' | 'aus'),
+  // Leitmethode (2027-01-01): Zuerst wird die Hauptmethode der Stunde gesucht, ihre Mindestdauer am Schritt reserviert, dann
+  // der Rest geplant. Von den `leitAnzahl` Methoden mit dem höchsten Wert an einem Hauptschritt gewinnt die erste, deren
+  // Plan hält („erste“), oder der Plan mit der größten Wertsumme („summe“), nach Minuten gewichtet („minuten“).
+  leitmethode: ((typeof process !== 'undefined' && process.env?.FMT_LEITMETHODE) || 'aus') as 'aus' | 'erste' | 'summe' | 'minuten',
+  leitAnzahl: Number((typeof process !== 'undefined' && process.env?.FMT_LEIT_ANZAHL) || 5),
+  // Schrittwerte (data/schrittwerte.json, 2027-01-01): gelernte Werte aus Merkmalen des Schritts, mit kleinem Gewicht zu Stunden- und
+  // Phasenwert dazu. Gemessen: passt gut zur Anfrage +1,7 Punkte (0,9 bis 2,5), verwendete Methode nirgends gesichert schlechter
+  // (evaluation/methodenwahl/schrittwahl/lehrdaten/). FMT_SCHRITTWERTE=aus stellt die Ordnung davor her.
+  schrittwerte: !(typeof process !== 'undefined' && process.env?.FMT_SCHRITTWERTE === 'aus')
 };
 
 /**
@@ -2615,7 +2628,61 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       .map(({ b }) => ({ baustein: b.kennung, name: b.name, dauerMin: b.dauerMin, dauerMax: b.dauerMax, gruende: merkmaleFuer(b, stunde, es) }));
   }
 
+  /** Leitmethode des laufenden Versuchs: Sie kommt an ihrem Schritt zuerst dran und in keinem anderen vor. */
+  let currentLeit: { kennung: string; schritt: string } | null = null;
+  interface LeitSpur {
+    /** Methoden, die an einem Hauptschritt höchstens an der Zeit scheitern, mit ihrem Wert dort. */
+    vorschlaege: Array<{ kennung: string; schritt: string; wert: number }>;
+    /** Wert der gewählten Methode je Schritt. */
+    werte: Array<{ kennung: string; wert: number }>;
+  }
+  const leitSpuren = new WeakMap<AblaufErgebnis, LeitSpur>();
+
   function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
+    const basis = ablaufMitZeit(a, kette);
+    const spur = leitSpuren.get(basis);
+    if (schrittwahl.leitmethode === 'aus' || !spur?.vorschlaege.length) return basis;
+    const dauer = (r: AblaufErgebnis) => r.pruefung?.dauerMin ?? Infinity;
+    const budget = given(a.zeitMin) ? Number(a.zeitMin) : Infinity;
+    const haelt = (r: AblaufErgebnis) =>
+      r.offen.length <= basis.offen.length &&
+      (r.pruefung?.gueltig === true || basis.pruefung?.gueltig !== true) &&
+      (r.pruefung?.meldungen?.length ?? 0) <= (basis.pruefung?.meldungen?.length ?? 0) &&
+      (r.ablaufBefunde?.length ?? 0) <= (basis.ablaufBefunde?.length ?? 0) &&
+      dauer(r) <= Math.max(budget, dauer(basis));
+    const planwert = (r: AblaufErgebnis) => {
+      const ablaufTeil = r.arrangement?.ablauf;
+      const teile = ablaufTeil && ablaufTeil.typ === 'Sequenz' ? ablaufTeil.teile : [];
+      const minuten = (kennung: string) =>
+        teile.reduce((s, n) => s + (n.typ === 'Einsatz' && n.baustein === kennung ? n.dauerMin || 0 : 0), 0);
+      return (leitSpuren.get(r)?.werte || []).reduce((s, x) => s + x.wert * (schrittwahl.leitmethode === 'minuten' ? minuten(x.kennung) : 1), 0);
+    };
+    const gesehen = new Set<string>();
+    const vorschlaege = [...spur.vorschlaege]
+      .sort((x, y) => y.wert - x.wert)
+      .filter((x) => !gesehen.has(x.kennung) && gesehen.add(x.kennung))
+      .slice(0, schrittwahl.leitAnzahl);
+    let best = basis;
+    for (const v of vorschlaege) {
+      // Steht sie an diesem Schritt schon im Plan, ist er der Versuch.
+      const schonDa = (basis.schritte || []).some((s) => s.schritt === v.schritt && s.baustein === v.kennung);
+      let r = basis;
+      if (!schonDa) {
+        currentLeit = v;
+        try {
+          r = ablaufMitZeit(a, kette);
+        } finally {
+          currentLeit = null;
+        }
+        if (!(r.schritte || []).some((s) => s.schritt === v.schritt && s.baustein === v.kennung) || !haelt(r)) continue;
+      }
+      if (schrittwahl.leitmethode === 'erste') return r;
+      if (planwert(r) > planwert(best)) best = r;
+    }
+    return best;
+  }
+
+  function ablaufMitZeit(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
     const r = ablaufVersuche(a, kette, false);
     // A short lesson is planned without looking ahead, so early methods can take the time of the later steps. If the plan
     // runs over, plan again with the minimum of every later step kept free; a plan that then fits as completely wins.
@@ -2800,6 +2867,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         currentAnchorStep.set(b.kennung, at);
       }
     }
+    // Eine genannte Methode im Hauptteil (oder ein Wunsch) ist schon die Leitmethode; sonst reserviert der Versuch ihre Zeit.
+    const leitFrei = !list(a.bevorzugt).length && ![...currentAnchorStep.values()].some((i) => steps[i].rolle === 'haupt');
+    const leitAn = currentLeit ? steps.findIndex((st) => st.id === currentLeit!.schritt) : -1;
+    if (leitAn >= 0 && totalBudget != null) {
+      const andere = steps.reduce((x, _st, i) => x + (i === leitAn ? 0 : Math.max(minStep, floors[i] ?? 0)), 0);
+      const braucht = blocks.get(currentLeit!.kennung)!.dauerMin;
+      if (braucht + andere <= totalBudget) floors[leitAn] = Math.max(floors[leitAn] ?? 0, braucht);
+    }
+    const leitVorschlaege: LeitSpur['vorschlaege'] = [];
+    const planWerte: LeitSpur['werte'] = [];
     // A single session cannot hold repetitions that are days apart: they are planned for later sessions.
     const recurrenceOutside = totalBudget != null && totalBudget <= SINGLE_SESSION_MAX_MIN;
     const reserveRec = wantsRecurrence && !recurrenceOutside && totalBudget != null && totalBudget >= 75 ? 15 : 0;
@@ -3072,6 +3149,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       let werteStunde: StundenEintrag[] | null = null;
       let werteElemente: Stundenwerte = {};
       let werteFest: ReadonlySet<string> = new Set();
+      let wertHier: ((b: Baustein) => number) | null = null;
       const platzNachRegeln = new Map(reihenfolge.map((b, i) => [b.kennung, i + 1]));
       if (messHaken.umordnen) {
         const neu = messHaken.umordnen({ text: currentRawText, kette: kette.id, schritt: step.id }, reihenfolge);
@@ -3093,14 +3171,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         werteElemente = elementStunde(a);
         werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' || schrittwahl.art === 'v3' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, werteElemente), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
         if (werteStunde) {
-          werteFest = new Set(
+          const ohneZeit = new Set(
             reihenfolge
               .filter(
                 (b) =>
                   currentMentions.has(b.kennung) ||
                   (currentStepMethoden.has(b.kennung) && (schrittwahl.art === 'heute' || schrittwahl.art === 'v1')) ||
-                  !passtSchritt(b) ||
-                  !passtZeit(b) ||
                   stark(b) ||
                   spezialOhneAnlass(b) ||
                   handlungFremd(b) === 'fremd' ||
@@ -3114,12 +3190,36 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               )
               .map((b) => b.kennung)
           );
+          werteFest = new Set(reihenfolge.filter((b) => ohneZeit.has(b.kennung) || !passtSchritt(b) || !passtZeit(b)).map((b) => b.kennung));
           const es = werteElemente;
+          const phaseWert = phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length));
+          const stunde = werteStunde;
+          const bisher = (b: Baustein) => wertAmSchritt(data.methodenwerte!, stunde, step.funktion, b, (x) => elementTeil(x, es), phaseWert);
+          const sw = schrittwahl.schrittwerte ? data.schrittwerte : undefined;
+          const zeilen = sw ? schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }) : [];
+          // Was die Tabelle nicht kennt (neue Methoden vor dem nächsten Bauen), kommt danach in der bisherigen Ordnung.
+          const UNBEKANNT = -1e6;
+          wertHier = !sw
+            ? bisher
+            : (b) => {
+                const sonst = bisher(b);
+                const stundenwert = methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es);
+                const pw = phasenwert(data.methodenwerte!, step.funktion, b.kennung);
+                const w = schrittwert(sw, zeilen, b.kennung, stundenwert, pw);
+                // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
+                return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
+              };
+          if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
+            const form = a.sozialformSchritt?.[step.id];
+            for (const b of reihenfolge)
+              if (!ohneZeit.has(b.kennung) && !istGrossform(b) && (!form || passtSozialform(b, form)))
+                leitVorschlaege.push({ kennung: b.kennung, schritt: step.id, wert: wertHier(b) });
+          }
           reihenfolge.splice(
             0,
             reihenfolge.length,
             ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest, (b) => elementTeil(b, es), schrittwahl.art === 'heute' ? 'rangsumme' : 'wert',
-              phaseFuerWerte(a.sozialformSchritt?.[step.id], stelleImPlan(idx, steps.length)))
+              phaseWert, wertHier)
           );
         }
       }
@@ -3141,11 +3241,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         let j = 0;
         reihenfolge.splice(0, reihenfolge.length, ...reihenfolge.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++])));
       }
-      const versuche = [true, false].flatMap((neu) =>
+      const nachOrdnung = [true, false].flatMap((neu) =>
         [true, false].flatMap((imZeitrahmen) =>
           [...reihenfolge, ...zurueckgestellt].filter((b) => nochNicht(b) === neu && passtZeit(b) === imZeitrahmen)
         )
       );
+      // Die Leitmethode kommt an ihrem Schritt zuerst und wird für keinen anderen verbraucht.
+      const leit = currentLeit;
+      const istLeit = (b: Baustein) => b.kennung === leit?.kennung;
+      const versuche = !leit
+        ? nachOrdnung
+        : [...(step.id === leit.schritt ? nachOrdnung.filter(istLeit) : []), ...nachOrdnung.filter((b) => !istLeit(b))];
       // Decision 3 (Jan, 2026-12-07): the budget clamp shortens a method at most to its minimum duration. A method that
       // fits only when it or a later step is cut below its minimum is not chosen; the next candidate is tried.
       // Later steps keep the least step time; a step that an earlier pass left open for lack of time keeps the minimum of
@@ -3222,6 +3328,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         davor: folge.slice(0, platz).slice(0, 3).map((b) => ({ name: b.name, grund: verworfen.get(b.kennung) ?? '' })),
         danach: folge.slice(platz + 1, platz + 4).map((b) => b.name)
       };
+      if (wertHier) planWerte.push({ kennung: chosen.baustein, wert: wertHier(gewaehlt) });
       teile.push(chosen);
       if (step.id === checkStepId) checkBaustein = chosen.baustein;
       if (ersatzIds.has(chosen.baustein)) {
@@ -3562,7 +3669,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ];
 
     const r = validator.validate(arrangement);
-    return {
+    const ergebnis: AblaufErgebnis = {
       modus: 'ablauf',
       kette: { id: kette.id, label: kette.label },
       schritte,
@@ -3582,6 +3689,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         meldungen: r.meldungen
       }
     };
+    leitSpuren.set(ergebnis, { vorschlaege: leitVorschlaege, werte: planWerte });
+    return ergebnis;
   }
 
   // Topic part of the request: numbers and framing words removed, so "45 Minuten" vs "90 Minuten" keeps the seed.

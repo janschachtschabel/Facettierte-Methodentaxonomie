@@ -1,0 +1,36 @@
+{
+ "leser-T2": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 10.45,
+   "mit": 8.39,
+   "gegen": [
+    -2.06,
+    -4.56,
+    0.03
+   ],
+   "faelle_geaendert": 22,
+   "passt_gut_gepaart": [
+    151,
+    40.3,
+    40.2
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 10.95,
+   "mit": 8.28,
+   "gegen": [
+    -2.67,
+    -5.35,
+    -0.37
+   ],
+   "faelle_geaendert": 23,
+   "passt_gut_gepaart": [
+    153,
+    40.6,
+    40.3
+   ]
+  }
+ }
+}

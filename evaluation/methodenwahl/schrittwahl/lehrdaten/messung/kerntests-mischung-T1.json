@@ -1,0 +1,22 @@
+{
+ "hinweis": "packages/fmt-core, vitest, gleicher Stand; mit: FMT_SCHRITTWERTE=an und data/schrittwerte.json aus gewichte-mischung-T1-mu0.1.json (nicht eingecheckt)",
+ "mit_schalter": {
+  "zeile": "3 failed | 2567 passed (2570)",
+  "rot": [
+   "test/fmt2-daten.test.ts > uebernehme-eignung.ts > schreibt teilgruppen.json im bisherigen Format",
+   "test/fmt4/kern.test.ts [ test/fmt4/kern.test.ts ]",
+   "test/fmt4/verlusttest-korrekturen.test.ts [ test/fmt4/verlusttest-korrekturen.test.ts ]",
+   "test/methodenwerte.test.ts > Methodenwerte in der Planung > Phasenteil (Merkmale je Phase) wirkt nur auf Wunsch und nur mit Methodenwerten",
+   "test/vokabular-verzeichnis.test.ts > Vokabularverzeichnis (docs/vokabulare, vokabulare/entwurf) > stimmt mit den eingecheckten Dateien überein"
+  ]
+ },
+ "ohne": {
+  "zeile": "2 failed | 2568 passed (2570)",
+  "rot": [
+   "test/fmt2-daten.test.ts > uebernehme-eignung.ts > schreibt teilgruppen.json im bisherigen Format",
+   "test/fmt4/kern.test.ts [ test/fmt4/kern.test.ts ]",
+   "test/fmt4/verlusttest-korrekturen.test.ts [ test/fmt4/verlusttest-korrekturen.test.ts ]",
+   "test/vokabular-verzeichnis.test.ts > Vokabularverzeichnis (docs/vokabulare, vokabulare/entwurf) > stimmt mit den eingecheckten Dateien überein"
+  ]
+ }
+}

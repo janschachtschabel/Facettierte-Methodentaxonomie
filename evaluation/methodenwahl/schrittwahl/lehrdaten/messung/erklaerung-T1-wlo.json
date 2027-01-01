@@ -1,0 +1,28 @@
+{
+ "hinweis": "WLO mit Dauer, 1.675 Fälle, Pläne aus und T1 mit Schritten (FMT_MESS_SCHRITTE=1). Verlorener Treffer: verwendete Methode im Plan aus, nicht im Plan T1; gezählt, welche Methode T1 am selben Schritt wählt.",
+ "verlorene_treffer": 136,
+ "davon_T1_dort_stummer_impuls": 13,
+ "neue_treffer": 58,
+ "verlorene_ohne_kettenschritt": 0,
+ "rolle_der_schritte": {
+  "haupt": 66,
+  "rand": 47,
+  "sicherung": 23
+ },
+ "haeufigste_verlorene": {
+  "tps": 16,
+  "lueckentext": 11,
+  "ergebnissicherung-plenum": 10,
+  "lehrfilm-rezeption": 9,
+  "vermutungen-sammeln": 9,
+  "gruppenarbeit-klassisch": 8
+ },
+ "T1_dort_statt_dessen": {
+  "bild-leitfrage": 17,
+  "aussagen-pruefen": 15,
+  "stummer-impuls": 13,
+  "figurenimpuls": 6,
+  "gruppenarbeit-klassisch": 6,
+  "gruppenpuzzle": 5
+ }
+}

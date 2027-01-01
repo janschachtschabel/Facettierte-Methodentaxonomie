@@ -1,0 +1,405 @@
+{
+ "quellen": [
+  "M-wlo-ohne.jsonl"
+ ],
+ "varianten": [
+  "aus",
+  "M2",
+  "M1"
+ ],
+ "bereich": "[Wert, 2,5 %, 97,5 %], 2.000 Ziehungen über Anbieter (WLO) bzw. Abläufe, Seed 42",
+ "saetze": {
+  "wlo": {
+   "gesamt": {
+    "faelle": 1675,
+    "gruppen": 227,
+    "varianten": {
+     "aus": {
+      "mass1": [
+       15.8,
+       12.7,
+       19.1
+      ],
+      "mass2_passt_gut": [
+       38.2,
+       32.0,
+       43.9
+      ],
+      "mass2_deckung": 24.1,
+      "stummer_impuls_anteil_plaene": 15.2,
+      "verschiedene_methoden": 153,
+      "schritte_je_plan": 4.58,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.7
+     },
+     "M2": {
+      "mass1": [
+       16.1,
+       13.1,
+       19.5
+      ],
+      "mass2_passt_gut": [
+       39.3,
+       33.0,
+       45.0
+      ],
+      "mass2_deckung": 23.6,
+      "stummer_impuls_anteil_plaene": 17.0,
+      "verschiedene_methoden": 148,
+      "schritte_je_plan": 4.58,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.7,
+      "mass1_gegen_aus": [
+       0.3,
+       0.0,
+       0.6
+      ],
+      "mass2_gegen_aus_je_fall": [
+       0.9,
+       0.4,
+       1.5
+      ],
+      "mass2_faelle_gepaart": 1192,
+      "stummer_impuls_gegen_aus": [
+       1.8,
+       0.7,
+       2.7
+      ],
+      "schritte_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "plan_gleich": 81.5
+     },
+     "M1": {
+      "mass1": [
+       16.0,
+       13.1,
+       19.4
+      ],
+      "mass2_passt_gut": [
+       39.1,
+       32.9,
+       44.7
+      ],
+      "mass2_deckung": 23.6,
+      "stummer_impuls_anteil_plaene": 16.4,
+      "verschiedene_methoden": 148,
+      "schritte_je_plan": 4.58,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.7,
+      "mass1_gegen_aus": [
+       0.3,
+       -0.1,
+       0.6
+      ],
+      "mass2_gegen_aus_je_fall": [
+       0.7,
+       0.1,
+       1.2
+      ],
+      "mass2_faelle_gepaart": 1193,
+      "stummer_impuls_gegen_aus": [
+       1.3,
+       0.5,
+       1.8
+      ],
+      "schritte_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "plan_gleich": 81.0
+     }
+    }
+   },
+   "pruefung_rollen_zeit": {
+    "aus": {
+     "meldungen_je_plan": 0.065,
+     "befunde_je_plan": 0.264,
+     "offen_je_plan": 0.0,
+     "gueltig_anteil": 100.0,
+     "minuten_je_rolle": {
+      "einstieg": 6.99,
+      "haupt": 28.75,
+      "sicherung": 8.02,
+      "abschluss": 1.24,
+      "zusatz": 3.68
+     },
+     "rechenzeit_ms": {
+      "mittel": 176,
+      "median": 170,
+      "p95": 246
+     },
+     "ueber_dauer": 0
+    },
+    "M2": {
+     "meldungen_je_plan": 0.06,
+     "meldungen_gegen_aus": [
+      -0.005,
+      -0.011,
+      0.002
+     ],
+     "befunde_je_plan": 0.263,
+     "befunde_gegen_aus": [
+      -0.001,
+      -0.008,
+      0.006
+     ],
+     "offen_je_plan": 0.0,
+     "offen_gegen_aus": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gueltig_anteil": 100.0,
+     "minuten_je_rolle": {
+      "einstieg": 6.92,
+      "haupt": 28.71,
+      "sicherung": 8.13,
+      "abschluss": 1.23,
+      "zusatz": 3.67
+     },
+     "rechenzeit_ms": {
+      "mittel": 180,
+      "median": 173,
+      "p95": 254
+     },
+     "ueber_dauer": 0
+    },
+    "M1": {
+     "meldungen_je_plan": 0.057,
+     "meldungen_gegen_aus": [
+      -0.008,
+      -0.013,
+      -0.002
+     ],
+     "befunde_je_plan": 0.264,
+     "befunde_gegen_aus": [
+      -0.001,
+      -0.009,
+      0.007
+     ],
+     "offen_je_plan": 0.0,
+     "offen_gegen_aus": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gueltig_anteil": 100.0,
+     "minuten_je_rolle": {
+      "einstieg": 6.92,
+      "haupt": 28.69,
+      "sicherung": 8.15,
+      "abschluss": 1.23,
+      "zusatz": 3.67
+     },
+     "rechenzeit_ms": {
+      "mittel": 177,
+      "median": 171,
+      "p95": 244
+     },
+     "ueber_dauer": 0
+    }
+   },
+   "mit_dauer": null
+  },
+  "d2": {
+   "gesamt": {
+    "faelle": 325,
+    "gruppen": 75,
+    "varianten": {
+     "aus": {
+      "mass1": [
+       15.0,
+       10.9,
+       18.1
+      ],
+      "mass2_passt_gut": [
+       36.5,
+       29.2,
+       43.6
+      ],
+      "mass2_deckung": 24.8,
+      "stummer_impuls_anteil_plaene": 18.8,
+      "verschiedene_methoden": 109,
+      "schritte_je_plan": 4.56,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.9
+     },
+     "M2": {
+      "mass1": [
+       15.6,
+       11.5,
+       18.4
+      ],
+      "mass2_passt_gut": [
+       38.3,
+       30.9,
+       45.7
+      ],
+      "mass2_deckung": 24.3,
+      "stummer_impuls_anteil_plaene": 19.1,
+      "verschiedene_methoden": 104,
+      "schritte_je_plan": 4.56,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.8,
+      "mass1_gegen_aus": [
+       0.6,
+       -0.4,
+       1.5
+      ],
+      "mass2_gegen_aus_je_fall": [
+       1.7,
+       0.1,
+       3.4
+      ],
+      "mass2_faelle_gepaart": 245,
+      "stummer_impuls_gegen_aus": [
+       0.3,
+       -1.2,
+       2.3
+      ],
+      "schritte_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "plan_gleich": 82.2
+     },
+     "M1": {
+      "mass1": [
+       15.4,
+       11.6,
+       17.8
+      ],
+      "mass2_passt_gut": [
+       37.9,
+       30.3,
+       45.7
+      ],
+      "mass2_deckung": 24.0,
+      "stummer_impuls_anteil_plaene": 19.1,
+      "verschiedene_methoden": 104,
+      "schritte_je_plan": 4.56,
+      "leere_plaene": 0,
+      "minuten_mittel": 48.8,
+      "mass1_gegen_aus": [
+       0.4,
+       -0.8,
+       1.9
+      ],
+      "mass2_gegen_aus_je_fall": [
+       1.4,
+       -0.3,
+       3.5
+      ],
+      "mass2_faelle_gepaart": 242,
+      "stummer_impuls_gegen_aus": [
+       0.3,
+       0.0,
+       1.1
+      ],
+      "schritte_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "plan_gleich": 82.2
+     }
+    }
+   },
+   "pruefung_rollen_zeit": {
+    "aus": {
+     "meldungen_je_plan": 0.062,
+     "befunde_je_plan": 0.237,
+     "offen_je_plan": 0.0,
+     "gueltig_anteil": 100.0,
+     "minuten_je_rolle": {
+      "einstieg": 6.98,
+      "haupt": 28.44,
+      "sicherung": 8.29,
+      "abschluss": 1.29,
+      "zusatz": 3.86
+     },
+     "rechenzeit_ms": {
+      "mittel": 179,
+      "median": 170,
+      "p95": 238
+     },
+     "ueber_dauer": 0
+    },
+    "M2": {
+     "meldungen_je_plan": 0.055,
+     "meldungen_gegen_aus": [
+      -0.006,
+      -0.015,
+      0.0
+     ],
+     "befunde_je_plan": 0.231,
+     "befunde_gegen_aus": [
+      -0.006,
+      -0.024,
+      0.01
+     ],
+     "offen_je_plan": 0.0,
+     "offen_gegen_aus": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gueltig_anteil": 100.0,
+     "minuten_je_rolle": {
+      "einstieg": 6.9,
+      "haupt": 28.39,
+      "sicherung": 8.41,
+      "abschluss": 1.29,
+      "zusatz": 3.84
+     },
+     "rechenzeit_ms": {
+      "mittel": 183,
+      "median": 175,
+      "p95": 251
+     },
+     "ueber_dauer": 0
+    },
+    "M1": {
+     "meldungen_je_plan": 0.055,
+     "meldungen_gegen_aus": [
+      -0.006,
+      -0.021,
+      0.012
+     ],
+     "befunde_je_plan": 0.234,
+     "befunde_gegen_aus": [
+      -0.003,
+      -0.017,
+      0.013
+     ],
+     "offen_je_plan": 0.0,
+     "offen_gegen_aus": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gueltig_anteil": 100.0,
+     "minuten_je_rolle": {
+      "einstieg": 6.95,
+      "haupt": 28.37,
+      "sicherung": 8.4,
+      "abschluss": 1.28,
+      "zusatz": 3.84
+     },
+     "rechenzeit_ms": {
+      "mittel": 182,
+      "median": 175,
+      "p95": 239
+     },
+     "ueber_dauer": 0
+    }
+   },
+   "mit_dauer": null
+  }
+ }
+}

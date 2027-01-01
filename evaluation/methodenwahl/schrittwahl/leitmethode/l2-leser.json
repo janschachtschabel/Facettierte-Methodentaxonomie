@@ -1,0 +1,70 @@
+{
+ "leser-dauer": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 10.45,
+   "mit": 10.29,
+   "gegen": [
+    -0.17,
+    -0.53,
+    0.0
+   ],
+   "faelle_geaendert": 1,
+   "passt_gut_gepaart": [
+    186,
+    40.8,
+    40.5
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 10.95,
+   "mit": 10.78,
+   "gegen": [
+    -0.17,
+    -1.53,
+    0.82
+   ],
+   "faelle_geaendert": 3,
+   "passt_gut_gepaart": [
+    188,
+    40.2,
+    39.9
+   ]
+  }
+ },
+ "leser-ohne": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 9.52,
+   "mit": 9.02,
+   "gegen": [
+    -0.5,
+    -1.47,
+    0.0
+   ],
+   "faelle_geaendert": 2,
+   "passt_gut_gepaart": [
+    179,
+    40.4,
+    41.2
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 10.01,
+   "mit": 9.85,
+   "gegen": [
+    -0.17,
+    -1.82,
+    1.2
+   ],
+   "faelle_geaendert": 5,
+   "passt_gut_gepaart": [
+    181,
+    40.1,
+    40.9
+   ]
+  }
+ }
+}

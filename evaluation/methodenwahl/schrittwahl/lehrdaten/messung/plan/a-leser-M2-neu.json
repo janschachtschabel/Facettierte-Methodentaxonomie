@@ -1,0 +1,36 @@
+{
+ "leser-M2-neu": {
+  "gelesen_aus": {
+   "faelle": 303,
+   "ohne": 9.96,
+   "mit": 9.3,
+   "gegen": [
+    -0.66,
+    -1.77,
+    0.0
+   ],
+   "faelle_geaendert": 3,
+   "passt_gut_gepaart": [
+    183,
+    40.3,
+    40.5
+   ]
+  },
+  "gelesen_an": {
+   "faelle": 303,
+   "ohne": 10.45,
+   "mit": 9.79,
+   "gegen": [
+    -0.66,
+    -1.77,
+    0.0
+   ],
+   "faelle_geaendert": 3,
+   "passt_gut_gepaart": [
+    185,
+    39.8,
+    40.5
+   ]
+  }
+ }
+}

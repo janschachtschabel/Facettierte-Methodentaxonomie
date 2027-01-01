@@ -94,4 +94,5 @@ def main(ein, aus):
     json.dump(erg, open(aus, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
 
-main(sys.argv[1], sys.argv[2])
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

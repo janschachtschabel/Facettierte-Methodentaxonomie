@@ -1,0 +1,42 @@
+{
+ "wlo": {
+  "plaene": 1669,
+  "mit_wiederkehr": 834,
+  "mit_zeit": 515,
+  "m1_n": 2357,
+  "m1_z": 367,
+  "m1o_z": 361,
+  "wk_schritte": 834,
+  "ueber": 190,
+  "ueber_min": 1306,
+  "ueber_min_durch_wk": 1301,
+  "ueber_voll_durch_wk": 189,
+  "ueber_ohne_ausserhalb": 1,
+  "mass1": 15.57,
+  "mass1_ohne_wk": 15.32,
+  "typen": {
+   "Einsatz": 6868,
+   "Wiederkehr*+": 834
+  },
+  "hinweis": "1.675 WLO-Fälle, Faltentabellen"
+ },
+ "train": {
+  "plaene": 1818,
+  "mit_wiederkehr": 1168,
+  "mit_zeit": 1808,
+  "wk_schritte": 1168,
+  "ueber": 1055,
+  "ueber_min": 6979,
+  "ueber_min_durch_wk": 6979,
+  "ueber_voll_durch_wk": 1055,
+  "ueber_ohne_ausserhalb": 0,
+  "typen": {
+   "Einsatz": 8532,
+   "Wiederkehr*+": 1168
+  },
+  "mass4": 17.77,
+  "mass4_ohne_wk": 20.14,
+  "wk_im_ablauf_anteil": 0.51,
+  "hinweis": "2.000 Trainingsabläufe (Stichprobe Seed 42), verwendete Methoden aus faelle.jsonl"
+ }
+}

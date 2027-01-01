@@ -12,6 +12,7 @@ import { elementwahlAus, type Elementgewichte } from './elementgewichte.js';
 import type { Methodenmodell } from './methodenmodell.js';
 import type { Methodenwerte } from './methodenwerte.js';
 import type { Phasenteil } from './phasenteil.js';
+import type { Schrittwerte } from './schrittwerte.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
 export function loadFmtData(dataDir: string): FmtData {
@@ -85,6 +86,8 @@ export function loadFmtData(dataDir: string): FmtData {
   const phasenteil = fs.existsSync(path.join(dataDir, 'phasenteil.json')) ? readJson<Phasenteil>('phasenteil.json') : undefined;
   // Derselbe Teil mit einer Sozialform je Phase, für Schritte mit frei gewählter Sozialform (Entwurf, 2026-12-31).
   const phasenteilSf = fs.existsSync(path.join(dataDir, 'entwurf/phasenteil-sf.json')) ? readJson<Phasenteil>('entwurf/phasenteil-sf.json') : undefined;
+  // Schrittwerte aus Lehrlisten über den ganzen Katalog (2027-01-01); ohne Datei zählen Stunden- und Phasenwert allein.
+  const schrittwerte = fs.existsSync(path.join(dataDir, 'schrittwerte.json')) ? readJson<Schrittwerte>('schrittwerte.json') : undefined;
   // Merkmale der Methoden in der Wahl (2026-12-28): Gewichte je Merkmal und die Profile der Methoden; ohne eine der Dateien nicht.
   const elementwahl =
     fs.existsSync(path.join(dataDir, 'elementgewichte.json')) && fs.existsSync(path.join(dataDir, 'elementmerkmale.json'))
@@ -112,6 +115,7 @@ export function loadFmtData(dataDir: string): FmtData {
     methodenwerte,
     phasenteil,
     phasenteilSf,
+    schrittwerte,
     elementwahl,
     regeln,
     teilgruppen,

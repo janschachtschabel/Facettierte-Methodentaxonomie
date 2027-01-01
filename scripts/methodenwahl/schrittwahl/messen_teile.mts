@@ -17,6 +17,9 @@ const KONFLIKT = new Set(['begleitziel', 'komplexitaet', 'rolle']);
 /** Stundenmerkmale und Felder der Wertetabellen sind Felder der Anfrage, auch wenn MatchRequest sie nicht nennt. */
 const STUNDE = new Set<string>(METHODENWERTE_FELDER);
 const weg = new Map<string, number>();
+/** zeitMin der Anfrage (Messung der Dauer, dauer/): undefined = keine Zeitangabe, die App nimmt dann 45 Minuten an. */
+let ZEIT: number | undefined;
+const setzeZeit = (z: number | undefined) => { ZEIT = z; };
 const zaehl = (k: string) => weg.set(k, (weg.get(k) ?? 0) + 1);
 
 /** m (Namen der Lesungen) in Anfragefelder und Elementmerkmale teilen wie plan_faelle.py. */
@@ -43,6 +46,7 @@ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, str
     ...rest,
     ...(fachbereich && fachbereich[0] !== 'uebergreifend' ? { fachbereich: EINZELN ? fachbereich[0] : fachbereich } : {}),
     ...(kette ? { zieltyp: kette[0] } : {}),
+    ...(ZEIT != null ? { zeitMin: ZEIT } : {}),
     ...(c.merkmale && Object.keys(c.merkmale).length ? { merkmale: c.merkmale } : {})
   } as MatchRequest;
 }
@@ -78,4 +82,4 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
   throw new Error('zu viele abgelehnte Werte');
 }
 
-export { teilen, anfrage, planen, weg };
+export { teilen, anfrage, planen, weg, setzeZeit };
