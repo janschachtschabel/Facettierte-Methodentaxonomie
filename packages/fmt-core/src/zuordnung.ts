@@ -43,7 +43,6 @@ import {
   anspruchsbandAusNiveau,
   bandPassungScore,
   methodenMaxBand,
-  pruefeHandlungBandPlausibilitaet,
   type Anspruchsband
 } from './niveau.js';
 import { KennungIndex } from './kennung.js';

@@ -20,7 +20,6 @@ import type {
   Sichten,
   TeilgruppenBedarfTabelle,
   Typisierung3,
-  TypisierungDaten,
   UiTexte,
   Vokabular,
   TypVokabular
