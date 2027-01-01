@@ -104,9 +104,6 @@
   "nachbedingung": [
     "erstwissen-ungesichert"
   ],
-  "anlass": [
-    "medienproduktion"
-  ],
   "geraetearbeit": [
     "medienproduktion"
   ],
@@ -121,7 +118,7 @@
   "schriftbedarf": [
     "schreibt"
   ],
-  "technik": "t-einzeln",
+  "technik": "t-projektion",
   "internet": true,
   "problem": "Lernende benötigen Erklärungen in unterschiedlichem Tempo und mit Wiederholungsmöglichkeit.",
   "durchfuehrung": [

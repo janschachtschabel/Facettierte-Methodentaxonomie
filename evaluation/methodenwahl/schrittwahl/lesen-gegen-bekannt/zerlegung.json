@@ -1,0 +1,687 @@
+{
+ "hinweis": "Zerlegung von A − A′ (Rückfrage 1.1.2027): 325 D2-Fälle, Kern 1af99eba mit lokalem Messschutz, gepaart, 2.000 Ziehungen über Anbieter, Seed 42. Nur Zählungen. Rechnung scripts/methodenwahl/schrittwahl/lesen_probe.mts (Varianten A0, A0e, A-<kopf>, C1–C4) und lesen/auswerten_lesen.py. „passt gut“: 147 neue Paare von Sonnet 5.5 blind beurteilt, Deckung 99,8–100 %.",
+ "faelle": 325,
+ "anbieter": 75,
+ "nicht_gelieferte_koepfe": {
+  "phasenfolge": {
+   "faelle": 316,
+   "quote": 97.2,
+   "mehr_als_ein_wert": 0
+  },
+  "arbeitsteilung": {
+   "faelle": 200,
+   "quote": 61.5,
+   "mehr_als_ein_wert": 0
+  },
+  "granularitaet": {
+   "faelle": 162,
+   "quote": 49.8,
+   "mehr_als_ein_wert": 0
+  },
+  "beteiligung": {
+   "faelle": 161,
+   "quote": 49.5,
+   "mehr_als_ein_wert": 0
+  },
+  "sozialformwechsel": {
+   "faelle": 156,
+   "quote": 48.0,
+   "mehr_als_ein_wert": 0
+  },
+  "lernort": {
+   "faelle": 143,
+   "quote": 44.0,
+   "mehr_als_ein_wert": 0
+  },
+  "oeffentlichkeit": {
+   "faelle": 109,
+   "quote": 33.5,
+   "mehr_als_ein_wert": 0
+  },
+  "konzentration": {
+   "faelle": 24,
+   "quote": 7.4,
+   "mehr_als_ein_wert": 0
+  },
+  "nachbereitung": {
+   "faelle": 22,
+   "quote": 6.8,
+   "mehr_als_ein_wert": 0
+  },
+  "sicherheit": {
+   "faelle": 11,
+   "quote": 3.4,
+   "mehr_als_ein_wert": 0
+  },
+  "selbststaendigkeit": {
+   "faelle": 10,
+   "quote": 3.1,
+   "mehr_als_ein_wert": 0
+  },
+  "gruppensituation": {
+   "faelle": 8,
+   "quote": 2.5,
+   "mehr_als_ein_wert": 0
+  },
+  "fehlvorstellungen": {
+   "faelle": 7,
+   "quote": 2.2,
+   "mehr_als_ein_wert": 0
+  },
+  "vorgaben": {
+   "faelle": 5,
+   "quote": 1.5,
+   "mehr_als_ein_wert": 0
+  },
+  "motivation": {
+   "faelle": 3,
+   "quote": 0.9,
+   "mehr_als_ein_wert": 0
+  },
+  "personal": {
+   "faelle": 2,
+   "quote": 0.6,
+   "mehr_als_ein_wert": 0
+  },
+  "aufwand": {
+   "faelle": 1,
+   "quote": 0.3,
+   "mehr_als_ein_wert": 0
+  }
+ },
+ "gelieferte_koepfe_mit_mehreren_bekannten_werten": {
+  "repraesentation": 179,
+  "weltbezug": 140,
+  "wissensquelle": 147,
+  "material": 80,
+  "ausdruck": 94,
+  "facharbeitsweise": 119,
+  "ansatz": 77,
+  "sprachanforderung": 22,
+  "differenzierungsart": 6,
+  "begleitziel": 3,
+  "vorliebe": 3,
+  "darstellungsform": 9,
+  "lernendenrolle": 8,
+  "rueckmeldeform": 1
+ },
+ "kurztext_gelesen_20_je_kopf": {
+  "phasenfolge": {
+   "ja": 14,
+   "indirekt": 4,
+   "nein": 2
+  },
+  "arbeitsteilung": {
+   "ja": 3,
+   "indirekt": 4,
+   "nein": 13
+  },
+  "granularitaet": {
+   "ja": 12,
+   "indirekt": 2,
+   "nein": 6
+  },
+  "beteiligung": {
+   "ja": 4,
+   "indirekt": 15,
+   "nein": 1
+  },
+  "sozialformwechsel": {
+   "ja": 16,
+   "indirekt": 4,
+   "nein": 0
+  }
+ },
+ "varianten": {
+  "A": {
+   "mass1": [
+    21.2,
+    17.5,
+    25.5
+   ],
+   "passt_gut": [
+    30.2,
+    27.3,
+    33.4
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.3,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A-arbeitsteilung": {
+   "mass1": [
+    21.0,
+    17.6,
+    25.1
+   ],
+   "passt_gut": [
+    30.2,
+    27.1,
+    33.5
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.3,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A-beteiligung": {
+   "mass1": [
+    21.0,
+    17.4,
+    25.4
+   ],
+   "passt_gut": [
+    30.2,
+    27.3,
+    33.3
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.3,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 137
+  },
+  "A-granularitaet": {
+   "mass1": [
+    20.8,
+    17.3,
+    25.3
+   ],
+   "passt_gut": [
+    30.2,
+    27.1,
+    33.4
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 21.5,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A-konzentration": {
+   "mass1": [
+    21.0,
+    17.4,
+    25.4
+   ],
+   "passt_gut": [
+    30.3,
+    27.3,
+    33.5
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.3,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A-lernort": {
+   "mass1": [
+    21.0,
+    17.4,
+    25.5
+   ],
+   "passt_gut": [
+    30.3,
+    27.4,
+    33.5
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.6,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 137
+  },
+  "A-nachbereitung": {
+   "mass1": [
+    21.2,
+    17.5,
+    25.5
+   ],
+   "passt_gut": [
+    30.2,
+    27.3,
+    33.4
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.3,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A-oeffentlichkeit": {
+   "mass1": [
+    21.2,
+    17.5,
+    25.5
+   ],
+   "passt_gut": [
+    30.3,
+    27.2,
+    33.5
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.9,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A-phasenfolge": {
+   "mass1": [
+    19.7,
+    15.8,
+    23.6
+   ],
+   "passt_gut": [
+    30.4,
+    27.3,
+    33.2
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 15.4,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 139
+  },
+  "A-sozialformwechsel": {
+   "mass1": [
+    20.3,
+    16.9,
+    25.3
+   ],
+   "passt_gut": [
+    29.9,
+    27.0,
+    33.1
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 20.6,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 136
+  },
+  "A0": {
+   "mass1": [
+    18.8,
+    14.8,
+    23.0
+   ],
+   "passt_gut": [
+    29.7,
+    26.4,
+    33.2
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 13.5,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 138
+  },
+  "A0e": {
+   "mass1": [
+    18.8,
+    15.1,
+    22.8
+   ],
+   "passt_gut": [
+    30.0,
+    26.9,
+    33.4
+   ],
+   "deckung_urteile": 100.0,
+   "stummer_impuls_plaene": 15.7,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 132
+  },
+  "A1": {
+   "mass1": [
+    16.9,
+    13.1,
+    21.9
+   ],
+   "passt_gut": [
+    29.8,
+    27.4,
+    32.5
+   ],
+   "deckung_urteile": 99.8,
+   "stummer_impuls_plaene": 14.2,
+   "felder_gesetzt_mittel": 9.0,
+   "verschiedene_methoden": 135
+  },
+  "C": {
+   "mass1": [
+    17.6,
+    13.4,
+    23.2
+   ],
+   "passt_gut": [
+    29.2,
+    25.7,
+    32.6
+   ],
+   "deckung_urteile": 99.9,
+   "stummer_impuls_plaene": 13.5,
+   "felder_gesetzt_mittel": 8.73,
+   "verschiedene_methoden": 137
+  },
+  "C1": {
+   "mass1": [
+    17.3,
+    13.4,
+    22.7
+   ],
+   "passt_gut": [
+    28.9,
+    25.5,
+    32.3
+   ],
+   "deckung_urteile": 99.9,
+   "stummer_impuls_plaene": 15.1,
+   "felder_gesetzt_mittel": 8.73,
+   "verschiedene_methoden": 133
+  },
+  "C2": {
+   "mass1": [
+    16.7,
+    12.5,
+    22.3
+   ],
+   "passt_gut": [
+    28.6,
+    25.4,
+    32.0
+   ],
+   "deckung_urteile": 99.9,
+   "stummer_impuls_plaene": 12.9,
+   "felder_gesetzt_mittel": 8.73,
+   "verschiedene_methoden": 131
+  },
+  "C3": {
+   "mass1": [
+    18.0,
+    14.4,
+    21.9
+   ],
+   "passt_gut": [
+    28.7,
+    25.7,
+    31.8
+   ],
+   "deckung_urteile": 99.9,
+   "stummer_impuls_plaene": 24.6,
+   "felder_gesetzt_mittel": 8.73,
+   "verschiedene_methoden": 138
+  },
+  "C4": {
+   "mass1": [
+    17.6,
+    13.4,
+    23.2
+   ],
+   "passt_gut": [
+    29.2,
+    25.7,
+    32.6
+   ],
+   "deckung_urteile": 99.9,
+   "stummer_impuls_plaene": 13.2,
+   "felder_gesetzt_mittel": 8.96,
+   "verschiedene_methoden": 138
+  }
+ },
+ "vergleiche": {
+  "A gegen C": {
+   "mass1": [
+    3.6,
+    0.2,
+    6.1
+   ],
+   "passt_gut": [
+    1.0,
+    -0.7,
+    2.6
+   ],
+   "plan_gleich": 19.7
+  },
+  "A1 gegen C": {
+   "mass1": [
+    -0.6,
+    -2.6,
+    1.0
+   ],
+   "passt_gut": [
+    0.6,
+    -0.8,
+    2.4
+   ],
+   "plan_gleich": 52.6
+  },
+  "A gegen A1": {
+   "mass1": [
+    4.3,
+    1.6,
+    6.2
+   ],
+   "passt_gut": [
+    0.4,
+    -1.1,
+    1.6
+   ],
+   "plan_gleich": 26.2
+  },
+  "A gegen A0": {
+   "mass1": [
+    2.4,
+    0.5,
+    4.5
+   ],
+   "passt_gut": [
+    0.5,
+    -0.4,
+    1.7
+   ],
+   "plan_gleich": 56.3
+  },
+  "A0 gegen A0e": {
+   "mass1": [
+    0.0,
+    -1.2,
+    1.1
+   ],
+   "passt_gut": [
+    -0.3,
+    -1.0,
+    0.4
+   ],
+   "plan_gleich": 80.9
+  },
+  "A0e gegen A1": {
+   "mass1": [
+    1.9,
+    -0.6,
+    3.4
+   ],
+   "passt_gut": [
+    0.1,
+    -1.6,
+    1.5
+   ],
+   "plan_gleich": 31.1
+  },
+  "C1 gegen C": {
+   "mass1": [
+    -0.2,
+    -0.8,
+    0.0
+   ],
+   "passt_gut": [
+    -0.3,
+    -1.1,
+    0.5
+   ],
+   "plan_gleich": 77.5
+  },
+  "C2 gegen C": {
+   "mass1": [
+    -0.9,
+    -2.1,
+    0.0
+   ],
+   "passt_gut": [
+    -0.6,
+    -1.6,
+    0.4
+   ],
+   "plan_gleich": 74.8
+  },
+  "C3 gegen C": {
+   "mass1": [
+    0.4,
+    -2.5,
+    2.3
+   ],
+   "passt_gut": [
+    -0.5,
+    -1.7,
+    0.6
+   ],
+   "plan_gleich": 51.7
+  },
+  "C4 gegen C": {
+   "mass1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "passt_gut": [
+    0.0,
+    -0.2,
+    0.3
+   ],
+   "plan_gleich": 97.8
+  },
+  "A gegen C3": {
+   "mass1": [
+    3.2,
+    1.6,
+    5.0
+   ],
+   "passt_gut": [
+    1.5,
+    0.2,
+    2.8
+   ],
+   "plan_gleich": 24.6
+  },
+  "A gegen A-arbeitsteilung": {
+   "mass1": [
+    0.2,
+    -0.6,
+    0.8
+   ],
+   "passt_gut": [
+    0.0,
+    -0.4,
+    0.5
+   ],
+   "plan_gleich": 87.7
+  },
+  "A gegen A-beteiligung": {
+   "mass1": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "passt_gut": [
+    0.1,
+    -0.3,
+    0.4
+   ],
+   "plan_gleich": 95.7
+  },
+  "A gegen A-granularitaet": {
+   "mass1": [
+    0.4,
+    0.0,
+    1.1
+   ],
+   "passt_gut": [
+    0.1,
+    -0.1,
+    0.4
+   ],
+   "plan_gleich": 94.5
+  },
+  "A gegen A-konzentration": {
+   "mass1": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "passt_gut": [
+    -0.1,
+    -0.2,
+    0.0
+   ],
+   "plan_gleich": 99.4
+  },
+  "A gegen A-lernort": {
+   "mass1": [
+    0.2,
+    -0.7,
+    0.7
+   ],
+   "passt_gut": [
+    -0.1,
+    -0.6,
+    0.3
+   ],
+   "plan_gleich": 93.5
+  },
+  "A gegen A-nachbereitung": {
+   "mass1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "passt_gut": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plan_gleich": 99.7
+  },
+  "A gegen A-oeffentlichkeit": {
+   "mass1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "passt_gut": [
+    -0.1,
+    -0.4,
+    0.3
+   ],
+   "plan_gleich": 92.9
+  },
+  "A gegen A-phasenfolge": {
+   "mass1": [
+    1.5,
+    0.3,
+    3.1
+   ],
+   "passt_gut": [
+    -0.2,
+    -1.1,
+    1.1
+   ],
+   "plan_gleich": 67.7
+  },
+  "A gegen A-sozialformwechsel": {
+   "mass1": [
+    0.9,
+    -0.7,
+    1.8
+   ],
+   "passt_gut": [
+    0.3,
+    0.0,
+    0.9
+   ],
+   "plan_gleich": 90.8
+  }
+ }
+}

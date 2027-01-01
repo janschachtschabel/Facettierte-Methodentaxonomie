@@ -106,8 +106,7 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 's1-chemie-verbrennung',
     text: 'Verbrennung von Metallen: Schülerversuch mit Eisenwolle',
     anfrage: { fachbereich: 'nawi-technik', bildungsstufe: 'sek1', zeitMin: 45, gruppe: 24, raum: 'fachraum-nawi', zielart: 'konzepte' },
-    erwartet: { kriterien: { ansatz: ['forschend'] }, enthaelt: 'experiment' },
-    bekannt: { enthaelt: QD2 }
+    erwartet: { kriterien: { ansatz: ['forschend'] }, enthaelt: 'experiment' }
   },
   {
     id: 's1-physik-stromkreis-problem',

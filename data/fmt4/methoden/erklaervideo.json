@@ -366,12 +366,13 @@
     },
     {
       "facette": "requirements.technology",
-      "wert": "t-einzeln",
+      "wert": "t-projektion",
       "rolle": "bedingung",
+      "kraft": "hart",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "requirements.internet",
@@ -515,15 +516,6 @@
         "merkmal": "F30",
         "status": "ki_geprueft"
       }
-    },
-    {
-      "facette": "selection.occasion",
-      "wert": "medienproduktion",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "aus_code_uebernommen",
-      "quelle": "regel:e3-e8",
-      "regel": "Medienproduktion nur, wenn ein Medienprodukt gewünscht ist (+3.5)."
     },
     {
       "facette": "requirements.learner_devices",
@@ -1010,6 +1002,52 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg Lehrkraft → Lernende; Sozialform Lernende → Lehrkraft. Organisation bleibt geteilt (Vorschlag Lehrkraft verworfen). Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "H2-selection.occasion",
+        "facette": "selection.occasion",
+        "vorher": [
+          "medienproduktion"
+        ],
+        "nachher": [],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Das Video wird angesehen, nicht hergestellt.",
+        "aussagen_vorher": [
+          {
+            "facette": "selection.occasion",
+            "wert": "medienproduktion",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "aus_code_uebernommen",
+            "quelle": "regel:e3-e8",
+            "regel": "Medienproduktion nur, wenn ein Medienprodukt gewünscht ist (+3.5)."
+          }
+        ]
+      },
+      {
+        "id": "H2-requirements.technology",
+        "facette": "requirements.technology",
+        "vorher": [
+          "t-einzeln"
+        ],
+        "nachher": [
+          "t-projektion"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Die Varianten nennen die gemeinsame Sichtung per Beamer.",
+        "aussagen_vorher": [
+          {
+            "facette": "requirements.technology",
+            "wert": "t-einzeln",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
       }
     ]
   }

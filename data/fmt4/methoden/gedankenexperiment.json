@@ -377,19 +377,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "education.sector",
-      "wert": "primar",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "eignung": "not_recommended",
-      "grund": {
-        "text": "Rein abstraktes hypothetisch-deduktives Durchspielen ohne Anschauungsmaterial überfordert das konkret-operationale Denken in der Grundschule.",
-        "grundlage": "S"
-      }
-    },
-    {
       "facette": "method.specialized",
       "wert": true,
       "rolle": "hinweis",
@@ -944,6 +931,32 @@
             "review": "entwurf",
             "quelle": "fmt2.1",
             "kraft": "hart"
+          }
+        ]
+      },
+      {
+        "id": "H2-education.sector",
+        "facette": "education.sector",
+        "vorher": [
+          "primar"
+        ],
+        "nachher": [],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Mit Bild oder Geschichte und Leitfragen wird es auch in der Grundschule eingesetzt.",
+        "aussagen_vorher": [
+          {
+            "facette": "education.sector",
+            "wert": "primar",
+            "rolle": "hinweis",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "eignung": "not_recommended",
+            "grund": {
+              "text": "Rein abstraktes hypothetisch-deduktives Durchspielen ohne Anschauungsmaterial überfordert das konkret-operationale Denken in der Grundschule.",
+              "grundlage": "S"
+            }
           }
         ]
       }

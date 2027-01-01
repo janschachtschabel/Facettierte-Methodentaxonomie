@@ -40,7 +40,7 @@
   },
   "ausfuehrung": {
     "dauer": {
-      "min": 45,
+      "min": 25,
       "max": 90
     },
     "gruppe": {
@@ -105,6 +105,15 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "mathe-informatik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "requirements.space",
@@ -1019,6 +1028,43 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation"
+      },
+      {
+        "id": "H2-subject.area",
+        "facette": "subject.area",
+        "vorher": [
+          "nawi-technik"
+        ],
+        "nachher": [
+          "nawi-technik",
+          "mathe-informatik"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Daten erheben und auswerten gehört auch zur Mathematik.",
+        "aussagen_vorher": [
+          {
+            "facette": "subject.area",
+            "wert": "nawi-technik",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "H2-dauer",
+        "facette": "ausfuehrung.dauer.min",
+        "vorher": [
+          45
+        ],
+        "nachher": [
+          25
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Eine kurze Messreihe oder die Auswertung vorgegebener Daten (Variante) füllt nur einen Schritt."
       }
     ]
   }

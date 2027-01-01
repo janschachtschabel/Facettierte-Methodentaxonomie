@@ -65,6 +65,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "subject.area",
+      "wert": "gesellschaft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.space",
       "wert": "schreibplatz",
       "rolle": "bedingung",
@@ -1041,6 +1050,30 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt"
+      },
+      {
+        "id": "H2-subject.area",
+        "facette": "subject.area",
+        "vorher": [
+          "sprachen"
+        ],
+        "nachher": [
+          "sprachen",
+          "gesellschaft"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Die Kurzbeschreibung nennt Fachinhalte neben literarischen Stoffen.",
+        "aussagen_vorher": [
+          {
+            "facette": "subject.area",
+            "wert": "sprachen",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

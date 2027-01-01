@@ -122,9 +122,6 @@
   "teamMin": 2,
   "teamMax": 5,
   "vorbereitungMin": 30,
-  "raumbedarf": [
-    "aussenort"
-  ],
   "raumhinweis": "Klassenraum, Schulgebäude oder Außengelände",
   "technik": "t-keine",
   "internet": false,

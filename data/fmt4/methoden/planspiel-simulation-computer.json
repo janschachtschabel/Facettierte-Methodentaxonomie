@@ -724,15 +724,6 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
-    },
-    {
-      "facette": "selection.occasion",
-      "wert": "rechnerraum",
-      "rolle": "bedingung",
-      "kraft": "weich",
-      "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:spezialisierung-anlass-2026-12-11"
     }
   ],
   "komposition": {
@@ -1842,6 +1833,28 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lernende; Sozialform geteilt → Lehrkraft; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "H2-selection.occasion",
+        "facette": "selection.occasion",
+        "vorher": [
+          "rechnerraum"
+        ],
+        "nachher": [],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Die Methode braucht Geräte, keinen Computerraum; das regelt schon der Technikbedarf.",
+        "aussagen_vorher": [
+          {
+            "facette": "selection.occasion",
+            "wert": "rechnerraum",
+            "rolle": "bedingung",
+            "kraft": "weich",
+            "stand": "aktiv",
+            "review": "unreviewed",
+            "quelle": "regel:spezialisierung-anlass-2026-12-11"
+          }
+        ]
       }
     ]
   }

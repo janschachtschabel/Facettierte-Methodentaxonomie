@@ -407,15 +407,6 @@
       "begruendung_datum": "2026-12-11"
     },
     {
-      "facette": "requirements.space",
-      "wert": "aussenort",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
-    },
-    {
       "facette": "objective.supported_process",
       "wert": "erinnern",
       "rolle": "angebot",
@@ -996,6 +987,28 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (aufwendiges Stationsformat mit Rätselkette); kein Situationssignal passt."
+      },
+      {
+        "id": "H2-requirements.space",
+        "facette": "requirements.space",
+        "vorher": [
+          "aussenort"
+        ],
+        "nachher": [],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Belegt an WLO-Trainingsbeiträgen von mindestens zwei Anbietern (evaluation/methodenwahl/schrittwahl/gewichte/h2/katalogfehler.json). Der Raumhinweis nennt Klassenraum, Schulgebäude oder Außengelände.",
+        "aussagen_vorher": [
+          {
+            "facette": "requirements.space",
+            "wert": "aussenort",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
       }
     ]
   }

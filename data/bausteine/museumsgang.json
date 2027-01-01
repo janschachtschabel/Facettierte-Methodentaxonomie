@@ -35,7 +35,9 @@
     "act.ask",
     "act.monitor_adjust",
     "act.observe",
-    "act.present"
+    "act.present",
+    "act.explain",
+    "act.describe"
   ],
   "aufgabentyp": [
     "erarbeitung",
