@@ -108,7 +108,19 @@ Die Fassung ist an zwei Stellen gesichert schlechter und deshalb nicht übernomm
 
 Übernommen sind nur die geteilten Geräte mit der Computersimulation, die Wortgrenzen bei Praxisstunden und „bewertet“ als Benotung. Die Computersimulation trug am Training fast den ganzen Gewinn (+0,9, gesichert). Medien als Technikfrage und Bildarbeit über das Material sind wieder heraus. Diese Auswahl hat die Kontrollmessung mit angestoßen. Eine spätere Messung an denselben Fällen ist deshalb keine unabhängige Bestätigung.
 
-Daten: `h2/kontrolle-L2.json`.
+Die übernommene Fassung, gemessen gegen den Stand mit den 14 Katalogangaben und gegen den Stand vor allen Änderungen dieses Berichts:
+
+| Datensatz | verwendete Methode, gegen 14 Angaben | „passt gut“, gegen 14 Angaben | verwendete Methode, gegen vorher | „passt gut“, gegen vorher |
+|---|---|---|---|---|
+| WLO-Training, 1.113 Beiträge (zu günstig) | +0,9 (0,2 bis 1,8) | +0,4 (0,1 bis 1,0) | +5,8 (3,4 bis 9,4) | +5,3 (3,3 bis 8,0) |
+| 325 Prüffälle, Merkmale bekannt | +0,9 (0,0 bis 1,8) | −0,07 (−0,27 bis 0,00) | +4,5 (2,1 bis 7,4) | +1,1 (0,4 bis 2,0) |
+| 325 Prüffälle, Merkmale von GeistBERT gelesen | 0,0 (−0,6 bis 0,5) | +0,07 (−0,16 bis 0,32) | +2,6 (0,4 bis 5,3) | +1,1 (0,3 bis 2,0) |
+| 325 Prüffälle, wie im Betrieb | +0,2 (0,0 bis 0,6) | +0,15 (0,00 bis 0,38) | +1,9 (0,4 bis 3,9) | +0,7 (0,2 bis 1,4) |
+| 6.863 zurückgehaltene Abläufe | 0,0 (−0,0 bis 0,0) | −0,01 (−0,06 bis 0,03) | 0,0 (−0,0 bis 0,1) | +0,03 (−0,11 bis 0,18) |
+
+Sie ist nirgends gesichert schlechter. Bei den Prüffällen mit bekannten Merkmalen liegt „passt gut“ gegen die 14 Angaben aber genau an der Grenze. Der stumme Impuls steht an den zurückgehaltenen Abläufen in 15,9 statt 15,6 % der Pläne, ein kleiner, gesicherter Nachteil.
+
+Daten: `h2/kontrolle-L2.json`, `h2/kontrolle-L3.json`.
 
 ## Allgemeine Regel statt Sonderregeln
 
