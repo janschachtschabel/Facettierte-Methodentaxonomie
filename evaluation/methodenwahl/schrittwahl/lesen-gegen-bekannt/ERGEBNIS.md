@@ -82,3 +82,42 @@ praxis −0,6 (−1,2; 0,0), rolle, ergebnistraeger, erfahrungslernen, abhaengig
 Einzelne Köpfe tragen an dieser Probe fast nichts, der Verlust A − A′ entsteht aus der Summe. Lesegüte (erster Wert wie bekannt)
 je Kopf in auswertung.json („lesung“), niedrig etwa bei rolle (12,9 %), bewegungsmuster (14,2 %), uebung (21,2 %), reflexion
 (28,7 %) und abhaengigkeit (29,8 %).
+
+## Zerlegung von A − A′ (Rückfrage 1.1.2027)
+
+Zahlen: zerlegung.json. Gleiche 325 Fälle, gepaart, Kern 1af99eba (A und A′ wie oben nachgerechnet, gleiche Werte). Neue Paare
+für „passt gut“ (147) hat Sonnet 5.5 blind beurteilt; Deckung 99,8 bis 100 %.
+
+Varianten: A_ohne = A ohne die Köpfe, die in A belegt sind, aber kein Kopf des Stundenlesers (sonst gleich); A_erster = A_ohne mit
+je Merkmal nur dem ersten Wert; C1 = C, gelesene Elementmerkmale zusätzlich als Liste in merkmale (alle Werte mit p ≥ 0,3);
+C2 = C, erster Wert bei p ≥ 0,5 als Liste in merkmale; C3 = C plus die bekannten, nicht gelieferten Köpfe in der Form von A;
+C4 = C mit Schwelle 0,35 für die neun Felder.
+
+Nicht geliefert werden 17 Elementmerkmale, alle mit nur einem bekannten Wert: phasenfolge 97,2 % der Fälle, arbeitsteilung 61,5,
+granularitaet 49,8, beteiligung 49,5, sozialformwechsel 48,0, lernort 44,0, oeffentlichkeit 33,5; die übrigen zehn unter 8 %.
+phasenfolge ist fast konstant (83 % „teilweise“).
+
+| | Maß 1 | passt gut | gleicher Plan |
+|---|---|---|---|
+| A − A_ohne (nicht gelieferte Köpfe) | +2,4 (0,5; 4,5) | +0,5 (−0,4; 1,7) | 56,3 % |
+| A_ohne − A_erster (mehrere Werte) | 0,0 (−1,2; 1,1) | −0,3 (−1,0; 0,4) | 80,9 % |
+| A_erster − A′ (Form der Übergabe) | +1,9 (−0,6; 3,4) | +0,1 (−1,6; 1,5) | 31,1 % |
+| C1 − C (Mehrfachwerte p ≥ 0,3 als Liste) | −0,2 (−0,8; 0,0) | −0,3 (−1,1; 0,5) | 77,5 % |
+| C2 − C (erster Wert als Liste) | −0,9 (−2,1; 0,0) | −0,6 (−1,6; 0,4) | 74,8 % |
+| C3 − C (plus nicht gelieferte Köpfe, bekannt) | +0,4 (−2,5; 2,3) | −0,5 (−1,7; 0,6) | 51,7 % |
+| C4 − C (Schwelle 0,35) | 0,0 (0,0; 0,0) | 0,0 (−0,2; 0,3) | 97,8 % |
+
+Einzeln weggelassen (A gegen A ohne den Kopf, Maß 1): phasenfolge +1,5 (0,3; 3,1), sozialformwechsel +0,9 (−0,7; 1,8),
+granularitaet +0,4 (0,0; 1,1); arbeitsteilung, beteiligung, konzentration, lernort je +0,2; nachbereitung und oeffentlichkeit 0,0.
+phasenfolge trägt zugleich den stummen Impuls: ohne sie sinkt sein Anteil an den Plänen von 20,3 auf 15,4 %.
+
+Im Kurztext selbst gelesen (20 Fälle je Kopf, ja / indirekt / nein): sozialformwechsel 16 / 4 / 0, phasenfolge 14 / 4 / 2
+(aber fast konstant), granularitaet 12 / 2 / 6 (deckt sich meist mit der Zeitangabe), beteiligung 4 / 15 / 1 (folgt fast immer
+aus der Sozialform), arbeitsteilung 3 / 4 / 13 (meist nicht genannt, „gleich“ ist dann eine Annahme).
+
+Lesart: Der Abstand A − A′ ist kein Lesefehler. Gut die Hälfte kommt von nicht gelieferten Köpfen, davon das meiste von
+phasenfolge, einem fast konstanten Etikett der Stundenlesung; Mehrfachwerte zählen nicht; der Rest ist die Form der Übergabe und
+nicht gesichert. Auf gelesenen Merkmalen hilft keine der Varianten: Die Obergrenze eines Nachtrainings mit den fehlenden Köpfen
+(C3) liegt bei +0,4 Punkten, nicht gesichert, „passt gut“ −0,5. Listen statt Verteilung (C1, C2) und eine niedrigere Schwelle
+(C4) bringen nichts. An D2 wurde nichts gewählt. Saubere Lesungen des Stundenlesers auf Trainingsdaten (außerhalb seines
+Trainings) liegen nicht vor; eine Wahl von Schwelle oder Form aus Trainingsdaten bräuchte sie.

@@ -90,7 +90,10 @@ def vergleich(a, b):
 
 
 PAARE = [('A', 'C'), ('B', 'D'), ('A1', 'C'), ('B1', 'D'), ('A', 'A1'), ('B', 'B1'), ('A', 'B'), ('C', 'D'), ('A1', 'B1'),
-         ('W', 'C'), ('WB', 'D'), ('W', 'W+h0'), ('WB', 'WB+h0'), ('W', 'WB')]
+         ('W', 'C'), ('WB', 'D'), ('W', 'W+h0'), ('WB', 'WB+h0'), ('W', 'WB'),
+         # Zerlegung von A − A1 (Rückfrage 1.1.): nicht gelieferte Köpfe, nur erster Wert, Form; Varianten von C
+         ('A', 'A0'), ('A0', 'A0e'), ('A0e', 'A1'), ('C1', 'C'), ('C1:0.2', 'C'), ('C1:0.4', 'C'), ('C2', 'C'), ('C3', 'C'), ('C4', 'C'), ('A', 'C3')]
+PAARE += [('A', v) for v in sorted({v for r in R.values() for v in r}) if v.startswith('A-')]
 vor = sorted({v.split(':')[0] for v in VAR if ':' in v})
 for a, b in PAARE:
     if a in VAR and b in VAR:
