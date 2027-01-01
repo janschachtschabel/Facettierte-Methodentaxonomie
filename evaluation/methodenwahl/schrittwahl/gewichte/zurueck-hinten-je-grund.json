@@ -1,0 +1,69 @@
+{
+ "hinweis": "FMT_ZURUECK_HINTEN je Grund, nur an Trainingsdaten: 3.000 zufällige Trainingsabläufe (Seed 42; Maß 4, passt gut aus der Annotation, Bootstrap über Fälle) und 1.113 WLO-Trainingsbeiträge mit Text (Maß 1, passt gut; 8 neue Paare). Stand 585f0de1 + 19854bce, Anlass-Schalter aus, G6. Nach hinten nur: G1 stark (fehlendes Vorprodukt, nur passiv, Kurzmethode in langer Arbeitsphase, kein Lernstand); G2 fremde Handlung; G2k davon nur kooperative Kette ohne Partner- oder Gruppenform; G3 alle übrigen Gründe. Gegen Schalter aus. Die erste Fassung (alle Gründe) ist an der Kontrolle gescheitert (gewichte/zurueck-hinten.json). Nur Zählungen und Maße.",
+ "trainingsablaeufe": {
+  "G1": {
+   "plaene_geaendert": 0
+  },
+  "G2": {
+   "plaene_geaendert": 770,
+   "mass4": [
+    0.0,
+    -0.09,
+    0.09
+   ],
+   "passt_gut": [
+    -0.52,
+    -0.77,
+    -0.28
+   ],
+   "stummer_impuls": 0.0,
+   "neu": {
+    "unangeleitete-gruppenarbeit": 196,
+    "experiment": 184,
+    "messreihe-auswertung": 148
+   },
+   "weg": {
+    "rollenskript-leitfaden": 306,
+    "entdeckendes-lernen": 171,
+    "soll-ist-folgerung": 59
+   }
+  },
+  "G2k": {
+   "plaene_geaendert": 0
+  },
+  "G3": {
+   "plaene_geaendert": 210,
+   "mass4": [
+    0.01,
+    -0.03,
+    0.05
+   ],
+   "passt_gut": [
+    -0.01,
+    -0.14,
+    0.11
+   ],
+   "stummer_impuls": 0.0
+  }
+ },
+ "wlo_training": {
+  "G2k": {
+   "plaene_geaendert": 0
+  },
+  "G3": {
+   "plaene_geaendert": 37,
+   "mass1": [
+    -0.2,
+    -0.5,
+    0.0
+   ],
+   "passt_gut": [
+    0.0,
+    -0.2,
+    0.1
+   ],
+   "stummer_impuls": 0.0
+  }
+ },
+ "ergebnis": "keine Gruppe ist an beiden Quellen nirgends gesichert schlechter und irgendwo gesichert besser; keine zweite Fassung für die Kontrolle"
+}
