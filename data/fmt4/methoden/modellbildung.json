@@ -393,6 +393,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "classification.oeh_planning_tool",
       "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
       "rolle": "hinweis",
@@ -1033,6 +1042,40 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation"
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "fehlvorstellungen-sichtbar",
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "fehlvorstellungen-sichtbar",
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Festgehalten wird, was das Modell erklärt und was nicht.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "fehlvorstellungen-sichtbar",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

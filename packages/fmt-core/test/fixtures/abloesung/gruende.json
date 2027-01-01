@@ -2650,5 +2650,20 @@
     "id": "lernspiel",
     "grund": "a",
     "beleg": "Ausschluss für Sekundarstufe II und Erwachsenenbildung zurückgenommen, Wissensart konzepte ergänzt (Berichtigung 2027-01-01, H2)"
+  },
+  {
+    "id": "digitale-messwerterfassung",
+    "grund": "a",
+    "beleg": "Lernstand danach um „konzept-gesichert“ ergänzt: Zusammenhang wird ausgewertet und mit der Erwartung verglichen (Berichtigung 2027-01-01, Maßstab je Ziel)"
+  },
+  {
+    "id": "kriteriengeleitete-beobachtung",
+    "grund": "a",
+    "beleg": "Lernstand danach um „konzept-gesichert“ ergänzt: Befunde werden auf die Frage bezogen und gedeutet (Berichtigung 2027-01-01, Maßstab je Ziel)"
+  },
+  {
+    "id": "modellexperiment",
+    "grund": "a",
+    "beleg": "Lernstand danach um „konzept-gesichert“ ergänzt: Ergebnis wird auf das Original übertragen und geprüft (Berichtigung 2027-01-01, Maßstab je Ziel)"
   }
 ]

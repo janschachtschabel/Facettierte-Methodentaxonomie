@@ -327,6 +327,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "bedingung",
@@ -859,6 +868,42 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Die fachliche Deutung wird gemeinsam erarbeitet.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "vorwissen-aktiviert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

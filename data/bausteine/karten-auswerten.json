@@ -96,7 +96,9 @@
     "analysieren"
   ],
   "vorbedingung": [],
-  "nachbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
   "ungeeignetBeiStufe": [
     "elementar"
   ],

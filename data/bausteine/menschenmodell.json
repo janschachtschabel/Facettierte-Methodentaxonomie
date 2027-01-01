@@ -95,7 +95,9 @@
     "verstehen"
   ],
   "vorbedingung": [],
-  "nachbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
   "dauerMin": 20,
   "dauerMax": 60,
   "gruppeMin": 8,

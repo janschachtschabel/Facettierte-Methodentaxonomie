@@ -130,7 +130,7 @@ function messen(satz: string, m: any, fall: string, gruppe: string, c: any) {
 // WLO: Tabelle der Falte ohne den Fall.
 for (let f = 0; f < 5; f++) {
   const elementwahl = elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`)));
-  const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl };
+  const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl };
   const m = createMatcher(d, createValidator(d));
   for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`)).slice(0, n)) messen('wlo', m, c.fall, c.gruppe, c);
   console.log('WLO Falte', f, 'fertig');

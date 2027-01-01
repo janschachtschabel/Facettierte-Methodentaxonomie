@@ -106,7 +106,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
-    "lernstand-diagnostiziert"
+    "lernstand-diagnostiziert",
+    "fehlvorstellungen-sichtbar"
   ],
   "ungeeignetBeiStufe": [
     "elementar"

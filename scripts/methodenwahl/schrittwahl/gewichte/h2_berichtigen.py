@@ -44,6 +44,47 @@ ZIELE = [
     ('concept-cartoon', 'Widerstreitende Aussagen zu einem Phänomen werden abgewogen und bleiben offen.'),
     ('figurenimpuls', 'Die Figur bringt ein Problem mit, das beschrieben und aus ihrer Sicht geklärt wird.'),
 ]
+# Dieselbe Prüfung für zwei weitere Ziele, an allen Methoden mit passender Lernfunktion und nur nach dem Text der Durchführung.
+# Konzept gesichert: Lernende deuten, erklären oder vergleichen einen Zusammenhang, und der letzte Schritt hält die Erklärung, das Kriterium oder die Antwort fest
+# oder prüft sie. Nicht: reine Aufnahme (erklaervideo, storytelling), Sammeln und Ordnen (mind-mapping), vorläufiges Ergebnis (erotematik; vbe, in der Beispielreihe
+# „Dichte“ folgt der Konzeptaufbau erst danach), Hilfen (sprachvergleich), Üben, Produkte;
+# karikatur-bildanalyse (Entscheidung vom 26.11.2026: erschließt ein Problem; getrennt gemessen, mit der Angabe praktisch gleich).
+BELEG_KONZEPT = 'Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. '
+KONZEPT = [
+    ('demonstrationsexperiment', 'Die fachliche Deutung wird gemeinsam erarbeitet.'),
+    ('experiment', 'Die Auswertung wird auf das Konzept zurückbezogen.'),
+    ('schuelerlabor-frei', 'Die Ergebnisse werden mit den Fachkonzepten abgeglichen.'),
+    ('messreihe-auswertung', 'Der Zusammenhang wird formuliert und mit der Vermutung verglichen.'),
+    ('digitale-messwerterfassung', 'Der Zusammenhang wird ausgewertet und mit der Erwartung verglichen.'),
+    ('bedingung-veraendern', 'Die Wirkung der Änderung wird am Vergleich begründet.'),
+    ('modellbildung', 'Festgehalten wird, was das Modell erklärt und was nicht.'),
+    ('modellexperiment', 'Das Ergebnis wird auf das Original übertragen und geprüft.'),
+    ('menschenmodell', 'Das Spiel wird auf den echten Vorgang übertragen, mit Grenzen des Modells.'),
+    ('serious-game', 'Die Spielerfahrung wird mit dem Sachverhalt abgeglichen, wie bei der Computersimulation.'),
+    ('gedankenexperiment', 'Das Ergebnis wird auf das Konzept zurückbezogen.'),
+    ('versuchsprotokoll', 'Die Beobachtungen werden gedeutet und die Frage beantwortet.'),
+    ('kriteriengeleitete-beobachtung', 'Die Befunde werden auf die Frage bezogen und gedeutet.'),
+    ('diagramm-auswerten', 'Der Befund wird gedeutet und auf die Leitfrage bezogen.'),
+    ('karten-auswerten', 'Räumliche Muster werden erklärt, die Aussagekraft beurteilt.'),
+    ('quelleninterpretation', 'Die Quelle wird eingeordnet und für die Leitfrage beurteilt.'),
+    ('kontrastvergleich', 'Das Kriterium wird begründet und an einem dritten Beispiel geprüft.'),
+    ('wirkungskette', 'Jeder Pfeil wird begründet und die Kette geprüft, wie beim Ursache-Wirkungs-Diagramm.'),
+    ('zeitstrahl', 'Abstände, Dauer und Gleichzeitigkeit werden gedeutet.'),
+    ('parallelgruppen-synthese', 'Die Befunde werden zu einer gemeinsamen Antwort verbunden.'),
+    ('gruppenpuzzle', 'Es endet mit einer Sicherung für alle, wie das Partnerpuzzle.'),
+    ('klassendiskussion', 'Positionen und Hauptargumente werden gebündelt, wie beim Fishbowl.'),
+    ('amerikanische-debatte', 'Hauptargumente werden geordnet und reflektiert, wie beim Fishbowl.'),
+]
+# Fehlvorstellungen sichtbar (Lesart: Ausgangslage sichtbar): Alle legen ihre eigene Vorstellung, Vermutung oder Position offen, und sie ist für alle sichtbar,
+# bevor geklärt wird. Nicht: brainstorming (nicht alle), murmelgruppe, kugellager (nicht sichtbar), storytelling.
+BELEG_VORSTELLUNG = 'Gleicher Maßstab wie bei Placemat und Vier-Ecken-Methode. '
+VORSTELLUNG = [
+    ('vermutungen-sammeln', 'Eigene Vermutungen mit Grund werden unbewertet sichtbar festgehalten.'),
+    ('positionslinie', 'Alle zeigen ihre Position im Raum und begründen sie.'),
+    ('soziometrie-aufstellung', 'Alle zeigen Vorwissen, Erfahrung oder Haltung im Raum und begründen sie.'),
+    ('pinnwandmoderation', 'Die Beiträge aller hängen sichtbar an der Wand.'),
+    ('wortwolke', 'Die Antworten aller werden auf Lücken und Fehlvorstellungen hin besprochen.'),
+]
 # (Methode, neue Mindestdauer, Grund)
 DAUER = [
     ('messreihe-auswertung', 25, 'Eine kurze Messreihe oder die Auswertung vorgegebener Daten (Variante) füllt nur einen Schritt.'),
@@ -60,7 +101,10 @@ def main():
     def vermerke(p, eintrag):
         p.setdefault('provenienz', {}).setdefault('korrekturen_4_0', []).append(eintrag)
 
-    ziele = [(m, 'learning_state.produces', [], ['problem-erschlossen'], BELEG_ZIEL + grund) for m, grund in ZIELE]
+    ziele = [(m, 'learning_state.produces', [], [ziel], beleg + grund)
+             for ziel, beleg, liste in (('problem-erschlossen', BELEG_ZIEL, ZIELE), ('konzept-gesichert', BELEG_KONZEPT, KONZEPT),
+                                        ('fehlvorstellungen-sichtbar', BELEG_VORSTELLUNG, VORSTELLUNG))
+             for m, grund in liste]
     for m, facette, weg, dazu, grund in [(*a[:4], BELEG + a[4]) for a in AUSSAGEN] + ziele:
         p = hole(m)
         alt = [a for a in p['aussagen'] if a['facette'] == facette and a['stand'] == 'aktiv']
@@ -68,8 +112,8 @@ def main():
         neu = [w for w in dazu if w not in [a['wert'] for a in alt]]
         if not raus and not neu:
             continue
-        muster = {k: v for k, v in alt[0].items() if k in ('rolle', 'kraft')}
-        stelle = p['aussagen'].index(alt[-1]) + 1
+        muster = {k: v for k, v in alt[0].items() if k in ('rolle', 'kraft')} if alt else {'rolle': 'angebot'}
+        stelle = p['aussagen'].index(alt[-1]) + 1 if alt else len(p['aussagen'])
         p['aussagen'][stelle:stelle] = [{'facette': facette, 'wert': w, **muster, 'stand': 'aktiv', 'review': 'entwurf', 'quelle': 'entscheidung:claude', 'entschieden_von': 'claude'} for w in neu]
         p['aussagen'] = [a for a in p['aussagen'] if not any(a is r for r in raus)]
         jetzt = [a['wert'] for a in p['aussagen'] if a['facette'] == facette and a['stand'] == 'aktiv']

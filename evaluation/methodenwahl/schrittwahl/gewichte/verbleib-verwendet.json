@@ -1,0 +1,1379 @@
+{
+ "hinweis": "Verbleib der verwendeten Einzelmethoden der WLO-Trainingsbeiträge (1.113, nur Training), Stand main 32e7ef44 ohne Merkmalfaktoren (G6), M1 mit Text. Je verwendete Methode die erste Hürde: im Plan; vor dem Sieger versucht und verworfen (Ziel des Schritts, Ablaufregel, Zeit); frei, aber nach Wert hinten; gesperrt (Stunden-, Schritt-, Planzeit); an keinem Schritt Kandidat. Nur Zählungen.",
+ "verwendete_einzelmethoden": 1717,
+ "huerden": {
+  "im_plan": [
+   442,
+   25.7
+  ],
+  "frei_nach_wert_hinten": [
+   403,
+   23.5
+  ],
+  "an_keinem_schritt_kandidat": [
+   295,
+   17.2
+  ],
+  "vor_dem_sieger_verworfen_ziel_verfehlt": [
+   202,
+   11.8
+  ],
+  "gesperrt_stundenzeit": [
+   136,
+   7.9
+  ],
+  "gesperrt_schrittzeit": [
+   90,
+   5.2
+  ],
+  "gesperrt_zeit_im_plan": [
+   81,
+   4.7
+  ],
+  "vor_dem_sieger_verworfen_ablaufregel": [
+   63,
+   3.7
+  ],
+  "vor_dem_sieger_verworfen_zu_viel_zeit": [
+   5,
+   0.3
+  ]
+ },
+ "ziel_verfehlt_je_ziel_und_methode": [
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "klassendiskussion",
+   "anzahl": 14,
+   "anbieter": 4
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "karikatur-bildanalyse",
+   "anzahl": 13,
+   "anbieter": 4
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "diagramm-auswerten",
+   "anzahl": 12,
+   "anbieter": 5
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "mind-mapping",
+   "anzahl": 10,
+   "anbieter": 6
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "karikatur-bildanalyse",
+   "anzahl": 10,
+   "anbieter": 2
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "demonstrationsexperiment",
+   "anzahl": 9,
+   "anbieter": 5
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "bild-leitfrage",
+   "anzahl": 8,
+   "anbieter": 3
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "erklaervideo",
+   "anzahl": 8,
+   "anbieter": 5
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "demonstrationsexperiment",
+   "anzahl": 8,
+   "anbieter": 4
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "demonstrationsexperiment",
+   "anzahl": 8,
+   "anbieter": 5
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "klassendiskussion",
+   "anzahl": 7,
+   "anbieter": 5
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "vermutungen-sammeln",
+   "anzahl": 7,
+   "anbieter": 2
+  },
+  {
+   "ziel": "vorwissen-aktiviert",
+   "methode": "gespraechskreis",
+   "anzahl": 6,
+   "anbieter": 3
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "klassendiskussion",
+   "anzahl": 6,
+   "anbieter": 5
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "bedingung-veraendern",
+   "anzahl": 5,
+   "anbieter": 3
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "wirkungskette",
+   "anzahl": 5,
+   "anbieter": 3
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "stummer-impuls",
+   "anzahl": 4,
+   "anbieter": 3
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "bild-leitfrage",
+   "anzahl": 4,
+   "anbieter": 3
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "gespraechskreis",
+   "anzahl": 3,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "pinnwandmoderation",
+   "anzahl": 3,
+   "anbieter": 2
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "rollenspiel",
+   "anzahl": 3,
+   "anbieter": 2
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "partnerarbeit",
+   "anzahl": 3,
+   "anbieter": 3
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "storytelling",
+   "anzahl": 3,
+   "anbieter": 2
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "placemat",
+   "anzahl": 3,
+   "anbieter": 3
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "gespraechskreis",
+   "anzahl": 3,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "aussagen-pruefen",
+   "anzahl": 3,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "brainstorming",
+   "anzahl": 3,
+   "anbieter": 3
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "tps",
+   "anzahl": 2,
+   "anbieter": 1
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "tps",
+   "anzahl": 2,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "gefuehlskarten",
+   "anzahl": 2,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "storytelling",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "lernen-reflektiert",
+   "methode": "gefuehlskarten",
+   "anzahl": 2,
+   "anbieter": 1
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "meldekette",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "meldekette",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "kriterienurteil",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "mind-mapping",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "bedingung-veraendern",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "loesungsversuche",
+   "methode": "ankerfall",
+   "anzahl": 2,
+   "anbieter": 1
+  },
+  {
+   "ziel": "wissen-konsolidiert",
+   "methode": "informationsluecke",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "partnerarbeit",
+   "anzahl": 2,
+   "anbieter": 2
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "ergebnissicherung-plenum",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "ampelspiel",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "vorwissen-aktiviert",
+   "methode": "gefuehlskarten",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "referat",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "lehrfilm-rezeption",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "stummer-impuls",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "placemat",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "tps",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "stilleuebung",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "lernen-reflektiert",
+   "methode": "abrufquiz",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "redestabrunde",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "entscheidungsmatrix",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "impulsreferat",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "quelleninterpretation",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "serious-game",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "serious-game",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "modellexperiment",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "gedankenexperiment",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "gebundene-musik-rhythmus",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "gebundene-musik-rhythmus",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "lernen-reflektiert",
+   "methode": "live-abstimmung",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "lernen-reflektiert",
+   "methode": "position-vorher-nachher",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "lernstand-diagnostiziert",
+   "methode": "loesung-selbst-pruefen",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "impulsreferat",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "loesungsversuche",
+   "methode": "bedingung-veraendern",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "bewegungslied-geschichte",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "informationsluecke",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "wissen-konsolidiert",
+   "methode": "bewegungslied-geschichte",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "wissen-konsolidiert",
+   "methode": "mind-mapping",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "selbstevaluation-bogen",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "hoeren-hoerauftraege",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "loesungsversuche",
+   "methode": "dauer-intervallmethode",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "kontrastvergleich",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "elevator-pitch",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "gespraechskreis",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "fehlvorstellungen-sichtbar",
+   "methode": "blitzlicht",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "wissen-konsolidiert",
+   "methode": "bewegungsparcours-primar",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "problem-erschlossen",
+   "methode": "sinneserkundung",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "sinneserkundung",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "bild-leitfrage",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "wissen-konsolidiert",
+   "methode": "vorhersage-aufgabe",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "erstwissen-ungesichert",
+   "methode": "gedankenexperiment",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "transfer-gezeigt",
+   "methode": "kugellager",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "konzept-gesichert",
+   "methode": "lernplakat",
+   "anzahl": 1,
+   "anbieter": 1
+  },
+  {
+   "ziel": "prozedur-gelaeufig",
+   "methode": "fehleranalyse",
+   "anzahl": 1,
+   "anbieter": 1
+  }
+ ],
+ "nie_kandidat_je_methode": [
+  {
+   "methode": "karikatur-bildanalyse",
+   "anzahl": 27,
+   "anbieter": 9,
+   "ketten": {
+    "quellenarbeit": 12,
+    "text-medienanalyse": 7,
+    "konzeptaufbau": 3,
+    "urteilsbildung": 3,
+    "rezeption": 1,
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "brainstorming",
+   "anzahl": 24,
+   "anbieter": 9,
+   "ketten": {
+    "erfahrung": 5,
+    "konzeptaufbau": 5,
+    "kooperatives-lernen": 4,
+    "urteilsbildung": 3,
+    "text-medienanalyse": 2,
+    "quellenarbeit": 2,
+    "rezeption": 1,
+    "fuenf-e": 1,
+    "recherche": 1
+   }
+  },
+  {
+   "methode": "planspiel",
+   "anzahl": 15,
+   "anbieter": 11,
+   "ketten": {
+    "simulation": 13,
+    "problemloesen": 1,
+    "kooperatives-lernen": 1
+   }
+  },
+  {
+   "methode": "lernplakat",
+   "anzahl": 14,
+   "anbieter": 4,
+   "ketten": {
+    "recherche": 4,
+    "konzeptaufbau": 3,
+    "erkundung": 2,
+    "kooperatives-lernen": 2,
+    "produktion": 1,
+    "text-medienanalyse": 1,
+    "urteilsbildung": 1
+   }
+  },
+  {
+   "methode": "stationenlernen",
+   "anzahl": 12,
+   "anbieter": 9,
+   "ketten": {
+    "experiment": 4,
+    "erfahrung": 3,
+    "konzeptaufbau": 1,
+    "recherche": 1,
+    "vollstaendige-handlung": 1,
+    "urteilsbildung": 1,
+    "erkundung": 1
+   }
+  },
+  {
+   "methode": "exkursion",
+   "anzahl": 11,
+   "anbieter": 5,
+   "ketten": {
+    "erkundung": 9,
+    "konzeptaufbau": 2
+   }
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "anzahl": 10,
+   "anbieter": 5,
+   "ketten": {
+    "produktion": 3,
+    "projektlernen": 2,
+    "kooperatives-lernen": 1,
+    "rezeption": 1,
+    "design-zyklus": 1,
+    "konzeptaufbau": 1,
+    "problemloesen": 1
+   }
+  },
+  {
+   "methode": "kreatives-schreiben",
+   "anzahl": 10,
+   "anbieter": 7,
+   "ketten": {
+    "produktion": 3,
+    "urteilsbildung": 3,
+    "konzeptaufbau": 2,
+    "quellenarbeit": 1,
+    "recherche": 1
+   }
+  },
+  {
+   "methode": "scaffolding-hilfen",
+   "anzahl": 10,
+   "anbieter": 7,
+   "ketten": {
+    "experiment": 3,
+    "konzeptaufbau": 2,
+    "faktenwissen": 1,
+    "prozedur": 1,
+    "recherche": 1,
+    "design-zyklus": 1,
+    "fuenf-e": 1
+   }
+  },
+  {
+   "methode": "satzmuster-redemittel",
+   "anzahl": 7,
+   "anbieter": 6,
+   "ketten": {
+    "sprechen": 4,
+    "produktion": 1,
+    "urteilsbildung": 1,
+    "faktenwissen": 1
+   }
+  },
+  {
+   "methode": "heimexperiment",
+   "anzahl": 7,
+   "anbieter": 1,
+   "ketten": {
+    "experiment": 7
+   }
+  },
+  {
+   "methode": "fallstudie",
+   "anzahl": 5,
+   "anbieter": 2,
+   "ketten": {
+    "problemloesen": 2,
+    "konzeptaufbau": 1,
+    "kooperatives-lernen": 1,
+    "urteilsbildung": 1
+   }
+  },
+  {
+   "methode": "positionslinie",
+   "anzahl": 5,
+   "anbieter": 4,
+   "ketten": {
+    "text-medienanalyse": 1,
+    "recherche": 1,
+    "erfahrung": 1,
+    "urteilsbildung": 1,
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "erklaervideo",
+   "anzahl": 5,
+   "anbieter": 4,
+   "ketten": {
+    "konzeptaufbau": 4,
+    "quellenarbeit": 1
+   }
+  },
+  {
+   "methode": "quellenkritik-faktencheck",
+   "anzahl": 5,
+   "anbieter": 4,
+   "ketten": {
+    "recherche": 4,
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "vorhersage-aufgabe",
+   "anzahl": 4,
+   "anbieter": 4,
+   "ketten": {
+    "konzeptaufbau": 4
+   }
+  },
+  {
+   "methode": "videoprojekt",
+   "anzahl": 4,
+   "anbieter": 3,
+   "ketten": {
+    "produktion": 3,
+    "erfahrung": 1
+   }
+  },
+  {
+   "methode": "digitale-messwerterfassung",
+   "anzahl": 4,
+   "anbieter": 4,
+   "ketten": {
+    "experiment": 4
+   }
+  },
+  {
+   "methode": "gruppenpuzzle",
+   "anzahl": 4,
+   "anbieter": 3,
+   "ketten": {
+    "simulation": 2,
+    "urteilsbildung": 1,
+    "recherche": 1
+   }
+  },
+  {
+   "methode": "live-coding-uebung",
+   "anzahl": 4,
+   "anbieter": 4,
+   "ketten": {
+    "design-zyklus": 2,
+    "vollstaendige-handlung": 1,
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "world-cafe",
+   "anzahl": 3,
+   "anbieter": 3,
+   "ketten": {
+    "auftakt": 1,
+    "erfahrung": 1,
+    "kooperatives-lernen": 1
+   }
+  },
+  {
+   "methode": "erlebnispaedagogik",
+   "anzahl": 3,
+   "anbieter": 3,
+   "ketten": {
+    "produktion": 1,
+    "erfahrung": 1,
+    "spielbasiert": 1
+   }
+  },
+  {
+   "methode": "stop-motion-erklaerfilm",
+   "anzahl": 3,
+   "anbieter": 3,
+   "ketten": {
+    "produktion": 2,
+    "experiment": 1
+   }
+  },
+  {
+   "methode": "lernpodcast-hoeren",
+   "anzahl": 3,
+   "anbieter": 3,
+   "ketten": {
+    "urteilsbildung": 2,
+    "quellenarbeit": 1
+   }
+  },
+  {
+   "methode": "webquest",
+   "anzahl": 3,
+   "anbieter": 3,
+   "ketten": {
+    "recherche": 2,
+    "kooperatives-lernen": 1
+   }
+  },
+  {
+   "methode": "bildkarten-zuordnung",
+   "anzahl": 3,
+   "anbieter": 3,
+   "ketten": {
+    "experiment": 1,
+    "spielbasiert": 1,
+    "erfahrung": 1
+   }
+  },
+  {
+   "methode": "planspiel-simulation-computer",
+   "anzahl": 3,
+   "anbieter": 2,
+   "ketten": {
+    "konzeptaufbau": 2,
+    "experiment": 1
+   }
+  },
+  {
+   "methode": "live-abstimmung",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "rezeption": 1,
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "gespraechskreis",
+   "anzahl": 2,
+   "anbieter": 1,
+   "ketten": {
+    "erfahrung": 1,
+    "urteilsbildung": 1
+   }
+  },
+  {
+   "methode": "strukturierte-gruppenreflexion",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "spielbasiert": 1,
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "szenische-interpretation",
+   "anzahl": 2,
+   "anbieter": 1,
+   "ketten": {
+    "rezeption": 2
+   }
+  },
+  {
+   "methode": "experteninterview",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "erfahrung": 1,
+    "erkundung": 1
+   }
+  },
+  {
+   "methode": "gerichtssimulation",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "urteilsbildung": 1,
+    "kooperatives-lernen": 1
+   }
+  },
+  {
+   "methode": "schreiben-mit-schreibrahmen",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "rezeption": 1,
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "vier-ecken-methode",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "problemloesen": 1,
+    "erfahrung": 1
+   }
+  },
+  {
+   "methode": "standbild",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "produktion": 1,
+    "simulation": 1
+   }
+  },
+  {
+   "methode": "multiple-choice-test",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "konzeptaufbau": 1,
+    "diagnostizieren-foerdern": 1
+   }
+  },
+  {
+   "methode": "referenz-selbstabgleich",
+   "anzahl": 2,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 2
+   }
+  },
+  {
+   "methode": "klassenspaziergang",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "erfahrung": 1,
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "darstellungswechsel",
+   "anzahl": 2,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 2
+   }
+  },
+  {
+   "methode": "bewegungsspiel-signal",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "spielbasiert": 2
+   }
+  },
+  {
+   "methode": "pro-contra-debatte",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "urteilsbildung": 2
+   }
+  },
+  {
+   "methode": "rollenspiel",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "urteilsbildung": 1,
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "demonstrationsexperiment",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "konzeptaufbau": 1,
+    "experiment": 1
+   }
+  },
+  {
+   "methode": "kartierung",
+   "anzahl": 2,
+   "anbieter": 1,
+   "ketten": {
+    "problemloesen": 1,
+    "recherche": 1
+   }
+  },
+  {
+   "methode": "materialarbeit-enaktiv",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "prozedur": 1,
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "konzeptaufbau": 1,
+    "experiment": 1
+   }
+  },
+  {
+   "methode": "zielsetzung-planungsbogen",
+   "anzahl": 2,
+   "anbieter": 2,
+   "ketten": {
+    "projektlernen": 1,
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "reflexionsprompt",
+   "anzahl": 2,
+   "anbieter": 1,
+   "ketten": {
+    "erfahrung": 2
+   }
+  },
+  {
+   "methode": "punktabfrage",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "erkundung": 1
+   }
+  },
+  {
+   "methode": "bisoziation",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "erfahrung": 1
+   }
+  },
+  {
+   "methode": "wortwolke",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "erfahrung": 1
+   }
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "sel-regulation": 1
+   }
+  },
+  {
+   "methode": "kompetenzraster-checkliste",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "prozedur": 1
+   }
+  },
+  {
+   "methode": "parlamentssimulation",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "simulation": 1
+   }
+  },
+  {
+   "methode": "peer-assessment",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "problemloesen": 1
+   }
+  },
+  {
+   "methode": "hoeren-und-handeln",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "prozedur": 1
+   }
+  },
+  {
+   "methode": "makerspace-tueftelwerkstatt",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "musik-bewegung-hoeren",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "rezeption": 1
+   }
+  },
+  {
+   "methode": "position-vorher-nachher",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "urteilsbildung": 1
+   }
+  },
+  {
+   "methode": "reverse-brainstorming",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "design-thinking",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "design-zyklus": 1
+   }
+  },
+  {
+   "methode": "referat",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "recherche": 1
+   }
+  },
+  {
+   "methode": "lehrfilm-rezeption",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "flipped-qa": 1
+   }
+  },
+  {
+   "methode": "pruefen-mit-checkliste",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "vollstaendige-handlung": 1
+   }
+  },
+  {
+   "methode": "klassen-glossar",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "vorlesung-klassisch",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "experiment",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "experiment": 1
+   }
+  },
+  {
+   "methode": "gamification",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "spielbasiert": 1
+   }
+  },
+  {
+   "methode": "lern-bingo",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "spielbasiert": 1
+   }
+  },
+  {
+   "methode": "lernspiel",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "spielbasiert": 1
+   }
+  },
+  {
+   "methode": "klanggeschichte",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "netzplantechnik-projekt",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "projektlernen": 1
+   }
+  },
+  {
+   "methode": "peer-feedback-rubric",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "hoeren-hoerauftraege",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "werkstattunterricht",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "fuenf-e": 1
+   }
+  },
+  {
+   "methode": "modellexperiment",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "elevator-pitch",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "projektlernen": 1
+   }
+  },
+  {
+   "methode": "lerntagebuch",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "vollstaendige-handlung": 1
+   }
+  },
+  {
+   "methode": "fuenf-finger-feedback",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "pair-programming",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "prozedur": 1
+   }
+  },
+  {
+   "methode": "schnitzeljagd",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "spielbasiert": 1
+   }
+  },
+  {
+   "methode": "fantasiereise",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "erkundung": 1
+   }
+  },
+  {
+   "methode": "umfrage",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "rezeption": 1
+   }
+  },
+  {
+   "methode": "kugellager",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "spielbasiert": 1
+   }
+  },
+  {
+   "methode": "museumsgang",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "prozedur": 1
+   }
+  },
+  {
+   "methode": "podcast-produktion",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "produktion": 1
+   }
+  },
+  {
+   "methode": "zukunftswerkstatt",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "erfahrung": 1
+   }
+  },
+  {
+   "methode": "freie-internetrecherche",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "recherche": 1
+   }
+  },
+  {
+   "methode": "quelleninterpretation",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "quellenarbeit": 1
+   }
+  },
+  {
+   "methode": "tafelabschrift-abschreiben",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "konzeptaufbau": 1
+   }
+  },
+  {
+   "methode": "aufwaermen",
+   "anzahl": 1,
+   "anbieter": 1,
+   "ketten": {
+    "erfahrung": 1
+   }
+  }
+ ]
+}

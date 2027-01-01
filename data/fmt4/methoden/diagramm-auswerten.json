@@ -369,6 +369,15 @@
       "quelle": "fmt3:synthetische_szenarien"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "angebot",
@@ -672,6 +681,30 @@
           {
             "facette": "task.solution_path",
             "wert": "path.selectable",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Der Befund wird gedeutet und auf die Leitfrage bezogen.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
             "rolle": "angebot",
             "stand": "aktiv",
             "review": "entwurf",

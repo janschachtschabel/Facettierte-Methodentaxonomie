@@ -101,7 +101,8 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [
-    "problem-erschlossen"
+    "problem-erschlossen",
+    "konzept-gesichert"
   ],
   "ungeeignetBeiStufe": [
     "elementar"

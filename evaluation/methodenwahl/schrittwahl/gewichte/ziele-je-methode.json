@@ -1,0 +1,626 @@
+{
+ "hinweis": "PR 215 „Ziele je Methode“ (Commit d207b95f, 23 Methoden sichern konzept-gesichert, 5 machen fehlvorstellungen-sichtbar) gegen main 5e1e9028 (G6 je Falte). Z1 = Commit, Z2 = Z1 und karikatur-bildanalyse mit konzept-gesichert (nur im Messstand). Training: 1.113 WLO-Trainingsbeiträge mit Text, 370 neue Paare blind beurteilt (Sonnet), Bootstrap über Anbieter, kreuzweise Hälften. Kontrolle: 6.863 zurückgehaltene Abläufe (Maß 4, passt gut aus der Annotation), D2 325 Fälle mit Text, GeistBERT C und D (Betrieb). Nur Zählungen und Maße. In den D2-Einträgen heißt „heute“ main 5e1e9028 (G6).",
+ "training": {
+  "Z1": {
+   "plaene_geaendert": 372,
+   "mass1": [
+    2.7,
+    1.0,
+    4.1
+   ],
+   "passt_gut": [
+    -0.6,
+    -1.5,
+    0.2
+   ],
+   "passt_gut_abs": [
+    42.2,
+    41.6
+   ],
+   "haelfte_A": {
+    "mass1": [
+     2.6,
+     0.0,
+     4.2
+    ],
+    "passt_gut": [
+     -0.5,
+     -1.5,
+     0.0
+    ]
+   },
+   "haelfte_B": {
+    "mass1": [
+     2.9,
+     0.7,
+     5.2
+    ],
+    "passt_gut": [
+     -0.6,
+     -2.4,
+     1.0
+    ]
+   },
+   "stummer_impuls": 0.0,
+   "vielfalt": [
+    178,
+    182
+   ],
+   "kette_anders": 0,
+   "schrittzahl_anders": 5,
+   "minuten_anders": 11,
+   "geaendert_an_stelle": {
+    "1": 122,
+    "2": 117,
+    "3": 222,
+    "4": 24,
+    "5": 5,
+    "6": 1
+   }
+  },
+  "Z2": {
+   "plaene_geaendert": 375,
+   "mass1": [
+    3.0,
+    1.3,
+    4.4
+   ],
+   "passt_gut": [
+    -0.5,
+    -1.5,
+    0.4
+   ],
+   "passt_gut_abs": [
+    42.2,
+    41.8
+   ],
+   "haelfte_A": {
+    "mass1": [
+     3.1,
+     0.3,
+     4.7
+    ],
+    "passt_gut": [
+     -0.3,
+     -1.4,
+     0.3
+    ]
+   },
+   "haelfte_B": {
+    "mass1": [
+     3.0,
+     0.8,
+     5.3
+    ],
+    "passt_gut": [
+     -0.6,
+     -2.4,
+     1.0
+    ]
+   },
+   "stummer_impuls": 0.0,
+   "vielfalt": [
+    178,
+    183
+   ],
+   "kette_anders": 0,
+   "schrittzahl_anders": 5,
+   "minuten_anders": 11,
+   "geaendert_an_stelle": {
+    "1": 122,
+    "2": 130,
+    "3": 224,
+    "4": 28,
+    "5": 5,
+    "6": 1
+   }
+  },
+  "neu_im_plan_Z2_gut_von": {
+   "vermutungen-sammeln": [
+    36,
+    119
+   ],
+   "rollenskript-leitfaden": [
+    0,
+    69
+   ],
+   "klassendiskussion": [
+    27,
+    62
+   ],
+   "diagramm-auswerten": [
+    10,
+    32
+   ],
+   "kontrastvergleich": [
+    9,
+    30
+   ],
+   "quelleninterpretation": [
+    8,
+    20
+   ],
+   "transferaufgabe": [
+    4,
+    18
+   ],
+   "partnerarbeit": [
+    7,
+    16
+   ],
+   "karikatur-bildanalyse": [
+    14,
+    14
+   ],
+   "wirkungskette": [
+    5,
+    14
+   ]
+  },
+  "weg_aus_dem_plan_Z2_gut_von": {
+   "tps": [
+    39,
+    83
+   ],
+   "bedingung-veraendern": [
+    11,
+    58
+   ],
+   "lehrgespraech": [
+    30,
+    55
+   ],
+   "ergebnissicherung-plenum": [
+    15,
+    39
+   ],
+   "codierendes-lesen": [
+    12,
+    26
+   ],
+   "gruppenarbeit-klassisch": [
+    6,
+    21
+   ],
+   "feynman-methode": [
+    0,
+    19
+   ],
+   "blitz-anwendung": [
+    1,
+    15
+   ],
+   "vorhersage-aufgabe": [
+    10,
+    14
+   ],
+   "bildkarten-zuordnung": [
+    6,
+    13
+   ]
+  },
+  "rollenskript_ursache": "Kette experiment, Schritt x3: rollenskript-leitfaden steht vorn in der Regelordnung und ist vom Ordnen nach Wert ausgenommen (spezialisiert, fremde Handlung). Bisher verwarf R-03 es (Vorbedingung erstwissen-ungesichert fehlte); experiment sichert an x2 jetzt konzept-gesichert, damit ist die Vorbedingung erfüllt. Gegenprobe an 20 Fällen: ohne die neue Angabe bei experiment 20 von 20 wie heute, ohne die bei bedingung-veraendern 0 von 20."
+ },
+ "kontrolle_zurueckgehalten": {
+  "Z1": {
+   "G6_heute": {
+    "mass4": [
+     18.5,
+     18.1,
+     18.9
+    ],
+    "mass2_passt_gut": [
+     68.4,
+     67.7,
+     69.1
+    ],
+    "mass2_deckung": 54.4,
+    "stummer_impuls_anteil_plaene": 5.9,
+    "verschiedene_methoden": 241
+   },
+   "Z1": {
+    "mass4": [
+     18.5,
+     18.1,
+     18.9
+    ],
+    "mass2_passt_gut": [
+     68.4,
+     67.7,
+     69.1
+    ],
+    "mass2_deckung": 56.2,
+    "stummer_impuls_anteil_plaene": 5.9,
+    "verschiedene_methoden": 239,
+    "mass4_gegen_G6": [
+     -0.0,
+     -0.2,
+     0.1
+    ],
+    "mass2_gegen_G6_je_fall": [
+     -0.2,
+     -0.4,
+     0.1
+    ],
+    "stummer_impuls_gegen_G6": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schritte_gegen_G6": [
+     -0.01,
+     -0.01,
+     -0.0
+    ],
+    "plan_gleich": 81.3
+   }
+  },
+  "Z2": {
+   "G6_heute": {
+    "mass4": [
+     18.5,
+     18.1,
+     18.9
+    ],
+    "mass2_passt_gut": [
+     68.4,
+     67.7,
+     69.1
+    ],
+    "mass2_deckung": 54.4,
+    "stummer_impuls_anteil_plaene": 5.9,
+    "verschiedene_methoden": 241
+   },
+   "Z2": {
+    "mass4": [
+     18.5,
+     18.1,
+     18.9
+    ],
+    "mass2_passt_gut": [
+     68.4,
+     67.7,
+     69.1
+    ],
+    "mass2_deckung": 56.2,
+    "stummer_impuls_anteil_plaene": 5.9,
+    "verschiedene_methoden": 240,
+    "mass4_gegen_G6": [
+     -0.0,
+     -0.2,
+     0.1
+    ],
+    "mass2_gegen_G6_je_fall": [
+     -0.2,
+     -0.4,
+     0.1
+    ],
+    "stummer_impuls_gegen_G6": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "schritte_gegen_G6": [
+     -0.01,
+     -0.01,
+     -0.0
+    ],
+    "plan_gleich": 81.2
+   }
+  }
+ },
+ "kontrolle_d2_gegen_G6": {
+  "Z1": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     27.6,
+     23.3,
+     32.3
+    ],
+    "mass1_Z1": [
+     30.6,
+     26.1,
+     35.5
+    ],
+    "mass1_gegen_heute": [
+     3.0,
+     1.2,
+     4.5
+    ],
+    "passt_gut_heute": [
+     35.9,
+     33.2,
+     38.1
+    ],
+    "passt_gut_Z1": [
+     36.2,
+     33.7,
+     38.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.3,
+     -0.6,
+     1.5
+    ],
+    "deckung_heute": 1472,
+    "deckung_Z1": 1472,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     7.4,
+     7.4
+    ],
+    "vielfalt": [
+     135,
+     134
+    ],
+    "plan_gleich": 70.8
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     21.6,
+     18.2,
+     26.3
+    ],
+    "mass1_Z1": [
+     23.6,
+     19.6,
+     28.2
+    ],
+    "mass1_gegen_heute": [
+     1.9,
+     0.6,
+     3.7
+    ],
+    "passt_gut_heute": [
+     33.2,
+     29.9,
+     36.5
+    ],
+    "passt_gut_Z1": [
+     33.6,
+     30.4,
+     36.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.3,
+     -0.4,
+     1.5
+    ],
+    "deckung_heute": 1478,
+    "deckung_Z1": 1478,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     1.8,
+     1.8
+    ],
+    "vielfalt": [
+     120,
+     119
+    ],
+    "plan_gleich": 78.5
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     20.1,
+     17.1,
+     23.8
+    ],
+    "mass1_Z1": [
+     21.8,
+     18.7,
+     25.9
+    ],
+    "mass1_gegen_heute": [
+     1.7,
+     0.5,
+     3.4
+    ],
+    "passt_gut_heute": [
+     33.4,
+     30.0,
+     36.1
+    ],
+    "passt_gut_Z1": [
+     33.4,
+     30.3,
+     36.4
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     -1.0,
+     1.6
+    ],
+    "deckung_heute": 1385,
+    "deckung_Z1": 1385,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     1.5,
+     1.5
+    ],
+    "vielfalt": [
+     125,
+     122
+    ],
+    "plan_gleich": 75.1
+   }
+  },
+  "Z2": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     27.6,
+     23.3,
+     32.3
+    ],
+    "mass1_Z2": [
+     30.8,
+     26.1,
+     35.8
+    ],
+    "mass1_gegen_heute": [
+     3.2,
+     1.2,
+     4.9
+    ],
+    "passt_gut_heute": [
+     35.9,
+     33.2,
+     38.1
+    ],
+    "passt_gut_Z2": [
+     36.3,
+     33.7,
+     38.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.4,
+     -0.5,
+     1.5
+    ],
+    "deckung_heute": 1472,
+    "deckung_Z2": 1472,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     7.4,
+     7.4
+    ],
+    "vielfalt": [
+     135,
+     134
+    ],
+    "plan_gleich": 70.8
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     21.6,
+     18.2,
+     26.3
+    ],
+    "mass1_Z2": [
+     23.6,
+     19.6,
+     28.2
+    ],
+    "mass1_gegen_heute": [
+     1.9,
+     0.6,
+     3.7
+    ],
+    "passt_gut_heute": [
+     33.2,
+     29.9,
+     36.5
+    ],
+    "passt_gut_Z2": [
+     33.6,
+     30.4,
+     36.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.3,
+     -0.4,
+     1.5
+    ],
+    "deckung_heute": 1478,
+    "deckung_Z2": 1478,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     1.8,
+     1.8
+    ],
+    "vielfalt": [
+     120,
+     119
+    ],
+    "plan_gleich": 78.5
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     20.1,
+     17.1,
+     23.8
+    ],
+    "mass1_Z2": [
+     21.8,
+     18.7,
+     25.9
+    ],
+    "mass1_gegen_heute": [
+     1.7,
+     0.5,
+     3.4
+    ],
+    "passt_gut_heute": [
+     33.4,
+     30.0,
+     36.1
+    ],
+    "passt_gut_Z2": [
+     33.4,
+     30.3,
+     36.4
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     -1.0,
+     1.6
+    ],
+    "deckung_heute": 1385,
+    "deckung_Z2": 1385,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     1.5,
+     1.5
+    ],
+    "vielfalt": [
+     125,
+     122
+    ],
+    "plan_gleich": 75.1
+   }
+  }
+ },
+ "kontrolle_d2_Z1_gegen_Z2": {
+  "text": {
+   "mass1_gegen_heute": [
+    -0.2,
+    -0.6,
+    0.0
+   ],
+   "passt_gut_gegen_heute": [
+    -0.1,
+    -0.2,
+    0.0
+   ]
+  },
+  "geistbert_C": {
+   "mass1_gegen_heute": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "passt_gut_gegen_heute": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "geistbert_D_betrieb": {
+   "mass1_gegen_heute": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "passt_gut_gegen_heute": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

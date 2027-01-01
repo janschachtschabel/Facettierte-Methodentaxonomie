@@ -192,8 +192,14 @@ export function nachMethodenwert<T extends Baustein>(
   /** Gelernter Phasenteil mit der Stelle des Schritts (phasenteil.ts); ohne ihn Stundenwert + Phasenwert wie bisher. */
   phase?: PhaseFuerWert,
   /** Andere Rechnung des Werts am Schritt (schrittwerte.ts); ohne sie wertAmSchritt. */
-  wert: (b: T) => number = (b) => wertAmSchritt(t, stunde, funktionen, b, zusatz, phase)
+  wert: (b: T) => number = (b) => wertAmSchritt(t, stunde, funktionen, b, zusatz, phase),
+  /** Davon zurückgestellt: kommt hinter alle übrigen, statt den Platz zu behalten (schrittwahl.zurueckHinten). */
+  hinten: ReadonlySet<string> = new Set()
 ): T[] {
+  if (hinten.size) {
+    const vorn = kandidaten.filter((b) => !hinten.has(b.kennung));
+    return [...nachMethodenwert(t, stunde, funktionen, vorn, fest, zusatz, art, phase, wert), ...kandidaten.filter((b) => hinten.has(b.kennung))];
+  }
   const frei = kandidaten.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: wert(b) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
   if (art === 'wert') frei.sort((a, c) => rang.get(a.b.kennung)! - rang.get(c.b.kennung)!);
