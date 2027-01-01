@@ -1,0 +1,21 @@
+{
+ "hinweis": "H2: Textregeln an den Anfragen der 1.113 WLO-Trainingsbeiträge (Kern 7dc8fa94, matcher.lesen), Treffer je Feld und selbst gelesene Stichprobe von bis zu 15 je Feld (Seed 42). Skript scripts/methodenwahl/schrittwahl/gewichte/h2_textregeln.mts. Nur Zählungen, keine Texte.",
+ "faelle": 1113,
+ "felder": {
+  "maxTechnik": {"treffer": 185, "werte": {"t-einzeln": 152, "t-projektion": 28, "t-keine": 4, "t-geteilt": 1},
+   "stichprobe": {"gelesen": 15, "richtig": 9, "zu_hoch_einzeln_statt_geteilt": 3, "geraet_als_thema": 1, "ein_geraet_der_lehrkraft_als_je_person": 1, "unklar": 1},
+   "t-einzeln_mit_paar_oder_gruppe_im_umfeld": 30,
+   "t-keine_gelesen": {"gelesen": 3, "richtig": 2, "falsch": 1, "art": "„analog oder digital“ als Wahl gelesen als ohne Technik"},
+   "befund": "„am Rechner/Computer“, „Tablet“, „Laptop“ ergeben immer ein Gerät je Person, auch wenn Paare oder Gruppen sich eines teilen; Gerätenamen als Thema und ein einzelnes Gerät neben dem Beamer werden ebenso gelesen. Vorschlag: Paar- oder Gruppenangabe im selben Satz ergibt t-geteilt; Einzahl ohne je/pro ergibt kein Gerät je Person; Gerät als Gegenstand (ersetzen, Rohstoffe, Umgang) zählt nicht."},
+  "maxVorbereitung": {"treffer": 0, "befund": "liest in WLO-Anfragen nie etwas"},
+  "ohneInternet": {"treffer": 0, "befund": "liest in WLO-Anfragen nie etwas"},
+  "raum": {"treffer": 41, "werte": {"draussen": 13, "fachraum-nawi": 7, "digital": 5, "bewegungsraum": 5, "computerraum": 4, "ausserschulisch": 3, "klassenraum": 2, "fachraum": 1, "lehrkueche": 1},
+   "stichprobe": {"gelesen": 15, "richtig": 12, "falsch": 1, "unklar": 2},
+   "befund": "falsch: Werktitel mit Raumwort gelesen; unklar: Raum als Möglichkeit („oder“, „ist vorhanden“). Vorschlag: Raumwort in einem Titel (nach „Lektüre von“, in Anführung) und als Möglichkeit nicht als Raum der Stunde."},
+  "gruppe": {"treffer": 8, "stichprobe": {"gelesen": 8, "richtig": 8}},
+  "bewertet": {"treffer": 4, "stichprobe": {"gelesen": 4, "richtig": 1, "falsch": 3},
+   "befund": "„bewertet“ als Tätigkeit der Lernenden („bewertet die Quelle“) gelesen als benotet. Wirkung auf die Wahl gering (nur zusammen mit lernstand-diagnostiziert). Vorschlag: nur Passiv („wird bewertet“, „bewertet nach Kriterien“) oder benotet."},
+  "raumzeit": {"treffer": 5, "werte": {"distanz": 5}, "stichprobe": {"gelesen": 5, "richtig": 5}}
+ },
+ "technikfrage": {"befund": "In 17 von 107 Fällen der Klasse B sperrt kf:technik oder digitalOhneTechnik, weil die Frage nach Technik nur digital/online/internet/app kennt. In diesen Anfragen stehen Video (8), Film (2), Sensor (2), Computer, Simulation, Programm oder Audiobeitrag. Vorschlag: Medien und Geräte, die ein Gerät brauchen, als Frage nach Technik lesen. Lokal gemessen (nicht Teil von K oder K+R)."}
+}
