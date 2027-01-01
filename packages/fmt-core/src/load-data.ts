@@ -82,6 +82,9 @@ export function loadFmtData(dataDir: string): FmtData {
     : undefined;
   // Methodenwahl aus Merkmalen (2026-12-25); ohne Datei ordnet nur das Ranking.
   const methodenwerte = fs.existsSync(path.join(dataDir, 'methodenwerte.json')) ? readJson<Methodenwerte>('methodenwerte.json') : undefined;
+  // Faktoren je Stundenmerkmal (G6, 2027-01-01): nur mit FMT_MERKMALFAKTOREN=an, Standard aus.
+  if (methodenwerte && process.env.FMT_MERKMALFAKTOREN === 'an' && fs.existsSync(path.join(dataDir, 'merkmalfaktoren.json')))
+    methodenwerte.merkmalFaktoren = readJson<{ faktoren: Record<string, number> }>('merkmalfaktoren.json').faktoren;
   // Merkmale je Phase (2026-12-31): gelernter Teil aus Lernfunktion und Stelle des Schritts; ohne Datei nicht.
   const phasenteil = fs.existsSync(path.join(dataDir, 'phasenteil.json')) ? readJson<Phasenteil>('phasenteil.json') : undefined;
   // Derselbe Teil mit einer Sozialform je Phase, für Schritte mit frei gewählter Sozialform (Entwurf, 2026-12-31).

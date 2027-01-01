@@ -19,6 +19,8 @@ export interface Methodenwerte {
   grundNeu: number;
   /** Stundenmerkmal „feld=wert“ → Methodenmerkmal „feld=wert“ → Gewicht. */
   gewichte: Record<string, Record<string, number>>;
+  /** Faktor je Stundenmerkmal (Feld) auf seinen Beitrag (data/merkmalfaktoren.json, G6); ohne Eintrag 1. Nur mit FMT_MERKMALFAKTOREN=an. */
+  merkmalFaktoren?: Record<string, number>;
   /** In welcher Lernphase eine Methode steht, gezählt an den synthetischen Abläufen: Anteile je Lernfunktion. */
   phasen?: {
     basis: Record<string, number>;
@@ -100,7 +102,8 @@ export function methodenwert(t: Methodenwerte, stunde: readonly StundenEintrag[]
   for (const x of stunde) {
     const [k, g] = eintrag(x);
     const zeile = t.gewichte[k];
-    if (zeile) for (const m of mm) s += g * (zeile[m] ?? 0);
+    const f = t.merkmalFaktoren ? (t.merkmalFaktoren[k.split('=')[0]] ?? 1) : 1;
+    if (zeile) for (const m of mm) s += f * g * (zeile[m] ?? 0);
   }
   return s;
 }
