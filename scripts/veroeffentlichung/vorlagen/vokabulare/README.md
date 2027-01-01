@@ -13,8 +13,11 @@ Stand: Version {{VERSION}}. Die Dateien werden aus dem Entwicklungsstand der App
 | Ordner | Inhalt |
 |---|---|
 | `merkmale/` | Alle Merkmale, mit denen der Baukasten Stunden und Katalogelemente beschreibt (`merkmale.ttl`), und je Merkmal ein Vokabular mit seinen Werten |
-| `facetten/` | Die Facetten-Vokabulare der Methodenbeschreibungen, etwa Bildungsstufe, Sozialform und Fachbereich, mit Verweisen auf die OpenEduHub-Vokabulare |
+| `facetten/` | Die Facetten-Vokabulare der Methodenbeschreibungen, etwa Bildungsstufe, Sozialform und Fachbereich, sowie die Ablaufketten (`ablaufmuster.ttl`, mit ihren Phasen in `funktionskette.ttl`), mit Verweisen auf die OpenEduHub-Vokabulare |
 | `methoden/` | Die Methoden des Katalogs mit Namen, Alternativnamen und Kurzbeschreibung, mit Verweisen auf ihre Klasse in den OpenEduHub-Planungsinstrumenten und auf die Materialtypen, die sie brauchen |
+| `ansaetze/` | Alle didaktischen Ansätze mit Beschreibung und Kennzeichen, verknüpft mit passenden Methoden und Ablaufketten |
+| `teilgruppen/` | Binnendifferenzierung: Merkmale, nach denen der Baukasten Teilgruppen einer Lerngruppe beschreibt |
+| `hilfen/` | Binnendifferenzierung: Hilfen und Anpassungen für Teilgruppen, von Lernzielen bis zur Lernumgebung |
 | `oeh/` | Kopien der OpenEduHub-Vokabulare, die der Baukasten nutzt: Schulfächer, Hochschulfächer, Bildungsstufe, Materialtyp (fein und zusammengefasst) und didaktische Planungsinstrumente. Jeder Begriff verweist mit `skos:exactMatch` auf das Original und zeigt, welche Begriffe des Baukastens ihm entsprechen |
 
 **Adressen.** Jeder Begriff hat eine dauerhafte Adresse unter `https://w3id.org/szenariobaukasten/`, zum Beispiel
@@ -43,8 +46,11 @@ Version: {{VERSION}}. The files are generated from the development state of the 
 | Folder | Contents |
 |---|---|
 | `merkmale/` | All features the kit uses to describe lessons and catalog elements (`merkmale.ttl`), and one vocabulary per feature with its values |
-| `facetten/` | The facet vocabularies of the method descriptions, such as educational level, social form and subject area, with links to the OpenEduHub vocabularies |
+| `facetten/` | The facet vocabularies of the method descriptions, such as educational level, social form and subject area, and the lesson sequences (`ablaufmuster.ttl`, with their phases in `funktionskette.ttl`), with links to the OpenEduHub vocabularies |
 | `methoden/` | The methods of the catalog with name, alternative names and short description, linked to their class in the OpenEduHub didactic planning tools and to the material types they need |
+| `ansaetze/` | All didactic approaches with description and characteristics, linked to suitable methods and lesson sequences |
+| `teilgruppen/` | Differentiated instruction: features the kit uses to describe subgroups of a learning group |
+| `hilfen/` | Differentiated instruction: support measures and adaptations for subgroups, from learning goals to the learning environment |
 | `oeh/` | Copies of the OpenEduHub vocabularies the kit uses: school subjects, university subjects, educational level, learning resource type (detailed and aggregated) and didactic planning tools. Every concept points to the original with `skos:exactMatch` and shows which concepts of the kit correspond to it |
 
 **Identifiers.** Every concept has a persistent identifier under `https://w3id.org/szenariobaukasten/`, for example

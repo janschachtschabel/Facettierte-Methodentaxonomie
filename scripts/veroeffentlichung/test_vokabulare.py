@@ -44,6 +44,40 @@ EN = {"Einzelarbeit": "Individual work", "Sozialform": "Grouping format", "Zusam
       "Jede und jeder für sich, mit \"Ruhe\".": "Everyone on their own, \"quietly\"."}
 
 
+class Elemente(unittest.TestCase):
+    def test_differenzierung_in_drei_ebenen(self):
+        import elemente
+        bereiche = [{"id": "kognitive", "name": "Kognitiv", "kategorien": [
+            {"id": "vorwissen", "name": "Vorwissen", "auspraegungen": [
+                {"id": "vorwissen-gering", "name": "gering"}, {"id": "vorwissen-mittel", "name": "mittel"}]},
+            {"id": "sensorische", "name": "Lerntyp", "auspraegungen": [{"id": "sensorische-visuell", "name": "visuell"}]}]}]
+        ue = v.Uebersetzung({"Vorwissen: gering": "Prior knowledge: low"})
+        t = elemente.differenzierung_schema(bereiche, f"{NS}vocab/teilgruppe/", "T", "B", ue, "1", mit_kategorie=True,
+                                            neutral={"vorwissen-mittel"}, gesperrt={"sensorische"})
+        self.assertIn('skos:prefLabel "Vorwissen: gering"@de ;\n  skos:prefLabel "Prior knowledge: low"@en ;', t)
+        self.assertIn(f"skos:broader <{NS}vocab/teilgruppe/kategorie-vorwissen>", t)
+        self.assertEqual(t.count("Regelfall"), 1)
+        self.assertNotIn("sensorische", t)
+
+    def test_ansatz_mit_verweisen_nur_auf_vorhandenes(self):
+        import elemente
+        register = {"ansaetze": [{"id": "approach.spielbasiert", "name": "Spielbasiert", "art": "approach_family", "beschreibung": "Spiel.",
+                                  "kennzeichen": ["frei"], "methoden": ["freispiel", "fehlt"], "muster": ["sequence.a", "sequence.b"]}]}
+        muster = {"muster": [{"id": "sequence.a", "kette_2_1": "spiel"}, {"id": "sequence.b"}]}
+        t = elemente.ansaetze_schema(register, muster, {"freispiel"}, NS, v.Uebersetzung({}), "1")
+        self.assertEqual(t.count("skos:relatedMatch"), 2)
+        self.assertIn(f"skos:exactMatch <{NS}vocab/ansatzfamilie/approach.spielbasiert>", t)
+        self.assertIn('"Spiel. Kennzeichen: frei."@de', t)
+
+    def test_fehlende_elemente_werden_gemeldet(self):
+        import elemente
+        with tempfile.TemporaryDirectory() as tmp:
+            ziel = pathlib.Path(tmp)
+            (ziel / "m.ttl").write_text(f"<{NS}vocab/methode/a> a skos:Concept ;\n", encoding="utf-8")
+            em = {"elemente": {"methode:a": {}, "hilfe:b": {}}}
+            self.assertEqual(elemente.nicht_enthalten(em, ziel, NS), ["hilfe:b"])
+
+
 class Einzelteile(unittest.TestCase):
     def test_kennung(self):
         self.assertEqual(v.kennung("Anstoß und Weg zum Wissen"), "anstoss-und-weg-zum-wissen")

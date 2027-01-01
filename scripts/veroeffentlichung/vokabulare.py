@@ -15,6 +15,7 @@ Was entsteht (alles SKOS/Turtle, je Datei ein ConceptScheme, Deutsch und Englisc
 - `methoden/methoden.ttl`: die Methoden des Katalogs (Name, Alternativnamen, Kurzbeschreibung), mit `rdfs:seeAlso`
   auf die Baustein-Beschreibung der App, `skos:broadMatch` auf ihre Klasse in den OEH-Planungsinstrumenten und
   `skos:relatedMatch` auf die Materialtypen (OEH new_lrt_aggregated), die sie braucht.
+- `ansaetze/`, `teilgruppen/`, `hilfen/`: didaktische Ansätze und Binnendifferenzierung (siehe `elemente.py`).
 - README, Lizenz, Zitierangabe, SkoHub-Einstellungen und der Arbeitsablauf für GitHub Pages aus `vorlagen/vokabulare/`.
 
 Englisch kommt aus dem Übersetzungsspeicher `data/uebersetzung/en.json` (deutscher Text → englischer Text). Fehlt eine
@@ -303,6 +304,9 @@ def fach_abbildungen(crosswalk: dict, ns: str):
 
 
 def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path, oeh_quelle: pathlib.Path | None = None) -> dict:
+    sys.path.insert(0, str(HIER))
+    import elemente  # hier, weil elemente.py dieses Modul benutzt
+
     vocabs = repo / "dist-data" / "vocabs"
     katalog_pfad = repo / "dist-data" / "catalog.bundle.json"
     if not vocabs.is_dir() or not katalog_pfad.is_file():
@@ -313,7 +317,7 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path,
     ue = Uebersetzung(json.loads(uebersetzung.read_text(encoding="utf-8")) if uebersetzung.is_file() else {})
 
     if ziel.exists():
-        for alt in ("facetten", "merkmale", "methoden", "oeh"):
+        for alt in ("facetten", "merkmale", "methoden", "ansaetze", "teilgruppen", "hilfen", "oeh"):
             shutil.rmtree(ziel / alt, ignore_errors=True)
     ziel.mkdir(parents=True, exist_ok=True)
 
@@ -344,6 +348,12 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path,
     rollen_datei = repo / "data" / "crosswalk" / "wlo-materialrollen.json"
     rollen = json.loads(rollen_datei.read_text(encoding="utf-8")) if rollen_datei.is_file() else None
     (ziel / "methoden" / "methoden.ttl").write_text(methoden_schema(katalog, ns, version, ue, rollen), encoding="utf-8")
+
+    if (repo / "data" / "teilgruppen.json").is_file():
+        elemente.schreiben(repo, ziel, katalog, ue)
+    nicht_enthalten = elemente.nicht_enthalten(em, ziel, ns)
+    if nicht_enthalten:
+        raise SystemExit(f"{len(nicht_enthalten)} Katalogelemente stehen in keinem Vokabular: {nicht_enthalten[:20]}")
 
     oeh_anzahl = 0
     if oeh_quelle is not None:
@@ -378,6 +388,7 @@ def erzeugen(repo: pathlib.Path, ziel: pathlib.Path, uebersetzung: pathlib.Path,
         "facetten": len(facetten),
         "merkmale": len(em["merkmale"]),
         "methoden": len(katalog["bausteine"]),
+        "elemente": len(em.get("elemente", {})),
         "oeh": oeh_anzahl,
         "uebersetzt": ue.gefunden,
         "fehlend": ue.fehlend,
