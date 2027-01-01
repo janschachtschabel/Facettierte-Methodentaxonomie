@@ -1,0 +1,68 @@
+{
+ "hinweis": "40 künstliche Anfragen (Seed 42), Probetabellen an 200 Trainingsabläufen (T1 und T2, λ 0,01); Kern 7f4abc41 mit FMT_SCHRITTWERTE=an. plan.werte: jeder freie Kandidat jedes Schritts, Kern gegen Nachbau; erste_ordnung: ganze Ordnung am ersten Schritt; abweichungen: Platz und Abstand der vertauschten Kandidaten im Nachbau.",
+ "T1": {
+  "pruefwerte": {
+   "werte": 859,
+   "unbekannt": 0,
+   "max_abweichung": 0.00335
+  },
+  "plan": {
+   "erste_schritte": 13,
+   "erste_ordnung_gleich": 12,
+   "werte": 1755,
+   "max_abweichung": 0.00345
+  },
+  "abweichungen": [
+   {
+    "fall": "k-013",
+    "schritt": "ast1",
+    "platz": 46,
+    "von": 79,
+    "abstand": 0.00142
+   }
+  ]
+ },
+ "T2": {
+  "pruefwerte": {
+   "werte": 859,
+   "unbekannt": 0,
+   "max_abweichung": 0.00651
+  },
+  "plan": {
+   "erste_schritte": 13,
+   "erste_ordnung_gleich": 9,
+   "werte": 1755,
+   "max_abweichung": 0.00649
+  },
+  "abweichungen": [
+   {
+    "fall": "k-020",
+    "schritt": "ko1",
+    "platz": 61,
+    "von": 75,
+    "abstand": 0.00258
+   },
+   {
+    "fall": "k-025",
+    "schritt": "h1",
+    "platz": 8,
+    "von": 28,
+    "abstand": 0.00063
+   },
+   {
+    "fall": "k-026",
+    "schritt": "di1",
+    "platz": 21,
+    "von": 79,
+    "abstand": 0.00037
+   },
+   {
+    "fall": "k-039",
+    "schritt": "ko1",
+    "platz": 78,
+    "von": 90,
+    "abstand": 0.00249
+   }
+  ]
+ }
+}

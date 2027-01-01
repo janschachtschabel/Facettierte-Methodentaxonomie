@@ -81,9 +81,15 @@ for (const t of tabs) {
       }
       if (le.stelle[0] === 0) {
         ersteZahl++;
-        const soll = [...le.frei_vor].map((k: string, r: number) => ({ k, r, w: nachbau(le, k, alle[k][0], alle[k][1]) })).sort((a, b) => b.w - a.w || a.r - b.r).map((y) => y.k);
+        const sollW = [...le.frei_vor].map((k: string, r: number) => ({ k, r, w: nachbau(le, k, alle[k][0], alle[k][1]) })).sort((a, b) => b.w - a.w || a.r - b.r);
+        const soll = sollW.map((y) => y.k);
         if (JSON.stringify(soll) === JSON.stringify(le.frei_nach)) ersteGleich++;
-        else if (abw.length < 10) abw.push({ fall: anf.fall, schritt: x.s, kern: le.frei_nach.slice(0, 5), soll: soll.slice(0, 5) });
+        else {
+          const i = soll.findIndex((k, j) => k !== le.frei_nach[j]);
+          const j = soll.indexOf(le.frei_nach[i]);
+          // Abstand im Nachbau zwischen den beiden vertauschten Kandidaten: klein = Gleichstand innerhalb der Rundung
+          if (abw.length < 10) abw.push({ fall: anf.fall, schritt: x.s, platz: i + 1, von: soll.length, abstand: Math.round((sollW[i].w - sollW[j].w) * 1e5) / 1e5 });
+        }
       }
     }
   }
