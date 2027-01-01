@@ -1,0 +1,380 @@
+{
+ "hinweis": "Messung L3 (2c47d2dc: K2 plus geteilte Geräte mit planspiel-simulation-computer ohne Anlass rechnerraum, Wortgrenzen bei praxis-handwerk, bewertet nur als Benotung) gegen K2 (21ca8d01) und heute (main 803d59e9). Die Auswahl dieser Teile ist von der Kontrolle L2 mit angestoßen; diese Messung ist deshalb keine unabhängige Bestätigung. Zweite und letzte Fassung zu diesem Thema. Vorhandene Urteile wiederverwendet; neue Paare waren nicht nötig (0). Bereiche: 2.000 Ziehungen über Anbieter bzw. Abläufe, gepaart, Seed 42. Nur gemessen, nichts gewählt.",
+ "auswahl_angestossen_von": "kontrolle-L2.json",
+ "training": {
+  "faelle": 1113,
+  "L3_gegen_K2": {
+   "geaendert": 30,
+   "mass1": [
+    0.9,
+    0.2,
+    1.8
+   ],
+   "passt_gut": [
+    0.4,
+    0.1,
+    1.0
+   ]
+  },
+  "L3_gegen_heute": {
+   "geaendert": 211,
+   "mass1": [
+    5.8,
+    3.4,
+    9.4
+   ],
+   "passt_gut": [
+    5.3,
+    3.3,
+    8.0
+   ]
+  }
+ },
+ "zurueckgehaltene": {
+  "faelle": 6863,
+  "L3": {
+   "mass4": [
+    17.7,
+    17.3,
+    18.1
+   ],
+   "mass2_passt_gut": [
+    67.0,
+    66.3,
+    67.7
+   ],
+   "stummer_impuls_anteil_plaene": 15.9,
+   "verschiedene_methoden": 240,
+   "plan_gleich": 95.7
+  },
+  "L3_gegen_heute": {
+   "mass4": [
+    0.0,
+    -0.0,
+    0.1
+   ],
+   "passt_gut_je_fall": [
+    0.031,
+    -0.113,
+    0.175
+   ],
+   "stummer_impuls": [
+    0.3,
+    0.2,
+    0.4
+   ]
+  },
+  "L3_gegen_K2": {
+   "mass4": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "passt_gut_je_fall": [
+    -0.014,
+    -0.061,
+    0.031
+   ],
+   "stummer_impuls": [
+    0.3,
+    0.1,
+    0.4
+   ],
+   "plan_gleich": 99.4,
+   "geaendert": 40
+  }
+ },
+ "d2": {
+  "gegen_heute": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     23.3,
+     19.6,
+     27.4
+    ],
+    "mass1_L3": [
+     27.8,
+     23.2,
+     32.9
+    ],
+    "mass1_gegen_heute": [
+     4.5,
+     2.1,
+     7.4
+    ],
+    "passt_gut_heute": [
+     33.0,
+     30.1,
+     35.6
+    ],
+    "passt_gut_L3": [
+     34.1,
+     31.3,
+     37.0
+    ],
+    "passt_gut_gegen_heute": [
+     1.1,
+     0.4,
+     2.0
+    ],
+    "deckung_heute": 1429,
+    "deckung_L3": 1428,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     19.7,
+     20.3
+    ],
+    "vielfalt": [
+     131,
+     128
+    ],
+    "plan_gleich": 80.3
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     18.8,
+     15.2,
+     24.3
+    ],
+    "mass1_L3": [
+     21.4,
+     17.7,
+     27.2
+    ],
+    "mass1_gegen_heute": [
+     2.6,
+     0.4,
+     5.3
+    ],
+    "passt_gut_heute": [
+     31.0,
+     27.3,
+     34.2
+    ],
+    "passt_gut_L3": [
+     32.1,
+     28.9,
+     34.9
+    ],
+    "passt_gut_gegen_heute": [
+     1.1,
+     0.3,
+     2.0
+    ],
+    "deckung_heute": 1451,
+    "deckung_L3": 1452,
+    "geaenderte_ohne_urteil": 1,
+    "stummer_impuls": [
+     14.5,
+     14.5
+    ],
+    "vielfalt": [
+     126,
+     128
+    ],
+    "plan_gleich": 90.8
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     16.9,
+     13.4,
+     21.8
+    ],
+    "mass1_L3": [
+     18.8,
+     15.6,
+     23.9
+    ],
+    "mass1_gegen_heute": [
+     1.9,
+     0.4,
+     3.9
+    ],
+    "passt_gut_heute": [
+     31.7,
+     28.8,
+     34.0
+    ],
+    "passt_gut_L3": [
+     32.4,
+     29.6,
+     34.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.7,
+     0.2,
+     1.4
+    ],
+    "deckung_heute": 1364,
+    "deckung_L3": 1364,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     12.6,
+     12.6
+    ],
+    "vielfalt": [
+     123,
+     124
+    ],
+    "plan_gleich": 92.9
+   }
+  },
+  "gegen_K2": {
+   "text": {
+    "faelle": 325,
+    "mass1_heute": [
+     27.0,
+     22.9,
+     31.7
+    ],
+    "mass1_L3": [
+     27.8,
+     23.2,
+     32.9
+    ],
+    "mass1_gegen_heute": [
+     0.9,
+     0.0,
+     1.8
+    ],
+    "passt_gut_heute": [
+     34.2,
+     31.4,
+     37.0
+    ],
+    "passt_gut_L3": [
+     34.1,
+     31.3,
+     37.0
+    ],
+    "passt_gut_gegen_heute": [
+     -0.1,
+     -0.3,
+     0.0
+    ],
+    "deckung_heute": 1428,
+    "deckung_L3": 1428,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     19.7,
+     20.3
+    ],
+    "vielfalt": [
+     128,
+     128
+    ],
+    "plan_gleich": 96.9
+   },
+   "geistbert_C": {
+    "faelle": 325,
+    "mass1_heute": [
+     21.4,
+     17.8,
+     27.2
+    ],
+    "mass1_L3": [
+     21.4,
+     17.7,
+     27.2
+    ],
+    "mass1_gegen_heute": [
+     0.0,
+     -0.6,
+     0.5
+    ],
+    "passt_gut_heute": [
+     32.0,
+     28.8,
+     34.9
+    ],
+    "passt_gut_L3": [
+     32.1,
+     28.9,
+     34.9
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     -0.2,
+     0.3
+    ],
+    "deckung_heute": 1452,
+    "deckung_L3": 1452,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     14.5,
+     14.5
+    ],
+    "vielfalt": [
+     128,
+     128
+    ],
+    "plan_gleich": 98.5
+   },
+   "geistbert_D_betrieb": {
+    "faelle": 325,
+    "mass1_heute": [
+     18.6,
+     15.5,
+     23.9
+    ],
+    "mass1_L3": [
+     18.8,
+     15.6,
+     23.9
+    ],
+    "mass1_gegen_heute": [
+     0.2,
+     0.0,
+     0.6
+    ],
+    "passt_gut_heute": [
+     32.3,
+     29.4,
+     34.7
+    ],
+    "passt_gut_L3": [
+     32.4,
+     29.6,
+     34.8
+    ],
+    "passt_gut_gegen_heute": [
+     0.1,
+     0.0,
+     0.4
+    ],
+    "deckung_heute": 1364,
+    "deckung_L3": 1364,
+    "geaenderte_ohne_urteil": 0,
+    "stummer_impuls": [
+     12.6,
+     12.6
+    ],
+    "vielfalt": [
+     125,
+     124
+    ],
+    "plan_gleich": 98.5
+   }
+  },
+  "passt_gut_gegen_K2_genau": {
+   "text": [
+    -0.07,
+    -0.27,
+    0.0
+   ],
+   "geistbert_C": [
+    0.069,
+    -0.161,
+    0.324
+   ],
+   "geistbert_D_betrieb": [
+    0.147,
+    0.0,
+    0.377
+   ]
+  }
+ }
+}
