@@ -1,0 +1,13 @@
+{
+ "hinweis": "H2: generische Fassung der anlass-Regeln gegen heute, WLO-Trainingsbeiträge (1.113, offen, ohne D2, L3, E300), Kern 7dc8fa94 mit lokalem Messpatch, M1 mit Text, Zeit aus dauer3. Fassung: statt der Signalregeln je Anlass ein Abzug, wenn die Methode einen Kernwert von material, technik oder produktart braucht (elementmerkmale, ohne Zeichen, ohne ohne/keine/keines) und die Anfrage ihn weder als Merkmal noch (Technik) über die Frage nach Technik hergibt. Abzug 0 = Regeln aus. Bereiche: 2.000 Ziehungen über Anbieter, gepaart, Seed 42. passt gut: alle Urteile, 383 neue Paare von Sonnet 5.5 blind beurteilt, geänderte Methoden 563, alle beurteilt.",
+ "faelle": 1113,
+ "mass1": {"heute": [19.3, 16.2, 21.8], "abzug_1": [20.6, 17.5, 23.1], "abzug_2": [20.6, 17.5, 23.1]},
+ "mass1_gegen_heute": {"abzug_1": [1.3, 0.3, 2.2], "abzug_2": [1.3, 0.3, 2.2]},
+ "mass1_mit_bekannter_zeit_270": {"abzug_1": [0.5, -1.3, 2.1]},
+ "passt_gut": {"heute": [38.4, 33.7, 41.8], "abzug_0": [37.9, 33.8, 41.1], "abzug_1": [37.8, 33.7, 40.9], "abzug_2": [37.8, 33.7, 40.8]},
+ "passt_gut_gegen_heute": {"abzug_0": [-0.4, -1.0, 0.4], "abzug_1": [-0.6, -1.2, 0.3], "abzug_2": [-0.6, -1.4, 0.3]},
+ "stummer_impuls_plaene": {"heute": 16.2, "abzug_1": 15.3, "differenz": [-0.9, -1.5, 0.0]},
+ "plan_gleich_gegen_heute": {"abzug_1": 80.4, "abzug_2": 80.7},
+ "plan_gleich_abzug_0_gegen_1": 98.9,
+ "verschiedene_methoden": {"heute": 183, "abzug_1": 183, "abzug_2": 182}
+}
