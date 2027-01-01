@@ -1,0 +1,394 @@
+{
+ "hinweis": "H2: Art jeder Regel. generisch = über Merkmale oder Katalogfelder formuliert; generisch, liest über Wortliste = allgemeine Regel, deren Eingang (Raum, Technikfrage, Vorprodukt, Fachanker) aus einer Wortliste kommt; Sonderregel = gilt für einzelne Methoden über Themenwörter oder ein einzelnes Merkmal. Klassen A–D aus einordnung.json.",
+ "regeln": [
+  {
+   "regel": "kf:zeit",
+   "art": "generisch",
+   "woran": "Dauer der Methode gegen Zeit des Plans",
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "B": 1,
+    "C": 2,
+    "D": 3
+   }
+  },
+  {
+   "regel": "kf:schrittzeit",
+   "art": "generisch",
+   "woran": "Dauer gegen Zeit des Schritts",
+   "gelesen": 15,
+   "klassen": {
+    "D": 15
+   }
+  },
+  {
+   "regel": "zr:monolith",
+   "art": "generisch",
+   "woran": "Dauer gegen Budget",
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "B": 1,
+    "C": 4,
+    "D": 1
+   }
+  },
+  {
+   "regel": "kf:fremd_fach",
+   "art": "generisch",
+   "woran": "Fachbereich der Methode gegen Fach der Stunde",
+   "gelesen": 15,
+   "klassen": {
+    "A": 15
+   }
+  },
+  {
+   "regel": "zr:ohne_regel",
+   "art": "generisch",
+   "woran": "Vorfilter Fachbereich",
+   "gelesen": 15,
+   "klassen": {
+    "A": 14,
+    "D": 1
+   }
+  },
+  {
+   "regel": "zr:fachfremdOhneAnker",
+   "art": "generisch, liest über Wortliste",
+   "woran": "Fachbereich; Anker über Themenwörter je Fachbereich",
+   "gelesen": 7,
+   "klassen": {
+    "A": 7
+   }
+  },
+  {
+   "regel": "kk:rahmen:nicht vorgesehen für: Distanz",
+   "art": "generisch",
+   "woran": "raumzeit",
+   "gelesen": 15,
+   "klassen": {
+    "A": 2,
+    "B": 13
+   }
+  },
+  {
+   "regel": "kk:rahmen:braucht: Ort außerhalb des Gebäudes",
+   "art": "generisch",
+   "woran": "raumbedarf",
+   "gelesen": 5,
+   "klassen": {
+    "A": 5
+   }
+  },
+  {
+   "regel": "kk:rahmen:braucht mindestens N min",
+   "art": "generisch",
+   "woran": "dauerMin",
+   "gelesen": 4,
+   "klassen": {
+    "A": 1,
+    "B": 1,
+    "C": 2
+   }
+  },
+  {
+   "regel": "kk:rahmen:braucht: Gerät je Person",
+   "art": "generisch",
+   "woran": "technik",
+   "gelesen": 3,
+   "klassen": {
+    "A": 2,
+    "D": 1
+   }
+  },
+  {
+   "regel": "kf:raum",
+   "art": "generisch, liest über Wortliste",
+   "woran": "raumbedarf gegen Raum; Raum aus Raumwörtern",
+   "gelesen": 15,
+   "klassen": {
+    "A": 8,
+    "B": 2,
+    "C": 5
+   }
+  },
+  {
+   "regel": "kf:technik",
+   "art": "generisch, liest über Wortliste",
+   "woran": "technik gegen Technikfrage; Technikfrage aus Wortliste",
+   "gelesen": 15,
+   "klassen": {
+    "B": 13,
+    "D": 2
+   }
+  },
+  {
+   "regel": "zr:digitalOhneTechnik",
+   "art": "generisch, liest über Wortliste",
+   "woran": "technik gegen Technikfrage; Technikfrage aus Wortliste",
+   "gelesen": 15,
+   "klassen": {
+    "B": 12,
+    "D": 3
+   }
+  },
+  {
+   "regel": "kf:handlung",
+   "art": "generisch",
+   "woran": "Handlung und Interaktion gegen Schritt",
+   "gelesen": 15,
+   "klassen": {
+    "A": 6,
+    "C": 3,
+    "D": 6
+   }
+  },
+  {
+   "regel": "kk:wissensart",
+   "art": "generisch",
+   "woran": "Wissensart gegen Schritt",
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "C": 6
+   }
+  },
+  {
+   "regel": "kk:stufe",
+   "art": "generisch",
+   "woran": "ungeeignetBeiStufe",
+   "gelesen": 15,
+   "klassen": {
+    "A": 11,
+    "B": 1,
+    "D": 3
+   }
+  },
+  {
+   "regel": "zr:stufeHoch",
+   "art": "generisch",
+   "woran": "ungeeignetBeiStufe, auf hohe Stufen ausgedehnt",
+   "gelesen": 3,
+   "klassen": {
+    "A": 3
+   }
+  },
+  {
+   "regel": "kk:ziel_des_schritts",
+   "art": "generisch",
+   "woran": "Nachbedingung gegen Ziel des Schritts",
+   "gelesen": 15,
+   "klassen": {
+    "A": 5,
+    "C": 3,
+    "D": 7
+   }
+  },
+  {
+   "regel": "uv:erreicht hier das Ziel des Schritts nicht",
+   "art": "generisch",
+   "woran": "Nachbedingung",
+   "gelesen": 15,
+   "klassen": {
+    "A": 6,
+    "C": 6,
+    "D": 3
+   }
+  },
+  {
+   "regel": "uv:verletzt an dieser Stelle eine Regel des Ablaufs",
+   "art": "generisch",
+   "woran": "Ablaufregeln über Vor- und Nachbedingungen",
+   "gelesen": 15,
+   "klassen": {
+    "A": 9,
+    "C": 3,
+    "D": 3
+   }
+  },
+  {
+   "regel": "kk:keine_lernfunktion",
+   "art": "generisch",
+   "woran": "Lernfunktion",
+   "gelesen": 15,
+   "klassen": {
+    "A": 2,
+    "D": 13
+   }
+  },
+  {
+   "regel": "kk:ziel_nicht_erreicht",
+   "art": "generisch",
+   "woran": "Nachbedingung",
+   "gelesen": 11,
+   "klassen": {
+    "A": 1,
+    "D": 10
+   }
+  },
+  {
+   "regel": "kf:taxonomie",
+   "art": "generisch",
+   "woran": "raumzeit, termineMin, Stufe, Raum",
+   "gelesen": 8,
+   "klassen": {
+    "A": 1,
+    "B": 7
+   }
+  },
+  {
+   "regel": "zr:mehrtaegigImKurzbudget",
+   "art": "generisch",
+   "woran": "termineMin und raumzeit gegen Budget",
+   "gelesen": 13,
+   "klassen": {
+    "A": 6,
+    "B": 7
+   }
+  },
+  {
+   "regel": "kf:stark",
+   "art": "generisch, liest über Wortliste",
+   "woran": "Vorprodukt; Bedarf aus Wortliste über den Katalogtext der Durchführung",
+   "gelesen": 15,
+   "klassen": {
+    "A": 3,
+    "C": 12
+   }
+  },
+  {
+   "regel": "kf:warnt",
+   "art": "generisch",
+   "woran": "Warnungen im Katalog",
+   "gelesen": 15,
+   "klassen": {
+    "C": 14,
+    "D": 1
+   }
+  },
+  {
+   "regel": "kf:genannt",
+   "art": "generisch",
+   "woran": "genannte Methode",
+   "gelesen": 15,
+   "klassen": {
+    "C": 15
+   }
+  },
+  {
+   "regel": "kf:spezial",
+   "art": "generisch",
+   "woran": "spezialisiert ohne Textbezug (semantische Nähe)",
+   "gelesen": 6,
+   "klassen": {
+    "B": 4,
+    "D": 2
+   }
+  },
+  {
+   "regel": "zr:diskursInDerPraxis",
+   "art": "Sonderregel",
+   "woran": "Themenwörter (Sport, Küche, Werkstatt) für Diskursmethoden",
+   "gelesen": 4,
+   "klassen": {
+    "B": 4
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-kreativ",
+   "art": "Sonderregel",
+   "woran": "Themenwörter oder ansatz kreativ, 18 Methoden",
+   "gelesen": 15,
+   "klassen": {
+    "A": 7,
+    "B": 6,
+    "C": 1,
+    "D": 1
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-karikatur",
+   "art": "Sonderregel",
+   "woran": "Themenwörter, 1 Methode",
+   "gelesen": 15,
+   "klassen": {
+    "B": 14,
+    "D": 1
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-rechnerraum",
+   "art": "Sonderregel",
+   "woran": "raum computerraum, 1 Methode",
+   "gelesen": 15,
+   "klassen": {
+    "B": 15
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-kontroverse",
+   "art": "Sonderregel",
+   "woran": "Themenwörter, 3 Methoden",
+   "gelesen": 6,
+   "klassen": {
+    "B": 3,
+    "D": 3
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-medienproduktion",
+   "art": "Sonderregel",
+   "woran": "Themenwörter, 3 Methoden",
+   "gelesen": 6,
+   "klassen": {
+    "A": 5,
+    "B": 1
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-theater",
+   "art": "Sonderregel",
+   "woran": "Themenwörter, 6 Methoden",
+   "gelesen": 3,
+   "klassen": {
+    "B": 2,
+    "D": 1
+   }
+  },
+  {
+   "regel": "zr:anlass-fehlt-debatte",
+   "art": "Sonderregel",
+   "woran": "Signal, 3 Methoden (keine Fälle in der Einordnung)",
+   "gelesen": 0,
+   "klassen": {}
+  },
+  {
+   "regel": "zr:anlass-fehlt-programmieren",
+   "art": "Sonderregel",
+   "woran": "Themenwörter, 2 Methoden (keine Fälle in der Einordnung)",
+   "gelesen": 0,
+   "klassen": {}
+  }
+ ],
+ "klassen_je_art": {
+  "generisch": {
+   "A": 116,
+   "B": 35,
+   "C": 58,
+   "D": 69
+  },
+  "generisch, liest über Wortliste": {
+   "A": 18,
+   "B": 27,
+   "C": 17,
+   "D": 5
+  },
+  "Sonderregel": {
+   "B": 45,
+   "A": 12,
+   "C": 1,
+   "D": 6
+  }
+ }
+}
