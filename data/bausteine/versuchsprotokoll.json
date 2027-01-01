@@ -98,7 +98,8 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [
-    "erstwissen-ungesichert"
+    "erstwissen-ungesichert",
+    "konzept-gesichert"
   ],
   "ungeeignetBeiStufe": [
     "elementar"

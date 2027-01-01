@@ -361,6 +361,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "classification.oeh_planning_tool",
       "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
       "rolle": "hinweis",
@@ -893,6 +902,32 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Das Ergebnis wird auf das Original übertragen und geprüft.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

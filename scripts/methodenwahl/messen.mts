@@ -21,7 +21,7 @@ const zeilen = (p: string) => fs.readFileSync(p, 'utf8').split('\n').filter(Bool
 const json = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
 const planer = (werte: FmtData['methodenwerte'], elementwahl: FmtData['elementwahl'] = process.env.ELEMENTE === 'aus' ? undefined : D.elementwahl) => {
-  const d = { ...D, methodenwerte: werte, elementwahl };
+  const d = { ...D, methodenwerte: werte && { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...werte }, elementwahl };
   const m = createMatcher(d, createValidator(d));
   return (a: MatchRequest) => {
     const r: any = m.zuordnen(a);

@@ -119,7 +119,7 @@ if (opt.kuenstlich) {
   }
 } else if (SATZ === 'wlo') {
   for (let f = 0; f < 5; f++) {
-    const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
+    const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
     const m = createMatcher(d, createValidator(d));
     const nur = new Set(liste);
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {

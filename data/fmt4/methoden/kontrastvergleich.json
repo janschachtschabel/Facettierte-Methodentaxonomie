@@ -369,6 +369,15 @@
       "quelle": "fmt3:synthetische_szenarien"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "angebot",
@@ -625,6 +634,32 @@
       "datum": "2026-12-23",
       "anlass": "Eigene Auswertung der 35.000 Unterrichtsabläufe: Stellen ohne passenden Eintrag, zusammengefasst nach Bedeutung. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen.",
       "vorbild": "partnerabgleich"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "H2-learning_state.produces",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "erstwissen-ungesichert",
+          "konzept-gesichert"
+        ],
+        "angewendet": "2027-01-01",
+        "entschieden_von": "claude",
+        "begruendung": "Gleicher Maßstab wie beim Lehrgespräch und der vergleichenden Instruktion. Das Kriterium wird begründet und an einem dritten Beispiel geprüft.",
+        "aussagen_vorher": [
+          {
+            "facette": "learning_state.produces",
+            "wert": "erstwissen-ungesichert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

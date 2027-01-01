@@ -27,7 +27,7 @@ const lauf = (m: any, c: any) => {
 };
 const d2 = new Set(zeilen(path.join(daten, 'faelle-wlo.jsonl')).filter((d) => d.d2).map((d) => d.fall));
 for (let f = 0; f < 5; f++) {
-  const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
+  const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
   const m = createMatcher(d, createValidator(d));
   for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) out.write(JSON.stringify({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), schritte: lauf(m, c) }) + '\n');
   console.log('WLO Falte', f);

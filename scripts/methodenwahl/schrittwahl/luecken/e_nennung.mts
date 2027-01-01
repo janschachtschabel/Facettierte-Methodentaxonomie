@@ -30,7 +30,7 @@ for (const d of zeilen(ergP)) if (ziel.has(d.fall)) text.set(d.fall, d.anfrage);
 const zeit = new Map<string, number | undefined>(zeilen(spurP).filter((d) => d.v === 'aus').map((d) => [d.fall, d.zeit ?? undefined]));
 const out: string[] = [];
 for (let f = 0; f < 5; f++) {
-  const d = { ...D, methodenwerte: json(path.join(ordner, `werte-${f}.json`)), elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
+  const d = { ...D, methodenwerte: { merkmalFaktoren: D.methodenwerte?.merkmalFaktoren, ...json(path.join(ordner, `werte-${f}.json`)) }, elementwahl: elementwahlAus(em, json(path.join(ordner, `elementgewichte-${f}.json`))) };
   const m = createMatcher(d, createValidator(d));
   for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
     if (!ziel.has(c.fall)) continue;
