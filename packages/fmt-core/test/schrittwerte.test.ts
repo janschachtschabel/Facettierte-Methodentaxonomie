@@ -33,15 +33,15 @@ describe('Schrittwerte (gelernt an Lehrlisten, evaluation/methodenwahl/schrittwa
     expect(schrittwert(t, zeilen, 'neu', 0, 0)).toBeNull();
   });
 
-  it('bildet die Zeilen des Schritts: jeder Wert zählt ganz, Stelle und Dauerband aus dem Plan', () => {
+  it('bildet die Zeilen des Schritts: jeder Wert zählt ganz, Stelle und Dauerband aus dem Plan, Stundenmerkmale getrennt (S:)', () => {
     const z = schrittZeilen(
       { funktion: ['erwerb', 'aktivierung'], ziel: 'erstwissen-gesichert', rolle: 'haupt', aufgabentyp: ['uebung'], wissensart: ['konzept'] },
-      { kette: 'k', index: 1, anzahl: 3, zeit: 12, stunde: ['fach=Mathe', ['stufe=sek1', 0.4]], elemente: { sozialform: { partner: 0.7 } } }
+      { kette: 'k', index: 1, anzahl: 3, zeit: 12, stunde: ['fach=Mathe', ['stufe=sek1', 0.4], 'kette=k'], elemente: { sozialform: { partner: 0.7 } } }
     );
     expect(z).toEqual([
       ['funktion=erwerb', 1], ['funktion=aktivierung', 1], ['ziel=erstwissen-gesichert', 1], ['rolle=haupt', 1], ['kette=k', 1],
       ['stelle=mitte', 1], ['dauer=bis20', 1], ['aufgabentyp=uebung', 1], ['wissensart=konzept', 1],
-      ['fach=Mathe', 1], ['stufe=sek1', 0.4], ['E:sozialform=partner', 0.7]
+      ['S:fach=Mathe', 1], ['S:stufe=sek1', 0.4], ['S:kette=k', 1], ['E:sozialform=partner', 0.7]
     ]);
     const ohneZeit = schrittZeilen({ funktion: [] }, { kette: 'k', index: 0, anzahl: 1, stunde: [], elemente: {} });
     expect(ohneZeit).toEqual([['kette=k', 1], ['stelle=erste', 1], ['dauer=unbekannt', 1]]);
