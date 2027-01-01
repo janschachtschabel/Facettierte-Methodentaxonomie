@@ -1,0 +1,300 @@
+{
+ "hinweis": "Kontrolle A1 (FMT_ANLASS_MERKMALE=an, PR 217, Commit 19854bce) gegen A0 (Schalter aus) auf main 585f0de1, FMT_ZURUECK_HINTEN aus, G6. Zurückgehaltene Abläufe 6.863 (Maß 4, passt gut aus der Annotation); D2 325 mit Text, GeistBERT C, D (Maß 1, passt gut; 22 neue Paare blind beurteilt). In den D2-Einträgen heißt „heute“ A0. Anlass-Anteile: Anteil der Fälle, in denen der Anlass gilt, ohne und mit Merkmalen der Stunde; D2 mit GeistBERT-Lesung, WLO mit Text (alle 1.669 WLO-Fälle mit Messpunkt). Nur Zählungen und Maße.",
+ "zurueckgehalten": {
+  "A0": {
+   "mass4": [
+    18.6,
+    18.2,
+    19.0
+   ],
+   "mass2_passt_gut": [
+    68.4,
+    67.8,
+    69.1
+   ],
+   "mass2_deckung": 56.5,
+   "stummer_impuls_anteil_plaene": 5.9,
+   "verschiedene_methoden": 238
+  },
+  "A1": {
+   "mass4": [
+    18.6,
+    18.2,
+    19.0
+   ],
+   "mass2_passt_gut": [
+    68.3,
+    67.6,
+    69.0
+   ],
+   "mass2_deckung": 56.7,
+   "stummer_impuls_anteil_plaene": 5.9,
+   "verschiedene_methoden": 242,
+   "mass4_gegen_A0": [
+    -0.0,
+    -0.1,
+    0.0
+   ],
+   "mass2_gegen_A0_je_fall": [
+    -0.2,
+    -0.3,
+    -0.1
+   ],
+   "stummer_impuls_gegen_A0": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "schritte_gegen_A0": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "plan_gleich": 97.4
+  },
+  "plaene_geaendert": 179,
+  "neu": {
+   "brainstorming": 66,
+   "kreatives-schreiben": 27,
+   "karikatur-bildanalyse": 25,
+   "switch-rollentausch": 19,
+   "schreiben-mit-schreibrahmen": 10
+  },
+  "weg": {
+   "transferaufgabe": 40,
+   "vermutungen-sammeln": 28,
+   "blitz-anwendung": 23,
+   "tps": 20,
+   "schreiben-mit-schreibrahmen": 14
+  }
+ },
+ "d2_A1_gegen_A0": {
+  "text": {
+   "faelle": 325,
+   "mass1_heute": [
+    30.6,
+    26.1,
+    35.5
+   ],
+   "mass1_A1": [
+    31.0,
+    26.2,
+    36.3
+   ],
+   "mass1_gegen_heute": [
+    0.4,
+    0.0,
+    1.2
+   ],
+   "passt_gut_heute": [
+    36.2,
+    33.7,
+    38.8
+   ],
+   "passt_gut_A1": [
+    36.6,
+    34.0,
+    39.0
+   ],
+   "passt_gut_gegen_heute": [
+    0.3,
+    0.0,
+    0.7
+   ],
+   "deckung_heute": 1471,
+   "deckung_A1": 1471,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    7.4,
+    7.4
+   ],
+   "vielfalt": [
+    134,
+    134
+   ],
+   "plan_gleich": 93.2
+  },
+  "geistbert_C": {
+   "faelle": 325,
+   "mass1_heute": [
+    23.6,
+    19.6,
+    28.2
+   ],
+   "mass1_A1": [
+    25.1,
+    20.8,
+    30.0
+   ],
+   "mass1_gegen_heute": [
+    1.5,
+    0.3,
+    2.9
+   ],
+   "passt_gut_heute": [
+    33.6,
+    30.5,
+    36.9
+   ],
+   "passt_gut_A1": [
+    33.8,
+    30.6,
+    36.9
+   ],
+   "passt_gut_gegen_heute": [
+    0.1,
+    -0.2,
+    0.4
+   ],
+   "deckung_heute": 1478,
+   "deckung_A1": 1478,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    1.8,
+    1.8
+   ],
+   "vielfalt": [
+    119,
+    120
+   ],
+   "plan_gleich": 89.8
+  },
+  "geistbert_D_betrieb": {
+   "faelle": 325,
+   "mass1_heute": [
+    21.8,
+    18.7,
+    25.9
+   ],
+   "mass1_A1": [
+    22.5,
+    19.4,
+    26.7
+   ],
+   "mass1_gegen_heute": [
+    0.6,
+    0.0,
+    1.7
+   ],
+   "passt_gut_heute": [
+    33.6,
+    30.4,
+    36.5
+   ],
+   "passt_gut_A1": [
+    33.7,
+    30.6,
+    36.5
+   ],
+   "passt_gut_gegen_heute": [
+    0.1,
+    -0.2,
+    0.6
+   ],
+   "deckung_heute": 1385,
+   "deckung_A1": 1385,
+   "geaenderte_ohne_urteil": 0,
+   "stummer_impuls": [
+    1.5,
+    1.5
+   ],
+   "vielfalt": [
+    122,
+    122
+   ],
+   "plan_gleich": 92.0
+  }
+ },
+ "anlass_anteil_prozent_ohne_mit": {
+  "wlo_text": {
+   "kreativ": [
+    9.2,
+    23.3
+   ],
+   "kontroverse": [
+    25.0,
+    30.7
+   ],
+   "debatte": [
+    25.0,
+    30.7
+   ],
+   "theater": [
+    2.6,
+    6.5
+   ],
+   "karikatur": [
+    4.3,
+    11.9
+   ],
+   "medienproduktion": [
+    10.5,
+    11.2
+   ],
+   "irgendein": [
+    42.8,
+    58.3
+   ]
+  },
+  "d2_geistbert_C": {
+   "kreativ": [
+    7.1,
+    54.5
+   ],
+   "kontroverse": [
+    24.3,
+    34.5
+   ],
+   "debatte": [
+    24.3,
+    34.5
+   ],
+   "theater": [
+    3.4,
+    11.4
+   ],
+   "karikatur": [
+    2.5,
+    6.8
+   ],
+   "medienproduktion": [
+    12.3,
+    12.6
+   ],
+   "irgendein": [
+    42.8,
+    70.5
+   ]
+  },
+  "d2_geistbert_D": {
+   "kreativ": [
+    8.0,
+    52.6
+   ],
+   "kontroverse": [
+    23.1,
+    32.9
+   ],
+   "debatte": [
+    23.1,
+    32.9
+   ],
+   "theater": [
+    3.4,
+    10.8
+   ],
+   "karikatur": [
+    2.2,
+    6.8
+   ],
+   "medienproduktion": [
+    11.1,
+    11.4
+   ],
+   "irgendein": [
+    40.9,
+    68.3
+   ]
+  }
+ }
+}
