@@ -1,0 +1,600 @@
+{
+ "faelle": 926,
+ "ablaeufe": 27826,
+ "ausdruecke": [
+  {
+   "methode": "bestimmungsuebung",
+   "ausdruck": "arten bestimm",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.2
+   },
+   "training": {
+    "vorkommen": 4,
+    "anbieter": 4,
+    "verwendet_mit": 1,
+    "anteil_mit": 25,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "bestimmungsuebung",
+   "ausdruck": "bestimmungsschlussel",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.2
+   },
+   "training": {
+    "vorkommen": 10,
+    "anbieter": 10,
+    "verwendet_mit": 1,
+    "anteil_mit": 10,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "bewegungsparcours-primar",
+   "ausdruck": "parcours",
+   "wlo": {
+    "vorkommen": 2,
+    "anbieter": 2,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   },
+   "training": {
+    "vorkommen": 16,
+    "anbieter": 16,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "digitale-messwerterfassung",
+   "ausdruck": "*sensor",
+   "wlo": {
+    "vorkommen": 2,
+    "anbieter": 2,
+    "verwendet_mit": 1,
+    "anteil_mit": 50,
+    "anteil_ohne": 0.4
+   },
+   "training": {
+    "vorkommen": 95,
+    "anbieter": 95,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "experiment",
+   "ausdruck": "*versuch durchfuhr",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 7
+   },
+   "training": {
+    "vorkommen": 25,
+    "anbieter": 25,
+    "verwendet_mit": 7,
+    "anteil_mit": 28,
+    "anteil_ohne": 1
+   }
+  },
+  {
+   "methode": "experiment",
+   "ausdruck": "*versuch aufbau",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 7
+   },
+   "training": {
+    "vorkommen": 4,
+    "anbieter": 4,
+    "verwendet_mit": 1,
+    "anteil_mit": 25,
+    "anteil_ohne": 1
+   }
+  },
+  {
+   "methode": "karikatur-bildanalyse",
+   "ausdruck": "karikatur",
+   "wlo": {
+    "vorkommen": 11,
+    "anbieter": 4,
+    "verwendet_mit": 10,
+    "anteil_mit": 90.9,
+    "anteil_ohne": 3.5
+   },
+   "training": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0.1
+   }
+  },
+  {
+   "methode": "klanggeschichte",
+   "ausdruck": "vertonen",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0
+   },
+   "training": {
+    "vorkommen": 12,
+    "anbieter": 12,
+    "verwendet_mit": 1,
+    "anteil_mit": 8.3,
+    "anteil_ohne": 0.1
+   }
+  },
+  {
+   "methode": "klassendiskussion",
+   "ausdruck": "plenum diskut",
+   "wlo": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 1,
+    "anteil_mit": 100,
+    "anteil_ohne": 3.7
+   },
+   "training": {
+    "vorkommen": 4,
+    "anbieter": 4,
+    "verwendet_mit": 4,
+    "anteil_mit": 100,
+    "anteil_ohne": 3.1
+   }
+  },
+  {
+   "methode": "klassendiskussion",
+   "ausdruck": "diskut plenum",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 3.8
+   },
+   "training": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 3.1
+   }
+  },
+  {
+   "methode": "klassendiskussion",
+   "ausdruck": "klass diskut",
+   "wlo": {
+    "vorkommen": 2,
+    "anbieter": 2,
+    "verwendet_mit": 1,
+    "anteil_mit": 50,
+    "anteil_ohne": 3.7
+   },
+   "training": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 1,
+    "anteil_mit": 100,
+    "anteil_ohne": 3.1
+   }
+  },
+  {
+   "methode": "kriterienurteil",
+   "ausdruck": "begrundet urteil",
+   "wlo": {
+    "vorkommen": 5,
+    "anbieter": 4,
+    "verwendet_mit": 1,
+    "anteil_mit": 20,
+    "anteil_ohne": 0.4
+   },
+   "training": {
+    "vorkommen": 718,
+    "anbieter": 718,
+    "verwendet_mit": 148,
+    "anteil_mit": 20.6,
+    "anteil_ohne": 1.4
+   }
+  },
+  {
+   "methode": "kriterienurteil",
+   "ausdruck": "sachurteil",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.5
+   },
+   "training": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 1.9
+   }
+  },
+  {
+   "methode": "kriterienurteil",
+   "ausdruck": "werturteil",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.5
+   },
+   "training": {
+    "vorkommen": 8,
+    "anbieter": 8,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 1.9
+   }
+  },
+  {
+   "methode": "lehrfilm-rezeption",
+   "ausdruck": "dokumentarfilm",
+   "wlo": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 1.9
+   },
+   "training": {
+    "vorkommen": 4,
+    "anbieter": 4,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "lehrfilm-rezeption",
+   "ausdruck": "filmausschnitt",
+   "wlo": {
+    "vorkommen": 2,
+    "anbieter": 2,
+    "verwendet_mit": 1,
+    "anteil_mit": 50,
+    "anteil_ohne": 1.8
+   },
+   "training": {
+    "vorkommen": 4,
+    "anbieter": 4,
+    "verwendet_mit": 1,
+    "anteil_mit": 25,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "lernplakat",
+   "ausdruck": "poster",
+   "wlo": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 1,
+    "anteil_mit": 100,
+    "anteil_ohne": 1.5
+   },
+   "training": {
+    "vorkommen": 43,
+    "anbieter": 43,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0.2
+   }
+  },
+  {
+   "methode": "lernplakat",
+   "ausdruck": "plakat",
+   "wlo": {
+    "vorkommen": 26,
+    "anbieter": 7,
+    "verwendet_mit": 8,
+    "anteil_mit": 30.8,
+    "anteil_ohne": 0.8
+   },
+   "training": {
+    "vorkommen": 302,
+    "anbieter": 302,
+    "verwendet_mit": 21,
+    "anteil_mit": 7,
+    "anteil_ohne": 0.1
+   }
+  },
+  {
+   "methode": "lernpodcast-hoeren",
+   "ausdruck": "podcast",
+   "wlo": {
+    "vorkommen": 5,
+    "anbieter": 2,
+    "verwendet_mit": 3,
+    "anteil_mit": 60,
+    "anteil_ohne": 0.5
+   },
+   "training": {
+    "vorkommen": 7,
+    "anbieter": 7,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "ausdruck": "messung",
+   "wlo": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 3.2
+   },
+   "training": {
+    "vorkommen": 82,
+    "anbieter": 82,
+    "verwendet_mit": 11,
+    "anteil_mit": 13.4,
+    "anteil_ohne": 0.8
+   }
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "ausdruck": "messwert",
+   "wlo": {
+    "vorkommen": 3,
+    "anbieter": 3,
+    "verwendet_mit": 1,
+    "anteil_mit": 33.3,
+    "anteil_ohne": 3.1
+   },
+   "training": {
+    "vorkommen": 211,
+    "anbieter": 211,
+    "verwendet_mit": 34,
+    "anteil_mit": 16.1,
+    "anteil_ohne": 0.7
+   }
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "ausdruck": "mess berechn",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 3.2
+   },
+   "training": {
+    "vorkommen": 42,
+    "anbieter": 42,
+    "verwendet_mit": 6,
+    "anteil_mit": 14.3,
+    "anteil_ohne": 0.8
+   }
+  },
+  {
+   "methode": "modellexperiment",
+   "ausdruck": "modellversuch",
+   "wlo": {
+    "vorkommen": 1,
+    "anbieter": 1,
+    "verwendet_mit": 1,
+    "anteil_mit": 100,
+    "anteil_ohne": 0.4
+   },
+   "training": {
+    "vorkommen": 34,
+    "anbieter": 34,
+    "verwendet_mit": 7,
+    "anteil_mit": 20.6,
+    "anteil_ohne": 0.2
+   }
+  },
+  {
+   "methode": "modellexperiment",
+   "ausdruck": "versuch modell",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.5
+   },
+   "training": {
+    "vorkommen": 4,
+    "anbieter": 4,
+    "verwendet_mit": 1,
+    "anteil_mit": 25,
+    "anteil_ohne": 0.2
+   }
+  },
+  {
+   "methode": "planspiel-simulation-computer",
+   "ausdruck": "*simulation",
+   "wlo": {
+    "vorkommen": 5,
+    "anbieter": 4,
+    "verwendet_mit": 3,
+    "anteil_mit": 60,
+    "anteil_ohne": 2.2
+   },
+   "training": {
+    "vorkommen": 168,
+    "anbieter": 168,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "*rallye",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 1.6
+   },
+   "training": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "schnitzeljagd",
+   "ausdruck": "escape",
+   "wlo": {
+    "vorkommen": 3,
+    "anbieter": 2,
+    "verwendet_mit": 3,
+    "anteil_mit": 100,
+    "anteil_ohne": 1.3
+   },
+   "training": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "serious-game",
+   "ausdruck": "computerspiel",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.5
+   },
+   "training": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "serious-game",
+   "ausdruck": "browser lernspiel",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0.5
+   },
+   "training": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "standbild",
+   "ausdruck": "eingefroren bild",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 1.2
+   },
+   "training": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 0
+   }
+  },
+  {
+   "methode": "vermutungen-sammeln",
+   "ausdruck": "vermutung",
+   "wlo": {
+    "vorkommen": 9,
+    "anbieter": 7,
+    "verwendet_mit": 3,
+    "anteil_mit": 33.3,
+    "anteil_ohne": 2
+   },
+   "training": {
+    "vorkommen": 169,
+    "anbieter": 169,
+    "verwendet_mit": 31,
+    "anteil_mit": 18.3,
+    "anteil_ohne": 15.9
+   }
+  },
+  {
+   "methode": "vermutungen-sammeln",
+   "ausdruck": "hypothese",
+   "wlo": {
+    "vorkommen": 0,
+    "anbieter": 0,
+    "verwendet_mit": 0,
+    "anteil_mit": null,
+    "anteil_ohne": 2.3
+   },
+   "training": {
+    "vorkommen": 102,
+    "anbieter": 102,
+    "verwendet_mit": 9,
+    "anteil_mit": 8.8,
+    "anteil_ohne": 16
+   }
+  },
+  {
+   "methode": "versuchsprotokoll",
+   "ausdruck": "protokollier",
+   "wlo": {
+    "vorkommen": 10,
+    "anbieter": 5,
+    "verwendet_mit": 6,
+    "anteil_mit": 60,
+    "anteil_ohne": 0.8
+   },
+   "training": {
+    "vorkommen": 312,
+    "anbieter": 312,
+    "verwendet_mit": 0,
+    "anteil_mit": 0,
+    "anteil_ohne": 0
+   }
+  }
+ ]
+}

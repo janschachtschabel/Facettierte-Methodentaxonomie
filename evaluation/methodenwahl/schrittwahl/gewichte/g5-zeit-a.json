@@ -1,0 +1,3311 @@
+{
+ "hinweis": "G5-Zeit a): Minuten je Einsatz (Trainingsabläufe: Summe der Phasen mit der Methode; streng = Phasen nur mit dieser Methode) gegen dauerMin des Katalogs; WLO: Dauer der Stunde als obere Schranke. Minuten der Trainingsabläufe sind erzeugt. Rechnung: scripts/methodenwahl/schrittwahl/gewichte/g5_zeit_a.py",
+ "methoden": {
+  "ablaufkarten": {
+   "dauerMin": 6,
+   "dauerMax": 18,
+   "streng": 1140,
+   "alle": 1317,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    15.5,
+    13.4,
+    17.7
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 11.0,
+   "unter_dauerMin_alle_schranke": 15.0
+  },
+  "abrufquiz": {
+   "dauerMin": 5,
+   "dauerMax": 10,
+   "streng": 110,
+   "alle": 120,
+   "wlo": 5,
+   "unter_dauerMin_streng": [
+    17.3,
+    10.9,
+    24.5
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 6.0,
+   "unter_dauerMin_alle_schranke": 16.7
+  },
+  "ampelabfrage": {
+   "dauerMin": 1,
+   "dauerMax": 4,
+   "streng": 269,
+   "alle": 325,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 0.0
+  },
+  "ampelspiel": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 174,
+   "alle": 185,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    12.1,
+    7.5,
+    17.2
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 12.4
+  },
+  "analogiebildung": {
+   "dauerMin": 15,
+   "dauerMax": 30,
+   "streng": 13,
+   "alle": 16,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    69.2,
+    46.2,
+    92.3
+   ],
+   "p10": 4.2,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 68.8
+  },
+  "anfangs-abschlussritual": {
+   "dauerMin": 3,
+   "dauerMax": 10,
+   "streng": 220,
+   "alle": 235,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    61.4,
+    55.0,
+    67.7
+   ],
+   "p10": 1.0,
+   "p25": 2.0,
+   "p50": 2.0,
+   "unter_dauerMin_alle_schranke": 60.9
+  },
+  "ankerfall": {
+   "dauerMin": 15,
+   "dauerMax": 45,
+   "streng": 112,
+   "alle": 130,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    92.9,
+    87.5,
+    97.3
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 86.2
+  },
+  "arbeitsplan-freigabe": {
+   "dauerMin": 20,
+   "dauerMax": 120,
+   "streng": 42,
+   "alle": 43,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    90.5,
+    81.0,
+    97.6
+   ],
+   "p10": 7.1,
+   "p25": 8.5,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 90.7
+  },
+  "aufwaermen": {
+   "dauerMin": 5,
+   "dauerMax": 12,
+   "streng": 47,
+   "alle": 50,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    40.4,
+    27.7,
+    53.2
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 40.0
+  },
+  "aussagen-pruefen": {
+   "dauerMin": 8,
+   "dauerMax": 20,
+   "streng": 749,
+   "alle": 900,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    28.4,
+    25.4,
+    31.6
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 24.8
+  },
+  "bedingung-veraendern": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 604,
+   "alle": 859,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    37.6,
+    34.1,
+    41.4
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 32.1
+  },
+  "begriffe-verkoerpern": {
+   "dauerMin": 4,
+   "dauerMax": 10,
+   "streng": 849,
+   "alle": 991,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    45.5,
+    41.9,
+    48.8
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 41.8
+  },
+  "begruenden-nach-schema": {
+   "dauerMin": 15,
+   "dauerMax": 45,
+   "streng": 27,
+   "alle": 53,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    40.7,
+    22.2,
+    59.3
+   ],
+   "p10": 9.2,
+   "p25": 11.0,
+   "p50": 18.0,
+   "unter_dauerMin_alle_schranke": 24.5
+  },
+  "bewegungslied-geschichte": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 33,
+   "alle": 36,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    75.8,
+    60.6,
+    87.9
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 3.0,
+   "unter_dauerMin_alle_schranke": 77.8
+  },
+  "bewegungspause": {
+   "dauerMin": 2,
+   "dauerMax": 5,
+   "streng": 18,
+   "alle": 18,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p10": 3.7,
+   "p25": 5.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 0.0
+  },
+  "bewegungsspiel-signal": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 925,
+   "alle": 1020,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    44.0,
+    40.6,
+    47.0
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 43.0
+  },
+  "bild-leitfrage": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 1276,
+   "alle": 1343,
+   "wlo": 7,
+   "unter_dauerMin_streng": [
+    33.2,
+    30.6,
+    35.8
+   ],
+   "p10": 3.0,
+   "p25": 4.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 32.8
+  },
+  "bildkarten-zuordnung": {
+   "dauerMin": 8,
+   "dauerMax": 20,
+   "streng": 761,
+   "alle": 866,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    49.8,
+    46.1,
+    53.4
+   ],
+   "p10": 3.0,
+   "p25": 5.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 47.5
+  },
+  "blitzlicht": {
+   "dauerMin": 3,
+   "dauerMax": 10,
+   "streng": 481,
+   "alle": 528,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    24.7,
+    20.8,
+    28.5
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 23.7
+  },
+  "brainstorming": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 461,
+   "alle": 470,
+   "wlo": 6,
+   "unter_dauerMin_streng": [
+    13.9,
+    10.8,
+    17.4
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 6.0,
+   "unter_dauerMin_alle_schranke": 13.8
+  },
+  "case-based-learning": {
+   "dauerMin": 35,
+   "dauerMax": 90,
+   "streng": 159,
+   "alle": 192,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    89.9,
+    84.9,
+    94.3
+   ],
+   "p10": 11.0,
+   "p25": 14.0,
+   "p50": 16.0,
+   "unter_dauerMin_alle_schranke": 85.4
+  },
+  "chorsprechen": {
+   "dauerMin": 3,
+   "dauerMax": 8,
+   "streng": 553,
+   "alle": 730,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    16.3,
+    13.2,
+    19.3
+   ],
+   "p10": 2.0,
+   "p25": 4.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 13.8
+  },
+  "codierendes-lesen": {
+   "dauerMin": 8,
+   "dauerMax": 30,
+   "streng": 478,
+   "alle": 530,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    24.3,
+    20.5,
+    28.0
+   ],
+   "p10": 5.0,
+   "p25": 8.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 21.9
+  },
+  "darstellungswechsel": {
+   "dauerMin": 15,
+   "dauerMax": 30,
+   "streng": 19,
+   "alle": 25,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    89.5,
+    73.7,
+    100.0
+   ],
+   "p10": 3.0,
+   "p25": 4.5,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 68.0
+  },
+  "dauer-intervallmethode": {
+   "dauerMin": 12,
+   "dauerMax": 45,
+   "streng": 11,
+   "alle": 15,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    36.4,
+    9.1,
+    63.6
+   ],
+   "p10": 6.0,
+   "p25": 6.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 33.3
+  },
+  "daumen-feedback-primar": {
+   "dauerMin": 3,
+   "dauerMax": 8,
+   "streng": 145,
+   "alle": 187,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    21.4,
+    15.2,
+    28.3
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 19.8
+  },
+  "debriefing-deroling": {
+   "dauerMin": 10,
+   "dauerMax": 35,
+   "streng": 21,
+   "alle": 24,
+   "wlo": 5,
+   "unter_dauerMin_streng": [
+    38.1,
+    19.0,
+    57.1
+   ],
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 37.5
+  },
+  "deduktives-erlaeutern": {
+   "dauerMin": 15,
+   "dauerMax": 35,
+   "streng": 44,
+   "alle": 45,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    72.7,
+    59.1,
+    86.4
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 73.3
+  },
+  "demonstration-nachmachen": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 932,
+   "alle": 1103,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    37.7,
+    34.7,
+    40.9
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 6.0,
+   "unter_dauerMin_alle_schranke": 36.4
+  },
+  "demonstrationsexperiment": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 289,
+   "alle": 319,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    58.5,
+    52.6,
+    64.4
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 57.7
+  },
+  "diagramm-auswerten": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 24,
+   "alle": 31,
+   "wlo": 7,
+   "unter_dauerMin_streng": [
+    12.5,
+    0.0,
+    25.0
+   ],
+   "p10": 9.3,
+   "p25": 13.5,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 9.7
+  },
+  "drei-schritt-interview": {
+   "dauerMin": 10,
+   "dauerMax": 20,
+   "streng": 15,
+   "alle": 15,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    13.3,
+    0.0,
+    33.3
+   ],
+   "p10": 9.4,
+   "p25": 10.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 13.3
+  },
+  "einzelarbeit-uebung": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 307,
+   "alle": 333,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    0.7,
+    0.0,
+    1.6
+   ],
+   "p10": 7.0,
+   "p25": 10.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 0.6
+  },
+  "elevator-pitch": {
+   "dauerMin": 10,
+   "dauerMax": 20,
+   "streng": 42,
+   "alle": 57,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    16.7,
+    7.1,
+    28.6
+   ],
+   "p10": 8.1,
+   "p25": 12.0,
+   "p50": 14.0,
+   "unter_dauerMin_alle_schranke": 17.5
+  },
+  "entdeckendes-lernen": {
+   "dauerMin": 15,
+   "dauerMax": 60,
+   "streng": 40,
+   "alle": 48,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    77.5,
+    65.0,
+    90.0
+   ],
+   "p10": 4.0,
+   "p25": 6.5,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 72.9
+  },
+  "entry-ticket": {
+   "dauerMin": 3,
+   "dauerMax": 7,
+   "streng": 81,
+   "alle": 81,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 0.0
+  },
+  "entscheidungsmatrix": {
+   "dauerMin": 15,
+   "dauerMax": 40,
+   "streng": 160,
+   "alle": 215,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    31.9,
+    24.4,
+    38.8
+   ],
+   "p10": 10.0,
+   "p25": 12.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 25.1
+  },
+  "ergebnissicherung-plenum": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 6805,
+   "alle": 7261,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    5.7,
+    5.1,
+    6.2
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 9.0,
+   "unter_dauerMin_alle_schranke": 5.6
+  },
+  "erklaervideo": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 0,
+   "alle": 0,
+   "wlo": 14,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 45.0
+  },
+  "exit-ticket": {
+   "dauerMin": 3,
+   "dauerMax": 7,
+   "streng": 16608,
+   "alle": 17405,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    5.9,
+    5.6,
+    6.3
+   ],
+   "p10": 3.0,
+   "p25": 4.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 5.7
+  },
+  "experiment": {
+   "dauerMin": 30,
+   "dauerMax": 90,
+   "streng": 213,
+   "alle": 252,
+   "wlo": 8,
+   "unter_dauerMin_streng": [
+    85.4,
+    80.8,
+    89.7
+   ],
+   "p10": 12.0,
+   "p25": 15.0,
+   "p50": 18.0,
+   "unter_dauerMin_alle_schranke": 82.5
+  },
+  "fehleranalyse": {
+   "dauerMin": 15,
+   "dauerMax": 30,
+   "streng": 1213,
+   "alle": 1467,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    75.8,
+    73.3,
+    78.2
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 71.4
+  },
+  "figurenimpuls": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 627,
+   "alle": 681,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    73.0,
+    69.7,
+    76.4
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 3.0,
+   "unter_dauerMin_alle_schranke": 70.8
+  },
+  "freihandexperiment": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 10,
+   "alle": 13,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    30.0,
+    0.0,
+    60.0
+   ],
+   "p10": 3.0,
+   "p25": 4.2,
+   "p50": 6.0,
+   "unter_dauerMin_alle_schranke": 38.5
+  },
+  "gebundene-musik-rhythmus": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 121,
+   "alle": 149,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    48.8,
+    39.7,
+    57.9
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 45.6
+  },
+  "gefuehlskarten": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 13,
+   "alle": 17,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    84.6,
+    61.5,
+    100.0
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 3.0,
+   "unter_dauerMin_alle_schranke": 64.7
+  },
+  "gestaltungsaufgabe-gruppen": {
+   "dauerMin": 45,
+   "dauerMax": 90,
+   "streng": 430,
+   "alle": 472,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    98.1,
+    96.7,
+    99.3
+   ],
+   "p10": 6.0,
+   "p25": 10.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 97.5
+  },
+  "getaktete-ergebnisrunde": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 2011,
+   "alle": 2230,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    1.6,
+    1.0,
+    2.1
+   ],
+   "p10": 7.0,
+   "p25": 10.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 1.6
+  },
+  "global-selektiv-lesen": {
+   "dauerMin": 5,
+   "dauerMax": 25,
+   "streng": 16,
+   "alle": 28,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    12.5,
+    0.0,
+    31.2
+   ],
+   "p10": 4.0,
+   "p25": 9.5,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 7.1
+  },
+  "gradual-release": {
+   "dauerMin": 25,
+   "dauerMax": 60,
+   "streng": 43,
+   "alle": 55,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    83.7,
+    72.1,
+    93.0
+   ],
+   "p10": 6.2,
+   "p25": 10.0,
+   "p50": 13.0,
+   "unter_dauerMin_alle_schranke": 74.5
+  },
+  "gruppenarbeit-klassisch": {
+   "dauerMin": 25,
+   "dauerMax": 60,
+   "streng": 1743,
+   "alle": 1987,
+   "wlo": 17,
+   "unter_dauerMin_streng": [
+    56.8,
+    54.5,
+    59.2
+   ],
+   "p10": 12.0,
+   "p25": 15.0,
+   "p50": 20.0,
+   "unter_dauerMin_alle_schranke": 54.2,
+   "wlo_stunde_unter_dauerMin": 5.9,
+   "wlo_stunde_p10": 45.0
+  },
+  "gruppenpuzzle": {
+   "dauerMin": 45,
+   "dauerMax": 90,
+   "streng": 25,
+   "alle": 30,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    80.0,
+    64.0,
+    92.0
+   ],
+   "p10": 14.4,
+   "p25": 20.0,
+   "p50": 26.0,
+   "unter_dauerMin_alle_schranke": 73.3
+  },
+  "handlungsbegleitendes-sprechen": {
+   "dauerMin": 3,
+   "dauerMax": 20,
+   "streng": 77,
+   "alle": 101,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    10.4,
+    3.9,
+    18.2
+   ],
+   "p10": 2.6,
+   "p25": 3.0,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 9.9
+  },
+  "hoeren-hoerauftraege": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 328,
+   "alle": 373,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    30.5,
+    25.6,
+    35.7
+   ],
+   "p10": 6.0,
+   "p25": 8.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 28.2
+  },
+  "hoeren-und-handeln": {
+   "dauerMin": 5,
+   "dauerMax": 25,
+   "streng": 28,
+   "alle": 41,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    25.0,
+    10.7,
+    42.9
+   ],
+   "p10": 3.0,
+   "p25": 4.8,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 22.0
+  },
+  "impulsreferat": {
+   "dauerMin": 5,
+   "dauerMax": 12,
+   "streng": 616,
+   "alle": 648,
+   "wlo": 6,
+   "unter_dauerMin_streng": [
+    1.1,
+    0.3,
+    2.1
+   ],
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 1.2
+  },
+  "induktives-entdecken": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 397,
+   "alle": 443,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    84.4,
+    80.6,
+    87.9
+   ],
+   "p10": 7.0,
+   "p25": 9.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 81.9
+  },
+  "informationsluecke": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 31,
+   "alle": 37,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    9.7,
+    0.0,
+    22.6
+   ],
+   "p10": 10.0,
+   "p25": 12.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 8.1
+  },
+  "karikatur-bildanalyse": {
+   "dauerMin": 15,
+   "dauerMax": 35,
+   "streng": 16,
+   "alle": 19,
+   "wlo": 20,
+   "unter_dauerMin_streng": [
+    37.5,
+    12.5,
+    62.5
+   ],
+   "p10": 10.0,
+   "p25": 10.8,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 31.6,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 29.0
+  },
+  "klanggeschichte": {
+   "dauerMin": 25,
+   "dauerMax": 60,
+   "streng": 13,
+   "alle": 18,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "p10": 3.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 100.0
+  },
+  "klassendiskussion": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 678,
+   "alle": 747,
+   "wlo": 10,
+   "unter_dauerMin_streng": [
+    97.5,
+    96.2,
+    98.5
+   ],
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 9.0,
+   "unter_dauerMin_alle_schranke": 96.9,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 44.5
+  },
+  "kontrastvergleich": {
+   "dauerMin": 8,
+   "dauerMax": 20,
+   "streng": 2169,
+   "alle": 2452,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    50.6,
+    48.6,
+    52.7
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 47.4
+  },
+  "korrektives-feedback": {
+   "dauerMin": 3,
+   "dauerMax": 20,
+   "streng": 42,
+   "alle": 83,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    14.3,
+    4.8,
+    26.2
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 4.2,
+   "unter_dauerMin_alle_schranke": 12.0
+  },
+  "kreatives-schreiben": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 10,
+   "alle": 10,
+   "wlo": 9,
+   "unter_dauerMin_streng": [
+    80.0,
+    50.0,
+    100.0
+   ],
+   "p10": 11.6,
+   "p25": 12.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 80.0
+  },
+  "kriteriales-rubric": {
+   "dauerMin": 8,
+   "dauerMax": 15,
+   "streng": 41,
+   "alle": 224,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    17.1,
+    7.3,
+    29.3
+   ],
+   "p10": 5.0,
+   "p25": 9.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 9.8
+  },
+  "kriterien-kartensortierung": {
+   "dauerMin": 8,
+   "dauerMax": 25,
+   "streng": 1007,
+   "alle": 1101,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    18.0,
+    15.8,
+    20.3
+   ],
+   "p10": 7.0,
+   "p25": 9.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 17.4
+  },
+  "kriteriengeleitete-beobachtung": {
+   "dauerMin": 15,
+   "dauerMax": 45,
+   "streng": 190,
+   "alle": 417,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    53.2,
+    45.8,
+    60.5
+   ],
+   "p10": 5.0,
+   "p25": 8.0,
+   "p50": 13.0,
+   "unter_dauerMin_alle_schranke": 48.9
+  },
+  "kriterienurteil": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 381,
+   "alle": 449,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    30.7,
+    26.2,
+    35.4
+   ],
+   "p10": 7.0,
+   "p25": 8.0,
+   "p50": 11.0,
+   "unter_dauerMin_alle_schranke": 29.6
+  },
+  "lautes-denken": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 1431,
+   "alle": 1622,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    4.9,
+    3.8,
+    6.0
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 4.4
+  },
+  "lehrervortrag": {
+   "dauerMin": 10,
+   "dauerMax": 45,
+   "streng": 2819,
+   "alle": 2943,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    41.9,
+    40.2,
+    43.7
+   ],
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 41.3
+  },
+  "lehrgespraech": {
+   "dauerMin": 15,
+   "dauerMax": 35,
+   "streng": 1809,
+   "alle": 2012,
+   "wlo": 8,
+   "unter_dauerMin_streng": [
+    75.0,
+    73.0,
+    77.0
+   ],
+   "p10": 4.0,
+   "p25": 6.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 71.4
+  },
+  "lernen-am-modell": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 1040,
+   "alle": 1152,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    92.6,
+    91.1,
+    94.1
+   ],
+   "p10": 4.0,
+   "p25": 6.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 91.2
+  },
+  "lernplakat": {
+   "dauerMin": 35,
+   "dauerMax": 90,
+   "streng": 41,
+   "alle": 43,
+   "wlo": 6,
+   "unter_dauerMin_streng": [
+    73.2,
+    61.0,
+    85.4
+   ],
+   "p10": 15.0,
+   "p25": 15.0,
+   "p50": 20.0,
+   "unter_dauerMin_alle_schranke": 72.1
+  },
+  "lernprodukt-galerie": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 10,
+   "alle": 11,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "p10": 7.8,
+   "p25": 9.2,
+   "p50": 11.0,
+   "unter_dauerMin_alle_schranke": 100.0
+  },
+  "lernspiel": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 71,
+   "alle": 90,
+   "wlo": 12,
+   "unter_dauerMin_streng": [
+    69.0,
+    59.2,
+    78.9
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 66.7,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 22.0
+  },
+  "live-abstimmung": {
+   "dauerMin": 3,
+   "dauerMax": 10,
+   "streng": 1298,
+   "alle": 1419,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    0.5,
+    0.2,
+    1.0
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 0.5
+  },
+  "loesung-selbst-pruefen": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 15,
+   "alle": 49,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p10": 8.0,
+   "p25": 10.5,
+   "p50": 17.0,
+   "unter_dauerMin_alle_schranke": 0.0
+  },
+  "loesungsschema": {
+   "dauerMin": 15,
+   "dauerMax": 45,
+   "streng": 59,
+   "alle": 151,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    27.1,
+    16.9,
+    39.0
+   ],
+   "p10": 8.0,
+   "p25": 13.0,
+   "p50": 20.0,
+   "unter_dauerMin_alle_schranke": 12.6
+  },
+  "lueckentext": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 156,
+   "alle": 201,
+   "wlo": 11,
+   "unter_dauerMin_streng": [
+    8.3,
+    3.8,
+    12.8
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 7.0,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 45.0
+  },
+  "materialarbeit-enaktiv": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 381,
+   "alle": 467,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    76.4,
+    71.9,
+    80.6
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 70.7
+  },
+  "messreihe-auswertung": {
+   "dauerMin": 45,
+   "dauerMax": 90,
+   "streng": 167,
+   "alle": 211,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    94.0,
+    90.4,
+    97.0
+   ],
+   "p10": 10.0,
+   "p25": 12.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 92.4
+  },
+  "modellbildung": {
+   "dauerMin": 45,
+   "dauerMax": 90,
+   "streng": 25,
+   "alle": 32,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 96.9
+  },
+  "modellexperiment": {
+   "dauerMin": 25,
+   "dauerMax": 60,
+   "streng": 44,
+   "alle": 47,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    95.5,
+    88.6,
+    100.0
+   ],
+   "p10": 7.0,
+   "p25": 10.0,
+   "p50": 12.5,
+   "unter_dauerMin_alle_schranke": 93.6
+  },
+  "murmelgruppe": {
+   "dauerMin": 3,
+   "dauerMax": 8,
+   "streng": 438,
+   "alle": 460,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    2.3,
+    0.9,
+    3.7
+   ],
+   "p10": 3.7,
+   "p25": 4.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 2.2
+  },
+  "museumsgang": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 372,
+   "alle": 454,
+   "wlo": 5,
+   "unter_dauerMin_streng": [
+    95.2,
+    93.0,
+    97.3
+   ],
+   "p10": 6.0,
+   "p25": 8.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 93.4
+  },
+  "musik-bewegung-hoeren": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 136,
+   "alle": 165,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    91.2,
+    86.0,
+    95.6
+   ],
+   "p10": 2.0,
+   "p25": 2.8,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 88.5
+  },
+  "nachsteuern-lernstand": {
+   "dauerMin": 15,
+   "dauerMax": 45,
+   "streng": 25,
+   "alle": 56,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    88.0,
+    76.0,
+    100.0
+   ],
+   "p10": 3.4,
+   "p25": 5.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 91.1
+  },
+  "pantomime-ratespiel": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 26,
+   "alle": 28,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    73.1,
+    53.8,
+    88.5
+   ],
+   "p10": 3.0,
+   "p25": 4.2,
+   "p50": 6.0,
+   "unter_dauerMin_alle_schranke": 75.0
+  },
+  "partnerabgleich": {
+   "dauerMin": 4,
+   "dauerMax": 14,
+   "streng": 1592,
+   "alle": 1769,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    1.0,
+    0.6,
+    1.6
+   ],
+   "p10": 6.0,
+   "p25": 8.0,
+   "p50": 11.0,
+   "unter_dauerMin_alle_schranke": 1.0
+  },
+  "partnerarbeit": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 3693,
+   "alle": 4062,
+   "wlo": 7,
+   "unter_dauerMin_streng": [
+    1.2,
+    0.9,
+    1.6
+   ],
+   "p10": 7.0,
+   "p25": 10.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 1.1
+  },
+  "partneruebung-rollenwechsel": {
+   "dauerMin": 8,
+   "dauerMax": 20,
+   "streng": 1815,
+   "alle": 2222,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    13.1,
+    11.6,
+    14.7
+   ],
+   "p10": 7.0,
+   "p25": 10.0,
+   "p50": 13.0,
+   "unter_dauerMin_alle_schranke": 12.4
+  },
+  "peer-assessment": {
+   "dauerMin": 20,
+   "dauerMax": 40,
+   "streng": 270,
+   "alle": 353,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    94.1,
+    91.1,
+    96.7
+   ],
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 9.5,
+   "unter_dauerMin_alle_schranke": 89.2
+  },
+  "peer-feedback-rubric": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 1163,
+   "alle": 1407,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    93.9,
+    92.5,
+    95.2
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 89.3
+  },
+  "position-vorher-nachher": {
+   "dauerMin": 20,
+   "dauerMax": 90,
+   "streng": 39,
+   "alle": 78,
+   "wlo": 5,
+   "unter_dauerMin_streng": [
+    92.3,
+    82.1,
+    100.0
+   ],
+   "p10": 4.8,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 89.7
+  },
+  "positionslinie": {
+   "dauerMin": 8,
+   "dauerMax": 15,
+   "streng": 203,
+   "alle": 223,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    34.0,
+    27.6,
+    40.4
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 31.4
+  },
+  "praxisauftrag-arbeitsplatz": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 27,
+   "alle": 53,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    33.3,
+    14.8,
+    51.9
+   ],
+   "p10": 2.0,
+   "p25": 5.0,
+   "p50": 25.0,
+   "unter_dauerMin_alle_schranke": 32.1
+  },
+  "praxisunterweisung-visuell": {
+   "dauerMin": 15,
+   "dauerMax": 40,
+   "streng": 17,
+   "alle": 17,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    88.2,
+    70.6,
+    100.0
+   ],
+   "p10": 2.6,
+   "p25": 5.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 88.2
+  },
+  "pro-contra-debatte": {
+   "dauerMin": 30,
+   "dauerMax": 60,
+   "streng": 46,
+   "alle": 50,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    97.8,
+    93.5,
+    100.0
+   ],
+   "p10": 9.5,
+   "p25": 10.2,
+   "p50": 13.0,
+   "unter_dauerMin_alle_schranke": 98.0
+  },
+  "pruefen-mit-checkliste": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 1055,
+   "alle": 1339,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    4.8,
+    3.6,
+    6.2
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 4.0
+  },
+  "punktabfrage": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 18,
+   "alle": 20,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p10": 5.0,
+   "p25": 5.2,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 0.0
+  },
+  "quelleninterpretation": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 217,
+   "alle": 261,
+   "wlo": 31,
+   "unter_dauerMin_streng": [
+    58.5,
+    51.6,
+    65.0
+   ],
+   "p10": 10.0,
+   "p25": 12.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 54.4,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 30.0
+  },
+  "quellenkritik-faktencheck": {
+   "dauerMin": 25,
+   "dauerMax": 60,
+   "streng": 31,
+   "alle": 50,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    71.0,
+    54.8,
+    87.1
+   ],
+   "p10": 8.0,
+   "p25": 10.0,
+   "p50": 16.0,
+   "unter_dauerMin_alle_schranke": 66.0
+  },
+  "redestabrunde": {
+   "dauerMin": 10,
+   "dauerMax": 20,
+   "streng": 103,
+   "alle": 109,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    89.3,
+    83.5,
+    95.1
+   ],
+   "p10": 3.0,
+   "p25": 3.0,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 88.1
+  },
+  "referenz-selbstabgleich": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 554,
+   "alle": 636,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    5.2,
+    3.4,
+    7.0
+   ],
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 4.9
+  },
+  "reflexionsprompt": {
+   "dauerMin": 5,
+   "dauerMax": 10,
+   "streng": 487,
+   "alle": 537,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    61.2,
+    57.1,
+    65.5
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 57.5
+  },
+  "revision-zweitversuch": {
+   "dauerMin": 8,
+   "dauerMax": 24,
+   "streng": 38,
+   "alle": 64,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    31.6,
+    18.4,
+    47.4
+   ],
+   "p10": 4.7,
+   "p25": 6.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 29.7
+  },
+  "rollenspiel": {
+   "dauerMin": 30,
+   "dauerMax": 60,
+   "streng": 1152,
+   "alle": 1460,
+   "wlo": 4,
+   "unter_dauerMin_streng": [
+    91.1,
+    89.6,
+    92.7
+   ],
+   "p10": 7.0,
+   "p25": 11.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 88.8
+  },
+  "saetze-bauen": {
+   "dauerMin": 10,
+   "dauerMax": 40,
+   "streng": 10,
+   "alle": 14,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    30.0,
+    10.0,
+    60.0
+   ],
+   "p10": 6.8,
+   "p25": 8.5,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 35.7
+  },
+  "schaetzen-nachmessen": {
+   "dauerMin": 10,
+   "dauerMax": 45,
+   "streng": 12,
+   "alle": 23,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    58.3,
+    33.3,
+    83.3
+   ],
+   "p10": 4.0,
+   "p25": 4.8,
+   "p50": 7.5,
+   "unter_dauerMin_alle_schranke": 43.5
+  },
+  "schnitzeljagd": {
+   "dauerMin": 30,
+   "dauerMax": 60,
+   "streng": 0,
+   "alle": 0,
+   "wlo": 10,
+   "wlo_stunde_unter_dauerMin": 0.0,
+   "wlo_stunde_p10": 30.0
+  },
+  "schreiben-mit-schreibrahmen": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 41,
+   "alle": 44,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    80.5,
+    68.3,
+    90.2
+   ],
+   "p10": 7.0,
+   "p25": 10.0,
+   "p50": 13.0,
+   "unter_dauerMin_alle_schranke": 81.8
+  },
+  "selbstevaluation-bogen": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 12,
+   "alle": 14,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    58.3,
+    33.3,
+    83.3
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 4.0,
+   "unter_dauerMin_alle_schranke": 50.0
+  },
+  "silben-rhythmus-klatschen": {
+   "dauerMin": 5,
+   "dauerMax": 15,
+   "streng": 94,
+   "alle": 143,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    42.6,
+    33.0,
+    53.2
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 35.0
+  },
+  "sinneserkundung": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 95,
+   "alle": 107,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    94.7,
+    90.5,
+    98.9
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 3.0,
+   "unter_dauerMin_alle_schranke": 93.5
+  },
+  "soll-ist-folgerung": {
+   "dauerMin": 10,
+   "dauerMax": 35,
+   "streng": 66,
+   "alle": 118,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    16.7,
+    7.6,
+    25.8
+   ],
+   "p10": 7.5,
+   "p25": 10.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 10.2
+  },
+  "spielform-zielspiel": {
+   "dauerMin": 5,
+   "dauerMax": 30,
+   "streng": 19,
+   "alle": 26,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    5.3,
+    0.0,
+    15.8
+   ],
+   "p10": 5.8,
+   "p25": 8.5,
+   "p50": 13.0,
+   "unter_dauerMin_alle_schranke": 3.8
+  },
+  "stilleuebung": {
+   "dauerMin": 3,
+   "dauerMax": 10,
+   "streng": 143,
+   "alle": 154,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    28.0,
+    20.3,
+    35.7
+   ],
+   "p10": 2.0,
+   "p25": 2.0,
+   "p50": 3.0,
+   "unter_dauerMin_alle_schranke": 26.6
+  },
+  "stoerungssuche": {
+   "dauerMin": 30,
+   "dauerMax": 120,
+   "streng": 31,
+   "alle": 47,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    80.6,
+    67.7,
+    93.5
+   ],
+   "p10": 10.0,
+   "p25": 15.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 61.7
+  },
+  "storytelling": {
+   "dauerMin": 10,
+   "dauerMax": 30,
+   "streng": 495,
+   "alle": 534,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    83.6,
+    80.2,
+    86.7
+   ],
+   "p10": 2.0,
+   "p25": 3.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 82.2
+  },
+  "strukturlegetechnik": {
+   "dauerMin": 20,
+   "dauerMax": 40,
+   "streng": 23,
+   "alle": 27,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    82.6,
+    65.2,
+    95.7
+   ],
+   "p10": 9.2,
+   "p25": 11.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 81.5
+  },
+  "stummer-impuls": {
+   "dauerMin": 5,
+   "dauerMax": 12,
+   "streng": 76,
+   "alle": 79,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    17.1,
+    9.2,
+    26.3
+   ],
+   "p10": 3.0,
+   "p25": 5.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 17.7
+  },
+  "tafelbild-entwicklung": {
+   "dauerMin": 10,
+   "dauerMax": 20,
+   "streng": 1026,
+   "alle": 1098,
+   "wlo": 3,
+   "unter_dauerMin_streng": [
+    50.5,
+    47.4,
+    53.6
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 9.0,
+   "unter_dauerMin_alle_schranke": 49.3
+  },
+  "teach-back": {
+   "dauerMin": 3,
+   "dauerMax": 12,
+   "streng": 25,
+   "alle": 73,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    16.0,
+    4.0,
+    32.0
+   ],
+   "p10": 2.0,
+   "p25": 4.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 5.5
+  },
+  "teil-ganz-ueben": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 27,
+   "alle": 35,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    7.4,
+    0.0,
+    18.5
+   ],
+   "p10": 10.0,
+   "p25": 12.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 8.6
+  },
+  "text-exzerpieren": {
+   "dauerMin": 15,
+   "dauerMax": 40,
+   "streng": 331,
+   "alle": 352,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    70.1,
+    65.3,
+    74.9
+   ],
+   "p10": 6.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 68.8
+  },
+  "tps": {
+   "dauerMin": 5,
+   "dauerMax": 12,
+   "streng": 6644,
+   "alle": 6913,
+   "wlo": 8,
+   "unter_dauerMin_streng": [
+    10.1,
+    9.3,
+    10.8
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 10.0
+  },
+  "transferaufgabe": {
+   "dauerMin": 15,
+   "dauerMax": 35,
+   "streng": 2036,
+   "alle": 2271,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    86.5,
+    85.0,
+    87.9
+   ],
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 85.3
+  },
+  "transferauftrag-variation": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 55,
+   "alle": 67,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    16.4,
+    7.3,
+    27.3
+   ],
+   "p10": 4.0,
+   "p25": 5.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 17.9
+  },
+  "uebung-variation": {
+   "dauerMin": 15,
+   "dauerMax": 35,
+   "streng": 39,
+   "alle": 60,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    76.9,
+    64.1,
+    89.7
+   ],
+   "p10": 4.6,
+   "p25": 5.5,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 68.3
+  },
+  "vbe": {
+   "dauerMin": 20,
+   "dauerMax": 40,
+   "streng": 256,
+   "alle": 322,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    84.4,
+    79.7,
+    88.7
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 78.6
+  },
+  "vergleichende-instruktion": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 44,
+   "alle": 50,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    97.7,
+    93.2,
+    100.0
+   ],
+   "p10": 5.0,
+   "p25": 7.0,
+   "p50": 8.5,
+   "unter_dauerMin_alle_schranke": 96.0
+  },
+  "vermutungen-sammeln": {
+   "dauerMin": 5,
+   "dauerMax": 12,
+   "streng": 4080,
+   "alle": 4192,
+   "wlo": 5,
+   "unter_dauerMin_streng": [
+    21.4,
+    20.2,
+    22.7
+   ],
+   "p10": 3.0,
+   "p25": 5.0,
+   "p50": 5.0,
+   "unter_dauerMin_alle_schranke": 21.2
+  },
+  "versuchsplanung": {
+   "dauerMin": 20,
+   "dauerMax": 45,
+   "streng": 29,
+   "alle": 33,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    89.7,
+    75.9,
+    100.0
+   ],
+   "p10": 5.0,
+   "p25": 8.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 87.9
+  },
+  "vier-ecken-methode": {
+   "dauerMin": 10,
+   "dauerMax": 20,
+   "streng": 29,
+   "alle": 30,
+   "wlo": 2,
+   "unter_dauerMin_streng": [
+    27.6,
+    13.8,
+    44.8
+   ],
+   "p10": 5.0,
+   "p25": 9.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 26.7
+  },
+  "vorfuehrung-rueckmeldung": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 694,
+   "alle": 779,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    10.7,
+    8.4,
+    13.0
+   ],
+   "p10": 4.0,
+   "p25": 6.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 10.5
+  },
+  "vorhersage-aufgabe": {
+   "dauerMin": 5,
+   "dauerMax": 10,
+   "streng": 206,
+   "alle": 250,
+   "wlo": 5,
+   "unter_dauerMin_streng": [
+    22.3,
+    17.0,
+    28.2
+   ],
+   "p10": 3.0,
+   "p25": 5.0,
+   "p50": 7.0,
+   "unter_dauerMin_alle_schranke": 20.8
+  },
+  "vorlesen-lesung": {
+   "dauerMin": 5,
+   "dauerMax": 20,
+   "streng": 74,
+   "alle": 79,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    9.5,
+    2.7,
+    16.2
+   ],
+   "p10": 5.0,
+   "p25": 5.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 8.9
+  },
+  "vortrag-prompts": {
+   "dauerMin": 15,
+   "dauerMax": 45,
+   "streng": 95,
+   "alle": 97,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    46.3,
+    36.8,
+    56.8
+   ],
+   "p10": 9.4,
+   "p25": 12.0,
+   "p50": 15.0,
+   "unter_dauerMin_alle_schranke": 45.4
+  },
+  "wenn-dann-planung": {
+   "dauerMin": 5,
+   "dauerMax": 18,
+   "streng": 63,
+   "alle": 81,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    4.8,
+    0.0,
+    11.1
+   ],
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 8.0,
+   "unter_dauerMin_alle_schranke": 4.9
+  },
+  "wirkungskette": {
+   "dauerMin": 10,
+   "dauerMax": 25,
+   "streng": 228,
+   "alle": 284,
+   "wlo": 1,
+   "unter_dauerMin_streng": [
+    28.9,
+    23.2,
+    34.6
+   ],
+   "p10": 7.0,
+   "p25": 8.0,
+   "p50": 12.0,
+   "unter_dauerMin_alle_schranke": 23.9
+  },
+  "zwei-sterne-ein-wunsch": {
+   "dauerMin": 5,
+   "dauerMax": 12,
+   "streng": 186,
+   "alle": 273,
+   "wlo": 0,
+   "unter_dauerMin_streng": [
+    9.1,
+    5.4,
+    13.4
+   ],
+   "p10": 5.0,
+   "p25": 6.0,
+   "p50": 10.0,
+   "unter_dauerMin_alle_schranke": 7.0
+  }
+ },
+ "zu_hoch": [
+  {
+   "methode": "klanggeschichte",
+   "dauerMin": 25,
+   "einsaetze": 13,
+   "unter": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "p10": 3.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "lernprodukt-galerie",
+   "dauerMin": 20,
+   "einsaetze": 10,
+   "unter": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "p10": 7.8,
+   "p25": 9.2
+  },
+  {
+   "methode": "modellbildung",
+   "dauerMin": 45,
+   "einsaetze": 25,
+   "unter": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "p10": 6.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "gestaltungsaufgabe-gruppen",
+   "dauerMin": 45,
+   "einsaetze": 430,
+   "unter": [
+    98.1,
+    96.7,
+    99.3
+   ],
+   "p10": 6.0,
+   "p25": 10.0
+  },
+  {
+   "methode": "pro-contra-debatte",
+   "dauerMin": 30,
+   "einsaetze": 46,
+   "unter": [
+    97.8,
+    93.5,
+    100.0
+   ],
+   "p10": 9.5,
+   "p25": 10.2
+  },
+  {
+   "methode": "vergleichende-instruktion",
+   "dauerMin": 20,
+   "einsaetze": 44,
+   "unter": [
+    97.7,
+    93.2,
+    100.0
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "klassendiskussion",
+   "dauerMin": 20,
+   "einsaetze": 678,
+   "unter": [
+    97.5,
+    96.2,
+    98.5
+   ],
+   "p10": 6.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "modellexperiment",
+   "dauerMin": 25,
+   "einsaetze": 44,
+   "unter": [
+    95.5,
+    88.6,
+    100.0
+   ],
+   "p10": 7.0,
+   "p25": 10.0
+  },
+  {
+   "methode": "museumsgang",
+   "dauerMin": 20,
+   "einsaetze": 372,
+   "unter": [
+    95.2,
+    93.0,
+    97.3
+   ],
+   "p10": 6.0,
+   "p25": 8.0
+  },
+  {
+   "methode": "sinneserkundung",
+   "dauerMin": 10,
+   "einsaetze": 95,
+   "unter": [
+    94.7,
+    90.5,
+    98.9
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "peer-assessment",
+   "dauerMin": 20,
+   "einsaetze": 270,
+   "unter": [
+    94.1,
+    91.1,
+    96.7
+   ],
+   "p10": 5.0,
+   "p25": 6.0
+  },
+  {
+   "methode": "messreihe-auswertung",
+   "dauerMin": 45,
+   "einsaetze": 167,
+   "unter": [
+    94.0,
+    90.4,
+    97.0
+   ],
+   "p10": 10.0,
+   "p25": 12.0
+  },
+  {
+   "methode": "peer-feedback-rubric",
+   "dauerMin": 20,
+   "einsaetze": 1163,
+   "unter": [
+    93.9,
+    92.5,
+    95.2
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "ankerfall",
+   "dauerMin": 15,
+   "einsaetze": 112,
+   "unter": [
+    92.9,
+    87.5,
+    97.3
+   ],
+   "p10": 4.0,
+   "p25": 5.0
+  },
+  {
+   "methode": "lernen-am-modell",
+   "dauerMin": 20,
+   "einsaetze": 1040,
+   "unter": [
+    92.6,
+    91.1,
+    94.1
+   ],
+   "p10": 4.0,
+   "p25": 6.0
+  },
+  {
+   "methode": "position-vorher-nachher",
+   "dauerMin": 20,
+   "einsaetze": 39,
+   "unter": [
+    92.3,
+    82.1,
+    100.0
+   ],
+   "p10": 4.8,
+   "p25": 7.0
+  },
+  {
+   "methode": "musik-bewegung-hoeren",
+   "dauerMin": 10,
+   "einsaetze": 136,
+   "unter": [
+    91.2,
+    86.0,
+    95.6
+   ],
+   "p10": 2.0,
+   "p25": 2.8
+  },
+  {
+   "methode": "rollenspiel",
+   "dauerMin": 30,
+   "einsaetze": 1152,
+   "unter": [
+    91.1,
+    89.6,
+    92.7
+   ],
+   "p10": 7.0,
+   "p25": 11.0
+  },
+  {
+   "methode": "arbeitsplan-freigabe",
+   "dauerMin": 20,
+   "einsaetze": 42,
+   "unter": [
+    90.5,
+    81.0,
+    97.6
+   ],
+   "p10": 7.1,
+   "p25": 8.5
+  },
+  {
+   "methode": "case-based-learning",
+   "dauerMin": 35,
+   "einsaetze": 159,
+   "unter": [
+    89.9,
+    84.9,
+    94.3
+   ],
+   "p10": 11.0,
+   "p25": 14.0
+  },
+  {
+   "methode": "versuchsplanung",
+   "dauerMin": 20,
+   "einsaetze": 29,
+   "unter": [
+    89.7,
+    75.9,
+    100.0
+   ],
+   "p10": 5.0,
+   "p25": 8.0
+  },
+  {
+   "methode": "darstellungswechsel",
+   "dauerMin": 15,
+   "einsaetze": 19,
+   "unter": [
+    89.5,
+    73.7,
+    100.0
+   ],
+   "p10": 3.0,
+   "p25": 4.5
+  },
+  {
+   "methode": "redestabrunde",
+   "dauerMin": 10,
+   "einsaetze": 103,
+   "unter": [
+    89.3,
+    83.5,
+    95.1
+   ],
+   "p10": 3.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "praxisunterweisung-visuell",
+   "dauerMin": 15,
+   "einsaetze": 17,
+   "unter": [
+    88.2,
+    70.6,
+    100.0
+   ],
+   "p10": 2.6,
+   "p25": 5.0
+  },
+  {
+   "methode": "nachsteuern-lernstand",
+   "dauerMin": 15,
+   "einsaetze": 25,
+   "unter": [
+    88.0,
+    76.0,
+    100.0
+   ],
+   "p10": 3.4,
+   "p25": 5.0
+  },
+  {
+   "methode": "transferaufgabe",
+   "dauerMin": 15,
+   "einsaetze": 2036,
+   "unter": [
+    86.5,
+    85.0,
+    87.9
+   ],
+   "p10": 5.0,
+   "p25": 6.0
+  },
+  {
+   "methode": "experiment",
+   "dauerMin": 30,
+   "einsaetze": 213,
+   "unter": [
+    85.4,
+    80.8,
+    89.7
+   ],
+   "p10": 12.0,
+   "p25": 15.0
+  },
+  {
+   "methode": "gefuehlskarten",
+   "dauerMin": 5,
+   "einsaetze": 13,
+   "unter": [
+    84.6,
+    61.5,
+    100.0
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "induktives-entdecken",
+   "dauerMin": 20,
+   "einsaetze": 397,
+   "unter": [
+    84.4,
+    80.6,
+    87.9
+   ],
+   "p10": 7.0,
+   "p25": 9.0
+  },
+  {
+   "methode": "vbe",
+   "dauerMin": 20,
+   "einsaetze": 256,
+   "unter": [
+    84.4,
+    79.7,
+    88.7
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "gradual-release",
+   "dauerMin": 25,
+   "einsaetze": 43,
+   "unter": [
+    83.7,
+    72.1,
+    93.0
+   ],
+   "p10": 6.2,
+   "p25": 10.0
+  },
+  {
+   "methode": "storytelling",
+   "dauerMin": 10,
+   "einsaetze": 495,
+   "unter": [
+    83.6,
+    80.2,
+    86.7
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "strukturlegetechnik",
+   "dauerMin": 20,
+   "einsaetze": 23,
+   "unter": [
+    82.6,
+    65.2,
+    95.7
+   ],
+   "p10": 9.2,
+   "p25": 11.0
+  },
+  {
+   "methode": "stoerungssuche",
+   "dauerMin": 30,
+   "einsaetze": 31,
+   "unter": [
+    80.6,
+    67.7,
+    93.5
+   ],
+   "p10": 10.0,
+   "p25": 15.0
+  },
+  {
+   "methode": "schreiben-mit-schreibrahmen",
+   "dauerMin": 20,
+   "einsaetze": 41,
+   "unter": [
+    80.5,
+    68.3,
+    90.2
+   ],
+   "p10": 7.0,
+   "p25": 10.0
+  },
+  {
+   "methode": "gruppenpuzzle",
+   "dauerMin": 45,
+   "einsaetze": 25,
+   "unter": [
+    80.0,
+    64.0,
+    92.0
+   ],
+   "p10": 14.4,
+   "p25": 20.0
+  },
+  {
+   "methode": "kreatives-schreiben",
+   "dauerMin": 20,
+   "einsaetze": 10,
+   "unter": [
+    80.0,
+    50.0,
+    100.0
+   ],
+   "p10": 11.6,
+   "p25": 12.0
+  },
+  {
+   "methode": "entdeckendes-lernen",
+   "dauerMin": 15,
+   "einsaetze": 40,
+   "unter": [
+    77.5,
+    65.0,
+    90.0
+   ],
+   "p10": 4.0,
+   "p25": 6.5
+  },
+  {
+   "methode": "uebung-variation",
+   "dauerMin": 15,
+   "einsaetze": 39,
+   "unter": [
+    76.9,
+    64.1,
+    89.7
+   ],
+   "p10": 4.6,
+   "p25": 5.5
+  },
+  {
+   "methode": "materialarbeit-enaktiv",
+   "dauerMin": 10,
+   "einsaetze": 381,
+   "unter": [
+    76.4,
+    71.9,
+    80.6
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "bewegungslied-geschichte",
+   "dauerMin": 5,
+   "einsaetze": 33,
+   "unter": [
+    75.8,
+    60.6,
+    87.9
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "fehleranalyse",
+   "dauerMin": 15,
+   "einsaetze": 1213,
+   "unter": [
+    75.8,
+    73.3,
+    78.2
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "lehrgespraech",
+   "dauerMin": 15,
+   "einsaetze": 1809,
+   "unter": [
+    75.0,
+    73.0,
+    77.0
+   ],
+   "p10": 4.0,
+   "p25": 6.0
+  },
+  {
+   "methode": "lernplakat",
+   "dauerMin": 35,
+   "einsaetze": 41,
+   "unter": [
+    73.2,
+    61.0,
+    85.4
+   ],
+   "p10": 15.0,
+   "p25": 15.0
+  },
+  {
+   "methode": "pantomime-ratespiel",
+   "dauerMin": 10,
+   "einsaetze": 26,
+   "unter": [
+    73.1,
+    53.8,
+    88.5
+   ],
+   "p10": 3.0,
+   "p25": 4.2
+  },
+  {
+   "methode": "figurenimpuls",
+   "dauerMin": 5,
+   "einsaetze": 627,
+   "unter": [
+    73.0,
+    69.7,
+    76.4
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "deduktives-erlaeutern",
+   "dauerMin": 15,
+   "einsaetze": 44,
+   "unter": [
+    72.7,
+    59.1,
+    86.4
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "quellenkritik-faktencheck",
+   "dauerMin": 25,
+   "einsaetze": 31,
+   "unter": [
+    71.0,
+    54.8,
+    87.1
+   ],
+   "p10": 8.0,
+   "p25": 10.0
+  },
+  {
+   "methode": "text-exzerpieren",
+   "dauerMin": 15,
+   "einsaetze": 331,
+   "unter": [
+    70.1,
+    65.3,
+    74.9
+   ],
+   "p10": 6.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "analogiebildung",
+   "dauerMin": 15,
+   "einsaetze": 13,
+   "unter": [
+    69.2,
+    46.2,
+    92.3
+   ],
+   "p10": 4.2,
+   "p25": 7.0
+  },
+  {
+   "methode": "lernspiel",
+   "dauerMin": 10,
+   "einsaetze": 71,
+   "unter": [
+    69.0,
+    59.2,
+    78.9
+   ],
+   "p10": 4.0,
+   "p25": 5.0
+  },
+  {
+   "methode": "anfangs-abschlussritual",
+   "dauerMin": 3,
+   "einsaetze": 220,
+   "unter": [
+    61.4,
+    55.0,
+    67.7
+   ],
+   "p10": 1.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "reflexionsprompt",
+   "dauerMin": 5,
+   "einsaetze": 487,
+   "unter": [
+    61.2,
+    57.1,
+    65.5
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "demonstrationsexperiment",
+   "dauerMin": 10,
+   "einsaetze": 289,
+   "unter": [
+    58.5,
+    52.6,
+    64.4
+   ],
+   "p10": 4.0,
+   "p25": 5.0
+  },
+  {
+   "methode": "quelleninterpretation",
+   "dauerMin": 20,
+   "einsaetze": 217,
+   "unter": [
+    58.5,
+    51.6,
+    65.0
+   ],
+   "p10": 10.0,
+   "p25": 12.0
+  },
+  {
+   "methode": "schaetzen-nachmessen",
+   "dauerMin": 10,
+   "einsaetze": 12,
+   "unter": [
+    58.3,
+    33.3,
+    83.3
+   ],
+   "p10": 4.0,
+   "p25": 4.8
+  },
+  {
+   "methode": "selbstevaluation-bogen",
+   "dauerMin": 5,
+   "einsaetze": 12,
+   "unter": [
+    58.3,
+    33.3,
+    83.3
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "gruppenarbeit-klassisch",
+   "dauerMin": 25,
+   "einsaetze": 1743,
+   "unter": [
+    56.8,
+    54.5,
+    59.2
+   ],
+   "p10": 12.0,
+   "p25": 15.0
+  },
+  {
+   "methode": "kriteriengeleitete-beobachtung",
+   "dauerMin": 15,
+   "einsaetze": 190,
+   "unter": [
+    53.2,
+    45.8,
+    60.5
+   ],
+   "p10": 5.0,
+   "p25": 8.0
+  },
+  {
+   "methode": "kontrastvergleich",
+   "dauerMin": 8,
+   "einsaetze": 2169,
+   "unter": [
+    50.6,
+    48.6,
+    52.7
+   ],
+   "p10": 4.0,
+   "p25": 5.0
+  },
+  {
+   "methode": "tafelbild-entwicklung",
+   "dauerMin": 10,
+   "einsaetze": 1026,
+   "unter": [
+    50.5,
+    47.4,
+    53.6
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "bildkarten-zuordnung",
+   "dauerMin": 8,
+   "einsaetze": 761,
+   "unter": [
+    49.8,
+    46.1,
+    53.4
+   ],
+   "p10": 3.0,
+   "p25": 5.0
+  },
+  {
+   "methode": "gebundene-musik-rhythmus",
+   "dauerMin": 5,
+   "einsaetze": 121,
+   "unter": [
+    48.8,
+    39.7,
+    57.9
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "vortrag-prompts",
+   "dauerMin": 15,
+   "einsaetze": 95,
+   "unter": [
+    46.3,
+    36.8,
+    56.8
+   ],
+   "p10": 9.4,
+   "p25": 12.0
+  },
+  {
+   "methode": "begriffe-verkoerpern",
+   "dauerMin": 4,
+   "einsaetze": 849,
+   "unter": [
+    45.5,
+    41.9,
+    48.8
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "bewegungsspiel-signal",
+   "dauerMin": 5,
+   "einsaetze": 925,
+   "unter": [
+    44.0,
+    40.6,
+    47.0
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "silben-rhythmus-klatschen",
+   "dauerMin": 5,
+   "einsaetze": 94,
+   "unter": [
+    42.6,
+    33.0,
+    53.2
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "lehrervortrag",
+   "dauerMin": 10,
+   "einsaetze": 2819,
+   "unter": [
+    41.9,
+    40.2,
+    43.7
+   ],
+   "p10": 6.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "begruenden-nach-schema",
+   "dauerMin": 15,
+   "einsaetze": 27,
+   "unter": [
+    40.7,
+    22.2,
+    59.3
+   ],
+   "p10": 9.2,
+   "p25": 11.0
+  },
+  {
+   "methode": "aufwaermen",
+   "dauerMin": 5,
+   "einsaetze": 47,
+   "unter": [
+    40.4,
+    27.7,
+    53.2
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "debriefing-deroling",
+   "dauerMin": 10,
+   "einsaetze": 21,
+   "unter": [
+    38.1,
+    19.0,
+    57.1
+   ],
+   "p10": 6.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "demonstration-nachmachen",
+   "dauerMin": 5,
+   "einsaetze": 932,
+   "unter": [
+    37.7,
+    34.7,
+    40.9
+   ],
+   "p10": 2.0,
+   "p25": 3.0
+  },
+  {
+   "methode": "bedingung-veraendern",
+   "dauerMin": 10,
+   "einsaetze": 604,
+   "unter": [
+    37.6,
+    34.1,
+    41.4
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "karikatur-bildanalyse",
+   "dauerMin": 15,
+   "einsaetze": 16,
+   "unter": [
+    37.5,
+    12.5,
+    62.5
+   ],
+   "p10": 10.0,
+   "p25": 10.8
+  },
+  {
+   "methode": "positionslinie",
+   "dauerMin": 8,
+   "einsaetze": 203,
+   "unter": [
+    34.0,
+    27.6,
+    40.4
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "praxisauftrag-arbeitsplatz",
+   "dauerMin": 10,
+   "einsaetze": 27,
+   "unter": [
+    33.3,
+    14.8,
+    51.9
+   ],
+   "p10": 2.0,
+   "p25": 5.0
+  },
+  {
+   "methode": "bild-leitfrage",
+   "dauerMin": 5,
+   "einsaetze": 1276,
+   "unter": [
+    33.2,
+    30.6,
+    35.8
+   ],
+   "p10": 3.0,
+   "p25": 4.0
+  },
+  {
+   "methode": "entscheidungsmatrix",
+   "dauerMin": 15,
+   "einsaetze": 160,
+   "unter": [
+    31.9,
+    24.4,
+    38.8
+   ],
+   "p10": 10.0,
+   "p25": 12.0
+  },
+  {
+   "methode": "revision-zweitversuch",
+   "dauerMin": 8,
+   "einsaetze": 38,
+   "unter": [
+    31.6,
+    18.4,
+    47.4
+   ],
+   "p10": 4.7,
+   "p25": 6.0
+  },
+  {
+   "methode": "kriterienurteil",
+   "dauerMin": 10,
+   "einsaetze": 381,
+   "unter": [
+    30.7,
+    26.2,
+    35.4
+   ],
+   "p10": 7.0,
+   "p25": 8.0
+  },
+  {
+   "methode": "hoeren-hoerauftraege",
+   "dauerMin": 10,
+   "einsaetze": 328,
+   "unter": [
+    30.5,
+    25.6,
+    35.7
+   ],
+   "p10": 6.0,
+   "p25": 8.0
+  },
+  {
+   "methode": "wirkungskette",
+   "dauerMin": 10,
+   "einsaetze": 228,
+   "unter": [
+    28.9,
+    23.2,
+    34.6
+   ],
+   "p10": 7.0,
+   "p25": 8.0
+  },
+  {
+   "methode": "aussagen-pruefen",
+   "dauerMin": 8,
+   "einsaetze": 749,
+   "unter": [
+    28.4,
+    25.4,
+    31.6
+   ],
+   "p10": 5.0,
+   "p25": 7.0
+  },
+  {
+   "methode": "stilleuebung",
+   "dauerMin": 3,
+   "einsaetze": 143,
+   "unter": [
+    28.0,
+    20.3,
+    35.7
+   ],
+   "p10": 2.0,
+   "p25": 2.0
+  },
+  {
+   "methode": "vier-ecken-methode",
+   "dauerMin": 10,
+   "einsaetze": 29,
+   "unter": [
+    27.6,
+    13.8,
+    44.8
+   ],
+   "p10": 5.0,
+   "p25": 9.0
+  },
+  {
+   "methode": "loesungsschema",
+   "dauerMin": 15,
+   "einsaetze": 59,
+   "unter": [
+    27.1,
+    16.9,
+    39.0
+   ],
+   "p10": 8.0,
+   "p25": 13.0
+  },
+  {
+   "methode": "hoeren-und-handeln",
+   "dauerMin": 5,
+   "einsaetze": 28,
+   "unter": [
+    25.0,
+    10.7,
+    42.9
+   ],
+   "p10": 3.0,
+   "p25": 4.8
+  }
+ ],
+ "zaehlung": {
+  "methoden_mit_10_strengen": 139,
+  "zu_hoch": 87,
+  "einsaetze_streng": 87700,
+  "wlo_einsaetze": 416
+ }
+}
