@@ -1,0 +1,256 @@
+{
+ "zweck": "Auftrag 4b: Zeitanteile i und ii gegen heute (A1 mit Profil aus Stufe, 84d5cce5, Zeit wie angegeben). WLO-Training: Maß 1, passt gut",
+ "wlo": {
+  "minuten_je_rolle_heute": {
+   "haupt": 17.3,
+   "ohne": 0.0,
+   "rand": 5.7,
+   "sicherung": 10.0
+  },
+  "i": {
+   "faelle": 1113,
+   "plan_gleich": 77.6,
+   "mass1": [
+    -1.16,
+    -2.06,
+    -0.44
+   ],
+   "mass1_fassung_heute": [
+    23.08,
+    24.24
+   ],
+   "passt_gut": [
+    -0.08,
+    -0.7,
+    0.86
+   ],
+   "passt_gut_fassung_heute": [
+    49.36,
+    49.44
+   ],
+   "stummer_impuls": [
+    -0.09,
+    -0.23,
+    0.0
+   ],
+   "stummer_impuls_fassung_heute": [
+    3.23,
+    3.32
+   ],
+   "leere_schritte": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "leere_schritte_fassung_heute": [
+    0.0,
+    0.0
+   ],
+   "minuten_je_rolle": {
+    "haupt": 17.6,
+    "ohne": 0.0,
+    "rand": 5.7,
+    "sicherung": 9.3
+   }
+  },
+  "ii": {
+   "faelle": 1113,
+   "plan_gleich": 81.9,
+   "mass1": [
+    -0.73,
+    -1.62,
+    -0.22
+   ],
+   "mass1_fassung_heute": [
+    23.51,
+    24.24
+   ],
+   "passt_gut": [
+    -0.21,
+    -0.81,
+    0.45
+   ],
+   "passt_gut_fassung_heute": [
+    49.23,
+    49.44
+   ],
+   "stummer_impuls": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stummer_impuls_fassung_heute": [
+    3.32,
+    3.32
+   ],
+   "leere_schritte": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "leere_schritte_fassung_heute": [
+    0.0,
+    0.0
+   ],
+   "minuten_je_rolle": {
+    "haupt": 17.6,
+    "ohne": 0.0,
+    "rand": 5.7,
+    "sicherung": 9.4
+   }
+  },
+  "abdeckung_passt_gut_heute": 29.6
+ },
+ "train": {
+  "minuten_je_rolle_heute": {
+   "haupt": 21.9,
+   "ohne": 0.0,
+   "rand": 6.2,
+   "sicherung": 11.6
+  },
+  "i": {
+   "faelle": 3000,
+   "plan_gleich": 86.0,
+   "mass4": [
+    0.1,
+    -0.03,
+    0.23
+   ],
+   "mass4_fassung_heute": [
+    20.31,
+    20.22
+   ],
+   "mass4s": [
+    0.13,
+    -0.0,
+    0.25
+   ],
+   "mass4s_fassung_heute": [
+    18.91,
+    18.79
+   ],
+   "passt_gut": [
+    -0.17,
+    -0.38,
+    0.05
+   ],
+   "passt_gut_fassung_heute": [
+    68.72,
+    68.88
+   ],
+   "stummer_impuls": [
+    -0.13,
+    -0.3,
+    0.0
+   ],
+   "stummer_impuls_fassung_heute": [
+    6.6,
+    6.73
+   ],
+   "leere_schritte": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "leere_schritte_fassung_heute": [
+    0.0,
+    0.0
+   ],
+   "minuten_je_rolle": {
+    "haupt": 22.0,
+    "ohne": 0.0,
+    "rand": 6.2,
+    "sicherung": 11.3
+   }
+  },
+  "ii": {
+   "faelle": 3000,
+   "plan_gleich": 89.2,
+   "mass4": [
+    0.16,
+    0.06,
+    0.27
+   ],
+   "mass4_fassung_heute": [
+    20.38,
+    20.22
+   ],
+   "mass4s": [
+    0.16,
+    0.06,
+    0.27
+   ],
+   "mass4s_fassung_heute": [
+    18.95,
+    18.79
+   ],
+   "passt_gut": [
+    -0.06,
+    -0.25,
+    0.13
+   ],
+   "passt_gut_fassung_heute": [
+    68.83,
+    68.88
+   ],
+   "stummer_impuls": [
+    0.0,
+    -0.1,
+    0.1
+   ],
+   "stummer_impuls_fassung_heute": [
+    6.73,
+    6.73
+   ],
+   "leere_schritte": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "leere_schritte_fassung_heute": [
+    0.0,
+    0.0
+   ],
+   "minuten_je_rolle": {
+    "haupt": 21.9,
+    "ohne": 0.0,
+    "rand": 6.2,
+    "sicherung": 11.4
+   }
+  },
+  "abdeckung_passt_gut_heute": 58.5
+ },
+ "schritte": {
+  "wlo": {
+   "heute": 4.108,
+   "i": 4.101,
+   "ii": 4.101,
+   "faelle_mit_weniger_schritten_als_heute": {
+    "i": 8,
+    "ii": 8
+   }
+  },
+  "train": {
+   "heute": 4.305,
+   "i": 4.302,
+   "ii": 4.302,
+   "faelle_mit_weniger_schritten_als_heute": {
+    "i": 8,
+    "ii": 8
+   }
+  },
+  "schritte_unter_5_minuten": {
+   "wlo": {
+    "heute": 42,
+    "i": 35,
+    "ii": 33
+   },
+   "train": {
+    "heute": 262,
+    "i": 267,
+    "ii": 263
+   }
+  },
+  "hinweis": "passt gut ohne Nachbeurteilung, nur über vorhandene Urteile (Abdeckung siehe Feld)"
+ }
+}
