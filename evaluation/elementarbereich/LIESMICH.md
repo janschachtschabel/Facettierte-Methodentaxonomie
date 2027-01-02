@@ -24,7 +24,7 @@ Stand 2027-01-01. Jan hat entschieden, dass die App vor der Fertigstellung siebe
 
 ## Grenzen
 
-- Mindestdauern und Lernzustände im Katalog sind auf Schulstunden zugeschnitten (etwa verlangt ein Schritt des spielbasierten Ablaufs eine Wissensart, die Kita-Methoden nicht liefern). Deshalb fallen kurze Angebote oft auf „Erkundung“. Nach der Änderung der Lernzustände im Methodenthread neu messen.
+- Lernzustände im Katalog sind auf Schulstunden zugeschnitten (etwa verlangt ein Schritt des spielbasierten Ablaufs eine Wissensart, die Kita-Methoden nicht liefern). Die Mindestdauern sind seit dem 2.1.2027 für die Kita eigens gemessen: `data/stufendauern.json`, Bericht `docs/qualitaet/2027-01-02-mindestdauern.md`. Die Messungen oben stammen aus der Zeit davor.
 - Die gelernten Tabellen (Methodenwerte, Schrittwerte, Kettenwerte) haben keine Zeilen für `elementar` und bleiben dort neutral.
 - Der Stundenleser (GeistBERT) kennt nur die sechs bisherigen Stufen: rund 4.400 Trainingsabläufe, meist Elementarbereich, hatten ein leeres Stufenetikett (`evaluation/kettenfix/setfit/PROTOKOLL.md`). Die App liest die Stufe aber mit Textregeln, die Modellstufe ist nur Kontrollanzeige. Beim nächsten Training das Etikett `elementar` setzen.
 

@@ -4285,7 +4285,14 @@
         "zeitanteil": 10,
         "nurTypisch": true,
         "methoden": [
-          "stummer-impuls"
+          "stummer-impuls",
+          "anfangs-abschlussritual",
+          "aufwaermen",
+          "bewegungslied-geschichte",
+          "figurenimpuls",
+          "gespraechskreis",
+          "sinneserkundung",
+          "storytelling"
         ]
       },
       {

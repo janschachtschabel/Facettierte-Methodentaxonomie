@@ -24,13 +24,16 @@ describe('Typische Methoden der Kettenschritte', () => {
   it('es gibt sie für Experimentieren, Sprechen üben, Urteilsbildung und die Entwurfsketten', () => {
     expect(new Set(eintraege.map((e) => e.k))).toEqual(new Set(['experiment', 'sprechen', 'urteilsbildung', 'erfahrung', 'simulation', 'rezeption', 'aufgabenbasiert', 'quellenarbeit', 'text-medienanalyse', 'diagnostizieren-foerdern', 'spielbasiert', 'design-zyklus', 'peer-review-feedback', 'pruefungsvorbereitung', 'flipped-qa', 'sel-regulation', 'erkundung', 'recherche', 'auftakt', 'entscheiden', 'angebot-unter-drei']));
   });
-  it.each(eintraege.map((e) => [`${e.k}/${e.st.id}/${e.m}`, e] as const))('%s füllt den Schritt und erreicht sein Ziel', (_n, { st, m }) => {
+  // Der Kreis eröffnet das Angebot für Kinder unter drei; im Katalog führt er nur zu „lernen-reflektiert“. Die Liste ist so gemessen
+  // (Kontrolle K1c, docs/qualitaet/2027-01-02-mindestdauern.md), der Randschritt verlangt das Ziel beim Planen nicht.
+  const OHNE_ZIEL = new Set(['angebot-unter-drei/ukd2/gespraechskreis']);
+  it.each(eintraege.map((e) => [`${e.k}/${e.st.id}/${e.m}`, e] as const))('%s füllt den Schritt und erreicht sein Ziel', (n, { st, m }) => {
     const b = blocks.get(m);
     expect(b, m).toBeDefined();
     expect(b!.eintragsart === 'hilfe').toBe(false);
     expect(b!.lernfunktion.some((f) => st.funktion.includes(f))).toBe(true);
     if (st.rolle !== 'rand' && st.wissensart?.length) expect((b!.aufgabe || []).some((w) => WISSENSARTEN.includes(w) && st.wissensart!.includes(w))).toBe(true);
-    expect(erreicht(b!.nachbedingung || [], st.ziel)).toBe(true);
+    expect(erreicht(b!.nachbedingung || [], st.ziel)).toBe(!OHNE_ZIEL.has(n));
   });
 });
 

@@ -20,6 +20,15 @@ describe('Mindestdauer je Bildungsstufe (data/stufendauern.json)', () => {
     for (const b of e.bausteine) expect(b.dauerMin).toBeLessThanOrEqual(block(D, b.kennung).dauerMin);
   });
 
+  it('die Tafel der App nennt nur Methoden des Katalogs und verkürzt sie', () => {
+    const stufen = Object.entries(D.stufendauern!.stufen);
+    expect(stufen.map(([s]) => s)).toContain('elementar');
+    for (const [stufe, s] of stufen) for (const [k, min] of Object.entries(s!.methoden)) {
+      expect(min, `${stufe}/${k}`).toBeGreaterThan(0);
+      expect(min, `${stufe}/${k}`).toBeLessThanOrEqual(block(D, k).dauerMin);
+    }
+  });
+
   it('lässt andere Stufen und Daten ohne Tafel unverändert', () => {
     expect(datenFuerStufe(mit, 'primar')).toBe(mit);
     expect(datenFuerStufe(mit, undefined)).toBe(mit);
