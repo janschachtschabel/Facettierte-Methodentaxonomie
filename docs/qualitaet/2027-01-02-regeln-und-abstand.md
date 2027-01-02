@@ -286,12 +286,12 @@ Keine der beiden Regeln nennt eine einzelne Methode. Der Grundsatz lautet: **Ges
 | keine, Folge anderer Änderungen | 163 | 12 | +0,08 |
 | verdrängte Treffer | | −77 | etwa −0,5 |
 
-- **Der Gewinn ist zum Teil ein Zählfehler des Maßes.** Er stammt fast allein vom Exit-Ticket. Es kam 285-mal neu in den Plan, aber nie an die letzte Stelle. Das Maß fragt nur, ob eine Methode im Ablauf vorkommt, und nicht, an welcher Stelle.
+- **Der Gewinn stammt fast allein vom Exit-Ticket.** Es kam 285-mal neu in den Plan, nie an die letzte Stelle, 109-mal an die vorletzte.
+- **Ein Teil davon ist ein Zählfehler.** Das Maß fragte nur, ob eine Methode im Ablauf vorkommt. Zählt auch die Stellung (Abweichung höchstens ein Drittel der Stunde), sinkt der Gewinn von +1,31 auf +0,94 (0,73; 1,15). Er verschwindet also nicht.
+- **Der Rest spiegelt vor allem eine Gewohnheit der erzeugten Abläufe.** 72 % von ihnen enthalten ein Exit-Ticket (2.155 von 3.000), zur Hälfte nicht als letzte Phase. An den WLO-Beiträgen kam es nur sechsmal neu in den Plan und passte kein Mal gut.
 - **Die freigegebenen Arbeitsweisen bringen vor allem Brainstorming** (227-mal). Im Ablauf kommt es in 5 % dieser Fälle vor, „passt gut“ gilt für 30 %, an WLO für 16 %.
 
-**Entscheidung: verworfen,** obwohl die Fassung nach den vorher festgelegten Zahlen in die Kontrolle durfte. Sie wurde vor dem Ende der Kontrolle abgebrochen, Kontrollzahlen gibt es dafür nicht. Ein Testfall sprach ebenfalls dagegen: Eine Bewegungsmethode stand in einer Stunde zur Deckungsbeitragsrechnung.
-
-**Folgen für das Messen:** Ab hier zählt an den Abläufen zusätzlich ein stellungsbewusstes Maß. Eine Methode gilt nur als getroffen, wenn ihre Stellung im Plan um höchstens ein Drittel der Stunde von der im Ablauf abweicht.
+**Entscheidung: verworfen,** obwohl die Fassung nach den vorher festgelegten Zahlen in die Kontrolle durfte. Sie hätte viele unpassende Brainstormings in die Pläne gebracht, und ein Testfall des Repos sprach dagegen: Eine Bewegungsmethode stand in einer Stunde zur Deckungsbeitragsrechnung. Die Kontrolle wurde vor ihrem Ende abgebrochen, Kontrollzahlen gibt es dafür nicht. Weiterverfolgt wird nur der Teil, der den Gewinn trägt (nächster Abschnitt).
 
 ### Nebenbefund: drei Anlässe ohne Wirkung
 
