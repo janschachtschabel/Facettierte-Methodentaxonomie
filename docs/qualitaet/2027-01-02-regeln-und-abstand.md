@@ -188,3 +188,21 @@ Das additive Modell legte nahe, die gelernten Schrittmerkmale fünfmal so stark 
 | Schritt ×3, Phasenwert schwach | −0,7 (−1,8; 0,5) | −0,8 (−1,5; −0,2) | +0,1 n. s. | +0,1 n. s. | +2,8 |
 
 Neu in die Pläne kamen Methoden, die zum Namen des Schritts passen, aber nicht zur Stunde: Lückentext (9 % passen gut) und Versuchsplanung (8 %). Heraus fielen Experimente (95 %). **Ein Gewinn bei der Wahl je Schritt sagt den Gewinn im ganzen Plan nicht voraus.** Gemessen werden muss immer der ganze Plan.
+
+### Messfehler: getrennt nachbeurteilte Methoden
+
+Auffällig war, dass in jedem Versuch die neu hereinkommenden Methoden seltener „passt gut“ bekamen als die herausfallenden. Die neuen wurden bis dahin in einem eigenen Aufruf beurteilt, ohne die alte Methode daneben. Gegenprobe: 149 geänderte Schritte, alte und neue Methode gemischt im selben Aufruf.
+
+| Versuch | Schritte | getrennt: alt → neu | gemeinsam: alt → neu |
+|---|---|---|---|
+| Reflexionsregel | 49 | 36,7 → 14,3 % | 34,7 → 32,7 % |
+| Textnähe, Gewicht 1 | 50 | 38,0 → 40,0 % | 34,0 → 38,0 % |
+| Schrittmerkmale ×5 | 50 | 42,0 → 32,0 % | 44,0 → 26,0 % |
+
+Bei der Reflexionsregel ist der Fehler belegt (Abstand −20,6; −38,8 bis −4,1). Dort standen fast nur Reflexionsmethoden zusammen, und unter lauter ähnlichen Methoden urteilt das Modell strenger. Die Ablehnung der stärkeren Schrittmerkmale bestätigt sich dagegen. Ab hier werden alte und neue Methode gemeinsam beurteilt, und der Bericht nennt beide Zahlen. Die zurückgehaltenen Abläufe trifft der Fehler nicht, dort wurde nichts nachbeurteilt.
+
+Der zweite mögliche Fehler liegt nicht vor: Alle an WLO gelernten Tabellen sind in der Stufe 0 nach Anbieter gefaltet. Regeln und Schwellen sind aber an denselben Trainingsbeiträgen ausgewählt, das begünstigt den Ausgangsstand leicht.
+
+### Textnähe beim Ordnen
+
+Die App berechnet, wie sehr die Beschreibung einer Methode den Themenwörtern der Anfrage ähnelt. Beim Ordnen nach Wert zählt das bisher nicht. Als Zuschlag bringt es an WLO nichts: Gewicht 1 ergibt +0,30 (−0,11; 0,80) bei der verwendeten Methode, Gewicht 4 verliert bei „passt gut“ 1,9 Punkte (−2,8; −1,1). Gemeinsame Wörter ersetzen das Verstehen des Textes nicht.
