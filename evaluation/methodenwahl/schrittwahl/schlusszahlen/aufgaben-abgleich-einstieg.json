@@ -1,0 +1,103 @@
+{
+ "ablauf|leer_kandidat_passt_gut": {
+  "phasen": 280,
+  "neue_passung_prozent": {
+   "nur_laenger": 41.8,
+   "aehnlich": 33.6,
+   "keine": 15.7,
+   "entspricht": 8.9
+  },
+  "genannte_methode": {
+   "in_passt_gut": 100,
+   "nicht_unter_kandidaten": 130,
+   "unter_kandidaten": 6
+  }
+ },
+ "ablauf|leer_ohne_passt_gut": {
+  "phasen": 43,
+  "neue_passung_prozent": {
+   "keine": 41.9,
+   "aehnlich": 39.5,
+   "nur_laenger": 16.3,
+   "entspricht": 2.3
+  },
+  "genannte_methode": {
+   "nicht_unter_kandidaten": 25
+  }
+ },
+ "ablauf|vorhanden_anderer_passt_gut": {
+  "phasen": 43,
+  "neue_passung_prozent": {
+   "aehnlich": 44.2,
+   "nur_laenger": 37.2,
+   "keine": 9.3,
+   "entspricht": 9.3
+  },
+  "genannte_methode": {
+   "nicht_unter_kandidaten": 12,
+   "in_passt_gut": 25,
+   "in_vorhanden": 2
+  }
+ },
+ "ablauf|vorhanden_ohne_passt_gut": {
+  "phasen": 3,
+  "neue_passung_prozent": {
+   "nur_laenger": 66.7,
+   "keine": 33.3
+  },
+  "genannte_methode": {
+   "nicht_unter_kandidaten": 2
+  }
+ },
+ "ablauf|vorhanden_passt_gut": {
+  "phasen": 486,
+  "neue_passung_prozent": {
+   "aehnlich": 38.1,
+   "nur_laenger": 32.3,
+   "entspricht": 28.2,
+   "keine": 1.4
+  },
+  "genannte_methode": {
+   "in_passt_gut": 71,
+   "in_vorhanden": 307,
+   "nicht_unter_kandidaten": 98,
+   "unter_kandidaten": 3
+  }
+ },
+ "wlo|ohne_einteilung": {
+  "phasen": 67,
+  "neue_passung_prozent": {
+   "aehnlich": 49.3,
+   "entspricht": 35.8,
+   "keine": 14.9
+  },
+  "genannte_methode": {}
+ },
+ "wlo|ohne_passt_gut": {
+  "phasen": 13,
+  "neue_passung_prozent": {
+   "aehnlich": 69.2,
+   "keine": 15.4,
+   "entspricht": 7.7,
+   "nur_laenger": 7.7
+  },
+  "genannte_methode": {
+   "nicht_unter_kandidaten": 6,
+   "unter_kandidaten": 5
+  }
+ },
+ "wlo|passt_gut": {
+  "phasen": 120,
+  "neue_passung_prozent": {
+   "aehnlich": 61.7,
+   "entspricht": 28.3,
+   "keine": 7.5,
+   "nur_laenger": 2.5
+  },
+  "genannte_methode": {
+   "in_passt_gut": 47,
+   "unter_kandidaten": 27,
+   "nicht_unter_kandidaten": 37
+  }
+ }
+}

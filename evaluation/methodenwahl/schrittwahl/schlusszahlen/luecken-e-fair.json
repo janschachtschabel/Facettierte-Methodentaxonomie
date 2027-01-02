@@ -1,0 +1,194 @@
+{
+ "zweck": "5-neu (e), fairer Vergleich: Die zwei Varianten (Kopf mit der stärksten Planänderung) gegen zweite Pläne, die gleich viele neue Methoden",
+ "erklaerung": [
+  "zeigen, ohne den Umweg über ein fehlendes Merkmal. k = Zahl der Methoden der Varianten, die nicht im Plan stehen.",
+  "V-zweit: in den Schritten, in denen die Varianten abweichen, die nächste Methode der Kandidatenfolge nach der gewählten (nicht schon im Plan).",
+  "V-knapp: k Schritte mit dem kleinsten Wertabstand zwischen gewählter und nächster Methode, dort die nächste Methode.",
+  "V-zufall: dieselben Schritte wie V-zweit, zufällige Methode unter den ersten fünf Kandidaten (ohne gewählte und Planmethoden), Seed 42, 20 Züge."
+ ],
+ "beitraege": 1112,
+ "plan_gleich_basis_prozent": 100.0,
+ "alle": {
+  "anfragen": 1112,
+  "plan": {
+   "mass1": 23.67,
+   "methoden_je_anfrage": 4.63
+  },
+  "anders": {
+   "mass1": 23.73,
+   "methoden_je_anfrage": 5.07
+  },
+  "zweit": {
+   "mass1": 25.69,
+   "methoden_je_anfrage": 5.52
+  },
+  "knapp": {
+   "mass1": 25.93,
+   "methoden_je_anfrage": 5.52
+  },
+  "zufall": {
+   "mass1": 25.94,
+   "methoden_je_anfrage": 5.52
+  },
+  "var": {
+   "mass1": 25.99,
+   "methoden_je_anfrage": 5.49
+  },
+  "gewinn_varianten_gegen_anders": [
+   2.26,
+   1.52,
+   2.92
+  ],
+  "gewinn_varianten_gegen_zweit": [
+   0.31,
+   -0.18,
+   0.95
+  ],
+  "gewinn_varianten_gegen_knapp": [
+   0.06,
+   -0.57,
+   0.76
+  ],
+  "gewinn_varianten_gegen_zufall": [
+   0.05,
+   -0.45,
+   0.72
+  ],
+  "k_mittel": 0.89
+ },
+ "ab_2_geaendert": {
+  "anfragen": 235,
+  "plan": {
+   "mass1": 19.6,
+   "methoden_je_anfrage": 4.6
+  },
+  "anders": {
+   "mass1": 19.6,
+   "methoden_je_anfrage": 4.89
+  },
+  "zweit": {
+   "mass1": 25.07,
+   "methoden_je_anfrage": 6.9
+  },
+  "knapp": {
+   "mass1": 24.78,
+   "methoden_je_anfrage": 6.9
+  },
+  "zufall": {
+   "mass1": 25.48,
+   "methoden_je_anfrage": 6.9
+  },
+  "var": {
+   "mass1": 26.8,
+   "methoden_je_anfrage": 6.78
+  },
+  "gewinn_varianten_gegen_anders": [
+   7.2,
+   4.91,
+   10.55
+  ],
+  "gewinn_varianten_gegen_zweit": [
+   1.73,
+   -0.42,
+   5.33
+  ],
+  "gewinn_varianten_gegen_knapp": [
+   2.02,
+   0.0,
+   5.1
+  ],
+  "gewinn_varianten_gegen_zufall": [
+   1.33,
+   -0.9,
+   4.16
+  ],
+  "k_mittel": 2.3
+ },
+ "gemeinsame_beurteilung_ab_2_geaendert": {
+  "hinweis": "235 Anfragen, je Beitrag alle Methoden der vier Pläne in einem Aufruf (claude-sonnet-5-5, Aufwand niedrig); jeder Plan allein gegen den ersten Plan bzw. Variante 2 gegen V-zweit",
+  "v_zweit_zweiter_plan": {
+   "faelle": 235,
+   "anbieter": 69,
+   "plan_gleich": 0.0,
+   "mass1": [
+    -5.48,
+    -8.62,
+    -1.61
+   ],
+   "mass1_basis": 19.6,
+   "mass1_fassung": 14.12,
+   "passt_gut": [
+    -2.22,
+    -4.51,
+    1.14
+   ],
+   "passt_gut_basis": 29.35,
+   "passt_gut_fassung": 27.13,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "variante_1": {
+   "faelle": 235,
+   "anbieter": 69,
+   "plan_gleich": 31.9,
+   "mass1": [
+    -1.15,
+    -4.72,
+    0.89
+   ],
+   "mass1_basis": 19.6,
+   "mass1_fassung": 18.44,
+   "passt_gut": [
+    -0.37,
+    -1.8,
+    1.03
+   ],
+   "passt_gut_basis": 29.35,
+   "passt_gut_fassung": 28.98,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "variante_2": {
+   "faelle": 235,
+   "anbieter": 69,
+   "plan_gleich": 25.5,
+   "mass1": [
+    -0.29,
+    -4.02,
+    4.0
+   ],
+   "mass1_basis": 19.6,
+   "mass1_fassung": 19.31,
+   "passt_gut": [
+    -0.3,
+    -2.52,
+    2.56
+   ],
+   "passt_gut_basis": 29.35,
+   "passt_gut_fassung": 29.05,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "variante_2_gegen_v_zweit": {
+   "faelle": 235,
+   "anbieter": 69,
+   "plan_gleich": 10.2,
+   "mass1": [
+    5.19,
+    2.61,
+    8.33
+   ],
+   "mass1_basis": 14.12,
+   "mass1_fassung": 19.31,
+   "passt_gut": [
+    1.92,
+    -0.08,
+    4.11
+   ],
+   "passt_gut_basis": 27.13,
+   "passt_gut_fassung": 29.05,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  }
+ }
+}
