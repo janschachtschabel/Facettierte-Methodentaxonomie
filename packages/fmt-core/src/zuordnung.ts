@@ -147,6 +147,7 @@ export const schrittwahl: {
   rollenFaktoren: RollenFaktoren;
   reflexionMetakognitiv: boolean;
   doppelteInstruktion: number;
+  textnaeheGewicht: number;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -203,7 +204,10 @@ export const schrittwahl: {
   // der Stunde; sonst fehlen sie in elf von zwölf Reflexionsschritten der Ketten (FMT_REFLEXION_METAKOGNITIV=an, zum Messen).
   reflexionMetakognitiv: typeof process !== 'undefined' && process.env?.FMT_REFLEXION_METAKOGNITIV === 'an',
   // Abzug für eine zweite Darbietung der Lehrkraft im Plan (FMT_DOPPELTE_INSTRUKTION, ab 3 kommt die Methode nicht in die erste Wahl).
-  doppelteInstruktion: Number((typeof process !== 'undefined' && process.env?.FMT_DOPPELTE_INSTRUKTION) || KONTEXT_GEWICHT.doppelteInstruktion)
+  doppelteInstruktion: Number((typeof process !== 'undefined' && process.env?.FMT_DOPPELTE_INSTRUKTION) || KONTEXT_GEWICHT.doppelteInstruktion),
+  // Zuschlag je Punkt Textnähe (0 bis 1: wie sehr die Beschreibung der Methode den Themenwörtern der Anfrage ähnelt). Die
+  // Regelordnung nutzt sie schon, das Ordnen nach Wert bisher nicht (FMT_TEXTNAEHE_GEWICHT, zum Messen; 0 = aus).
+  textnaeheGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_TEXTNAEHE_GEWICHT) || 0)
 };
 
 /**
@@ -3321,7 +3325,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
                 return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
               };
-          const mitHinweis = (b: Baustein) => ohneHinweis(b) + (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0);
+          const mitHinweis = (b: Baustein) =>
+            ohneHinweis(b) +
+            (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0) +
+            schrittwahl.textnaeheGewicht * (currentSemanticScores.get(b.kennung) ?? 0);
           wertHier = mitHinweis;
           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
             const form = a.sozialformSchritt?.[step.id];
