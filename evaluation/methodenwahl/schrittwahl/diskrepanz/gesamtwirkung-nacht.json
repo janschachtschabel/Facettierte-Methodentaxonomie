@@ -1,0 +1,182 @@
+{
+ "hinweis": "Gesamtwirkung der Nacht: Stand vor PR 217 (585f0de1; gibt S0 der Leiter an allen 200 Beiträgen planidentisch wieder) gegen main bc95427a, beide mit Messpatch und Falten wie in Stufe 0 (falten-a2). Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Anbieter (WLO) bzw. Ablauf, gepaart, Seed 42. Gemeinsames Urteil: claude-sonnet-5-5, je geändertem Beitrag alle Methoden von S0, jetzt, S1, S2 gemischt in einem Aufruf, Herkunft nicht genannt (75 Beiträge, 760 Paare). „gemischt“: unveränderte Beiträge mit Leiterurteilen je Schritt, geänderte mit dem gemeinsamen Urteil. S1/S2: Auswahl der Leiter (claude-opus-5-6). Nur Zählungen und Maße.",
+ "leiter_200": {
+  "beitraege": 200,
+  "geaendert": 75,
+  "gemeinsam_beurteilt": 75,
+  "nur_gemeinsam": {
+   "S0": [
+    344,
+    27.3
+   ],
+   "jetzt": [
+    345,
+    30.1
+   ],
+   "S1": [
+    309,
+    41.7
+   ],
+   "S2": [
+    309,
+    44.0
+   ]
+  },
+  "nur_gemeinsam_diff": {
+   "jetzt_gegen_S0": [
+    2.82,
+    0.0,
+    5.4
+   ],
+   "S1_gegen_S0": [
+    14.42,
+    7.38,
+    20.4
+   ],
+   "S2_gegen_S0": [
+    16.69,
+    4.76,
+    28.19
+   ]
+  },
+  "nur_gemeinsam_jetzt_gegen": {
+   "S1": [
+    -11.6,
+    -16.47,
+    -4.94
+   ],
+   "S2": [
+    -13.87,
+    -23.87,
+    -2.89
+   ]
+  },
+  "alle_gemischt": {
+   "S0": [
+    866,
+    37.2
+   ],
+   "jetzt": [
+    867,
+    38.3
+   ],
+   "S1": [
+    831,
+    55.0
+   ],
+   "S2": [
+    831,
+    62.5
+   ]
+  },
+  "alle_gemischt_diff": {
+   "jetzt_gegen_S0": [
+    1.11,
+    0.0,
+    2.19
+   ],
+   "S1_gegen_S0": [
+    17.81,
+    12.8,
+    23.06
+   ],
+   "S2_gegen_S0": [
+    25.27,
+    19.87,
+    30.97
+   ]
+  },
+  "abstand_zu_S1_S2": {
+   "vor": {
+    "S1": [
+     17.81,
+     12.8,
+     23.06
+    ],
+    "S2": [
+     25.27,
+     19.87,
+     30.97
+    ]
+   },
+   "jetzt": {
+    "S1": [
+     16.7,
+     12.0,
+     21.36
+    ],
+    "S2": [
+     24.16,
+     19.29,
+     29.36
+    ]
+   }
+  },
+  "mass1": {
+   "S0": 28.76,
+   "jetzt": 29.41,
+   "diff": [
+    0.65,
+    0.0,
+    2.27
+   ]
+  }
+ },
+ "wlo_1113": {
+  "geaendert": 418,
+  "mass1": [
+   0.55,
+   0.09,
+   1.14
+  ],
+  "passt_gut_vorhandene_urteile": [
+   0.81,
+   0.31,
+   1.35
+  ],
+  "abdeckung_prozent_jetzt": 99.77,
+  "stummer_impuls": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vielfalt": [
+   182,
+   182
+  ]
+ },
+ "ablaeufe_3000": {
+  "geaendert": 1190,
+  "mass4_vor": 18.67,
+  "mass4s_vor": 17.55,
+  "mass4": [
+   1.82,
+   1.56,
+   2.07
+  ],
+  "mass4s": [
+   1.51,
+   1.26,
+   1.74
+  ],
+  "mass1": [
+   2.09,
+   1.79,
+   2.37
+  ],
+  "passt_gut": [
+   1.35,
+   0.94,
+   1.76
+  ],
+  "stummer_impuls": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vielfalt": [
+   215,
+   209
+  ]
+ }
+}
