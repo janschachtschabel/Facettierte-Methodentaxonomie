@@ -82,6 +82,14 @@ gegenseitige Abhängigkeit (157 von 228).
 Zwölf oft ausgelassene Merkmale wurden an je 20 Trainingsabläufen gegen die Kurzanfrage geprüft (Sonnet 5.5). Wörtlich genannt ist der Wert in 0 bis 4 von 20
 Fällen, meist lässt er sich nur erschließen. Bei „Spiel oder Simulation“ (19 von 20) und „Ziel jenseits des Fachs“ (14 von 20) steht er gar nicht in der Anfrage.
 
+**Warum an den echten Stunden mehr fehlt.** Leser und Maßstab beruhen auf derselben Kurzanfrage (Median 44 Wörter), nicht auf dem ganzen Beitrag. Der
+Maßstab der echten Stunden führt aber mehrere Lesungen von Sonnet zusammen, darunter eine großzügige, die Werte aus dem Zusammenhang erschließt. GeistBERT
+hat die neueren Merkmale nur aus einer strengeren Lesung gelernt. Die Rolle der Lehrkraft ist im Maßstab in 248 von 325 Stunden gesetzt, davon 226-mal
+erschlossen, in der Trainingslesung in 37. Bei zwölf Merkmalen, die im Maßstab um mehr als 30 Punkte häufiger belegt sind als im Training, fehlen 63 % der Angaben,
+bei den übrigen 20 %. An den Abläufen stammen Maßstab und Training aus derselben Lesung, dort fehlen 11,4 %. Die 26,5 % sind also zu einem Teil ein
+Unterschied der Maßstäbe und kein reiner Lesefehler. Dasselbe gilt für den Abstand „bekannt gegen gelesen“ an den echten Stunden. Bei 4.000 der 4.606
+ausgelassenen Angaben ist sich der Leser sicher, dass keine Angabe vorliegt; eine niedrigere Schwelle hülfe kaum.
+
 **Was die Fehler kosten.** Ausgangspunkt ist der Lauf mit gelesenen Merkmalen und vorgegebenem Ablauf. Die Werte sind Abstände dazu in Punkten, in Klammern
 die Spanne von 95 %.
 
