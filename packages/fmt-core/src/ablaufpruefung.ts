@@ -13,6 +13,7 @@
  * dem Text der Durchführung liest (Minuten, Vorprodukt), ist eine Lesart und steht als Hinweis da, nicht als Fehler.
  * Reine Funktionen ohne Zustand.
  */
+import { datenFuerStufe } from './stufendauer.js';
 import type { Arrangement, ArrangementNode, Baustein, EinsatzNode, FmtData, Funktionskette, KettenSchritt } from './types.js';
 
 export type AblaufBefundArt = 'voraussetzung' | 'zeit' | 'fachfremd' | 'wiederholung' | 'phasenpassung' | 'metadaten';
@@ -194,8 +195,12 @@ const fachbereichLabel = (data: Pick<FmtData, 'schemes'>, code: string) => {
 };
 
 /** Prüft einen Ablaufvorschlag. Die Reihenfolge der Befunde folgt dem Ablauf, je Stelle in der Reihenfolge der Arten. */
-export function pruefeAblauf(a: Arrangement, data: Pick<FmtData, 'bausteine' | 'ketten' | 'schemes'>, k: AblaufPruefKontext = {}): AblaufBefund[] {
-  const blocks = new Map(data.bausteine.map((b) => [b.kennung, b]));
+export function pruefeAblauf(
+  a: Arrangement,
+  data: Pick<FmtData, 'bausteine' | 'ketten' | 'schemes' | 'stufendauern'>,
+  k: AblaufPruefKontext = {}
+): AblaufBefund[] {
+  const blocks = new Map(datenFuerStufe(data, a.kontext?.bildungsstufe).bausteine.map((b) => [b.kennung, b]));
   const kette = a.zieltyp ? data.ketten.find((x) => x.id === a.zieltyp) : undefined;
   const fb = a.kontext?.fachbereich;
   const { plaetze, wiederkehr } = einsaetze(a, blocks, kette);

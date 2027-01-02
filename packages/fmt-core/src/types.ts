@@ -442,6 +442,8 @@ export interface Baustein {
   kernkomponente: Kernkomponente[];
   slot?: SlotDef[];
   dauerMin: number;
+  /** Mindestdauer des Katalogs, wenn dauerMin für eine Bildungsstufe gesenkt ist (stufendauer.ts). */
+  dauerMinKatalog?: number;
   dauerMax: number;
   /** Subject areas where the method is at home; 'uebergreifend' = no subject binding. */
   fachbereich?: string[];
@@ -642,6 +644,8 @@ export interface FmtData {
   schrittwerte?: import('./schrittwerte.js').Schrittwerte;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
+  /** Own minimum durations of a Bildungsstufe (data/stufendauern.json, 2027-01-02); without an entry the catalogue's count. */
+  stufendauern?: import('./stufendauer.js').Stufendauern;
   ketten: Funktionskette[];
   /** Fit rules (Passungsregeln). */
   regeln: Passungsregel[];
@@ -1085,6 +1089,8 @@ export interface CatalogBundle {
   schrittwerte?: import('./schrittwerte.js').Schrittwerte;
   /** Features of the methods in the choice (data/elementgewichte.json with the profiles of data/elementmerkmale.json, 2026-12-28). */
   elementwahl?: import('./elementgewichte.js').Elementwahl;
+  /** Own minimum durations of a Bildungsstufe (data/stufendauern.json, 2027-01-02); without an entry the catalogue's count. */
+  stufendauern?: import('./stufendauer.js').Stufendauern;
   ketten: Funktionskette[];
   regeln: Passungsregel[];
   teilgruppen: TeilgruppenRegelsatz;

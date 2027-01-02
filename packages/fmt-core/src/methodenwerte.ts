@@ -55,7 +55,7 @@ export function methodenmerkmaleFuerWerte(b: Baustein): string[] {
   const r = b as unknown as Record<string, unknown>;
   const out: string[] = [];
   for (const k of METHODENFELDER) for (const v of (r[k] as string[] | undefined) || []) out.push(`${k}=${v}`);
-  out.push(`reichweite=${b.reichweite}`, `dauer=${DAUERSTUFEN.find((g) => b.dauerMin <= g) ?? 'lang'}`);
+  out.push(`reichweite=${b.reichweite}`, `dauer=${DAUERSTUFEN.find((g) => (b.dauerMinKatalog ?? b.dauerMin) <= g) ?? 'lang'}`);
   if (r.technik) out.push(`technik=${r.technik}`);
   if (b.spezialisiert) out.push('spezialisiert=ja');
   return out;

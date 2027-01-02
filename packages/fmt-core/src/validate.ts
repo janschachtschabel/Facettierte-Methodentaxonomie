@@ -20,6 +20,7 @@ const MIN_SPACED_REPETITIONS = 2;
 const hilfeAlsPhase = (b: Baustein) =>
   `„${b.name}“ ist eine Hilfe und keine Phase: Sie stützt Lernende innerhalb einer Methode und wird einer Phase zugeordnet.`;
 import { KennungIndex } from './kennung.js';
+import { datenFuerStufe } from './stufendauer.js';
 
 export interface FmtValidator {
   validate(arr: Arrangement, registry?: Map<string, Arrangement>, _stack?: string[]): ValidationResult;
@@ -27,7 +28,24 @@ export interface FmtValidator {
   functionsOf(node: ArrangementNode): Set<string>;
 }
 
+/** Ablaufprüfung; ein Ablauf für eine Bildungsstufe mit eigenen Mindestdauern (stufendauer.ts) wird mit diesen geprüft. */
 export function createValidator(data: FmtData): FmtValidator {
+  const basis = baueValidator(data);
+  const jeStufe = new Map<string, FmtValidator>();
+  return {
+    ...basis,
+    validate(arr, registry, stack) {
+      const stufe = String(arr?.kontext?.bildungsstufe ?? '');
+      const sicht = datenFuerStufe(data, stufe);
+      if (sicht === data) return basis.validate(arr, registry, stack);
+      let v = jeStufe.get(stufe);
+      if (!v) jeStufe.set(stufe, (v = baueValidator(sicht)));
+      return v.validate(arr, registry, stack);
+    }
+  };
+}
+
+function baueValidator(data: FmtData): FmtValidator {
   const bausteine: Map<string, Baustein> = new KennungIndex(
     data.bausteine.map((b) => [b.kennung, b] as const),
     data.weiterleitungen

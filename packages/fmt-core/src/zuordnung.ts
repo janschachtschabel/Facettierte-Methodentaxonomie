@@ -75,6 +75,8 @@ import { KONTEXT_GEWICHT, kontextMalus, kontextSperre, regelWerte, type MalusKon
 import { datenschutzHinweis } from './datenschutz.js';
 import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
+import { datenFuerStufe } from './stufendauer.js';
+import { createValidator } from './validate.js';
 
 const GRADE_ORDER: EvidenceGrade[] = ['A', 'B', 'C'];
 const FRAME_WORDS = new Set(
@@ -473,7 +475,28 @@ const SPEZIAL_ANLASS_SCORE = 0.3;
 /** Chains that let learners explore or try before instruction (PS-I). */
 const ERKUNDEN_ZUERST = new Set(['fuenf-e', 'problemloesen', 'pbl-siebensprung']);
 
+/**
+ * Planer über den Katalog. Ergibt die Anfrage eine Bildungsstufe mit eigenen Mindestdauern (stufendauer.ts), plant er mit
+ * der Fassung des Katalogs für diese Stufe.
+ */
 export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
+  const basis = baueMatcher(data, validator);
+  const jeStufe = new Map<string, FmtMatcher>();
+  return {
+    ...basis,
+    zuordnen(anfrage) {
+      const r = basis.zuordnen(anfrage);
+      const stufe = String(r.kriterien.bildungsstufe ?? '');
+      const sicht = datenFuerStufe(data, stufe);
+      if (sicht === data) return r;
+      let m = jeStufe.get(stufe);
+      if (!m) jeStufe.set(stufe, (m = baueMatcher(sicht, createValidator(sicht))));
+      return m.zuordnen(anfrage);
+    }
+  };
+}
+
+function baueMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
   // Rule knowledge as data (FMT 4.1): situation signals and the values that carry weights, compiled once.
   const leseSignale = compileSituationssignale(data.schemes);
   const regelwerte = regelWerte(data.schemes);

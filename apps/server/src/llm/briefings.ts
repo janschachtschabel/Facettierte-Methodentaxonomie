@@ -17,6 +17,7 @@ import {
   isRegularGroupId,
   phasesForAdjustment,
   proposeAdditionalPhases,
+  datenFuerStufe,
   proposeMethodAdjustments,
   proposeSupports,
   regelmeldungenFuerEntwurf,
@@ -1096,14 +1097,15 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     ...(lehrende != null ? { lehrende } : {})
   };
   const regelsatz = { teilgruppen: store.bundle.teilgruppen, regeln: store.bundle.regeln, schemes: store.bundle.schemes };
-  const teilgruppenMethoden = proposeMethodAdjustments(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints, regelsatz);
+  const methodenDerStufe = datenFuerStufe(store.bundle, adjustmentConstraints.bildungsstufe).bausteine;
+  const teilgruppenMethoden = proposeMethodAdjustments(methodenDerStufe, adjustmentPhases, adjustmentGroups, adjustmentConstraints, regelsatz);
   // M4 (Musterszenarien 2026-12-03): extra phases for everyone only for subgroups the request names (field or text), not
   // for the assumed standard groups (Basis, Regel, Vertiefung), which put the same Daily Review into almost every plan.
   const nurAngenommeneGruppen = activeGroups === defaultGroups;
   const rawTeilgruppenHilfen = nurAngenommeneGruppen
     ? []
     : proposeSupports(adjustmentPhases, adjustmentGroups, regelsatz, {
-      allBlocks: store.bundle.bausteine,
+      allBlocks: methodenDerStufe,
       constraints: adjustmentConstraints
     });
   const teilgruppenHilfen = rawTeilgruppenHilfen
@@ -1127,7 +1129,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     .filter((h) => h.hilfen.length > 0);
   const zusatzphasen = nurAngenommeneGruppen
     ? []
-    : proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
+    : proposeAdditionalPhases(methodenDerStufe, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
 
   // Older plan-level list (includeWloOer): the former fields stay, the tile fields come with them.
   let oerHits: Array<WloKachel & { wloRenderUrl: string | null; medientyp: string | null }> = [];
