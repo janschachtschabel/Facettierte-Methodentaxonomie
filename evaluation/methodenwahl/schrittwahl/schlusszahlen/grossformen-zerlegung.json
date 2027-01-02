@@ -1,0 +1,811 @@
+{
+ "3b_grossformen_zerlegung": {
+  "stand": "main da67e185 (Code gleich bc95427a), lesen_probe.mts mit Messpatch (Großform-Wertung und Vorschläge mitschreiben, nur Fälle mit verwendeter Großform), Faltentabellen falten-a2, Merkmalsfaktoren je Falte, Dauerlesung. Nur Diagnose, nichts gelernt oder geändert. Leser: GeistBERT-Dev (D2 nicht gelernt).",
+  "definition": "44 D2-Fälle mit verwendeter Großform, 20 Anbieter. rang_unter_3: Rang nach Methodenwert plus Elementteil unter allen 89 Großformen, verwendete Großform unter den ersten drei, je Fall gemittelt; ohne Wertung zählt als nicht getroffen. vorschlag: unter den drei Großform-Vorschlägen der App oder im Plan. Bereiche [Schätzung, 2,5 %, 97,5 %] über 2.000 Ziehungen der Anbieter, Seed 42, gepaart.",
+  "varianten_erklaert": {
+   "A": "bekannt, alle Felder und Elementmerkmale, Kette, Stufe und Fach vorgegeben",
+   "A0": "A ohne die Köpfe, die der Leser nicht liefert",
+   "A0e": "A0, je Kopf nur der erste Wert",
+   "A1": "bekannt in der Form der Lesung (neun Felder als Felder, übrige Köpfe als Verteilung p = 1)",
+   "B": "A ohne Kette, Stufe und Fach",
+   "C": "gelesen wie im Server (neun Felder mit p ≥ 0,5, alle Köpfe als Verteilung), Kette, Stufe und Fach vorgegeben",
+   "C1": "C, Listen aller Werte mit p ≥ 0,3",
+   "C2": "C, nur der erste Wert bei p ≥ 0,5",
+   "C3": "C plus die bekannten Köpfe, die der Leser nicht liefert",
+   "D": "C ohne Kette, Stufe und Fach (Betrieb)",
+   "A-<kopf>": "A ohne diesen einen Kopf (Köpfe, die der Leser nicht liefert und die in mindestens 10 der 44 Fälle belegt sind)"
+  },
+  "faelle": 44,
+  "anbieter": 20,
+  "varianten": {
+   "A": {
+    "rang_unter_3": [
+     80.7,
+     65.6,
+     91.9
+    ],
+    "vorschlag": [
+     68.2,
+     51.8,
+     83.3
+    ],
+    "ohne_wertung": 0
+   },
+   "A-arbeitsteilung": {
+    "rang_unter_3": [
+     78.4,
+     64.8,
+     91.4
+    ],
+    "vorschlag": [
+     65.9,
+     50.0,
+     82.9
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -2.3,
+       -4.8,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 1
+     },
+     "vorschlag": {
+      "diff": [
+       -2.3,
+       -4.8,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 1
+     }
+    }
+   },
+   "A-beteiligung": {
+    "rang_unter_3": [
+     80.7,
+     65.6,
+     91.9
+    ],
+    "vorschlag": [
+     68.2,
+     51.8,
+     83.3
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     },
+     "vorschlag": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     }
+    }
+   },
+   "A-granularitaet": {
+    "rang_unter_3": [
+     80.7,
+     65.6,
+     91.9
+    ],
+    "vorschlag": [
+     68.2,
+     51.8,
+     83.3
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     },
+     "vorschlag": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     }
+    }
+   },
+   "A-lernort": {
+    "rang_unter_3": [
+     80.7,
+     65.6,
+     91.9
+    ],
+    "vorschlag": [
+     75.0,
+     60.6,
+     88.6
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     },
+     "vorschlag": {
+      "diff": [
+       6.8,
+       0.0,
+       15.4
+      ],
+      "besser": 3,
+      "schlechter": 0
+     }
+    }
+   },
+   "A-oeffentlichkeit": {
+    "rang_unter_3": [
+     78.4,
+     62.1,
+     89.5
+    ],
+    "vorschlag": [
+     68.2,
+     51.8,
+     83.3
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -2.3,
+       -9.1,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 1
+     },
+     "vorschlag": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     }
+    }
+   },
+   "A-phasenfolge": {
+    "rang_unter_3": [
+     78.4,
+     62.1,
+     89.5
+    ],
+    "vorschlag": [
+     68.2,
+     51.8,
+     83.3
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -2.3,
+       -9.1,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 1
+     },
+     "vorschlag": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     }
+    }
+   },
+   "A-sozialformwechsel": {
+    "rang_unter_3": [
+     80.7,
+     65.6,
+     91.9
+    ],
+    "vorschlag": [
+     68.2,
+     51.8,
+     83.3
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     },
+     "vorschlag": {
+      "diff": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 0
+     }
+    }
+   },
+   "A0": {
+    "rang_unter_3": [
+     76.1,
+     61.1,
+     88.9
+    ],
+    "vorschlag": [
+     75.0,
+     60.6,
+     88.6
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -4.5,
+       -10.7,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 2
+     },
+     "vorschlag": {
+      "diff": [
+       6.8,
+       0.0,
+       15.4
+      ],
+      "besser": 3,
+      "schlechter": 0
+     }
+    }
+   },
+   "A0e": {
+    "rang_unter_3": [
+     71.6,
+     58.1,
+     85.3
+    ],
+    "vorschlag": [
+     70.5,
+     57.1,
+     85.3
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -9.1,
+       -15.8,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 4
+     },
+     "vorschlag": {
+      "diff": [
+       2.3,
+       -5.1,
+       12.9
+      ],
+      "besser": 3,
+      "schlechter": 2
+     }
+    }
+   },
+   "A1": {
+    "rang_unter_3": [
+     67.0,
+     52.2,
+     81.5
+    ],
+    "vorschlag": [
+     63.6,
+     50.0,
+     81.2
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -13.6,
+       -22.2,
+       -3.6
+      ],
+      "besser": 0,
+      "schlechter": 6
+     },
+     "vorschlag": {
+      "diff": [
+       -4.5,
+       -14.9,
+       10.5
+      ],
+      "besser": 3,
+      "schlechter": 5
+     }
+    }
+   },
+   "B": {
+    "rang_unter_3": [
+     73.9,
+     59.6,
+     88.6
+    ],
+    "vorschlag": [
+     63.6,
+     46.9,
+     80.6
+    ],
+    "ohne_wertung": 3,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -6.8,
+       -13.2,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 3
+     },
+     "vorschlag": {
+      "diff": [
+       -4.5,
+       -10.3,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 2
+     }
+    }
+   },
+   "C": {
+    "rang_unter_3": [
+     59.1,
+     46.0,
+     78.8
+    ],
+    "vorschlag": [
+     58.0,
+     44.6,
+     78.8
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -21.6,
+       -31.0,
+       -4.2
+      ],
+      "besser": 0,
+      "schlechter": 10
+     },
+     "vorschlag": {
+      "diff": [
+       -10.2,
+       -21.4,
+       8.3
+      ],
+      "besser": 4,
+      "schlechter": 9
+     }
+    }
+   },
+   "C1": {
+    "rang_unter_3": [
+     56.8,
+     43.1,
+     78.8
+    ],
+    "vorschlag": [
+     55.7,
+     41.9,
+     78.6
+    ],
+    "ohne_wertung": 1,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -23.9,
+       -34.5,
+       -4.2
+      ],
+      "besser": 0,
+      "schlechter": 11
+     },
+     "vorschlag": {
+      "diff": [
+       -12.5,
+       -23.7,
+       8.3
+      ],
+      "besser": 3,
+      "schlechter": 9
+     }
+    }
+   },
+   "C2": {
+    "rang_unter_3": [
+     56.8,
+     43.1,
+     78.8
+    ],
+    "vorschlag": [
+     53.4,
+     38.1,
+     78.6
+    ],
+    "ohne_wertung": 1,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -23.9,
+       -34.5,
+       -4.2
+      ],
+      "besser": 0,
+      "schlechter": 11
+     },
+     "vorschlag": {
+      "diff": [
+       -14.8,
+       -26.9,
+       8.3
+      ],
+      "besser": 2,
+      "schlechter": 9
+     }
+    }
+   },
+   "C3": {
+    "rang_unter_3": [
+     61.4,
+     47.9,
+     81.2
+    ],
+    "vorschlag": [
+     51.1,
+     35.5,
+     74.2
+    ],
+    "ohne_wertung": 0,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -19.3,
+       -28.3,
+       -3.6
+      ],
+      "besser": 0,
+      "schlechter": 9
+     },
+     "vorschlag": {
+      "diff": [
+       -17.0,
+       -26.0,
+       0.0
+      ],
+      "besser": 0,
+      "schlechter": 8
+     }
+    }
+   },
+   "D": {
+    "rang_unter_3": [
+     52.3,
+     40.0,
+     71.9
+    ],
+    "vorschlag": [
+     53.4,
+     41.2,
+     72.2
+    ],
+    "ohne_wertung": 3,
+    "gegen_A": {
+     "rang": {
+      "diff": [
+       -28.4,
+       -38.2,
+       -11.1
+      ],
+      "besser": 0,
+      "schlechter": 13
+     },
+     "vorschlag": {
+      "diff": [
+       -14.8,
+       -26.6,
+       3.5
+      ],
+      "besser": 3,
+      "schlechter": 10
+     }
+    }
+   }
+  },
+  "zerlegung": {
+   "fehlende_koepfe_bekannt: A0 gegen A": {
+    "rang": {
+     "diff": [
+      -4.5,
+      -10.7,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 2
+    },
+    "vorschlag": {
+     "diff": [
+      6.8,
+      0.0,
+      15.4
+     ],
+     "besser": 3,
+     "schlechter": 0
+    }
+   },
+   "fehlende_koepfe_gelesen: C gegen C3": {
+    "rang": {
+     "diff": [
+      -2.3,
+      -7.9,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 1
+    },
+    "vorschlag": {
+     "diff": [
+      6.8,
+      -4.5,
+      16.2
+     ],
+     "besser": 4,
+     "schlechter": 1
+    }
+   },
+   "form: A1 gegen A0": {
+    "rang": {
+     "diff": [
+      -9.1,
+      -17.9,
+      0.0
+     ],
+     "besser": 1,
+     "schlechter": 5
+    },
+    "vorschlag": {
+     "diff": [
+      -11.4,
+      -18.8,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 5
+    }
+   },
+   "falsch_gelesen: C gegen A1": {
+    "rang": {
+     "diff": [
+      -8.0,
+      -13.9,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 4
+    },
+    "vorschlag": {
+     "diff": [
+      -5.7,
+      -10.2,
+      0.0
+     ],
+     "besser": 1,
+     "schlechter": 4
+    }
+   },
+   "rahmen: B gegen A": {
+    "rang": {
+     "diff": [
+      -6.8,
+      -13.2,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 3
+    },
+    "vorschlag": {
+     "diff": [
+      -4.5,
+      -10.3,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 2
+    }
+   },
+   "betrieb: D gegen C": {
+    "rang": {
+     "diff": [
+      -6.8,
+      -14.7,
+      0.0
+     ],
+     "besser": 1,
+     "schlechter": 4
+    },
+    "vorschlag": {
+     "diff": [
+      -4.5,
+      -14.0,
+      0.0
+     ],
+     "besser": 1,
+     "schlechter": 3
+    }
+   },
+   "nur_erster_wert: C2 gegen C": {
+    "rang": {
+     "diff": [
+      -2.3,
+      -4.8,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 1
+    },
+    "vorschlag": {
+     "diff": [
+      -4.5,
+      -9.5,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 2
+    }
+   },
+   "liste_p03: C1 gegen C": {
+    "rang": {
+     "diff": [
+      -2.3,
+      -4.8,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 1
+    },
+    "vorschlag": {
+     "diff": [
+      -2.3,
+      -4.8,
+      0.0
+     ],
+     "besser": 0,
+     "schlechter": 1
+    }
+   }
+  },
+  "antworten": {
+   "1_zerlegung_A_gegen_C_rang": "−21,6 = fehlende Köpfe (A0 gegen A) −4,5 + Form (A1 gegen A0) −9,1 + falsch gelesene Werte (C gegen A1) −8,0. Mit den gelesenen Werten: C gegen C3 −2,3. Alle Teilschritte nur mit Verschlechterungen, einzeln nicht gesichert; die Summe ist gesichert.",
+   "2_fehlende_koepfe": "Belegt in mindestens 10 der 44 Fälle und vom Leser nicht geliefert: phasenfolge 39, arbeitsteilung 25, granularitaet 23, beteiligung 22, sozialformwechsel 20, oeffentlichkeit 19, lernort 16. Einzeln weggelassen je höchstens ein Fall schlechter (phasenfolge, oeffentlichkeit, arbeitsteilung je −2,3), die übrigen 0. Die −4,5 von A0 entstehen erst zusammen.",
+   "3_bericht_29_12": "Nicht dieselben Köpfe. Damals: bekannt = Sonnet-Lesungen GE-G1 bis G3 und GD-E (im Mittel 26,4 belegte Köpfe je Fall an diesen 44 Fällen) plus Kernmerkmale der Beiträge und Fach (laut Bericht). A heute: im Mittel 57,9 belegte Köpfe je Fall aus den Faltenfällen; viele Köpfe sind nur heute belegt (Zahl der Fälle in nur_in_A_heute_faelle, darin auch die Kernmerkmale, soweit sie nicht in den Lesungen stehen). C2 (erster Wert voll) liegt mit 56,8 nicht näher an A als C (59,1); die andere Zählweise des Lesers erklärt den kleinen Abstand vom 29.12. also nicht. Am 29.12. lag auch bekannt selbst niedriger (70,5 gegen heute 80,7)."
+  },
+  "koepfe": {
+   "mittel_koepfe_lesungen_GE_GD": 26.4,
+   "mittel_koepfe_A_heute": 57.9,
+   "nur_in_A_heute_faelle": {
+    "fachbereich": 44,
+    "vorlauf": 44,
+    "handlung": 44,
+    "arbeitsgegenstand": 44,
+    "sozialform": 44,
+    "zielart": 44,
+    "stundenfunktion": 44,
+    "weltbezug": 44,
+    "hauptarbeitsform": 44,
+    "ausgangspunkt": 44,
+    "kette": 44,
+    "stundenprodukt": 44,
+    "repraesentation": 44,
+    "anleitung": 44,
+    "lernzielniveau": 42,
+    "bildungsstufe": 40,
+    "planungsprofil": 40,
+    "phasenfolge": 39,
+    "ansatz": 36,
+    "rolle": 36,
+    "arbeitsteilung": 25,
+    "granularitaet": 23,
+    "beteiligung": 22,
+    "sozialformwechsel": 20,
+    "abhaengigkeit": 20,
+    "zerlegbarkeit": 19,
+    "oeffentlichkeit": 19,
+    "regelung": 19,
+    "informationsverteilung": 17,
+    "verfahren": 16,
+    "lernort": 16,
+    "uebung": 16,
+    "entdeckbarkeit": 15,
+    "erfahrungslernen": 15,
+    "transfer": 14,
+    "wissensart": 14,
+    "lernwegorganisation": 13,
+    "kreativitaet": 13,
+    "aufhaenger": 12,
+    "input": 12,
+    "lernendenrolle": 12,
+    "praxis": 12,
+    "aktivitaet": 11,
+    "diskurs": 11,
+    "bewegungsmuster": 11,
+    "ergebnistraeger": 10,
+    "komplexitaet": 10,
+    "anforderungsbereich": 9,
+    "perspektiven": 9,
+    "strittigkeit": 8,
+    "lernprozess": 8,
+    "gruppenbildung": 7,
+    "nachbereitung": 6,
+    "vorwissen": 6,
+    "unterstuetzung": 6,
+    "sprachanforderung": 6,
+    "reflexion": 5,
+    "produktart": 5,
+    "zusammenfuehrung": 5,
+    "konzentration": 5,
+    "kompetenzbereich": 4,
+    "ausdruck": 4,
+    "rueckmeldeform": 4,
+    "material": 3,
+    "stoffumfang": 3,
+    "darstellungsform": 3,
+    "rueckmeldung": 3,
+    "anwendungsfeld": 3,
+    "vorliebe": 3,
+    "aktivierung": 2,
+    "personal": 1,
+    "vorgaben": 1,
+    "sicherheit": 1,
+    "facharbeitsweise": 1
+   }
+  }
+ }
+}
