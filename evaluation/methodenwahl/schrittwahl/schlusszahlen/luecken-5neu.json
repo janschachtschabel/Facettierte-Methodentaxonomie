@@ -1,0 +1,685 @@
+{
+ "zweck": "5-neu: Umgang mit Lücken der Lesung (Stundenleser, Form A1 mit Profil aus Stufe, bekannte Werte Gs), WLO-Trainingsbeiträge (1.113). Ohne Nachbeurteilung: Maß 1 und passt gut aus den vorhandenen Urteilen; gemeinsame Nachbeurteilung an 400 Beiträgen (claude-sonnet-5-5, Aufwand niedrig) für a und c. Bereiche gepaart über Anbieter, 2.000 Ziehungen, Seed 42.",
+ "a_obergrenze_gg_gegen_gs": {
+  "faelle": 400,
+  "anbieter": 94,
+  "plan_gleich": 42.8,
+  "mass1": [
+   0.5,
+   -1.25,
+   2.05
+  ],
+  "mass1_basis": 24.34,
+  "mass1_fassung": 24.83,
+  "passt_gut": [
+   2.19,
+   0.96,
+   3.57
+  ],
+  "passt_gut_basis": 32.33,
+  "passt_gut_fassung": 34.52,
+  "abdeckung_basis": 99.7,
+  "abdeckung_fassung": 99.7
+ },
+ "b_nichtleserkoepfe": {
+  "basis": {
+   "mass1": 23.69,
+   "passt_gut": 46.55,
+   "stummer_impuls": 4.67,
+   "brainstorming": 0.54
+  },
+  "bek-alle": {
+   "plan_gleich": 54.6,
+   "mass1": [
+    1.4,
+    0.6,
+    2.3
+   ],
+   "mass1_wert": 25.09,
+   "passt_gut": [
+    0.35,
+    -0.54,
+    1.26
+   ],
+   "passt_gut_wert": 46.9,
+   "stummer_impuls": [
+    2.61,
+    1.61,
+    3.45
+   ],
+   "stummer_impuls_wert": 7.28,
+   "brainstorming": [
+    0.0,
+    -0.24,
+    0.22
+   ],
+   "brainstorming_wert": 0.54
+  },
+  "b1": {
+   "plan_gleich": 56.3,
+   "mass1": [
+    0.49,
+    -0.27,
+    1.39
+   ],
+   "mass1_wert": 24.18,
+   "passt_gut": [
+    -0.76,
+    -1.95,
+    0.75
+   ],
+   "passt_gut_wert": 45.79,
+   "stummer_impuls": [
+    3.41,
+    1.93,
+    4.86
+   ],
+   "stummer_impuls_wert": 8.09,
+   "brainstorming": [
+    -0.09,
+    -0.25,
+    0.0
+   ],
+   "brainstorming_wert": 0.45
+  },
+  "b2": {
+   "plan_gleich": 75.1,
+   "mass1": [
+    0.79,
+    0.26,
+    1.35
+   ],
+   "mass1_wert": 24.48,
+   "passt_gut": [
+    0.4,
+    -0.35,
+    1.21
+   ],
+   "passt_gut_wert": 46.95,
+   "stummer_impuls": [
+    0.99,
+    0.5,
+    1.53
+   ],
+   "stummer_impuls_wert": 5.66,
+   "brainstorming": [
+    0.09,
+    0.0,
+    0.23
+   ],
+   "brainstorming_wert": 0.63
+  },
+  "bek-phasenfolge": {
+   "plan_gleich": 76.6,
+   "mass1": [
+    0.97,
+    0.44,
+    1.57
+   ],
+   "mass1_wert": 24.67,
+   "passt_gut": [
+    0.79,
+    0.03,
+    1.94
+   ],
+   "passt_gut_wert": 47.34,
+   "stummer_impuls": [
+    2.25,
+    1.31,
+    3.15
+   ],
+   "stummer_impuls_wert": 6.92,
+   "brainstorming": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "brainstorming_wert": 0.54
+  },
+  "bek-arbeitsteilung": {
+   "plan_gleich": 88.1,
+   "mass1": [
+    0.12,
+    -0.51,
+    0.65
+   ],
+   "mass1_wert": 23.81,
+   "passt_gut": [
+    0.38,
+    -0.3,
+    0.95
+   ],
+   "passt_gut_wert": 46.93,
+   "stummer_impuls": [
+    0.54,
+    0.2,
+    1.1
+   ],
+   "stummer_impuls_wert": 5.21,
+   "brainstorming": [
+    -0.09,
+    -0.25,
+    0.0
+   ],
+   "brainstorming_wert": 0.45
+  },
+  "bek-granularitaet": {
+   "plan_gleich": 96.9,
+   "mass1": [
+    0.0,
+    -0.2,
+    0.21
+   ],
+   "mass1_wert": 23.69,
+   "passt_gut": [
+    0.07,
+    -0.28,
+    0.4
+   ],
+   "passt_gut_wert": 46.62,
+   "stummer_impuls": [
+    0.09,
+    0.0,
+    0.29
+   ],
+   "stummer_impuls_wert": 4.76,
+   "brainstorming": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "brainstorming_wert": 0.54
+  },
+  "bek-beteiligung": {
+   "plan_gleich": 83.8,
+   "mass1": [
+    0.43,
+    -0.2,
+    1.07
+   ],
+   "mass1_wert": 24.12,
+   "passt_gut": [
+    0.77,
+    0.2,
+    1.4
+   ],
+   "passt_gut_wert": 47.32,
+   "stummer_impuls": [
+    0.27,
+    0.0,
+    0.74
+   ],
+   "stummer_impuls_wert": 4.94,
+   "brainstorming": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "brainstorming_wert": 0.54
+  },
+  "bek-sozialformwechsel": {
+   "plan_gleich": 90.2,
+   "mass1": [
+    0.18,
+    -0.08,
+    0.5
+   ],
+   "mass1_wert": 23.87,
+   "passt_gut": [
+    0.57,
+    0.08,
+    1.34
+   ],
+   "passt_gut_wert": 47.12,
+   "stummer_impuls": [
+    0.0,
+    -0.26,
+    0.5
+   ],
+   "stummer_impuls_wert": 4.67,
+   "brainstorming": [
+    0.0,
+    -0.24,
+    0.22
+   ],
+   "brainstorming_wert": 0.54
+  },
+  "bek-lernort": {
+   "plan_gleich": 86.6,
+   "mass1": [
+    -0.06,
+    -0.34,
+    0.34
+   ],
+   "mass1_wert": 23.63,
+   "passt_gut": [
+    0.11,
+    -0.19,
+    0.66
+   ],
+   "passt_gut_wert": 46.66,
+   "stummer_impuls": [
+    0.27,
+    0.0,
+    0.63
+   ],
+   "stummer_impuls_wert": 4.94,
+   "brainstorming": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "brainstorming_wert": 0.54
+  },
+  "bek-oeffentlichkeit": {
+   "plan_gleich": 88.6,
+   "mass1": [
+    0.12,
+    -0.25,
+    0.69
+   ],
+   "mass1_wert": 23.81,
+   "passt_gut": [
+    0.34,
+    -0.41,
+    1.0
+   ],
+   "passt_gut_wert": 46.89,
+   "stummer_impuls": [
+    -0.09,
+    -0.64,
+    0.68
+   ],
+   "stummer_impuls_wert": 4.58,
+   "brainstorming": [
+    -0.09,
+    -0.37,
+    0.19
+   ],
+   "brainstorming_wert": 0.45
+  }
+ },
+ "c_annahmen": {
+  "modell": {
+   "basis": {
+    "mass1": 23.69,
+    "passt_gut": 46.55,
+    "stummer_impuls": 4.67,
+    "brainstorming": 0.54
+   },
+   "c025": {
+    "plan_gleich": 87.7,
+    "mass1": [
+     -0.06,
+     -0.41,
+     0.36
+    ],
+    "mass1_wert": 23.63,
+    "passt_gut": [
+     0.97,
+     0.39,
+     1.84
+    ],
+    "passt_gut_wert": 47.52,
+    "stummer_impuls": [
+     0.09,
+     -0.35,
+     0.58
+    ],
+    "stummer_impuls_wert": 4.76,
+    "brainstorming": [
+     0.09,
+     0.0,
+     0.23
+    ],
+    "brainstorming_wert": 0.63
+   },
+   "c050": {
+    "plan_gleich": 78.3,
+    "mass1": [
+     -0.3,
+     -0.79,
+     0.32
+    ],
+    "mass1_wert": 23.39,
+    "passt_gut": [
+     1.42,
+     0.51,
+     2.72
+    ],
+    "passt_gut_wert": 47.97,
+    "stummer_impuls": [
+     0.09,
+     -0.29,
+     0.56
+    ],
+    "stummer_impuls_wert": 4.76,
+    "brainstorming": [
+     0.0,
+     -0.24,
+     0.22
+    ],
+    "brainstorming_wert": 0.54
+   }
+  },
+  "nur_grundrate": {
+   "basis": {
+    "mass1": 23.69,
+    "passt_gut": 46.55,
+    "stummer_impuls": 4.67,
+    "brainstorming": 0.54
+   },
+   "g025": {
+    "plan_gleich": 92.1,
+    "mass1": [
+     -0.12,
+     -0.43,
+     0.2
+    ],
+    "mass1_wert": 23.57,
+    "passt_gut": [
+     0.5,
+     0.03,
+     1.15
+    ],
+    "passt_gut_wert": 47.04,
+    "stummer_impuls": [
+     0.0,
+     -0.19,
+     0.33
+    ],
+    "stummer_impuls_wert": 4.67,
+    "brainstorming": [
+     0.09,
+     0.0,
+     0.23
+    ],
+    "brainstorming_wert": 0.63
+   },
+   "g050": {
+    "plan_gleich": 85.9,
+    "mass1": [
+     -0.24,
+     -0.62,
+     0.07
+    ],
+    "mass1_wert": 23.45,
+    "passt_gut": [
+     1.02,
+     0.34,
+     1.88
+    ],
+    "passt_gut_wert": 47.57,
+    "stummer_impuls": [
+     0.0,
+     -0.38,
+     0.44
+    ],
+    "stummer_impuls_wert": 4.67,
+    "brainstorming": [
+     0.09,
+     0.0,
+     0.23
+    ],
+    "brainstorming_wert": 0.63
+   }
+  },
+  "modell_gegen_grundrate_025": {
+   "basis": {
+    "mass1": 23.57,
+    "passt_gut": 47.04,
+    "stummer_impuls": 4.67,
+    "brainstorming": 0.63
+   },
+   "c025": {
+    "plan_gleich": 90.5,
+    "mass1": [
+     0.06,
+     -0.22,
+     0.41
+    ],
+    "mass1_wert": 23.63,
+    "passt_gut": [
+     0.48,
+     0.1,
+     0.99
+    ],
+    "passt_gut_wert": 47.52,
+    "stummer_impuls": [
+     0.09,
+     -0.3,
+     0.5
+    ],
+    "stummer_impuls_wert": 4.76,
+    "brainstorming": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "brainstorming_wert": 0.63
+   }
+  },
+  "modell_gegen_grundrate_050": {
+   "basis": {
+    "mass1": 23.45,
+    "passt_gut": 47.57,
+    "stummer_impuls": 4.67,
+    "brainstorming": 0.63
+   },
+   "c050": {
+    "plan_gleich": 83.3,
+    "mass1": [
+     -0.06,
+     -0.47,
+     0.53
+    ],
+    "mass1_wert": 23.39,
+    "passt_gut": [
+     0.4,
+     -0.08,
+     1.11
+    ],
+    "passt_gut_wert": 47.97,
+    "stummer_impuls": [
+     0.09,
+     -0.27,
+     0.39
+    ],
+    "stummer_impuls_wert": 4.76,
+    "brainstorming": [
+     -0.09,
+     -0.25,
+     0.0
+    ],
+    "brainstorming_wert": 0.54
+   }
+  },
+  "nachbeurteilung_050": {
+   "modell_gegen_gs": {
+    "faelle": 400,
+    "anbieter": 94,
+    "plan_gleich": 78.8,
+    "mass1": [
+     -0.99,
+     -1.87,
+     -0.26
+    ],
+    "mass1_basis": 24.34,
+    "mass1_fassung": 23.34,
+    "passt_gut": [
+     0.82,
+     0.29,
+     1.38
+    ],
+    "passt_gut_basis": 33.66,
+    "passt_gut_fassung": 34.48,
+    "abdeckung_basis": 100.0,
+    "abdeckung_fassung": 100.0
+   },
+   "grundrate_gegen_gs": {
+    "faelle": 400,
+    "anbieter": 94,
+    "plan_gleich": 87.8,
+    "mass1": [
+     -0.83,
+     -1.57,
+     -0.17
+    ],
+    "mass1_basis": 24.34,
+    "mass1_fassung": 23.51,
+    "passt_gut": [
+     0.55,
+     0.0,
+     1.03
+    ],
+    "passt_gut_basis": 33.66,
+    "passt_gut_fassung": 34.21,
+    "abdeckung_basis": 100.0,
+    "abdeckung_fassung": 100.0
+   },
+   "modell_gegen_grundrate": {
+    "faelle": 400,
+    "anbieter": 94,
+    "plan_gleich": 84.2,
+    "mass1": [
+     -0.17,
+     -0.86,
+     0.37
+    ],
+    "mass1_basis": 23.51,
+    "mass1_fassung": 23.34,
+    "passt_gut": [
+     0.27,
+     -0.29,
+     0.85
+    ],
+    "passt_gut_basis": 34.21,
+    "passt_gut_fassung": 34.48,
+    "abdeckung_basis": 100.0,
+    "abdeckung_fassung": 100.0
+   }
+  }
+ },
+ "e_zwei_varianten": {
+  "zweck": "5-neu (e): zwei Varianten für die fehlenden Köpfe. Je Beitrag der Kopf, dessen zwei wahrscheinlichste Werte den Plan am stärksten",
+  "beitraege": 1112,
+  "hauptplan_gleich_basis_prozent": 100.0,
+  "anderer_vorschlag_vorhanden_prozent": 43.2,
+  "varianten_verschieden_prozent": 60.2,
+  "varianten_mind_zwei_methoden_verschieden_prozent": 21.1,
+  "immer_zwei_varianten": {
+   "anfragen": 1112,
+   "anteil": 100.0,
+   "mass1_plan_allein": 23.67,
+   "mass1_plan_und_anderer_vorschlag": 23.73,
+   "mass1_zwei_varianten": 25.99,
+   "methoden_je_anfrage_varianten": 5.49,
+   "methoden_je_anfrage_plan_und_anderer_vorschlag": 5.07,
+   "gewinn_gegen_anderen_vorschlag": [
+    2.26,
+    1.52,
+    2.92
+   ]
+  },
+  "schwelle_geaenderte_methoden": {
+   "1": {
+    "anfragen": 669,
+    "anteil": 60.2,
+    "mass1_plan_allein": 22.5,
+    "mass1_plan_und_anderer_vorschlag": 22.6,
+    "mass1_zwei_varianten": 26.3,
+    "methoden_je_anfrage_varianten": 6.13,
+    "methoden_je_anfrage_plan_und_anderer_vorschlag": 5.14,
+    "gewinn_gegen_anderen_vorschlag": [
+     3.7,
+     2.54,
+     4.76
+    ]
+   },
+   "2": {
+    "anfragen": 235,
+    "anteil": 21.1,
+    "mass1_plan_allein": 19.6,
+    "mass1_plan_und_anderer_vorschlag": 19.6,
+    "mass1_zwei_varianten": 26.8,
+    "methoden_je_anfrage_varianten": 6.78,
+    "methoden_je_anfrage_plan_und_anderer_vorschlag": 4.89,
+    "gewinn_gegen_anderen_vorschlag": [
+     7.2,
+     4.91,
+     10.55
+    ]
+   },
+   "3": {
+    "anfragen": 42,
+    "anteil": 3.8,
+    "mass1_plan_allein": 21.31,
+    "mass1_plan_und_anderer_vorschlag": 21.31,
+    "mass1_zwei_varianten": 32.79,
+    "methoden_je_anfrage_varianten": 7.26,
+    "methoden_je_anfrage_plan_und_anderer_vorschlag": 4.31,
+    "gewinn_gegen_anderen_vorschlag": [
+     11.48,
+     4.84,
+     20.69
+    ]
+   }
+  },
+  "schwelle_zweiter_wert": {
+   "0.2": {
+    "anfragen": 284,
+    "anteil": 25.5,
+    "mass1_plan_allein": 20.39,
+    "mass1_plan_und_anderer_vorschlag": 20.39,
+    "mass1_zwei_varianten": 23.54,
+    "methoden_je_anfrage_varianten": 5.92,
+    "methoden_je_anfrage_plan_und_anderer_vorschlag": 5.08,
+    "gewinn_gegen_anderen_vorschlag": [
+     3.16,
+     1.9,
+     4.43
+    ]
+   },
+   "0.3": {
+    "anfragen": 157,
+    "anteil": 14.1,
+    "mass1_plan_allein": 22.57,
+    "mass1_plan_und_anderer_vorschlag": 22.57,
+    "mass1_zwei_varianten": 24.34,
+    "methoden_je_anfrage_varianten": 5.98,
+    "methoden_je_anfrage_plan_und_anderer_vorschlag": 5.18,
+    "gewinn_gegen_anderen_vorschlag": [
+     1.77,
+     0.3,
+     4.84
+    ]
+   },
+   "0.4": {
+    "anfragen": 49,
+    "anteil": 4.4,
+    "mass1_plan_allein": 23.29,
+    "mass1_plan_und_anderer_vorschlag": 23.29,
+    "mass1_zwei_varianten": 23.29,
+    "methoden_je_anfrage_varianten": 6.04,
+    "methoden_je_anfrage_plan_und_anderer_vorschlag": 5.41,
+    "gewinn_gegen_anderen_vorschlag": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "gewaehlter_kopf_haeufigste": {
+   "aufhaenger": 80,
+   "verfahren": 60,
+   "rolle": 50,
+   "regelung": 48,
+   "darstellungsform": 43,
+   "produktart": 39,
+   "lernwegorganisation": 32,
+   "sozialform": 28,
+   "praxis": 27,
+   "uebung": 25
+  }
+ }
+}
