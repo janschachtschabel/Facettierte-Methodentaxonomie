@@ -1,5 +1,5 @@
 {
- "hinweis": "Erzeugt von skripte/auszaehlen.py aus den Urteilen der Nachbewertung (Claude Sonnet 5.5, eine Lesung). Nur Zählungen.",
+ "hinweis": "Erzeugt von skripte/auszaehlen.py aus den Urteilen der Nachbewertung (Claude Sonnet 5.5, eine Lesung). Nur Zählungen. Berichtigt am 2.1.2027: Die Stufen B3 bis B7 der Abläufe waren vertauscht beschriftet, geändert sind nur die Namen.",
  "mindestzahl_je_methode": 20,
  "training": {
   "faelle": 27815,
@@ -26,22 +26,22 @@
   },
   "urteil_nach_stufe_und_herkunft": {
    "beruf|app": {
-    "n": 294484,
-    "0": 0.7646,
-    "1": 0.1569,
-    "2": 0.0785
+    "n": 316636,
+    "0": 0.768,
+    "1": 0.1567,
+    "2": 0.0753
    },
    "beruf|kontrolle": {
-    "n": 37800,
-    "0": 0.9341,
-    "1": 0.0542,
-    "2": 0.0117
+    "n": 40497,
+    "0": 0.9294,
+    "1": 0.0578,
+    "2": 0.0128
    },
    "beruf|verwendet": {
-    "n": 31289,
-    "0": 0.2287,
-    "1": 0.1272,
-    "2": 0.6441
+    "n": 34737,
+    "0": 0.2245,
+    "1": 0.144,
+    "2": 0.6315
    },
    "elementar|app": {
     "n": 220414,
@@ -62,40 +62,40 @@
     "2": 0.5642
    },
    "erwachsene|app": {
+    "n": 390205,
+    "0": 0.7742,
+    "1": 0.154,
+    "2": 0.0718
+   },
+   "erwachsene|kontrolle": {
+    "n": 50371,
+    "0": 0.9392,
+    "1": 0.0496,
+    "2": 0.0111
+   },
+   "erwachsene|verwendet": {
+    "n": 42149,
+    "0": 0.2854,
+    "1": 0.1546,
+    "2": 0.56
+   },
+   "hochschule|app": {
     "n": 333264,
     "0": 0.7356,
     "1": 0.1699,
     "2": 0.0944
    },
-   "erwachsene|kontrolle": {
+   "hochschule|kontrolle": {
     "n": 42576,
     "0": 0.9402,
     "1": 0.05,
     "2": 0.0097
    },
-   "erwachsene|verwendet": {
+   "hochschule|verwendet": {
     "n": 35540,
     "0": 0.2082,
     "1": 0.1424,
     "2": 0.6494
-   },
-   "hochschule|app": {
-    "n": 301173,
-    "0": 0.7707,
-    "1": 0.154,
-    "2": 0.0754
-   },
-   "hochschule|kontrolle": {
-    "n": 38648,
-    "0": 0.9374,
-    "1": 0.0522,
-    "2": 0.0105
-   },
-   "hochschule|verwendet": {
-    "n": 31583,
-    "0": 0.2341,
-    "1": 0.1307,
-    "2": 0.6352
    },
    "primar|app": {
     "n": 283635,
@@ -116,40 +116,40 @@
     "2": 0.6069
    },
    "sek1|app": {
-    "n": 390205,
-    "0": 0.7742,
+    "n": 301173,
+    "0": 0.7707,
     "1": 0.154,
-    "2": 0.0718
+    "2": 0.0754
    },
    "sek1|kontrolle": {
-    "n": 50371,
-    "0": 0.9392,
-    "1": 0.0496,
-    "2": 0.0111
+    "n": 38648,
+    "0": 0.9374,
+    "1": 0.0522,
+    "2": 0.0105
    },
    "sek1|verwendet": {
-    "n": 42149,
-    "0": 0.2854,
-    "1": 0.1546,
-    "2": 0.56
+    "n": 31583,
+    "0": 0.2341,
+    "1": 0.1307,
+    "2": 0.6352
    },
    "sek2|app": {
-    "n": 316636,
-    "0": 0.768,
-    "1": 0.1567,
-    "2": 0.0753
+    "n": 294484,
+    "0": 0.7646,
+    "1": 0.1569,
+    "2": 0.0785
    },
    "sek2|kontrolle": {
-    "n": 40497,
-    "0": 0.9294,
-    "1": 0.0578,
-    "2": 0.0128
+    "n": 37800,
+    "0": 0.9341,
+    "1": 0.0542,
+    "2": 0.0117
    },
    "sek2|verwendet": {
-    "n": 34737,
-    "0": 0.2245,
-    "1": 0.144,
-    "2": 0.6315
+    "n": 31289,
+    "0": 0.2287,
+    "1": 0.1272,
+    "2": 0.6441
    }
   },
   "lernfunktion_gleich_phasenfunktion": {
@@ -694,12 +694,12 @@
     },
     "stufe": {
      "primar": 794,
-     "sek2": 440,
-     "hochschule": 302,
+     "beruf": 440,
+     "sek1": 302,
      "elementar": 300,
-     "sek1": 182,
-     "beruf": 158,
-     "erwachsene": 121
+     "erwachsene": 182,
+     "sek2": 158,
+     "hochschule": 121
     }
    },
    "abrufquiz": {
@@ -745,12 +745,12 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 399,
+     "erwachsene": 399,
      "primar": 337,
-     "sek2": 287,
-     "hochschule": 149,
-     "erwachsene": 119,
-     "beruf": 101,
+     "beruf": 287,
+     "sek1": 149,
+     "hochschule": 119,
+     "sek2": 101,
      "elementar": 73
     }
    },
@@ -790,11 +790,11 @@
      "noten": 1
     },
     "stufe": {
-     "sek1": 62,
-     "erwachsene": 53,
-     "beruf": 45,
-     "sek2": 29,
-     "hochschule": 12,
+     "erwachsene": 62,
+     "hochschule": 53,
+     "sek2": 45,
+     "beruf": 29,
+     "sek1": 12,
      "primar": 5
     }
    },
@@ -845,12 +845,12 @@
     },
     "stufe": {
      "primar": 169,
-     "sek1": 101,
-     "hochschule": 45,
-     "sek2": 37,
+     "erwachsene": 101,
+     "sek1": 45,
+     "beruf": 37,
      "elementar": 30,
-     "beruf": 28,
-     "erwachsene": 7
+     "sek2": 28,
+     "hochschule": 7
     }
    },
    "ampelspiel": {
@@ -899,12 +899,12 @@
     },
     "stufe": {
      "primar": 106,
-     "sek1": 73,
-     "hochschule": 64,
+     "erwachsene": 73,
+     "sek1": 64,
      "elementar": 63,
-     "beruf": 49,
-     "erwachsene": 40,
-     "sek2": 31
+     "sek2": 49,
+     "hochschule": 40,
+     "beruf": 31
     }
    },
    "analogiebildung": {
@@ -946,12 +946,12 @@
     },
     "stufe": {
      "primar": 18,
-     "erwachsene": 13,
-     "hochschule": 11,
-     "beruf": 8,
+     "hochschule": 13,
+     "sek1": 11,
+     "sek2": 8,
      "elementar": 6,
-     "sek1": 2,
-     "sek2": 1
+     "erwachsene": 2,
+     "beruf": 1
     }
    },
    "anfangs-abschlussritual": {
@@ -997,11 +997,11 @@
     },
     "stufe": {
      "elementar": 3605,
-     "sek1": 207,
+     "erwachsene": 207,
      "primar": 199,
-     "hochschule": 6,
-     "sek2": 4,
-     "beruf": 1
+     "sek1": 6,
+     "beruf": 4,
+     "sek2": 1
     }
    },
    "ankerfall": {
@@ -1062,11 +1062,11 @@
      "buch": 1
     },
     "stufe": {
-     "sek2": 2203,
-     "erwachsene": 1238,
-     "beruf": 247,
-     "sek1": 235,
-     "hochschule": 207,
+     "beruf": 2203,
+     "hochschule": 1238,
+     "sek2": 247,
+     "erwachsene": 235,
+     "sek1": 207,
      "primar": 114,
      "elementar": 110
     }
@@ -1103,9 +1103,9 @@
      "handout": 1
     },
     "stufe": {
-     "sek2": 45,
-     "sek1": 5,
-     "beruf": 1,
+     "beruf": 45,
+     "erwachsene": 5,
+     "sek2": 1,
      "primar": 1
     }
    },
@@ -1139,11 +1139,11 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 8,
-     "erwachsene": 5,
-     "beruf": 4,
-     "hochschule": 2,
-     "sek2": 1
+     "erwachsene": 8,
+     "hochschule": 5,
+     "sek2": 4,
+     "sek1": 2,
+     "beruf": 1
     }
    },
    "aufwaermen": {
@@ -1183,12 +1183,12 @@
      "modell": 2
     },
     "stufe": {
-     "sek1": 377,
+     "erwachsene": 377,
      "elementar": 272,
      "primar": 203,
-     "hochschule": 89,
-     "beruf": 30,
-     "erwachsene": 2
+     "sek1": 89,
+     "sek2": 30,
+     "hochschule": 2
     }
    },
    "aussagen-pruefen": {
@@ -1245,12 +1245,12 @@
      "webseite": 1
     },
     "stufe": {
-     "hochschule": 456,
-     "beruf": 388,
+     "sek1": 456,
+     "sek2": 388,
      "primar": 210,
-     "erwachsene": 208,
-     "sek1": 200,
-     "sek2": 34,
+     "hochschule": 208,
+     "erwachsene": 200,
+     "beruf": 34,
      "elementar": 10
     }
    },
@@ -1315,13 +1315,13 @@
      "webseite": 2
     },
     "stufe": {
-     "beruf": 512,
+     "sek2": 512,
      "elementar": 500,
-     "erwachsene": 448,
+     "hochschule": 448,
      "primar": 385,
-     "hochschule": 363,
-     "sek1": 250,
-     "sek2": 130
+     "sek1": 363,
+     "erwachsene": 250,
+     "beruf": 130
     }
    },
    "begriffe-verkoerpern": {
@@ -1379,9 +1379,9 @@
     "stufe": {
      "elementar": 1231,
      "primar": 522,
-     "sek1": 39,
-     "hochschule": 29,
-     "sek2": 1
+     "erwachsene": 39,
+     "sek1": 29,
+     "beruf": 1
     }
    },
    "begruenden-nach-schema": {
@@ -1429,11 +1429,11 @@
      "audio": 1
     },
     "stufe": {
-     "beruf": 66,
-     "erwachsene": 59,
-     "sek1": 34,
-     "hochschule": 32,
-     "sek2": 6,
+     "sek2": 66,
+     "hochschule": 59,
+     "erwachsene": 34,
+     "sek1": 32,
+     "beruf": 6,
      "primar": 6
     }
    },
@@ -1495,12 +1495,12 @@
      "quiz": 2
     },
     "stufe": {
-     "sek2": 408,
-     "sek1": 286,
+     "beruf": 408,
+     "erwachsene": 286,
      "primar": 49,
-     "hochschule": 41,
-     "erwachsene": 32,
-     "beruf": 26,
+     "sek1": 41,
+     "hochschule": 32,
+     "sek2": 26,
      "elementar": 14
     }
    },
@@ -1538,11 +1538,11 @@
     },
     "stufe": {
      "primar": 11,
-     "sek2": 11,
-     "hochschule": 8,
+     "beruf": 11,
+     "sek1": 8,
      "elementar": 3,
-     "erwachsene": 1,
-     "sek1": 1
+     "hochschule": 1,
+     "erwachsene": 1
     }
    },
    "bewegungslied-geschichte": {
@@ -1593,7 +1593,7 @@
     "stufe": {
      "elementar": 666,
      "primar": 25,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "bewegungsparcours-primar": {
@@ -1635,9 +1635,9 @@
     "stufe": {
      "elementar": 296,
      "primar": 197,
-     "hochschule": 24,
-     "sek1": 1,
-     "sek2": 1
+     "sek1": 24,
+     "erwachsene": 1,
+     "beruf": 1
     }
    },
    "bewegungspause": {
@@ -1675,10 +1675,10 @@
      "audio": 2
     },
     "stufe": {
-     "sek1": 30,
+     "erwachsene": 30,
      "primar": 24,
      "elementar": 16,
-     "hochschule": 2
+     "sek1": 2
     }
    },
    "bewegungsspiel-signal": {
@@ -1734,9 +1734,9 @@
     "stufe": {
      "elementar": 1382,
      "primar": 550,
-     "sek1": 43,
-     "hochschule": 40,
-     "beruf": 4
+     "erwachsene": 43,
+     "sek1": 40,
+     "sek2": 4
     }
    },
    "bild-leitfrage": {
@@ -1796,11 +1796,11 @@
     "stufe": {
      "primar": 1440,
      "elementar": 618,
-     "hochschule": 567,
-     "erwachsene": 342,
-     "sek2": 285,
-     "beruf": 269,
-     "sek1": 242
+     "sek1": 567,
+     "hochschule": 342,
+     "beruf": 285,
+     "sek2": 269,
+     "erwachsene": 242
     }
    },
    "bildkarten-zuordnung": {
@@ -1864,11 +1864,11 @@
     "stufe": {
      "primar": 1073,
      "elementar": 690,
-     "sek1": 215,
-     "sek2": 49,
-     "hochschule": 44,
-     "beruf": 4,
-     "erwachsene": 3
+     "erwachsene": 215,
+     "beruf": 49,
+     "sek1": 44,
+     "sek2": 4,
+     "hochschule": 3
     }
    },
    "blitz-anwendung": {
@@ -1911,12 +1911,12 @@
      "quiz": 1
     },
     "stufe": {
-     "erwachsene": 41,
-     "sek2": 27,
-     "sek1": 20,
-     "beruf": 11,
+     "hochschule": 41,
+     "beruf": 27,
+     "erwachsene": 20,
+     "sek2": 11,
      "primar": 10,
-     "hochschule": 9,
+     "sek1": 9,
      "elementar": 1
     }
    },
@@ -1963,13 +1963,13 @@
      "video": 1
     },
     "stufe": {
-     "sek1": 485,
+     "erwachsene": 485,
      "elementar": 292,
      "primar": 274,
-     "sek2": 187,
-     "hochschule": 83,
-     "beruf": 49,
-     "erwachsene": 42
+     "beruf": 187,
+     "sek1": 83,
+     "sek2": 49,
+     "hochschule": 42
     }
    },
    "brainstorming": {
@@ -2024,12 +2024,12 @@
      "uebung": 1
     },
     "stufe": {
-     "sek1": 1082,
-     "hochschule": 614,
-     "sek2": 461,
+     "erwachsene": 1082,
+     "sek1": 614,
+     "beruf": 461,
      "primar": 458,
-     "beruf": 376,
-     "erwachsene": 234,
+     "sek2": 376,
+     "hochschule": 234,
      "elementar": 91
     }
    },
@@ -2090,11 +2090,11 @@
      "audio": 1
     },
     "stufe": {
-     "erwachsene": 3077,
-     "sek2": 1330,
-     "sek1": 256,
-     "beruf": 39,
-     "hochschule": 18,
+     "hochschule": 3077,
+     "beruf": 1330,
+     "erwachsene": 256,
+     "sek2": 39,
+     "sek1": 18,
      "primar": 2
     }
    },
@@ -2149,11 +2149,11 @@
     },
     "stufe": {
      "primar": 804,
-     "sek1": 450,
+     "erwachsene": 450,
      "elementar": 316,
-     "hochschule": 257,
-     "beruf": 31,
-     "sek2": 2
+     "sek1": 257,
+     "sek2": 31,
+     "beruf": 2
     }
    },
    "codierendes-lesen": {
@@ -2199,12 +2199,12 @@
      "modell": 1
     },
     "stufe": {
-     "hochschule": 161,
-     "sek1": 148,
-     "beruf": 141,
-     "erwachsene": 80,
+     "sek1": 161,
+     "erwachsene": 148,
+     "sek2": 141,
+     "hochschule": 80,
      "primar": 62,
-     "sek2": 47
+     "beruf": 47
     }
    },
    "cognitive-apprenticeship": {
@@ -2240,10 +2240,10 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek2": 29,
+     "beruf": 29,
      "primar": 2,
-     "sek1": 2,
-     "erwachsene": 1
+     "erwachsene": 2,
+     "hochschule": 1
     }
    },
    "concept-mapping": {
@@ -2277,11 +2277,11 @@
      "artikel": 1
     },
     "stufe": {
-     "erwachsene": 12,
-     "hochschule": 9,
-     "beruf": 6,
-     "sek1": 3,
-     "sek2": 1
+     "hochschule": 12,
+     "sek1": 9,
+     "sek2": 6,
+     "erwachsene": 3,
+     "beruf": 1
     }
    },
    "cool-down-auswertung": {
@@ -2313,11 +2313,11 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 109,
+     "erwachsene": 109,
      "primar": 107,
      "elementar": 74,
-     "hochschule": 32,
-     "beruf": 10
+     "sek1": 32,
+     "sek2": 10
     }
    },
    "darstellungswechsel": {
@@ -2371,13 +2371,13 @@
      "artikel": 2
     },
     "stufe": {
-     "beruf": 212,
-     "hochschule": 139,
+     "sek2": 212,
+     "sek1": 139,
      "primar": 68,
-     "sek1": 53,
+     "erwachsene": 53,
      "elementar": 33,
-     "sek2": 7,
-     "erwachsene": 4
+     "beruf": 7,
+     "hochschule": 4
     }
    },
    "dauer-intervallmethode": {
@@ -2401,10 +2401,10 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 38,
+     "erwachsene": 38,
      "primar": 5,
-     "hochschule": 2,
-     "beruf": 1
+     "sek1": 2,
+     "sek2": 1
     }
    },
    "daumen-feedback-primar": {
@@ -2445,8 +2445,8 @@
     "stufe": {
      "primar": 187,
      "elementar": 37,
-     "hochschule": 12,
-     "sek1": 6
+     "sek1": 12,
+     "erwachsene": 6
     }
    },
    "debriefing-deroling": {
@@ -2485,11 +2485,11 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek2": 336,
-     "sek1": 161,
-     "erwachsene": 94,
-     "hochschule": 41,
-     "beruf": 35,
+     "beruf": 336,
+     "erwachsene": 161,
+     "hochschule": 94,
+     "sek1": 41,
+     "sek2": 35,
      "primar": 25,
      "elementar": 17
     }
@@ -2535,12 +2535,12 @@
      "experiment": 1
     },
     "stufe": {
-     "sek1": 118,
-     "hochschule": 84,
+     "erwachsene": 118,
+     "sek1": 84,
      "primar": 67,
-     "beruf": 62,
-     "erwachsene": 51,
-     "sek2": 28,
+     "sek2": 62,
+     "hochschule": 51,
+     "beruf": 28,
      "elementar": 2
     }
    },
@@ -2600,13 +2600,13 @@
      "quiz": 1
     },
     "stufe": {
-     "sek1": 1276,
+     "erwachsene": 1276,
      "elementar": 1203,
-     "sek2": 586,
+     "beruf": 586,
      "primar": 511,
-     "hochschule": 128,
-     "beruf": 29,
-     "erwachsene": 17
+     "sek1": 128,
+     "sek2": 29,
+     "hochschule": 17
     }
    },
    "demonstrationsexperiment": {
@@ -2659,12 +2659,12 @@
     },
     "stufe": {
      "primar": 541,
-     "hochschule": 436,
+     "sek1": 436,
      "elementar": 347,
-     "beruf": 301,
-     "sek2": 76,
-     "erwachsene": 47,
-     "sek1": 47
+     "sek2": 301,
+     "beruf": 76,
+     "hochschule": 47,
+     "erwachsene": 47
     }
    },
    "design-thinking": {
@@ -2709,13 +2709,13 @@
      "daten": 1
     },
     "stufe": {
-     "erwachsene": 36,
+     "hochschule": 36,
      "elementar": 28,
-     "hochschule": 27,
+     "sek1": 27,
      "primar": 23,
-     "sek1": 10,
-     "sek2": 6,
-     "beruf": 6
+     "erwachsene": 10,
+     "beruf": 6,
+     "sek2": 6
     }
    },
    "diagramm-auswerten": {
@@ -2769,11 +2769,11 @@
      "audio": 1
     },
     "stufe": {
-     "beruf": 472,
-     "erwachsene": 377,
-     "hochschule": 206,
-     "sek2": 48,
-     "sek1": 45,
+     "sek2": 472,
+     "hochschule": 377,
+     "sek1": 206,
+     "beruf": 48,
+     "erwachsene": 45,
      "primar": 30,
      "elementar": 1
     }
@@ -2806,12 +2806,12 @@
      "audio": 1
     },
     "stufe": {
-     "hochschule": 7,
+     "sek1": 7,
      "primar": 5,
-     "sek2": 5,
      "beruf": 5,
-     "sek1": 3,
-     "erwachsene": 1,
+     "sek2": 5,
+     "erwachsene": 3,
+     "hochschule": 1,
      "elementar": 1
     }
    },
@@ -2864,11 +2864,11 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 597,
-     "erwachsene": 283,
-     "sek2": 250,
-     "hochschule": 32,
-     "beruf": 32,
+     "erwachsene": 597,
+     "hochschule": 283,
+     "beruf": 250,
+     "sek1": 32,
+     "sek2": 32,
      "primar": 29,
      "elementar": 4
     }
@@ -2908,7 +2908,7 @@
     "stufe": {
      "primar": 50,
      "elementar": 27,
-     "sek1": 6
+     "erwachsene": 6
     }
    },
    "einzelarbeit-uebung": {
@@ -2959,12 +2959,12 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "sek1": 202,
-     "sek2": 87,
+     "erwachsene": 202,
+     "beruf": 87,
      "primar": 79,
-     "beruf": 78,
-     "hochschule": 75,
-     "erwachsene": 54,
+     "sek2": 78,
+     "sek1": 75,
+     "hochschule": 54,
      "elementar": 3
     }
    },
@@ -3004,11 +3004,11 @@
      "quelle": 1
     },
     "stufe": {
-     "erwachsene": 94,
-     "sek2": 71,
-     "sek1": 33,
-     "hochschule": 17,
-     "beruf": 15,
+     "hochschule": 94,
+     "beruf": 71,
+     "erwachsene": 33,
+     "sek1": 17,
+     "sek2": 15,
      "primar": 5
     }
    },
@@ -3068,11 +3068,11 @@
     "stufe": {
      "elementar": 229,
      "primar": 122,
-     "hochschule": 98,
-     "beruf": 67,
-     "sek1": 14,
-     "sek2": 6,
-     "erwachsene": 4
+     "sek1": 98,
+     "sek2": 67,
+     "erwachsene": 14,
+     "beruf": 6,
+     "hochschule": 4
     }
    },
    "entry-ticket": {
@@ -3102,12 +3102,12 @@
      "modell": 1
     },
     "stufe": {
-     "sek1": 53,
-     "sek2": 16,
-     "erwachsene": 12,
-     "hochschule": 3,
+     "erwachsene": 53,
+     "beruf": 16,
+     "hochschule": 12,
+     "sek1": 3,
      "primar": 2,
-     "beruf": 2
+     "sek2": 2
     }
    },
    "entscheidungsmatrix": {
@@ -3160,11 +3160,11 @@
      "recherche": 1
     },
     "stufe": {
-     "erwachsene": 407,
-     "beruf": 219,
-     "sek2": 204,
-     "sek1": 150,
-     "hochschule": 111,
+     "hochschule": 407,
+     "sek2": 219,
+     "beruf": 204,
+     "erwachsene": 150,
+     "sek1": 111,
      "primar": 11
     }
    },
@@ -3230,12 +3230,12 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "erwachsene": 6647,
-     "hochschule": 4397,
-     "beruf": 4380,
-     "sek1": 3660,
+     "hochschule": 6647,
+     "sek1": 4397,
+     "sek2": 4380,
+     "erwachsene": 3660,
      "primar": 3476,
-     "sek2": 2385,
+     "beruf": 2385,
      "elementar": 591
     }
    },
@@ -3276,13 +3276,13 @@
      "artikel": 1
     },
     "stufe": {
-     "beruf": 34,
-     "hochschule": 25,
-     "erwachsene": 19,
-     "sek2": 11,
+     "sek2": 34,
+     "sek1": 25,
+     "hochschule": 19,
+     "beruf": 11,
      "primar": 10,
      "elementar": 10,
-     "sek1": 8
+     "erwachsene": 8
     }
    },
    "erlebnispaedagogik": {
@@ -3321,9 +3321,9 @@
     },
     "stufe": {
      "elementar": 59,
-     "beruf": 3,
+     "sek2": 3,
      "primar": 3,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "erotematik": {
@@ -3361,13 +3361,13 @@
      "quelle": 1
     },
     "stufe": {
-     "sek1": 15,
-     "hochschule": 14,
-     "erwachsene": 11,
-     "beruf": 10,
+     "erwachsene": 15,
+     "sek1": 14,
+     "hochschule": 11,
+     "sek2": 10,
      "primar": 8,
      "elementar": 6,
-     "sek2": 6
+     "beruf": 6
     }
    },
    "exit-ticket": {
@@ -3420,11 +3420,11 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "erwachsene": 4043,
-     "hochschule": 3662,
-     "beruf": 3657,
-     "sek2": 3481,
-     "sek1": 3196,
+     "hochschule": 4043,
+     "sek1": 3662,
+     "sek2": 3657,
+     "beruf": 3481,
+     "erwachsene": 3196,
      "primar": 2475
     }
    },
@@ -3457,9 +3457,9 @@
     "stufe": {
      "primar": 15,
      "elementar": 10,
-     "sek2": 3,
-     "sek1": 2,
-     "hochschule": 1
+     "beruf": 3,
+     "erwachsene": 2,
+     "sek1": 1
     }
    },
    "experiment": {
@@ -3513,12 +3513,12 @@
     },
     "stufe": {
      "primar": 587,
-     "hochschule": 546,
+     "sek1": 546,
      "elementar": 277,
-     "beruf": 230,
-     "sek2": 215,
-     "sek1": 66,
-     "erwachsene": 15
+     "sek2": 230,
+     "beruf": 215,
+     "erwachsene": 66,
+     "hochschule": 15
     }
    },
    "fall-in-etappen": {
@@ -3568,12 +3568,12 @@
      "uebung": 1
     },
     "stufe": {
-     "erwachsene": 198,
-     "sek1": 78,
-     "sek2": 43,
+     "hochschule": 198,
+     "erwachsene": 78,
+     "beruf": 43,
      "elementar": 3,
-     "hochschule": 3,
-     "beruf": 2
+     "sek1": 3,
+     "sek2": 2
     }
    },
    "fall-simulation-osce": {
@@ -3623,10 +3623,10 @@
      "audio": 1
     },
     "stufe": {
-     "sek2": 501,
-     "sek1": 39,
-     "erwachsene": 37,
-     "hochschule": 3,
+     "beruf": 501,
+     "erwachsene": 39,
+     "hochschule": 37,
+     "sek1": 3,
      "elementar": 3
     }
    },
@@ -3691,11 +3691,11 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "erwachsene": 3710,
-     "sek2": 2704,
-     "sek1": 1559,
-     "beruf": 1175,
-     "hochschule": 898,
+     "hochschule": 3710,
+     "beruf": 2704,
+     "erwachsene": 1559,
+     "sek2": 1175,
+     "sek1": 898,
      "primar": 111
     }
    },
@@ -3793,12 +3793,12 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "sek2": 715,
-     "sek1": 671,
-     "beruf": 475,
-     "hochschule": 397,
+     "beruf": 715,
+     "erwachsene": 671,
+     "sek2": 475,
+     "sek1": 397,
      "primar": 188,
-     "erwachsene": 175,
+     "hochschule": 175,
      "elementar": 39
     }
    },
@@ -3831,8 +3831,8 @@
     },
     "stufe": {
      "primar": 15,
-     "hochschule": 7,
-     "sek2": 1
+     "sek1": 7,
+     "beruf": 1
     }
    },
    "figurenimpuls": {
@@ -3906,10 +3906,10 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "beruf": 32,
-     "erwachsene": 20,
-     "hochschule": 15,
-     "sek1": 12
+     "sek2": 32,
+     "hochschule": 20,
+     "sek1": 15,
+     "erwachsene": 12
     }
    },
    "freewriting": {
@@ -3934,11 +3934,11 @@
      "bild": 1
     },
     "stufe": {
-     "sek1": 17,
-     "beruf": 2,
-     "sek2": 1,
-     "hochschule": 1,
-     "erwachsene": 1
+     "erwachsene": 17,
+     "sek2": 2,
+     "beruf": 1,
+     "sek1": 1,
+     "hochschule": 1
     }
    },
    "freiarbeit": {
@@ -3968,12 +3968,12 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 6,
-     "sek2": 4,
+     "erwachsene": 6,
+     "beruf": 4,
      "primar": 4,
-     "erwachsene": 3,
-     "beruf": 2,
-     "hochschule": 1,
+     "hochschule": 3,
+     "sek2": 2,
+     "sek1": 1,
      "elementar": 1
     }
    },
@@ -4012,9 +4012,9 @@
     "stufe": {
      "elementar": 92,
      "primar": 53,
-     "hochschule": 35,
-     "beruf": 3,
-     "sek1": 1
+     "sek1": 35,
+     "sek2": 3,
+     "erwachsene": 1
     }
    },
    "freispiel-primar": {
@@ -4101,9 +4101,9 @@
     "stufe": {
      "elementar": 306,
      "primar": 166,
-     "sek1": 67,
-     "hochschule": 22,
-     "beruf": 4
+     "erwachsene": 67,
+     "sek1": 22,
+     "sek2": 4
     }
    },
    "gedankenexperiment": {
@@ -4145,9 +4145,9 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "beruf": 39,
-     "hochschule": 29,
-     "erwachsene": 23,
+     "sek2": 39,
+     "sek1": 29,
+     "hochschule": 23,
      "primar": 8,
      "elementar": 1
     }
@@ -4192,8 +4192,8 @@
     "stufe": {
      "elementar": 156,
      "primar": 15,
-     "sek1": 2,
-     "hochschule": 1
+     "erwachsene": 2,
+     "sek1": 1
     }
    },
    "gespraechskreis": {
@@ -4253,10 +4253,10 @@
     "stufe": {
      "elementar": 2423,
      "primar": 744,
-     "sek1": 317,
-     "sek2": 16,
-     "hochschule": 5,
-     "erwachsene": 4
+     "erwachsene": 317,
+     "beruf": 16,
+     "sek1": 5,
+     "hochschule": 4
     }
    },
    "gestaltungsaufgabe-gruppen": {
@@ -4323,11 +4323,11 @@
     "stufe": {
      "elementar": 558,
      "primar": 460,
-     "sek1": 367,
-     "hochschule": 281,
-     "sek2": 179,
-     "beruf": 123,
-     "erwachsene": 115
+     "erwachsene": 367,
+     "sek1": 281,
+     "beruf": 179,
+     "sek2": 123,
+     "hochschule": 115
     }
    },
    "getaktete-ergebnisrunde": {
@@ -4379,11 +4379,11 @@
      "video": 1
     },
     "stufe": {
-     "erwachsene": 1690,
-     "sek1": 651,
-     "sek2": 604,
-     "beruf": 453,
-     "hochschule": 374,
+     "hochschule": 1690,
+     "erwachsene": 651,
+     "beruf": 604,
+     "sek2": 453,
+     "sek1": 374,
      "primar": 230,
      "elementar": 2
     }
@@ -4423,11 +4423,11 @@
      "buch": 1
     },
     "stufe": {
-     "sek1": 66,
-     "hochschule": 13,
-     "beruf": 12,
+     "erwachsene": 66,
+     "sek1": 13,
+     "sek2": 12,
      "primar": 3,
-     "sek2": 1
+     "beruf": 1
     }
    },
    "godly-play": {
@@ -4511,12 +4511,12 @@
      "interaktiv": 1
     },
     "stufe": {
-     "sek1": 68,
-     "sek2": 44,
+     "erwachsene": 68,
+     "beruf": 44,
      "primar": 29,
-     "erwachsene": 21,
-     "beruf": 13,
-     "hochschule": 11,
+     "hochschule": 21,
+     "sek2": 13,
+     "sek1": 11,
      "elementar": 3
     }
    },
@@ -4583,11 +4583,11 @@
      "interaktiv": 1
     },
     "stufe": {
-     "erwachsene": 2348,
-     "beruf": 2053,
-     "hochschule": 1624,
-     "sek2": 1107,
-     "sek1": 938,
+     "hochschule": 2348,
+     "sek2": 2053,
+     "sek1": 1624,
+     "beruf": 1107,
+     "erwachsene": 938,
      "primar": 389,
      "elementar": 5
     }
@@ -4615,11 +4615,11 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "sek2": 12,
-     "sek1": 5,
+     "beruf": 12,
      "erwachsene": 5,
-     "beruf": 2,
-     "hochschule": 1
+     "hochschule": 5,
+     "sek2": 2,
+     "sek1": 1
     }
    },
    "gruppenpuzzle": {
@@ -4673,11 +4673,11 @@
      "video": 1
     },
     "stufe": {
-     "beruf": 876,
-     "hochschule": 504,
-     "erwachsene": 182,
-     "sek2": 82,
-     "sek1": 51,
+     "sek2": 876,
+     "sek1": 504,
+     "hochschule": 182,
+     "beruf": 82,
+     "erwachsene": 51,
      "primar": 26
     }
    },
@@ -4726,7 +4726,7 @@
     "stufe": {
      "elementar": 225,
      "primar": 3,
-     "sek1": 2
+     "erwachsene": 2
     }
    },
    "handlungsorientiertes-projekt": {
@@ -4761,9 +4761,9 @@
      "daten": 1
     },
     "stufe": {
-     "sek2": 56,
+     "beruf": 56,
      "elementar": 5,
-     "sek1": 2
+     "erwachsene": 2
     }
    },
    "hoeren-hoerauftraege": {
@@ -4819,13 +4819,13 @@
      "uebung": 1
     },
     "stufe": {
-     "sek1": 379,
-     "hochschule": 237,
+     "erwachsene": 379,
+     "sek1": 237,
      "primar": 212,
-     "beruf": 202,
+     "sek2": 202,
      "elementar": 39,
-     "erwachsene": 12,
-     "sek2": 9
+     "hochschule": 12,
+     "beruf": 9
     }
    },
    "hoeren-und-handeln": {
@@ -4878,9 +4878,9 @@
     "stufe": {
      "elementar": 552,
      "primar": 489,
-     "sek1": 116,
-     "hochschule": 61,
-     "beruf": 2
+     "erwachsene": 116,
+     "sek1": 61,
+     "sek2": 2
     }
    },
    "impulsreferat": {
@@ -4941,11 +4941,11 @@
      "rollenspiel": 2
     },
     "stufe": {
-     "erwachsene": 3849,
-     "sek1": 2175,
-     "sek2": 1780,
-     "beruf": 733,
-     "hochschule": 587,
+     "hochschule": 3849,
+     "erwachsene": 2175,
+     "beruf": 1780,
+     "sek2": 733,
+     "sek1": 587,
      "primar": 165,
      "elementar": 12
     }
@@ -5004,12 +5004,12 @@
      "lernspiel": 1
     },
     "stufe": {
-     "beruf": 561,
-     "hochschule": 462,
-     "sek1": 167,
+     "sek2": 561,
+     "sek1": 462,
+     "erwachsene": 167,
      "primar": 121,
-     "erwachsene": 14,
-     "sek2": 7,
+     "hochschule": 14,
+     "beruf": 7,
      "elementar": 4
     }
    },
@@ -5059,12 +5059,12 @@
      "noten": 1
     },
     "stufe": {
-     "sek1": 193,
-     "hochschule": 110,
+     "erwachsene": 193,
+     "sek1": 110,
      "primar": 89,
-     "beruf": 26,
+     "sek2": 26,
      "elementar": 13,
-     "sek2": 11
+     "beruf": 11
     }
    },
    "input-anwendungs-wechsel": {
@@ -5125,12 +5125,12 @@
      "interaktiv": 1
     },
     "stufe": {
-     "sek1": 1220,
-     "sek2": 1130,
-     "erwachsene": 290,
+     "erwachsene": 1220,
+     "beruf": 1130,
+     "hochschule": 290,
      "primar": 93,
-     "beruf": 77,
-     "hochschule": 56,
+     "sek2": 77,
+     "sek1": 56,
      "elementar": 10
     }
    },
@@ -5175,10 +5175,10 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 21,
-     "hochschule": 12,
-     "erwachsene": 4,
-     "sek2": 2
+     "erwachsene": 21,
+     "sek1": 12,
+     "hochschule": 4,
+     "beruf": 2
     }
    },
    "jeux-dramatiques": {
@@ -5247,11 +5247,11 @@
      "handout": 1
     },
     "stufe": {
-     "beruf": 35,
-     "hochschule": 28,
-     "sek1": 16,
-     "erwachsene": 15,
-     "sek2": 4,
+     "sek2": 35,
+     "sek1": 28,
+     "erwachsene": 16,
+     "hochschule": 15,
+     "beruf": 4,
      "primar": 1
     }
    },
@@ -5298,7 +5298,7 @@
     "stufe": {
      "elementar": 195,
      "primar": 24,
-     "hochschule": 2
+     "sek1": 2
     }
    },
    "klassen-glossar": {
@@ -5335,10 +5335,10 @@
     },
     "stufe": {
      "primar": 12,
-     "hochschule": 5,
-     "beruf": 3,
-     "sek1": 3,
-     "sek2": 1
+     "sek1": 5,
+     "sek2": 3,
+     "erwachsene": 3,
+     "beruf": 1
     }
    },
    "klassendiskussion": {
@@ -5392,12 +5392,12 @@
      "recherche": 1
     },
     "stufe": {
-     "beruf": 796,
-     "erwachsene": 733,
-     "hochschule": 580,
-     "sek1": 246,
+     "sek2": 796,
+     "hochschule": 733,
+     "sek1": 580,
+     "erwachsene": 246,
      "primar": 85,
-     "sek2": 46,
+     "beruf": 46,
      "elementar": 6
     }
    },
@@ -5447,10 +5447,10 @@
     "stufe": {
      "primar": 199,
      "elementar": 100,
-     "sek1": 78,
-     "hochschule": 48,
-     "beruf": 7,
-     "erwachsene": 6
+     "erwachsene": 78,
+     "sek1": 48,
+     "sek2": 7,
+     "hochschule": 6
     }
    },
    "kompetenzraster-checkliste": {
@@ -5484,9 +5484,9 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek2": 23,
-     "sek1": 9,
-     "hochschule": 3,
+     "beruf": 23,
+     "erwachsene": 9,
+     "sek1": 3,
      "primar": 2
     }
    },
@@ -5521,10 +5521,10 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 56,
+     "erwachsene": 56,
      "primar": 10,
-     "sek2": 7,
-     "hochschule": 7
+     "beruf": 7,
+     "sek1": 7
     }
    },
    "kontrastvergleich": {
@@ -5590,13 +5590,13 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "hochschule": 756,
+     "sek1": 756,
      "primar": 721,
-     "beruf": 706,
-     "sek1": 704,
-     "sek2": 471,
+     "sek2": 706,
+     "erwachsene": 704,
+     "beruf": 471,
      "elementar": 354,
-     "erwachsene": 282
+     "hochschule": 282
     }
    },
    "korrektives-feedback": {
@@ -5647,11 +5647,11 @@
     "stufe": {
      "elementar": 87,
      "primar": 18,
-     "sek1": 16,
-     "hochschule": 6,
-     "beruf": 4,
-     "erwachsene": 3,
-     "sek2": 2
+     "erwachsene": 16,
+     "sek1": 6,
+     "sek2": 4,
+     "hochschule": 3,
+     "beruf": 2
     }
    },
    "kreatives-schreiben": {
@@ -5704,13 +5704,13 @@
      "webseite": 1
     },
     "stufe": {
-     "hochschule": 320,
+     "sek1": 320,
      "primar": 251,
-     "beruf": 210,
-     "sek1": 153,
+     "sek2": 210,
+     "erwachsene": 153,
      "elementar": 7,
-     "erwachsene": 7,
-     "sek2": 3
+     "hochschule": 7,
+     "beruf": 3
     }
    },
    "kriteriales-rubric": {
@@ -5753,11 +5753,11 @@
      "modell": 1
     },
     "stufe": {
-     "sek2": 47,
-     "sek1": 27,
-     "beruf": 16,
-     "erwachsene": 8,
-     "hochschule": 1
+     "beruf": 47,
+     "erwachsene": 27,
+     "sek2": 16,
+     "hochschule": 8,
+     "sek1": 1
     }
    },
    "kriterien-kartensortierung": {
@@ -5814,12 +5814,12 @@
     },
     "stufe": {
      "primar": 573,
-     "sek1": 272,
-     "hochschule": 247,
-     "sek2": 199,
+     "erwachsene": 272,
+     "sek1": 247,
+     "beruf": 199,
      "elementar": 112,
-     "beruf": 85,
-     "erwachsene": 55
+     "sek2": 85,
+     "hochschule": 55
     }
    },
    "kriteriengeleitete-beobachtung": {
@@ -5883,12 +5883,12 @@
     },
     "stufe": {
      "primar": 601,
-     "hochschule": 378,
+     "sek1": 378,
      "elementar": 111,
-     "sek2": 100,
-     "beruf": 74,
-     "sek1": 69,
-     "erwachsene": 19
+     "beruf": 100,
+     "sek2": 74,
+     "erwachsene": 69,
+     "hochschule": 19
     }
    },
    "kriterienurteil": {
@@ -5945,12 +5945,12 @@
      "experiment": 1
     },
     "stufe": {
-     "beruf": 1157,
-     "hochschule": 469,
-     "erwachsene": 146,
-     "sek1": 135,
+     "sek2": 1157,
+     "sek1": 469,
+     "hochschule": 146,
+     "erwachsene": 135,
      "primar": 37,
-     "sek2": 31
+     "beruf": 31
     }
    },
    "kugellager": {
@@ -5980,11 +5980,11 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek1": 32,
-     "hochschule": 4,
-     "beruf": 2,
-     "sek2": 1,
-     "erwachsene": 1
+     "erwachsene": 32,
+     "sek1": 4,
+     "sek2": 2,
+     "beruf": 1,
+     "hochschule": 1
     }
    },
    "laborfuehrerschein": {
@@ -6018,9 +6018,9 @@
      "uebung": 1
     },
     "stufe": {
-     "sek2": 20,
-     "sek1": 2,
-     "hochschule": 1
+     "beruf": 20,
+     "erwachsene": 2,
+     "sek1": 1
     }
    },
    "lautes-denken": {
@@ -6078,12 +6078,12 @@
      "lernspiel": 1
     },
     "stufe": {
-     "sek2": 1180,
-     "sek1": 779,
+     "beruf": 1180,
+     "erwachsene": 779,
      "primar": 335,
-     "erwachsene": 277,
-     "beruf": 196,
-     "hochschule": 195,
+     "hochschule": 277,
+     "sek2": 196,
+     "sek1": 195,
      "elementar": 16
     }
    },
@@ -6123,9 +6123,9 @@
      "lernspiel": 1
     },
     "stufe": {
-     "sek1": 63,
+     "erwachsene": 63,
      "primar": 22,
-     "hochschule": 20
+     "sek1": 20
     }
    },
    "lehrervortrag": {
@@ -6175,11 +6175,11 @@
      "nachschlagewerk": 2
     },
     "stufe": {
-     "erwachsene": 2237,
-     "sek1": 1275,
-     "sek2": 793,
-     "beruf": 294,
-     "hochschule": 272,
+     "hochschule": 2237,
+     "erwachsene": 1275,
+     "beruf": 793,
+     "sek2": 294,
+     "sek1": 272,
      "primar": 220,
      "elementar": 11
     }
@@ -6217,13 +6217,13 @@
      "handout": 1
     },
     "stufe": {
-     "hochschule": 37,
+     "sek1": 37,
      "elementar": 35,
-     "beruf": 27,
-     "erwachsene": 19,
+     "sek2": 27,
+     "hochschule": 19,
      "primar": 17,
-     "sek2": 12,
-     "sek1": 10
+     "beruf": 12,
+     "erwachsene": 10
     }
    },
    "lehrgespraech": {
@@ -6290,11 +6290,11 @@
     },
     "stufe": {
      "primar": 1939,
-     "erwachsene": 1317,
-     "hochschule": 1299,
-     "sek2": 1243,
-     "beruf": 1209,
-     "sek1": 751,
+     "hochschule": 1317,
+     "sek1": 1299,
+     "beruf": 1243,
+     "sek2": 1209,
+     "erwachsene": 751,
      "elementar": 731
     }
    },
@@ -6334,9 +6334,9 @@
      "bild": 1
     },
     "stufe": {
-     "sek2": 30,
-     "hochschule": 1,
-     "sek1": 1
+     "beruf": 30,
+     "sek1": 1,
+     "erwachsene": 1
     }
    },
    "lernen-am-modell": {
@@ -6392,13 +6392,13 @@
      "lernspiel": 1
     },
     "stufe": {
-     "sek2": 526,
-     "sek1": 309,
+     "beruf": 526,
+     "erwachsene": 309,
      "primar": 156,
      "elementar": 138,
-     "hochschule": 110,
-     "erwachsene": 80,
-     "beruf": 50
+     "sek1": 110,
+     "hochschule": 80,
+     "sek2": 50
     }
    },
    "lernplakat": {
@@ -6448,12 +6448,12 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "hochschule": 195,
+     "sek1": 195,
      "primar": 175,
-     "beruf": 79,
-     "sek2": 62,
-     "erwachsene": 51,
-     "sek1": 46,
+     "sek2": 79,
+     "beruf": 62,
+     "hochschule": 51,
+     "erwachsene": 46,
      "elementar": 2
     }
    },
@@ -6489,12 +6489,12 @@
      "video": 1
     },
     "stufe": {
-     "sek1": 16,
-     "hochschule": 11,
-     "sek2": 8,
+     "erwachsene": 16,
+     "sek1": 11,
+     "beruf": 8,
      "primar": 4,
-     "beruf": 3,
-     "erwachsene": 3,
+     "sek2": 3,
+     "hochschule": 3,
      "elementar": 1
     }
    },
@@ -6547,9 +6547,9 @@
     "stufe": {
      "elementar": 514,
      "primar": 295,
-     "sek1": 78,
-     "hochschule": 45,
-     "sek2": 2
+     "erwachsene": 78,
+     "sek1": 45,
+     "beruf": 2
     }
    },
    "lerntagebuch": {
@@ -6580,12 +6580,12 @@
      "handout": 2
     },
     "stufe": {
-     "sek1": 60,
-     "sek2": 13,
-     "beruf": 11,
-     "hochschule": 8,
+     "erwachsene": 60,
+     "beruf": 13,
+     "sek2": 11,
+     "sek1": 8,
      "primar": 2,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "lerntempo-duett": {
@@ -6623,12 +6623,12 @@
      "daten": 1
     },
     "stufe": {
-     "hochschule": 10,
-     "sek1": 9,
-     "beruf": 7,
+     "sek1": 10,
+     "erwachsene": 9,
+     "sek2": 7,
      "primar": 2,
-     "sek2": 1,
-     "erwachsene": 1
+     "beruf": 1,
+     "hochschule": 1
     }
    },
    "lerntheke": {
@@ -6661,11 +6661,11 @@
      "modell": 2
     },
     "stufe": {
-     "sek1": 63,
-     "hochschule": 26,
+     "erwachsene": 63,
+     "sek1": 26,
      "primar": 8,
-     "sek2": 7,
-     "beruf": 3
+     "beruf": 7,
+     "sek2": 3
     }
    },
    "lernwerkstatt": {
@@ -6708,7 +6708,7 @@
     "stufe": {
      "elementar": 56,
      "primar": 2,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "live-abstimmung": {
@@ -6764,11 +6764,11 @@
      "webseite": 1
     },
     "stufe": {
-     "erwachsene": 1388,
-     "sek1": 437,
-     "beruf": 329,
-     "sek2": 255,
-     "hochschule": 251,
+     "hochschule": 1388,
+     "erwachsene": 437,
+     "sek2": 329,
+     "beruf": 255,
+     "sek1": 251,
      "primar": 99,
      "elementar": 27
     }
@@ -6812,11 +6812,11 @@
      "bild": 1
     },
     "stufe": {
-     "sek2": 80,
-     "beruf": 42,
-     "sek1": 30,
-     "hochschule": 28,
-     "erwachsene": 27,
+     "beruf": 80,
+     "sek2": 42,
+     "erwachsene": 30,
+     "sek1": 28,
+     "hochschule": 27,
      "primar": 8
     }
    },
@@ -6864,12 +6864,12 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek1": 89,
-     "beruf": 47,
-     "hochschule": 36,
+     "erwachsene": 89,
+     "sek2": 47,
+     "sek1": 36,
      "primar": 18,
-     "sek2": 11,
-     "erwachsene": 5
+     "beruf": 11,
+     "hochschule": 5
     }
    },
    "loesungsbeispiele": {
@@ -6921,11 +6921,11 @@
      "audio": 1
     },
     "stufe": {
-     "beruf": 277,
-     "sek1": 224,
-     "hochschule": 192,
-     "sek2": 137,
-     "erwachsene": 124,
+     "sek2": 277,
+     "erwachsene": 224,
+     "sek1": 192,
+     "beruf": 137,
+     "hochschule": 124,
      "primar": 71
     }
    },
@@ -6987,11 +6987,11 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "sek1": 178,
-     "sek2": 130,
-     "hochschule": 54,
-     "beruf": 54,
-     "erwachsene": 46,
+     "erwachsene": 178,
+     "beruf": 130,
+     "sek1": 54,
+     "sek2": 54,
+     "hochschule": 46,
      "primar": 17,
      "elementar": 1
     }
@@ -7054,12 +7054,12 @@
      "lernspiel": 1
     },
     "stufe": {
-     "hochschule": 502,
+     "sek1": 502,
      "primar": 427,
-     "sek1": 386,
-     "beruf": 249,
-     "sek2": 177,
-     "erwachsene": 59,
+     "erwachsene": 386,
+     "sek2": 249,
+     "beruf": 177,
+     "hochschule": 59,
      "elementar": 5
     }
    },
@@ -7098,13 +7098,13 @@
      "projekt": 1
     },
     "stufe": {
-     "sek1": 149,
+     "erwachsene": 149,
      "elementar": 99,
      "primar": 40,
-     "sek2": 20,
-     "hochschule": 13,
-     "beruf": 6,
-     "erwachsene": 2
+     "beruf": 20,
+     "sek1": 13,
+     "sek2": 6,
+     "hochschule": 2
     }
    },
    "mastery-learning-bloom": {
@@ -7136,10 +7136,10 @@
      "bild": 1
     },
     "stufe": {
-     "sek1": 25,
-     "sek2": 9,
-     "erwachsene": 2,
-     "hochschule": 1
+     "erwachsene": 25,
+     "beruf": 9,
+     "hochschule": 2,
+     "sek1": 1
     }
    },
    "materialarbeit-enaktiv": {
@@ -7197,10 +7197,10 @@
     "stufe": {
      "elementar": 814,
      "primar": 444,
-     "sek1": 173,
-     "hochschule": 19,
-     "sek2": 8,
-     "beruf": 2
+     "erwachsene": 173,
+     "sek1": 19,
+     "beruf": 8,
+     "sek2": 2
     }
    },
    "meldekette": {
@@ -7233,13 +7233,13 @@
      "handout": 1
     },
     "stufe": {
-     "hochschule": 38,
-     "sek1": 23,
-     "beruf": 13,
+     "sek1": 38,
+     "erwachsene": 23,
+     "sek2": 13,
      "primar": 12,
-     "erwachsene": 8,
+     "hochschule": 8,
      "elementar": 2,
-     "sek2": 1
+     "beruf": 1
     }
    },
    "menschenmodell": {
@@ -7274,9 +7274,9 @@
     },
     "stufe": {
      "primar": 26,
-     "hochschule": 13,
+     "sek1": 13,
      "elementar": 4,
-     "sek1": 2
+     "erwachsene": 2
     }
    },
    "messreihe-auswertung": {
@@ -7329,12 +7329,12 @@
      "artikel": 1
     },
     "stufe": {
-     "beruf": 373,
-     "hochschule": 267,
-     "sek2": 226,
-     "erwachsene": 183,
+     "sek2": 373,
+     "sek1": 267,
+     "beruf": 226,
+     "hochschule": 183,
      "primar": 46,
-     "sek1": 42,
+     "erwachsene": 42,
      "elementar": 2
     }
    },
@@ -7383,13 +7383,13 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek1": 723,
+     "erwachsene": 723,
      "primar": 253,
-     "hochschule": 124,
-     "sek2": 86,
+     "sek1": 124,
+     "beruf": 86,
      "elementar": 79,
-     "beruf": 24,
-     "erwachsene": 4
+     "sek2": 24,
+     "hochschule": 4
     }
    },
    "mind-mapping": {
@@ -7431,12 +7431,12 @@
      "artikel": 1
     },
     "stufe": {
-     "hochschule": 82,
-     "beruf": 81,
+     "sek1": 82,
+     "sek2": 81,
      "primar": 28,
-     "sek1": 25,
-     "sek2": 15,
-     "erwachsene": 10
+     "erwachsene": 25,
+     "beruf": 15,
+     "hochschule": 10
     }
    },
    "modellbildung": {
@@ -7482,12 +7482,12 @@
      "video": 1
     },
     "stufe": {
-     "hochschule": 146,
-     "beruf": 104,
+     "sek1": 146,
+     "sek2": 104,
      "primar": 22,
-     "erwachsene": 16,
-     "sek2": 2,
-     "sek1": 2,
+     "hochschule": 16,
+     "beruf": 2,
+     "erwachsene": 2,
      "elementar": 2
     }
    },
@@ -7540,12 +7540,12 @@
     },
     "stufe": {
      "primar": 275,
-     "hochschule": 122,
+     "sek1": 122,
      "elementar": 94,
-     "beruf": 43,
-     "sek1": 12,
-     "sek2": 5,
-     "erwachsene": 2
+     "sek2": 43,
+     "erwachsene": 12,
+     "beruf": 5,
+     "hochschule": 2
     }
    },
    "multiple-choice-test": {
@@ -7575,12 +7575,12 @@
      "keins": 1
     },
     "stufe": {
-     "sek1": 44,
-     "erwachsene": 25,
-     "sek2": 17,
+     "erwachsene": 44,
+     "hochschule": 25,
+     "beruf": 17,
      "primar": 6,
-     "beruf": 5,
-     "hochschule": 3
+     "sek2": 5,
+     "sek1": 3
     }
    },
    "murmelgruppe": {
@@ -7630,12 +7630,12 @@
      "quelle": 1
     },
     "stufe": {
-     "sek1": 187,
-     "erwachsene": 172,
+     "erwachsene": 187,
+     "hochschule": 172,
      "primar": 136,
-     "hochschule": 81,
-     "beruf": 60,
-     "sek2": 42,
+     "sek1": 81,
+     "sek2": 60,
+     "beruf": 42,
      "elementar": 19
     }
    },
@@ -7689,12 +7689,12 @@
     },
     "stufe": {
      "primar": 233,
-     "hochschule": 205,
-     "sek2": 194,
-     "sek1": 161,
-     "erwachsene": 140,
+     "sek1": 205,
+     "beruf": 194,
+     "erwachsene": 161,
+     "hochschule": 140,
      "elementar": 90,
-     "beruf": 85
+     "sek2": 85
     }
    },
    "musik-bewegung-hoeren": {
@@ -7742,9 +7742,9 @@
     "stufe": {
      "elementar": 369,
      "primar": 146,
-     "hochschule": 19,
-     "sek1": 10,
-     "beruf": 7
+     "sek1": 19,
+     "erwachsene": 10,
+     "sek2": 7
     }
    },
    "mystery-methode": {
@@ -7779,12 +7779,12 @@
      "wortliste": 1
     },
     "stufe": {
-     "hochschule": 11,
-     "erwachsene": 7,
-     "beruf": 3,
-     "sek2": 2,
+     "sek1": 11,
+     "hochschule": 7,
+     "sek2": 3,
+     "beruf": 2,
      "primar": 1,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "nachsteuern-lernstand": {
@@ -7826,12 +7826,12 @@
      "modell": 1
     },
     "stufe": {
-     "sek1": 70,
-     "erwachsene": 43,
-     "hochschule": 31,
+     "erwachsene": 70,
+     "hochschule": 43,
+     "sek1": 31,
      "primar": 29,
-     "beruf": 25,
-     "sek2": 15
+     "sek2": 25,
+     "beruf": 15
     }
    },
    "one-minute-paper": {
@@ -7853,12 +7853,12 @@
      "arbeitsblatt": 1
     },
     "stufe": {
-     "sek2": 7,
-     "sek1": 5,
-     "erwachsene": 3,
+     "beruf": 7,
+     "erwachsene": 5,
+     "hochschule": 3,
      "primar": 3,
-     "beruf": 1,
-     "hochschule": 1
+     "sek2": 1,
+     "sek1": 1
     }
    },
    "pair-programming": {
@@ -7901,11 +7901,11 @@
      "audio": 1
     },
     "stufe": {
-     "sek2": 88,
-     "beruf": 49,
-     "hochschule": 35,
+     "beruf": 88,
+     "sek2": 49,
      "sek1": 35,
-     "erwachsene": 19,
+     "erwachsene": 35,
+     "hochschule": 19,
      "primar": 8
     }
    },
@@ -7948,8 +7948,8 @@
     "stufe": {
      "primar": 61,
      "elementar": 34,
-     "hochschule": 5,
-     "sek1": 3
+     "sek1": 5,
+     "erwachsene": 3
     }
    },
    "parallelgruppen-synthese": {
@@ -8011,11 +8011,11 @@
      "recherche": 1
     },
     "stufe": {
-     "erwachsene": 2104,
-     "beruf": 995,
-     "sek1": 769,
-     "hochschule": 491,
-     "sek2": 447,
+     "hochschule": 2104,
+     "sek2": 995,
+     "erwachsene": 769,
+     "sek1": 491,
+     "beruf": 447,
      "primar": 121,
      "elementar": 8
     }
@@ -8047,9 +8047,9 @@
      "fallstudie": 1
     },
     "stufe": {
-     "hochschule": 26,
-     "beruf": 14,
-     "sek1": 13,
+     "sek1": 26,
+     "sek2": 14,
+     "erwachsene": 13,
      "primar": 12
     }
    },
@@ -8111,12 +8111,12 @@
      "experiment": 1
     },
     "stufe": {
-     "sek1": 823,
-     "beruf": 776,
-     "hochschule": 713,
-     "erwachsene": 370,
+     "erwachsene": 823,
+     "sek2": 776,
+     "sek1": 713,
+     "hochschule": 370,
      "primar": 341,
-     "sek2": 248,
+     "beruf": 248,
      "elementar": 9
     }
    },
@@ -8187,11 +8187,11 @@
      "projekt": 1
     },
     "stufe": {
-     "sek1": 3329,
-     "beruf": 2683,
-     "hochschule": 2465,
-     "sek2": 2164,
-     "erwachsene": 1519,
+     "erwachsene": 3329,
+     "sek2": 2683,
+     "sek1": 2465,
+     "beruf": 2164,
+     "hochschule": 1519,
      "primar": 1461,
      "elementar": 205
     }
@@ -8230,11 +8230,11 @@
      "audio": 1
     },
     "stufe": {
-     "beruf": 75,
-     "hochschule": 25,
+     "sek2": 75,
+     "sek1": 25,
      "primar": 12,
-     "sek1": 11,
-     "erwachsene": 5
+     "erwachsene": 11,
+     "hochschule": 5
     }
    },
    "partneruebung-rollenwechsel": {
@@ -8302,13 +8302,13 @@
      "praesentation": 1
     },
     "stufe": {
-     "sek1": 1634,
+     "erwachsene": 1634,
      "primar": 1424,
-     "sek2": 674,
-     "hochschule": 597,
-     "beruf": 357,
+     "beruf": 674,
+     "sek1": 597,
+     "sek2": 357,
      "elementar": 253,
-     "erwachsene": 108
+     "hochschule": 108
     }
    },
    "peer-assessment": {
@@ -8359,11 +8359,11 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "sek2": 632,
-     "sek1": 287,
-     "erwachsene": 151,
-     "beruf": 101,
-     "hochschule": 79,
+     "beruf": 632,
+     "erwachsene": 287,
+     "hochschule": 151,
+     "sek2": 101,
+     "sek1": 79,
      "primar": 17
     }
    },
@@ -8422,11 +8422,11 @@
      "uebung": 1
     },
     "stufe": {
-     "sek1": 844,
-     "sek2": 655,
-     "beruf": 386,
-     "hochschule": 309,
-     "erwachsene": 200,
+     "erwachsene": 844,
+     "beruf": 655,
+     "sek2": 386,
+     "sek1": 309,
+     "hochschule": 200,
      "primar": 72
     }
    },
@@ -8460,10 +8460,10 @@
      "arbeitsblatt": 1
     },
     "stufe": {
-     "erwachsene": 47,
-     "beruf": 2,
-     "sek1": 2,
-     "sek2": 1
+     "hochschule": 47,
+     "sek2": 2,
+     "erwachsene": 2,
+     "beruf": 1
     }
    },
    "pinnwandmoderation": {
@@ -8495,11 +8495,11 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 131,
-     "hochschule": 23,
-     "sek2": 21,
-     "erwachsene": 19,
-     "beruf": 17,
+     "erwachsene": 131,
+     "sek1": 23,
+     "beruf": 21,
+     "hochschule": 19,
+     "sek2": 17,
      "elementar": 4,
      "primar": 1
     }
@@ -8537,12 +8537,12 @@
      "daten": 1
     },
     "stufe": {
-     "erwachsene": 12,
+     "hochschule": 12,
      "primar": 6,
-     "sek1": 5,
-     "beruf": 5,
-     "hochschule": 2,
-     "sek2": 1
+     "erwachsene": 5,
+     "sek2": 5,
+     "sek1": 2,
+     "beruf": 1
     }
    },
    "planspiel": {
@@ -8587,11 +8587,11 @@
      "experiment": 1
     },
     "stufe": {
-     "hochschule": 83,
-     "sek2": 73,
-     "beruf": 71,
-     "erwachsene": 65,
-     "sek1": 50,
+     "sek1": 83,
+     "beruf": 73,
+     "sek2": 71,
+     "hochschule": 65,
+     "erwachsene": 50,
      "primar": 19
     }
    },
@@ -8637,11 +8637,11 @@
      "keins": 1
     },
     "stufe": {
-     "beruf": 95,
-     "sek2": 44,
-     "erwachsene": 23,
-     "hochschule": 20,
-     "sek1": 7,
+     "sek2": 95,
+     "beruf": 44,
+     "hochschule": 23,
+     "sek1": 20,
+     "erwachsene": 7,
      "elementar": 1
     }
    },
@@ -8671,11 +8671,11 @@
      "handout": 1
     },
     "stufe": {
-     "beruf": 27,
-     "hochschule": 11,
-     "erwachsene": 10,
-     "sek1": 8,
-     "sek2": 1
+     "sek2": 27,
+     "sek1": 11,
+     "hochschule": 10,
+     "erwachsene": 8,
+     "beruf": 1
     }
    },
    "position-vorher-nachher": {
@@ -8719,12 +8719,12 @@
      "video": 1
     },
     "stufe": {
-     "beruf": 169,
-     "hochschule": 146,
-     "erwachsene": 56,
-     "sek1": 48,
+     "sek2": 169,
+     "sek1": 146,
+     "hochschule": 56,
+     "erwachsene": 48,
      "primar": 10,
-     "sek2": 7,
+     "beruf": 7,
      "elementar": 2
     }
    },
@@ -8766,13 +8766,13 @@
      "daten": 1
     },
     "stufe": {
-     "beruf": 337,
-     "hochschule": 212,
-     "sek1": 116,
-     "erwachsene": 83,
+     "sek2": 337,
+     "sek1": 212,
+     "erwachsene": 116,
+     "hochschule": 83,
      "primar": 15,
      "elementar": 12,
-     "sek2": 10
+     "beruf": 10
     }
    },
    "praxisauftrag-arbeitsplatz": {
@@ -8819,9 +8819,9 @@
      "uebung": 1
     },
     "stufe": {
-     "sek2": 113,
-     "sek1": 11,
-     "hochschule": 1
+     "beruf": 113,
+     "erwachsene": 11,
+     "sek1": 1
     }
    },
    "praxisunterweisung-visuell": {
@@ -8852,12 +8852,12 @@
      "uebung": 1
     },
     "stufe": {
-     "sek2": 15,
+     "beruf": 15,
      "primar": 5,
-     "sek1": 5,
+     "erwachsene": 5,
      "elementar": 4,
-     "beruf": 1,
-     "hochschule": 1
+     "sek2": 1,
+     "sek1": 1
     }
    },
    "pro-contra-debatte": {
@@ -8894,10 +8894,10 @@
      "daten": 1
     },
     "stufe": {
-     "beruf": 84,
-     "erwachsene": 47,
-     "hochschule": 19,
-     "sek1": 14
+     "sek2": 84,
+     "hochschule": 47,
+     "sek1": 19,
+     "erwachsene": 14
     }
    },
    "pruefen-mit-checkliste": {
@@ -8962,12 +8962,12 @@
      "video": 1
     },
     "stufe": {
-     "sek2": 957,
-     "sek1": 471,
-     "hochschule": 179,
+     "beruf": 957,
+     "erwachsene": 471,
+     "sek1": 179,
      "primar": 145,
-     "beruf": 134,
-     "erwachsene": 47,
+     "sek2": 134,
+     "hochschule": 47,
      "elementar": 3
     }
    },
@@ -9003,10 +9003,10 @@
     },
     "stufe": {
      "primar": 16,
-     "sek1": 6,
-     "hochschule": 5,
-     "beruf": 4,
-     "erwachsene": 4
+     "erwachsene": 6,
+     "sek1": 5,
+     "sek2": 4,
+     "hochschule": 4
     }
    },
    "quelleninterpretation": {
@@ -9060,12 +9060,12 @@
      "noten": 1
     },
     "stufe": {
-     "beruf": 1246,
-     "hochschule": 632,
-     "erwachsene": 520,
-     "sek1": 132,
+     "sek2": 1246,
+     "sek1": 632,
+     "hochschule": 520,
+     "erwachsene": 132,
      "primar": 34,
-     "sek2": 5,
+     "beruf": 5,
      "elementar": 1
     }
    },
@@ -9116,11 +9116,11 @@
      "wortliste": 1
     },
     "stufe": {
-     "beruf": 89,
-     "hochschule": 66,
-     "sek1": 65,
-     "erwachsene": 49,
-     "sek2": 42,
+     "sek2": 89,
+     "sek1": 66,
+     "erwachsene": 65,
+     "hochschule": 49,
+     "beruf": 42,
      "primar": 5
     }
    },
@@ -9158,9 +9158,9 @@
     "stufe": {
      "elementar": 181,
      "primar": 12,
-     "sek1": 3,
-     "sek2": 2,
-     "hochschule": 1
+     "erwachsene": 3,
+     "beruf": 2,
+     "sek1": 1
     }
    },
    "referat": {
@@ -9199,12 +9199,12 @@
      "quelle": 1
     },
     "stufe": {
-     "beruf": 42,
-     "erwachsene": 27,
-     "hochschule": 14,
-     "sek1": 7,
+     "sek2": 42,
+     "hochschule": 27,
+     "sek1": 14,
+     "erwachsene": 7,
      "primar": 3,
-     "sek2": 1
+     "beruf": 1
     }
    },
    "referenz-selbstabgleich": {
@@ -9262,11 +9262,11 @@
      "interaktiv": 1
     },
     "stufe": {
-     "sek1": 659,
-     "sek2": 610,
-     "erwachsene": 538,
-     "beruf": 366,
-     "hochschule": 258,
+     "erwachsene": 659,
+     "beruf": 610,
+     "hochschule": 538,
+     "sek2": 366,
+     "sek1": 258,
      "primar": 108,
      "elementar": 3
     }
@@ -9310,13 +9310,13 @@
      "quiz": 1
     },
     "stufe": {
-     "sek1": 209,
+     "erwachsene": 209,
      "primar": 84,
-     "hochschule": 66,
+     "sek1": 66,
      "elementar": 40,
-     "sek2": 40,
-     "beruf": 34,
-     "erwachsene": 15
+     "beruf": 40,
+     "sek2": 34,
+     "hochschule": 15
     }
    },
    "revision-zweitversuch": {
@@ -9366,12 +9366,12 @@
      "quelle": 1
     },
     "stufe": {
-     "sek1": 58,
-     "sek2": 31,
+     "erwachsene": 58,
+     "beruf": 31,
      "primar": 15,
-     "beruf": 10,
-     "erwachsene": 9,
-     "hochschule": 8,
+     "sek2": 10,
+     "hochschule": 9,
+     "sek1": 8,
      "elementar": 5
     }
    },
@@ -9418,11 +9418,11 @@
      "praesentation": 1
     },
     "stufe": {
-     "sek2": 289,
-     "sek1": 129,
-     "erwachsene": 96,
-     "hochschule": 44,
-     "beruf": 11,
+     "beruf": 289,
+     "erwachsene": 129,
+     "hochschule": 96,
+     "sek1": 44,
+     "sek2": 11,
      "primar": 8
     }
    },
@@ -9485,13 +9485,13 @@
      "noten": 1
     },
     "stufe": {
-     "sek2": 1350,
-     "sek1": 1272,
+     "beruf": 1350,
+     "erwachsene": 1272,
      "elementar": 554,
-     "erwachsene": 287,
+     "hochschule": 287,
      "primar": 281,
-     "hochschule": 277,
-     "beruf": 179
+     "sek1": 277,
+     "sek2": 179
     }
    },
    "saetze-bauen": {
@@ -9535,11 +9535,11 @@
     },
     "stufe": {
      "primar": 177,
-     "hochschule": 119,
-     "sek1": 47,
-     "beruf": 38,
+     "sek1": 119,
+     "erwachsene": 47,
+     "sek2": 38,
      "elementar": 4,
-     "sek2": 2
+     "beruf": 2
     }
    },
    "schaetzen-nachmessen": {
@@ -9585,10 +9585,10 @@
     "stufe": {
      "elementar": 83,
      "primar": 59,
-     "sek1": 7,
-     "hochschule": 5,
-     "sek2": 2,
-     "beruf": 1
+     "erwachsene": 7,
+     "sek1": 5,
+     "beruf": 2,
+     "sek2": 1
     }
    },
    "schnitzeljagd": {
@@ -9668,12 +9668,12 @@
      "tool": 2
     },
     "stufe": {
-     "sek1": 437,
-     "hochschule": 144,
+     "erwachsene": 437,
+     "sek1": 144,
      "primar": 138,
-     "sek2": 103,
-     "beruf": 60,
-     "erwachsene": 8
+     "beruf": 103,
+     "sek2": 60,
+     "hochschule": 8
     }
    },
    "selbstevaluation-bogen": {
@@ -9712,12 +9712,12 @@
      "praesentation": 1
     },
     "stufe": {
-     "sek1": 134,
-     "sek2": 85,
-     "hochschule": 37,
-     "beruf": 19,
+     "erwachsene": 134,
+     "beruf": 85,
+     "sek1": 37,
+     "sek2": 19,
      "primar": 12,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "silben-rhythmus-klatschen": {
@@ -9762,8 +9762,8 @@
     "stufe": {
      "elementar": 115,
      "primar": 83,
-     "sek1": 70,
-     "hochschule": 12
+     "erwachsene": 70,
+     "sek1": 12
     }
    },
    "sinneserkundung": {
@@ -9817,7 +9817,7 @@
     "stufe": {
      "elementar": 1055,
      "primar": 103,
-     "sek1": 21
+     "erwachsene": 21
     }
    },
    "soll-ist-folgerung": {
@@ -9864,11 +9864,11 @@
      "artikel": 1
     },
     "stufe": {
-     "sek2": 160,
-     "sek1": 13,
-     "beruf": 5,
+     "beruf": 160,
+     "erwachsene": 13,
+     "sek2": 5,
+     "sek1": 4,
      "hochschule": 4,
-     "erwachsene": 4,
      "elementar": 3,
      "primar": 1
     }
@@ -9902,12 +9902,12 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 26,
-     "sek2": 15,
+     "erwachsene": 26,
+     "beruf": 15,
      "elementar": 14,
-     "erwachsene": 9,
-     "hochschule": 3,
-     "beruf": 2,
+     "hochschule": 9,
+     "sek1": 3,
+     "sek2": 2,
      "primar": 2
     }
    },
@@ -9953,10 +9953,10 @@
     "stufe": {
      "elementar": 162,
      "primar": 144,
-     "hochschule": 84,
-     "sek1": 71,
-     "beruf": 15,
-     "sek2": 1
+     "sek1": 84,
+     "erwachsene": 71,
+     "sek2": 15,
+     "beruf": 1
     }
    },
    "sportmotorischer-test": {
@@ -9983,8 +9983,8 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 13,
-     "hochschule": 6,
+     "erwachsene": 13,
+     "sek1": 6,
      "primar": 1
     }
    },
@@ -10012,8 +10012,8 @@
      "fallstudie": 1
     },
     "stufe": {
-     "beruf": 16,
-     "hochschule": 11
+     "sek2": 16,
+     "sek1": 11
     }
    },
    "standbild": {
@@ -10054,8 +10054,8 @@
     "stufe": {
      "elementar": 30,
      "primar": 14,
-     "sek1": 9,
-     "hochschule": 3
+     "erwachsene": 9,
+     "sek1": 3
     }
    },
    "stationenlernen": {
@@ -10111,11 +10111,11 @@
     },
     "stufe": {
      "primar": 82,
-     "sek1": 58,
-     "sek2": 22,
+     "erwachsene": 58,
+     "beruf": 22,
      "elementar": 22,
-     "hochschule": 9,
-     "beruf": 4
+     "sek1": 9,
+     "sek2": 4
     }
    },
    "stationsrotation-getaktet": {
@@ -10173,13 +10173,13 @@
      "artikel": 1
     },
     "stufe": {
-     "sek2": 732,
+     "beruf": 732,
      "primar": 126,
-     "sek1": 74,
+     "erwachsene": 74,
      "elementar": 31,
-     "hochschule": 23,
-     "erwachsene": 8,
-     "beruf": 3
+     "sek1": 23,
+     "hochschule": 8,
+     "sek2": 3
     }
    },
    "stationstraining-bewegung": {
@@ -10221,11 +10221,11 @@
     },
     "stufe": {
      "primar": 127,
-     "sek1": 81,
-     "hochschule": 38,
+     "erwachsene": 81,
+     "sek1": 38,
      "elementar": 32,
-     "sek2": 25,
-     "beruf": 4
+     "beruf": 25,
+     "sek2": 4
     }
    },
    "stegreiftheater": {
@@ -10252,8 +10252,8 @@
     },
     "stufe": {
      "elementar": 21,
-     "sek1": 10,
-     "sek2": 1
+     "erwachsene": 10,
+     "beruf": 1
     }
    },
    "stilleuebung": {
@@ -10299,10 +10299,10 @@
     },
     "stufe": {
      "elementar": 352,
-     "sek1": 183,
+     "erwachsene": 183,
      "primar": 48,
-     "hochschule": 11,
-     "beruf": 2
+     "sek1": 11,
+     "sek2": 2
     }
    },
    "stoerungssuche": {
@@ -10352,12 +10352,12 @@
      "interaktiv": 1
     },
     "stufe": {
-     "sek2": 266,
+     "beruf": 266,
      "elementar": 7,
-     "sek1": 7,
-     "hochschule": 6,
+     "erwachsene": 7,
+     "sek1": 6,
      "primar": 6,
-     "beruf": 5
+     "sek2": 5
     }
    },
    "stop-motion-erklaerfilm": {
@@ -10386,7 +10386,7 @@
     },
     "stufe": {
      "elementar": 26,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "storytelling": {
@@ -10441,9 +10441,9 @@
     "stufe": {
      "elementar": 1152,
      "primar": 466,
-     "sek1": 11,
-     "hochschule": 6,
-     "erwachsene": 1
+     "erwachsene": 11,
+     "sek1": 6,
+     "hochschule": 1
     }
    },
    "strukturierte-gruppenreflexion": {
@@ -10465,12 +10465,12 @@
      "handout": 1
     },
     "stufe": {
-     "sek1": 18,
+     "erwachsene": 18,
      "primar": 5,
-     "sek2": 5,
-     "beruf": 3,
-     "hochschule": 3,
-     "erwachsene": 1,
+     "beruf": 5,
+     "sek2": 3,
+     "sek1": 3,
+     "hochschule": 1,
      "elementar": 1
     }
    },
@@ -10503,9 +10503,9 @@
      "arbeitsblatt": 1
     },
     "stufe": {
-     "beruf": 16,
-     "erwachsene": 8,
-     "sek1": 7
+     "sek2": 16,
+     "hochschule": 8,
+     "erwachsene": 7
     }
    },
    "strukturierte-uebergabe": {
@@ -10544,12 +10544,12 @@
      "tool": 1
     },
     "stufe": {
-     "sek2": 101,
-     "erwachsene": 15,
-     "sek1": 8,
-     "beruf": 3,
+     "beruf": 101,
+     "hochschule": 15,
+     "erwachsene": 8,
+     "sek2": 3,
      "primar": 2,
-     "hochschule": 1
+     "sek1": 1
     }
    },
    "strukturlegetechnik": {
@@ -10589,13 +10589,13 @@
      "lernspiel": 1
     },
     "stufe": {
-     "beruf": 14,
-     "sek2": 11,
-     "hochschule": 10,
+     "sek2": 14,
+     "beruf": 11,
+     "sek1": 10,
      "primar": 9,
-     "sek1": 7,
+     "erwachsene": 7,
      "elementar": 6,
-     "erwachsene": 5
+     "hochschule": 5
     }
    },
    "studio-pinup-kritik": {
@@ -10628,12 +10628,12 @@
      "praesentation": 1
     },
     "stufe": {
-     "sek1": 18,
-     "sek2": 9,
-     "beruf": 7,
-     "erwachsene": 5,
+     "erwachsene": 18,
+     "beruf": 9,
+     "sek2": 7,
+     "hochschule": 5,
      "primar": 5,
-     "hochschule": 2
+     "sek1": 2
     }
    },
    "stummer-impuls": {
@@ -10689,13 +10689,13 @@
      "webseite": 1
     },
     "stufe": {
-     "sek2": 1522,
+     "beruf": 1522,
      "primar": 1434,
-     "erwachsene": 448,
+     "hochschule": 448,
      "elementar": 437,
-     "hochschule": 422,
-     "beruf": 380,
-     "sek1": 197
+     "sek1": 422,
+     "sek2": 380,
+     "erwachsene": 197
     }
    },
    "tafelabschrift-abschreiben": {
@@ -10728,12 +10728,12 @@
      "bild": 4
     },
     "stufe": {
-     "sek1": 31,
-     "sek2": 16,
-     "hochschule": 16,
-     "beruf": 4,
+     "erwachsene": 31,
+     "beruf": 16,
+     "sek1": 16,
+     "sek2": 4,
      "primar": 2,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "tafelbild-entwicklung": {
@@ -10795,12 +10795,12 @@
      "interaktiv": 1
     },
     "stufe": {
-     "beruf": 1425,
-     "hochschule": 1351,
+     "sek2": 1425,
+     "sek1": 1351,
      "primar": 1249,
-     "erwachsene": 924,
-     "sek1": 762,
-     "sek2": 222,
+     "hochschule": 924,
+     "erwachsene": 762,
+     "beruf": 222,
      "elementar": 5
     }
    },
@@ -10850,12 +10850,12 @@
      "buch": 1
     },
     "stufe": {
-     "sek1": 27,
-     "erwachsene": 20,
-     "sek2": 18,
+     "erwachsene": 27,
+     "hochschule": 20,
+     "beruf": 18,
      "primar": 14,
-     "beruf": 5,
-     "hochschule": 3,
+     "sek2": 5,
+     "sek1": 3,
      "elementar": 1
     }
    },
@@ -10897,13 +10897,13 @@
      "tool": 1
     },
     "stufe": {
-     "sek1": 394,
+     "erwachsene": 394,
      "primar": 160,
-     "hochschule": 48,
+     "sek1": 48,
      "elementar": 33,
-     "erwachsene": 5,
-     "sek2": 5,
-     "beruf": 2
+     "hochschule": 5,
+     "beruf": 5,
+     "sek2": 2
     }
    },
    "text-exzerpieren": {
@@ -10944,12 +10944,12 @@
      "daten": 1
     },
     "stufe": {
-     "hochschule": 206,
-     "beruf": 116,
-     "sek1": 70,
+     "sek1": 206,
+     "sek2": 116,
+     "erwachsene": 70,
      "primar": 42,
-     "erwachsene": 34,
-     "sek2": 25
+     "hochschule": 34,
+     "beruf": 25
     }
    },
    "tps": {
@@ -11008,11 +11008,11 @@
      "interaktiv": 2
     },
     "stufe": {
-     "erwachsene": 3146,
-     "beruf": 2349,
-     "hochschule": 2230,
-     "sek1": 2188,
-     "sek2": 1511,
+     "hochschule": 3146,
+     "sek2": 2349,
+     "sek1": 2230,
+     "erwachsene": 2188,
+     "beruf": 1511,
      "primar": 958,
      "elementar": 18
     }
@@ -11062,11 +11062,11 @@
     },
     "stufe": {
      "elementar": 152,
-     "sek2": 82,
-     "sek1": 55,
+     "beruf": 82,
+     "erwachsene": 55,
      "primar": 25,
-     "erwachsene": 2,
-     "hochschule": 2
+     "hochschule": 2,
+     "sek1": 2
     }
    },
    "transferaufgabe": {
@@ -11136,11 +11136,11 @@
      "projekt": 1
     },
     "stufe": {
-     "erwachsene": 1613,
-     "sek2": 1474,
-     "beruf": 1146,
-     "sek1": 1146,
-     "hochschule": 837,
+     "hochschule": 1613,
+     "beruf": 1474,
+     "sek2": 1146,
+     "erwachsene": 1146,
+     "sek1": 837,
      "primar": 483,
      "elementar": 43
     }
@@ -11198,11 +11198,11 @@
      "handout": 1
     },
     "stufe": {
-     "sek2": 96,
-     "erwachsene": 23,
-     "sek1": 22,
-     "hochschule": 21,
-     "beruf": 19,
+     "beruf": 96,
+     "hochschule": 23,
+     "erwachsene": 22,
+     "sek1": 21,
+     "sek2": 19,
      "primar": 14,
      "elementar": 6
     }
@@ -11252,13 +11252,13 @@
      "lernspiel": 1
     },
     "stufe": {
-     "hochschule": 51,
-     "sek1": 47,
+     "sek1": 51,
+     "erwachsene": 47,
      "primar": 27,
-     "beruf": 16,
+     "sek2": 16,
      "elementar": 15,
-     "sek2": 7,
-     "erwachsene": 4
+     "beruf": 7,
+     "hochschule": 4
     }
    },
    "vbe": {
@@ -11313,11 +11313,11 @@
     "stufe": {
      "primar": 259,
      "elementar": 199,
-     "hochschule": 102,
-     "beruf": 89,
-     "erwachsene": 23,
-     "sek2": 17,
-     "sek1": 11
+     "sek1": 102,
+     "sek2": 89,
+     "hochschule": 23,
+     "beruf": 17,
+     "erwachsene": 11
     }
    },
    "vergleichende-instruktion": {
@@ -11357,11 +11357,11 @@
      "artikel": 1
     },
     "stufe": {
-     "erwachsene": 258,
-     "beruf": 76,
-     "hochschule": 20,
-     "sek1": 15,
-     "sek2": 12,
+     "hochschule": 258,
+     "sek2": 76,
+     "sek1": 20,
+     "erwachsene": 15,
+     "beruf": 12,
      "primar": 7
     }
    },
@@ -11424,12 +11424,12 @@
      "lernspiel": 1
     },
     "stufe": {
-     "beruf": 2483,
-     "hochschule": 2437,
+     "sek2": 2483,
+     "sek1": 2437,
      "primar": 2208,
-     "erwachsene": 2097,
-     "sek2": 1296,
-     "sek1": 805,
+     "hochschule": 2097,
+     "beruf": 1296,
+     "erwachsene": 805,
      "elementar": 754
     }
    },
@@ -11466,11 +11466,11 @@
      "uebung": 1
     },
     "stufe": {
-     "erwachsene": 30,
-     "beruf": 22,
-     "hochschule": 22,
-     "sek2": 6,
-     "sek1": 3,
+     "hochschule": 30,
+     "sek2": 22,
+     "sek1": 22,
+     "beruf": 6,
+     "erwachsene": 3,
      "primar": 3
     }
    },
@@ -11513,12 +11513,12 @@
      "modell": 1
     },
     "stufe": {
-     "hochschule": 174,
+     "sek1": 174,
      "primar": 70,
-     "beruf": 35,
-     "sek2": 22,
-     "sek1": 3,
-     "erwachsene": 2
+     "sek2": 35,
+     "beruf": 22,
+     "erwachsene": 3,
+     "hochschule": 2
     }
    },
    "videoprojekt": {
@@ -11552,11 +11552,11 @@
      "quelle": 1
     },
     "stufe": {
-     "sek1": 47,
+     "erwachsene": 47,
      "elementar": 9,
-     "hochschule": 8,
-     "beruf": 6,
-     "sek2": 5,
+     "sek1": 8,
+     "sek2": 6,
+     "beruf": 5,
      "primar": 5
     }
    },
@@ -11598,13 +11598,13 @@
      "quiz": 1
     },
     "stufe": {
-     "hochschule": 49,
-     "beruf": 34,
-     "erwachsene": 14,
+     "sek1": 49,
+     "sek2": 34,
+     "hochschule": 14,
      "primar": 9,
-     "sek1": 9,
+     "erwachsene": 9,
      "elementar": 6,
-     "sek2": 3
+     "beruf": 3
     }
    },
    "vier-stufen-methode": {
@@ -11636,9 +11636,9 @@
      "daten": 1
     },
     "stufe": {
-     "sek2": 77,
-     "sek1": 11,
-     "beruf": 4
+     "beruf": 77,
+     "erwachsene": 11,
+     "sek2": 4
     }
    },
    "vorfuehrung-rueckmeldung": {
@@ -11693,13 +11693,13 @@
      "buch": 1
     },
     "stufe": {
-     "sek1": 428,
+     "erwachsene": 428,
      "primar": 382,
-     "sek2": 259,
+     "beruf": 259,
      "elementar": 232,
-     "hochschule": 224,
-     "beruf": 72,
-     "erwachsene": 31
+     "sek1": 224,
+     "sek2": 72,
+     "hochschule": 31
     }
    },
    "vorhersage-aufgabe": {
@@ -11757,13 +11757,13 @@
      "interaktiv": 1
     },
     "stufe": {
-     "hochschule": 197,
-     "beruf": 162,
+     "sek1": 197,
+     "sek2": 162,
      "primar": 101,
-     "erwachsene": 97,
-     "sek2": 83,
+     "hochschule": 97,
+     "beruf": 83,
      "elementar": 81,
-     "sek1": 37
+     "erwachsene": 37
     }
    },
    "vorlesen-lesung": {
@@ -11803,9 +11803,9 @@
     "stufe": {
      "primar": 100,
      "elementar": 61,
-     "sek1": 18,
-     "hochschule": 8,
-     "beruf": 2
+     "erwachsene": 18,
+     "sek1": 8,
+     "sek2": 2
     }
    },
    "vorlesung-klassisch": {
@@ -11831,8 +11831,8 @@
      "arbeitsblatt": 1
     },
     "stufe": {
-     "erwachsene": 152,
-     "sek1": 1
+     "hochschule": 152,
+     "erwachsene": 1
     }
    },
    "vortrag-prompts": {
@@ -11862,11 +11862,11 @@
      "uebung": 1
     },
     "stufe": {
-     "erwachsene": 509,
-     "sek1": 32,
-     "beruf": 13,
-     "sek2": 7,
-     "hochschule": 3,
+     "hochschule": 509,
+     "erwachsene": 32,
+     "sek2": 13,
+     "beruf": 7,
+     "sek1": 3,
      "primar": 1
     }
    },
@@ -11904,13 +11904,13 @@
      "uebung": 1
     },
     "stufe": {
-     "sek1": 133,
+     "erwachsene": 133,
      "primar": 9,
-     "hochschule": 6,
-     "beruf": 6,
+     "sek1": 6,
      "sek2": 6,
+     "beruf": 6,
      "elementar": 2,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "wirkungskette": {
@@ -11968,12 +11968,12 @@
      "projekt": 1
     },
     "stufe": {
-     "beruf": 405,
-     "hochschule": 363,
-     "erwachsene": 298,
+     "sek2": 405,
+     "sek1": 363,
+     "hochschule": 298,
      "primar": 128,
-     "sek1": 41,
-     "sek2": 36,
+     "erwachsene": 41,
+     "beruf": 36,
      "elementar": 5
     }
    },
@@ -11998,9 +11998,9 @@
      "bild": 2
     },
     "stufe": {
-     "sek1": 17,
-     "beruf": 2,
-     "hochschule": 1
+     "erwachsene": 17,
+     "sek2": 2,
+     "sek1": 1
     }
    },
    "zwei-sterne-ein-wunsch": {
@@ -12045,12 +12045,12 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 199,
-     "sek2": 105,
-     "hochschule": 43,
-     "beruf": 24,
+     "erwachsene": 199,
+     "beruf": 105,
+     "sek1": 43,
+     "sek2": 24,
      "primar": 23,
-     "erwachsene": 10
+     "hochschule": 10
     }
    }
   },
@@ -12081,22 +12081,22 @@
   },
   "urteil_nach_stufe_und_herkunft": {
    "beruf|app": {
-    "n": 72220,
-    "0": 0.7651,
-    "1": 0.1584,
-    "2": 0.0765
+    "n": 80343,
+    "0": 0.7712,
+    "1": 0.1546,
+    "2": 0.0742
    },
    "beruf|kontrolle": {
-    "n": 9280,
-    "0": 0.9327,
-    "1": 0.0553,
-    "2": 0.0121
+    "n": 10293,
+    "0": 0.9337,
+    "1": 0.0539,
+    "2": 0.0123
    },
    "beruf|verwendet": {
-    "n": 7686,
-    "0": 0.2373,
-    "1": 0.1227,
-    "2": 0.64
+    "n": 8880,
+    "0": 0.2306,
+    "1": 0.1476,
+    "2": 0.6217
    },
    "elementar|app": {
     "n": 53171,
@@ -12117,40 +12117,40 @@
     "2": 0.5752
    },
    "erwachsene|app": {
+    "n": 95850,
+    "0": 0.769,
+    "1": 0.1573,
+    "2": 0.0737
+   },
+   "erwachsene|kontrolle": {
+    "n": 12366,
+    "0": 0.9368,
+    "1": 0.0527,
+    "2": 0.0105
+   },
+   "erwachsene|verwendet": {
+    "n": 10114,
+    "0": 0.2947,
+    "1": 0.1518,
+    "2": 0.5535
+   },
+   "hochschule|app": {
     "n": 77197,
     "0": 0.7363,
     "1": 0.171,
     "2": 0.0927
    },
-   "erwachsene|kontrolle": {
+   "hochschule|kontrolle": {
     "n": 9878,
     "0": 0.9437,
     "1": 0.0479,
     "2": 0.0084
    },
-   "erwachsene|verwendet": {
+   "hochschule|verwendet": {
     "n": 8354,
     "0": 0.2133,
     "1": 0.132,
     "2": 0.6547
-   },
-   "hochschule|app": {
-    "n": 73260,
-    "0": 0.7724,
-    "1": 0.1529,
-    "2": 0.0747
-   },
-   "hochschule|kontrolle": {
-    "n": 9386,
-    "0": 0.9392,
-    "1": 0.0505,
-    "2": 0.0103
-   },
-   "hochschule|verwendet": {
-    "n": 7647,
-    "0": 0.2245,
-    "1": 0.1283,
-    "2": 0.6472
    },
    "primar|app": {
     "n": 75786,
@@ -12171,40 +12171,40 @@
     "2": 0.6016
    },
    "sek1|app": {
-    "n": 95850,
-    "0": 0.769,
-    "1": 0.1573,
-    "2": 0.0737
+    "n": 73260,
+    "0": 0.7724,
+    "1": 0.1529,
+    "2": 0.0747
    },
    "sek1|kontrolle": {
-    "n": 12366,
-    "0": 0.9368,
-    "1": 0.0527,
-    "2": 0.0105
+    "n": 9386,
+    "0": 0.9392,
+    "1": 0.0505,
+    "2": 0.0103
    },
    "sek1|verwendet": {
-    "n": 10114,
-    "0": 0.2947,
-    "1": 0.1518,
-    "2": 0.5535
+    "n": 7647,
+    "0": 0.2245,
+    "1": 0.1283,
+    "2": 0.6472
    },
    "sek2|app": {
-    "n": 80343,
-    "0": 0.7712,
-    "1": 0.1546,
-    "2": 0.0742
+    "n": 72220,
+    "0": 0.7651,
+    "1": 0.1584,
+    "2": 0.0765
    },
    "sek2|kontrolle": {
-    "n": 10293,
-    "0": 0.9337,
-    "1": 0.0539,
-    "2": 0.0123
+    "n": 9280,
+    "0": 0.9327,
+    "1": 0.0553,
+    "2": 0.0121
    },
    "sek2|verwendet": {
-    "n": 8880,
-    "0": 0.2306,
-    "1": 0.1476,
-    "2": 0.6217
+    "n": 7686,
+    "0": 0.2373,
+    "1": 0.1227,
+    "2": 0.64
    }
   },
   "lernfunktion_gleich_phasenfunktion": {
@@ -12719,12 +12719,12 @@
     },
     "stufe": {
      "primar": 198,
-     "sek2": 119,
+     "beruf": 119,
      "elementar": 78,
-     "hochschule": 69,
-     "sek1": 58,
-     "beruf": 32,
-     "erwachsene": 30
+     "sek1": 69,
+     "erwachsene": 58,
+     "sek2": 32,
+     "hochschule": 30
     }
    },
    "abrufquiz": {
@@ -12765,12 +12765,12 @@
      "lernspiel": 1
     },
     "stufe": {
-     "sek1": 101,
+     "erwachsene": 101,
      "primar": 95,
-     "sek2": 68,
-     "hochschule": 41,
-     "beruf": 26,
-     "erwachsene": 24,
+     "beruf": 68,
+     "sek1": 41,
+     "sek2": 26,
+     "hochschule": 24,
      "elementar": 7
     }
    },
@@ -12796,11 +12796,11 @@
      "quiz": 1
     },
     "stufe": {
-     "erwachsene": 12,
-     "sek2": 9,
-     "sek1": 9,
-     "beruf": 8,
-     "hochschule": 3
+     "hochschule": 12,
+     "beruf": 9,
+     "erwachsene": 9,
+     "sek2": 8,
+     "sek1": 3
     }
    },
    "ampelabfrage": {
@@ -12840,12 +12840,12 @@
     },
     "stufe": {
      "primar": 40,
-     "sek1": 20,
-     "hochschule": 12,
-     "sek2": 10,
+     "erwachsene": 20,
+     "sek1": 12,
+     "beruf": 10,
      "elementar": 5,
-     "beruf": 2,
-     "erwachsene": 1
+     "sek2": 2,
+     "hochschule": 1
     }
    },
    "ampelspiel": {
@@ -12879,11 +12879,11 @@
     },
     "stufe": {
      "primar": 28,
-     "sek1": 21,
-     "hochschule": 18,
-     "beruf": 14,
-     "sek2": 8,
-     "erwachsene": 8,
+     "erwachsene": 21,
+     "sek1": 18,
+     "sek2": 14,
+     "beruf": 8,
+     "hochschule": 8,
      "elementar": 7
     }
    },
@@ -12930,9 +12930,9 @@
     "stufe": {
      "elementar": 845,
      "primar": 52,
-     "sek1": 51,
-     "beruf": 1,
-     "hochschule": 1
+     "erwachsene": 51,
+     "sek2": 1,
+     "sek1": 1
     }
    },
    "ankerfall": {
@@ -12980,11 +12980,11 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "sek2": 547,
-     "erwachsene": 273,
-     "beruf": 59,
-     "hochschule": 57,
-     "sek1": 54,
+     "beruf": 547,
+     "hochschule": 273,
+     "sek2": 59,
+     "sek1": 57,
+     "erwachsene": 54,
      "primar": 35,
      "elementar": 21
     }
@@ -13023,12 +13023,12 @@
      "noten": 1
     },
     "stufe": {
-     "sek1": 88,
+     "erwachsene": 88,
      "elementar": 59,
      "primar": 51,
-     "hochschule": 22,
-     "beruf": 6,
-     "erwachsene": 3
+     "sek1": 22,
+     "sek2": 6,
+     "hochschule": 3
     }
    },
    "aussagen-pruefen": {
@@ -13078,12 +13078,12 @@
      "audio": 1
     },
     "stufe": {
-     "hochschule": 101,
-     "beruf": 98,
+     "sek1": 101,
+     "sek2": 98,
      "primar": 66,
-     "sek1": 45,
-     "erwachsene": 41,
-     "sek2": 13,
+     "erwachsene": 45,
+     "hochschule": 41,
+     "beruf": 13,
      "elementar": 2
     }
    },
@@ -13140,12 +13140,12 @@
     },
     "stufe": {
      "elementar": 136,
-     "erwachsene": 107,
-     "beruf": 100,
+     "hochschule": 107,
+     "sek2": 100,
      "primar": 95,
-     "sek1": 84,
-     "hochschule": 82,
-     "sek2": 38
+     "erwachsene": 84,
+     "sek1": 82,
+     "beruf": 38
     }
    },
    "begriffe-verkoerpern": {
@@ -13195,8 +13195,8 @@
     "stufe": {
      "elementar": 311,
      "primar": 142,
-     "sek1": 18,
-     "hochschule": 7
+     "erwachsene": 18,
+     "sek1": 7
     }
    },
    "begruenden-nach-schema": {
@@ -13239,11 +13239,11 @@
      "uebung": 1
     },
     "stufe": {
-     "beruf": 17,
-     "sek1": 10,
-     "hochschule": 6,
-     "erwachsene": 4,
-     "sek2": 3
+     "sek2": 17,
+     "erwachsene": 10,
+     "sek1": 6,
+     "hochschule": 4,
+     "beruf": 3
     }
    },
    "beobachtungsbogen": {
@@ -13296,13 +13296,13 @@
      "noten": 1
     },
     "stufe": {
-     "sek2": 116,
-     "sek1": 75,
+     "beruf": 116,
+     "erwachsene": 75,
      "primar": 17,
-     "hochschule": 16,
-     "beruf": 10,
+     "sek1": 16,
+     "sek2": 10,
      "elementar": 7,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "bewegungslied-geschichte": {
@@ -13382,8 +13382,8 @@
     "stufe": {
      "elementar": 85,
      "primar": 25,
-     "sek1": 4,
-     "hochschule": 3
+     "erwachsene": 4,
+     "sek1": 3
     }
    },
    "bewegungspause": {
@@ -13414,8 +13414,8 @@
     "stufe": {
      "primar": 11,
      "elementar": 8,
-     "sek1": 2,
-     "hochschule": 1
+     "erwachsene": 2,
+     "sek1": 1
     }
    },
    "bewegungsspiel-signal": {
@@ -13466,10 +13466,10 @@
     "stufe": {
      "elementar": 382,
      "primar": 148,
-     "hochschule": 18,
-     "sek1": 12,
-     "beruf": 1,
-     "erwachsene": 1
+     "sek1": 18,
+     "erwachsene": 12,
+     "sek2": 1,
+     "hochschule": 1
     }
    },
    "bild-leitfrage": {
@@ -13524,11 +13524,11 @@
     "stufe": {
      "primar": 375,
      "elementar": 171,
-     "hochschule": 135,
-     "erwachsene": 87,
-     "beruf": 71,
-     "sek1": 59,
-     "sek2": 59
+     "sek1": 135,
+     "hochschule": 87,
+     "sek2": 71,
+     "erwachsene": 59,
+     "beruf": 59
     }
    },
    "bildkarten-zuordnung": {
@@ -13579,11 +13579,11 @@
     "stufe": {
      "primar": 264,
      "elementar": 186,
-     "sek1": 41,
-     "sek2": 12,
-     "hochschule": 9,
-     "erwachsene": 2,
-     "beruf": 1
+     "erwachsene": 41,
+     "beruf": 12,
+     "sek1": 9,
+     "hochschule": 2,
+     "sek2": 1
     }
    },
    "blitz-anwendung": {
@@ -13614,11 +13614,11 @@
      "uebung": 1
     },
     "stufe": {
-     "sek2": 12,
-     "erwachsene": 9,
-     "sek1": 5,
+     "beruf": 12,
+     "hochschule": 9,
+     "erwachsene": 5,
      "primar": 4,
-     "hochschule": 3
+     "sek1": 3
     }
    },
    "blitzlicht": {
@@ -13661,13 +13661,13 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 125,
+     "erwachsene": 125,
      "primar": 82,
      "elementar": 70,
-     "sek2": 39,
-     "hochschule": 31,
-     "beruf": 16,
-     "erwachsene": 13
+     "beruf": 39,
+     "sek1": 31,
+     "sek2": 16,
+     "hochschule": 13
     }
    },
    "brainstorming": {
@@ -13717,12 +13717,12 @@
      "handout": 1
     },
     "stufe": {
-     "sek1": 279,
-     "hochschule": 160,
+     "erwachsene": 279,
+     "sek1": 160,
      "primar": 125,
-     "sek2": 125,
-     "beruf": 92,
-     "erwachsene": 55,
+     "beruf": 125,
+     "sek2": 92,
+     "hochschule": 55,
      "elementar": 19
     }
    },
@@ -13775,12 +13775,12 @@
      "uebung": 1
     },
     "stufe": {
-     "erwachsene": 723,
-     "sek2": 299,
-     "sek1": 43,
-     "beruf": 13,
+     "hochschule": 723,
+     "beruf": 299,
+     "erwachsene": 43,
+     "sek2": 13,
      "primar": 2,
-     "hochschule": 2
+     "sek1": 2
     }
    },
    "chorsprechen": {
@@ -13826,11 +13826,11 @@
     },
     "stufe": {
      "primar": 231,
-     "sek1": 116,
+     "erwachsene": 116,
      "elementar": 78,
-     "hochschule": 64,
-     "beruf": 7,
-     "sek2": 2
+     "sek1": 64,
+     "sek2": 7,
+     "beruf": 2
     }
    },
    "codierendes-lesen": {
@@ -13867,12 +13867,12 @@
      "daten": 1
     },
     "stufe": {
-     "sek1": 61,
-     "beruf": 33,
-     "hochschule": 32,
-     "erwachsene": 16,
+     "erwachsene": 61,
+     "sek2": 33,
+     "sek1": 32,
+     "hochschule": 16,
      "primar": 14,
-     "sek2": 6
+     "beruf": 6
     }
    },
    "cool-down-auswertung": {
@@ -13903,9 +13903,9 @@
     "stufe": {
      "primar": 37,
      "elementar": 16,
-     "sek1": 15,
-     "hochschule": 7,
-     "beruf": 2
+     "erwachsene": 15,
+     "sek1": 7,
+     "sek2": 2
     }
    },
    "darstellungswechsel": {
@@ -13954,13 +13954,13 @@
      "lernspiel": 1
     },
     "stufe": {
-     "beruf": 38,
-     "hochschule": 28,
+     "sek2": 38,
+     "sek1": 28,
      "primar": 25,
-     "sek1": 17,
+     "erwachsene": 17,
      "elementar": 8,
-     "sek2": 3,
-     "erwachsene": 2
+     "beruf": 3,
+     "hochschule": 2
     }
    },
    "daumen-feedback-primar": {
@@ -13998,8 +13998,8 @@
     "stufe": {
      "primar": 54,
      "elementar": 11,
-     "hochschule": 7,
-     "sek2": 1
+     "sek1": 7,
+     "beruf": 1
     }
    },
    "debriefing-deroling": {
@@ -14031,12 +14031,12 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "sek2": 102,
-     "sek1": 36,
-     "erwachsene": 15,
-     "hochschule": 11,
+     "beruf": 102,
+     "erwachsene": 36,
+     "hochschule": 15,
+     "sek1": 11,
      "primar": 8,
-     "beruf": 6,
+     "sek2": 6,
      "elementar": 2
     }
    },
@@ -14072,12 +14072,12 @@
      "daten": 1
     },
     "stufe": {
-     "sek1": 27,
+     "erwachsene": 27,
      "primar": 23,
-     "hochschule": 17,
-     "beruf": 13,
-     "erwachsene": 10,
-     "sek2": 10
+     "sek1": 17,
+     "sek2": 13,
+     "hochschule": 10,
+     "beruf": 10
     }
    },
    "demonstration-nachmachen": {
@@ -14132,13 +14132,13 @@
      "artikel": 1
     },
     "stufe": {
-     "sek1": 330,
+     "erwachsene": 330,
      "elementar": 309,
-     "sek2": 154,
+     "beruf": 154,
      "primar": 144,
-     "hochschule": 34,
-     "beruf": 7,
-     "erwachsene": 2
+     "sek1": 34,
+     "sek2": 7,
+     "hochschule": 2
     }
    },
    "demonstrationsexperiment": {
@@ -14185,11 +14185,11 @@
     "stufe": {
      "primar": 124,
      "elementar": 102,
-     "hochschule": 100,
-     "beruf": 76,
-     "sek2": 21,
-     "erwachsene": 9,
-     "sek1": 7
+     "sek1": 100,
+     "sek2": 76,
+     "beruf": 21,
+     "hochschule": 9,
+     "erwachsene": 7
     }
    },
    "diagramm-auswerten": {
@@ -14238,11 +14238,11 @@
      "webseite": 1
     },
     "stufe": {
-     "beruf": 112,
-     "erwachsene": 81,
-     "hochschule": 36,
-     "sek2": 18,
-     "sek1": 13,
+     "sek2": 112,
+     "hochschule": 81,
+     "sek1": 36,
+     "beruf": 18,
+     "erwachsene": 13,
      "primar": 5
     }
    },
@@ -14290,12 +14290,12 @@
      "noten": 1
     },
     "stufe": {
-     "sek1": 172,
-     "erwachsene": 87,
-     "sek2": 45,
+     "erwachsene": 172,
+     "hochschule": 87,
+     "beruf": 45,
      "primar": 12,
-     "beruf": 7,
-     "hochschule": 7,
+     "sek2": 7,
+     "sek1": 7,
      "elementar": 2
     }
    },
@@ -14324,7 +14324,7 @@
     "stufe": {
      "primar": 16,
      "elementar": 8,
-     "hochschule": 1
+     "sek1": 1
     }
    },
    "einzelarbeit-uebung": {
@@ -14368,12 +14368,12 @@
      "quiz": 1
     },
     "stufe": {
-     "sek1": 51,
-     "sek2": 24,
+     "erwachsene": 51,
+     "beruf": 24,
      "primar": 19,
-     "beruf": 17,
-     "hochschule": 16,
-     "erwachsene": 12
+     "sek2": 17,
+     "sek1": 16,
+     "hochschule": 12
     }
    },
    "elevator-pitch": {
@@ -14410,10 +14410,10 @@
      "bild": 1
     },
     "stufe": {
-     "sek2": 21,
-     "erwachsene": 17,
-     "sek1": 13,
-     "hochschule": 8,
+     "beruf": 21,
+     "hochschule": 17,
+     "erwachsene": 13,
+     "sek1": 8,
      "primar": 5
     }
    },
@@ -14459,10 +14459,10 @@
     "stufe": {
      "elementar": 45,
      "primar": 28,
-     "beruf": 24,
-     "hochschule": 15,
-     "sek2": 3,
-     "sek1": 1
+     "sek2": 24,
+     "sek1": 15,
+     "beruf": 3,
+     "erwachsene": 1
     }
    },
    "entry-ticket": {
@@ -14489,11 +14489,11 @@
      "handout": 1
     },
     "stufe": {
-     "sek1": 15,
-     "sek2": 4,
-     "beruf": 1,
+     "erwachsene": 15,
+     "beruf": 4,
+     "sek2": 1,
      "primar": 1,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "entscheidungsmatrix": {
@@ -14537,11 +14537,11 @@
      "tool": 1
     },
     "stufe": {
-     "erwachsene": 101,
-     "beruf": 57,
-     "sek2": 50,
-     "hochschule": 29,
-     "sek1": 26,
+     "hochschule": 101,
+     "sek2": 57,
+     "beruf": 50,
+     "sek1": 29,
+     "erwachsene": 26,
      "primar": 2
     }
    },
@@ -14597,12 +14597,12 @@
      "webseite": 1
     },
     "stufe": {
-     "erwachsene": 1554,
-     "hochschule": 1091,
-     "beruf": 1088,
+     "hochschule": 1554,
+     "sek1": 1091,
+     "sek2": 1088,
      "primar": 893,
-     "sek1": 836,
-     "sek2": 599,
+     "erwachsene": 836,
+     "beruf": 599,
      "elementar": 169
     }
    },
@@ -14636,11 +14636,11 @@
      "daten": 1
     },
     "stufe": {
-     "beruf": 6,
-     "hochschule": 5,
-     "sek2": 4,
+     "sek2": 6,
+     "sek1": 5,
+     "beruf": 4,
      "primar": 4,
-     "erwachsene": 3,
+     "hochschule": 3,
      "elementar": 2
     }
    },
@@ -14674,13 +14674,13 @@
      "wortliste": 1
     },
     "stufe": {
-     "erwachsene": 6,
-     "hochschule": 5,
-     "beruf": 4,
-     "sek2": 3,
+     "hochschule": 6,
+     "sek1": 5,
+     "sek2": 4,
+     "beruf": 3,
      "elementar": 2,
      "primar": 2,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "exit-ticket": {
@@ -14728,11 +14728,11 @@
      "tool": 1
     },
     "stufe": {
-     "erwachsene": 960,
-     "hochschule": 889,
-     "beruf": 881,
-     "sek2": 864,
-     "sek1": 791,
+     "hochschule": 960,
+     "sek1": 889,
+     "sek2": 881,
+     "beruf": 864,
+     "erwachsene": 791,
      "primar": 626,
      "elementar": 1
     }
@@ -14776,13 +14776,13 @@
      "uebung": 1
     },
     "stufe": {
-     "hochschule": 140,
+     "sek1": 140,
      "primar": 133,
-     "beruf": 82,
+     "sek2": 82,
      "elementar": 79,
-     "sek2": 51,
-     "sek1": 22,
-     "erwachsene": 4
+     "beruf": 51,
+     "erwachsene": 22,
+     "hochschule": 4
     }
    },
    "fall-in-etappen": {
@@ -14822,9 +14822,9 @@
      "tool": 1
     },
     "stufe": {
-     "erwachsene": 32,
-     "sek1": 19,
-     "sek2": 9,
+     "hochschule": 32,
+     "erwachsene": 19,
+     "beruf": 9,
      "elementar": 2
     }
    },
@@ -14866,9 +14866,9 @@
      "daten": 1
     },
     "stufe": {
-     "sek2": 137,
-     "sek1": 8,
-     "erwachsene": 7
+     "beruf": 137,
+     "erwachsene": 8,
+     "hochschule": 7
     }
    },
    "fallstudie": {
@@ -14924,11 +14924,11 @@
      "recherche": 1
     },
     "stufe": {
-     "erwachsene": 856,
-     "sek2": 697,
-     "sek1": 361,
-     "beruf": 269,
-     "hochschule": 239,
+     "hochschule": 856,
+     "beruf": 697,
+     "erwachsene": 361,
+     "sek2": 269,
+     "sek1": 239,
      "primar": 25
     }
    },
@@ -14984,12 +14984,12 @@
      "quelle": 1
     },
     "stufe": {
-     "sek2": 166,
-     "sek1": 151,
-     "beruf": 95,
-     "hochschule": 87,
+     "beruf": 166,
+     "erwachsene": 151,
+     "sek2": 95,
+     "sek1": 87,
      "primar": 74,
-     "erwachsene": 54,
+     "hochschule": 54,
      "elementar": 10
     }
    },
@@ -15064,10 +15064,10 @@
      "quelle": 2
     },
     "stufe": {
-     "beruf": 18,
+     "sek2": 18,
+     "hochschule": 2,
      "erwachsene": 2,
-     "sek1": 2,
-     "hochschule": 2
+     "sek1": 2
     }
    },
    "freihandexperiment": {
@@ -15099,8 +15099,8 @@
     "stufe": {
      "elementar": 25,
      "primar": 4,
-     "hochschule": 3,
-     "beruf": 2
+     "sek1": 3,
+     "sek2": 2
     }
    },
    "freispiel-primar": {
@@ -15167,8 +15167,8 @@
     "stufe": {
      "elementar": 68,
      "primar": 45,
-     "sek1": 42,
-     "hochschule": 1
+     "erwachsene": 42,
+     "sek1": 1
     }
    },
    "gedankenexperiment": {
@@ -15202,12 +15202,12 @@
      "quiz": 1
     },
     "stufe": {
-     "beruf": 13,
+     "sek2": 13,
      "primar": 3,
-     "hochschule": 2,
-     "sek1": 1,
+     "sek1": 2,
+     "erwachsene": 1,
      "elementar": 1,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "gefuehlskarten": {
@@ -15288,10 +15288,10 @@
     "stufe": {
      "elementar": 545,
      "primar": 226,
-     "sek1": 88,
-     "sek2": 7,
-     "hochschule": 4,
-     "beruf": 1
+     "erwachsene": 88,
+     "beruf": 7,
+     "sek1": 4,
+     "sek2": 1
     }
    },
    "gestaltungsaufgabe-gruppen": {
@@ -15351,11 +15351,11 @@
     "stufe": {
      "elementar": 139,
      "primar": 89,
-     "sek1": 81,
-     "hochschule": 66,
-     "sek2": 30,
-     "erwachsene": 29,
-     "beruf": 24
+     "erwachsene": 81,
+     "sek1": 66,
+     "beruf": 30,
+     "hochschule": 29,
+     "sek2": 24
     }
    },
    "getaktete-ergebnisrunde": {
@@ -15402,11 +15402,11 @@
      "wortliste": 1
     },
     "stufe": {
-     "erwachsene": 401,
-     "sek1": 157,
-     "sek2": 152,
-     "hochschule": 109,
-     "beruf": 108,
+     "hochschule": 401,
+     "erwachsene": 157,
+     "beruf": 152,
+     "sek1": 109,
+     "sek2": 108,
      "primar": 59,
      "elementar": 1
     }
@@ -15433,10 +15433,10 @@
      "bild": 1
     },
     "stufe": {
-     "sek1": 15,
-     "hochschule": 4,
+     "erwachsene": 15,
+     "sek1": 4,
      "primar": 4,
-     "beruf": 2
+     "sek2": 2
     }
    },
    "godly-play": {
@@ -15512,11 +15512,11 @@
      "praesentation": 1
     },
     "stufe": {
-     "sek1": 16,
-     "sek2": 14,
-     "erwachsene": 7,
+     "erwachsene": 16,
+     "beruf": 14,
+     "hochschule": 7,
      "primar": 7,
-     "hochschule": 2,
+     "sek1": 2,
      "elementar": 1
     }
    },
@@ -15574,11 +15574,11 @@
      "projekt": 1
     },
     "stufe": {
-     "erwachsene": 517,
-     "beruf": 455,
-     "hochschule": 420,
-     "sek2": 240,
-     "sek1": 221,
+     "hochschule": 517,
+     "sek2": 455,
+     "sek1": 420,
+     "beruf": 240,
+     "erwachsene": 221,
      "primar": 109
     }
    },
@@ -15627,12 +15627,12 @@
      "uebung": 1
     },
     "stufe": {
-     "beruf": 175,
-     "hochschule": 107,
-     "sek2": 24,
-     "erwachsene": 19,
+     "sek2": 175,
+     "sek1": 107,
+     "beruf": 24,
+     "hochschule": 19,
      "primar": 19,
-     "sek1": 18
+     "erwachsene": 18
     }
    },
    "handlungsbegleitendes-sprechen": {
@@ -15697,7 +15697,7 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek2": 21,
+     "beruf": 21,
      "elementar": 3
     }
    },
@@ -15744,13 +15744,13 @@
      "uebung": 1
     },
     "stufe": {
-     "sek1": 81,
+     "erwachsene": 81,
      "primar": 72,
-     "hochschule": 57,
-     "beruf": 35,
+     "sek1": 57,
+     "sek2": 35,
      "elementar": 8,
-     "erwachsene": 6,
-     "sek2": 3
+     "hochschule": 6,
+     "beruf": 3
     }
    },
    "hoeren-und-handeln": {
@@ -15799,8 +15799,8 @@
     "stufe": {
      "elementar": 144,
      "primar": 121,
-     "sek1": 24,
-     "hochschule": 18
+     "erwachsene": 24,
+     "sek1": 18
     }
    },
    "impulsreferat": {
@@ -15852,11 +15852,11 @@
      "webseite": 1
     },
     "stufe": {
-     "erwachsene": 898,
-     "sek1": 551,
-     "sek2": 447,
-     "beruf": 146,
-     "hochschule": 137,
+     "hochschule": 898,
+     "erwachsene": 551,
+     "beruf": 447,
+     "sek2": 146,
+     "sek1": 137,
      "primar": 41,
      "elementar": 3
     }
@@ -15907,12 +15907,12 @@
      "fallstudie": 1
     },
     "stufe": {
-     "beruf": 126,
-     "hochschule": 92,
-     "sek1": 36,
+     "sek2": 126,
+     "sek1": 92,
+     "erwachsene": 36,
      "primar": 29,
-     "erwachsene": 4,
-     "sek2": 3,
+     "hochschule": 4,
+     "beruf": 3,
      "elementar": 1
     }
    },
@@ -15950,12 +15950,12 @@
      "tool": 1
     },
     "stufe": {
-     "sek1": 46,
+     "erwachsene": 46,
      "primar": 23,
-     "hochschule": 19,
-     "beruf": 4,
+     "sek1": 19,
+     "sek2": 4,
      "elementar": 2,
-     "sek2": 1
+     "beruf": 1
     }
    },
    "input-anwendungs-wechsel": {
@@ -16008,12 +16008,12 @@
      "noten": 1
     },
     "stufe": {
-     "sek1": 350,
-     "sek2": 271,
-     "erwachsene": 83,
+     "erwachsene": 350,
+     "beruf": 271,
+     "hochschule": 83,
      "primar": 29,
-     "beruf": 23,
-     "hochschule": 18,
+     "sek2": 23,
+     "sek1": 18,
      "elementar": 1
     }
    },
@@ -16046,11 +16046,11 @@
      "recherche": 1
     },
     "stufe": {
-     "beruf": 11,
-     "hochschule": 6,
-     "sek1": 5,
-     "erwachsene": 2,
-     "sek2": 1
+     "sek2": 11,
+     "sek1": 6,
+     "erwachsene": 5,
+     "hochschule": 2,
+     "beruf": 1
     }
    },
    "klanggeschichte": {
@@ -16092,7 +16092,7 @@
     "stufe": {
      "elementar": 38,
      "primar": 10,
-     "hochschule": 1
+     "sek1": 1
     }
    },
    "klassendiskussion": {
@@ -16135,12 +16135,12 @@
      "audio": 1
     },
     "stufe": {
-     "beruf": 187,
-     "erwachsene": 178,
-     "hochschule": 177,
-     "sek1": 61,
+     "sek2": 187,
+     "hochschule": 178,
+     "sek1": 177,
+     "erwachsene": 61,
      "primar": 33,
-     "sek2": 13,
+     "beruf": 13,
      "elementar": 1
     }
    },
@@ -16184,9 +16184,9 @@
     },
     "stufe": {
      "primar": 80,
-     "sek1": 52,
+     "erwachsene": 52,
      "elementar": 24,
-     "hochschule": 10
+     "sek1": 10
     }
    },
    "kompetenzraster-diagnose": {
@@ -16214,10 +16214,10 @@
      "quiz": 1
     },
     "stufe": {
-     "sek1": 9,
-     "beruf": 7,
+     "erwachsene": 9,
+     "sek2": 7,
      "primar": 4,
-     "hochschule": 3
+     "sek1": 3
     }
    },
    "kontrastvergleich": {
@@ -16283,12 +16283,12 @@
     },
     "stufe": {
      "primar": 199,
-     "hochschule": 193,
-     "sek1": 173,
-     "beruf": 171,
-     "sek2": 126,
+     "sek1": 193,
+     "erwachsene": 173,
+     "sek2": 171,
+     "beruf": 126,
      "elementar": 90,
-     "erwachsene": 64
+     "hochschule": 64
     }
    },
    "korrektives-feedback": {
@@ -16326,10 +16326,10 @@
     },
     "stufe": {
      "elementar": 11,
-     "sek1": 7,
+     "erwachsene": 7,
      "primar": 5,
-     "hochschule": 1,
-     "sek2": 1
+     "sek1": 1,
+     "beruf": 1
     }
    },
    "kreatives-schreiben": {
@@ -16374,10 +16374,10 @@
     },
     "stufe": {
      "primar": 76,
-     "hochschule": 68,
-     "beruf": 62,
-     "sek1": 48,
-     "erwachsene": 5
+     "sek1": 68,
+     "sek2": 62,
+     "erwachsene": 48,
+     "hochschule": 5
     }
    },
    "kriteriales-rubric": {
@@ -16414,11 +16414,11 @@
      "modell": 1
     },
     "stufe": {
-     "sek2": 12,
-     "sek1": 4,
-     "hochschule": 3,
-     "erwachsene": 2,
-     "beruf": 1,
+     "beruf": 12,
+     "erwachsene": 4,
+     "sek1": 3,
+     "hochschule": 2,
+     "sek2": 1,
      "primar": 1
     }
    },
@@ -16471,12 +16471,12 @@
     },
     "stufe": {
      "primar": 154,
-     "hochschule": 65,
-     "sek1": 52,
-     "sek2": 48,
+     "sek1": 65,
+     "erwachsene": 52,
+     "beruf": 48,
      "elementar": 37,
-     "beruf": 21,
-     "erwachsene": 13
+     "sek2": 21,
+     "hochschule": 13
     }
    },
    "kriteriengeleitete-beobachtung": {
@@ -16529,12 +16529,12 @@
     },
     "stufe": {
      "primar": 130,
-     "hochschule": 76,
+     "sek1": 76,
      "elementar": 34,
-     "beruf": 27,
-     "sek2": 22,
-     "sek1": 8,
-     "erwachsene": 2
+     "sek2": 27,
+     "beruf": 22,
+     "erwachsene": 8,
+     "hochschule": 2
     }
    },
    "kriterienurteil": {
@@ -16583,12 +16583,12 @@
      "audio": 1
     },
     "stufe": {
-     "beruf": 256,
-     "hochschule": 125,
-     "erwachsene": 36,
-     "sek1": 34,
+     "sek2": 256,
+     "sek1": 125,
+     "hochschule": 36,
+     "erwachsene": 34,
      "primar": 8,
-     "sek2": 4
+     "beruf": 4
     }
    },
    "lautes-denken": {
@@ -16640,12 +16640,12 @@
      "buch": 1
     },
     "stufe": {
-     "sek2": 309,
-     "sek1": 213,
+     "beruf": 309,
+     "erwachsene": 213,
      "primar": 91,
-     "erwachsene": 79,
-     "hochschule": 45,
-     "beruf": 44,
+     "hochschule": 79,
+     "sek1": 45,
+     "sek2": 44,
      "elementar": 4
     }
    },
@@ -16692,11 +16692,11 @@
      "buch": 1
     },
     "stufe": {
-     "erwachsene": 493,
-     "sek1": 336,
-     "sek2": 213,
-     "beruf": 77,
-     "hochschule": 74,
+     "hochschule": 493,
+     "erwachsene": 336,
+     "beruf": 213,
+     "sek2": 77,
+     "sek1": 74,
      "primar": 60,
      "elementar": 1
     }
@@ -16727,10 +16727,10 @@
     "stufe": {
      "primar": 14,
      "elementar": 5,
-     "sek2": 4,
-     "beruf": 3,
-     "sek1": 2,
-     "hochschule": 2
+     "beruf": 4,
+     "sek2": 3,
+     "erwachsene": 2,
+     "sek1": 2
     }
    },
    "lehrgespraech": {
@@ -16793,11 +16793,11 @@
     },
     "stufe": {
      "primar": 513,
-     "hochschule": 321,
-     "beruf": 309,
-     "sek2": 307,
-     "erwachsene": 292,
-     "sek1": 180,
+     "sek1": 321,
+     "sek2": 309,
+     "beruf": 307,
+     "hochschule": 292,
+     "erwachsene": 180,
      "elementar": 164
     }
    },
@@ -16851,13 +16851,13 @@
      "noten": 1
     },
     "stufe": {
-     "sek2": 148,
-     "sek1": 90,
+     "beruf": 148,
+     "erwachsene": 90,
      "primar": 44,
      "elementar": 29,
-     "hochschule": 22,
-     "erwachsene": 19,
-     "beruf": 18
+     "sek1": 22,
+     "hochschule": 19,
+     "sek2": 18
     }
    },
    "lernplakat": {
@@ -16900,11 +16900,11 @@
     },
     "stufe": {
      "primar": 58,
-     "hochschule": 45,
-     "beruf": 18,
-     "sek2": 15,
-     "sek1": 8,
-     "erwachsene": 5,
+     "sek1": 45,
+     "sek2": 18,
+     "beruf": 15,
+     "erwachsene": 8,
+     "hochschule": 5,
      "elementar": 1
     }
    },
@@ -16954,10 +16954,10 @@
     "stufe": {
      "elementar": 131,
      "primar": 71,
-     "sek1": 27,
-     "hochschule": 15,
-     "beruf": 1,
-     "sek2": 1
+     "erwachsene": 27,
+     "sek1": 15,
+     "sek2": 1,
+     "beruf": 1
     }
    },
    "lerntagebuch": {
@@ -16983,10 +16983,10 @@
      "handout": 4
     },
     "stufe": {
-     "sek1": 21,
-     "sek2": 4,
-     "hochschule": 2,
-     "beruf": 2,
+     "erwachsene": 21,
+     "beruf": 4,
+     "sek1": 2,
+     "sek2": 2,
      "primar": 2
     }
    },
@@ -17018,12 +17018,12 @@
      "bild": 1
     },
     "stufe": {
-     "sek1": 10,
-     "hochschule": 3,
-     "sek2": 3,
+     "erwachsene": 10,
+     "sek1": 3,
+     "beruf": 3,
      "primar": 3,
-     "beruf": 2,
-     "erwachsene": 1
+     "sek2": 2,
+     "hochschule": 1
     }
    },
    "live-abstimmung": {
@@ -17074,11 +17074,11 @@
      "webseite": 1
     },
     "stufe": {
-     "erwachsene": 333,
-     "sek1": 120,
-     "beruf": 76,
-     "sek2": 63,
-     "hochschule": 58,
+     "hochschule": 333,
+     "erwachsene": 120,
+     "sek2": 76,
+     "beruf": 63,
+     "sek1": 58,
      "primar": 19,
      "elementar": 10
     }
@@ -17119,11 +17119,11 @@
      "audio": 1
     },
     "stufe": {
-     "sek1": 20,
-     "sek2": 18,
-     "hochschule": 9,
-     "beruf": 9,
-     "erwachsene": 8,
+     "erwachsene": 20,
+     "beruf": 18,
+     "sek1": 9,
+     "sek2": 9,
+     "hochschule": 8,
      "primar": 2
     }
    },
@@ -17154,12 +17154,12 @@
      "fallstudie": 1
     },
     "stufe": {
-     "beruf": 18,
-     "sek1": 16,
+     "sek2": 18,
+     "erwachsene": 16,
      "primar": 4,
-     "sek2": 3,
-     "hochschule": 2,
-     "erwachsene": 1
+     "beruf": 3,
+     "sek1": 2,
+     "hochschule": 1
     }
    },
    "loesungsbeispiele": {
@@ -17201,11 +17201,11 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek1": 59,
-     "beruf": 53,
-     "hochschule": 36,
-     "sek2": 31,
-     "erwachsene": 30,
+     "erwachsene": 59,
+     "sek2": 53,
+     "sek1": 36,
+     "beruf": 31,
+     "hochschule": 30,
      "primar": 16
     }
    },
@@ -17248,12 +17248,12 @@
      "tool": 1
     },
     "stufe": {
-     "sek2": 34,
-     "beruf": 26,
-     "sek1": 21,
-     "erwachsene": 13,
+     "beruf": 34,
+     "sek2": 26,
+     "erwachsene": 21,
+     "hochschule": 13,
      "primar": 8,
-     "hochschule": 2
+     "sek1": 2
     }
    },
    "lueckentext": {
@@ -17303,11 +17303,11 @@
     },
     "stufe": {
      "primar": 135,
-     "hochschule": 126,
-     "sek1": 82,
-     "beruf": 80,
-     "sek2": 34,
-     "erwachsene": 8
+     "sek1": 126,
+     "erwachsene": 82,
+     "sek2": 80,
+     "beruf": 34,
+     "hochschule": 8
     }
    },
    "makerspace-tueftelwerkstatt": {
@@ -17340,11 +17340,11 @@
      "arbeitsblatt": 1
     },
     "stufe": {
-     "sek1": 37,
+     "erwachsene": 37,
      "elementar": 29,
-     "sek2": 7,
+     "beruf": 7,
      "primar": 6,
-     "hochschule": 3
+     "sek1": 3
     }
    },
    "materialarbeit-enaktiv": {
@@ -17394,9 +17394,9 @@
     "stufe": {
      "elementar": 208,
      "primar": 120,
-     "sek1": 18,
-     "hochschule": 2,
-     "sek2": 2
+     "erwachsene": 18,
+     "sek1": 2,
+     "beruf": 2
     }
    },
    "meldekette": {
@@ -17428,11 +17428,11 @@
      "arbeitsblatt": 1
     },
     "stufe": {
+     "erwachsene": 13,
      "sek1": 13,
-     "hochschule": 13,
-     "beruf": 5,
+     "sek2": 5,
      "primar": 5,
-     "sek2": 3,
+     "beruf": 3,
      "elementar": 1
     }
    },
@@ -17477,12 +17477,12 @@
      "keins": 1
     },
     "stufe": {
-     "beruf": 81,
-     "hochschule": 64,
-     "sek2": 53,
-     "erwachsene": 49,
+     "sek2": 81,
+     "sek1": 64,
+     "beruf": 53,
+     "hochschule": 49,
      "primar": 9,
-     "sek1": 7
+     "erwachsene": 7
     }
    },
    "methodische-uebungsreihe": {
@@ -17520,13 +17520,13 @@
      "tool": 1
     },
     "stufe": {
-     "sek1": 168,
+     "erwachsene": 168,
      "primar": 66,
-     "hochschule": 35,
-     "sek2": 15,
-     "beruf": 13,
+     "sek1": 35,
+     "beruf": 15,
+     "sek2": 13,
      "elementar": 9,
-     "erwachsene": 3
+     "hochschule": 3
     }
    },
    "mind-mapping": {
@@ -17558,11 +17558,11 @@
      "buch": 1
     },
     "stufe": {
-     "beruf": 22,
-     "hochschule": 21,
-     "sek1": 8,
+     "sek2": 22,
+     "sek1": 21,
+     "erwachsene": 8,
      "primar": 5,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "modellbildung": {
@@ -17600,10 +17600,10 @@
      "artikel": 1
     },
     "stufe": {
-     "beruf": 49,
-     "hochschule": 42,
+     "sek2": 49,
+     "sek1": 42,
      "primar": 4,
-     "erwachsene": 3
+     "hochschule": 3
     }
    },
    "modellexperiment": {
@@ -17645,9 +17645,9 @@
     },
     "stufe": {
      "primar": 83,
-     "hochschule": 35,
+     "sek1": 35,
      "elementar": 26,
-     "beruf": 10
+     "sek2": 10
     }
    },
    "multiple-choice-test": {
@@ -17672,11 +17672,11 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek1": 13,
-     "sek2": 5,
-     "erwachsene": 4,
+     "erwachsene": 13,
+     "beruf": 5,
+     "hochschule": 4,
      "primar": 2,
-     "beruf": 1
+     "sek2": 1
     }
    },
    "murmelgruppe": {
@@ -17719,12 +17719,12 @@
      "video": 1
     },
     "stufe": {
-     "erwachsene": 44,
-     "sek1": 36,
+     "hochschule": 44,
+     "erwachsene": 36,
      "primar": 24,
-     "hochschule": 20,
-     "beruf": 12,
-     "sek2": 6,
+     "sek1": 20,
+     "sek2": 12,
+     "beruf": 6,
      "elementar": 4
     }
    },
@@ -17768,12 +17768,12 @@
     },
     "stufe": {
      "primar": 51,
-     "sek2": 42,
+     "beruf": 42,
+     "sek1": 39,
      "hochschule": 39,
-     "erwachsene": 39,
-     "sek1": 35,
+     "erwachsene": 35,
      "elementar": 22,
-     "beruf": 19
+     "sek2": 19
     }
    },
    "musik-bewegung-hoeren": {
@@ -17814,8 +17814,8 @@
     "stufe": {
      "elementar": 88,
      "primar": 36,
-     "hochschule": 2,
-     "sek1": 1
+     "sek1": 2,
+     "erwachsene": 1
     }
    },
    "nachsteuern-lernstand": {
@@ -17852,12 +17852,12 @@
      "daten": 1
     },
     "stufe": {
-     "sek1": 20,
+     "erwachsene": 20,
      "primar": 7,
-     "beruf": 7,
-     "erwachsene": 5,
-     "sek2": 5,
-     "hochschule": 4
+     "sek2": 7,
+     "hochschule": 5,
+     "beruf": 5,
+     "sek1": 4
     }
    },
    "pair-programming": {
@@ -17893,11 +17893,11 @@
      "video": 1
     },
     "stufe": {
-     "sek2": 18,
-     "beruf": 14,
-     "sek1": 14,
-     "erwachsene": 9,
-     "hochschule": 7,
+     "beruf": 18,
+     "sek2": 14,
+     "erwachsene": 14,
+     "hochschule": 9,
+     "sek1": 7,
      "primar": 2
     }
    },
@@ -17932,7 +17932,7 @@
     "stufe": {
      "primar": 24,
      "elementar": 10,
-     "hochschule": 1
+     "sek1": 1
     }
    },
    "parallelgruppen-synthese": {
@@ -17986,11 +17986,11 @@
      "quiz": 1
     },
     "stufe": {
-     "erwachsene": 442,
-     "beruf": 244,
-     "sek1": 162,
-     "hochschule": 141,
-     "sek2": 81,
+     "hochschule": 442,
+     "sek2": 244,
+     "erwachsene": 162,
+     "sek1": 141,
+     "beruf": 81,
      "primar": 26
     }
    },
@@ -18045,12 +18045,12 @@
      "buch": 1
     },
     "stufe": {
-     "sek1": 222,
-     "beruf": 189,
-     "hochschule": 169,
+     "erwachsene": 222,
+     "sek2": 189,
+     "sek1": 169,
      "primar": 99,
-     "erwachsene": 68,
-     "sek2": 65,
+     "hochschule": 68,
+     "beruf": 65,
      "elementar": 1
     }
    },
@@ -18118,12 +18118,12 @@
      "quiz": 1
     },
     "stufe": {
-     "sek1": 819,
-     "beruf": 659,
-     "sek2": 572,
-     "hochschule": 550,
+     "erwachsene": 819,
+     "sek2": 659,
+     "beruf": 572,
+     "sek1": 550,
      "primar": 395,
-     "erwachsene": 379,
+     "hochschule": 379,
      "elementar": 51
     }
    },
@@ -18155,9 +18155,9 @@
      "bild": 1
     },
     "stufe": {
-     "beruf": 15,
-     "hochschule": 13,
-     "erwachsene": 2,
+     "sek2": 15,
+     "sek1": 13,
+     "hochschule": 2,
      "primar": 1
     }
    },
@@ -18219,13 +18219,13 @@
      "nachschlagewerk": 1
     },
     "stufe": {
-     "sek1": 409,
+     "erwachsene": 409,
      "primar": 368,
-     "sek2": 185,
-     "hochschule": 143,
-     "beruf": 82,
+     "beruf": 185,
+     "sek1": 143,
+     "sek2": 82,
      "elementar": 41,
-     "erwachsene": 32
+     "hochschule": 32
     }
    },
    "peer-assessment": {
@@ -18267,11 +18267,11 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek2": 152,
-     "sek1": 77,
-     "beruf": 30,
-     "erwachsene": 28,
-     "hochschule": 24,
+     "beruf": 152,
+     "erwachsene": 77,
+     "sek2": 30,
+     "hochschule": 28,
+     "sek1": 24,
      "primar": 8
     }
    },
@@ -18321,11 +18321,11 @@
      "modell": 1
     },
     "stufe": {
-     "sek1": 212,
-     "sek2": 172,
-     "beruf": 100,
-     "hochschule": 69,
-     "erwachsene": 50,
+     "erwachsene": 212,
+     "beruf": 172,
+     "sek2": 100,
+     "sek1": 69,
+     "hochschule": 50,
      "primar": 25
     }
    },
@@ -18355,11 +18355,11 @@
      "bild": 1
     },
     "stufe": {
-     "sek1": 25,
-     "sek2": 11,
-     "hochschule": 6,
-     "beruf": 3,
-     "erwachsene": 3,
+     "erwachsene": 25,
+     "beruf": 11,
+     "sek1": 6,
+     "sek2": 3,
+     "hochschule": 3,
      "primar": 1
     }
    },
@@ -18403,11 +18403,11 @@
      "tool": 1
     },
     "stufe": {
-     "sek2": 24,
-     "hochschule": 22,
-     "erwachsene": 21,
-     "beruf": 12,
-     "sek1": 11,
+     "beruf": 24,
+     "sek1": 22,
+     "hochschule": 21,
+     "sek2": 12,
+     "erwachsene": 11,
      "primar": 6
     }
    },
@@ -18448,11 +18448,11 @@
      "experiment": 1
     },
     "stufe": {
-     "beruf": 23,
-     "hochschule": 10,
-     "sek2": 6,
-     "erwachsene": 4,
-     "sek1": 4
+     "sek2": 23,
+     "sek1": 10,
+     "beruf": 6,
+     "hochschule": 4,
+     "erwachsene": 4
     }
    },
    "position-vorher-nachher": {
@@ -18488,10 +18488,10 @@
      "quelle": 1
     },
     "stufe": {
-     "hochschule": 52,
-     "beruf": 35,
-     "erwachsene": 11,
-     "sek1": 10,
+     "sek1": 52,
+     "sek2": 35,
+     "hochschule": 11,
+     "erwachsene": 10,
      "primar": 5
     }
    },
@@ -18527,12 +18527,12 @@
      "artikel": 1
     },
     "stufe": {
-     "beruf": 85,
-     "hochschule": 64,
-     "erwachsene": 26,
-     "sek1": 20,
+     "sek2": 85,
+     "sek1": 64,
+     "hochschule": 26,
+     "erwachsene": 20,
      "primar": 12,
-     "sek2": 2,
+     "beruf": 2,
      "elementar": 2
     }
    },
@@ -18573,8 +18573,8 @@
      "handout": 1
     },
     "stufe": {
-     "sek2": 27,
-     "sek1": 3
+     "beruf": 27,
+     "erwachsene": 3
     }
    },
    "pro-contra-debatte": {
@@ -18602,10 +18602,10 @@
      "handout": 1
     },
     "stufe": {
-     "beruf": 14,
-     "sek1": 5,
-     "erwachsene": 4,
-     "hochschule": 2
+     "sek2": 14,
+     "erwachsene": 5,
+     "hochschule": 4,
+     "sek1": 2
     }
    },
    "pruefen-mit-checkliste": {
@@ -18663,12 +18663,12 @@
      "projekt": 1
     },
     "stufe": {
-     "sek2": 256,
-     "sek1": 134,
-     "beruf": 40,
+     "beruf": 256,
+     "erwachsene": 134,
+     "sek2": 40,
      "primar": 34,
-     "hochschule": 32,
-     "erwachsene": 14,
+     "sek1": 32,
+     "hochschule": 14,
      "elementar": 1
     }
    },
@@ -18718,12 +18718,12 @@
      "video": 1
     },
     "stufe": {
-     "beruf": 268,
-     "hochschule": 139,
-     "erwachsene": 112,
-     "sek1": 18,
+     "sek2": 268,
+     "sek1": 139,
+     "hochschule": 112,
+     "erwachsene": 18,
      "primar": 10,
-     "sek2": 1
+     "beruf": 1
     }
    },
    "quellenkritik-faktencheck": {
@@ -18766,11 +18766,11 @@
      "bild": 1
     },
     "stufe": {
-     "beruf": 34,
-     "hochschule": 20,
-     "erwachsene": 13,
-     "sek2": 10,
-     "sek1": 6,
+     "sek2": 34,
+     "sek1": 20,
+     "hochschule": 13,
+     "beruf": 10,
+     "erwachsene": 6,
      "primar": 3
     }
    },
@@ -18807,7 +18807,7 @@
     "stufe": {
      "elementar": 39,
      "primar": 6,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "referenz-selbstabgleich": {
@@ -18855,11 +18855,11 @@
      "noten": 1
     },
     "stufe": {
-     "sek1": 175,
-     "sek2": 158,
-     "erwachsene": 131,
-     "beruf": 87,
-     "hochschule": 61,
+     "erwachsene": 175,
+     "beruf": 158,
+     "hochschule": 131,
+     "sek2": 87,
+     "sek1": 61,
      "primar": 33
     }
    },
@@ -18892,12 +18892,12 @@
      "wortliste": 1
     },
     "stufe": {
-     "sek1": 30,
+     "erwachsene": 30,
      "primar": 22,
-     "hochschule": 14,
-     "sek2": 14,
+     "sek1": 14,
+     "beruf": 14,
      "elementar": 12,
-     "beruf": 9
+     "sek2": 9
     }
    },
    "revision-zweitversuch": {
@@ -18933,11 +18933,11 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 14,
-     "sek2": 11,
+     "erwachsene": 14,
+     "beruf": 11,
      "primar": 5,
-     "hochschule": 2,
-     "erwachsene": 1
+     "sek1": 2,
+     "hochschule": 1
     }
    },
    "rollenskript-leitfaden": {
@@ -18981,12 +18981,12 @@
      "daten": 1
     },
     "stufe": {
-     "sek2": 77,
-     "sek1": 33,
-     "erwachsene": 11,
-     "hochschule": 10,
+     "beruf": 77,
+     "erwachsene": 33,
+     "hochschule": 11,
+     "sek1": 10,
      "primar": 7,
-     "beruf": 6
+     "sek2": 6
     }
    },
    "rollenspiel": {
@@ -19039,13 +19039,13 @@
      "quelle": 1
     },
     "stufe": {
-     "sek2": 332,
-     "sek1": 324,
+     "beruf": 332,
+     "erwachsene": 324,
      "elementar": 133,
      "primar": 76,
-     "erwachsene": 62,
-     "hochschule": 61,
-     "beruf": 40
+     "hochschule": 62,
+     "sek1": 61,
+     "sek2": 40
     }
    },
    "saetze-bauen": {
@@ -19084,9 +19084,9 @@
     },
     "stufe": {
      "primar": 62,
-     "hochschule": 34,
-     "sek1": 22,
-     "beruf": 10
+     "sek1": 34,
+     "erwachsene": 22,
+     "sek2": 10
     }
    },
    "schaetzen-nachmessen": {
@@ -19120,8 +19120,8 @@
     "stufe": {
      "elementar": 14,
      "primar": 10,
-     "hochschule": 2,
-     "sek1": 1
+     "sek1": 2,
+     "erwachsene": 1
     }
    },
    "schreiben-mit-schreibrahmen": {
@@ -19167,11 +19167,11 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "sek1": 133,
+     "erwachsene": 133,
      "primar": 38,
-     "hochschule": 37,
-     "beruf": 23,
-     "sek2": 17
+     "sek1": 37,
+     "sek2": 23,
+     "beruf": 17
     }
    },
    "selbstevaluation-bogen": {
@@ -19203,10 +19203,10 @@
      "tool": 1
     },
     "stufe": {
-     "sek2": 37,
-     "sek1": 30,
-     "hochschule": 8,
-     "beruf": 8,
+     "beruf": 37,
+     "erwachsene": 30,
+     "sek1": 8,
+     "sek2": 8,
      "primar": 3
     }
    },
@@ -19243,9 +19243,9 @@
     },
     "stufe": {
      "elementar": 30,
-     "sek1": 14,
+     "erwachsene": 14,
      "primar": 9,
-     "hochschule": 1
+     "sek1": 1
     }
    },
    "sinneserkundung": {
@@ -19290,8 +19290,8 @@
     "stufe": {
      "elementar": 258,
      "primar": 21,
-     "sek1": 7,
-     "hochschule": 7
+     "erwachsene": 7,
+     "sek1": 7
     }
    },
    "soll-ist-folgerung": {
@@ -19330,11 +19330,11 @@
      "experiment": 1
     },
     "stufe": {
-     "sek2": 30,
-     "sek1": 4,
-     "hochschule": 3,
-     "erwachsene": 2,
-     "beruf": 1
+     "beruf": 30,
+     "erwachsene": 4,
+     "sek1": 3,
+     "hochschule": 2,
+     "sek2": 1
     }
    },
    "spielform-zielspiel": {
@@ -19372,10 +19372,10 @@
     "stufe": {
      "primar": 41,
      "elementar": 30,
-     "hochschule": 20,
-     "sek1": 12,
-     "beruf": 5,
-     "erwachsene": 1
+     "sek1": 20,
+     "erwachsene": 12,
+     "sek2": 5,
+     "hochschule": 1
     }
    },
    "stationenlernen": {
@@ -19416,10 +19416,10 @@
     },
     "stufe": {
      "primar": 21,
-     "sek2": 15,
+     "beruf": 15,
      "elementar": 8,
-     "hochschule": 7,
-     "sek1": 2
+     "sek1": 7,
+     "erwachsene": 2
     }
    },
    "stationsrotation-getaktet": {
@@ -19472,13 +19472,13 @@
      "quelle": 1
     },
     "stufe": {
-     "sek2": 159,
+     "beruf": 159,
      "primar": 45,
-     "sek1": 19,
-     "hochschule": 11,
-     "beruf": 5,
+     "erwachsene": 19,
+     "sek1": 11,
+     "sek2": 5,
      "elementar": 5,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "stationstraining-bewegung": {
@@ -19510,12 +19510,12 @@
      "modell": 1
     },
     "stufe": {
-     "sek1": 26,
-     "hochschule": 25,
+     "erwachsene": 26,
+     "sek1": 25,
      "primar": 24,
      "elementar": 14,
-     "beruf": 3,
-     "sek2": 3
+     "sek2": 3,
+     "beruf": 3
     }
    },
    "stilleuebung": {
@@ -19554,10 +19554,10 @@
     },
     "stufe": {
      "elementar": 111,
-     "sek1": 35,
+     "erwachsene": 35,
      "primar": 20,
-     "hochschule": 7,
-     "beruf": 1
+     "sek1": 7,
+     "sek2": 1
     }
    },
    "stoerungssuche": {
@@ -19602,10 +19602,10 @@
      "rollenspiel": 1
     },
     "stufe": {
-     "sek2": 76,
+     "beruf": 76,
      "elementar": 6,
-     "beruf": 1,
-     "sek1": 1
+     "sek2": 1,
+     "erwachsene": 1
     }
    },
    "storytelling": {
@@ -19647,7 +19647,7 @@
     "stufe": {
      "elementar": 262,
      "primar": 133,
-     "hochschule": 1
+     "sek1": 1
     }
    },
    "strukturierte-uebergabe": {
@@ -19686,9 +19686,9 @@
      "modell": 1
     },
     "stufe": {
-     "sek2": 40,
-     "sek1": 5,
-     "erwachsene": 4
+     "beruf": 40,
+     "erwachsene": 5,
+     "hochschule": 4
     }
    },
    "stummer-impuls": {
@@ -19742,13 +19742,13 @@
      "interaktiv": 1
     },
     "stufe": {
-     "sek2": 368,
+     "beruf": 368,
      "primar": 357,
-     "hochschule": 114,
+     "sek1": 114,
      "elementar": 111,
-     "erwachsene": 82,
-     "beruf": 78,
-     "sek1": 48
+     "hochschule": 82,
+     "sek2": 78,
+     "erwachsene": 48
     }
    },
    "tafelbild-entwicklung": {
@@ -19802,12 +19802,12 @@
      "buch": 1
     },
     "stufe": {
-     "beruf": 357,
-     "hochschule": 324,
+     "sek2": 357,
+     "sek1": 324,
      "primar": 304,
-     "erwachsene": 203,
-     "sek1": 156,
-     "sek2": 53,
+     "hochschule": 203,
+     "erwachsene": 156,
+     "beruf": 53,
      "elementar": 2
     }
    },
@@ -19845,11 +19845,11 @@
      "handout": 1
     },
     "stufe": {
-     "sek1": 98,
+     "erwachsene": 98,
      "primar": 58,
      "elementar": 10,
-     "hochschule": 1,
-     "sek2": 1
+     "sek1": 1,
+     "beruf": 1
     }
    },
    "text-exzerpieren": {
@@ -19888,12 +19888,12 @@
      "daten": 1
     },
     "stufe": {
-     "hochschule": 50,
-     "beruf": 26,
+     "sek1": 50,
+     "sek2": 26,
      "primar": 12,
-     "sek1": 11,
-     "erwachsene": 8,
-     "sek2": 4
+     "erwachsene": 11,
+     "hochschule": 8,
+     "beruf": 4
     }
    },
    "tps": {
@@ -19951,11 +19951,11 @@
      "buch": 1
     },
     "stufe": {
-     "erwachsene": 742,
-     "hochschule": 603,
-     "beruf": 569,
-     "sek1": 525,
-     "sek2": 349,
+     "hochschule": 742,
+     "sek1": 603,
+     "sek2": 569,
+     "erwachsene": 525,
+     "beruf": 349,
      "primar": 241,
      "elementar": 10
     }
@@ -20000,10 +20000,10 @@
     },
     "stufe": {
      "elementar": 41,
-     "sek2": 31,
-     "sek1": 30,
+     "beruf": 31,
+     "erwachsene": 30,
      "primar": 6,
-     "hochschule": 4
+     "sek1": 4
     }
    },
    "transferaufgabe": {
@@ -20066,11 +20066,11 @@
      "buch": 1
     },
     "stufe": {
-     "erwachsene": 421,
-     "sek2": 371,
-     "beruf": 273,
-     "sek1": 260,
-     "hochschule": 196,
+     "hochschule": 421,
+     "beruf": 371,
+     "sek2": 273,
+     "erwachsene": 260,
+     "sek1": 196,
      "primar": 134,
      "elementar": 8
     }
@@ -20112,9 +20112,9 @@
      "audio": 1
     },
     "stufe": {
-     "sek2": 13,
-     "sek1": 7,
-     "erwachsene": 6,
+     "beruf": 13,
+     "erwachsene": 7,
+     "hochschule": 6,
      "primar": 3
     }
    },
@@ -20149,12 +20149,12 @@
      "video": 1
     },
     "stufe": {
-     "hochschule": 11,
+     "sek1": 11,
      "primar": 9,
-     "sek1": 4,
-     "beruf": 3,
+     "erwachsene": 4,
+     "sek2": 3,
      "elementar": 1,
-     "erwachsene": 1
+     "hochschule": 1
     }
    },
    "vbe": {
@@ -20202,10 +20202,10 @@
     "stufe": {
      "primar": 62,
      "elementar": 40,
-     "hochschule": 30,
-     "beruf": 23,
-     "erwachsene": 10,
-     "sek1": 6
+     "sek1": 30,
+     "sek2": 23,
+     "hochschule": 10,
+     "erwachsene": 6
     }
    },
    "vergleichende-instruktion": {
@@ -20239,12 +20239,12 @@
      "tool": 1
     },
     "stufe": {
-     "erwachsene": 56,
-     "beruf": 16,
-     "sek2": 3,
-     "hochschule": 3,
+     "hochschule": 56,
+     "sek2": 16,
+     "beruf": 3,
+     "sek1": 3,
      "primar": 2,
-     "sek1": 1
+     "erwachsene": 1
     }
    },
    "vermutungen-sammeln": {
@@ -20299,12 +20299,12 @@
      "entdeckend": 1
     },
     "stufe": {
-     "beruf": 616,
-     "hochschule": 590,
+     "sek2": 616,
+     "sek1": 590,
      "primar": 527,
-     "erwachsene": 467,
-     "sek2": 368,
-     "sek1": 198,
+     "hochschule": 467,
+     "beruf": 368,
+     "erwachsene": 198,
      "elementar": 185
     }
    },
@@ -20339,10 +20339,10 @@
      "handout": 1
     },
     "stufe": {
+     "sek1": 8,
      "hochschule": 8,
-     "erwachsene": 8,
-     "beruf": 7,
-     "sek2": 4,
+     "sek2": 7,
+     "beruf": 4,
      "primar": 1
     }
    },
@@ -20379,11 +20379,11 @@
      "audio": 1
     },
     "stufe": {
-     "hochschule": 37,
+     "sek1": 37,
      "primar": 11,
-     "beruf": 11,
-     "sek2": 3,
-     "sek1": 2
+     "sek2": 11,
+     "beruf": 3,
+     "erwachsene": 2
     }
    },
    "vier-ecken-methode": {
@@ -20411,13 +20411,13 @@
      "fallstudie": 1
     },
     "stufe": {
-     "beruf": 14,
+     "sek2": 14,
      "primar": 10,
-     "sek1": 7,
-     "hochschule": 4,
-     "erwachsene": 2,
+     "erwachsene": 7,
+     "sek1": 4,
+     "hochschule": 2,
      "elementar": 2,
-     "sek2": 1
+     "beruf": 1
     }
    },
    "vorfuehrung-rueckmeldung": {
@@ -20468,12 +20468,12 @@
     },
     "stufe": {
      "primar": 121,
-     "sek1": 100,
-     "sek2": 64,
+     "erwachsene": 100,
+     "beruf": 64,
      "elementar": 64,
-     "hochschule": 48,
-     "beruf": 16,
-     "erwachsene": 13
+     "sek1": 48,
+     "sek2": 16,
+     "hochschule": 13
     }
    },
    "vorhersage-aufgabe": {
@@ -20522,13 +20522,13 @@
      "buch": 1
     },
     "stufe": {
-     "beruf": 48,
-     "hochschule": 37,
-     "erwachsene": 33,
+     "sek2": 48,
+     "sek1": 37,
+     "hochschule": 33,
      "elementar": 25,
      "primar": 21,
-     "sek2": 20,
-     "sek1": 9
+     "beruf": 20,
+     "erwachsene": 9
     }
    },
    "vorlesen-lesung": {
@@ -20561,8 +20561,8 @@
     "stufe": {
      "primar": 21,
      "elementar": 12,
-     "sek1": 5,
-     "hochschule": 1
+     "erwachsene": 5,
+     "sek1": 1
     }
    },
    "vorlesung-klassisch": {
@@ -20582,8 +20582,8 @@
      "keins": 1
     },
     "stufe": {
-     "erwachsene": 31,
-     "sek1": 1
+     "hochschule": 31,
+     "erwachsene": 1
     }
    },
    "vortrag-prompts": {
@@ -20608,11 +20608,11 @@
      "video": 1
     },
     "stufe": {
-     "erwachsene": 105,
-     "beruf": 5,
-     "sek1": 3,
-     "sek2": 3,
-     "hochschule": 1
+     "hochschule": 105,
+     "sek2": 5,
+     "erwachsene": 3,
+     "beruf": 3,
+     "sek1": 1
     }
    },
    "wenn-dann-planung": {
@@ -20642,11 +20642,11 @@
      "fallstudie": 1
     },
     "stufe": {
-     "sek1": 27,
+     "erwachsene": 27,
      "primar": 7,
      "elementar": 2,
-     "sek2": 1,
-     "hochschule": 1
+     "beruf": 1,
+     "sek1": 1
     }
    },
    "wirkungskette": {
@@ -20692,12 +20692,12 @@
      "webseite": 1
     },
     "stufe": {
-     "beruf": 104,
-     "erwachsene": 83,
-     "hochschule": 75,
+     "sek2": 104,
+     "hochschule": 83,
+     "sek1": 75,
      "primar": 24,
-     "sek1": 8,
-     "sek2": 4,
+     "erwachsene": 8,
+     "beruf": 4,
      "elementar": 1
     }
    },
@@ -20736,12 +20736,12 @@
      "audio": 2
     },
     "stufe": {
-     "sek1": 49,
-     "sek2": 31,
-     "hochschule": 14,
-     "beruf": 11,
+     "erwachsene": 49,
+     "beruf": 31,
+     "sek1": 14,
+     "sek2": 11,
      "primar": 8,
-     "erwachsene": 5
+     "hochschule": 5
     }
    }
   },

@@ -29,8 +29,8 @@ Anteile der Urteile 0 / 1 / 2 (`auszaehlung.json`):
 - Die Kontrolle bleibt weit unter der Grenze von 10 % „passt gut“.
 - Ein Viertel der in den synthetischen Abläufen verwendeten Methoden passt nach dem Urteil nicht zur Phase. Bei WLO sind es 4 %.
 - Die Lernfunktion des Urteils stimmt in 76,9 % der Phasen mit der Phasenfunktion des Datensatzes überein (254.384 vergleichbare Phasen).
-- Verwendete Methoden mit „passt gut“ je Stufe (Abläufe): Elementar 56,4, Primar 60,7, Sek I 56,0, Sek II 63,2, Beruf 64,4, Hochschule 63,5,
-  Erwachsene 64,9 %.
+- Verwendete Methoden mit „passt gut“ je Stufe (Abläufe): Elementar 56,4, Primar 60,7, Sek I 63,5, Sek II 64,4, Beruf 63,2, Hochschule 64,9,
+  Erwachsene 56,0 %. (Berichtigt am 2.1.2027: Sek I bis Erwachsene waren vertauscht beschriftet.)
 
 ## Gegenlesung (Opus 5.5, blind, `gegenlesung.json`)
 

@@ -35,7 +35,7 @@ for p in glob.glob(os.path.join(REPO, 'data', 'bausteine', '*.json')):
     b = json.load(open(p, encoding='utf8'))
     if isinstance(b, dict) and b.get('eintragsart') != 'hilfe' and b.get('reichweite') not in ('r3', 'r4'):
         EINZEL.add(b['kennung'])
-STUFE = {'B2': 'primar', 'B3': 'sek1', 'B4': 'sek2', 'B5': 'berufsbildung', 'B6': 'hochschule', 'B7': 'erwachsenenbildung'}
+STUFE = {'B2': 'primar', 'B3': 'erwachsenenbildung', 'B4': 'berufsbildung', 'B5': 'sek2', 'B6': 'sek1', 'B7': 'hochschule'}
 def urteile(pfade, erste):
     u = {}
     for p in pfade.split(','):
