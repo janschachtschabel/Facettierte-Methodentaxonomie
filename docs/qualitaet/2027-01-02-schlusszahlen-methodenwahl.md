@@ -44,6 +44,28 @@ Synthetische Abläufe, die nie zum Lernen oder Wählen dienten, mit bekannten Me
 
 Gegen PR 215 (frühere Zählweise, gepaart): kommt vor +2,0 (1,8; 2,2), an ähnlicher Stelle +1,6 (1,5; 1,8), passt gut +1,2 (0,9; 1,5).
 
+## 1.000 zurückgehaltene Abläufe wie im Betrieb
+
+Zufällig gezogen aus den 6.863 (Seed 42). Die Kurzanfrage liest das ausgelieferte GeistBERT (Revision b85ef6db), geplant wird mit `planeAblauf` wie in
+App und API. Kein Ablauf war im Training des Modells. Zahlen: `betrieb-zurueckgehalten.json`, Abschnitt `mit_planeAblauf`.
+
+Die sechs Stufen ab der Primarstufe, 857 Abläufe, 856 mit Plan:
+
+| Lauf | kommt vor | an ähnlicher Stelle | passt gut | beurteilt |
+|---|---:|---:|---:|---:|
+| bekannte Merkmale, Ablauf vorgegeben | 20,9 (19,8; 22,1) | 19,3 (18,2; 20,4) | 70,8 (69,0; 72,4) | 58,8 % |
+| gelesene Merkmale, Ablauf vorgegeben | 19,3 (18,3; 20,5) | 17,9 (16,7; 18,9) | 70,2 (68,5; 71,9) | 55,6 % |
+| wie im Betrieb | 19,4 (18,3; 20,5) | 18,0 (17,0; 19,1) | 70,0 (68,3; 71,7) | 55,0 % |
+| Betrieb gegen bekannt, gepaart | −1,6 (−2,5; −0,7) | −1,3 (−2,1; −0,5) | −0,7 (−2,3; 0,8) | |
+
+- Die App wählt in 68,2 % (65,0; 71,3) den am besten passenden Ablauf und in 92,5 % (90,8; 94,2) einen der passenden.
+- Das Lesen kostet auch hier gesichert Methoden, aber weniger als an den echten Stunden (−7,5). Die Anfragen zu den Abläufen hat ein Sprachmodell
+  geschrieben, auch die bekannten Merkmale stammen von dort. Das macht das Lesen wohl leichter.
+
+**Elementarbereich**, 143 Abläufe: Im Betrieb bekommen 92 einen Ablauf und 51 nur Vorschläge für eine einzelne Phase, immer weil die Zeit nicht reicht.
+39 dieser 51 dauern höchstens 10 Minuten. Methoden der App kommen in 10,0 % (7,0; 13,4) der Schritte im Ablauf vor, also seltener als in den übrigen
+Stufen. Die Mindestdauern im Katalog sind auf Schulstunden zugeschnitten, und die gelernten Tabellen kennen diese Stufe noch nicht.
+
 ## Großformen
 
 Anteil der verwendeten Großformen (Projekt, Stationenlernen …) unter den ersten drei von 89, je Beitrag gemittelt. „Vorschlag der App“ zählt die drei
@@ -86,11 +108,11 @@ Dieselben 44 Prüffälle, Schritt für Schritt von bekannt zu gelesen (`grossfor
 
 - **Nachbildungstest** (26.12., 458 WLO-Stunden, 3.395 Abläufe): Die WLO-Stunden gehören zu den gesperrten Testfällen für die eine Schlussmessung.
   Der Wert bleibt mit Datum stehen, die Methodenwahl hat sich seither geändert.
-- **Zurückgehaltene Abläufe wie im Betrieb:** Es fehlt ein Lauf mit gelesenen Merkmalen.
 
 ## Grenzen
 
 - „Bekannt“ heißt von Sprachmodellen annotiert, nicht von Menschen geprüft. Auch „passt gut“ ist das Urteil eines Sprachmodells.
 - Die 325 Stunden sind kreuzvalidiert, nicht unberührt: Gemessen wurde mit Tabellen ohne die jeweilige Falte, an denselben Stunden wurden aber Regeln
   geprüft. Die 6.863 Abläufe sind beim Lernen unberührt, wurden aber für mehrere Kontrollmessungen genutzt.
+- Bei den 1.000 Abläufen wie im Betrieb sind weniger Methoden beurteilt als mit bekannten Merkmalen. „Passt gut“ gilt dort nur für den beurteilten Teil.
 - „Passt gut“ lässt sich nur innerhalb derselben Messung vergleichen, nicht zwischen den echten Stunden und den Abläufen.

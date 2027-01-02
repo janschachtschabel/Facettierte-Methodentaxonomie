@@ -104,7 +104,8 @@ if (LEIT?.some((v) => v.split('+').includes('text')))
   }
 let TEXT: string | undefined;
 let STUNDE_AUTO = false;
-const STUFE_KENNUNG: Record<string, string> = { B2: 'primar', B3: 'sek1', B4: 'sek2', B5: 'berufsbildung', B6: 'hochschule', B7: 'erwachsenenbildung' };
+// Reihenfolge der Erzeugung, nicht des Alters; geprüft an fach-je-ablauf.jsonl. Bis 2.1.2027 waren B3 bis B7 vertauscht (H1).
+const STUFE_KENNUNG: Record<string, string> = { B1: 'elementar', B2: 'primar', B3: 'erwachsenenbildung', B4: 'berufsbildung', B5: 'sek2', B6: 'sek1', B7: 'hochschule' };
 // H1 „stber“ (Jan 1.1.2027): ohne Zeitangabe Schule 45 Minuten, Berufsbildung, Hochschule und Erwachsenenbildung 90.
 const STANDARD_JE_BEREICH: Record<string, number> = { primar: 45, sek1: 45, sek2: 45, berufsbildung: 90, hochschule: 90, erwachsenenbildung: 90 };
 const setze = (v: string, fall?: string) => {

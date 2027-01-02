@@ -1,5 +1,5 @@
 {
- "hinweis": "H1 a: bekannte Dauern (dauer3) nach Bildungsstufe; WLO-Trainingsbeiträge (offen, ohne D2, L3, E300; ganze Reihen schon ausgeschlossen, Arten stunde 479, aktivitaet 341, reihe-stunde 293), Trainingsabläufe (alle 27.826 des Teils train, Stufe aus der Kennung, Dauer aus der generierten Kurzanfrage)",
+ "hinweis": "H1 a: bekannte Dauern (dauer3) nach Bildungsstufe; WLO-Trainingsbeiträge (offen, ohne D2, L3, E300; ganze Reihen schon ausgeschlossen, Arten stunde 479, aktivitaet 341, reihe-stunde 293), Trainingsabläufe (alle 27.826 des Teils train, Stufe aus der Kennung, Dauer aus der generierten Kurzanfrage) Berichtigt am 2.1.2027: Die Stufen B3 bis B7 der Trainingsabläufe waren vertauscht beschriftet, nur die Namen sind geändert, nicht die Zahlen.",
  "wlo_training": {
   "berufsbildung": {
    "bekannt": 7,
@@ -84,14 +84,14 @@
  },
  "trainingsablaeufe": {
   "berufsbildung": {
-   "bekannt": 3971,
-   "ohne_zeit": 2,
-   "median": 60.0,
+   "bekannt": 3949,
+   "ohne_zeit": 10,
+   "median": 90.0,
    "genau_45": 31.3,
-   "genau_90": 29.9,
-   "bis_45": 31.3,
-   "46_bis_90": 64.9,
-   "ueber_90": 3.8
+   "genau_90": 31.6,
+   "bis_45": 31.4,
+   "46_bis_90": 33.4,
+   "ueber_90": 35.2
   },
   "elementar": {
    "bekannt": 3965,
@@ -104,14 +104,14 @@
    "ueber_90": 0.0
   },
   "erwachsenenbildung": {
-   "bekannt": 3983,
-   "ohne_zeit": 18,
-   "median": 60.0,
-   "genau_45": 30.3,
-   "genau_90": 31.7,
-   "bis_45": 30.3,
-   "46_bis_90": 65.9,
-   "ueber_90": 3.8
+   "bekannt": 3956,
+   "ohne_zeit": 19,
+   "median": 90.0,
+   "genau_45": 0.0,
+   "genau_90": 32.9,
+   "bis_45": 0.0,
+   "46_bis_90": 65.0,
+   "ueber_90": 35.0
   },
   "gesamt": {
    "bekannt": 27733,
@@ -124,14 +124,14 @@
    "ueber_90": 11.6
   },
   "hochschule": {
-   "bekannt": 3980,
-   "ohne_zeit": 0,
+   "bekannt": 3983,
+   "ohne_zeit": 18,
    "median": 60.0,
-   "genau_45": 31.1,
-   "genau_90": 32.3,
-   "bis_45": 31.1,
-   "46_bis_90": 66.2,
-   "ueber_90": 2.7
+   "genau_45": 30.3,
+   "genau_90": 31.7,
+   "bis_45": 30.3,
+   "46_bis_90": 65.9,
+   "ueber_90": 3.8
   },
   "primar": {
    "bekannt": 3929,
@@ -144,24 +144,24 @@
    "ueber_90": 1.0
   },
   "sek1": {
-   "bekannt": 3956,
-   "ohne_zeit": 19,
-   "median": 90.0,
-   "genau_45": 0.0,
-   "genau_90": 32.9,
-   "bis_45": 0.0,
-   "46_bis_90": 65.0,
-   "ueber_90": 35.0
+   "bekannt": 3980,
+   "ohne_zeit": 0,
+   "median": 60.0,
+   "genau_45": 31.1,
+   "genau_90": 32.3,
+   "bis_45": 31.1,
+   "46_bis_90": 66.2,
+   "ueber_90": 2.7
   },
   "sek2": {
-   "bekannt": 3949,
-   "ohne_zeit": 10,
-   "median": 90.0,
+   "bekannt": 3971,
+   "ohne_zeit": 2,
+   "median": 60.0,
    "genau_45": 31.3,
-   "genau_90": 31.6,
-   "bis_45": 31.4,
-   "46_bis_90": 33.4,
-   "ueber_90": 35.2
+   "genau_90": 29.9,
+   "bis_45": 31.3,
+   "46_bis_90": 64.9,
+   "ueber_90": 3.8
   }
  }
 }
