@@ -366,6 +366,21 @@ Der stumme Impuls bleibt gleich. An den Abläufen sinkt die Zahl verschiedener M
 
 Allgemeine Regeln über die vorhandenen Merkmale sind damit weitgehend ausgereizt. Der Rest des Abstands liegt in dem, was nur im Wortlaut der Anfrage steht, und in Wissen über Methoden, das der Katalog nicht enthält. Diese Deutung stützt sich auf die Modelle über den Merkmalen und auf die Auswahl ohne Text, ein direkter Nachweis ist sie nicht.
 
+## Spur: Welche Eigenschaften wählt die App zu selten?
+
+Geprüft wurden 210 Werte aus dem Katalog, zum Beispiel Sozialform, Dauer oder Rückmeldung, an den 200 Beiträgen von oben. Gesucht waren Werte, die drei Proben bestehen: Die App wählt sie gesichert anders oft als Opus aus denselben Kandidaten, das Urteil über die Wahlen der App zeigt in die passende Richtung, und die verwendeten Methoden in allen 1.113 WLO-Beiträgen bestätigen es. Für die vielen Vergleiche ist berichtigt (Benjamini-Hochberg, q = 0,10), die dritte Probe ausgenommen.
+
+**Ein Wert besteht alle drei: Methoden, die einen Schreibplatz brauchen.**
+
+| | App | Opus aus den Kandidaten | verwendete Methoden |
+|---|---|---|---|
+| Anteil an den 200 Beiträgen | 21,6 % | 26,1 % | |
+| Anteil an allen 1.113 Beiträgen | 25,8 % | | 35,5 % |
+
+Wählt die App eine solche Methode, passt sie öfter gut (47,6 gegen 35,7 %). Der Schreibplatz ist vermutlich nur ein Stellvertreter für Phasen, in denen Lernende schriftlich arbeiten: Opus wählt dort Einzelarbeit, Gruppenarbeit und Versuchsplanung, die App vor allem Abrufquiz und Lern-Bingo. Auch Rückmeldung unter Lernenden kommt in der App seltener vor als in den Beiträgen (30,9 gegen 46,7 %), besteht aber nicht alle Proben.
+
+Das ist eine Spur an Trainingsdaten und noch keine Regel. Eine Regel dazu müsste durch dieselben zwei Stufen wie alle anderen.
+
 ## Grenzen
 
 - **Urteil und Vergleich aus einem Haus.** Sonnet 5.5 beurteilt, Opus 5.6 wählt. Beide stammen von Anthropic und können dieselben Vorlieben haben. Unabhängig davon ist nur das Maß „verwendete Methode“.
