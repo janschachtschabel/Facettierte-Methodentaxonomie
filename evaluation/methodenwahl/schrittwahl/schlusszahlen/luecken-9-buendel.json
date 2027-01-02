@@ -1,0 +1,2311 @@
+{
+ "zweck": "Auftrag 7.2: Ursachen der nicht abgedeckten Phasen aus der Einordnung gegen den heutigen Katalog (einordnen72, claude-sonnet-5-5, Stapel 30).",
+ "modell_buendeln_vergleich": "claude-opus-5-5",
+ "phasen_v": 1180,
+ "davon_wlo": 130,
+ "handlungen_verschieden": 991,
+ "ohne_buendel": 0,
+ "regel_vorschlagsliste": "hochgerechnet ≥ 100 Phasen in den Abläufen, in WLO-Phasen vorhanden, nicht durch kleine Ergänzung gedeckt",
+ "buendel": [
+  {
+   "bezeichnung": "Hilfen bereitstellen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 42,
+   "phasen_ablaeufe_hochgerechnet": 965,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "berufsbildung": 325,
+    "sek2": 139,
+    "sek1": 136,
+    "primar": 127,
+    "erwachsenenbildung": 126,
+    "hochschule": 69,
+    "elementar": 43
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 325,
+    "nawi-technik": 167,
+    "gesellschaft": 152,
+    "ohne-angabe": 135,
+    "sprachen": 110,
+    "mathe-informatik": 42,
+    "aesthetik": 27,
+    "uebergreifend": 5,
+    "sport": 3
+   },
+   "aufgabe": {
+    "ohne-funktion": 965
+   },
+   "minuten": {
+    "median": 3.0,
+    "p25": 3.0,
+    "p75": 3.0
+   },
+   "aehnlichste_methoden": [
+    "lerntheke",
+    "loesungsbeispiele"
+   ],
+   "warum_nicht": "Hilfen bereitstellen ist ein Differenzierungselement innerhalb einer Phase, keine eigene Lernumgebung und kein Fading-Verfahren.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Bildnerisch gestalten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 49,
+   "phasen_ablaeufe_hochgerechnet": 726,
+   "wlo_phasen": 9,
+   "je_stufe": {
+    "elementar": 421,
+    "primar": 243,
+    "sek1": 40,
+    "erwachsenenbildung": 18,
+    "sek2": 3
+   },
+   "je_fachbereich": {
+    "aesthetik": 296,
+    "ohne-angabe": 211,
+    "sprachen": 105,
+    "nawi-technik": 55,
+    "gesellschaft": 25,
+    "mathe-informatik": 21,
+    "sport": 12,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "anwenden-transfer": 657,
+    "ohne-funktion": 59,
+    "einstieg-orientierung": 9
+   },
+   "minuten": {
+    "median": 7.0,
+    "p25": 4.0,
+    "p75": 15.0
+   },
+   "aehnlichste_methoden": [
+    "gestaltungsaufgabe-gruppen",
+    "comic-fotostory"
+   ],
+   "warum_nicht": "Beide sind längere, oft gruppenbezogene Produktionen, hier geht es um kurzes, meist einzelnes Gestalten von etwa 7 Minuten.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Zusatzaufgaben bearbeiten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 55,
+   "phasen_ablaeufe_hochgerechnet": 670,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 167,
+    "sek1": 158,
+    "sek2": 125,
+    "primar": 82,
+    "elementar": 79,
+    "hochschule": 58,
+    "berufsbildung": 1
+   },
+   "je_fachbereich": {
+    "sprachen": 200,
+    "nawi-technik": 157,
+    "aesthetik": 110,
+    "mathe-informatik": 107,
+    "ohne-angabe": 57,
+    "gesellschaft": 25,
+    "sport": 10,
+    "uebergreifend": 4
+   },
+   "aufgabe": {
+    "ohne-funktion": 645,
+    "anwenden-transfer": 25
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 5.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "lerntempo-duett",
+    "lerntheke"
+   ],
+   "warum_nicht": "Zusatzaufgaben für Schnelle sind ein optionales Anhängsel ohne die Paarbildung oder Materialauswahl dieser Methoden.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Regeln und Sicherheit klären",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 55,
+   "phasen_ablaeufe_hochgerechnet": 597,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "sek1": 167,
+    "erwachsenenbildung": 131,
+    "elementar": 97,
+    "berufsbildung": 96,
+    "primar": 90,
+    "hochschule": 13,
+    "sek2": 4
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 207,
+    "beruf-praxis": 96,
+    "nawi-technik": 95,
+    "gesellschaft": 91,
+    "sport": 55,
+    "aesthetik": 43,
+    "mathe-informatik": 5,
+    "sprachen": 2,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 377,
+    "erarbeitung": 80,
+    "organisation": 57,
+    "ueben-sichern": 56,
+    "anwenden-transfer": 27
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 3.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "praxisunterweisung-visuell",
+    "laborfuehrerschein"
+   ],
+   "warum_nicht": "Beide vermitteln Sicherheit ausführlich mit Vormachen oder Prüfung, das Bündel mischt dagegen kurze Sicherheitshinweise mit Gesprächsregeln.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Ziele und Ablauf vorstellen",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 52,
+   "phasen_ablaeufe_hochgerechnet": 594,
+   "wlo_phasen": 3,
+   "je_stufe": {
+    "sek2": 166,
+    "erwachsenenbildung": 153,
+    "sek1": 101,
+    "berufsbildung": 96,
+    "primar": 43,
+    "hochschule": 28,
+    "elementar": 6
+   },
+   "je_fachbereich": {
+    "gesellschaft": 173,
+    "ohne-angabe": 105,
+    "beruf-praxis": 96,
+    "sprachen": 73,
+    "nawi-technik": 66,
+    "aesthetik": 49,
+    "mathe-informatik": 22,
+    "sport": 5,
+    "uebergreifend": 5
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 563,
+    "organisation": 19,
+    "ueben-sichern": 8,
+    "reflektieren": 4
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 3.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "advance-organizer",
+    "kriteriales-rubric"
+   ],
+   "warum_nicht": "Beide sind eigenständige, längere Strukturierungs- bzw. Bewertungsformate, während das Bündel nur eine kurze organisatorische Ansage von Zielen und Ablauf ist.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Ergebnisse festhalten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 20,
+   "phasen_ablaeufe_hochgerechnet": 543,
+   "wlo_phasen": 3,
+   "je_stufe": {
+    "berufsbildung": 301,
+    "erwachsenenbildung": 98,
+    "hochschule": 53,
+    "sek1": 34,
+    "sek2": 29,
+    "primar": 23,
+    "elementar": 5
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 301,
+    "ohne-angabe": 74,
+    "gesellschaft": 64,
+    "sprachen": 51,
+    "nawi-technik": 27,
+    "aesthetik": 25
+   },
+   "aufgabe": {
+    "ueben-sichern": 410,
+    "anwenden-transfer": 87,
+    "ohne-funktion": 44,
+    "organisation": 1
+   },
+   "minuten": {
+    "median": 10.0,
+    "p25": 3.0,
+    "p75": 12.5
+   },
+   "aehnlichste_methoden": [
+    "versuchsprotokoll",
+    "ergebnissicherung-plenum"
+   ],
+   "warum_nicht": "Das Bündel meint allgemeines Fertigstellen und Speichern von Produkten aller Art, nicht ein festes Protokollschema oder eine Plenumssicherung.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Präsentation vorbereiten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 22,
+   "phasen_ablaeufe_hochgerechnet": 490,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "berufsbildung": 191,
+    "hochschule": 140,
+    "erwachsenenbildung": 109,
+    "sek2": 21,
+    "sek1": 17,
+    "primar": 11
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 191,
+    "nawi-technik": 94,
+    "sprachen": 81,
+    "gesellschaft": 71,
+    "aesthetik": 20,
+    "mathe-informatik": 15,
+    "sport": 11,
+    "ohne-angabe": 4,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "ueben-sichern": 213,
+    "anwenden-transfer": 207,
+    "ohne-funktion": 43,
+    "organisation": 16,
+    "einstieg-orientierung": 10
+   },
+   "minuten": {
+    "median": 3.0,
+    "p25": 3.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "referat",
+    "elevator-pitch"
+   ],
+   "warum_nicht": "Die kurze Vorbereitungszeit ist nur ein Zwischenschritt vor einer Präsentation und nicht die Präsentationsmethode selbst.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Hausaufgabe erteilen",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 25,
+   "phasen_ablaeufe_hochgerechnet": 451,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 185,
+    "primar": 146,
+    "sek1": 91,
+    "sek2": 14,
+    "elementar": 8,
+    "hochschule": 7
+   },
+   "je_fachbereich": {
+    "sprachen": 147,
+    "gesellschaft": 123,
+    "aesthetik": 94,
+    "nawi-technik": 73,
+    "ohne-angabe": 15
+   },
+   "aufgabe": {
+    "organisation": 269,
+    "ohne-funktion": 150,
+    "anwenden-transfer": 19,
+    "reflektieren": 7,
+    "diagnose": 6
+   },
+   "minuten": {
+    "median": 3.0,
+    "p25": 2.5,
+    "p75": 3.0
+   },
+   "aehnlichste_methoden": [
+    "heimexperiment",
+    "alltagsprotokoll"
+   ],
+   "warum_nicht": "Die Hausaufgabe wird nur erteilt, ohne festgelegtes Versuchs- oder Protokollformat.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Arbeitsauftrag erklären",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 39,
+   "phasen_ablaeufe_hochgerechnet": 423,
+   "wlo_phasen": 9,
+   "je_stufe": {
+    "erwachsenenbildung": 161,
+    "berufsbildung": 96,
+    "primar": 68,
+    "sek2": 49,
+    "sek1": 40,
+    "hochschule": 9,
+    "elementar": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 145,
+    "beruf-praxis": 96,
+    "sprachen": 64,
+    "aesthetik": 63,
+    "gesellschaft": 33,
+    "mathe-informatik": 8,
+    "nawi-technik": 8,
+    "uebergreifend": 3,
+    "sport": 2
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 268,
+    "organisation": 151,
+    "anwenden-transfer": 3
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 3.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "impulsreferat",
+    "arbeitsplan-freigabe"
+   ],
+   "warum_nicht": "Das Erklären eines Arbeitsauftrags ist ein Organisationsschritt vor einer Methode, kein inhaltlicher Kurzinput und keine Plan-Prüfung.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Aufgabe anpassen und vereinfachen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 29,
+   "phasen_ablaeufe_hochgerechnet": 403,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 126,
+    "elementar": 109,
+    "sek1": 49,
+    "sek2": 49,
+    "primar": 47,
+    "hochschule": 23
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 183,
+    "sprachen": 69,
+    "aesthetik": 68,
+    "mathe-informatik": 32,
+    "sport": 26,
+    "nawi-technik": 24,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 393,
+    "anwenden-transfer": 10
+   },
+   "minuten": null,
+   "aehnlichste_methoden": [
+    "nachsteuern-lernstand",
+    "lerntheke"
+   ],
+   "warum_nicht": "Das Anpassen einer Aufgabe (etwa für Jüngere) ist eine Variante einer anderen Methode und keine eigene Vorgehensweise.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Ergebnisse abschließend zusammenfassen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 45,
+   "phasen_ablaeufe_hochgerechnet": 397,
+   "wlo_phasen": 2,
+   "je_stufe": {
+    "sek1": 134,
+    "hochschule": 114,
+    "sek2": 75,
+    "elementar": 46,
+    "erwachsenenbildung": 21,
+    "primar": 7
+   },
+   "je_fachbereich": {
+    "gesellschaft": 148,
+    "nawi-technik": 90,
+    "ohne-angabe": 65,
+    "mathe-informatik": 31,
+    "sprachen": 24,
+    "aesthetik": 21,
+    "sport": 11,
+    "uebergreifend": 6
+   },
+   "aufgabe": {
+    "ueben-sichern": 362,
+    "organisation": 22,
+    "diagnose": 6,
+    "reflektieren": 4,
+    "erarbeitung": 2
+   },
+   "minuten": {
+    "median": 2.0,
+    "p25": 1.75,
+    "p75": 2.0
+   },
+   "aehnlichste_methoden": [
+    "ergebnissicherung-plenum",
+    "anfangs-abschlussritual"
+   ],
+   "warum_nicht": "Die Ergebnissicherung passt inhaltlich, beginnt aber erst bei 5 Minuten und nennt die Zusammenfassung mit Ausblick nicht.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Mindestdauer von ergebnissicherung-plenum auf 2 Min. senken, Synonym 'Zusammenfassen und Ausblick'.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Ausblick geben",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 21,
+   "phasen_ablaeufe_hochgerechnet": 362,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "berufsbildung": 197,
+    "sek1": 64,
+    "sek2": 48,
+    "primar": 32,
+    "hochschule": 19,
+    "elementar": 1
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 197,
+    "gesellschaft": 54,
+    "mathe-informatik": 37,
+    "nawi-technik": 22,
+    "sprachen": 18,
+    "ohne-angabe": 15,
+    "aesthetik": 14,
+    "uebergreifend": 4,
+    "sport": 2
+   },
+   "aufgabe": {
+    "organisation": 252,
+    "ohne-funktion": 59,
+    "ueben-sichern": 39,
+    "einstieg-orientierung": 11,
+    "diagnose": 1
+   },
+   "minuten": {
+    "median": 2.0,
+    "p25": 1.5,
+    "p75": 2.5
+   },
+   "aehnlichste_methoden": [
+    "advance-organizer",
+    "ergebnissicherung-plenum"
+   ],
+   "warum_nicht": "Ein kurzer Ausblick auf die nächste Stunde ist eine Überleitung ohne eigene Struktur- oder Sicherungsleistung.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Material handelnd erkunden",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 15,
+   "phasen_ablaeufe_hochgerechnet": 336,
+   "wlo_phasen": 2,
+   "je_stufe": {
+    "elementar": 245,
+    "berufsbildung": 81,
+    "primar": 9
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 171,
+    "beruf-praxis": 81,
+    "gesellschaft": 45,
+    "mathe-informatik": 26,
+    "nawi-technik": 11
+   },
+   "aufgabe": {
+    "anwenden-transfer": 221,
+    "ohne-funktion": 81,
+    "einstieg-orientierung": 24,
+    "erarbeitung": 9
+   },
+   "minuten": {
+    "median": 3.0,
+    "p25": 2.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "materialarbeit-enaktiv",
+    "sinneserkundung"
+   ],
+   "warum_nicht": "Die Materialarbeit ist auf Mathematik und mindestens 10 Minuten festgelegt, die Sinneserkundung auf Wahrnehmung, hier geht es um kurzes fachunabhängiges Handeln am Material.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Schriftlich formulieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 25,
+   "phasen_ablaeufe_hochgerechnet": 331,
+   "wlo_phasen": 6,
+   "je_stufe": {
+    "sek2": 102,
+    "primar": 67,
+    "erwachsenenbildung": 66,
+    "elementar": 56,
+    "sek1": 36,
+    "hochschule": 4
+   },
+   "je_fachbereich": {
+    "gesellschaft": 144,
+    "sprachen": 92,
+    "ohne-angabe": 73,
+    "mathe-informatik": 12,
+    "aesthetik": 8,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "organisation": 148,
+    "ohne-funktion": 110,
+    "anwenden-transfer": 30,
+    "ueben-sichern": 30,
+    "erarbeitung": 8,
+    "diagnose": 3,
+    "reflektieren": 1
+   },
+   "minuten": {
+    "median": 4.0,
+    "p25": 2.5,
+    "p75": 7.0
+   },
+   "aehnlichste_methoden": [
+    "saetze-bauen",
+    "lueckentext"
+   ],
+   "warum_nicht": "Sätze bauen passt inhaltlich (Sätze ergänzen und formulieren), die Mindestdauer von 10 Minuten liegt aber weit über den üblichen 4 Minuten.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Mindestdauer von saetze-bauen auf 3 Min. senken, Synonym 'Sätze ergänzen/eigene Sätze schreiben'.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Alternative Beteiligung ermöglichen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 41,
+   "phasen_ablaeufe_hochgerechnet": 303,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "elementar": 236,
+    "primar": 22,
+    "erwachsenenbildung": 20,
+    "sek1": 17,
+    "hochschule": 4,
+    "sek2": 3
+   },
+   "je_fachbereich": {
+    "aesthetik": 114,
+    "gesellschaft": 53,
+    "mathe-informatik": 52,
+    "ohne-angabe": 49,
+    "sport": 30,
+    "sprachen": 5,
+    "nawi-technik": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 287,
+    "anwenden-transfer": 16
+   },
+   "minuten": {
+    "median": 1.5,
+    "p25": 1.25,
+    "p75": 1.75
+   },
+   "aehnlichste_methoden": [
+    "nachsteuern-lernstand",
+    "lerntheke"
+   ],
+   "warum_nicht": "Alternative Beteiligung ist ein Inklusions- bzw. Ausweichangebot innerhalb einer Methode und kein eigener Ablauf.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Aufgaben bearbeiten und üben",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 12,
+   "phasen_ablaeufe_hochgerechnet": 286,
+   "wlo_phasen": 3,
+   "je_stufe": {
+    "berufsbildung": 191,
+    "erwachsenenbildung": 58,
+    "elementar": 26,
+    "sek2": 8,
+    "primar": 2,
+    "sek1": 2
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 191,
+    "sprachen": 45,
+    "mathe-informatik": 23,
+    "ohne-angabe": 20,
+    "sport": 7
+   },
+   "aufgabe": {
+    "ueben-sichern": 114,
+    "anwenden-transfer": 92,
+    "ohne-funktion": 44,
+    "diagnose": 20,
+    "erarbeitung": 15
+   },
+   "minuten": {
+    "median": 8.0,
+    "p25": 6.5,
+    "p75": 11.5
+   },
+   "aehnlichste_methoden": [
+    "einzelarbeit-uebung",
+    "transferaufgabe"
+   ],
+   "warum_nicht": "Die Einzelarbeit passt zeitlich und inhaltlich zum Üben, der Name ist aber auf Stillarbeit verengt, und einige Beispiele (Alltagsroutinen) liegen außerhalb des Unterrichts.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei einzelarbeit-uebung Synonym 'Aufgaben bearbeiten und üben' ergänzen.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Begriffe und Sachverhalte erklären",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 25,
+   "phasen_ablaeufe_hochgerechnet": 284,
+   "wlo_phasen": 7,
+   "je_stufe": {
+    "sek2": 132,
+    "primar": 48,
+    "elementar": 38,
+    "sek1": 34,
+    "erwachsenenbildung": 16,
+    "hochschule": 16
+   },
+   "je_fachbereich": {
+    "gesellschaft": 94,
+    "ohne-angabe": 63,
+    "sprachen": 60,
+    "nawi-technik": 46,
+    "mathe-informatik": 19,
+    "sport": 1,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "erarbeitung": 149,
+    "einstieg-orientierung": 72,
+    "ohne-funktion": 38,
+    "organisation": 17,
+    "ueben-sichern": 6,
+    "reflektieren": 2
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 3.5,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "drei-stufen-lektion",
+    "impulsreferat"
+   ],
+   "warum_nicht": "Das Bündel reicht von Werte benennen bis Gerät erklären und ist damit zu heterogen für die streng gestufte Begriffseinführung oder einen thematischen Anstoßvortrag.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Arbeitsergebnis überarbeiten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 14,
+   "phasen_ablaeufe_hochgerechnet": 281,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 127,
+    "berufsbildung": 80,
+    "primar": 37,
+    "sek1": 18,
+    "sek2": 15,
+    "hochschule": 4
+   },
+   "je_fachbereich": {
+    "sprachen": 159,
+    "beruf-praxis": 80,
+    "aesthetik": 34,
+    "mathe-informatik": 5,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 240,
+    "organisation": 34,
+    "ohne-funktion": 5,
+    "ueben-sichern": 1
+   },
+   "minuten": {
+    "median": 7.0,
+    "p25": 3.0,
+    "p75": 8.0
+   },
+   "aehnlichste_methoden": [
+    "revision-zweitversuch",
+    "textlupe"
+   ],
+   "warum_nicht": "Der Zweitversuch setzt eine Rückmeldung und einen Versuchsvergleich voraus, die Textlupe ein Peer-Verfahren, während hier das Überarbeiten selbst gemeint ist.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei revision-zweitversuch Synonym 'Arbeitsergebnis überarbeiten' ergänzen und Mindestdauer auf 5 Min. senken.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Auswählen und entscheiden",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 18,
+   "phasen_ablaeufe_hochgerechnet": 263,
+   "wlo_phasen": 2,
+   "je_stufe": {
+    "elementar": 116,
+    "sek1": 68,
+    "sek2": 50,
+    "erwachsenenbildung": 28,
+    "primar": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 116,
+    "gesellschaft": 103,
+    "sprachen": 14,
+    "mathe-informatik": 14,
+    "aesthetik": 11,
+    "sport": 3,
+    "nawi-technik": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 70,
+    "ohne-funktion": 66,
+    "erarbeitung": 53,
+    "ueben-sichern": 36,
+    "reflektieren": 24,
+    "einstieg-orientierung": 14
+   },
+   "minuten": {
+    "median": 3.5,
+    "p25": 1.75,
+    "p75": 5.25
+   },
+   "aehnlichste_methoden": [
+    "bildkarten-zuordnung",
+    "gefuehlskarten"
+   ],
+   "warum_nicht": "Eine Karte oder ein Material auszuwählen ist ein Entscheidungsschritt ohne Zuordnung zu Kategorien oder Gefühlsbezug.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Leitfrage einführen und klären",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 32,
+   "phasen_ablaeufe_hochgerechnet": 251,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "sek2": 109,
+    "sek1": 67,
+    "hochschule": 44,
+    "primar": 21,
+    "erwachsenenbildung": 10
+   },
+   "je_fachbereich": {
+    "gesellschaft": 141,
+    "nawi-technik": 53,
+    "sprachen": 24,
+    "ohne-angabe": 23,
+    "uebergreifend": 5,
+    "aesthetik": 5
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 238,
+    "anwenden-transfer": 11,
+    "diagnose": 1
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 4.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "fragenzirkel",
+    "ankerfall"
+   ],
+   "warum_nicht": "Dort entwickeln die Lernenden Fragen über 15 Minuten oder mehr, hier wird eine vorgegebene Leitfrage nur kurz eingeführt.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Audio und Foto aufnehmen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 7,
+   "phasen_ablaeufe_hochgerechnet": 220,
+   "wlo_phasen": 2,
+   "je_stufe": {
+    "erwachsenenbildung": 153,
+    "elementar": 51,
+    "primar": 15,
+    "hochschule": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 163,
+    "sprachen": 51,
+    "gesellschaft": 5,
+    "aesthetik": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 123,
+    "anwenden-transfer": 56,
+    "ueben-sichern": 40,
+    "reflektieren": 1
+   },
+   "minuten": {
+    "median": 4.0,
+    "p25": 3.5,
+    "p75": 6.0
+   },
+   "aehnlichste_methoden": [
+    "podcast-produktion",
+    "videoprojekt"
+   ],
+   "warum_nicht": "Das kurze Aufnehmen ist nur ein technischer Teilschritt und kein vollständiges Medienprojekt.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Fragen klären",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 17,
+   "phasen_ablaeufe_hochgerechnet": 216,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 130,
+    "primar": 38,
+    "sek2": 35,
+    "hochschule": 12,
+    "berufsbildung": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 85,
+    "gesellschaft": 72,
+    "sprachen": 38,
+    "aesthetik": 13,
+    "nawi-technik": 4,
+    "mathe-informatik": 3
+   },
+   "aufgabe": {
+    "erarbeitung": 131,
+    "ohne-funktion": 38,
+    "ueben-sichern": 38,
+    "reflektieren": 5,
+    "diagnose": 4
+   },
+   "minuten": {
+    "median": 4.0,
+    "p25": 2.75,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "murmelgruppe",
+    "one-minute-paper"
+   ],
+   "warum_nicht": "Das Klären von Rückfragen ist eine offene Lehrkraft-Gesprächshandlung ohne Partnerphase oder schriftliches Format.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Bewegen und Körper erfahren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 18,
+   "phasen_ablaeufe_hochgerechnet": 171,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "elementar": 97,
+    "primar": 48,
+    "erwachsenenbildung": 27
+   },
+   "je_fachbereich": {
+    "sport": 55,
+    "aesthetik": 43,
+    "gesellschaft": 40,
+    "ohne-angabe": 34
+   },
+   "aufgabe": {
+    "anwenden-transfer": 88,
+    "ohne-funktion": 79,
+    "einstieg-orientierung": 2,
+    "erarbeitung": 2
+   },
+   "minuten": {
+    "median": 3.5,
+    "p25": 2.0,
+    "p75": 5.5
+   },
+   "aehnlichste_methoden": [
+    "bewegungspause",
+    "demonstration-nachmachen"
+   ],
+   "warum_nicht": "Das Bündel meint freies Erkunden, Spiegeln und Körperwahrnehmung und damit weder eine angeleitete Aktivierungspause noch präzises Nachmachen.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Vergleichen und analysieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 13,
+   "phasen_ablaeufe_hochgerechnet": 159,
+   "wlo_phasen": 2,
+   "je_stufe": {
+    "berufsbildung": 133,
+    "hochschule": 9,
+    "sek2": 9,
+    "primar": 5,
+    "erwachsenenbildung": 4
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 133,
+    "aesthetik": 11,
+    "mathe-informatik": 9,
+    "sprachen": 4,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 81,
+    "erarbeitung": 56,
+    "ohne-funktion": 12,
+    "organisation": 7,
+    "diagnose": 3
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 4.0,
+    "p75": 10.0
+   },
+   "aehnlichste_methoden": [
+    "kontrastvergleich",
+    "kriteriengeleitete-beobachtung"
+   ],
+   "warum_nicht": "Das Bündel ist zu heterogen (Modelle markieren, Aufführung analysieren, Werte deuten) für ein bestimmtes Vergleichs- oder Beobachtungsverfahren.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Aufgaben in Gruppen bearbeiten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 10,
+   "phasen_ablaeufe_hochgerechnet": 156,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "erwachsenenbildung": 94,
+    "sek1": 31,
+    "primar": 30,
+    "hochschule": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 85,
+    "gesellschaft": 33,
+    "mathe-informatik": 18,
+    "sprachen": 18,
+    "sport": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 147,
+    "erarbeitung": 7,
+    "organisation": 1
+   },
+   "minuten": {
+    "median": 15.0,
+    "p25": 6.0,
+    "p75": 20.0
+   },
+   "aehnlichste_methoden": [
+    "gruppenarbeit-klassisch",
+    "unangeleitete-gruppenarbeit"
+   ],
+   "warum_nicht": "Die Gruppenarbeit passt im Kern, ist aber arbeitsteilig mit Rollen und ab 25 Minuten angesetzt, während das Bündel gemeinsames Bearbeiten in etwa 15 Minuten meint.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei gruppenarbeit-klassisch Synonym 'Aufgabe in Gruppen bearbeiten' ergänzen, Mindestdauer auf 15 Min. senken und auch arbeitsgleiche Bearbeitung zulassen.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Inhalte vertiefen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 13,
+   "phasen_ablaeufe_hochgerechnet": 152,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "hochschule": 96,
+    "sek2": 48,
+    "sek1": 6,
+    "erwachsenenbildung": 2
+   },
+   "je_fachbereich": {
+    "nawi-technik": 85,
+    "gesellschaft": 25,
+    "sprachen": 21,
+    "aesthetik": 9,
+    "ohne-angabe": 6,
+    "mathe-informatik": 4,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 152
+   },
+   "minuten": null,
+   "aehnlichste_methoden": [
+    "transferaufgabe",
+    "uebung-variation"
+   ],
+   "warum_nicht": "Das Vertiefen ist ein unbestimmter, oft optionaler Zusatz ohne Transfer- oder Variationslogik.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Planen und entwerfen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 15,
+   "phasen_ablaeufe_hochgerechnet": 150,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "erwachsenenbildung": 86,
+    "sek1": 38,
+    "primar": 15,
+    "sek2": 11
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 87,
+    "aesthetik": 47,
+    "mathe-informatik": 6,
+    "nawi-technik": 6,
+    "sport": 2,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 146,
+    "erarbeitung": 3,
+    "einstieg-orientierung": 1
+   },
+   "minuten": {
+    "median": 10.0,
+    "p25": 5.0,
+    "p75": 12.0
+   },
+   "aehnlichste_methoden": [
+    "versuchsplanung",
+    "galeriemethode"
+   ],
+   "warum_nicht": "Skizzieren und Planen geschieht hier allgemein, ohne Variablenkontrolle oder Galerie- und Verfeinerungsrunde.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Fehler besprechen und korrigieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 7,
+   "phasen_ablaeufe_hochgerechnet": 150,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "berufsbildung": 81,
+    "primar": 30,
+    "sek2": 23,
+    "hochschule": 15,
+    "erwachsenenbildung": 1
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 81,
+    "nawi-technik": 39,
+    "sprachen": 15,
+    "ohne-angabe": 15
+   },
+   "aufgabe": {
+    "ohne-funktion": 118,
+    "erarbeitung": 15,
+    "ueben-sichern": 15,
+    "diagnose": 1,
+    "reflektieren": 1
+   },
+   "minuten": {
+    "median": 5.5,
+    "p25": 5.25,
+    "p75": 5.75
+   },
+   "aehnlichste_methoden": [
+    "fehleranalyse",
+    "korrektives-feedback"
+   ],
+   "warum_nicht": "Die Fehleranalyse passt inhaltlich (typische Fehler sammeln und korrigieren), verlangt aber mindestens 15 Minuten, während hier etwa 5 Minuten üblich sind.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Mindestdauer von fehleranalyse auf 5 Min. senken, Synonym 'Fehler besprechen und korrigieren'.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Diskutieren und austauschen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 11,
+   "phasen_ablaeufe_hochgerechnet": 148,
+   "wlo_phasen": 4,
+   "je_stufe": {
+    "primar": 98,
+    "sek2": 41,
+    "elementar": 4,
+    "hochschule": 4,
+    "sek1": 2
+   },
+   "je_fachbereich": {
+    "gesellschaft": 85,
+    "sprachen": 56,
+    "aesthetik": 6,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 114,
+    "erarbeitung": 23,
+    "einstieg-orientierung": 6,
+    "anwenden-transfer": 4,
+    "reflektieren": 2
+   },
+   "minuten": {
+    "median": 7.0,
+    "p25": 6.0,
+    "p75": 8.5
+   },
+   "aehnlichste_methoden": [
+    "murmelgruppe",
+    "klassendiskussion"
+   ],
+   "warum_nicht": "Die Murmelgruppe ist mit höchstens 8 Minuten knapp und auf Nachbargespräche im Plenum beschränkt, die Klassendiskussion ist zu lang und plenumsbezogen.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei murmelgruppe Synonym 'in Paaren/Gruppen austauschen' ergänzen, Höchstdauer auf 10 Min. anheben.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Fall oder Problem erschließen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 9,
+   "phasen_ablaeufe_hochgerechnet": 147,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "sek2": 80,
+    "sek1": 60,
+    "erwachsenenbildung": 7
+   },
+   "je_fachbereich": {
+    "gesellschaft": 112,
+    "nawi-technik": 26,
+    "ohne-angabe": 6,
+    "mathe-informatik": 4
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 115,
+    "erarbeitung": 32
+   },
+   "minuten": {
+    "median": 7.0,
+    "p25": 5.0,
+    "p75": 8.0
+   },
+   "aehnlichste_methoden": [
+    "ankerfall",
+    "case-based-learning"
+   ],
+   "warum_nicht": "Der Ankerfall passt inhaltlich, verlangt aber mindestens 15 Minuten, während das Vorstellen und Klären eines Falls hier etwa 7 Minuten dauert.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Mindestdauer von ankerfall auf 5 Min. senken (Kurzform 'Fall vorstellen und klären').",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Ergebnisse zeigen und vorstellen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 15,
+   "phasen_ablaeufe_hochgerechnet": 143,
+   "wlo_phasen": 4,
+   "je_stufe": {
+    "elementar": 59,
+    "primar": 42,
+    "sek2": 36,
+    "erwachsenenbildung": 5
+   },
+   "je_fachbereich": {
+    "aesthetik": 58,
+    "gesellschaft": 41,
+    "ohne-angabe": 17,
+    "sprachen": 14,
+    "sport": 7,
+    "mathe-informatik": 5,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "ueben-sichern": 85,
+    "anwenden-transfer": 25,
+    "ohne-funktion": 10,
+    "organisation": 10,
+    "reflektieren": 6,
+    "diagnose": 6,
+    "erarbeitung": 1
+   },
+   "minuten": {
+    "median": 1.25,
+    "p25": 1.0,
+    "p75": 4.0
+   },
+   "aehnlichste_methoden": [
+    "vorfuehrung-rueckmeldung",
+    "museumsgang"
+   ],
+   "warum_nicht": "Hier werden Ergebnisse nur kurz und freiwillig gezeigt, ohne kriteriengeleitete Rückmeldung oder Rundgang.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Aufräumen und Material einsammeln",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 7,
+   "phasen_ablaeufe_hochgerechnet": 138,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "elementar": 122,
+    "primar": 14,
+    "hochschule": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 103,
+    "aesthetik": 19,
+    "nawi-technik": 14,
+    "mathe-informatik": 1
+   },
+   "aufgabe": {
+    "anwenden-transfer": 102,
+    "organisation": 21,
+    "ueben-sichern": 14,
+    "reflektieren": 2
+   },
+   "minuten": {
+    "median": 2.5,
+    "p25": 2.0,
+    "p75": 3.0
+   },
+   "aehnlichste_methoden": [
+    "anfangs-abschlussritual",
+    "cool-down-auswertung"
+   ],
+   "warum_nicht": "Aufräumen und Material einsammeln ist organisatorische Routine ohne ritualisierte oder reflexive Funktion.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Gegenstände bauen und herstellen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 11,
+   "phasen_ablaeufe_hochgerechnet": 137,
+   "wlo_phasen": 5,
+   "je_stufe": {
+    "elementar": 63,
+    "primar": 54,
+    "sek1": 13,
+    "sek2": 6
+   },
+   "je_fachbereich": {
+    "aesthetik": 61,
+    "ohne-angabe": 34,
+    "sprachen": 19,
+    "nawi-technik": 9,
+    "gesellschaft": 6,
+    "sport": 6,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "anwenden-transfer": 101,
+    "ohne-funktion": 34,
+    "erarbeitung": 2
+   },
+   "minuten": {
+    "median": 8.0,
+    "p25": 6.5,
+    "p75": 8.0
+   },
+   "aehnlichste_methoden": [
+    "makerspace-tueftelwerkstatt",
+    "egg-race"
+   ],
+   "warum_nicht": "Das kurze Basteln oder Bauen nach Vorgabe hat weder den offenen Werkstattcharakter noch den Wettbewerbs- und Testrahmen dieser Methoden.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Begrüßen und ankommen",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 15,
+   "phasen_ablaeufe_hochgerechnet": 134,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "erwachsenenbildung": 126,
+    "elementar": 8
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 84,
+    "aesthetik": 26,
+    "gesellschaft": 12,
+    "sprachen": 4,
+    "mathe-informatik": 4,
+    "nawi-technik": 3,
+    "sport": 1
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 127,
+    "anwenden-transfer": 4,
+    "diagnose": 3
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 5.0,
+    "p75": 9.5
+   },
+   "aehnlichste_methoden": [
+    "anfangs-abschlussritual",
+    "gespraechskreis"
+   ],
+   "warum_nicht": "Das Ritual deckt Begrüßung und Grußkette ab, der Name betont aber die feste Form, nicht das einfache Ankommen.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei anfangs-abschlussritual Synonym 'Begrüßen und Ankommen' ergänzen.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Rückmeldung geben",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 15,
+   "phasen_ablaeufe_hochgerechnet": 134,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "berufsbildung": 81,
+    "sek1": 27,
+    "primar": 19,
+    "sek2": 5,
+    "hochschule": 3
+   },
+   "je_fachbereich": {
+    "beruf-praxis": 81,
+    "sprachen": 20,
+    "gesellschaft": 19,
+    "sport": 9,
+    "ohne-angabe": 3,
+    "aesthetik": 2,
+    "mathe-informatik": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 100,
+    "organisation": 17,
+    "reflektieren": 14,
+    "ueben-sichern": 2
+   },
+   "minuten": {
+    "median": 2.5,
+    "p25": 1.25,
+    "p75": 3.75
+   },
+   "aehnlichste_methoden": [
+    "zwei-sterne-ein-wunsch",
+    "fuenf-finger-feedback"
+   ],
+   "warum_nicht": "Das Bündel meint formlose, kurze Rückmeldungen ohne die feste Struktur dieser Feedbackformate.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Arbeitsphase begleiten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 17,
+   "phasen_ablaeufe_hochgerechnet": 130,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "hochschule": 56,
+    "sek2": 25,
+    "sek1": 20,
+    "erwachsenenbildung": 16,
+    "primar": 13
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 72,
+    "gesellschaft": 39,
+    "mathe-informatik": 12,
+    "sport": 3,
+    "nawi-technik": 2,
+    "sprachen": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 62,
+    "ohne-funktion": 59,
+    "diagnose": 9
+   },
+   "minuten": {
+    "median": 11.5,
+    "p25": 10.75,
+    "p75": 15.25
+   },
+   "aehnlichste_methoden": [
+    "beobachtungsbogen",
+    "schuelercoaching"
+   ],
+   "warum_nicht": "Das Begleiten einer Arbeitsphase ist eine allgemeine Lehrkrafthandlung ohne festes Instrument oder eigenes Coachinggespräch.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Beobachten und dokumentieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 67,
+   "phasen_ablaeufe_hochgerechnet": 126,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "elementar": 124,
+    "sek1": 1,
+    "primar": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 57,
+    "sprachen": 21,
+    "gesellschaft": 19,
+    "aesthetik": 12,
+    "sport": 9,
+    "mathe-informatik": 8
+   },
+   "aufgabe": {
+    "diagnose": 125,
+    "organisation": 1
+   },
+   "minuten": {
+    "median": 2.0,
+    "p25": 2.0,
+    "p75": 2.0
+   },
+   "aehnlichste_methoden": [
+    "kriteriengeleitete-beobachtung",
+    "beobachtungsbogen"
+   ],
+   "warum_nicht": "Beide sind kriteriengeleitete Phasen ab 10–15 Minuten, hier geht es um ein etwa zweiminütiges Notieren von Beobachtungen.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Vorwissen aktivieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 16,
+   "phasen_ablaeufe_hochgerechnet": 124,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "sek2": 63,
+    "hochschule": 23,
+    "elementar": 20,
+    "erwachsenenbildung": 11,
+    "primar": 8
+   },
+   "je_fachbereich": {
+    "nawi-technik": 68,
+    "ohne-angabe": 23,
+    "mathe-informatik": 12,
+    "sprachen": 10,
+    "aesthetik": 8,
+    "gesellschaft": 1,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 124
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 5.0,
+    "p75": 7.25
+   },
+   "aehnlichste_methoden": [
+    "rosenshine-daily-review",
+    "abc-liste"
+   ],
+   "warum_nicht": "Der Daily Review passt zeitlich und im Kern (Vorwissen abrufen), ist aber auf den Stoff der letzten Stunden beschränkt, während das Bündel auch Alltagsbeispiele und Zielnennung umfasst.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei rosenshine-daily-review Synonym 'Vorwissen aktivieren/erfragen' ergänzen und Alltagsvorwissen einschließen.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Herleiten und berechnen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 10,
+   "phasen_ablaeufe_hochgerechnet": 121,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "sek2": 81,
+    "hochschule": 30,
+    "erwachsenenbildung": 5,
+    "primar": 4
+   },
+   "je_fachbereich": {
+    "nawi-technik": 48,
+    "gesellschaft": 25,
+    "mathe-informatik": 25,
+    "ohne-angabe": 23,
+    "uebergreifend": 1
+   },
+   "aufgabe": {
+    "ohne-funktion": 82,
+    "erarbeitung": 28,
+    "anwenden-transfer": 6,
+    "einstieg-orientierung": 4
+   },
+   "minuten": {
+    "median": 6.0,
+    "p25": 5.5,
+    "p75": 6.5
+   },
+   "aehnlichste_methoden": [
+    "loesungsschema",
+    "loesung-selbst-pruefen"
+   ],
+   "warum_nicht": "Herleiten und Berechnen ist eine fachliche Tätigkeit ohne feste Schrittfolge oder Prüfauftrag.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": true
+  },
+  {
+   "bezeichnung": "Wiederholung später einplanen",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 11,
+   "phasen_ablaeufe_hochgerechnet": 116,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 37,
+    "primar": 24,
+    "sek1": 19,
+    "sek2": 16,
+    "elementar": 15,
+    "hochschule": 6
+   },
+   "je_fachbereich": {
+    "sprachen": 56,
+    "gesellschaft": 29,
+    "aesthetik": 18,
+    "nawi-technik": 9,
+    "mathe-informatik": 2,
+    "sport": 2
+   },
+   "aufgabe": {
+    "ueben-sichern": 61,
+    "ohne-funktion": 52,
+    "organisation": 2
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 5.0,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "spiral-wiederholung",
+    "position-vorher-nachher"
+   ],
+   "warum_nicht": "Hier wird nur eine spätere Wiederholung angekündigt bzw. geplant, nicht durchgeführt.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Merksatz formulieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 13,
+   "phasen_ablaeufe_hochgerechnet": 102,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "sek1": 72,
+    "hochschule": 11,
+    "elementar": 11,
+    "primar": 3,
+    "erwachsenenbildung": 3,
+    "sek2": 2
+   },
+   "je_fachbereich": {
+    "gesellschaft": 40,
+    "mathe-informatik": 27,
+    "nawi-technik": 15,
+    "ohne-angabe": 11,
+    "sport": 6,
+    "uebergreifend": 3
+   },
+   "aufgabe": {
+    "ueben-sichern": 81,
+    "organisation": 11,
+    "erarbeitung": 8,
+    "reflektieren": 2
+   },
+   "minuten": {
+    "median": 3.0,
+    "p25": 2.5,
+    "p75": 3.0
+   },
+   "aehnlichste_methoden": [
+    "ergebnissicherung-plenum",
+    "tafelabschrift-abschreiben"
+   ],
+   "warum_nicht": "Die Ergebnissicherung hält ebenfalls eine Kernaussage fest, benennt den Merksatz aber nicht und ist mit mindestens 5 Minuten länger.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei ergebnissicherung-plenum Synonym 'Merksatz formulieren' ergänzen und Mindestdauer auf 3 Min. senken.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Spielen und szenisch darstellen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 8,
+   "phasen_ablaeufe_hochgerechnet": 94,
+   "wlo_phasen": 3,
+   "je_stufe": {
+    "sek1": 39,
+    "sek2": 27,
+    "primar": 14,
+    "erwachsenenbildung": 8,
+    "elementar": 6
+   },
+   "je_fachbereich": {
+    "gesellschaft": 66,
+    "aesthetik": 22,
+    "sprachen": 4,
+    "sport": 2
+   },
+   "aufgabe": {
+    "erarbeitung": 39,
+    "ohne-funktion": 25,
+    "anwenden-transfer": 20,
+    "ueben-sichern": 8,
+    "einstieg-orientierung": 2
+   },
+   "minuten": {
+    "median": 4.0,
+    "p25": 3.0,
+    "p75": 6.75
+   },
+   "aehnlichste_methoden": [
+    "rollenspiel",
+    "stegreiftheater"
+   ],
+   "warum_nicht": "Beide sind ausgedehnte Spielphasen mit Auswertung, hier geht es um sehr kurze Spielelemente von etwa 4 Minuten.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Sammeln, ordnen und zuordnen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 8,
+   "phasen_ablaeufe_hochgerechnet": 92,
+   "wlo_phasen": 6,
+   "je_stufe": {
+    "erwachsenenbildung": 42,
+    "sek2": 35,
+    "primar": 14,
+    "elementar": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 41,
+    "sprachen": 32,
+    "aesthetik": 10,
+    "gesellschaft": 6,
+    "sport": 1,
+    "mathe-informatik": 1
+   },
+   "aufgabe": {
+    "erarbeitung": 74,
+    "ueben-sichern": 8,
+    "einstieg-orientierung": 8,
+    "organisation": 2
+   },
+   "minuten": {
+    "median": 4.0,
+    "p25": 3.0,
+    "p75": 10.0
+   },
+   "aehnlichste_methoden": [
+    "kriterien-kartensortierung",
+    "bildkarten-zuordnung"
+   ],
+   "warum_nicht": "Das Bündel koppelt kurzes Zuordnen mit organisatorischen Schritten (Auftrag erteilen, Material austeilen) und hat kein durchgängiges Sortierkriterium.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Gruppen bilden, Rollen verteilen",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 10,
+   "phasen_ablaeufe_hochgerechnet": 70,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "sek1": 39,
+    "sek2": 20,
+    "primar": 10
+   },
+   "je_fachbereich": {
+    "nawi-technik": 29,
+    "aesthetik": 29,
+    "gesellschaft": 6,
+    "ohne-angabe": 6
+   },
+   "aufgabe": {
+    "einstieg-orientierung": 53,
+    "organisation": 17
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 4.25,
+    "p75": 5.0
+   },
+   "aehnlichste_methoden": [
+    "gruppenbildung-zufall",
+    "gruppenarbeit-klassisch"
+   ],
+   "warum_nicht": "Die Gruppenbildung passt inhaltlich und zeitlich, der Eintrag nennt aber weder Paarbildung noch Rollenverteilung, und die Handlung ist oft mit der Auftragsklärung gekoppelt.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei gruppenbildung-zufall Synonyme 'Paare bilden' und 'Rollen verteilen' ergänzen, optional mit kurzer Auftragsklärung.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Alltagsroutinen und Vorfälle regeln",
+   "organisatorisch": true,
+   "phasen_ablaeufe_stichprobe": 7,
+   "phasen_ablaeufe_hochgerechnet": 66,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "elementar": 66
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 53,
+    "sport": 8,
+    "sprachen": 4,
+    "gesellschaft": 1
+   },
+   "aufgabe": {
+    "organisation": 54,
+    "ohne-funktion": 8,
+    "anwenden-transfer": 4
+   },
+   "minuten": {
+    "median": 2.5,
+    "p25": 2.25,
+    "p75": 2.75
+   },
+   "aehnlichste_methoden": [
+    "anfangs-abschlussritual",
+    "stilleuebung"
+   ],
+   "warum_nicht": "Hygieneroutinen und der Umgang mit Vorfällen sind pädagogische Alltagsorganisation und keine Unterrichtsmethode.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Texte und Medien rezipieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 4,
+   "phasen_ablaeufe_hochgerechnet": 65,
+   "wlo_phasen": 20,
+   "je_stufe": {
+    "sek2": 57,
+    "erwachsenenbildung": 8
+   },
+   "je_fachbereich": {
+    "gesellschaft": 33,
+    "sprachen": 32
+   },
+   "aufgabe": {
+    "erarbeitung": 40,
+    "ohne-funktion": 25
+   },
+   "minuten": {
+    "median": 5.0,
+    "p25": 3.5,
+    "p75": 6.5
+   },
+   "aehnlichste_methoden": [
+    "global-selektiv-lesen",
+    "einzelarbeit-uebung"
+   ],
+   "warum_nicht": "Das Bündel meint einfaches Lesen ohne bestimmte Lesestrategie oder Übungscharakter, die beide Methoden voraussetzen.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Gemeinsam reflektieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 19,
+   "phasen_ablaeufe_hochgerechnet": 63,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "sek2": 29,
+    "elementar": 22,
+    "erwachsenenbildung": 6,
+    "sek1": 4,
+    "hochschule": 2,
+    "primar": 1
+   },
+   "je_fachbereich": {
+    "nawi-technik": 29,
+    "aesthetik": 18,
+    "gesellschaft": 13,
+    "mathe-informatik": 2,
+    "sport": 1,
+    "sprachen": 1
+   },
+   "aufgabe": {
+    "erarbeitung": 33,
+    "reflektieren": 29,
+    "organisation": 1
+   },
+   "minuten": {
+    "median": 2.5,
+    "p25": 2.0,
+    "p75": 3.5
+   },
+   "aehnlichste_methoden": [
+    "blitzlicht",
+    "strukturierte-gruppenreflexion"
+   ],
+   "warum_nicht": "Das Blitzlicht passt als kurze Reihum-Reflexion, ist aber mit mindestens 3 Minuten etwas länger und als Eindrucksabfrage benannt.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei blitzlicht Synonym 'kurz gemeinsam reflektieren' ergänzen, Mindestdauer 2 Min.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Sich selbst einschätzen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 13,
+   "phasen_ablaeufe_hochgerechnet": 63,
+   "wlo_phasen": 0,
+   "je_stufe": {
+    "erwachsenenbildung": 46,
+    "elementar": 9,
+    "sek1": 6,
+    "sek2": 2
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 36,
+    "sport": 12,
+    "gesellschaft": 8,
+    "sprachen": 4,
+    "uebergreifend": 2,
+    "nawi-technik": 1
+   },
+   "aufgabe": {
+    "reflektieren": 34,
+    "diagnose": 20,
+    "erarbeitung": 8
+   },
+   "minuten": {
+    "median": 4.0,
+    "p25": 1.5,
+    "p75": 6.0
+   },
+   "aehnlichste_methoden": [
+    "gefuehlskarten",
+    "daumen-feedback-primar"
+   ],
+   "warum_nicht": "Die Gefühlskarten passen zum Einschätzen des eigenen Zustands, setzen aber Karten oder Raumplätze voraus, während das Bündel auch stilles Nachspüren umfasst.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei gefuehlskarten Synonym 'eigenen Zustand (erneut) einschätzen' ergänzen, Mindestdauer 3 Min.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Rituale gemeinsam gestalten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 3,
+   "phasen_ablaeufe_hochgerechnet": 52,
+   "wlo_phasen": 6,
+   "je_stufe": {
+    "elementar": 52
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 36,
+    "gesellschaft": 13,
+    "sport": 4
+   },
+   "aufgabe": {
+    "ueben-sichern": 36,
+    "anwenden-transfer": 13,
+    "organisation": 4
+   },
+   "minuten": {
+    "median": 2.5,
+    "p25": 2.25,
+    "p75": 2.75
+   },
+   "aehnlichste_methoden": [
+    "anfangs-abschlussritual",
+    "figurenimpuls"
+   ],
+   "warum_nicht": "Das Abschlussritual deckt die Verabschiedung der Figur ab, Feste und Gottesdienstproben liegen aber außerhalb einer kurzen festen Form.",
+   "kleine_ergaenzung": true,
+   "ergaenzung": "Bei anfangs-abschlussritual Synonym 'symbolisch verabschieden (Figur/Puppe)' ergänzen, Mindestdauer 2 Min.",
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Lernstand prüfen und auswerten",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 13,
+   "phasen_ablaeufe_hochgerechnet": 43,
+   "wlo_phasen": 1,
+   "je_stufe": {
+    "erwachsenenbildung": 16,
+    "hochschule": 7,
+    "elementar": 6,
+    "sek1": 6,
+    "primar": 4,
+    "sek2": 4
+   },
+   "je_fachbereich": {
+    "sprachen": 19,
+    "mathe-informatik": 7,
+    "nawi-technik": 7,
+    "aesthetik": 4,
+    "sport": 3,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "diagnose": 38,
+    "ueben-sichern": 3,
+    "organisation": 2
+   },
+   "minuten": {
+    "median": 1.0,
+    "p25": 1.0,
+    "p75": 1.0
+   },
+   "aehnlichste_methoden": [
+    "ampelabfrage",
+    "abrufquiz"
+   ],
+   "warum_nicht": "Das Bündel mischt Mikro-Abfragen der Lernenden mit der Auswertung durch die Lehrkraft (Zettel, Punkte) und entspricht keiner der beiden Formen.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Musizieren und Klänge erproben",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 5,
+   "phasen_ablaeufe_hochgerechnet": 40,
+   "wlo_phasen": 2,
+   "je_stufe": {
+    "erwachsenenbildung": 19,
+    "elementar": 13,
+    "sek2": 7,
+    "hochschule": 2
+   },
+   "je_fachbereich": {
+    "aesthetik": 26,
+    "gesellschaft": 13,
+    "sprachen": 2
+   },
+   "aufgabe": {
+    "anwenden-transfer": 36,
+    "ohne-funktion": 4
+   },
+   "minuten": {
+    "median": 6.0,
+    "p25": 4.5,
+    "p75": 13.0
+   },
+   "aehnlichste_methoden": [
+    "klassenmusizieren",
+    "klanggeschichte"
+   ],
+   "warum_nicht": "Das kurze, freie Ausprobieren und Improvisieren hat weder ein einstudiertes Klassenstück noch eine vertonte Geschichte.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Versuch durchführen",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 4,
+   "phasen_ablaeufe_hochgerechnet": 23,
+   "wlo_phasen": 4,
+   "je_stufe": {
+    "primar": 20,
+    "sek1": 2,
+    "erwachsenenbildung": 1
+   },
+   "je_fachbereich": {
+    "ohne-angabe": 15,
+    "mathe-informatik": 6,
+    "sport": 2
+   },
+   "aufgabe": {
+    "ohne-funktion": 20,
+    "anwenden-transfer": 2,
+    "erarbeitung": 1
+   },
+   "minuten": null,
+   "aehnlichste_methoden": [
+    "experiment",
+    "demonstrationsexperiment"
+   ],
+   "warum_nicht": "Das Bündel meint kurze Mess- und Testhandlungen (etwa Puls messen, Programm testen) ohne Hypothesen- oder Vorführrahmen.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  },
+  {
+   "bezeichnung": "Informationen recherchieren",
+   "organisatorisch": false,
+   "phasen_ablaeufe_stichprobe": 3,
+   "phasen_ablaeufe_hochgerechnet": 6,
+   "wlo_phasen": 14,
+   "je_stufe": {
+    "sek2": 6
+   },
+   "je_fachbereich": {
+    "aesthetik": 4,
+    "uebergreifend": 2
+   },
+   "aufgabe": {
+    "ohne-funktion": 4,
+    "organisation": 2
+   },
+   "minuten": null,
+   "aehnlichste_methoden": [
+    "webquest",
+    "freie-internetrecherche"
+   ],
+   "warum_nicht": "Der WebQuest ist ein langes Großformat und die freie Recherche ein Kontrastbaustein, während hier kurze, variable Recherche als Teilschritt gemeint ist.",
+   "kleine_ergaenzung": false,
+   "ergaenzung": null,
+   "fuer_vorschlagsliste": false
+  }
+ ],
+ "kleine_ergaenzung": [
+  "Ergebnisse abschließend zusammenfassen",
+  "Schriftlich formulieren",
+  "Aufgaben bearbeiten und üben",
+  "Arbeitsergebnis überarbeiten",
+  "Aufgaben in Gruppen bearbeiten",
+  "Fehler besprechen und korrigieren",
+  "Diskutieren und austauschen",
+  "Fall oder Problem erschließen",
+  "Begrüßen und ankommen",
+  "Vorwissen aktivieren",
+  "Merksatz formulieren",
+  "Gruppen bilden, Rollen verteilen",
+  "Gemeinsam reflektieren",
+  "Sich selbst einschätzen",
+  "Rituale gemeinsam gestalten"
+ ],
+ "vorschlagsliste": [
+  "Bildnerisch gestalten",
+  "Ziele und Ablauf vorstellen",
+  "Ergebnisse festhalten",
+  "Präsentation vorbereiten",
+  "Arbeitsauftrag erklären",
+  "Ausblick geben",
+  "Material handelnd erkunden",
+  "Begriffe und Sachverhalte erklären",
+  "Auswählen und entscheiden",
+  "Audio und Foto aufnehmen",
+  "Vergleichen und analysieren",
+  "Inhalte vertiefen",
+  "Planen und entwerfen",
+  "Ergebnisse zeigen und vorstellen",
+  "Aufräumen und Material einsammeln",
+  "Gegenstände bauen und herstellen",
+  "Herleiten und berechnen"
+ ],
+ "ursache_i_top30": [
+  {
+   "methode": "einzelarbeit-uebung",
+   "phasen_hochgerechnet": 1872,
+   "anteil_entspricht": 51.8
+  },
+  {
+   "methode": "ergebnissicherung-plenum",
+   "phasen_hochgerechnet": 1338,
+   "anteil_entspricht": 53.0
+  },
+  {
+   "methode": "partnerarbeit",
+   "phasen_hochgerechnet": 1258,
+   "anteil_entspricht": 34.1
+  },
+  {
+   "methode": "getaktete-ergebnisrunde",
+   "phasen_hochgerechnet": 1252,
+   "anteil_entspricht": 54.9
+  },
+  {
+   "methode": "exit-ticket",
+   "phasen_hochgerechnet": 1151,
+   "anteil_entspricht": 70.2
+  },
+  {
+   "methode": "transferaufgabe",
+   "phasen_hochgerechnet": 900,
+   "anteil_entspricht": 17.0
+  },
+  {
+   "methode": "impulsreferat",
+   "phasen_hochgerechnet": 755,
+   "anteil_entspricht": 49.3
+  },
+  {
+   "methode": "pruefen-mit-checkliste",
+   "phasen_hochgerechnet": 465,
+   "anteil_entspricht": 17.7
+  },
+  {
+   "methode": "partnerabgleich",
+   "phasen_hochgerechnet": 436,
+   "anteil_entspricht": 31.0
+  },
+  {
+   "methode": "demonstration-nachmachen",
+   "phasen_hochgerechnet": 381,
+   "anteil_entspricht": 7.2
+  },
+  {
+   "methode": "bewegungspause",
+   "phasen_hochgerechnet": 367,
+   "anteil_entspricht": 90.0
+  },
+  {
+   "methode": "partneruebung-rollenwechsel",
+   "phasen_hochgerechnet": 321,
+   "anteil_entspricht": 28.6
+  },
+  {
+   "methode": "vorfuehrung-rueckmeldung",
+   "phasen_hochgerechnet": 321,
+   "anteil_entspricht": 25.2
+  },
+  {
+   "methode": "kontrastvergleich",
+   "phasen_hochgerechnet": 303,
+   "anteil_entspricht": 12.4
+  },
+  {
+   "methode": "tafelbild-entwicklung",
+   "phasen_hochgerechnet": 292,
+   "anteil_entspricht": 16.0
+  },
+  {
+   "methode": "revision-zweitversuch",
+   "phasen_hochgerechnet": 242,
+   "anteil_entspricht": 16.9
+  },
+  {
+   "methode": "erotematik",
+   "phasen_hochgerechnet": 233,
+   "anteil_entspricht": 0.0
+  },
+  {
+   "methode": "lehrervortrag",
+   "phasen_hochgerechnet": 216,
+   "anteil_entspricht": 17.8
+  },
+  {
+   "methode": "chorsprechen",
+   "phasen_hochgerechnet": 206,
+   "anteil_entspricht": 38.3
+  },
+  {
+   "methode": "reflexionsprompt",
+   "phasen_hochgerechnet": 199,
+   "anteil_entspricht": 14.5
+  },
+  {
+   "methode": "blitzlicht",
+   "phasen_hochgerechnet": 198,
+   "anteil_entspricht": 11.7
+  },
+  {
+   "methode": "wenn-dann-planung",
+   "phasen_hochgerechnet": 191,
+   "anteil_entspricht": 1.2
+  },
+  {
+   "methode": "lehrgespraech",
+   "phasen_hochgerechnet": 181,
+   "anteil_entspricht": 29.0
+  },
+  {
+   "methode": "beobachtungsbogen",
+   "phasen_hochgerechnet": 177,
+   "anteil_entspricht": 20.8
+  },
+  {
+   "methode": "kriterien-kartensortierung",
+   "phasen_hochgerechnet": 160,
+   "anteil_entspricht": 16.2
+  },
+  {
+   "methode": "stilleuebung",
+   "phasen_hochgerechnet": 140,
+   "anteil_entspricht": 6.0
+  },
+  {
+   "methode": "transferauftrag-variation",
+   "phasen_hochgerechnet": 138,
+   "anteil_entspricht": 1.3
+  },
+  {
+   "methode": "fehleranalyse",
+   "phasen_hochgerechnet": 137,
+   "anteil_entspricht": 1.4
+  },
+  {
+   "methode": "live-abstimmung",
+   "phasen_hochgerechnet": 134,
+   "anteil_entspricht": 26.7
+  },
+  {
+   "methode": "kriterienurteil",
+   "phasen_hochgerechnet": 133,
+   "anteil_entspricht": 52.4
+  }
+ ]
+}
