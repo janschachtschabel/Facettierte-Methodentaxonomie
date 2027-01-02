@@ -144,6 +144,7 @@ export const schrittwahl: {
   phasenwertFaktor: number;
   zurueckHinten: boolean;
   handlungFrei: boolean;
+  profilAusStufe: boolean;
   rollenFaktoren: RollenFaktoren;
   reflexionMetakognitiv: boolean;
   doppelteInstruktion: number;
@@ -200,6 +201,8 @@ export const schrittwahl: {
   // „passt gut“ +0,7 (0,2 bis 1,4), zurückgehaltene Abläufe Methode +0,2 (0,1 bis 0,3), nirgends gesichert schlechter
   // (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
   handlungFrei: !(typeof process !== 'undefined' && process.env?.FMT_HANDLUNG_FREI === 'aus'),
+  // Das Planungsprofil folgt aus der Bildungsstufe und zählt in den Methodenwerten wie ein angegebenes (FMT_PROFIL_AUS_STUFE=aus: nur ein angegebenes).
+  profilAusStufe: !(typeof process !== 'undefined' && process.env?.FMT_PROFIL_AUS_STUFE === 'aus'),
   // Gewicht der Stundenmerkmale (beta) und der Schrittmerkmale (gelernte Zeilen samt Grundgewicht) je Rolle des Schritts, zum
   // Messen (FMT_ROLLENFAKTOREN=haupt:0.5/2,sicherung:0.25/1). Leer: alle zählen wie gelernt.
   rollenFaktoren: leseRollenFaktoren(typeof process !== 'undefined' ? process.env?.FMT_ROLLENFAKTOREN : undefined),
@@ -1767,6 +1770,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   let currentRawText = '';
+  /** Planning profile of the request, stated or derived from the Bildungsstufe; undefined when merely assumed. */
+  let currentProfil: string | undefined;
   /** Differenzierungsprofil der Lerngruppe aus dem Anfragetext (E50-Matrix), null ohne Signal. */
   let currentE50: MatrixScoreResult | null = null;
   let currentSemanticScores = new Map<string, number>();
@@ -2704,6 +2709,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   /**
+   * Request for the method table with the planning profile the plan uses: stated, else derived from the Bildungsstufe
+   * (planungsprofil.ts). The table has rows for it; without this a derived profile carried no weight. A merely assumed
+   * profile (no Bildungsstufe) stays out.
+   */
+  function mitProfil(a: MatchRequest): Record<string, unknown> {
+    const angaben = a as unknown as Record<string, unknown>;
+    return schrittwahl.profilAusStufe && currentProfil && !given(a.planungsprofil) ? { ...angaben, planungsprofil: currentProfil } : angaben;
+  }
+
+  /**
    * Gelernter Phasenteil für die Schrittwahl (FMT_PHASENTEIL=an): mit frei gewählter Sozialform die Tabelle, die sie kennt,
    * sonst die ohne; undefined, wenn er aus ist oder die Tabelle fehlt.
    */
@@ -2748,7 +2763,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    */
   function grossformenFuer(a: MatchRequest, kette: Funktionskette, imPlan: ReadonlySet<string>): GrossformVorschlag[] {
     const es = elementStunde(a);
-    const stunde = data.methodenwerte ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, es), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
+    const stunde = data.methodenwerte ? stundeFuerWerte(mitProfil(a), kette.id, tabellenStunde(a, es), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
     if (!stunde) return [];
     // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
     const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
@@ -3305,7 +3320,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // den Schritt typische Methoden sowie alle, die nicht in die Zeit des Schritts passen (sie drücken sonst die
         // folgenden Schritte zusammen), eine fremde Handlung verlangen oder ohne Anlass spezialisiert sind.
         werteElemente = elementStunde(a);
-        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' || schrittwahl.art === 'v3' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id, tabellenStunde(a, werteElemente), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
+        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' || schrittwahl.art === 'v3' ? stundeFuerWerte(mitProfil(a), kette.id, tabellenStunde(a, werteElemente), schrittwahl.gelesen ? a.merkmalsverteilung : undefined) : null;
         if (werteStunde) {
           const ohneZeit = new Set(
             reihenfolge
@@ -4150,6 +4165,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const begleitGelesen = given(anfrage.text) ? liesBegleitziele(String(anfrage.text)) : null;
     if (begleitGelesen?.codes.length) anfrage = { ...anfrage, text: begleitGelesen.rest };
     currentRawText = given(anfrage.text) ? fold(String(anfrage.text)) : '';
+    currentProfil = undefined;
     currentE50 = E50_AUS || !given(anfrage.text) ? null : detectMatrixTraitsFromText(String(anfrage.text)).matrixScore;
     // Runde 2, Vorschlag 5: in grade 1 or 2 most learners cannot write yet; without a writing goal, writing methods come last.
     currentSchreibanfang =
@@ -4366,6 +4382,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           text: given(anfrage.text) ? String(anfrage.text) : undefined
         })
         : null;
+      currentProfil = profilWahl && !profilWahl.angenommen ? profilWahl.profil.id : undefined;
       const profilAnnahme: Annahme[] = profilWahl?.angenommen
         ? [
           {
@@ -4803,6 +4820,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       lastNamedHelps = currentNamedHelps;
       lastSituation = currentSituation;
       currentRawText = '';
+      currentProfil = undefined;
       currentSemanticScores = new Map();
       currentMentions = new Set();
       currentHints = new Map();

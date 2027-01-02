@@ -19,6 +19,11 @@ const texte = [
   'Geschichte, Klasse 9, 45 Minuten: Die Lernenden werten Quellen zur Novemberrevolution aus.'
 ];
 const merkmale = { ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen' };
+/** Die Texte mit denselben Merkmalen, dazu eine Stunde mit Versuch: Dort wählt „erste“ eine andere Hauptmethode. */
+const stunden: MatchRequest[] = [
+  ...texte.map((text) => ({ text, ...merkmale }) as MatchRequest),
+  { text: texte[1], ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' } as MatchRequest
+];
 const schluessel = (r: AblaufMatchResult) => r.schritte!.map((s) => s.baustein).join(',');
 const standard = schrittwahl.leitmethode;
 afterEach(() => {
@@ -29,8 +34,8 @@ describe('Leitmethode: die Hauptmethode der Stunde zuerst, ihre Zeit reserviert'
   for (const art of ['erste', 'summe', 'minuten'] as const) {
     it(`„${art}“ ändert Pläne, bleibt in der Zeit und kürzt keine Methode unter ihre Mindestdauer`, () => {
       let anders = 0;
-      for (const text of texte) {
-        const a = { text, ...merkmale } as MatchRequest;
+      for (const a of stunden) {
+        const text = a.text!;
         schrittwahl.leitmethode = 'aus';
         const ohne = plan(a);
         schrittwahl.leitmethode = art;

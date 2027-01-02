@@ -50,8 +50,8 @@ describe('ähnliche Ausdrücke als Hinweis auf eine Methode (Jan, 1.1.2027: mitt
     };
     const plakat = (gewicht: number, text?: string) => schritte(gewicht, text).find((s) => s.baustein === 'lernplakat');
     expect(plakat(0)).toBeUndefined();
-    expect(JSON.stringify(plakat(2))).toContain('ähnlicher Ausdruck im Text: „poster“');
-    expect(JSON.stringify(plakat(2))).not.toContain('"im Text genannt"');
-    expect(plakat(2, 'Biologie Klasse 8, 90 Minuten: Die Gruppen untersuchen den Blutkreislauf, kein Poster')).toBeUndefined();
+    expect(JSON.stringify(plakat(4))).toContain('ähnlicher Ausdruck im Text: „poster“');
+    expect(JSON.stringify(plakat(4))).not.toContain('"im Text genannt"');
+    expect(plakat(4, 'Biologie Klasse 8, 90 Minuten: Die Gruppen untersuchen den Blutkreislauf, kein Poster')).toBeUndefined();
   });
 });
