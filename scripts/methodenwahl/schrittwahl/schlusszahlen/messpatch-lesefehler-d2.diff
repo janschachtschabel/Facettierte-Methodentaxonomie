@@ -1,0 +1,51 @@
+diff --git a/scripts/methodenwahl/schrittwahl/lesen_probe.mts b/scripts/methodenwahl/schrittwahl/lesen_probe.mts
+index 3fafc826..c2c858af 100644
+--- a/scripts/methodenwahl/schrittwahl/lesen_probe.mts
++++ b/scripts/methodenwahl/schrittwahl/lesen_probe.mts
+@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
+ import { createMatcher, createValidator, elementwahlAus, type FmtData, type MatchRequest } from '../../../packages/fmt-core/src/index.js';
+ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
+ import { schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
++import { planeAblauf } from '../../../packages/fmt-core/src/planung.js'; // LOKALER MESSPATCH (FMT_PLANE)
+ 
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+ const zeilen = (p: string) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
+@@ -76,13 +77,13 @@ function rahmen(c: any, mit: boolean): Partial<MatchRequest> {
+  * { p: x } alle Werte mit p ≥ x aus top3 (C1), { erster: true } nur der erste Wert bei p ≥ 0,5 (C2). schwelle: für die neun Felder (C4).
+  */
+ type Zusatz = { liste?: { p?: number; erster?: boolean }; schwelle?: number };
+-function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt', ersetzt?: string, z: Zusatz = {}): MatchRequest {
++function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt', ersetzt?: string | Set<string>, z: Zusatz = {}): MatchRequest {
+   const merk: Record<string, string[]> = {};
+   const felder: Record<string, string> = {};
+   const vert: Record<string, Record<string, number>> = {};
+   for (const k of leserKoepfe(g)) {
+     if (RAHMEN.includes(k)) continue;
+-    const bek = quelle === 'bekannt' || k === ersetzt;
++    const bek = quelle === 'bekannt' || (typeof ersetzt === 'string' ? k === ersetzt : Boolean(ersetzt?.has(k)));
+     if (bek) {
+       const w = bekannt(c, k);
+       if (w == null || w === KA) continue;
+@@ -200,6 +201,12 @@ for (let f = 0; f < 5; f++) {
+         }
+       }
+       else if (art === 'C' || art === 'D') a = { ...ausLesung(c0, g, 'gelesen'), ...rahmen(c0, art === 'C') } as MatchRequest;
++      else if (art === 'Ca' || art === 'Cf') {
++        // LOKALER MESSPATCH (Lesefehler 2.1.): Ca = C, nur ausgelassene Köpfe bekannt; Cf = C, nur falsch gelesene Köpfe bekannt.
++        const ks = new Set(leserKoepfe(g).filter((k) => { if (RAHMEN.includes(k)) return false; const b = (c0.m?.[k] ?? c0.merkmale?.[k] ?? []).filter((w: string) => w && w !== KA); if (!b.length) return false;
++          const los = g[k].p < SCHWELLE || g[k].wert === KA; return art === 'Ca' ? los : !los && !b.includes(g[k].wert); }));
++        a = { ...ausLesung(c0, g, 'gelesen', ks), ...rahmen(c0, true) } as MatchRequest;
++      }
+       else if (art.startsWith('C~')) a = { ...ausLesung(c0, g, 'gelesen', art.slice(2)), ...rahmen(c0, true) } as MatchRequest;
+       else if (art === 'W' || art === 'WB') a = { ...ausW(c0), ...rahmen(c0, art === 'W') } as MatchRequest;
+       else throw new Error('unbekannte Variante ' + v);
+@@ -207,7 +214,8 @@ for (let f = 0; f < 5; f++) {
+       a = { ...a, ...(t ? { text: t } : {}), ...(zeit != null ? { zeitMin: zeit } : {}) } as MatchRequest;
+       let r: any;
+       let fehler: string | null = null;
+-      try { r = m.zuordnen(a); } catch (e: any) { zahl.fehler++; r = {}; fehler = String(e?.message ?? e).slice(0, 160); if (process.env.STAPEL) { console.log(e?.stack); process.exit(1); } }
++      // LOKALER MESSPATCH (FMT_PLANE)
++      try { r = process.env.FMT_PLANE ? planeAblauf(m, a).ergebnis : m.zuordnen(a); } catch (e: any) { zahl.fehler++; r = {}; fehler = String(e?.message ?? e).slice(0, 160); if (process.env.STAPEL) { console.log(e?.stack); process.exit(1); } }
+       const teile = (r.arrangement?.ablauf?.teile || []).filter((x: any) => x.baustein);
+       const plan = teile.map((x: any) => x.baustein as string);
+       const beurteilt = plan.filter((k: string) => k in u);

@@ -66,6 +66,47 @@ Die sechs Stufen ab der Primarstufe, 857 Abläufe, 856 mit Plan:
 39 dieser 51 dauern höchstens 10 Minuten. Methoden der App kommen in 10,0 % (7,0; 13,4) der Schritte im Ablauf vor, also seltener als in den übrigen
 Stufen. Die Mindestdauern im Katalog sind auf Schulstunden zugeschnitten, und die gelernten Tabellen kennen diese Stufe noch nicht.
 
+## Lesefehler je Merkmal
+
+Welche Merkmale liest GeistBERT falsch, und was kostet das? „Ausgelassen“ heißt: Das Merkmal ist annotiert, der Leser nennt keinen Wert oder ist sich zu
+weniger als der Hälfte sicher. „Falsch“ heißt: Er nennt einen anderen Wert. Gezählt über alle Merkmale, mit vorgegebenem Ablauf und Fach.
+
+| | Bekannte Angaben | Richtig gelesen | Ausgelassen | Falsch gelesen |
+|---|---|---|---|---|
+| 1.000 zurückgehaltene Abläufe | 44.049 | 83,0 % | 11,4 % | 5,6 % |
+| 325 echte Stunden | 17.356 | 67,1 % | 26,5 % | 6,4 % |
+
+Der Leser lässt also vor allem aus. Am häufigsten fehlen an den Abläufen das Unterrichtsverfahren (229 von 569 bekannten Angaben), das Entscheidungsrecht (169 von 544) und
+die Festigkeit des Ablaufs (155 von 220), an den echten Stunden die Rolle der Lehrkraft (215 von 249), das Unterrichtsverfahren (190 von 323) und die
+gegenseitige Abhängigkeit (157 von 228).
+Zwölf oft ausgelassene Merkmale wurden an je 20 Trainingsabläufen gegen die Kurzanfrage geprüft (Sonnet 5.5). Wörtlich genannt ist der Wert in 0 bis 4 von 20
+Fällen, meist lässt er sich nur erschließen. Bei „Spiel oder Simulation“ (19 von 20) und „Ziel jenseits des Fachs“ (14 von 20) steht er gar nicht in der Anfrage.
+
+**Was die Fehler kosten.** Ausgangspunkt ist der Lauf mit gelesenen Merkmalen und vorgegebenem Ablauf. Die Werte sind Abstände dazu in Punkten, in Klammern
+die Spanne von 95 %.
+
+| Gegen „gelesen“ | 1.000 Abläufe: Planmethode kommt vor | 325 echte Stunden: verwendete Methode im Plan |
+|---|---|---|
+| alle Merkmale bekannt | +1,5 (0,8; 2,2) | +6,0 (1,7; 10,2) |
+| bekannt, aber nur Merkmale, die der Leser liefert | +1,5 (0,8; 2,2) | +1,7 (−1,3; 4,2) |
+| dieselben bekannten Werte in der Form der Lesung | −0,4 (−0,9; 0,2) | −0,9 (−2,8; 0,9) |
+| nur Ausgelassenes ergänzt | −0,4 (−0,7; −0,1) | −0,9 (−1,7; 0,4) |
+| nur falsch Gelesenes berichtigt | −0,5 (−0,8; −0,1) | +1,3 (0,0; 2,6) |
+
+- Einzelne Merkmale sind nicht die Ursache. Bei 55 Merkmalen wurde je nur das eine auf den bekannten Wert gesetzt (500 Abläufe). Kein Unterschied ist nach
+  Korrektur für viele Vergleiche gesichert, der größte beträgt 0,3 Punkte.
+- An den Abläufen kosten die Lesefehler nichts Messbares. Der ganze Abstand liegt in der **Form**: Bekannte Werte verlieren ihren Vorsprung, sobald sie so
+  übergeben werden wie gelesene.
+- An den echten Stunden kommen Merkmale hinzu, die der Leser nicht liefert (rund 4 Punkte).
+
+**Wo die Form sich unterscheidet.** Sieben Merkmale sind als Angabe ein Feld der Anfrage und wirken in den Regeln der Methodenwahl: Ansatz, Anleitung,
+Weltbezug, Repräsentation, Lernzielniveau, Vorwissen und Planungsprofil. Gelesen gehen sie nur als Wahrscheinlichkeit in die Gewichte ein. Außerdem zählt bei
+bekannten Merkmalen jeder Wert, in der Form der Lesung nur der erste. Ob das den Abstand erklärt, ist noch nicht gemessen; geprüft wird es an
+Trainingsdaten.
+
+Einschränkungen: „Passt gut“ ist an den Abläufen nur zu 55 bis 58 % beurteilt und hier nicht ausgewiesen. Die Lesungen der echten Stunden stammen vom
+Entwicklungsstand des Lesers, der diese Stunden nicht gesehen hat. Daten: `lesefehler.json`.
+
 ## Großformen
 
 Anteil der verwendeten Großformen (Projekt, Stationenlernen …) unter den ersten drei von 89, je Beitrag gemittelt. „Vorschlag der App“ zählt die drei

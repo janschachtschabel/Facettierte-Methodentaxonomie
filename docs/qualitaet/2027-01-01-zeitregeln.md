@@ -57,19 +57,30 @@ Nennt die Anfrage keine Zeit, nimmt die App die übliche Länge eines Termins im
 
 Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) ändert die Standardzeit 3 % der Pläne: verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7).
 
-**Berichtigung (2.1.2027):** In der folgenden Messung waren die Stufen der Abläufe vertauscht. Unter „Berufliche Bildung“ standen Abläufe der Sekundarstufe II,
-unter „Hochschule“ solche der Sekundarstufe I, unter „Erwachsenenbildung“ solche der Hochschule, und die App bekam die falsche Stufe genannt. Die Tabelle belegt
-die 90 Minuten deshalb nicht. Die Messung wird mit richtigen Stufen wiederholt. Nicht betroffen sind die 325 echten Stunden und die 45 Minuten für die Schule.
+Je Bildungsbereich gemessen an je 300 Trainingsabläufen, aus deren Text die Zeit entfernt wurde (2.1.2027, 1.791 von 1.800 Fällen zählbar). Die Werte sind
+Abstände von 90 gegen 45 Minuten in Punkten, in Klammern die Spanne von 95 %.
 
-Je Bildungsbereich gemessen an Trainingsabläufen, aus deren Text die Zeit entfernt wurde, gegen 45 Minuten für alle:
+| Bildungsbereich | Planmethode kommt im Ablauf vor | Verwendete Methode im Plan | „passt gut“ |
+|---|---|---|---|
+| Primarstufe | −1,5 (−2,3; −0,6) | −0,2 (−1,2; 0,9) | −5,3 (−7,2; −3,4) |
+| Sekundarstufe I | −1,5 (−2,6; −0,3) | −0,1 (−1,5; 1,3) | −5,2 (−7,2; −3,3) |
+| Sekundarstufe II | −0,8 (−2,1; 0,4) | +1,2 (−0,2; 2,6) | −5,0 (−6,8; −3,2) |
+| Berufliche Bildung | −1,6 (−2,7; −0,5) | +0,5 (−0,6; 1,6) | −3,2 (−5,6; −0,8) |
+| Hochschule | +1,4 (0,3; 2,4) | +2,8 (1,6; 4,0) | −3,3 (−5,1; −1,6) |
+| Erwachsenenbildung | +1,7 (0,4; 2,9) | +2,5 (1,1; 3,8) | −1,8 (−3,9; 0,3) |
 
-| Bildungsbereich | Fälle | Verwendete Methode im Plan | „passt gut“ | Pläne mit stummem Impuls |
-|---|---|---|---|---|
-| Berufliche Bildung | 263 | +1,0 (−0,7; 2,6) | −0,3 (−2,2; 1,7) | +4,6 (0,4; 8,7) |
-| Hochschule | 278 | +1,9 (0,4; 3,5) | −1,5 (−3,6; 0,6) | +4,7 (1,4; 8,3) |
-| Erwachsenenbildung | 300 | +2,1 (0,8; 3,5) | −1,2 (−2,7; 0,3) | −1,0 (nicht gesichert) |
+- **Schule:** Die 45 Minuten sind bestätigt.
+- **Hochschule und Erwachsenenbildung:** Mit 90 Minuten trifft der Plan die verwendeten Methoden besser. „Passt gut“ sinkt in der Hochschule.
+- **Berufliche Bildung:** Die Messung spricht gegen 90 Minuten. Nur der stumme Impuls wird seltener (20 statt 33 % der Pläne). Bevor sich die Annahme ändert,
+  wird sie einmalig an zurückgehaltenen Abläufen geprüft.
+- 60 Minuten sind in Primarstufe, Sekundarstufe I und II und Beruflicher Bildung schlechter als 45 und liegen in Hochschule und Erwachsenenbildung
+  zwischen 45 und 90.
 
-Die Schulstufen bleiben unverändert. Die Pläne enthalten 0,2 bis 0,4 Methoden mehr. Je Planmethode gerechnet ist der Gewinn nur in der Erwachsenenbildung gesichert. In echten WLO-Beiträgen ohne Zeitangabe kommen diese Bereiche kaum vor (35 von 843).
+„Passt gut“ ist mit Vorsicht zu lesen: Bei 45 Minuten sind 57 % der Planmethoden beurteilt, bei 90 Minuten 61 %. In echten WLO-Beiträgen ohne Zeitangabe
+kommen die drei Bereiche außerhalb der Schule kaum vor (35 von 843).
+
+Eine frühere Fassung dieser Tabelle beruhte auf vertauschten Bildungsstufen und ist ersetzt. Daten:
+`evaluation/methodenwahl/schrittwahl/gewichte/h1/h1-standardzeit-berichtigt.json`.
 
 ## Gegenprobe wie im Betrieb
 
