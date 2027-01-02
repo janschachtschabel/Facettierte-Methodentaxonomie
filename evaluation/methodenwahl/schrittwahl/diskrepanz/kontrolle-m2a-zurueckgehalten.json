@@ -1,0 +1,51 @@
+{
+ "hinweis": "Stufe 0 einer Fassung gegen die Basis an beiden Trainingsquellen, gepaart je Fall.",
+ "train:zur-A.jsonl": {
+  "faelle": 6863,
+  "geaenderte_plaene": 318,
+  "m4": {
+   "basis": 18.82,
+   "fassung": 18.84,
+   "diff": [
+    0.03,
+    -0.01,
+    0.06,
+    "ns"
+   ]
+  },
+  "m1": {
+   "basis": 0.0,
+   "fassung": 0.0,
+   "diff": [
+    NaN,
+    0.0,
+    0.0,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 68.06,
+   "fassung": 68.04,
+   "diff": [
+    -0.02,
+    -0.09,
+    0.05,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 5.9,
+   "fassung": 5.9,
+   "diff": [
+    0.0,
+    0.0,
+    0.0,
+    "ns"
+   ]
+  },
+  "vielfalt": [
+   240,
+   238
+  ]
+ }
+}

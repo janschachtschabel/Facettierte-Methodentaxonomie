@@ -1,6 +1,7 @@
 """Stufe 0 einer Fassung gegen die Basis an beiden Trainingsquellen, gepaart je Fall.
 
-  python stufe0_eval.py <aus.json> --urteile=<a.jsonl,…> --faelle=<faelle.jsonl> --wlo=<basis.jsonl>,<var.jsonl>,… --train=<basis.jsonl>,<var.jsonl>,…
+  python stufe0_eval.py <aus.json> --urteile=<a.jsonl,…> --faelle=<faelle.jsonl> --wlo=<basis.jsonl>,<var.jsonl>,… --train=<basis.jsonl>,<var.jsonl>,… [--nennt=<nennt.json>]
+--nennt (nennt.py): Maß 1 (WLO) bzw. Maß 4 (Abläufe) getrennt nach Fällen, deren Anfragetext eine verwendete Methode nennt.
 
 WLO (messen.mts --satz=wlo): Maß 1 = Σ im_plan / Σ einzel; passt gut = Planmethoden mit Urteil 2 / beurteilte Planmethoden
 (Urteile zusammengeführt, je Methode das höchste, erste Phase); Abdeckung = beurteilte / Planmethoden.
@@ -63,12 +64,21 @@ def main():
                 e[key] = {'basis': round(100 * sum(x[key][0] for x in mb) / max(1, sum(x[key][1] for x in mb)), 2),
                           'fassung': round(100 * sum(x[key][0] for x in mv) / max(1, sum(x[key][1] for x in mv)), 2),
                           'diff': boot(gr, [x[key][0] for x in mv], [x[key][1] for x in mv], [x[key][0] for x in mb], [x[key][1] for x in mb])}
+            if 'nennt' in opt:
+                NN = json.load(open(opt['nennt'], encoding='utf8'))
+                for nm, bed in (('nennt_verwendete', True), ('nennt_keine_verwendete', False)):
+                    idx = [j for j, f in enumerate(F) if bool(NN.get(f, [False])[0]) == bed]
+                    if not idx:
+                        continue
+                    kk = 'm1' if satz == 'wlo' else 'm4'
+                    e[kk + '_' + nm] = {'faelle': len(idx), 'diff': boot([gr[j] for j in idx], [mv[j][kk][0] for j in idx], [mv[j][kk][1] for j in idx],
+                                                                       [mb[j][kk][0] for j in idx], [mb[j][kk][1] for j in idx])}
             e['vielfalt'] = [len({k for f in F for k in B[f]['plan']}), len({k for f in F for k in V[f]['plan']})]
             out[satz + ':' + os.path.basename(pv)] = e
     json.dump(out, open(aus, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=1)
     for k, v in out.items():
         if k != 'hinweis':
-            print(k, v['geaenderte_plaene'], {a: b['diff'] for a, b in v.items() if isinstance(b, dict)}, 'Vielfalt', v['vielfalt'],
+            print(k, v['geaenderte_plaene'], {a: b['diff'] for a, b in v.items() if isinstance(b, dict) and 'diff' in b}, 'Vielfalt', v['vielfalt'],
                   'Abdeckung' if 'abd' in v else '', v.get('abd', {}).get('fassung', ''))
 
 
