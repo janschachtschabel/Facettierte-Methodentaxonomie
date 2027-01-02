@@ -1,0 +1,110 @@
+{
+ "zweck": "5-neu (d): lückenfeste Methodenwerte F1/F2 (d_falten.py) gegen heute an 400 WLO-Trainingsbeiträgen, Falten nach Anbieter, gemeinsame Beurteilung aller sechs Pläne je Beitrag in einem Aufruf; Bereich über Anbieter, 2.000 Ziehungen, Seed 42",
+ "vergleiche": {
+  "F1 gegen heute, Lesung Gs": {
+   "faelle": 400,
+   "anbieter": 94,
+   "plan_gleich": 59.5,
+   "mass1": [
+    -1.66,
+    -3.13,
+    -0.45
+   ],
+   "mass1_basis": 24.34,
+   "mass1_fassung": 22.68,
+   "passt_gut": [
+    -1.47,
+    -2.46,
+    -0.71
+   ],
+   "passt_gut_basis": 32.24,
+   "passt_gut_fassung": 30.77,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "F2 gegen heute, Lesung Gs": {
+   "faelle": 400,
+   "anbieter": 94,
+   "plan_gleich": 30.8,
+   "mass1": [
+    -0.33,
+    -2.11,
+    1.11
+   ],
+   "mass1_basis": 24.34,
+   "mass1_fassung": 24.01,
+   "passt_gut": [
+    -1.22,
+    -2.6,
+    0.19
+   ],
+   "passt_gut_basis": 32.24,
+   "passt_gut_fassung": 31.03,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "F1 gegen heute, Lesung Gg": {
+   "faelle": 400,
+   "anbieter": 94,
+   "plan_gleich": 66.2,
+   "mass1": [
+    -1.16,
+    -2.31,
+    0.0
+   ],
+   "mass1_basis": 24.83,
+   "mass1_fassung": 23.68,
+   "passt_gut": [
+    -0.93,
+    -1.81,
+    -0.28
+   ],
+   "passt_gut_basis": 34.21,
+   "passt_gut_fassung": 33.28,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "F2 gegen heute, Lesung Gg": {
+   "faelle": 400,
+   "anbieter": 94,
+   "plan_gleich": 33.2,
+   "mass1": [
+    0.83,
+    -1.02,
+    3.03
+   ],
+   "mass1_basis": 24.83,
+   "mass1_fassung": 25.66,
+   "passt_gut": [
+    -2.36,
+    -3.44,
+    -1.17
+   ],
+   "passt_gut_basis": 34.21,
+   "passt_gut_fassung": 31.84,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  },
+  "F2 gegen F1, Lesung Gs": {
+   "faelle": 400,
+   "anbieter": 94,
+   "plan_gleich": 36.0,
+   "mass1": [
+    1.32,
+    0.0,
+    2.66
+   ],
+   "mass1_basis": 22.68,
+   "mass1_fassung": 24.01,
+   "passt_gut": [
+    0.26,
+    -1.24,
+    1.81
+   ],
+   "passt_gut_basis": 30.77,
+   "passt_gut_fassung": 31.03,
+   "abdeckung_basis": 100.0,
+   "abdeckung_fassung": 100.0
+  }
+ }
+}
