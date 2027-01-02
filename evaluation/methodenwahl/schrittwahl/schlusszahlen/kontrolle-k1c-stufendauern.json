@@ -1,0 +1,46 @@
+{
+ "hinweis": "Mindestdauern je Bildungsstufe, Kontrolle K1c bestanden (2.1.2027): Elementar, 25-%-Punkt der Phasenminuten (Methode allein, passt gut, ab 30 Fällen), Trainingsabläufe ohne die 3.000 Messabläufe; übrige Methoden Katalog × 0,4, mindestens 2 Minuten.",
+ "stufen": {
+  "elementar": {
+   "methoden": {
+    "ablaufkarten": 3,
+    "ampelspiel": 4,
+    "anfangs-abschlussritual": 1,
+    "bedingung-veraendern": 3,
+    "begriffe-verkoerpern": 2,
+    "bewegungslied-geschichte": 2,
+    "bewegungsspiel-signal": 2,
+    "bild-leitfrage": 2,
+    "bildkarten-zuordnung": 3,
+    "blitzlicht": 2,
+    "chorsprechen": 2,
+    "demonstration-nachmachen": 2,
+    "ergebnissicherung-plenum": 2,
+    "figurenimpuls": 2,
+    "gebundene-musik-rhythmus": 2,
+    "gestaltungsaufgabe-gruppen": 4,
+    "handlungsbegleitendes-sprechen": 2,
+    "kontrastvergleich": 2,
+    "korrektives-feedback": 2,
+    "kriterien-kartensortierung": 5,
+    "lehrgespraech": 3,
+    "lernen-am-modell": 2,
+    "materialarbeit-enaktiv": 3,
+    "musik-bewegung-hoeren": 2,
+    "partnerarbeit": 4,
+    "partneruebung-rollenwechsel": 4,
+    "redestabrunde": 3,
+    "rollenspiel": 4,
+    "silben-rhythmus-klatschen": 2,
+    "sinneserkundung": 2,
+    "stilleuebung": 2,
+    "storytelling": 3,
+    "vbe": 3,
+    "vermutungen-sammeln": 2,
+    "vorhersage-aufgabe": 2
+   },
+   "verhaeltnis": 0.4,
+   "mindestens": 2
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "zweck": "Kontrolle 1 (K1c, 969 zurückgehaltene Elementar-Abläufe) mit der Auswertung von 7.6 (eval76.py); Läufe kontrolle-heute, kontrolle-K1c.",
+ "ablaeufe": 969,
+ "abdeckung_gemeinsam": 99.8,
+ "stand": {
+  "heute-a": {
+   "gefunden": 10.559,
+   "gut_plan": 0.752,
+   "phase": 23.426,
+   "si": 6.295,
+   "methoden": 2.506,
+   "passt_gut": 30.12,
+   "si_ukd2": 1.44,
+   "si_uebrige": 4.85,
+   "si_ukd2_urteil": {
+    "passt_gut": 0,
+    "passt_teils": 6,
+    "passt_nicht": 7,
+    "ohne": 1
+   }
+  },
+  "K1c-a": {
+   "gefunden": 21.781,
+   "gut_plan": 1.727,
+   "phase": 0.0,
+   "si": 8.772,
+   "methoden": 4.166,
+   "passt_gut": 41.52,
+   "si_ukd2": 0.31,
+   "si_uebrige": 8.46,
+   "si_ukd2_urteil": {
+    "passt_gut": 0,
+    "passt_teils": 3,
+    "passt_nicht": 0,
+    "ohne": 0
+   }
+  }
+ },
+ "gegen_heute": {
+  "K1c-a": {
+   "plan_gleich": 5.0,
+   "gefunden": [
+    11.22,
+    9.35,
+    13.18
+   ],
+   "gut_plan": [
+    0.97,
+    0.91,
+    1.04
+   ],
+   "phase": [
+    -23.43,
+    -26.01,
+    -20.74
+   ],
+   "si": [
+    2.48,
+    1.03,
+    4.02
+   ],
+   "passt_gut": [
+    11.4,
+    9.24,
+    13.46
+   ]
+  }
+ },
+ "regel": {
+  "gefunden_gesichert_besser": true,
+  "gut_plan_gesichert_besser": true,
+  "passt_gut_nicht_gesichert_schlechter": true,
+  "stummer_impuls_hoechstens_15": true,
+  "uebrige_stufen_plangleich": "2582 von 2582 (Trainingsabläufe, 7.6b)",
+  "bestanden": true
+ }
+}
