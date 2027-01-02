@@ -61,8 +61,20 @@ def tab(rows):
                         'anteil_stunde': q(a_st), 'anteil_zugeordnet': q(a_zu), 'minuten': q(mi), 'ohne_phase': sum(1 for x in mi if x == 0)})
         out[kid] = {'faelle': len(rr), 'nicht_zugeordnet_anteil_median': round(float(np.median([100 * (r[4] - r[5]) / r[4] for r in rr])), 1), 'schritte': sch}
     return out
+def erster(rows):
+    out = {}
+    for kid in K:
+        rr = [r for r in rows if r[0] == kid]
+        if not rr: continue
+        s = K[kid][0]
+        out[kid] = {'faelle': len(rr), 'schritt': s['id'], 'heute_normiert': round(heute(kid)[0], 1), 'minuten_bei_45_heute_etwa': round(45 * heute(kid)[0] / 100, 1),
+                    'anteil_stunde': q([100 * r[3][0] / r[4] for r in rr]), 'anteil_zugeordnet': q([100 * r[3][0] / r[5] for r in rr if r[5] > 0]), 'minuten': q([r[3][0] for r in rr]),
+                    'dauer': q([r[2] for r in rr])}
+    return out
+r4050 = [r for r in R if r[2] is not None and 40 <= r[2] <= 50]
 erg = {'zaehlung': dict(Z), 'alle': tab(R), 'nach_stundenlaenge': {b: tab([r for r in R if r[1] == b]) for b in ('bis 50', '51 bis 75', 'über 75')},
-       'faelle_je_stundenlaenge': dict(collections.Counter(r[1] for r in R))}
+       'faelle_je_stundenlaenge': dict(collections.Counter(r[1] for r in R)),
+       'erster_schritt_40_bis_50_minuten': {'faelle': len(r4050), 'dauer_verteilung': dict(sorted(collections.Counter(r[2] for r in r4050).items())), 'je_kette': erster(r4050)}}
 # Anteile oder feste Minuten: je Kette und Schritt (ab 30 Fällen in jedem Band) Streuung der Mediane über die drei Bänder,
 # relativ zum Mittel (max/min − 1), für Anteil und Minuten.
 st_a, st_m = [], []
@@ -76,4 +88,4 @@ erg['anteile_oder_minuten'] = {'schritte': len(st_a), 'anteil_max_durch_min_minu
                                'minuten_max_durch_min_minus_1_median': round(float(np.median(st_m)), 2) if st_m else None,
                                'hinweis': 'kleiner = über die Stundenlängen stabiler; je Schritt Mediane der drei Bänder, nur Ketten mit mindestens 30 Fällen je Band und Schritten mit Median > 0 in allen Bändern'}
 json.dump(erg, open(AUS, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-print(json.dumps({'zaehlung': erg['zaehlung'], 'baender': erg['faelle_je_stundenlaenge'], 'anteile_oder_minuten': erg['anteile_oder_minuten']}, ensure_ascii=False))
+print(json.dumps({'e4050': {k: (v['faelle'], v['anteil_stunde']['median'], v['minuten']) for k, v in erg['erster_schritt_40_bis_50_minuten']['je_kette'].items()}, 'zaehlung': erg['zaehlung'], 'baender': erg['faelle_je_stundenlaenge'], 'anteile_oder_minuten': erg['anteile_oder_minuten']}, ensure_ascii=False))

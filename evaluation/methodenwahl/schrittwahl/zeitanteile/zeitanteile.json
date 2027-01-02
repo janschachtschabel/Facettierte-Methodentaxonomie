@@ -10,7 +10,8 @@
   "anteil_zugeordnet": "Minuten des Schritts / Minuten aller zugeordneten Phasen, in %; vergleichbar mit heute_normiert (zeitanteil je Kette auf 100, fehlende Anteile nach der Lernfunktion wie zeitverteilung.ts)",
   "minuten": "Minuten des Schritts",
   "ohne_phase": "Fälle, in denen dem Schritt keine Phase zugeordnet ist (Anteil 0)",
-  "stundenlaenge": "aus der Dauer der Anfrage: bis 50, 51 bis 75, über 75 Minuten"
+  "stundenlaenge": "aus der Dauer der Anfrage: bis 50, 51 bis 75, über 75 Minuten",
+  "erster_schritt_40_bis_50_minuten": "nur Abläufe mit 40 bis 50 Minuten Dauer (alle gezählten haben 45), erster Schritt je Kette: Anteil an der Stunde, Anteil an den zugeordneten Minuten, Minuten; minuten_bei_45_heute_etwa = 45 × heutiger Anteil (ohne Mindestzeit und Rundung der App)"
  },
  "zaehlung": {
   "faelle": 27826,
@@ -16627,5 +16628,901 @@
   "anteil_max_durch_min_minus_1_median": 0.2,
   "minuten_max_durch_min_minus_1_median": 1.3,
   "hinweis": "kleiner = über die Stundenlängen stabiler; je Schritt Mediane der drei Bänder, nur Ketten mit mindestens 30 Fällen je Band und Schritten mit Median > 0 in allen Bändern"
- }
+ },
+ "erster_schritt_40_bis_50_minuten": {
+  "faelle": 3250,
+  "dauer_verteilung": {
+   "45": 3250
+  },
+  "je_kette": {
+   "konzeptaufbau": {
+    "faelle": 690,
+    "schritt": "k1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 17.8
+    },
+    "anteil_zugeordnet": {
+     "median": 15.2,
+     "p25": 13.2,
+     "p75": 20.5
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "prozedur": {
+    "faelle": 51,
+    "schritt": "p1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 11.1
+    },
+    "anteil_zugeordnet": {
+     "median": 33.3,
+     "p25": 25.0,
+     "p75": 41.9
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 5.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "problemloesen": {
+    "faelle": 76,
+    "schritt": "q1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 17.8
+    },
+    "anteil_zugeordnet": {
+     "median": 22.0,
+     "p25": 16.7,
+     "p75": 29.6
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "faktenwissen": {
+    "faelle": 13,
+    "schritt": "f1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 11.1
+    },
+    "anteil_zugeordnet": {
+     "median": 20.0,
+     "p25": 17.9,
+     "p75": 21.7
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 5.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "fuenf-e": {
+    "faelle": 15,
+    "schritt": "e1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 17.8,
+     "p25": 13.3,
+     "p75": 20.0
+    },
+    "anteil_zugeordnet": {
+     "median": 25.0,
+     "p25": 21.5,
+     "p75": 27.4
+    },
+    "minuten": {
+     "median": 8.0,
+     "p25": 6.0,
+     "p75": 9.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "pbl-siebensprung": {
+    "faelle": 1,
+    "schritt": "pbl1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 12.1,
+     "p25": 12.1,
+     "p75": 12.1
+    },
+    "anteil_zugeordnet": {
+     "median": 18.6,
+     "p25": 18.6,
+     "p75": 18.6
+    },
+    "minuten": {
+     "median": 8.0,
+     "p25": 8.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "direkte-instruktion": {
+    "faelle": 192,
+    "schritt": "di1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 15.6
+    },
+    "anteil_zugeordnet": {
+     "median": 21.7,
+     "p25": 17.4,
+     "p75": 29.4
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "kooperatives-lernen": {
+    "faelle": 144,
+    "schritt": "ko1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.2,
+     "p75": 12.8
+    },
+    "anteil_zugeordnet": {
+     "median": 13.4,
+     "p25": 10.7,
+     "p75": 19.2
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.8,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "produktion": {
+    "faelle": 87,
+    "schritt": "pd1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 15.4
+    },
+    "anteil_zugeordnet": {
+     "median": 14.7,
+     "p25": 12.5,
+     "p75": 18.6
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 7.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "projektlernen": {
+    "faelle": 4,
+    "schritt": "pr1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 14.4,
+     "p25": 10.7,
+     "p75": 18.9
+    },
+    "anteil_zugeordnet": {
+     "median": 22.5,
+     "p25": 18.9,
+     "p75": 26.6
+    },
+    "minuten": {
+     "median": 6.5,
+     "p25": 5.0,
+     "p75": 8.5
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "urteilsbildung": {
+    "faelle": 269,
+    "schritt": "u1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 15.6
+    },
+    "anteil_zugeordnet": {
+     "median": 16.1,
+     "p25": 13.1,
+     "p75": 22.0
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 7.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "fertigkeit-bewegung": {
+    "faelle": 74,
+    "schritt": "b1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 13.0,
+     "p25": 8.9,
+     "p75": 20.0
+    },
+    "anteil_zugeordnet": {
+     "median": 15.7,
+     "p25": 11.6,
+     "p75": 22.2
+    },
+    "minuten": {
+     "median": 6.5,
+     "p25": 5.0,
+     "p75": 9.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "kondition-training": {
+    "faelle": 1,
+    "schritt": "t1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 35.5,
+     "p25": 35.5,
+     "p75": 35.5
+    },
+    "anteil_zugeordnet": {
+     "median": 55.0,
+     "p25": 55.0,
+     "p75": 55.0
+    },
+    "minuten": {
+     "median": 11.0,
+     "p25": 11.0,
+     "p75": 11.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "vollstaendige-handlung": {
+    "faelle": 176,
+    "schritt": "h1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 13.4,
+     "p25": 8.9,
+     "p75": 17.8
+    },
+    "anteil_zugeordnet": {
+     "median": 15.5,
+     "p25": 11.7,
+     "p75": 21.1
+    },
+    "minuten": {
+     "median": 8.0,
+     "p25": 5.0,
+     "p75": 9.2
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "experiment": {
+    "faelle": 128,
+    "schritt": "x1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 17.8,
+     "p25": 11.1,
+     "p75": 22.2
+    },
+    "anteil_zugeordnet": {
+     "median": 20.0,
+     "p25": 12.8,
+     "p75": 23.7
+    },
+    "minuten": {
+     "median": 8.0,
+     "p25": 5.0,
+     "p75": 10.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "sprechen": {
+    "faelle": 72,
+    "schritt": "s1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 26.7
+    },
+    "anteil_zugeordnet": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 26.7
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 12.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "text-medienanalyse": {
+    "faelle": 106,
+    "schritt": "tma1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 15.6
+    },
+    "anteil_zugeordnet": {
+     "median": 17.4,
+     "p25": 14.7,
+     "p75": 24.1
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.2,
+     "p75": 7.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "diagnostizieren-foerdern": {
+    "faelle": 1,
+    "schritt": "dif1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 0.0,
+     "p25": 0.0,
+     "p75": 0.0
+    },
+    "anteil_zugeordnet": {
+     "median": 0.0,
+     "p25": 0.0,
+     "p75": 0.0
+    },
+    "minuten": {
+     "median": 0.0,
+     "p25": 0.0,
+     "p75": 0.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "design-zyklus": {
+    "faelle": 4,
+    "schritt": "des1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 10.6,
+     "p75": 13.9
+    },
+    "anteil_zugeordnet": {
+     "median": 14.2,
+     "p25": 13.6,
+     "p75": 17.4
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.8,
+     "p75": 6.2
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "erfahrung": {
+    "faelle": 17,
+    "schritt": "er1",
+    "heute_normiert": 12.0,
+    "minuten_bei_45_heute_etwa": 5.4,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 20.0
+    },
+    "anteil_zugeordnet": {
+     "median": 36.4,
+     "p25": 27.3,
+     "p75": 45.5
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 9.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "simulation": {
+    "faelle": 37,
+    "schritt": "si1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 13.5
+    },
+    "anteil_zugeordnet": {
+     "median": 15.7,
+     "p25": 13.8,
+     "p75": 20.0
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "rezeption": {
+    "faelle": 69,
+    "schritt": "re1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 17.8
+    },
+    "anteil_zugeordnet": {
+     "median": 25.0,
+     "p25": 20.8,
+     "p75": 36.7
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 9.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "aufgabenbasiert": {
+    "faelle": 5,
+    "schritt": "tb1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 11.9
+    },
+    "anteil_zugeordnet": {
+     "median": 13.9,
+     "p25": 13.5,
+     "p75": 14.0
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 10.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "quellenarbeit": {
+    "faelle": 101,
+    "schritt": "qa1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 14.5
+    },
+    "anteil_zugeordnet": {
+     "median": 16.3,
+     "p25": 13.3,
+     "p75": 22.7
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "peer-review-feedback": {
+    "faelle": 2,
+    "schritt": "pr1x",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 15.6,
+     "p25": 13.3,
+     "p75": 17.8
+    },
+    "anteil_zugeordnet": {
+     "median": 45.1,
+     "p25": 30.1,
+     "p75": 60.0
+    },
+    "minuten": {
+     "median": 7.0,
+     "p25": 6.0,
+     "p75": 8.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "pruefungsvorbereitung": {
+    "faelle": 1,
+    "schritt": "pv1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 15.6,
+     "p25": 15.6,
+     "p75": 15.6
+    },
+    "anteil_zugeordnet": {
+     "median": 24.1,
+     "p25": 24.1,
+     "p75": 24.1
+    },
+    "minuten": {
+     "median": 7.0,
+     "p25": 7.0,
+     "p75": 7.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "sel-regulation": {
+    "faelle": 1,
+    "schritt": "sel1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 11.1
+    },
+    "anteil_zugeordnet": {
+     "median": 15.2,
+     "p25": 15.2,
+     "p75": 15.2
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 5.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "erkundung": {
+    "faelle": 5,
+    "schritt": "ek1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 22.2,
+     "p25": 11.1,
+     "p75": 22.2
+    },
+    "anteil_zugeordnet": {
+     "median": 50.0,
+     "p25": 29.4,
+     "p75": 66.7
+    },
+    "minuten": {
+     "median": 10.0,
+     "p25": 5.0,
+     "p75": 10.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "recherche": {
+    "faelle": 1,
+    "schritt": "rc1",
+    "heute_normiert": 15.0,
+    "minuten_bei_45_heute_etwa": 6.8,
+    "anteil_stunde": {
+     "median": 22.2,
+     "p25": 22.2,
+     "p75": 22.2
+    },
+    "anteil_zugeordnet": {
+     "median": 37.0,
+     "p25": 37.0,
+     "p75": 37.0
+    },
+    "minuten": {
+     "median": 10.0,
+     "p25": 10.0,
+     "p75": 10.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "entscheiden": {
+    "faelle": 3,
+    "schritt": "ge1",
+    "heute_normiert": 20.0,
+    "minuten_bei_45_heute_etwa": 9.0,
+    "anteil_stunde": {
+     "median": 13.3,
+     "p25": 12.2,
+     "p75": 17.8
+    },
+    "anteil_zugeordnet": {
+     "median": 20.8,
+     "p25": 19.2,
+     "p75": 33.1
+    },
+    "minuten": {
+     "median": 10.0,
+     "p25": 7.5,
+     "p75": 10.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "anwendung-sicherung-transfer": {
+    "faelle": 436,
+    "schritt": "ast1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 13.3
+    },
+    "anteil_zugeordnet": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 15.6
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 7.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "abgleich-einzelpruefung": {
+    "faelle": 340,
+    "schritt": "aepr1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 8.9,
+     "p75": 15.6
+    },
+    "anteil_zugeordnet": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 16.8
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.0,
+     "p75": 7.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "diagnose-nachsteuerung": {
+    "faelle": 2,
+    "schritt": "dnst1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 10.0,
+     "p75": 12.2
+    },
+    "anteil_zugeordnet": {
+     "median": 12.5,
+     "p25": 12.2,
+     "p75": 12.9
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 4.5,
+     "p75": 5.5
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   },
+   "sicherung-vor-anwendung": {
+    "faelle": 126,
+    "schritt": "sva1",
+    "heute_normiert": 10.0,
+    "minuten_bei_45_heute_etwa": 4.5,
+    "anteil_stunde": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 11.1
+    },
+    "anteil_zugeordnet": {
+     "median": 11.1,
+     "p25": 11.1,
+     "p75": 11.6
+    },
+    "minuten": {
+     "median": 5.0,
+     "p25": 5.0,
+     "p75": 5.0
+    },
+    "dauer": {
+     "median": 45.0,
+     "p25": 45.0,
+     "p75": 45.0
+    }
+   }
+  }
+ },
+ "hinweise": [
+  "Die 17 % im ersten Bericht für „bis 50 Minuten“ waren der Anteil an den zugeordneten Minuten, nicht an der Stunde. Bei genau 45 Minuten (3.250 Abläufe) hat der erste Schritt im Mittel über die Ketten einen Median von 11,6 % der Stunde (Quartile 9,9 und 16,2) und 5,3 Minuten (4,6 und 7,7), heute 11,0 %.",
+  "In den meisten Ketten ist der Median bei 45 Minuten genau 5 Minuten; vollständige Handlung und Experiment liegen bei 8 Minuten (Quartile 5 und 9 bzw. 5 und 10)."
+ ]
 }
