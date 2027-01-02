@@ -38,7 +38,7 @@ for k in V:
     if k=='a': continue
     out[k+'_gegen_a']={x:d(V[k],V['a'],z,n) for x,(z,n) in {'mass4':('m4','n'),'mass4s':('m4s','n'),'passt_gut':('gut','beu'),'stummer_impuls':('si','eins'),'kette_passend':('ko','eins')}.items()}
     out[k+'_gegen_a']['kette_gleich_a']=round(100*np.mean([V[k][f]['kid']==V['a'][f]['kid'] for f in fs]),1)
-# Kette nur an Abläufen, für die Lauf a einen Plan hat (ohne Plan: Elementarbereich, die App plant dort nicht)
+# Kette nur an Abläufen, für die Lauf a einen Plan hat (ohne Plan: im ersten Lauf mit matcher.zuordnen statt planeAblauf und ohne Stufe für B1; siehe betrieb_pa_eval.py)
 mit=[f for f in fs if V['a'][f]['n']>0]; ix=[rng.integers(0,len(mit),len(mit)) for _ in range(2000)]
 def qm(R,z):
     Z=np.array([R[f][z] for f in mit],float); b=[Z[i].mean() for i in ix]; return [round(100*Z.mean(),2),round(100*np.percentile(b,2.5),2),round(100*np.percentile(b,97.5),2)]

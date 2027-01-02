@@ -241,8 +241,992 @@
   "mit_plan_in_a": 908
  },
  "hinweise": [
-  "92 Abläufe des Elementarbereichs (B1) bekommen in allen drei Läufen keinen Plan, in c 102 (10 weitere aus B1, B2, B3, B7). Sie zählen in Maß 4 und passt gut nicht mit, weil sie keine Schritte haben; bei der Kette zählen sie in c als verfehlt.",
+  "Erster Lauf (ergebnis): messen.mts rief matcher.zuordnen direkt auf, nicht planeAblauf wie die App, und gab Abläufen des Elementarbereichs (B1) keine Stufe. So bekamen 92 Abläufe aus B1 in allen drei Läufen keinen Plan, in c 102. Das lag am Messaufbau, nicht an der App; berichtigt im Abschnitt mit_planeAblauf.",
   "Abdeckung von passt gut: a 58,4 %, b 55,2 %, c 54,8 %. b und c haben etwa 3,5 Punkte weniger beurteilte Planmethoden; nicht nachbeurteilt, passt gut von b und c gilt nur für den beurteilten Teil.",
   "In a und b ist die Kette vorgegeben; dort ist Kette gleich der besten annotierten immer erfüllt."
- ]
+ ],
+ "mit_planeAblauf": {
+  "aufbau": "wie ergebnis, aber geplant mit planeAblauf (packages/fmt-core/src/planung.ts) wie die App; B1 bekommt in a und b die Stufe elementar (Anfragefeld), in c liest die App die Stufe aus dem Text. Lesungen wiederverwendet. Messpatch: FMT_PLANE=1, FMT_B1_ELEMENTAR=1.",
+  "b1_unter_1000": 143,
+  "gruppen": {
+   "alle": {
+    "ablaeufe": 1000,
+    "mit_plan_in_a": 915,
+    "a": {
+     "mass4": [
+      20.33,
+      19.16,
+      21.46
+     ],
+     "mass4s": [
+      18.72,
+      17.56,
+      19.81
+     ],
+     "passt_gut": [
+      70.37,
+      68.71,
+      72.05
+     ],
+     "stummer_impuls": [
+      5.8,
+      4.4,
+      7.3
+     ],
+     "abdeckung_passt_gut": 58.3,
+     "ohne_plan": 85,
+     "planschritte": 4825,
+     "kette_gleich_beste": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "kette_passend": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "b": {
+     "mass4": [
+      18.8,
+      17.67,
+      19.86
+     ],
+     "mass4s": [
+      17.33,
+      16.22,
+      18.37
+     ],
+     "passt_gut": [
+      69.89,
+      68.09,
+      71.54
+     ],
+     "stummer_impuls": [
+      3.2,
+      2.2,
+      4.3
+     ],
+     "abdeckung_passt_gut": 55.2,
+     "ohne_plan": 85,
+     "planschritte": 4830,
+     "kette_gleich_beste": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "kette_passend": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "c": {
+     "mass4": [
+      18.79,
+      17.71,
+      19.83
+     ],
+     "mass4s": [
+      17.42,
+      16.36,
+      18.45
+     ],
+     "passt_gut": [
+      69.95,
+      68.27,
+      71.65
+     ],
+     "stummer_impuls": [
+      3.2,
+      2.2,
+      4.3
+     ],
+     "abdeckung_passt_gut": 54.3,
+     "ohne_plan": 51,
+     "planschritte": 4869,
+     "kette_gleich_beste": [
+      67.76,
+      64.7,
+      70.6
+     ],
+     "kette_passend": [
+      91.15,
+      89.29,
+      92.79
+     ]
+    },
+    "b_gegen_a": {
+     "mass4": [
+      -1.53,
+      -2.23,
+      -0.84
+     ],
+     "mass4s": [
+      -1.39,
+      -2.03,
+      -0.76
+     ],
+     "passt_gut": [
+      -0.48,
+      -1.66,
+      0.72
+     ],
+     "stummer_impuls": [
+      -2.6,
+      -3.9,
+      -1.3
+     ],
+     "kette_passend": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "c_gegen_a": {
+     "mass4": [
+      -1.54,
+      -2.42,
+      -0.66
+     ],
+     "mass4s": [
+      -1.3,
+      -2.13,
+      -0.43
+     ],
+     "passt_gut": [
+      -0.42,
+      -1.85,
+      1.04
+     ],
+     "stummer_impuls": [
+      -2.6,
+      -4.0,
+      -1.2
+     ],
+     "kette_passend": [
+      -8.85,
+      -10.71,
+      -7.21
+     ]
+    }
+   },
+   "B2_bis_B7": {
+    "ablaeufe": 857,
+    "mit_plan_in_a": 856,
+    "a": {
+     "mass4": [
+      20.94,
+      19.84,
+      22.1
+     ],
+     "mass4s": [
+      19.31,
+      18.22,
+      20.44
+     ],
+     "passt_gut": [
+      70.76,
+      69.02,
+      72.39
+     ],
+     "stummer_impuls": [
+      6.07,
+      4.55,
+      7.7
+     ],
+     "abdeckung_passt_gut": 58.8,
+     "ohne_plan": 1,
+     "planschritte": 4603,
+     "kette_gleich_beste": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "kette_passend": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "b": {
+     "mass4": [
+      19.34,
+      18.25,
+      20.46
+     ],
+     "mass4s": [
+      17.86,
+      16.74,
+      18.94
+     ],
+     "passt_gut": [
+      70.16,
+      68.46,
+      71.86
+     ],
+     "stummer_impuls": [
+      3.27,
+      2.1,
+      4.55
+     ],
+     "abdeckung_passt_gut": 55.6,
+     "ohne_plan": 1,
+     "planschritte": 4608,
+     "kette_gleich_beste": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "kette_passend": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "c": {
+     "mass4": [
+      19.39,
+      18.32,
+      20.47
+     ],
+     "mass4s": [
+      18.03,
+      16.95,
+      19.1
+     ],
+     "passt_gut": [
+      70.03,
+      68.32,
+      71.7
+     ],
+     "stummer_impuls": [
+      3.15,
+      1.98,
+      4.32
+     ],
+     "abdeckung_passt_gut": 55.0,
+     "ohne_plan": 0,
+     "planschritte": 4560,
+     "kette_gleich_beste": [
+      68.22,
+      64.95,
+      71.26
+     ],
+     "kette_passend": [
+      92.52,
+      90.77,
+      94.16
+     ]
+    },
+    "b_gegen_a": {
+     "mass4": [
+      -1.61,
+      -2.34,
+      -0.92
+     ],
+     "mass4s": [
+      -1.45,
+      -2.16,
+      -0.8
+     ],
+     "passt_gut": [
+      -0.6,
+      -1.85,
+      0.57
+     ],
+     "stummer_impuls": [
+      -2.8,
+      -4.2,
+      -1.4
+     ],
+     "kette_passend": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "c_gegen_a": {
+     "mass4": [
+      -1.56,
+      -2.49,
+      -0.67
+     ],
+     "mass4s": [
+      -1.29,
+      -2.14,
+      -0.45
+     ],
+     "passt_gut": [
+      -0.73,
+      -2.27,
+      0.84
+     ],
+     "stummer_impuls": [
+      -2.92,
+      -4.43,
+      -1.4
+     ],
+     "kette_passend": [
+      -7.48,
+      -9.23,
+      -5.84
+     ]
+    }
+   },
+   "B1": {
+    "ablaeufe": 143,
+    "mit_plan_in_a": 59,
+    "a": {
+     "mass4": [
+      7.66,
+      4.27,
+      11.65
+     ],
+     "mass4s": [
+      6.31,
+      3.11,
+      10.0
+     ],
+     "passt_gut": [
+      60.91,
+      51.38,
+      69.64
+     ],
+     "stummer_impuls": [
+      4.2,
+      1.4,
+      7.69
+     ],
+     "abdeckung_passt_gut": 49.5,
+     "ohne_plan": 84,
+     "planschritte": 222,
+     "kette_gleich_beste": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "kette_passend": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "b": {
+     "mass4": [
+      7.66,
+      4.21,
+      11.71
+     ],
+     "mass4s": [
+      6.31,
+      3.03,
+      9.85
+     ],
+     "passt_gut": [
+      63.55,
+      53.73,
+      72.14
+     ],
+     "stummer_impuls": [
+      2.8,
+      0.7,
+      5.59
+     ],
+     "abdeckung_passt_gut": 48.2,
+     "ohne_plan": 84,
+     "planschritte": 222,
+     "kette_gleich_beste": [
+      100.0,
+      100.0,
+      100.0
+     ],
+     "kette_passend": [
+      100.0,
+      100.0,
+      100.0
+     ]
+    },
+    "c": {
+     "mass4": [
+      10.03,
+      7.03,
+      13.36
+     ],
+     "mass4s": [
+      8.41,
+      5.57,
+      11.67
+     ],
+     "passt_gut": [
+      68.61,
+      61.54,
+      75.61
+     ],
+     "stummer_impuls": [
+      3.5,
+      0.7,
+      6.99
+     ],
+     "abdeckung_passt_gut": 44.3,
+     "ohne_plan": 51,
+     "planschritte": 309,
+     "kette_gleich_beste": [
+      61.02,
+      49.15,
+      72.88
+     ],
+     "kette_passend": [
+      71.19,
+      59.32,
+      83.05
+     ]
+    },
+    "b_gegen_a": {
+     "mass4": [
+      0.0,
+      -1.29,
+      1.27
+     ],
+     "mass4s": [
+      0.0,
+      -1.29,
+      1.27
+     ],
+     "passt_gut": [
+      2.64,
+      0.21,
+      5.52
+     ],
+     "stummer_impuls": [
+      -1.4,
+      -3.5,
+      0.0
+     ],
+     "kette_passend": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "c_gegen_a": {
+     "mass4": [
+      2.37,
+      -1.51,
+      5.99
+     ],
+     "mass4s": [
+      2.11,
+      -1.67,
+      5.71
+     ],
+     "passt_gut": [
+      7.7,
+      0.31,
+      15.77
+     ],
+     "stummer_impuls": [
+      -0.7,
+      -2.81,
+      1.4
+     ],
+     "kette_passend": [
+      -28.81,
+      -40.68,
+      -16.95
+     ]
+    }
+   }
+  },
+  "einzelphase_und_leer": {
+   "a": {
+    "elementar | phase:zeit": 84,
+    "primar | phase:zeit": 1
+   },
+   "b": {
+    "elementar | phase:zeit": 84,
+    "primar | phase:zeit": 1
+   },
+   "c": {
+    "elementar | phase:zeit": 51
+   }
+  },
+  "einzelphase_zeit_budget_minuten": {
+   "a": {
+    "15 bis 20": 33,
+    "bis 10": 39,
+    "über 20": 13
+   },
+   "b": {
+    "15 bis 20": 33,
+    "bis 10": 39,
+    "über 20": 13
+   },
+   "c": {
+    "15 bis 20": 12,
+    "bis 10": 39
+   }
+  },
+  "je_stufe_gegen_ersten_lauf": {
+   "primar": {
+    "ablaeufe": 148,
+    "a": {
+     "plan_gleich": 99.3,
+     "mass4_neu": [
+      18.54,
+      15.96,
+      21.05
+     ],
+     "mass4_alt": [
+      18.49,
+      15.93,
+      20.99
+     ],
+     "mass4_neu_gegen_alt": [
+      0.05,
+      0.0,
+      0.15
+     ],
+     "passt_gut_neu_gegen_alt": [
+      -0.13,
+      -0.43,
+      0.0
+     ],
+     "kette_gleich_alt": 99.3
+    },
+    "b": {
+     "plan_gleich": 99.3,
+     "mass4_neu": [
+      17.65,
+      15.03,
+      20.23
+     ],
+     "mass4_alt": [
+      17.6,
+      14.96,
+      20.18
+     ],
+     "mass4_neu_gegen_alt": [
+      0.05,
+      0.0,
+      0.15
+     ],
+     "passt_gut_neu_gegen_alt": [
+      -0.14,
+      -0.45,
+      0.0
+     ],
+     "kette_gleich_alt": 99.3
+    },
+    "c": {
+     "plan_gleich": 96.6,
+     "mass4_neu": [
+      16.94,
+      14.25,
+      19.45
+     ],
+     "mass4_alt": [
+      16.62,
+      14.02,
+      19.16
+     ],
+     "mass4_neu_gegen_alt": [
+      0.32,
+      -0.26,
+      1.06
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.1,
+      -0.38,
+      0.73
+     ],
+     "kette_gleich_alt": 96.6
+    }
+   },
+   "erwachsenenbildung": {
+    "ablaeufe": 154,
+    "a": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      18.12,
+      15.67,
+      20.56
+     ],
+     "mass4_alt": [
+      18.12,
+      15.67,
+      20.56
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "b": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      15.18,
+      12.83,
+      17.52
+     ],
+     "mass4_alt": [
+      15.18,
+      12.83,
+      17.52
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "c": {
+     "plan_gleich": 98.7,
+     "mass4_neu": [
+      15.48,
+      13.1,
+      17.92
+     ],
+     "mass4_alt": [
+      15.62,
+      13.21,
+      18.11
+     ],
+     "mass4_neu_gegen_alt": [
+      -0.14,
+      -0.44,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      -0.25,
+      -0.87,
+      0.07
+     ],
+     "kette_gleich_alt": 98.7
+    }
+   },
+   "berufsbildung": {
+    "ablaeufe": 139,
+    "a": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      22.5,
+      19.72,
+      25.27
+     ],
+     "mass4_alt": [
+      22.5,
+      19.72,
+      25.27
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "b": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      22.24,
+      19.41,
+      25.1
+     ],
+     "mass4_alt": [
+      22.24,
+      19.41,
+      25.1
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "c": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      24.42,
+      21.73,
+      27.15
+     ],
+     "mass4_alt": [
+      24.42,
+      21.73,
+      27.15
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    }
+   },
+   "sek2": {
+    "ablaeufe": 135,
+    "a": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      22.7,
+      19.66,
+      25.5
+     ],
+     "mass4_alt": [
+      22.7,
+      19.66,
+      25.5
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "b": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      20.7,
+      18.07,
+      23.26
+     ],
+     "mass4_alt": [
+      20.7,
+      18.07,
+      23.26
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "c": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      20.26,
+      17.5,
+      22.82
+     ],
+     "mass4_alt": [
+      20.26,
+      17.5,
+      22.82
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    }
+   },
+   "sek1": {
+    "ablaeufe": 147,
+    "a": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      22.41,
+      19.5,
+      25.49
+     ],
+     "mass4_alt": [
+      22.41,
+      19.5,
+      25.49
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "b": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      21.1,
+      18.23,
+      24.27
+     ],
+     "mass4_alt": [
+      21.1,
+      18.23,
+      24.27
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "c": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      20.05,
+      17.49,
+      23.08
+     ],
+     "mass4_alt": [
+      20.05,
+      17.49,
+      23.08
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    }
+   },
+   "hochschule": {
+    "ablaeufe": 134,
+    "a": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      21.94,
+      19.31,
+      24.57
+     ],
+     "mass4_alt": [
+      21.94,
+      19.31,
+      24.57
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "b": {
+     "plan_gleich": 100.0,
+     "mass4_neu": [
+      19.78,
+      17.3,
+      22.27
+     ],
+     "mass4_alt": [
+      19.78,
+      17.3,
+      22.27
+     ],
+     "mass4_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "kette_gleich_alt": 100.0
+    },
+    "c": {
+     "plan_gleich": 99.3,
+     "mass4_neu": [
+      19.95,
+      17.6,
+      22.32
+     ],
+     "mass4_alt": [
+      19.87,
+      17.52,
+      22.25
+     ],
+     "mass4_neu_gegen_alt": [
+      0.08,
+      0.0,
+      0.27
+     ],
+     "passt_gut_neu_gegen_alt": [
+      0.22,
+      0.0,
+      0.7
+     ],
+     "kette_gleich_alt": 99.3
+    }
+   }
+  },
+  "hinweise": [
+   "Einzelphase heißt: planeAblauf gibt statt eines Ablaufs Vorschläge für eine Phase zurück. Alle Fälle hier haben den Grund zeit (Ablauf länger als das Budget oder ein Schritt bleibt aus Zeitmangel offen), keiner den Grund wort.",
+   "In a und b ist der annotierte Ablauf vorgegeben; im Elementarbereich passt er in 84 von 143 Fällen nicht in die Zeit (39 mit höchstens 10 Minuten, 33 mit 15 bis 20, 13 mit mehr als 20). In c wählt die App selbst und plant in 92 von 143 Fällen einen Ablauf; 51 bleiben Einzelphase (39 mit höchstens 10 Minuten, 12 mit 15 bis 20).",
+   "Einzelphasen haben keine Planschritte und gehen in Maß 4, 4s und passt gut nicht ein; beim Ablauf zählen nur Fälle mit Plan in a, ein Fall ohne Plan in c zählt dort als verfehlt.",
+   "B1 allein: nur 59 Fälle mit Plan in a, Bereiche entsprechend weit. c gegen a ist dort nicht derselbe Fallbestand an Planschritten (c plant 33 Fälle mehr), die Differenzen von Maß 4 und passt gut in B1 sind daher kein reiner Lesefehler.",
+   "B2 bis B7: Pläne zu 96,6 bis 100 % gleich wie im ersten Lauf, Maß 4 je Stufe unverändert (größte Abweichung +0,3 Punkte, nicht gesichert).",
+   "Abdeckung passt gut: alle a 58,3 %, b 55,2 %, c 54,3 %; B1 a 49,5 %, b 48,2 %, c 44,3 %. Nicht nachbeurteilt."
+  ]
+ }
 }
