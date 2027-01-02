@@ -1,0 +1,101 @@
+{
+ "hinweis": "V1a: Elementgewichte mit Vorzeichenbindung (Passung >= 0, Widerspruch <= 0) je Falte neu gelernt (falten-v1a), Messstand da76d36d mit data/elementgewichte.json in V1a-Fassung, gegen da76d36d mit falten-a2 (WB0/TB0). Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Anbieter bzw. Ablauf, Seed 42. Gemeinsames Urteil claude-sonnet-5-5, 358 von 359 geänderten Beiträgen. Nur Zählungen und Maße.",
+ "vorzeichen_je_falte": {
+  "merkmale": 99,
+  "falsches_vorzeichen_vorher": [
+   73,
+   76,
+   75,
+   75,
+   71
+  ],
+  "falsches_vorzeichen_nachher": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "merkmale_mit_gewicht_nachher": [
+   45,
+   46,
+   47,
+   47,
+   47
+  ],
+  "ganz_auf_null": [
+   54,
+   53,
+   52,
+   52,
+   52
+  ],
+  "ein_gewicht_auf_null": [
+   32,
+   30,
+   35,
+   32,
+   35
+  ]
+ },
+ "wlo": {
+  "plaene": 359,
+  "mass1": [
+   0.49,
+   -0.31,
+   1.56
+  ],
+  "passt_gut_gemeinsam": [
+   -0.05,
+   -0.5,
+   0.49
+  ],
+  "passt_gut_bisher": [
+   -0.46,
+   -1.04,
+   0.2
+  ],
+  "abdeckung_prozent": 98.37,
+  "stummer_impuls": [
+   -0.36,
+   -1.41,
+   0.46
+  ],
+  "vielfalt": [
+   182,
+   185
+  ]
+ },
+ "ablaeufe": {
+  "plaene": 745,
+  "mass4": [
+   0.03,
+   -0.17,
+   0.24
+  ],
+  "mass4s": [
+   -0.01,
+   -0.22,
+   0.2
+  ],
+  "mass1": [
+   0.04,
+   -0.19,
+   0.27
+  ],
+  "passt_gut": [
+   -0.23,
+   -0.58,
+   0.13
+  ],
+  "stummer_impuls": [
+   -1.63,
+   -2.1,
+   -1.13
+  ],
+  "vielfalt": [
+   208,
+   212
+  ]
+ }
+}
