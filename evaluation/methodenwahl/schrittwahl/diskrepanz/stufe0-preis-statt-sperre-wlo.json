@@ -1,0 +1,112 @@
+{
+ "hinweis": "Preis statt Sperre, Stufe 0 an 1.113 WLO-Trainingsbeiträgen mit Text gegen 1fa89670 ohne Schalter. Differenz in Punkten [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Anbieter, gepaart, Seed 42. passt gut: gemeinsames Urteil (gemeinsam.py, claude-sonnet-5-5: je geänderter Beitrag alle Methoden von Basis, P1h und P2h in einem Aufruf; 196 Beiträge, 1.138 Paare). Nur Maße.",
+ "ohne_urteile": {
+  "P1": {
+   "plaene": 181,
+   "schritte_prozent": 5.3,
+   "mass1": [
+    -0.37,
+    -0.75,
+    0.24
+   ],
+   "stummer_impuls": [
+    -0.09,
+    -0.29,
+    0.0
+   ],
+   "vielfalt": [
+    183,
+    180
+   ]
+  },
+  "P1h": {
+   "plaene": 109,
+   "schritte_prozent": 3.1,
+   "mass1": [
+    -0.24,
+    -0.63,
+    0.2
+   ],
+   "stummer_impuls": [
+    -0.09,
+    -0.29,
+    0.0
+   ],
+   "vielfalt": [
+    183,
+    183
+   ]
+  },
+  "P2": {
+   "plaene": 230,
+   "schritte_prozent": 6.5,
+   "mass1": [
+    -0.18,
+    -0.56,
+    0.32
+   ],
+   "stummer_impuls": [
+    -0.09,
+    -0.29,
+    0.0
+   ],
+   "vielfalt": [
+    183,
+    181
+   ]
+  },
+  "P2h": {
+   "plaene": 196,
+   "mass1": [
+    0.24,
+    -0.21,
+    0.74
+   ],
+   "stummer_impuls": [
+    -0.36,
+    -0.69,
+    0.0
+   ],
+   "vielfalt": [
+    183,
+    184
+   ]
+  }
+ },
+ "passt_gut_gemeinsam": {
+  "P1h": {
+   "gemeinsam": [
+    0.02,
+    -0.18,
+    0.28
+   ],
+   "bisher": [
+    -0.09,
+    -0.41,
+    0.33
+   ]
+  },
+  "P2h": {
+   "gemeinsam": [
+    0.28,
+    0.06,
+    0.55
+   ],
+   "bisher": [
+    0.26,
+    -0.19,
+    0.78
+   ]
+  }
+ },
+ "P2h_rein_raus": {
+  "rein": [
+   228,
+   24.6
+  ],
+  "raus": [
+   228,
+   18.4
+  ]
+ }
+}
