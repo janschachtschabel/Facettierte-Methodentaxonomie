@@ -1,15 +1,33 @@
 /**
- * Alternative Zusammenstellungen für dieselben Angaben (Paket 7). Der Kern liefert je Variantennummer einen Ablauf
- * („Anderer Vorschlag“); hier werden daraus bis zu drei verschiedene gesammelt, Doppelte und der aktuelle Ablauf fallen
+ * Anderer Vorschlag für dieselben Angaben. Zuerst der zweite Plan des Kerns: Er nimmt für ein Merkmal, das die Anfrage offen
+ * lässt, einen Wert an (zweiter-plan.ts). Gibt es keinen, liefert der Kern je Variantennummer einen Ablauf; hier werden daraus bis zu drei verschiedene gesammelt, Doppelte und der aktuelle Ablauf fallen
  * weg. Nichts wird übernommen, bis die Lehrkraft eine Zusammenstellung wählt.
  */
-import type { Arrangement, ArrangementNode, Baustein, MatchResult } from '@fmt/core';
+import type { Arrangement, ArrangementNode, Baustein, MatchResult, ZweiterPlan } from '@fmt/core';
 import { getMainSequence } from './arrangementOps.js';
 
 export interface Zusammenstellung {
   variante: number;
   result: MatchResult;
   arrangement: Arrangement;
+  /** Angenommenes Merkmal, das die Anfrage offen lässt: der Grund für diesen zweiten Plan (Kern, zweiter-plan.ts). */
+  annahme?: { merkmal: string; wert: string };
+}
+
+/** Der zweite Plan des Kerns als Zusammenstellung; leer, wenn es keinen gibt oder er schon der aktuelle Ablauf ist. */
+export function alsZusammenstellung(z: ZweiterPlan | null, aktuell: Arrangement): Zusammenstellung[] {
+  if (!z || z.ergebnis.modus !== 'ablauf' || !z.ergebnis.arrangement || ablaufSchluessel(z.ergebnis.arrangement) === ablaufSchluessel(aktuell)) return [];
+  return [{ variante: 0, result: z.ergebnis, arrangement: z.ergebnis.arrangement, annahme: { merkmal: z.merkmalName, wert: z.wertName } }];
+}
+
+/** Führt eine Suche in Schritten aus und lässt dazwischen die Oberfläche arbeiten; null, sobald `abgebrochen` gilt. */
+export async function inSchritten<T>(lauf: Generator<void, T>, abgebrochen: () => boolean = () => false): Promise<T | null> {
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 0));
+    if (abgebrochen()) return null;
+    const r = lauf.next();
+    if (r.done) return r.value;
+  }
 }
 
 /** Vergleichsschlüssel eines Ablaufs: die Knoten des Ablaufs ohne Namen und Kontext. */

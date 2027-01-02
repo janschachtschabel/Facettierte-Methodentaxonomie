@@ -290,16 +290,16 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(within(screen.getByRole('table')).getAllByRole('row').length).toBe(rowsBefore);
   });
 
-  it('ein Musterablauf ersetzt den vorherigen Vorschlag samt Hinweis und „Alternative Zusammenstellungen“', () => {
+  it('ein Musterablauf ersetzt den vorherigen Vorschlag samt Hinweis und „Anderer Vorschlag“', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten');
     expect(screen.getByText(/Vorschlag für deinen Ablauf/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Alternative Zusammenstellungen zeigen/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Anderen Vorschlag zeigen/ })).toBeTruthy();
     zuSchritt(1);
     fireEvent.click(screen.getAllByRole('button', { name: /^Musterablauf:/ })[0]);
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(screen.queryByText(/Vorschlag für deinen Ablauf/)).toBeNull();
-    expect(screen.queryByRole('button', { name: /Alternative Zusammenstellungen zeigen/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Anderen Vorschlag zeigen/ })).toBeNull();
   });
 
   it('kehrt aus „Differenzierung“ mit dem eigenen Ablauf in Schritt 3 zurück', () => {
@@ -941,6 +941,25 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     zuSchritt(1);
     expect(screen.getByText('Warum dieser Vorschlag?')).toBeTruthy();
   });
+
+  it('„Anderen Vorschlag zeigen“ nennt die angenommene offene Angabe; Übernehmen setzt den zweiten Plan ein', async () => {
+    const felder = { ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'sachinformation', hauptarbeitsform: 'zuhoeren-erarbeiten', stundenfunktion: 'erarbeitung' };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => ({ ok: true, status: 200, json: async () => (url === '/api/text-signals' ? { felder } : {}) }))
+    );
+    renderPlanner();
+    fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Photosynthese Biologie Klasse 8, 45 Minuten' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Ablauf vorschlagen/ }));
+    await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
+    fireEvent.click(screen.getByRole('button', { name: /Anderen Vorschlag zeigen/ }));
+    expect(screen.getByText(/welche offene Angabe/)).toBeTruthy();
+    expect(await screen.findByText(/Angenommen: .+ „.+“/, {}, { timeout: 15000 })).toBeTruthy();
+    expect(within(screen.getByRole('list', { name: 'Unterschiede zum aktuellen Ablauf' })).getAllByRole('listitem').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Diesen Ablauf übernehmen' }));
+    expect(screen.getByText(/Anderer Vorschlag übernommen\. Angenommen:/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Diesen Ablauf übernehmen' })).toBeNull();
+  }, 25000);
 
   it('KI-Weg: die strukturierten Angaben samt Ergänzungen aus „Fehlt noch“ gehen neben dem Text an /assistant/translate', async () => {
     const bodies: Record<string, unknown>[] = [];

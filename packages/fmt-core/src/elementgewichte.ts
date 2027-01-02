@@ -185,6 +185,8 @@ export function hilfePassung(e: Elementwahl | undefined, stunde: Stundenwerte): 
 
 /** Name eines Merkmals am Element zu einem Namen an der Stunde (oder er selbst). */
 export const merkmalAmElement = (feld: string) => NAME[feld] ?? feld;
+/** Wert eines Merkmals der Stunde, wie er am Element heißt. */
+export const wertAmElement = (feld: string, wert: string) => WERT[merkmalAmElement(feld)]?.[wert] ?? wert;
 
 /** Fehlertext für das Anfragefeld merkmale ({Merkmal: Wert oder Werte}) oder null. */
 export function merkmaleFehler(e: Elementwahl, wert: unknown): string | null {

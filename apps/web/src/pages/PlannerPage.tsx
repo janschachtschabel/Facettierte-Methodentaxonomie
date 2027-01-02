@@ -22,6 +22,7 @@ import {
   datenFuerStufe,
   methodenJeStufe,
   pruefeAblauf,
+  sucheZweitenPlan,
   brauchtVorlage,
   wunschAusText
 } from '@fmt/core';
@@ -69,7 +70,7 @@ import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste
 import { TeilgruppenBahnen } from '../components/baukasten/TeilgruppenBahnen.js';
 import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
-import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
+import { alsZusammenstellung, alternativeZusammenstellungen, inSchritten, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { rangfolgeFuer, sozialformenFuer, tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { methodeFuerSozialform, schrittIdFuer, SOZIALFORM_LABEL } from '../planner/sozialformSchritt.js';
@@ -501,7 +502,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   // Arbeitsfläche (Paket 7): Blätter, Auswahl, Alternativen, Tausch und Entscheidungen zu Abweichungen.
   const [detailBlatt, setDetailBlatt] = useState(false);
   const schmal = useSchmal();
-  const [alternativen, setAlternativen] = useState<Zusammenstellung[] | null>(null);
+  const [alternativen, setAlternativen] = useState<Zusammenstellung[] | 'sucht' | null>(null);
+  const alternativenLauf = useRef(0);
   const [tauschFuer, setTauschFuer] = useState<string | null>(null);
   // Freiwillige Sozialform je Phase (Kettenschritt → Sozialform), geht in jede Anfrage an den Kern mit.
   const [sozialformJeSchritt, setSozialformJeSchritt] = useState<Record<string, string>>({});
@@ -946,6 +948,11 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
 
   /** Everything that is keyed by the steps of the current flow; a new flow starts without it. */
+  /** Blendet „Anderer Vorschlag“ aus und bricht eine laufende Suche ab. */
+  const schliesseAlternativen = () => {
+    alternativenLauf.current++;
+    setAlternativen(null);
+  };
   const resetFlowDerived = () => {
     setThematicRows(null);
     setEntwurfAnfrage(undefined);
@@ -965,6 +972,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     setGeladeneAngaben(null);
     setAbgelehnt(new Set());
     setTauschFuer(null);
+    schliesseAlternativen();
   };
 
   const subgroups = activeSubgroups(groups);
@@ -2118,23 +2126,29 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     fokusAufPhase();
   };
 
-  /** Alternative Zusammenstellungen: bis zu drei verschiedene Abläufe des Kerns für dieselben Angaben. */
-  const zeigeAlternativen = () => {
-    if (alternativen) {
-      setAlternativen(null);
-      return;
-    }
+  /**
+   * Anderer Vorschlag: der Plan, an dem eine angenommene, in der Anfrage offene Angabe am meisten ändert. Ohne einen solchen
+   * bis zu drei gleichwertige Abläufe des Kerns.
+   */
+  const zeigeAlternativen = async () => {
+    if (alternativen) return schliesseAlternativen();
+    const nr = ++alternativenLauf.current;
     const request = buildStructuredMatchRequest();
-    setAlternativen(alternativeZusammenstellungen((v) => planeAblauf(matcher, { ...request, variante: v }).ergebnis, arrangement));
+    setAlternativen('sucht');
+    const zweiter = matchResult ? await inSchritten(sucheZweitenPlan(matcher, bundle, request, matchResult), () => nr !== alternativenLauf.current) : null;
+    if (nr !== alternativenLauf.current) return;
+    const liste = alsZusammenstellung(zweiter, arrangement);
+    setAlternativen(liste.length ? liste : alternativeZusammenstellungen((v) => planeAblauf(matcher, { ...request, variante: v }).ergebnis, arrangement));
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
     setMatchResult(z.result);
     setLeseStand(leseStandJetzt());
     setArrangement(z.arrangement);
     resetFlowDerived();
-    setAlternativen(null);
     setFocusedStepKey(null);
-    setMatchNotice(`Alternative Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
+    setMatchNotice(
+      z.annahme ? `Anderer Vorschlag übernommen. Angenommen: ${z.annahme.merkmal} „${z.annahme.wert}“.` : `Anderer Vorschlag übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`
+    );
     spurenNeuPruefen();
     fokusAufPhase();
   };
@@ -3397,7 +3411,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   {matchResult?.modus === 'ablauf' && (
                     <div className="bk-aktionen" style={{ marginTop: 'var(--s5)' }}>
                       <button type="button" className="bk-btn bk-btn--klein" aria-expanded={Boolean(alternativen)} onClick={zeigeAlternativen}>
-                        Alternative Zusammenstellungen zeigen
+                        Anderen Vorschlag zeigen
                       </button>
                     </div>
                   )}
@@ -3408,7 +3422,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       name={methodName}
                       verwirft={!otherProposalSafe}
                       onUebernehmen={uebernimmZusammenstellung}
-                      onSchliessen={() => setAlternativen(null)}
+                      onSchliessen={schliesseAlternativen}
                     />
                   )}
                 </div>

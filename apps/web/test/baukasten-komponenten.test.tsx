@@ -362,18 +362,29 @@ describe('Alternativen', () => {
     const onUebernehmen = vi.fn();
     const liste = [zus(1, arr([['a', 10], ['c', 20]])), zus(3, arr([['d', 10], ['b', 20]])), zus(4, arr([['e', 30]]))];
     render(<Alternativen aktuell={arr([['a', 10], ['b', 20]])} liste={liste} name={(k) => k.toUpperCase()} verwirft={false} onUebernehmen={onUebernehmen} onSchliessen={() => {}} />);
-    expect(screen.getAllByRole('listitem', { name: /^Zusammenstellung \d$/ })).toHaveLength(3);
-    const erste = screen.getByRole('listitem', { name: 'Zusammenstellung 1' });
+    expect(screen.getAllByRole('listitem', { name: /^Vorschlag \d$/ })).toHaveLength(3);
+    const erste = screen.getByRole('listitem', { name: 'Vorschlag 1' });
     expect(within(erste).getByRole('list', { name: 'Unterschiede zum aktuellen Ablauf' }).textContent).toContain('Phase 2: C statt B');
     expect(screen.queryByText(/ersetzt deinen bearbeiteten Ablauf/)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Zusammenstellung 2 übernehmen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vorschlag 2 übernehmen' }));
     expect(onUebernehmen).toHaveBeenCalledWith(liste[1]);
   });
 
-  it('warnt, wenn Übernehmen eigene Arbeit verwirft; ohne weitere Zusammenstellung ein Satz', () => {
-    render(<Alternativen aktuell={arr([['a', 10]])} liste={[]} name={(k) => k} verwirft onUebernehmen={() => {}} onSchliessen={() => {}} />);
+  it('warnt, wenn Übernehmen eigene Arbeit verwirft; ohne anderen Ablauf ein Satz', () => {
+    const { rerender } = render(<Alternativen aktuell={arr([['a', 10]])} liste={[zus(1, arr([['b', 10]]))]} name={(k) => k} verwirft onUebernehmen={() => {}} onSchliessen={() => {}} />);
     expect(screen.getByText(/ersetzt deinen bearbeiteten Ablauf samt Teilgruppen-Anpassungen/)).toBeTruthy();
-    expect(screen.getByText(/keine weitere gleichwertige Zusammenstellung/)).toBeTruthy();
+    rerender(<Alternativen aktuell={arr([['a', 10]])} liste={[]} name={(k) => k} verwirft onUebernehmen={() => {}} onSchliessen={() => {}} />);
+    expect(screen.queryByText(/ersetzt deinen bearbeiteten Ablauf/)).toBeNull();
+    expect(screen.getByText(/keinen anderen gleichwertigen Ablauf/)).toBeTruthy();
+  });
+
+  it('nennt die Annahme des zweiten Plans; während der Suche steht ein Satz da', () => {
+    const z = { ...zus(0, arr([['c', 10]])), annahme: { merkmal: 'Sozialform', wert: 'Partnerarbeit' } };
+    const { rerender } = render(<Alternativen aktuell={arr([['a', 10]])} liste="sucht" name={(k) => k} verwirft={false} onUebernehmen={() => {}} onSchliessen={() => {}} />);
+    expect(screen.getByRole('status').textContent).toMatch(/welche offene Angabe/);
+    rerender(<Alternativen aktuell={arr([['a', 10]])} liste={[z]} name={(k) => k} verwirft={false} onUebernehmen={() => {}} onSchliessen={() => {}} />);
+    expect(screen.getByText(/Angenommen: Sozialform „Partnerarbeit“/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Diesen Ablauf übernehmen' })).toBeTruthy();
   });
 });
 
