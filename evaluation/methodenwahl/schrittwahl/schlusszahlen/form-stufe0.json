@@ -1,0 +1,925 @@
+{
+ "zweck": "Auftrag 1, Ursache Form, Stufe 0: bekannte Merkmale in verschiedener Übergabeform, gepaart gegen A1. Ohne Nachbeurteilung (Abdeckung von passt gut etwa 27 bis 58 %).",
+ "faelle": {
+  "wlo": "1.113 WLO-Trainingsbeiträge mit Text, Bereich über Anbieter",
+  "train": "3.000 Trainingsabläufe (Seed 42), Bereich über Abläufe"
+ },
+ "aufbau": "messen.mts (messpatch-form.diff), ganzer Plan, planeAblauf, Ablauf, Stufe und Fach vorgegeben, M1+text, Zeit wie angegeben; 2.000 Ziehungen, Seed 42, Bereich 95 %",
+ "fassungen": {
+  "A": "Felder wie bisher, alle bekannten Köpfe",
+  "A0": "A ohne Köpfe, die der Leser nicht hat",
+  "A1": "Form der Lesung: Felder nur für die neun, alle Köpfe als Verteilung (erster Wert, p = 1)",
+  "F7": "A1 + ansatz, anleitung, weltbezug, repraesentation, lernzielniveau, vorwissen, planungsprofil als Feld",
+  "F:<kopf>": "A1 + dieser Kopf als Feld",
+  "Mw": "A1 mit allen bekannten Werten je Kopf in der Verteilung",
+  "F7Mw": "F7 + Mw"
+ },
+ "ergebnis": {
+  "wlo": {
+   "faelle": 1113,
+   "gruppen": 174,
+   "laeufe": {
+    "A": {
+     "mass1": [
+      29.17,
+      26.86,
+      31.94
+     ],
+     "passt_gut": [
+      52.74,
+      50.38,
+      54.35
+     ],
+     "abdeckung_passt_gut": 32.2,
+     "plan_gleich_A1": 21.7
+    },
+    "A0": {
+     "mass1": [
+      24.0,
+      22.06,
+      25.95
+     ],
+     "passt_gut": [
+      49.97,
+      45.99,
+      52.63
+     ],
+     "abdeckung_passt_gut": 29.8,
+     "plan_gleich_A1": 26.7
+    },
+    "A1": {
+     "mass1": [
+      22.17,
+      19.88,
+      24.88
+     ],
+     "passt_gut": [
+      48.14,
+      44.76,
+      50.76
+     ],
+     "abdeckung_passt_gut": 26.5,
+     "plan_gleich_A1": 100.0
+    },
+    "F7": {
+     "mass1": [
+      23.63,
+      21.75,
+      25.64
+     ],
+     "passt_gut": [
+      49.51,
+      45.72,
+      52.21
+     ],
+     "abdeckung_passt_gut": 29.5,
+     "plan_gleich_A1": 28.9
+    },
+    "F:ansatz": {
+     "mass1": [
+      22.23,
+      20.01,
+      24.82
+     ],
+     "passt_gut": [
+      47.97,
+      44.66,
+      50.45
+     ],
+     "abdeckung_passt_gut": 26.6,
+     "plan_gleich_A1": 84.4
+    },
+    "F:anleitung": {
+     "mass1": [
+      22.35,
+      20.1,
+      25.14
+     ],
+     "passt_gut": [
+      48.35,
+      45.11,
+      50.89
+     ],
+     "abdeckung_passt_gut": 26.5,
+     "plan_gleich_A1": 74.2
+    },
+    "F:weltbezug": {
+     "mass1": [
+      22.17,
+      19.88,
+      24.88
+     ],
+     "passt_gut": [
+      48.06,
+      44.7,
+      50.72
+     ],
+     "abdeckung_passt_gut": 26.5,
+     "plan_gleich_A1": 98.9
+    },
+    "F:repraesentation": {
+     "mass1": [
+      22.17,
+      19.88,
+      24.88
+     ],
+     "passt_gut": [
+      48.14,
+      44.76,
+      50.76
+     ],
+     "abdeckung_passt_gut": 26.5,
+     "plan_gleich_A1": 99.5
+    },
+    "F:lernzielniveau": {
+     "mass1": [
+      22.17,
+      19.88,
+      24.88
+     ],
+     "passt_gut": [
+      48.17,
+      44.79,
+      50.78
+     ],
+     "abdeckung_passt_gut": 26.4,
+     "plan_gleich_A1": 97.4
+    },
+    "F:vorwissen": {
+     "mass1": [
+      21.92,
+      19.75,
+      24.49
+     ],
+     "passt_gut": [
+      48.02,
+      44.63,
+      50.75
+     ],
+     "abdeckung_passt_gut": 26.4,
+     "plan_gleich_A1": 97.9
+    },
+    "F:planungsprofil": {
+     "mass1": [
+      24.24,
+      22.43,
+      26.57
+     ],
+     "passt_gut": [
+      49.48,
+      45.68,
+      52.51
+     ],
+     "abdeckung_passt_gut": 29.8,
+     "plan_gleich_A1": 41.5
+    },
+    "Mw": {
+     "mass1": [
+      22.59,
+      20.39,
+      25.4
+     ],
+     "passt_gut": [
+      48.5,
+      44.99,
+      51.26
+     ],
+     "abdeckung_passt_gut": 27.2,
+     "plan_gleich_A1": 77.8
+    },
+    "F7Mw": {
+     "mass1": [
+      23.93,
+      22.05,
+      26.0
+     ],
+     "passt_gut": [
+      49.64,
+      45.84,
+      52.24
+     ],
+     "abdeckung_passt_gut": 29.7,
+     "plan_gleich_A1": 27.8
+    },
+    "F:planungsprofil,anleitung": {
+     "mass1": [
+      24.24,
+      22.45,
+      26.49
+     ],
+     "passt_gut": [
+      49.74,
+      46.1,
+      52.37
+     ],
+     "abdeckung_passt_gut": 29.7,
+     "plan_gleich_A1": 31.4
+    }
+   },
+   "gegen_A1": {
+    "A": {
+     "mass1": [
+      7.0,
+      5.28,
+      8.58
+     ],
+     "passt_gut": [
+      4.6,
+      2.48,
+      6.97
+     ]
+    },
+    "A0": {
+     "mass1": [
+      1.83,
+      0.08,
+      3.1
+     ],
+     "passt_gut": [
+      1.83,
+      -0.33,
+      3.29
+     ]
+    },
+    "F7": {
+     "mass1": [
+      1.46,
+      -0.36,
+      2.85
+     ],
+     "passt_gut": [
+      1.37,
+      -0.65,
+      2.66
+     ]
+    },
+    "F:ansatz": {
+     "mass1": [
+      0.06,
+      -0.4,
+      0.36
+     ],
+     "passt_gut": [
+      -0.17,
+      -0.93,
+      0.43
+     ]
+    },
+    "F:anleitung": {
+     "mass1": [
+      0.18,
+      -0.07,
+      0.58
+     ],
+     "passt_gut": [
+      0.22,
+      -0.28,
+      0.83
+     ]
+    },
+    "F:weltbezug": {
+     "mass1": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut": [
+      -0.07,
+      -0.19,
+      0.0
+     ]
+    },
+    "F:repraesentation": {
+     "mass1": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "F:lernzielniveau": {
+     "mass1": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "passt_gut": [
+      0.03,
+      -0.11,
+      0.21
+     ]
+    },
+    "F:vorwissen": {
+     "mass1": [
+      -0.24,
+      -0.64,
+      0.0
+     ],
+     "passt_gut": [
+      -0.12,
+      -0.44,
+      0.19
+     ]
+    },
+    "F:planungsprofil": {
+     "mass1": [
+      2.07,
+      0.42,
+      3.47
+     ],
+     "passt_gut": [
+      1.34,
+      -0.16,
+      2.67
+     ]
+    },
+    "Mw": {
+     "mass1": [
+      0.43,
+      0.0,
+      0.88
+     ],
+     "passt_gut": [
+      0.37,
+      -0.42,
+      1.05
+     ]
+    },
+    "F7Mw": {
+     "mass1": [
+      1.77,
+      0.22,
+      2.97
+     ],
+     "passt_gut": [
+      1.5,
+      -0.58,
+      2.84
+     ]
+    },
+    "F:planungsprofil,anleitung": {
+     "mass1": [
+      2.07,
+      0.59,
+      3.29
+     ],
+     "passt_gut": [
+      1.6,
+      -0.02,
+      2.77
+     ]
+    }
+   },
+   "gegen_F7": {
+    "F:planungsprofil": {
+     "mass1": [
+      0.61,
+      0.0,
+      1.68
+     ],
+     "passt_gut": [
+      -0.03,
+      -1.0,
+      1.21
+     ]
+    },
+    "F:planungsprofil,anleitung": {
+     "mass1": [
+      0.61,
+      0.19,
+      1.31
+     ],
+     "passt_gut": [
+      0.23,
+      -0.24,
+      0.94
+     ]
+    },
+    "F7Mw": {
+     "mass1": [
+      0.3,
+      -0.42,
+      1.13
+     ],
+     "passt_gut": [
+      0.13,
+      -0.51,
+      0.9
+     ]
+    }
+   },
+   "anteil_des_abstands_A0_A1_durch_F7": {
+    "mass1": 0.8,
+    "passt_gut": 0.75
+   }
+  },
+  "train": {
+   "faelle": 3000,
+   "gruppen": 3000,
+   "laeufe": {
+    "A": {
+     "mass4": [
+      20.4,
+      19.79,
+      21.03
+     ],
+     "mass4s": [
+      18.97,
+      18.37,
+      19.58
+     ],
+     "passt_gut": [
+      70.09,
+      69.14,
+      70.98
+     ],
+     "abdeckung_passt_gut": 57.8,
+     "plan_gleich_A1": 40.7
+    },
+    "A0": {
+     "mass4": [
+      20.4,
+      19.79,
+      21.03
+     ],
+     "mass4s": [
+      18.97,
+      18.37,
+      19.58
+     ],
+     "passt_gut": [
+      70.09,
+      69.14,
+      70.98
+     ],
+     "abdeckung_passt_gut": 57.8,
+     "plan_gleich_A1": 40.7
+    },
+    "A1": {
+     "mass4": [
+      18.1,
+      17.51,
+      18.72
+     ],
+     "mass4s": [
+      16.93,
+      16.35,
+      17.52
+     ],
+     "passt_gut": [
+      67.16,
+      66.22,
+      68.06
+     ],
+     "abdeckung_passt_gut": 55.5,
+     "plan_gleich_A1": 100.0
+    },
+    "F7": {
+     "mass4": [
+      20.15,
+      19.54,
+      20.76
+     ],
+     "mass4s": [
+      18.76,
+      18.16,
+      19.34
+     ],
+     "passt_gut": [
+      69.72,
+      68.79,
+      70.58
+     ],
+     "abdeckung_passt_gut": 57.8,
+     "plan_gleich_A1": 43.3
+    },
+    "F:ansatz": {
+     "mass4": [
+      18.08,
+      17.49,
+      18.69
+     ],
+     "mass4s": [
+      16.9,
+      16.34,
+      17.5
+     ],
+     "passt_gut": [
+      67.1,
+      66.16,
+      67.99
+     ],
+     "abdeckung_passt_gut": 55.5,
+     "plan_gleich_A1": 93.4
+    },
+    "F:anleitung": {
+     "mass4": [
+      18.1,
+      17.52,
+      18.7
+     ],
+     "mass4s": [
+      16.94,
+      16.37,
+      17.54
+     ],
+     "passt_gut": [
+      67.66,
+      66.69,
+      68.59
+     ],
+     "abdeckung_passt_gut": 54.9,
+     "plan_gleich_A1": 84.7
+    },
+    "F:weltbezug": {
+     "mass4": [
+      18.11,
+      17.52,
+      18.72
+     ],
+     "mass4s": [
+      16.94,
+      16.36,
+      17.54
+     ],
+     "passt_gut": [
+      67.32,
+      66.39,
+      68.23
+     ],
+     "abdeckung_passt_gut": 55.4,
+     "plan_gleich_A1": 97.2
+    },
+    "F:repraesentation": {
+     "mass4": [
+      18.1,
+      17.49,
+      18.71
+     ],
+     "mass4s": [
+      16.93,
+      16.34,
+      17.53
+     ],
+     "passt_gut": [
+      67.23,
+      66.29,
+      68.14
+     ],
+     "abdeckung_passt_gut": 55.4,
+     "plan_gleich_A1": 98.3
+    },
+    "F:lernzielniveau": {
+     "mass4": [
+      18.11,
+      17.52,
+      18.73
+     ],
+     "mass4s": [
+      16.94,
+      16.36,
+      17.54
+     ],
+     "passt_gut": [
+      67.21,
+      66.24,
+      68.14
+     ],
+     "abdeckung_passt_gut": 55.4,
+     "plan_gleich_A1": 97.2
+    },
+    "F:vorwissen": {
+     "mass4": [
+      18.1,
+      17.51,
+      18.71
+     ],
+     "mass4s": [
+      16.93,
+      16.34,
+      17.52
+     ],
+     "passt_gut": [
+      67.16,
+      66.22,
+      68.05
+     ],
+     "abdeckung_passt_gut": 55.5,
+     "plan_gleich_A1": 98.8
+    },
+    "F:planungsprofil": {
+     "mass4": [
+      20.22,
+      19.61,
+      20.83
+     ],
+     "mass4s": [
+      18.79,
+      18.22,
+      19.4
+     ],
+     "passt_gut": [
+      68.86,
+      67.96,
+      69.76
+     ],
+     "abdeckung_passt_gut": 58.5,
+     "plan_gleich_A1": 48.6
+    },
+    "Mw": {
+     "mass4": [
+      18.46,
+      17.88,
+      19.09
+     ],
+     "mass4s": [
+      17.23,
+      16.66,
+      17.84
+     ],
+     "passt_gut": [
+      67.34,
+      66.41,
+      68.26
+     ],
+     "abdeckung_passt_gut": 55.8,
+     "plan_gleich_A1": 82.5
+    },
+    "F7Mw": {
+     "mass4": [
+      20.2,
+      19.6,
+      20.82
+     ],
+     "mass4s": [
+      18.77,
+      18.18,
+      19.37
+     ],
+     "passt_gut": [
+      69.86,
+      68.92,
+      70.74
+     ],
+     "abdeckung_passt_gut": 57.7,
+     "plan_gleich_A1": 41.9
+    }
+   },
+   "gegen_A1": {
+    "A": {
+     "mass4": [
+      2.29,
+      1.94,
+      2.64
+     ],
+     "mass4s": [
+      2.04,
+      1.69,
+      2.37
+     ],
+     "passt_gut": [
+      2.93,
+      2.27,
+      3.54
+     ]
+    },
+    "A0": {
+     "mass4": [
+      2.29,
+      1.94,
+      2.64
+     ],
+     "mass4s": [
+      2.04,
+      1.69,
+      2.37
+     ],
+     "passt_gut": [
+      2.93,
+      2.27,
+      3.54
+     ]
+    },
+    "F7": {
+     "mass4": [
+      2.05,
+      1.71,
+      2.39
+     ],
+     "mass4s": [
+      1.83,
+      1.5,
+      2.15
+     ],
+     "passt_gut": [
+      2.56,
+      1.94,
+      3.14
+     ]
+    },
+    "F:ansatz": {
+     "mass4": [
+      -0.03,
+      -0.1,
+      0.05
+     ],
+     "mass4s": [
+      -0.03,
+      -0.1,
+      0.05
+     ],
+     "passt_gut": [
+      -0.06,
+      -0.22,
+      0.1
+     ]
+    },
+    "F:anleitung": {
+     "mass4": [
+      -0.01,
+      -0.11,
+      0.1
+     ],
+     "mass4s": [
+      0.01,
+      -0.08,
+      0.11
+     ],
+     "passt_gut": [
+      0.5,
+      0.26,
+      0.75
+     ]
+    },
+    "F:weltbezug": {
+     "mass4": [
+      0.01,
+      0.0,
+      0.03
+     ],
+     "mass4s": [
+      0.01,
+      0.0,
+      0.03
+     ],
+     "passt_gut": [
+      0.16,
+      0.07,
+      0.26
+     ]
+    },
+    "F:repraesentation": {
+     "mass4": [
+      0.0,
+      -0.03,
+      0.04
+     ],
+     "mass4s": [
+      0.0,
+      -0.03,
+      0.04
+     ],
+     "passt_gut": [
+      0.06,
+      -0.02,
+      0.15
+     ]
+    },
+    "F:lernzielniveau": {
+     "mass4": [
+      0.01,
+      0.0,
+      0.03
+     ],
+     "mass4s": [
+      0.01,
+      0.0,
+      0.03
+     ],
+     "passt_gut": [
+      0.05,
+      -0.04,
+      0.15
+     ]
+    },
+    "F:vorwissen": {
+     "mass4": [
+      0.0,
+      -0.05,
+      0.05
+     ],
+     "mass4s": [
+      0.0,
+      -0.05,
+      0.05
+     ],
+     "passt_gut": [
+      -0.0,
+      -0.07,
+      0.06
+     ]
+    },
+    "F:planungsprofil": {
+     "mass4": [
+      2.11,
+      1.76,
+      2.44
+     ],
+     "mass4s": [
+      1.86,
+      1.53,
+      2.19
+     ],
+     "passt_gut": [
+      1.7,
+      1.11,
+      2.29
+     ]
+    },
+    "Mw": {
+     "mass4": [
+      0.35,
+      0.19,
+      0.52
+     ],
+     "mass4s": [
+      0.3,
+      0.14,
+      0.46
+     ],
+     "passt_gut": [
+      0.18,
+      -0.11,
+      0.46
+     ]
+    },
+    "F7Mw": {
+     "mass4": [
+      2.1,
+      1.74,
+      2.44
+     ],
+     "mass4s": [
+      1.84,
+      1.5,
+      2.18
+     ],
+     "passt_gut": [
+      2.7,
+      2.04,
+      3.31
+     ]
+    }
+   },
+   "gegen_F7": {
+    "F:planungsprofil": {
+     "mass4": [
+      0.06,
+      -0.08,
+      0.22
+     ],
+     "mass4s": [
+      0.03,
+      -0.1,
+      0.18
+     ],
+     "passt_gut": [
+      -0.86,
+      -1.18,
+      -0.56
+     ]
+    },
+    "F7Mw": {
+     "mass4": [
+      0.04,
+      -0.11,
+      0.19
+     ],
+     "mass4s": [
+      0.01,
+      -0.13,
+      0.16
+     ],
+     "passt_gut": [
+      0.14,
+      -0.11,
+      0.4
+     ]
+    }
+   },
+   "anteil_des_abstands_A0_A1_durch_F7": {
+    "mass4": 0.9,
+    "mass4s": 0.9,
+    "passt_gut": 0.87
+   }
+  }
+ },
+ "hinweise": [
+  "Abläufe: F7 erklärt 90 % des Abstands A0 − A1 bei Maß 4, planungsprofil allein als Feld 92 %; die übrigen sechs Köpfe einzeln höchstens 0,03 Punkte.",
+  "WLO: A − A1 = 7,0 Punkte Maß 1, davon 5,2 durch Köpfe, die der Leser nicht hat, und 1,8 durch die Form. planungsprofil allein als Feld +2,07 (0,42 bis 3,47), F7 +1,46 (nicht gesichert)."
+ ]
+}

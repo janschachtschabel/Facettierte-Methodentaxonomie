@@ -1,0 +1,536 @@
+{
+ "zweck": "Planungsprofil aus der Bildungsstufe zählt in den Methodenwerten (Commit 84d5cce5, Schalter FMT_PROFIL_AUS_STUFE=aus stellt alt her): Stufe 0 an Trainingsdaten und einmalige Kontrolle an 1.000 zurückgehaltenen Abläufen und D2. Nur gemessen.",
+ "aufbau": {
+  "code": "84d5cce5 mit lokalem Messpatch messpatch-profil-kontrolle.diff (nur Messpunkte und Messskripte)",
+  "planung": "planeAblauf wie die App (FMT_PLANE=1), B1 mit Stufe elementar (FMT_B1_ELEMENTAR=1)",
+  "einstellung": "--leit=M1+text, Schrittwerte T1-m0.1-n0, Dauer dauer3, Merkmalsfaktoren g6/faktoren-a; D2 mit lesen_probe.mts (GeistBERT-Dev-Lesung) wie Schlusszahlen Teil 1",
+  "stufe0": "A1 (bekannte Werte in der Form der Lesung), 1.113 WLO-Trainingsbeiträge und 3.000 Trainingsabläufe (Seed 42)",
+  "kontrolle": "1.000 zurückgehaltene Abläufe (Auswahl Seed 42 wie betrieb-zurueckgehalten.json) mit den vorhandenen GeistBERT-Lesungen: ablauf_vorgegeben (gelesen, Ablauf, Stufe und Fach vorgegeben) und betrieb (alles gelesen); D2 (325): C_vorgegeben und betrieb",
+  "passt_gut": "Fälle, deren Plan sich in einem der Läufe ändert, gemeinsam nachbeurteilt (alle Methoden aller Pläne des Falls in einem Aufruf, gemischt, Seed 42; claude-sonnet-5-5, Aufwand niedrig): zurück 567 Abläufe, 4.593 Paare; D2 195 Fälle, 1.320 Paare; Abdeckung an diesen Fällen 100 %. Gleiche Pläne mit den vorhandenen Urteilen (gleich in an und aus). Absolute Werte von passt gut deshalb nicht mit früheren Tabellen vergleichbar, nur der gepaarte Unterschied.",
+  "bereich": "95 %, 2.000 Ziehungen, Seed 42; WLO und D2 über Anbieter, Abläufe über Abläufe"
+ },
+ "stufe0": {
+  "wlo": {
+   "an_gegen_aus": {
+    "faelle": 1113,
+    "plan_gleich": 45.6,
+    "mass1": [
+     2.19,
+     0.5,
+     3.5
+    ],
+    "mass1_an_aus": [
+     24.24,
+     22.05
+    ],
+    "passt_gut": [
+     1.31,
+     -0.17,
+     2.53
+    ],
+    "passt_gut_an_aus": [
+     49.44,
+     48.13
+    ]
+   },
+   "an_gegen_feld_planungsprofil": {
+    "faelle": 1113,
+    "plan_gleich": 93.5,
+    "mass1": [
+     0.0,
+     -0.54,
+     0.41
+    ],
+    "mass1_an_aus": [
+     24.24,
+     24.24
+    ],
+    "passt_gut": [
+     -0.04,
+     -0.47,
+     0.38
+    ],
+    "passt_gut_an_aus": [
+     49.44,
+     49.48
+    ]
+   },
+   "aus_gegen_A1_alt": {
+    "faelle": 1113,
+    "plan_gleich": 99.2,
+    "mass1": [
+     -0.12,
+     -0.3,
+     0.0
+    ],
+    "mass1_an_aus": [
+     22.05,
+     22.17
+    ],
+    "passt_gut": [
+     -0.01,
+     -0.14,
+     0.16
+    ],
+    "passt_gut_an_aus": [
+     48.13,
+     48.14
+    ]
+   },
+   "abdeckung_passt_gut_an": 29.6,
+   "abdeckung_passt_gut_aus": 26.4
+  },
+  "train": {
+   "an_gegen_aus": {
+    "faelle": 3000,
+    "plan_gleich": 48.7,
+    "mass4": [
+     2.12,
+     1.77,
+     2.44
+    ],
+    "mass4_an_aus": [
+     20.22,
+     18.09
+    ],
+    "mass4s": [
+     1.87,
+     1.53,
+     2.2
+    ],
+    "mass4s_an_aus": [
+     18.79,
+     16.92
+    ],
+    "passt_gut": [
+     1.72,
+     1.13,
+     2.31
+    ],
+    "passt_gut_an_aus": [
+     68.88,
+     67.17
+    ]
+   },
+   "an_gegen_feld_planungsprofil": {
+    "faelle": 3000,
+    "plan_gleich": 99.8,
+    "mass4": [
+     0.0,
+     -0.02,
+     0.02
+    ],
+    "mass4_an_aus": [
+     20.22,
+     20.22
+    ],
+    "mass4s": [
+     0.0,
+     -0.02,
+     0.02
+    ],
+    "mass4s_an_aus": [
+     18.79,
+     18.79
+    ],
+    "passt_gut": [
+     0.02,
+     -0.01,
+     0.06
+    ],
+    "passt_gut_an_aus": [
+     68.88,
+     68.86
+    ]
+   },
+   "aus_gegen_A1_alt": {
+    "faelle": 3000,
+    "plan_gleich": 100.0,
+    "mass4": [
+     -0.01,
+     -0.02,
+     0.0
+    ],
+    "mass4_an_aus": [
+     18.09,
+     18.1
+    ],
+    "mass4s": [
+     -0.01,
+     -0.02,
+     0.0
+    ],
+    "mass4s_an_aus": [
+     16.92,
+     16.93
+    ],
+    "passt_gut": [
+     0.0,
+     0.0,
+     0.01
+    ],
+    "passt_gut_an_aus": [
+     67.17,
+     67.16
+    ]
+   },
+   "abdeckung_passt_gut_an": 58.5,
+   "abdeckung_passt_gut_aus": 55.4
+  }
+ },
+ "kontrolle": {
+  "zurueckgehalten_1000": {
+   "ablauf_vorgegeben": {
+    "alle": {
+     "faelle": 1000,
+     "plan_gleich": 49.0,
+     "mass4": {
+      "an": 20.5,
+      "aus": 18.8,
+      "an_gegen_aus": [
+       1.7,
+       1.09,
+       2.33
+      ]
+     },
+     "mass4s": {
+      "an": 18.91,
+      "aus": 17.33,
+      "an_gegen_aus": [
+       1.58,
+       1.01,
+       2.14
+      ]
+     },
+     "passt_gut": {
+      "an": 51.07,
+      "aus": 48.24,
+      "an_gegen_aus": [
+       2.83,
+       1.95,
+       3.66
+      ]
+     },
+     "stummer_impuls": {
+      "an": 4.6,
+      "aus": 3.2,
+      "an_gegen_aus": [
+       1.4,
+       0.6,
+       2.3
+      ]
+     },
+     "abdeckung_passt_gut_an": 84.5,
+     "abdeckung_passt_gut_aus": 84.5
+    },
+    "B2_bis_B7": {
+     "faelle": 857,
+     "plan_gleich": 40.5,
+     "mass4": {
+      "an": 21.12,
+      "aus": 19.34,
+      "an_gegen_aus": [
+       1.78,
+       1.13,
+       2.44
+      ]
+     },
+     "mass4s": {
+      "an": 19.51,
+      "aus": 17.86,
+      "an_gegen_aus": [
+       1.65,
+       1.05,
+       2.27
+      ]
+     },
+     "passt_gut": {
+      "an": 50.73,
+      "aus": 47.82,
+      "an_gegen_aus": [
+       2.91,
+       2.04,
+       3.83
+      ]
+     },
+     "stummer_impuls": {
+      "an": 4.9,
+      "aus": 3.27,
+      "an_gegen_aus": [
+       1.63,
+       0.7,
+       2.68
+      ]
+     },
+     "abdeckung_passt_gut_an": 86.3,
+     "abdeckung_passt_gut_aus": 86.3
+    },
+    "B1_elementar": {
+     "faelle": 143,
+     "plan_gleich": 100.0,
+     "mass4": {
+      "an": 7.66,
+      "aus": 7.66,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "mass4s": {
+      "an": 6.31,
+      "aus": 6.31,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "passt_gut": {
+      "an": 63.55,
+      "aus": 63.55,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "stummer_impuls": {
+      "an": 2.8,
+      "aus": 2.8,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "abdeckung_passt_gut_an": 48.2,
+     "abdeckung_passt_gut_aus": 48.2
+    }
+   },
+   "betrieb": {
+    "alle": {
+     "faelle": 1000,
+     "plan_gleich": 52.8,
+     "mass4": {
+      "an": 20.23,
+      "aus": 18.79,
+      "an_gegen_aus": [
+       1.44,
+       0.82,
+       2.01
+      ]
+     },
+     "mass4s": {
+      "an": 18.65,
+      "aus": 17.42,
+      "an_gegen_aus": [
+       1.23,
+       0.66,
+       1.77
+      ]
+     },
+     "passt_gut": {
+      "an": 50.71,
+      "aus": 47.88,
+      "an_gegen_aus": [
+       2.83,
+       1.96,
+       3.64
+      ]
+     },
+     "stummer_impuls": {
+      "an": 5.0,
+      "aus": 3.2,
+      "an_gegen_aus": [
+       1.8,
+       0.9,
+       2.7
+      ]
+     },
+     "abdeckung_passt_gut_an": 83.5,
+     "abdeckung_passt_gut_aus": 83.5
+    },
+    "B2_bis_B7": {
+     "faelle": 857,
+     "plan_gleich": 44.9,
+     "mass4": {
+      "an": 20.92,
+      "aus": 19.39,
+      "an_gegen_aus": [
+       1.54,
+       0.9,
+       2.19
+      ]
+     },
+     "mass4s": {
+      "an": 19.34,
+      "aus": 18.03,
+      "an_gegen_aus": [
+       1.32,
+       0.74,
+       1.93
+      ]
+     },
+     "passt_gut": {
+      "an": 50.09,
+      "aus": 47.16,
+      "an_gegen_aus": [
+       2.93,
+       2.06,
+       3.87
+      ]
+     },
+     "stummer_impuls": {
+      "an": 5.25,
+      "aus": 3.15,
+      "an_gegen_aus": [
+       2.1,
+       1.05,
+       3.15
+      ]
+     },
+     "abdeckung_passt_gut_an": 86.1,
+     "abdeckung_passt_gut_aus": 86.1
+    },
+    "B1_elementar": {
+     "faelle": 143,
+     "plan_gleich": 100.0,
+     "mass4": {
+      "an": 10.03,
+      "aus": 10.03,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "mass4s": {
+      "an": 8.41,
+      "aus": 8.41,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "passt_gut": {
+      "an": 68.61,
+      "aus": 68.61,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "stummer_impuls": {
+      "an": 3.5,
+      "aus": 3.5,
+      "an_gegen_aus": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "abdeckung_passt_gut_an": 44.3,
+     "abdeckung_passt_gut_aus": 44.3
+    }
+   }
+  },
+  "d2_325": {
+   "C_vorgegeben": {
+    "faelle": 325,
+    "plan_gleich": 44.9,
+    "mass1": {
+     "an": 25.7,
+     "aus": 24.84,
+     "an_gegen_aus": [
+      0.86,
+      -0.98,
+      2.22
+     ]
+    },
+    "passt_gut": {
+     "an": 38.72,
+     "aus": 35.12,
+     "an_gegen_aus": [
+      3.6,
+      0.79,
+      5.41
+     ]
+    },
+    "stummer_impuls": {
+     "an": 2.46,
+     "aus": 1.85,
+     "an_gegen_aus": [
+      0.62,
+      -0.78,
+      1.81
+     ]
+    },
+    "abdeckung_passt_gut_an": 72.5,
+    "abdeckung_passt_gut_aus": 72.5,
+    "grossformen_unter_ersten_drei": {
+     "faelle": 44,
+     "an": 65.9,
+     "aus": 59.1,
+     "an_gegen_aus": [
+      6.82,
+      -4.0,
+      22.73
+     ]
+    }
+   },
+   "betrieb": {
+    "faelle": 325,
+    "plan_gleich": 47.7,
+    "mass1": {
+     "an": 25.27,
+     "aus": 24.63,
+     "an_gegen_aus": [
+      0.64,
+      -1.63,
+      2.05
+     ]
+    },
+    "passt_gut": {
+     "an": 37.82,
+     "aus": 33.61,
+     "an_gegen_aus": [
+      4.21,
+      1.09,
+      6.24
+     ]
+    },
+    "stummer_impuls": {
+     "an": 2.77,
+     "aus": 1.54,
+     "an_gegen_aus": [
+      1.23,
+      0.0,
+      2.55
+     ]
+    },
+    "abdeckung_passt_gut_an": 72.7,
+    "abdeckung_passt_gut_aus": 72.7,
+    "grossformen_unter_ersten_drei": {
+     "faelle": 44,
+     "an": 59.1,
+     "aus": 56.8,
+     "an_gegen_aus": [
+      2.27,
+      0.0,
+      7.5
+     ]
+    }
+   }
+  }
+ },
+ "regel": "einbauen, wenn in keinem Hauptmaß (Maß 1, Maß 4, passt gut) in C oder Betrieb gesichert schlechter und in mindestens einem gesichert besser",
+ "ergebnis_regel": "erfüllt: zurück Maß 4 und passt gut in beiden Läufen gesichert besser, D2 passt gut in beiden gesichert besser, Maß 1 nicht gesichert (+0,86 und +0,64), nirgends gesichert schlechter; Elementar unverändert (100 % gleiche Pläne).",
+ "hinweise": [
+  "Stummer Impuls steigt gesichert: zurück +1,4 (vorgegeben) und +1,8 Punkte (Betrieb), D2 Betrieb +1,23 (0,0 bis 2,55).",
+  "Großformen unter den ersten drei (D2, 44 Fälle): C +6,8 (−4,0 bis 22,7), Betrieb +2,3 (0,0 bis 7,5); nicht gesichert.",
+  "Stufe 0 gegen „planungsprofil als Feld“ (form-stufe0.json): WLO Maß 1 ±0,00, 93,5 % gleiche Pläne; Abläufe ±0,00, 99,8 % gleich."
+ ]
+}

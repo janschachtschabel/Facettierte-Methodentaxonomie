@@ -109,11 +109,57 @@ die Spanne von 95 %.
 
 **Wo die Form sich unterscheidet.** Sieben Merkmale sind als Angabe ein Feld der Anfrage und wirken in den Regeln der Methodenwahl: Ansatz, Anleitung,
 Weltbezug, Repräsentation, Lernzielniveau, Vorwissen und Planungsprofil. Gelesen gehen sie nur als Wahrscheinlichkeit in die Gewichte ein. Außerdem zählt bei
-bekannten Merkmalen jeder Wert, in der Form der Lesung nur der erste. Ob das den Abstand erklärt, ist noch nicht gemessen; geprüft wird es an
-Trainingsdaten.
+bekannten Merkmalen jeder Wert, in der Form der Lesung nur der erste. An Trainingsdaten (1.113 WLO-Beiträge, 3.000 Abläufe) wurde je eines davon wie eine
+Angabe übergeben, alles andere blieb in der Form der Lesung (`form-stufe0.json`):
+
+| Zusätzlich als Angabe | WLO: verwendete Methode | Abläufe: Planmethode kommt vor |
+|---|---|---|
+| nur Planungsprofil | +2,1 (0,4; 3,5) | +2,1 (1,8; 2,4) |
+| alle sieben | +1,5, nicht gesichert | +2,1 (gesichert) |
+| jedes der sechs anderen einzeln | −0,2 bis +0,2, keines gesichert | höchstens 0,0 |
+| alle bekannten Werte statt nur des ersten | +0,4, nicht gesichert | +0,4 (0,2; 0,5) |
+| zum Vergleich: alle bekannten Merkmale, die der Leser liefert, als Angabe | +1,8 (0,1; 3,1) | +2,3 (1,9; 2,6) |
+
+Der Abstand durch die Form liegt also fast ganz am **Planungsprofil**. Was daraus folgte, steht im nächsten Abschnitt.
 
 Einschränkungen: „Passt gut“ ist an den Abläufen nur zu 55 bis 58 % beurteilt und hier nicht ausgewiesen. Die Lesungen der echten Stunden stammen vom
 Entwicklungsstand des Lesers, der diese Stunden nicht gesehen hat. Daten: `lesefehler.json`.
+
+## Planungsprofil aus der Bildungsstufe
+
+Das Planungsprofil (Schule, Berufsschule, Hochschule, Erwachsenenbildung …) leitet die App aus der Bildungsstufe ab. Die gelernten Methodenwerte enthalten
+Gewichte dafür, sie zählten aber nur, wenn das Profil ausdrücklich angegeben war. Seit dieser Änderung zählt auch das abgeleitete Profil. Eine ausdrückliche
+Angabe hat Vorrang, ein nur angenommenes Profil (keine Stufe erkannt) zählt nicht. `FMT_PROFIL_AUS_STUFE=aus` stellt das alte Verhalten her.
+
+Einmalige Kontrolle, neu gegen alt, gepaart, geplant mit `planeAblauf`. Die Regel stand vorher fest: einbauen, wenn kein Hauptmaß gesichert schlechter und
+mindestens eines gesichert besser wird. Alte und neue Methoden wurden im selben Aufruf beurteilt (`claude-sonnet-5-5`).
+
+| | geänderte Pläne | Methode trifft | passt gut | stummer Impuls |
+|---|---:|---:|---:|---:|
+| 1.000 zurückgehaltene Abläufe, Ablauf vorgegeben | 51 % | +1,7 (1,1; 2,3) | +2,8 (2,0; 3,7) | +1,4 (0,6; 2,3) |
+| 1.000 zurückgehaltene Abläufe, Betrieb | 47 % | +1,4 (0,8; 2,0) | +2,8 (2,0; 3,6) | +1,8 (0,9; 2,7) |
+| 325 echte Stunden, Ablauf vorgegeben | 55 % | +0,9 (−1,0; 2,2) | +3,6 (0,8; 5,4) | +0,6 (−0,8; 1,8) |
+| 325 echte Stunden, Betrieb | 52 % | +0,6 (−1,6; 2,1) | +4,2 (1,1; 6,2) | +1,2 (0,0; 2,6) |
+
+- „Methode trifft“ heißt an den Abläufen: Die Planmethode kommt im Ablauf vor. An den echten Stunden heißt es: Die verwendete Methode steht im Plan.
+- Die Regel ist erfüllt. An den echten Stunden ist nur der Gewinn bei „passt gut“ gesichert.
+- **Preis:** Der stumme Impuls nimmt zu, im Betrieb von 3,2 auf 5,0 % der Pläne an den Abläufen und von 1,5 auf 2,8 % an den echten Stunden.
+- Im Elementarbereich (143 Abläufe) ändert sich kein Plan. Die gelernten Werte kennen dieses Profil nicht.
+- Großformen unter den ersten drei (44 Stunden): +6,8 (−4,0; 22,7) bei vorgegebenem Ablauf und +2,3 (0,0; 7,5) im Betrieb, nicht gesichert.
+- Die Tabellen der übrigen Abschnitte sind **vor** dieser Änderung gemessen. Zum Zusammenzählen eignen sich nur die gepaarten Unterschiede.
+
+Daten: `profil-aus-stufe.json`.
+
+## Was gefüllte Lücken bringen könnten
+
+An den 1.113 WLO-Trainingsbeiträgen gibt es zwei Lesungen derselben Kurzanfrage: eine strenge, aus der GeistBERT gelernt hat, und eine großzügige, die
+zusätzlich Werte aus dem Zusammenhang erschließt. Der Unterschied zeigt, was erschlossene Werte höchstens bringen. Im Median bleiben streng gelesen zwölf
+Merkmale offen, die großzügig gelesen belegt sind.
+
+- Die verwendete Methode steht dadurch nicht öfter im Plan: +0,1 (−0,9; 1,4), auch nicht bei Beiträgen mit vielen Lücken.
+- „Passt gut“ liegt je nach Form der Übergabe zwischen +0,1 und +2,7. Beurteilt sind dabei nur rund 30 % der Methoden, deshalb ist das noch kein Ergebnis.
+
+Daten: `gs-gg.json`.
 
 ## Großformen
 

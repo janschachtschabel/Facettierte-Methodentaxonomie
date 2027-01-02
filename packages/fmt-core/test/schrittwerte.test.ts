@@ -113,15 +113,15 @@ describe('Gewicht von Stunde und Schritt je Rolle des Schritts', () => {
   it('wirkt wie andere Gewichte in der Tabelle, in jeder genannten Rolle', () => {
     const alle = (stunde: number, schritt: number) => ({ haupt: { stunde, schritt }, rand: { stunde, schritt }, sicherung: { stunde, schritt } });
     schrittwahl.rollenFaktoren = {};
-    const halbeStunde = plan(0.5, 1);
-    const doppelterSchritt = plan(1, 2);
-    schrittwahl.rollenFaktoren = alle(0.5, 1);
-    expect(plan(1, 1)).toEqual(halbeStunde);
-    schrittwahl.rollenFaktoren = alle(1, 2);
-    expect(plan(1, 1)).toEqual(doppelterSchritt);
+    const kleineStunde = plan(0.25, 1);
+    const grosserSchritt = plan(1, 4);
+    schrittwahl.rollenFaktoren = alle(0.25, 1);
+    expect(plan(1, 1)).toEqual(kleineStunde);
+    schrittwahl.rollenFaktoren = alle(1, 4);
+    expect(plan(1, 1)).toEqual(grosserSchritt);
     schrittwahl.rollenFaktoren = {};
-    expect(plan(1, 1)).not.toEqual(halbeStunde);
-    expect(plan(1, 1)).not.toEqual(doppelterSchritt);
+    expect(plan(1, 1)).not.toEqual(kleineStunde);
+    expect(plan(1, 1)).not.toEqual(grosserSchritt);
   }, 30000);
 });
 
