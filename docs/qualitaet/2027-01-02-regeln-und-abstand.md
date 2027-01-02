@@ -51,3 +51,17 @@ Jeder Schritt verlangt Lernhandlungen, zum Beispiel Untersuchen und Beobachten. 
 Jetzt zählt auch für sie der Wert. Alle diese Methoden pauschal nach hinten zu stellen schadet dagegen: An 3.000 Trainingsabläufen sinkt „passt gut“ um 0,52 Punkte (0,28 bis 0,77), weil die Regel auch gute Methoden trifft. Die Lernhandlung ist also ein Hinweis und kein Ausschlussgrund.
 
 Eine Ausnahme bleibt: Verlangt der Ablauf Zusammenarbeit, gewinnt im Hauptschritt keine Methode ohne Partner- oder Gruppenform über ihren Wert.
+
+### Signalwörter nur am Wortanfang (Fehlerbehebung)
+
+Situationssignale wie „kontroverses Thema“ oder „sensibles Thema“ lösen Regeln aus. Sie trafen bisher auch mitten in fremden Wörtern: „Haltung“ in „Wechselschaltung“, „sucht“ in „untersucht“, „malen“ in „normalen“, „recht“ in „senkrecht“. Jetzt zählt ein Signalwort am Wortanfang. Zusammensetzungen, die gemeint sind („Drogensucht“, „Klimapolitik“), stehen ausdrücklich im Muster.
+
+| Signal | WLO-Beiträge vorher → nachher (1.107) | Abläufe vorher → nachher (2.749) |
+|---|---|---|
+| Kontroverse, Debatte | 272 → 230 | 532 → 367 |
+| praktisch-motorisch | 138 → 105 | 575 → 454 |
+| Theorie in Wirtschaft, Recht, Ethik | 114 → 85 | 323 → 222 |
+| ästhetische Fächer | 128 → 118 | 320 → 274 |
+| sensibles Thema | 38 → 23 | 32 → 18 |
+
+Die Pläne ändern sich kaum: 1 von 1.113 und 29 von 3.000, ohne gesicherte Wirkung (Abläufe Methode −0,02, passt gut −0,04). Die Änderung behebt einen Lesefehler und ist keine gemessene Verbesserung. Eine Kontrolle an den zurückgehaltenen Fällen gab es dafür nicht.
