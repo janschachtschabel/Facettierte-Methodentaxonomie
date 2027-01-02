@@ -44,5 +44,63 @@
    "geaendert": 0
   },
   "urteil": "keine Änderung, kein gemeinsames Urteil nötig"
+ },
+ "gegenprobe": {
+  "schalterwert_im_prozess": {
+   "FMT_SCHLUSSPHASE=an": true,
+   "ohne": false
+  },
+  "d2_herkunft": {
+   "wlo": 325,
+   "ablaeufe": 0
+  },
+  "ketten_mit_mind_zwei_schritten_nach_letztem_hauptschritt_laut_ketten_json": {
+   "d2": 82,
+   "wlo_training": 288,
+   "trainingsablaeufe": 807,
+   "zurueckgehalten": 1926
+  },
+  "geaenderte_plaene_je_kette_trainingsablaeufe": {
+   "direkte-instruktion": [
+    170,
+    225
+   ],
+   "vollstaendige-handlung": [
+    107,
+    174
+   ],
+   "diagnose-nachsteuerung": [
+    6,
+    7
+   ],
+   "design-zyklus": [
+    1,
+    4
+   ]
+  },
+  "diese_vier_ketten_in": {
+   "d2": {
+    "design-zyklus": 1
+   },
+   "wlo_training": {
+    "direkte-instruktion": 3,
+    "vollstaendige-handlung": 4,
+    "design-zyklus": 7
+   },
+   "zurueckgehalten": {
+    "direkte-instruktion": 525,
+    "vollstaendige-handlung": 404,
+    "diagnose-nachsteuerung": 14,
+    "design-zyklus": 27
+   }
+  },
+  "wlo_training_geaendert_je_kette": {
+   "design-zyklus": 6
+  },
+  "positivkontrolle_gleicher_runner": {
+   "wlo_training_geaenderte": "6/6 wieder geändert",
+   "d2_design_zyklus": "0/1 geändert (wie im D2-Lauf)",
+   "trainingsablaeufe_geaenderte": "10/10 wieder geändert"
+  }
  }
 }
