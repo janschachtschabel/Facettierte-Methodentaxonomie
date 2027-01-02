@@ -86,7 +86,7 @@ index 3fafc826..5c816c31 100644
          kette: r.kette?.id ?? r.arrangement?.kette ?? null, kette_fall: c0.m.kette?.[0] ?? null, zeit: zeit ?? null, schritte: plan.length,
          felder: NEUN.filter((k) => (a as any)[k] != null).length, mit_text: Boolean(t), modus: r.modus ?? null, fehler }) + '\n');
 diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
-index 597f7107..95e9993a 100644
+index 597f7107..cbba559c 100644
 --- a/scripts/methodenwahl/schrittwahl/messen.mts
 +++ b/scripts/methodenwahl/schrittwahl/messen.mts
 @@ -16,6 +16,7 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
@@ -125,7 +125,7 @@ index 597f7107..95e9993a 100644
  const ROLLEN = new Map<string, { id: string; rolle?: string }[]>((D as any).ketten.map((k: any) => [k.id, k.schritte]));
  const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
  const em = json(path.join(ROOT, 'data/elementmerkmale.json'));
-@@ -185,7 +196,73 @@ function teilen(m: Record<string, string[]>) {
+@@ -185,7 +196,74 @@ function teilen(m: Record<string, string[]>) {
   * (kettenwerte.ts, stundenmerkmaleGesetzt); bei mehreren Werten zählt der erste. Elementmerkmale bleiben Listen.
   */
  const EINZELN = process.env.LISTEN !== 'ja';
@@ -181,6 +181,7 @@ index 597f7107..95e9993a 100644
 +    const g = gelesenL(l);
 +    if (NEUN_L.includes(k) && g) felder[k] = l.werte ?? l.wert;
 +  }
++  { const zn = (globalThis as any).__fmtZusatzNr; if (zn) for (const [k, v] of Object.entries(zn)) vert[k] = v as any; } // LOKALER MESSPATCH (5-neu e, Betrieb)
 +  const rahmen = art !== 'c';
 +  const zs = ZUSATZ?.[(globalThis as any).__fmtFallJetzt]; if (zs) for (const [k, v] of Object.entries(zs)) if (!vert[k]) vert[k] = v;
 +  const st = c.m?.bildungsstufe?.[0], fb = c.m?.fachbereich?.[0], ke = c.m?.kette?.[0];
@@ -199,7 +200,7 @@ index 597f7107..95e9993a 100644
    const { kette, fachbereich, ...roh } = c.m as any;
    // Fälle aus plan_faelle.py tragen die Stundenmerkmale nur unter merkmale: auch als Feld der Anfrage geben.
    for (const k of STUNDE) if (!(k in roh) && c.merkmale?.[k]?.length && k !== 'fachbereich') roh[k] = c.merkmale[k];
-@@ -208,6 +285,8 @@ let VERB_ZIELE: string[] | null = null;
+@@ -208,6 +286,8 @@ let VERB_ZIELE: string[] | null = null;
  /** Plant; lehnt die App einen Wert ab, wird er entfernt (im Fall selbst, gilt dann für alle Varianten). */
  function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<string, string[]> }) {
    const G = globalThis as any;
@@ -208,7 +209,7 @@ index 597f7107..95e9993a 100644
    for (let i = 0; i < 30; i++) {
      try {
        const spur: any[] = [];
-@@ -217,7 +296,11 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+@@ -217,7 +297,11 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
        let auto90 = false;
        try {
          if (STUNDE_AUTO) { G.__fmtStandardMin = 45; G.__fmtAutoSpur = { zuLang: false }; }
@@ -221,7 +222,7 @@ index 597f7107..95e9993a 100644
          if (STUNDE_AUTO && G.__fmtAutoSpur.zuLang) { auto90 = true; G.__fmtAutoSpur = undefined; G.__fmtStandardMin = 90; r = m.zuordnen(anfrage(c)); }
        } finally { G.__fmtVerlust = G.__fmtTop = G.__fmtZiel = G.__fmtTopListe = G.__fmtAutoSpur = undefined; if (STUNDE_AUTO) G.__fmtStandardMin = undefined; }
        const ms = performance.now() - t0;
-@@ -236,6 +319,8 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+@@ -236,6 +320,8 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
          ...(STUNDE_AUTO ? { auto90 } : {}),
          ...(VERB_ZIELE ? { verbleib: { ziele: VERB_ZIELE, schrittplan: (r.schritte || []).map((x: any) => [x.schritt, x.baustein]), schrittspur: spur } } : {}),
          ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
@@ -230,7 +231,7 @@ index 597f7107..95e9993a 100644
          plan: teile.map((t: any) => t.baustein as string),
          minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
          // FMT_MESS_SCHRITTE=1: Schritte des Plans mit Aufgabe und Minuten (für die volle Beurteilung, leitmethode/l3_*.py).
-@@ -253,6 +338,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+@@ -253,6 +339,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
      } catch (e: any) {
        const x = /Feld „([^“]+)“: unbekannter Wert „([^“]+)“/.exec(String(e?.message));
        const y = /Feld „merkmale“: unbekanntes Merkmal „([^“]+)“/.exec(String(e?.message));
@@ -240,7 +241,7 @@ index 597f7107..95e9993a 100644
        if (y) { delete c.merkmale[y[1]]; zaehl(`nicht übergeben: merkmale.${y[1]}`); continue; }
        if (!x) throw e;
        let [, feld, wert] = x;
-@@ -303,6 +391,14 @@ if (SAETZE.includes('wlo')) {
+@@ -303,6 +392,14 @@ if (SAETZE.includes('wlo')) {
          schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(c.fall) } : {}), ...(LEIT ? { zeit: mitZeit(c.fall) ?? null, ...mehr } : {}), schritte: plan.length,
            einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length,
            beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
@@ -248,14 +249,14 @@ index 597f7107..95e9993a 100644
 +          const GG = globalThis as any; const gleich = (x: string[]) => JSON.stringify(x) === JSON.stringify(plan); let anders: string[] | null = null;
 +          for (let vv = 1; vv <= 6 && !anders; vv++) { GG.__fmtVarianteNr = vv; const p = (planen(M[v], c) as any).plan; if (!gleich(p)) anders = p; }
 +          GG.__fmtVarianteNr = undefined; const zwei: Record<string, string[][]> = {};
-+          for (const [k, ws] of Object.entries(ZWEI[c.fall])) zwei[k] = ws.map((w) => { GG.__fmtZusatzNr = { [k]: { [w]: 1 } }; return (planen(M[v], c) as any).plan; });
++          const zms: Record<string, number[]> = {}; for (const [k, ws] of Object.entries(ZWEI[c.fall])) zwei[k] = ws.map((w) => { GG.__fmtZusatzNr = { [k]: { [w]: 1 } }; const t1 = performance.now(); const pl = (planen(M[v], c) as any).plan; (zms[k] ??= []).push(Math.round(performance.now() - t1)); return pl; });
 +          GG.__fmtZusatzNr = undefined;
-+          fs.appendFileSync(aus + '.zwei.jsonl', JSON.stringify({ fall: c.fall, gruppe: c.gruppe, v, plan, anders, zwei }) + '\n');
++          fs.appendFileSync(aus + '.zwei.jsonl', JSON.stringify({ fall: c.fall, gruppe: c.gruppe, v, plan, anders, zwei, zms }) + '\n');
 +        }
        }
      }
      console.log('WLO Falte', f, 'fertig');
-@@ -328,6 +424,7 @@ if (SAETZE.includes('zurueck')) {
+@@ -328,6 +425,7 @@ if (SAETZE.includes('zurueck')) {
      if (NUR && !NUR.zurueck?.has(f.fall)) continue;
      const c = teilen(f.m);
      // --stufe-kennung (H1): Stufe der Trainingsabläufe aus der Kennung als Anfragefeld (sonst kennt die App sie nicht).
@@ -263,3 +264,16 @@ index 597f7107..95e9993a 100644
      if ('stufe-kennung' in opt) { const st = STUFE_KENNUNG[String(f.fall).split('-')[1]]; if (st) c.m.bildungsstufe = [st]; }
      const verwendet = new Set<string>(f.verwendet ?? []);
      for (const v of VARIANTEN) {
+@@ -342,6 +440,12 @@ if (SAETZE.includes('zurueck')) {
+       schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(f.fall) } : {}), ...(LEIT ? { zeit: mitZeit(f.fall) ?? null, ...mehr } : {}),
+         schritte: plan.length, im_ablauf: plan.filter((k) => verwendet.has(k)).length,
+         beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
++      if (ZWEI && ZWEI[f.fall]) { // LOKALER MESSPATCH (5-neu e, Betrieb): wie im WLO-Zweig, ohne Anderer Vorschlag
++        const GG = globalThis as any; const zwei: Record<string, string[][]> = {}; const zms: Record<string, number[]> = {};
++        for (const [k, ws] of Object.entries(ZWEI[f.fall])) zwei[k] = ws.map((w) => { GG.__fmtZusatzNr = { [k]: { [w]: 1 } }; const t1 = performance.now(); const pl = (planen(M[v], c) as any).plan; (zms[k] ??= []).push(Math.round(performance.now() - t1)); return pl; });
++        GG.__fmtZusatzNr = undefined;
++        fs.appendFileSync(aus + '.zwei.jsonl', JSON.stringify({ fall: f.fall, v, plan, zwei, zms }) + '\n');
++      }
+     }
+     if (++i % 1000 === 0) console.log('zurückgehalten', i);
+   }
