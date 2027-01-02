@@ -97,3 +97,44 @@ In 222 Schritten passte die Wahl aus den Kandidaten gut und die der App nicht. D
 Die Hauptarbeitsform der Stunde kommt in den Hauptschritten der App so oft vor wie bei den verwendeten Methoden (61 gegen 59 %). Die App verfehlt also nicht die Tätigkeit der Stunde.
 
 Frühere Messungen nannten 89,7 % für Opus gegen 52,3 % für die App. Dort war die Hälfte der Fälle künstlich. Der Abstand ist mit 37 und 34 Punkten ähnlich, das Niveau bei echten Beiträgen niedriger.
+
+### Führt der Stundenwert in die Irre?
+
+Nein. Gegenprobe an denselben Schritten, Vorsprung der App-Methode im Mittel:
+
+| Gruppe | Schritte | Stundenwert | Phasenwert | Schrittwert | Grundwert |
+|---|---|---|---|---|---|
+| Opus passt gut, App nicht | 222 | +2,04 | +0,24 | −0,16 | +0,06 |
+| App passt gut, Opus nicht | 56 | +3,24 | +0,37 | −0,02 | +0,24 |
+| App trifft die verwendete Methode, gegen den nächsten Kandidaten | 82 | +1,07 | +0,04 | −0,02 | +0,17 |
+
+Der Stundenwert ist überall der größte Teil, auch wo die App richtig liegt. Dort ist sein Vorsprung sogar größer. Ohne diese Gegenprobe wäre der Schluss „Stundenwert dämpfen“ naheliegend und falsch gewesen.
+
+### Sollten Merkmale des Schritts stärker zählen?
+
+Geschätzt ist je Rolle, wie stark Schrittmerkmale im Verhältnis zu Stundenmerkmalen zählen müssten (bedingtes Logit über die freien Kandidaten, Falten nach Anbieter). Heute ist das Verhältnis 1.
+
+| Rolle | Ziel „passt gut“ | Ziel verwendete Methode, WLO | Ziel Methode im Ablauf |
+|---|---|---|---|
+| Einstieg | 1,05 (0,44; 1,70) | −0,59 (−1,67; 0,34) | 0,61 (0,43; 0,78) |
+| Hauptschritt | 1,07 (0,04; 2,04) | −0,59 (−1,11; −0,06) | 1,03 (0,77; 1,24) |
+| Sicherung | 3,51 (2,10; 5,06) | −0,18 (−1,42; 2,13) | 1,51 (1,17; 1,89) |
+
+Nur in der Sicherung zeigen zwei Ziele gesichert in dieselbe Richtung, und das dritte widerspricht nicht gesichert. Im Hauptschritt und im Einstieg schließt ein anderes Gewicht die Lücke nicht.
+
+### Welche Regeln schließen zu viel aus?
+
+In 201 Schritten passte die Wahl aus dem ganzen Katalog gut und war kein freier Kandidat der App. Ob eine Regel zu streng ist, zeigt erst die Gegenzahl: wie oft zufällig gezogene Methoden gut passen, die dieselbe Regel ausschließt.
+
+| Regel | gute Methode ausgeschlossen (Schritte) | Ausgeschlossene passen gut | freie Kandidaten passen gut |
+|---|---|---|---|
+| Wissensart, Sicherung | 51 | 10 % (2 von 20) | 30 % (18 von 60) |
+| Wissensart, Hauptschritt | 19 | 0 % (0 von 40) | 5 % (3 von 60) |
+| Lernfunktion | 22 | 2 % (1 von 60) | |
+| zweite Darbietung der Lehrkraft, Hauptschritt | 5 | 20 % (8 von 41) | 5 % |
+| fremdes Fach | 2 | 3 % (2 von 60) | |
+| Stufe ungeeignet | 3 | 3 % (2 von 60) | |
+
+- **Lernfunktion, Stufe und fremdes Fach bestätigen sich.** Was sie ausschließen, passt fast nie.
+- **Wissensart** ist im Ganzen richtig, hat aber eine Lücke: Zwölf Haupt- und Sicherungsschritte der Ketten haben die Lernfunktion Metakognition, nur einer davon lässt metakognitive Methoden zu. Blitzlicht oder Zielscheibe sind dort gesperrt.
+- **Schon verwendete Methoden** passen zu 38 % gut (17 von 45). Das belegt keine zu strenge Regel: Sie sind die bestbewerteten der Stunde, und das Urteil sieht die Wiederholung im Plan nicht.
