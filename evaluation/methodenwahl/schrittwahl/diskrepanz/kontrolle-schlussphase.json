@@ -1,0 +1,48 @@
+{
+ "hinweis": "Kontrolle Schlussphase (SP, FMT_SCHLUSSPHASE=an, 9f650aca-Änderung auf ede03c54) gegen ede03c54 ohne Schalter. Zurückgehaltene Abläufe (6.863, nur gemessen, nicht gelernt), D2 325 Fälle mit Text (bekannt) sowie gelesen (C) und im Betrieb (D). Vollständig gerechnet. Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Ablauf, Seed 42. Maß 4s: Planmethode im Ablauf und relative Stellung weicht um höchstens 0,34 ab. Nur Zählungen und Maße.",
+ "zurueckgehalten": {
+  "faelle": 6863,
+  "plaene": 702,
+  "mass4_basis": 18.92,
+  "mass4s_basis": 17.73,
+  "mass4": [
+   1.59,
+   1.46,
+   1.72
+  ],
+  "mass4s": [
+   1.19,
+   1.07,
+   1.3
+  ],
+  "passt_gut": [
+   1.4,
+   1.26,
+   1.54
+  ],
+  "stummer_impuls": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vielfalt": [
+   237,
+   238
+  ]
+ },
+ "d2": {
+  "text": {
+   "faelle": 325,
+   "geaendert": 0
+  },
+  "gelesen_C": {
+   "faelle": 325,
+   "geaendert": 0
+  },
+  "betrieb_D": {
+   "faelle": 325,
+   "geaendert": 0
+  },
+  "urteil": "keine Änderung, kein gemeinsames Urteil nötig"
+ }
+}
