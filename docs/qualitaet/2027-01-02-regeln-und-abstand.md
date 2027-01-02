@@ -2,6 +2,18 @@
 
 Zwei Fragen: Welche Regeln hindern passende Methoden daran, in den Plan zu kommen? Und wie groß ist der Abstand zwischen der App und einem Sprachmodell, das dieselbe Aufgabe löst? Jede Regel gilt für alle Methoden. Ausnahmen für einzelne Methoden oder Beispieltexte gibt es nicht.
 
+## Ergebnis in Kürze
+
+- **Abstand:** An 200 Trainingsbeiträgen stuft das Urteilsmodell 40 % der Methoden der App als „passt gut“ ein, bei einer Auswahl durch Opus 5.6 sind es 74 %. Zwei Urteilsmodelle bestätigen nur den Teil, der durch die Reihenfolge der Kandidaten entsteht, rund 19 Punkte.
+- **Ursache:** Bessere Gewichte holen je Schritt höchstens 6 bis 8 Punkte auf, und im ganzen Plan blieb davon nichts übrig. Ohne den Wortlaut trifft auch Opus die verwendete Methode nicht öfter als die App.
+- **Obergrenze:** Dasselbe Modell bestätigt sein „passt gut“ beim zweiten Mal nur zu 83 %. Ein Ziel von 90 % lässt sich mit diesem Maß kaum nachweisen.
+- **Eingebaut** sind drei allgemeine Regeln und eine Fehlerbehebung. Jede Regel nennt Eigenschaften von Methoden oder Schritten, keine nennt eine einzelne Methode:
+  1. Methoden mit anderer Lernhandlung ordnen sich nach ihrem Wert ein.
+  2. Reflexionsschritte nehmen Methoden, deren Gegenstand das eigene Lernen ist.
+  3. Eine zweite Darbietung der Lehrkraft ist nicht mehr gesperrt.
+  4. Signalwörter gelten nur am Wortanfang (Fehlerbehebung).
+- **Wirkung:** Die Gewinne sind gesichert, aber klein, meist unter einem Punkt. Die größeren Schritte lagen davor in berichtigten Katalogangaben ([Ausschlussgründe](2027-01-01-ausschlussgruende.md)).
+
 ## Vorgehen
 
 Jede Fassung ändert eine Sache. Gemessen wird in zwei Stufen:
@@ -167,7 +179,7 @@ Zwei Modelle lernten an Urteilen, die passende Methode unter den freien Kandidat
 | additiv, jedes Merkmal zählt für sich | 46,6 % | +6,5 (3,9; 10,0) | 10,5 % |
 | mit Wechselwirkungen | 48,0 % | +8,1 (4,3; 13,9) | 7,2 % |
 
-Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung. Wechselwirkungen bringen kaum mehr und entfernen die Wahl von der Praxis. Den Rest nutzt Opus aus dem Wortlaut.
+Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung. Wechselwirkungen bringen kaum mehr und entfernen die Wahl von der Praxis. Der Rest verlangt etwas, das ein Modell über den Merkmalen nicht lernt: den Wortlaut der Anfrage oder Wissen über Methoden, das nicht im Katalog steht. Welcher Anteil überwiegt, ist nicht gemessen.
 
 ### Praxis und Vielfaltsregeln
 
@@ -249,3 +261,12 @@ Kontrolle an zurückgehaltenen Fällen:
 - `FMT_PREIS_STATT_SPERRE=an` lässt nur noch sperren, was Sicherheit, Technik, Stufe, Zeit, Fach oder eine schon verwendete Methode betrifft. Anlass, Stellung im Ablauf, Methodenfamilie und Darbietung kosten ihren Abzug, schließen aber nicht mehr aus.
 
 Keine der beiden Regeln nennt eine einzelne Methode.
+
+## Grenzen
+
+- **Urteil und Vergleich aus einem Haus.** Sonnet 5.5 beurteilt, Opus 5.6 wählt. Beide stammen von Anthropic und können dieselben Vorlieben haben. Unabhängig davon ist nur das Maß „verwendete Methode“.
+- **Kein Urteil von Lehrkräften.** „Passt gut“ ist eine Einstufung durch ein Sprachmodell. Eine Stichprobe von 50 bis 100 Stunden mit menschlichem Urteil fehlt.
+- **Die verwendete Methode ist nicht die einzig richtige.** Ein Beitrag zeigt eine Möglichkeit unter vielen. Das Maß taugt für Vergleiche zwischen Fassungen, nicht als Trefferquote.
+- **Abläufe sind von einem Sprachmodell geschrieben.** Sie zeigen, wie ein Modell Unterricht beschreibt, und nicht unmittelbar die Praxis.
+- **Viele Vergleiche.** Bei jeder Regel wurden mehrere Maße an mehreren Quellen geprüft, ohne Korrektur für die Anzahl. Ein einzelner knapp gesicherter Wert kann Zufall sein. Deshalb zählt nur, was im Training und in der Kontrolle in dieselbe Richtung zeigt.
+- **Die 325 Prüffälle sind nicht unberührt.** An ihnen wurden schon frühere Fassungen kontrolliert.
