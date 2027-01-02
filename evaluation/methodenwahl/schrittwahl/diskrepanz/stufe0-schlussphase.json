@@ -1,0 +1,74 @@
+{
+ "hinweis": "Schlussphase (SP): FMT_SCHLUSSPHASE=an, Änderung aus 9f650aca auf ede03c54, gegen ede03c54 ohne Schalter. Vollständig gerechnet (nicht nur betroffene Ketten). Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42. WLO gemeinsam: claude-sonnet-5-5, 6 Beiträge, 37 Paare. Nur Zählungen und Maße.",
+ "wlo": {
+  "plaene": 6,
+  "mass1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stummer_impuls": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vielfalt": [
+   183,
+   182
+  ],
+  "passt_gut_gemeinsam": [
+   -0.04,
+   -0.16,
+   0.05
+  ],
+  "passt_gut_bisher": [
+   -0.04,
+   -0.14,
+   0.0
+  ]
+ },
+ "ablaeufe": {
+  "plaene": 284,
+  "mass4": [
+   1.53,
+   1.34,
+   1.73
+  ],
+  "mass4s": [
+   1.19,
+   1.02,
+   1.36
+  ],
+  "mass1": [
+   1.73,
+   1.52,
+   1.95
+  ],
+  "passt_gut": [
+   1.36,
+   1.15,
+   1.56
+  ],
+  "stummer_impuls": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vielfalt": [
+   209,
+   209
+  ],
+  "rein": {
+   "exit-ticket": 281,
+   "selbstevaluation-bogen": 10,
+   "lerntagebuch": 3
+  },
+  "raus": {
+   "abrufquiz": 102,
+   "vorfuehrung-rueckmeldung": 91,
+   "brain-dump": 28,
+   "teach-back": 16,
+   "ampelabfrage": 11
+  }
+ }
+}
