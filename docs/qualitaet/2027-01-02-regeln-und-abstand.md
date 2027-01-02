@@ -293,6 +293,21 @@ Keine der beiden Regeln nennt eine einzelne Methode. Der Grundsatz lautet: **Ges
 
 **Entscheidung: verworfen,** obwohl die Fassung nach den vorher festgelegten Zahlen in die Kontrolle durfte. Sie hätte viele unpassende Brainstormings in die Pläne gebracht, und ein Testfall des Repos sprach dagegen: Eine Bewegungsmethode stand in einer Stunde zur Deckungsbeitragsrechnung. Die Kontrolle wurde vor ihrem Ende abgebrochen, Kontrollzahlen gibt es dafür nicht. Weiterverfolgt wird nur der Teil, der den Gewinn trägt (nächster Abschnitt).
 
+## Schlussphase statt letzter Schritt
+
+**Befund.** Fünf Methoden sind Abschlussmethoden, darunter Exit-Ticket und One-Minute-Paper. Die App erlaubte sie nur am allerletzten Schritt. Viele Abläufe enden aber mit zwei Schritten nach der Hauptarbeit, zum Beispiel Auswertung und Reflexion. In den Trainingsabläufen steht das Exit-Ticket zu 53 % in der letzten und zu 28 % in der vorletzten Phase.
+
+**Regel.** Eine Abschlussmethode passt in die ganze Schlussphase, also in alle Schritte nach dem letzten Hauptschritt. Davor bleibt sie gesperrt. `FMT_SCHLUSSPHASE=aus` stellt den Stand davor her.
+
+**Training (Stufe 0):**
+
+| Quelle | geänderte Pläne | Methode | Methode an passender Stelle | „passt gut“ |
+|---|---|---|---|---|
+| WLO (1.113) | 6 | 0,00 | | −0,04 (−0,16; 0,05) |
+| Abläufe (3.000) | 284 | +1,53 (1,34; 1,73) | **+1,19 (1,02; 1,36)** | **+1,36 (1,15; 1,56)** |
+
+Neu in die Pläne kommen Exit-Ticket (281), Selbstevaluation (10) und Lerntagebuch (3). Heraus fallen vor allem Abrufquiz (102) und Vorführung mit Rückmeldung (91). An den WLO-Beiträgen ändert sich fast nichts. Der Gewinn zeigt sich also an den erzeugten Abläufen, und dort ist das Exit-Ticket besonders beliebt.
+
 ### Nebenbefund: drei Anlässe ohne Wirkung
 
 Sieben Methoden sind als unpassend eingetragen, wenn Lernende Unterstützte Kommunikation nutzen (4), wenn sie schlecht hören (2) oder wenn das Thema sensibel ist (1). Den drei Anlässen fehlte im Vokabular das Gewicht, die Einträge wirkten also nicht. Sie haben jetzt das übliche Gewicht von 3,2 und sperren. Das ist eine Fehlerbehebung zur Teilhabe und keine gemessene Verbesserung: In den Messdaten kommen diese Anlässe kaum vor. Ein Test prüft ab jetzt, dass jeder Anlass wirkt, den eine Methode als unpassend nennt.

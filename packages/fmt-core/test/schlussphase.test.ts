@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { kontextMalus, regelWerte, type MalusKontext } from '../src/kontextmalus.js';
-import { inSchlussphase } from '../src/zuordnung.js';
+import { inSchlussphase, schrittwahl } from '../src/zuordnung.js';
 import { loadFmtData } from '../src/load-data.js';
 
 const data = loadFmtData(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data'));
@@ -19,6 +19,8 @@ describe('Schlussphase statt letzter Schritt', () => {
     const rollen = ['rand', 'haupt', 'sicherung', 'haupt', 'sicherung', 'rand'].map((rolle) => ({ rolle }));
     expect(rollen.map((_, i) => inSchlussphase(rollen, i))).toEqual([false, false, false, false, true, true]);
   });
+
+  it('ist im Standard an', () => expect(schrittwahl.schlussphase).toBe(true));
 
   it('lässt Abschlussmethoden in der Schlussphase zu, davor nicht', () => {
     expect(kontextMalus(exit, kontext({}))).toBeGreaterThanOrEqual(3);

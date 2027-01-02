@@ -222,8 +222,8 @@ export const schrittwahl: {
   // Stellung im Ablauf, Methodenfamilie und Darbietung kosten nur ihren Abzug (FMT_PREIS_STATT_SPERRE=an, zum Messen, sinnvoll nur mit FMT_ABZUG_IM_WERT).
   preisStattSperre: typeof process !== 'undefined' && process.env?.FMT_PREIS_STATT_SPERRE === 'an',
   // Abschlussmethoden passen in die ganze Schlussphase (Schritte nach dem letzten Hauptschritt), nicht nur an den letzten Schritt
-  // (FMT_SCHLUSSPHASE=an, zum Messen).
-  schlussphase: typeof process !== 'undefined' && process.env?.FMT_SCHLUSSPHASE === 'an'
+  // (FMT_SCHLUSSPHASE=aus stellt das wieder her). An seit 2.1.2027: docs/qualitaet/2027-01-02-regeln-und-abstand.md.
+  schlussphase: !(typeof process !== 'undefined' && process.env?.FMT_SCHLUSSPHASE === 'aus')
 };
 
 /** Liegt der Schritt nach dem letzten Hauptschritt? */
