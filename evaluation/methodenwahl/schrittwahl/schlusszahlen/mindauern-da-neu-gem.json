@@ -1,0 +1,399 @@
+{
+ "zweck": "D-A neu (Mindestdauern je Stufe ohne Elementar, Methodenwerte mit Katalogdauer) gegen heute, gemeinsam beurteilt.",
+ "erklaerung": "WLO (400 Trainingsbeiträge): Maß 1 (im Plan / verwendet), passt gut, stummer Impuls; Bereich über Anbieter. Abläufe (600 Trainingsabläufe ohne Elementar, Seed 42 aus den 3.000): je Anfrage Anteil der verwendeten Methoden im Plan, Methoden mit „passt gut“ je Plan, Anteil nur einzelne Phase; dazu passt gut und stummer Impuls; Bereich über Abläufe. Gesamt und je Stufe. 2.000 Ziehungen, Seed 42.",
+ "abdeckung_gemeinsam": {
+  "wlo": 99.5,
+  "ablaeufe": 100.0
+ },
+ "wlo": {
+  "gesamt": {
+   "faelle": 400,
+   "plan_gleich": 48.2,
+   "passt_gut_heute": 33.88,
+   "passt_gut_da": 36.6,
+   "passt_gut": [
+    2.72,
+    1.76,
+    4.2
+   ],
+   "si_heute": 3.75,
+   "si_da": 3.75,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass1_heute": 24.83,
+   "mass1_da": 29.47,
+   "mass1": [
+    4.64,
+    2.6,
+    7.42
+   ]
+  },
+  "primar": {
+   "faelle": 56,
+   "plan_gleich": 60.7,
+   "passt_gut_heute": 37.55,
+   "passt_gut_da": 37.34,
+   "passt_gut": [
+    -0.21,
+    -1.94,
+    0.59
+   ],
+   "si_heute": 12.5,
+   "si_da": 12.5,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass1_heute": 24.72,
+   "mass1_da": 24.72,
+   "mass1": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sek1": {
+   "faelle": 250,
+   "plan_gleich": 41.6,
+   "passt_gut_heute": 33.08,
+   "passt_gut_da": 36.25,
+   "passt_gut": [
+    3.18,
+    1.58,
+    5.24
+   ],
+   "si_heute": 2.0,
+   "si_da": 2.0,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass1_heute": 26.36,
+   "mass1_da": 32.34,
+   "mass1": [
+    5.98,
+    3.01,
+    9.35
+   ]
+  },
+  "sek2": {
+   "faelle": 51,
+   "plan_gleich": 33.3,
+   "passt_gut_heute": 35.62,
+   "passt_gut_da": 40.0,
+   "passt_gut": [
+    4.38,
+    1.17,
+    7.51
+   ],
+   "si_heute": 1.96,
+   "si_da": 1.96,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass1_heute": 20.55,
+   "mass1_da": 27.4,
+   "mass1": [
+    6.85,
+    0.0,
+    18.75
+   ]
+  }
+ },
+ "ablaeufe": {
+  "gesamt": {
+   "faelle": 600,
+   "plan_gleich": 64.8,
+   "passt_gut_heute": 44.93,
+   "passt_gut_da": 46.69,
+   "passt_gut": [
+    1.75,
+    1.19,
+    2.34
+   ],
+   "si_heute": 7.5,
+   "si_da": 7.17,
+   "si": [
+    -0.33,
+    -0.83,
+    0.0
+   ],
+   "gefunden_heute": 23.943,
+   "gefunden_da": 24.858,
+   "gefunden": [
+    0.91,
+    0.37,
+    1.48
+   ],
+   "gut_plan_heute": 2.432,
+   "gut_plan_da": 2.535,
+   "gut_plan": [
+    0.1,
+    0.07,
+    0.14
+   ],
+   "phase_heute": 0.167,
+   "phase_da": 0.0,
+   "phase": [
+    -0.17,
+    -0.5,
+    0.0
+   ],
+   "methoden_heute": 5.41,
+   "methoden_da": 5.43
+  },
+  "primar": {
+   "faelle": 93,
+   "plan_gleich": 60.2,
+   "passt_gut_heute": 44.62,
+   "passt_gut_da": 47.01,
+   "passt_gut": [
+    2.39,
+    1.18,
+    3.84
+   ],
+   "si_heute": 5.38,
+   "si_da": 5.38,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gefunden_heute": 24.103,
+   "gefunden_da": 26.024,
+   "gefunden": [
+    1.92,
+    0.76,
+    3.33
+   ],
+   "gut_plan_heute": 2.409,
+   "gut_plan_da": 2.538,
+   "gut_plan": [
+    0.13,
+    0.06,
+    0.2
+   ],
+   "phase_heute": 0.0,
+   "phase_da": 0.0,
+   "phase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "methoden_heute": 5.4,
+   "methoden_da": 5.4
+  },
+  "sek1": {
+   "faelle": 99,
+   "plan_gleich": 82.8,
+   "passt_gut_heute": 42.96,
+   "passt_gut_da": 44.63,
+   "passt_gut": [
+    1.67,
+    0.55,
+    2.83
+   ],
+   "si_heute": 1.01,
+   "si_da": 1.01,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gefunden_heute": 22.24,
+   "gefunden_da": 23.95,
+   "gefunden": [
+    1.71,
+    0.48,
+    3.17
+   ],
+   "gut_plan_heute": 2.343,
+   "gut_plan_da": 2.434,
+   "gut_plan": [
+    0.09,
+    0.03,
+    0.15
+   ],
+   "phase_heute": 0.0,
+   "phase_da": 0.0,
+   "phase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "methoden_heute": 5.45,
+   "methoden_da": 5.45
+  },
+  "berufsbildung": {
+   "faelle": 121,
+   "plan_gleich": 75.2,
+   "passt_gut_heute": 43.82,
+   "passt_gut_da": 45.97,
+   "passt_gut": [
+    2.15,
+    0.92,
+    3.44
+   ],
+   "si_heute": 25.62,
+   "si_da": 23.97,
+   "si": [
+    -1.65,
+    -4.13,
+    0.0
+   ],
+   "gefunden_heute": 23.391,
+   "gefunden_da": 23.868,
+   "gefunden": [
+    0.48,
+    -0.54,
+    1.43
+   ],
+   "gut_plan_heute": 2.372,
+   "gut_plan_da": 2.496,
+   "gut_plan": [
+    0.12,
+    0.06,
+    0.2
+   ],
+   "phase_heute": 0.0,
+   "phase_da": 0.0,
+   "phase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "methoden_heute": 5.41,
+   "methoden_da": 5.43
+  },
+  "sek2": {
+   "faelle": 91,
+   "plan_gleich": 62.6,
+   "passt_gut_heute": 45.17,
+   "passt_gut_da": 46.64,
+   "passt_gut": [
+    1.47,
+    0.21,
+    2.81
+   ],
+   "si_heute": 2.2,
+   "si_da": 2.2,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gefunden_heute": 22.902,
+   "gefunden_da": 22.572,
+   "gefunden": [
+    -0.33,
+    -1.43,
+    0.62
+   ],
+   "gut_plan_heute": 2.363,
+   "gut_plan_da": 2.44,
+   "gut_plan": [
+    0.08,
+    0.01,
+    0.14
+   ],
+   "phase_heute": 0.0,
+   "phase_da": 0.0,
+   "phase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "methoden_heute": 5.23,
+   "methoden_da": 5.23
+  },
+  "hochschule": {
+   "faelle": 99,
+   "plan_gleich": 59.6,
+   "passt_gut_heute": 50.66,
+   "passt_gut_da": 51.98,
+   "passt_gut": [
+    1.32,
+    -0.19,
+    3.02
+   ],
+   "si_heute": 2.02,
+   "si_da": 2.02,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gefunden_heute": 26.58,
+   "gefunden_da": 26.193,
+   "gefunden": [
+    -0.39,
+    -2.32,
+    1.4
+   ],
+   "gut_plan_heute": 2.707,
+   "gut_plan_da": 2.778,
+   "gut_plan": [
+    0.07,
+    -0.01,
+    0.16
+   ],
+   "phase_heute": 0.0,
+   "phase_da": 0.0,
+   "phase": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "methoden_heute": 5.34,
+   "methoden_da": 5.34
+  },
+  "erwachsenenbildung": {
+   "faelle": 97,
+   "plan_gleich": 45.4,
+   "passt_gut_heute": 42.75,
+   "passt_gut_da": 44.22,
+   "passt_gut": [
+    1.47,
+    0.04,
+    3.07
+   ],
+   "si_heute": 4.12,
+   "si_da": 4.12,
+   "si": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gefunden_heute": 24.485,
+   "gefunden_da": 26.686,
+   "gefunden": [
+    2.2,
+    0.81,
+    3.85
+   ],
+   "gut_plan_heute": 2.402,
+   "gut_plan_da": 2.526,
+   "gut_plan": [
+    0.12,
+    0.03,
+    0.22
+   ],
+   "phase_heute": 1.031,
+   "phase_da": 0.0,
+   "phase": [
+    -1.03,
+    -3.09,
+    0.0
+   ],
+   "methoden_heute": 5.62,
+   "methoden_da": 5.71
+  }
+ }
+}
