@@ -12,13 +12,13 @@ const zeit = (anfrage: Record<string, unknown>) =>
   M.zuordnen({ modus: 'ablauf', ...anfrage }).pflichtangaben?.angenommen?.find((x) => x.feld === 'zeit');
 
 // Without a stated time the plan assumes the usual length of one session in the given area of education: one lesson of
-// 45 minutes at school, a double period of 90 minutes elsewhere.
+// 45 minutes at school and in vocational education, a double period of 90 minutes in higher and adult education.
 describe('Angenommene Dauer je Bildungsbereich', () => {
   it.each([
     ['primar', 45],
     ['sek1', 45],
     ['sek2', 45],
-    ['berufsbildung', 90],
+    ['berufsbildung', 45],
     ['hochschule', 90],
     ['erwachsenenbildung', 90]
   ])('%s: %i Minuten', (bildungsstufe, min) => {
