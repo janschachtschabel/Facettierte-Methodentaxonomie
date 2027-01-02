@@ -1,0 +1,162 @@
+{
+ "zweck": "WLO-Prüfung der 15 Methoden: Wird jede der 15 (neuen) Methoden in den 1.113 WLO-Trainingsbeiträgen tatsächlich verwendet",
+ "beitraege": 1113,
+ "mit_bisheriger_zuordnung": 1113,
+ "methoden": {
+  "alltagsprotokoll": {
+   "verwendet": 2,
+   "mit_phase": 2,
+   "je_stufe": {
+    "sek1": 1,
+    "primar": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "begruenden-nach-schema": {
+   "verwendet": 12,
+   "mit_phase": 12,
+   "je_stufe": {
+    "sek1": 7,
+    "sek2": 3,
+    "primar": 2
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "bibliolog": {
+   "verwendet": 4,
+   "mit_phase": 4,
+   "je_stufe": {
+    "primar": 2,
+    "unbekannt": 1,
+    "sek1": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "comic-fotostory": {
+   "verwendet": 13,
+   "mit_phase": 12,
+   "je_stufe": {
+    "sek1": 6,
+    "primar": 3,
+    "unbekannt": 2,
+    "sek2": 2
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "handlungsbegleitendes-sprechen": {
+   "verwendet": 1,
+   "mit_phase": 1,
+   "je_stufe": {
+    "unbekannt": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "karten-auswerten": {
+   "verwendet": 22,
+   "mit_phase": 18,
+   "je_stufe": {
+    "sek1": 15,
+    "primar": 5,
+    "sek2": 1,
+    "berufsbildung": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "korrektives-feedback": {
+   "verwendet": 0,
+   "mit_phase": 0,
+   "je_stufe": {},
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "lernende-erstellen-aufgaben": {
+   "verwendet": 12,
+   "mit_phase": 9,
+   "je_stufe": {
+    "sek1": 8,
+    "primar": 4
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "loesungsschema": {
+   "verwendet": 26,
+   "mit_phase": 25,
+   "je_stufe": {
+    "sek1": 19,
+    "unbekannt": 3,
+    "sek2": 3,
+    "primar": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "menschenmodell": {
+   "verwendet": 15,
+   "mit_phase": 14,
+   "je_stufe": {
+    "sek1": 8,
+    "primar": 4,
+    "sek2": 3
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "nachsteuern-lernstand": {
+   "verwendet": 4,
+   "mit_phase": 3,
+   "je_stufe": {
+    "sek2": 3,
+    "sek1": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "persona": {
+   "verwendet": 3,
+   "mit_phase": 3,
+   "je_stufe": {
+    "sek1": 2,
+    "sek2": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "strukturierte-uebergabe": {
+   "verwendet": 0,
+   "mit_phase": 0,
+   "je_stufe": {},
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "virtuelle-ortserkundung": {
+   "verwendet": 9,
+   "mit_phase": 5,
+   "je_stufe": {
+    "sek1": 7,
+    "primar": 1,
+    "sek2": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  },
+  "zeitstrahl": {
+   "verwendet": 8,
+   "mit_phase": 8,
+   "je_stufe": {
+    "sek1": 6,
+    "primar": 1,
+    "unbekannt": 1
+   },
+   "bisher_zugeordnet": 0,
+   "beide": 0
+  }
+ },
+ "beitraege_mit_mindestens_einer": 124
+}
