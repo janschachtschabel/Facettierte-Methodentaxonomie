@@ -1,0 +1,1817 @@
+{
+ "zweck": "Auftrag 6: Was geschieht in der ersten Phase? Offen eingeordnet (claude-sonnet-5-5, Aufwand niedrig) mit Handlung, bester Katalogmethode (424 Methoden ohne Hilfen, mit Mindest- und Höchstdauer) und Passung; Bezeichnungen danach in 40 Gruppen zusammengefasst. Nur Trainingsdaten.",
+ "auswahl": {
+  "ablaeufe": "3.000 Trainingsabläufe (Seed 42), erste Phase mit höchstens 10 Minuten, je Bildungsbereich bis zu 100 (Seed 42)",
+  "wlo": "200 der 1.113 WLO-Trainingsbeiträge (Seed 42), erste Phase vom Modell bestimmt, Dauer nur wenn genannt",
+  "stumm": "erste Phase aller 202 Trainingsabläufe, deren Plan (A1 mit Profil aus Stufe, 84d5cce5) den stummen Impuls hat"
+ },
+ "zaehlweise": {
+  "ohne_passende_methode": "Passung „keine“",
+  "nur_laengere_methode": "Methode entspricht oder ist ähnlich, aber ihre Mindestdauer liegt über der Phasenzeit",
+  "nur_aehnlich": "Methode nur ähnlich, Dauer passt oder unbekannt"
+ },
+ "ablaeufe": {
+  "phasen": 700,
+  "je_bereich": {
+   "elementar": 100,
+   "primar": 100,
+   "erwachsenenbildung": 100,
+   "berufsbildung": 100,
+   "sek2": 100,
+   "sek1": 100,
+   "hochschule": 100
+  },
+  "passung": {
+   "nur_laenger": 233,
+   "keine": 54,
+   "aehnlich": 266,
+   "entspricht": 147
+  },
+  "gruppen": {
+   "Fall oder Szenario vorstellen": {
+    "phasen": 58,
+    "ohne_passende_methode": 4,
+    "nur_laengere_methode": 14,
+    "nur_aehnlich": 31,
+    "entspricht": 9,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 5,
+     "erwachsenenbildung": 5,
+     "berufsbildung": 25,
+     "sek2": 8,
+     "sek1": 4,
+     "hochschule": 11
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 21,
+     "tps": 11,
+     "stummer-impuls": 5
+    }
+   },
+   "Bilder oder Objekte vergleichen": {
+    "phasen": 53,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 23,
+    "nur_aehnlich": 22,
+    "entspricht": 8,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 2,
+     "primar": 8,
+     "berufsbildung": 10,
+     "sek2": 12,
+     "sek1": 15,
+     "hochschule": 6
+    },
+    "haeufigste_katalogmethoden": {
+     "kontrastvergleich": 25,
+     "vermutungen-sammeln": 13,
+     "tps": 9
+    }
+   },
+   "Gegenstand zeigen, Vermutungen sammeln": {
+    "phasen": 43,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 11,
+    "nur_aehnlich": 19,
+    "entspricht": 13,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 4,
+     "primar": 15,
+     "erwachsenenbildung": 5,
+     "berufsbildung": 10,
+     "sek2": 2,
+     "sek1": 5,
+     "hochschule": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 20,
+     "stummer-impuls": 12,
+     "tps": 5
+    }
+   },
+   "Fragen und Hypothesen sammeln": {
+    "phasen": 43,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 6,
+    "nur_aehnlich": 14,
+    "entspricht": 22,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 4,
+     "erwachsenenbildung": 3,
+     "berufsbildung": 2,
+     "sek2": 16,
+     "sek1": 12,
+     "hochschule": 6
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 26,
+     "tps": 10,
+     "stummer-impuls": 3
+    }
+   },
+   "Bild zeigen, Vermutungen sammeln": {
+    "phasen": 41,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 14,
+    "nur_aehnlich": 11,
+    "entspricht": 16,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 2,
+     "primar": 16,
+     "erwachsenenbildung": 2,
+     "berufsbildung": 5,
+     "sek2": 4,
+     "sek1": 9,
+     "hochschule": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 22,
+     "stummer-impuls": 9,
+     "bild-leitfrage": 5
+    }
+   },
+   "Abstimmen und begründen": {
+    "phasen": 39,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 7,
+    "nur_aehnlich": 24,
+    "entspricht": 8,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "erwachsenenbildung": 5,
+     "berufsbildung": 3,
+     "sek2": 2,
+     "sek1": 5,
+     "hochschule": 24
+    },
+    "haeufigste_katalogmethoden": {
+     "live-abstimmung": 20,
+     "peer-instruction": 6,
+     "tps": 5
+    }
+   },
+   "Ziele und Ablauf vorstellen": {
+    "phasen": 32,
+    "ohne_passende_methode": 21,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 8,
+    "entspricht": 1,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 3,
+     "primar": 1,
+     "erwachsenenbildung": 18,
+     "berufsbildung": 5,
+     "sek2": 2,
+     "sek1": 1,
+     "hochschule": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 3,
+     "vermutungen-sammeln": 1,
+     "pinnwandmoderation": 1
+    }
+   },
+   "Einzeln notieren und austauschen": {
+    "phasen": 32,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 10,
+    "entspricht": 18,
+    "dauer_median_min": 7.0,
+    "je_bereich": {
+     "erwachsenenbildung": 8,
+     "berufsbildung": 1,
+     "sek2": 14,
+     "sek1": 6,
+     "hochschule": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 27,
+     "freewriting": 1,
+     "partnerabgleich": 1
+    }
+   },
+   "Handpuppe oder Figur einführen": {
+    "phasen": 30,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 29,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 2.0,
+    "je_bereich": {
+     "elementar": 29,
+     "primar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "figurenimpuls": 27,
+     "stummer-impuls": 1,
+     "anfangs-abschlussritual": 1
+    }
+   },
+   "Bild betrachten und beschreiben": {
+    "phasen": 29,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 9,
+    "nur_aehnlich": 15,
+    "entspricht": 4,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 4,
+     "primar": 8,
+     "erwachsenenbildung": 3,
+     "berufsbildung": 5,
+     "sek2": 2,
+     "sek1": 4,
+     "hochschule": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "bild-leitfrage": 12,
+     "stummer-impuls": 9,
+     "tps": 5
+    }
+   },
+   "Regeln und Sicherheit klären": {
+    "phasen": 25,
+    "ohne_passende_methode": 11,
+    "nur_laengere_methode": 10,
+    "nur_aehnlich": 4,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 6,
+     "primar": 3,
+     "erwachsenenbildung": 5,
+     "berufsbildung": 9,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "anfangs-abschlussritual": 5,
+     "tps": 2,
+     "praxisunterweisung-visuell": 2
+    }
+   },
+   "Impulsfrage im Think-Pair-Share": {
+    "phasen": 25,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 4,
+    "entspricht": 16,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 1,
+     "berufsbildung": 4,
+     "sek2": 5,
+     "sek1": 1,
+     "hochschule": 14
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 24
+    }
+   },
+   "Zu Aussagen positionieren": {
+    "phasen": 24,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 14,
+    "nur_aehnlich": 6,
+    "entspricht": 4,
+    "dauer_median_min": 5.5,
+    "je_bereich": {
+     "primar": 1,
+     "erwachsenenbildung": 6,
+     "sek2": 6,
+     "sek1": 4,
+     "hochschule": 7
+    },
+    "haeufigste_katalogmethoden": {
+     "positionslinie": 11,
+     "position-vorher-nachher": 4,
+     "tps": 3
+    }
+   },
+   "Vorwissen und Ideen sammeln": {
+    "phasen": 23,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 3,
+    "nur_aehnlich": 16,
+    "entspricht": 3,
+    "dauer_median_min": 7.0,
+    "je_bereich": {
+     "elementar": 1,
+     "primar": 6,
+     "erwachsenenbildung": 9,
+     "berufsbildung": 1,
+     "sek2": 2,
+     "sek1": 2,
+     "hochschule": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "brainstorming": 8,
+     "tps": 4,
+     "stummer-impuls": 2
+    }
+   },
+   "Thesen bewerten und diskutieren": {
+    "phasen": 19,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 5,
+    "nur_aehnlich": 12,
+    "entspricht": 2,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "erwachsenenbildung": 2,
+     "sek2": 7,
+     "sek1": 5,
+     "hochschule": 5
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 8,
+     "positionslinie": 3,
+     "vermutungen-sammeln": 2
+    }
+   },
+   "Assoziationen und Begriffe sammeln": {
+    "phasen": 17,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 11,
+    "entspricht": 3,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "elementar": 1,
+     "primar": 1,
+     "erwachsenenbildung": 7,
+     "sek2": 4,
+     "sek1": 3,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 7,
+     "brainstorming": 3,
+     "stummer-impuls": 3
+    }
+   },
+   "Phänomen oder Versuch beobachten": {
+    "phasen": 16,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 10,
+    "nur_aehnlich": 4,
+    "entspricht": 2,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 2,
+     "primar": 3,
+     "berufsbildung": 1,
+     "sek2": 5,
+     "sek1": 5
+    },
+    "haeufigste_katalogmethoden": {
+     "vorhersage-aufgabe": 4,
+     "demonstrationsexperiment": 4,
+     "stummer-impuls": 3
+    }
+   },
+   "Material oder Gegenstand erkunden": {
+    "phasen": 15,
+    "ohne_passende_methode": 3,
+    "nur_laengere_methode": 10,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 2.0,
+    "je_bereich": {
+     "elementar": 12,
+     "primar": 2,
+     "erwachsenenbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "sinneserkundung": 6,
+     "stummer-impuls": 2,
+     "anfangs-abschlussritual": 2
+    }
+   },
+   "Fehler und Lücken analysieren": {
+    "phasen": 14,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 3,
+    "nur_aehnlich": 7,
+    "entspricht": 3,
+    "dauer_median_min": 6.0,
+    "je_bereich": {
+     "erwachsenenbildung": 3,
+     "berufsbildung": 9,
+     "sek2": 1,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "stummer-impuls": 5,
+     "tps": 3,
+     "vermutungen-sammeln": 2
+    }
+   },
+   "Sprechen und Nachsprechen": {
+    "phasen": 13,
+    "ohne_passende_methode": 2,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 7,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 3,
+     "primar": 6,
+     "erwachsenenbildung": 4
+    },
+    "haeufigste_katalogmethoden": {
+     "chorsprechen": 5,
+     "begriffe-verkoerpern": 1,
+     "figurenimpuls": 1
+    }
+   },
+   "Daten und Tabellen deuten": {
+    "phasen": 13,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 3,
+    "nur_aehnlich": 6,
+    "entspricht": 4,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "berufsbildung": 5,
+     "sek2": 2,
+     "sek1": 4,
+     "hochschule": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 4,
+     "tps": 4,
+     "stummer-impuls": 3
+    }
+   },
+   "Geräusche und Klänge hören": {
+    "phasen": 11,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 9,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 4,
+     "primar": 3,
+     "erwachsenenbildung": 1,
+     "sek1": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "stummer-impuls": 3,
+     "hoeren-hoerauftraege": 3,
+     "sinneserkundung": 2
+    }
+   },
+   "Erraten und Rätsel lösen": {
+    "phasen": 10,
+    "ohne_passende_methode": 2,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 3,
+    "entspricht": 1,
+    "dauer_median_min": 4.5,
+    "je_bereich": {
+     "elementar": 3,
+     "primar": 5,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 3,
+     "stummer-impuls": 2,
+     "hoeren-und-handeln": 1
+    }
+   },
+   "Kriterien sammeln": {
+    "phasen": 9,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 5,
+    "entspricht": 4,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "primar": 1,
+     "erwachsenenbildung": 2,
+     "berufsbildung": 4,
+     "sek2": 1,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 5,
+     "bild-leitfrage": 2,
+     "partnerarbeit": 1
+    }
+   },
+   "Musik und Rhythmus erleben": {
+    "phasen": 8,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 6,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 4.0,
+    "je_bereich": {
+     "elementar": 3,
+     "primar": 2,
+     "sek1": 2,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "hoeren-hoerauftraege": 3,
+     "silben-rhythmus-klatschen": 1,
+     "gebundene-musik-rhythmus": 1
+    }
+   },
+   "Begrüßen und Ankommen": {
+    "phasen": 8,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 6,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 1.5,
+    "je_bereich": {
+     "elementar": 6,
+     "primar": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "anfangs-abschlussritual": 5,
+     "demonstration-nachmachen": 1,
+     "stummer-impuls": 1
+    }
+   },
+   "Bewegung und Spiel": {
+    "phasen": 7,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 1,
+    "entspricht": 1,
+    "dauer_median_min": 4.0,
+    "je_bereich": {
+     "elementar": 3,
+     "primar": 2,
+     "erwachsenenbildung": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "aufwaermen": 3,
+     "hoeren-und-handeln": 2,
+     "revision-zweitversuch": 1
+    }
+   },
+   "Sortieren und Zuordnen": {
+    "phasen": 7,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 5,
+    "entspricht": 1,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 2,
+     "erwachsenenbildung": 1,
+     "sek2": 2,
+     "sek1": 1,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 2,
+     "kriterien-kartensortierung": 1,
+     "bildkarten-zuordnung": 1
+    }
+   },
+   "Text oder Quelle lesen": {
+    "phasen": 7,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 2,
+    "entspricht": 2,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 1,
+     "erwachsenenbildung": 1,
+     "sek2": 1,
+     "sek1": 2,
+     "hochschule": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 3,
+     "stummer-impuls": 1,
+     "kontrastvergleich": 1
+    }
+   },
+   "Begriffe klären und einführen": {
+    "phasen": 6,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 5,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 4,
+     "erwachsenenbildung": 1,
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "kontrastvergleich": 2,
+     "stummer-impuls": 2,
+     "bild-leitfrage": 1
+    }
+   },
+   "Selbsteinschätzung und Gefühle": {
+    "phasen": 5,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "elementar": 2,
+     "erwachsenenbildung": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "gefuehlskarten": 1,
+     "figurenimpuls": 1,
+     "kompetenzraster-diagnose": 1
+    }
+   },
+   "Quiz und Diagnoseaufgaben": {
+    "phasen": 5,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 5,
+    "entspricht": 0,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "erwachsenenbildung": 2,
+     "berufsbildung": 1,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "entry-ticket": 3,
+     "vorhersage-aufgabe": 1,
+     "tps": 1
+    }
+   },
+   "Rituale und Lieder zum Ankommen": {
+    "phasen": 4,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 3,
+    "nur_aehnlich": 0,
+    "entspricht": 1,
+    "dauer_median_min": 2.0,
+    "je_bereich": {
+     "elementar": 4
+    },
+    "haeufigste_katalogmethoden": {
+     "anfangs-abschlussritual": 4
+    }
+   },
+   "Gespräch im Plenum": {
+    "phasen": 4,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 1,
+    "entspricht": 1,
+    "dauer_median_min": 4.5,
+    "je_bereich": {
+     "elementar": 1,
+     "hochschule": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "stummer-impuls": 2,
+     "tps": 1,
+     "brainstorming": 1
+    }
+   },
+   "Aufgaben und Rätsel lösen": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 1,
+     "sek2": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "abrufquiz": 1,
+     "kriterien-kartensortierung": 1,
+     "entdeckendes-lernen": 1
+    }
+   },
+   "Fantasiereise und Achtsamkeit": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "stilleuebung": 1
+    }
+   },
+   "Material vorbereiten": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 10.0,
+    "je_bereich": {
+     "erwachsenenbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "materialarbeit-enaktiv": 1
+    }
+   }
+  }
+ },
+ "wlo": {
+  "phasen": 200,
+  "je_bereich": {
+   "primar": 30,
+   "-": 27,
+   "sek1": 109,
+   "sek2": 28,
+   "berufsbildung": 4,
+   "erwachsenenbildung": 1,
+   "hochschule": 1
+  },
+  "passung": {
+   "aehnlich": 116,
+   "entspricht": 59,
+   "keine": 21,
+   "nur_laenger": 4
+  },
+  "gruppen": {
+   "Versuch aufbauen und durchführen": {
+    "phasen": 26,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 17,
+    "entspricht": 9,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 15,
+     "-": 4,
+     "sek2": 6,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "experiment": 14,
+     "digitale-messwerterfassung": 4,
+     "versuchsplanung": 2
+    }
+   },
+   "Text oder Quelle lesen": {
+    "phasen": 22,
+    "ohne_passende_methode": 6,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 13,
+    "entspricht": 3,
+    "dauer_median_min": 30.0,
+    "je_bereich": {
+     "sek1": 13,
+     "-": 3,
+     "sek2": 2,
+     "berufsbildung": 1,
+     "primar": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "quelleninterpretation": 5,
+     "vorlesen-lesung": 3,
+     "global-selektiv-lesen": 2
+    }
+   },
+   "Video oder Podcast ansehen": {
+    "phasen": 18,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 5,
+    "entspricht": 10,
+    "dauer_median_min": 5.5,
+    "je_bereich": {
+     "-": 3,
+     "sek2": 4,
+     "sek1": 10,
+     "primar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "erklaervideo": 6,
+     "lehrfilm-rezeption": 6,
+     "tps": 1
+    }
+   },
+   "Bild betrachten und beschreiben": {
+    "phasen": 17,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 12,
+    "entspricht": 4,
+    "dauer_median_min": 35.0,
+    "je_bereich": {
+     "sek2": 3,
+     "sek1": 9,
+     "primar": 4,
+     "berufsbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "bild-leitfrage": 14,
+     "stummer-impuls": 1,
+     "karikatur-bildanalyse": 1
+    }
+   },
+   "Aufgaben und Rätsel lösen": {
+    "phasen": 11,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 6,
+    "entspricht": 5,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "-": 2,
+     "sek1": 5,
+     "primar": 4
+    },
+    "haeufigste_katalogmethoden": {
+     "einzelarbeit-uebung": 4,
+     "schnitzeljagd": 2,
+     "lerntempo-duett": 1
+    }
+   },
+   "Vorwissen und Ideen sammeln": {
+    "phasen": 9,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 8,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 4,
+     "primar": 4,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "brainstorming": 4,
+     "lehrgespraech": 1,
+     "stummer-impuls": 1
+    }
+   },
+   "Material oder Gegenstand erkunden": {
+    "phasen": 9,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 5,
+    "entspricht": 4,
+    "dauer_median_min": 15,
+    "je_bereich": {
+     "primar": 1,
+     "sek1": 5,
+     "-": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "entdeckendes-lernen": 4,
+     "stummer-impuls": 1,
+     "waldpaedagogik": 1
+    }
+   },
+   "Gruppenarbeit und Recherche": {
+    "phasen": 8,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 5,
+    "entspricht": 1,
+    "dauer_median_min": 15.0,
+    "je_bereich": {
+     "sek1": 5,
+     "sek2": 2,
+     "-": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "gruppenpuzzle": 3,
+     "gruppenarbeit-klassisch": 2,
+     "rollenspiel": 1
+    }
+   },
+   "Bewegung und Spiel": {
+    "phasen": 8,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 4,
+    "entspricht": 3,
+    "dauer_median_min": 42.5,
+    "je_bereich": {
+     "-": 5,
+     "sek1": 2,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "lernspiel": 3,
+     "spielform-zielspiel": 1,
+     "menschenmodell": 1
+    }
+   },
+   "Sortieren und Zuordnen": {
+    "phasen": 7,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 4,
+    "entspricht": 3,
+    "dauer_median_min": 10,
+    "je_bereich": {
+     "sek1": 5,
+     "primar": 1,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "kriterien-kartensortierung": 1,
+     "ablaufkarten": 1,
+     "loesungsschema": 1
+    }
+   },
+   "Phänomen oder Versuch beobachten": {
+    "phasen": 6,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 6,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 4,
+     "sek2": 1,
+     "primar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "demonstrationsexperiment": 6
+    }
+   },
+   "Fall oder Szenario vorstellen": {
+    "phasen": 6,
+    "ohne_passende_methode": 2,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 1,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek2": 2,
+     "sek1": 2,
+     "primar": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "planspiel": 1,
+     "gedankenexperiment": 1,
+     "schreibgespraech": 1
+    }
+   },
+   "Bilder oder Objekte vergleichen": {
+    "phasen": 5,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 1,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 5
+    },
+    "haeufigste_katalogmethoden": {
+     "bild-leitfrage": 3,
+     "analogiebildung": 1
+    }
+   },
+   "Begriffe klären und einführen": {
+    "phasen": 5,
+    "ohne_passende_methode": 2,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 4,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "erotematik": 1,
+     "kriterien-kartensortierung": 1,
+     "bild-leitfrage": 1
+    }
+   },
+   "Gespräch im Plenum": {
+    "phasen": 4,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 4,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "primar": 1,
+     "-": 1,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "lehrgespraech": 2,
+     "stummer-impuls": 1,
+     "gespraechskreis": 1
+    }
+   },
+   "Fantasiereise und Achtsamkeit": {
+    "phasen": 4,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 2,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "primar": 3,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "fantasiereise": 2,
+     "stilleuebung": 1,
+     "bewegungsspiel-signal": 1
+    }
+   },
+   "Thesen bewerten und diskutieren": {
+    "phasen": 4,
+    "ohne_passende_methode": 2,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "-": 1,
+     "sek1": 2,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "partnerpuzzle": 1,
+     "pro-contra-debatte": 1
+    }
+   },
+   "Selbsteinschätzung und Gefühle": {
+    "phasen": 4,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "-": 1,
+     "sek1": 2,
+     "erwachsenenbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "reflexionsprompt": 1,
+     "stilleuebung": 1,
+     "kompetenzraster-diagnose": 1
+    }
+   },
+   "Einzeln notieren und austauschen": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 1,
+     "sek2": 1,
+     "-": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "versuchsplanung": 1,
+     "cocktail-party": 1,
+     "reflexionsprompt": 1
+    }
+   },
+   "Erraten und Rätsel lösen": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "schnitzeljagd": 2,
+     "lernspiel": 1
+    }
+   },
+   "Quiz und Diagnoseaufgaben": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "primar": 1,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "entry-ticket": 1,
+     "multiple-choice-test": 1,
+     "abrufquiz": 1
+    }
+   },
+   "Ziele und Ablauf vorstellen": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 1,
+    "dauer_median_min": 5,
+    "je_bereich": {
+     "sek1": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "impulsreferat": 2,
+     "lehrervortrag": 1
+    }
+   },
+   "Bild zeigen, Vermutungen sammeln": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 2,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 1,
+     "stummer-impuls": 1
+    }
+   },
+   "Geräusche und Klänge hören": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 5,
+    "je_bereich": {
+     "primar": 1,
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "stummer-impuls": 1,
+     "brainstorming": 1
+    }
+   },
+   "Fragen und Hypothesen sammeln": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 1,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 1,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "vorhersage-aufgabe": 2
+    }
+   },
+   "Sprechen und Nachsprechen": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "berufsbildung": 1,
+     "-": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "chorsprechen": 1,
+     "begriffe-verkoerpern": 1
+    }
+   },
+   "Assoziationen und Begriffe sammeln": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 1,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "primar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "brainstorming": 1
+    }
+   },
+   "Abstimmen und begründen": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 1,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "primar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "punktabfrage": 1
+    }
+   },
+   "Daten und Tabellen deuten": {
+    "phasen": 1,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "berufsbildung": 1
+    },
+    "haeufigste_katalogmethoden": {}
+   },
+   "Material vorbereiten": {
+    "phasen": 1,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "primar": 1
+    },
+    "haeufigste_katalogmethoden": {}
+   },
+   "Rituale und Lieder zum Ankommen": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 1,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "-": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "bewegungslied-geschichte": 1
+    }
+   },
+   "Zu Aussagen positionieren": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "positionslinie": 1
+    }
+   },
+   "Kriterien sammeln": {
+    "phasen": 1,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": null,
+    "je_bereich": {
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {}
+   }
+  }
+ },
+ "stummer_impuls_im_plan": {
+  "phasen": 202,
+  "je_bereich": {
+   "elementar": 31,
+   "primar": 19,
+   "erwachsenenbildung": 14,
+   "berufsbildung": 120,
+   "sek2": 3,
+   "sek1": 10,
+   "hochschule": 5
+  },
+  "passung": {
+   "entspricht": 25,
+   "nur_laenger": 79,
+   "keine": 28,
+   "aehnlich": 70
+  },
+  "gruppen": {
+   "Bilder oder Objekte vergleichen": {
+    "phasen": 29,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 13,
+    "nur_aehnlich": 12,
+    "entspricht": 4,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 1,
+     "primar": 5,
+     "erwachsenenbildung": 2,
+     "berufsbildung": 16,
+     "sek2": 2,
+     "sek1": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "kontrastvergleich": 16,
+     "bild-leitfrage": 5,
+     "stummer-impuls": 3
+    }
+   },
+   "Fall oder Szenario vorstellen": {
+    "phasen": 16,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 10,
+    "nur_aehnlich": 5,
+    "entspricht": 0,
+    "dauer_median_min": 7.0,
+    "je_bereich": {
+     "erwachsenenbildung": 1,
+     "berufsbildung": 15
+    },
+    "haeufigste_katalogmethoden": {
+     "ankerfall": 7,
+     "tps": 3,
+     "vermutungen-sammeln": 3
+    }
+   },
+   "Fehler und Lücken analysieren": {
+    "phasen": 15,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 6,
+    "nur_aehnlich": 9,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "berufsbildung": 15
+    },
+    "haeufigste_katalogmethoden": {
+     "stummer-impuls": 6,
+     "fehleranalyse": 4,
+     "vermutungen-sammeln": 3
+    }
+   },
+   "Gegenstand zeigen, Vermutungen sammeln": {
+    "phasen": 13,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 9,
+    "entspricht": 2,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 1,
+     "primar": 1,
+     "erwachsenenbildung": 4,
+     "berufsbildung": 7
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 9,
+     "stummer-impuls": 4
+    }
+   },
+   "Bild betrachten und beschreiben": {
+    "phasen": 12,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 6,
+    "nur_aehnlich": 6,
+    "entspricht": 0,
+    "dauer_median_min": 4.0,
+    "je_bereich": {
+     "elementar": 2,
+     "primar": 1,
+     "erwachsenenbildung": 1,
+     "berufsbildung": 7,
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "bild-leitfrage": 6,
+     "tps": 3,
+     "stummer-impuls": 2
+    }
+   },
+   "Bild zeigen, Vermutungen sammeln": {
+    "phasen": 11,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 3,
+    "nur_aehnlich": 2,
+    "entspricht": 6,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 4,
+     "berufsbildung": 6,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 6,
+     "tps": 3,
+     "stummer-impuls": 2
+    }
+   },
+   "Ziele und Ablauf vorstellen": {
+    "phasen": 10,
+    "ohne_passende_methode": 9,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 1,
+     "erwachsenenbildung": 1,
+     "berufsbildung": 7,
+     "sek2": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "erotematik": 1
+    }
+   },
+   "Geräusche und Klänge hören": {
+    "phasen": 10,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 9,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 3.5,
+    "je_bereich": {
+     "elementar": 5,
+     "primar": 2,
+     "berufsbildung": 1,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "hoeren-hoerauftraege": 4,
+     "stummer-impuls": 3,
+     "bewegungslied-geschichte": 1
+    }
+   },
+   "Regeln und Sicherheit klären": {
+    "phasen": 10,
+    "ohne_passende_methode": 6,
+    "nur_laengere_methode": 3,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 1,
+     "berufsbildung": 9
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 2,
+     "anfangs-abschlussritual": 1,
+     "kontrastvergleich": 1
+    }
+   },
+   "Fragen und Hypothesen sammeln": {
+    "phasen": 10,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 5,
+    "entspricht": 1,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "primar": 1,
+     "berufsbildung": 7,
+     "sek1": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 7,
+     "tps": 1,
+     "kontrastvergleich": 1
+    }
+   },
+   "Impulsfrage im Think-Pair-Share": {
+    "phasen": 7,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 2,
+    "entspricht": 4,
+    "dauer_median_min": 10.0,
+    "je_bereich": {
+     "berufsbildung": 7
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 7
+    }
+   },
+   "Material vorbereiten": {
+    "phasen": 6,
+    "ohne_passende_methode": 6,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 2.0,
+    "je_bereich": {
+     "elementar": 3,
+     "erwachsenenbildung": 1,
+     "berufsbildung": 2
+    },
+    "haeufigste_katalogmethoden": {}
+   },
+   "Material oder Gegenstand erkunden": {
+    "phasen": 6,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 5,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 4,
+     "primar": 1,
+     "erwachsenenbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "sinneserkundung": 3,
+     "stummer-impuls": 2,
+     "vermutungen-sammeln": 1
+    }
+   },
+   "Musik und Rhythmus erleben": {
+    "phasen": 6,
+    "ohne_passende_methode": 2,
+    "nur_laengere_methode": 4,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 4,
+     "primar": 1,
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "gebundene-musik-rhythmus": 2,
+     "bewegungsspiel-signal": 1,
+     "hoeren-hoerauftraege": 1
+    }
+   },
+   "Vorwissen und Ideen sammeln": {
+    "phasen": 5,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "primar": 2,
+     "berufsbildung": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "brainstorming": 1,
+     "stummer-impuls": 1,
+     "tps": 1
+    }
+   },
+   "Begrüßen und Ankommen": {
+    "phasen": 4,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 4.0,
+    "je_bereich": {
+     "elementar": 2,
+     "primar": 1,
+     "berufsbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "anfangs-abschlussritual": 2,
+     "stummer-impuls": 1
+    }
+   },
+   "Einzeln notieren und austauschen": {
+    "phasen": 4,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 2,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "erwachsenenbildung": 1,
+     "berufsbildung": 2,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 3,
+     "aussagen-pruefen": 1
+    }
+   },
+   "Kriterien sammeln": {
+    "phasen": 4,
+    "ohne_passende_methode": 1,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 2,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "berufsbildung": 4
+    },
+    "haeufigste_katalogmethoden": {
+     "bild-leitfrage": 2,
+     "kontrastvergleich": 1
+    }
+   },
+   "Rituale und Lieder zum Ankommen": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 0,
+    "entspricht": 2,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 3
+    },
+    "haeufigste_katalogmethoden": {
+     "anfangs-abschlussritual": 3
+    }
+   },
+   "Phänomen oder Versuch beobachten": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "elementar": 1,
+     "berufsbildung": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 2,
+     "tps": 1
+    }
+   },
+   "Abstimmen und begründen": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 3,
+    "entspricht": 0,
+    "dauer_median_min": 10.0,
+    "je_bereich": {
+     "berufsbildung": 2,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "live-abstimmung": 3
+    }
+   },
+   "Daten und Tabellen deuten": {
+    "phasen": 3,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "berufsbildung": 2,
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "vorhersage-aufgabe": 1,
+     "stummer-impuls": 1,
+     "kontrastvergleich": 1
+    }
+   },
+   "Erraten und Rätsel lösen": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 2,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 2
+    }
+   },
+   "Assoziationen und Begriffe sammeln": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 0,
+    "entspricht": 1,
+    "dauer_median_min": 8.0,
+    "je_bereich": {
+     "erwachsenenbildung": 1,
+     "sek1": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "sinneserkundung": 1,
+     "stummer-impuls": 1
+    }
+   },
+   "Thesen bewerten und diskutieren": {
+    "phasen": 2,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 2,
+    "entspricht": 0,
+    "dauer_median_min": 8.5,
+    "je_bereich": {
+     "berufsbildung": 2
+    },
+    "haeufigste_katalogmethoden": {
+     "vermutungen-sammeln": 1,
+     "aussagen-pruefen": 1
+    }
+   },
+   "Begriffe klären und einführen": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 3.0,
+    "je_bereich": {
+     "elementar": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "stummer-impuls": 1
+    }
+   },
+   "Sprechen und Nachsprechen": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 1,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "erwachsenenbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "chorsprechen": 1
+    }
+   },
+   "Sortieren und Zuordnen": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "berufsbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "kriterien-kartensortierung": 1
+    }
+   },
+   "Selbsteinschätzung und Gefühle": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 0,
+    "nur_aehnlich": 0,
+    "entspricht": 1,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "berufsbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "tps": 1
+    }
+   },
+   "Video oder Podcast ansehen": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 5.0,
+    "je_bereich": {
+     "berufsbildung": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "kontrastvergleich": 1
+    }
+   },
+   "Zu Aussagen positionieren": {
+    "phasen": 1,
+    "ohne_passende_methode": 0,
+    "nur_laengere_methode": 1,
+    "nur_aehnlich": 0,
+    "entspricht": 0,
+    "dauer_median_min": 2.0,
+    "je_bereich": {
+     "hochschule": 1
+    },
+    "haeufigste_katalogmethoden": {
+     "reflexionsprompt": 1
+    }
+   }
+  }
+ }
+}
