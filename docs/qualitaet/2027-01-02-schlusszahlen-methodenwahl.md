@@ -58,10 +58,29 @@ angezeigten Großformen nach ihren Filtern (Rahmen, Fach, Stufe, Verneinung) und
 
 - Gepaart gegen bekannt verliert der Rang −21,6 (−31,0; −4,2) mit gelesenen Merkmalen und −28,4 (−38,2; −11,1) im Betrieb. Beim Vorschlag der App ist
   der Verlust nicht gesichert (−10,2 und −14,8).
-- Am 29.12. lag der Abstand bei −1,1. Damals rechnete ein eigenes Skript, das gelesene Werte voll statt mit ihrer Wahrscheinlichkeit zählte, heute
-  rechnet der Code der App. Die Ursache wird in einer eigenen Zerlegung geprüft. Bis dahin sind beide Stände nicht vergleichbar.
 - Mit 44 Fällen sind die Bereiche weit.
 - Die 80,3 % vom 29.12. stammen ebenfalls aus 208 Beiträgen mit Großform (so auch im Einflussbericht vom 29.12.). Die Angabe 1.674 ist die Zahl aller Beiträge.
+
+### Woher der Verlust bei den Großformen kommt
+
+Dieselben 44 Prüffälle, Schritt für Schritt von bekannt zu gelesen (`grossformen-zerlegung.json`), Ablauf, Stufe und Fach vorgegeben:
+
+| Stand | unter den ersten drei | Schritt dazu |
+|---|---:|---:|
+| bekannt, alle Merkmale | 80,7 (65,6; 91,9) | |
+| ohne Merkmale, die GeistBERT nicht liefert | 76,1 (61,1; 88,9) | −4,5 (−10,7; 0,0) |
+| dazu in der Form der Lesung übergeben | 67,0 (52,2; 81,5) | −9,1 (−17,9; 0,0) |
+| gelesen | 59,1 (46,0; 78,8) | −8,0 (−13,9; 0,0) |
+
+- „Form der Lesung“ heißt: je Merkmal nur ein Wert, und nur neun Merkmale als feste Angabe, die übrigen als Verteilung.
+- Kein Schritt ist einzeln klar gesichert, die ersten beiden zusammen sind es (−13,6; −22,2 bis −3,6). Ein Teil des Verlusts entsteht also, ohne dass
+  ein Wert falsch gelesen wäre.
+- Kein einzelnes fehlendes Merkmal trägt den Verlust: Weggelassen kostet jedes höchstens einen der 44 Fälle.
+- **Gegen den 29.12.** (70,5 bekannt, 69,3 gelesen) ist der Abstand zur Hälfte gewachsen, weil „bekannt“ heute besser abschneidet: Je Fall sind im
+  Mittel 57,9 Merkmale belegt, in den damals genannten Lesungen waren es 26,4. Zur anderen Hälfte liegt „gelesen“ heute niedriger. Dafür ist die
+  Ursache nicht geklärt. Die andere Zählweise des Lesers ist es nicht: Mit voll gezählten Werten sind es 56,8 %. Dazwischen liegen neue Tabellen,
+  Gewichte und Katalogangaben und der Wechsel vom eigenen Skript zum Code der App.
+- Für das Paper gelten die heutigen Werte, weil sie den Code der App messen. Die Werte vom 29.12. sind damit nicht vergleichbar.
 
 ## Nicht neu gemessen
 
