@@ -1,0 +1,311 @@
+{
+ "zweck": "7.6 Kita-Paket an den 418 Elementar-Messabläufen: heute / K1 / K2, je mit vorgegebener Kette (v) und Kette aus der App (a).",
+ "ablaeufe": 418,
+ "abdeckung_gemeinsam": 100.0,
+ "stand": {
+  "heute-v": {
+   "gefunden": 4.984,
+   "gut_plan": 0.44,
+   "phase": 56.22,
+   "si": 7.416,
+   "methoden": 1.598,
+   "passt_gut": 27.54,
+   "si_ukd2": 1.44,
+   "si_uebrige": 5.98,
+   "si_ukd2_urteil": {
+    "passt_gut": 0,
+    "passt_teils": 1,
+    "passt_nicht": 5,
+    "ohne": 0
+   }
+  },
+  "heute-a": {
+   "gefunden": 10.086,
+   "gut_plan": 0.816,
+   "phase": 22.01,
+   "si": 8.373,
+   "methoden": 2.579,
+   "passt_gut": 31.63,
+   "si_ukd2": 1.44,
+   "si_uebrige": 6.94,
+   "si_ukd2_urteil": {
+    "passt_gut": 1,
+    "passt_teils": 0,
+    "passt_nicht": 5,
+    "ohne": 0
+   }
+  },
+  "K1-v": {
+   "gefunden": 16.737,
+   "gut_plan": 1.644,
+   "phase": 8.373,
+   "si": 36.124,
+   "methoden": 4.294,
+   "passt_gut": 38.27,
+   "si_ukd2": 28.71,
+   "si_uebrige": 7.42,
+   "si_ukd2_urteil": {
+    "passt_gut": 2,
+    "passt_teils": 44,
+    "passt_nicht": 74,
+    "ohne": 0
+   }
+  },
+  "K1-a": {
+   "gefunden": 19.59,
+   "gut_plan": 1.634,
+   "phase": 0.0,
+   "si": 25.12,
+   "methoden": 4.268,
+   "passt_gut": 38.28,
+   "si_ukd2": 16.27,
+   "si_uebrige": 8.85,
+   "si_ukd2_urteil": {
+    "passt_gut": 2,
+    "passt_teils": 25,
+    "passt_nicht": 41,
+    "ohne": 0
+   }
+  },
+  "K2-v": {
+   "gefunden": 16.508,
+   "gut_plan": 1.691,
+   "phase": 9.091,
+   "si": 40.909,
+   "methoden": 4.249,
+   "passt_gut": 39.81,
+   "si_ukd2": 28.71,
+   "si_uebrige": 12.2,
+   "si_ukd2_urteil": {
+    "passt_gut": 2,
+    "passt_teils": 44,
+    "passt_nicht": 74,
+    "ohne": 0
+   }
+  },
+  "K2-a": {
+   "gefunden": 19.53,
+   "gut_plan": 1.667,
+   "phase": 0.0,
+   "si": 31.818,
+   "methoden": 4.23,
+   "passt_gut": 39.42,
+   "si_ukd2": 15.31,
+   "si_uebrige": 16.51,
+   "si_ukd2_urteil": {
+    "passt_gut": 2,
+    "passt_teils": 24,
+    "passt_nicht": 38,
+    "ohne": 0
+   }
+  },
+  "K1b-a": {
+   "gefunden": 21.227,
+   "gut_plan": 1.708,
+   "phase": 0.0,
+   "si": 8.852,
+   "methoden": 4.227,
+   "passt_gut": 40.41,
+   "si_ukd2": 0.0,
+   "si_uebrige": 8.85,
+   "si_ukd2_urteil": {
+    "passt_gut": 0,
+    "passt_teils": 0,
+    "passt_nicht": 0,
+    "ohne": 0
+   }
+  },
+  "K2b-a": {
+   "gefunden": 21.252,
+   "gut_plan": 1.742,
+   "phase": 0.0,
+   "si": 17.703,
+   "methoden": 4.199,
+   "passt_gut": 41.48,
+   "si_ukd2": 0.96,
+   "si_uebrige": 16.75,
+   "si_ukd2_urteil": {
+    "passt_gut": 0,
+    "passt_teils": 1,
+    "passt_nicht": 3,
+    "ohne": 0
+   }
+  }
+ },
+ "gegen_heute": {
+  "K1-v": {
+   "plan_gleich": 11.0,
+   "gefunden": [
+    11.75,
+    9.17,
+    14.4
+   ],
+   "gut_plan": [
+    1.2,
+    1.09,
+    1.31
+   ],
+   "phase": [
+    -47.85,
+    -53.35,
+    -42.34
+   ],
+   "si": [
+    28.71,
+    24.4,
+    33.01
+   ],
+   "passt_gut": [
+    10.73,
+    7.43,
+    13.81
+   ]
+  },
+  "K1-a": {
+   "plan_gleich": 5.3,
+   "gefunden": [
+    9.5,
+    6.74,
+    12.26
+   ],
+   "gut_plan": [
+    0.82,
+    0.72,
+    0.92
+   ],
+   "phase": [
+    -22.01,
+    -26.08,
+    -18.18
+   ],
+   "si": [
+    16.75,
+    13.16,
+    20.33
+   ],
+   "passt_gut": [
+    6.65,
+    3.48,
+    9.72
+   ]
+  },
+  "K2-v": {
+   "plan_gleich": 10.0,
+   "gefunden": [
+    11.52,
+    8.81,
+    14.25
+   ],
+   "gut_plan": [
+    1.25,
+    1.14,
+    1.36
+   ],
+   "phase": [
+    -47.13,
+    -52.63,
+    -41.87
+   ],
+   "si": [
+    33.49,
+    28.95,
+    38.04
+   ],
+   "passt_gut": [
+    12.26,
+    8.82,
+    15.45
+   ]
+  },
+  "K2-a": {
+   "plan_gleich": 4.1,
+   "gefunden": [
+    9.44,
+    6.35,
+    12.54
+   ],
+   "gut_plan": [
+    0.85,
+    0.75,
+    0.95
+   ],
+   "phase": [
+    -22.01,
+    -26.08,
+    -18.18
+   ],
+   "si": [
+    23.44,
+    19.38,
+    27.51
+   ],
+   "passt_gut": [
+    7.79,
+    4.57,
+    10.95
+   ]
+  },
+  "K1b-a": {
+   "plan_gleich": 4.1,
+   "gefunden": [
+    11.14,
+    8.33,
+    14.14
+   ],
+   "gut_plan": [
+    0.89,
+    0.78,
+    1.0
+   ],
+   "phase": [
+    -22.01,
+    -26.08,
+    -18.18
+   ],
+   "si": [
+    0.48,
+    -1.44,
+    2.39
+   ],
+   "passt_gut": [
+    8.77,
+    5.63,
+    11.88
+   ]
+  },
+  "K2b-a": {
+   "plan_gleich": 2.9,
+   "gefunden": [
+    11.17,
+    8.0,
+    14.32
+   ],
+   "gut_plan": [
+    0.93,
+    0.82,
+    1.03
+   ],
+   "phase": [
+    -22.01,
+    -26.08,
+    -18.18
+   ],
+   "si": [
+    9.33,
+    5.98,
+    12.68
+   ],
+   "passt_gut": [
+    9.85,
+    6.57,
+    12.99
+   ]
+  }
+ },
+ "planidentitaet_ausserhalb_elementar": {
+  "K1b-a": {
+   "faelle": 2582,
+   "gleich": 2582
+  }
+ }
+}

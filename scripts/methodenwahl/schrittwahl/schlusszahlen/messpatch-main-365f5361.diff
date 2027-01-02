@@ -1,0 +1,283 @@
+diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
+index 60ec3d42..6ee17776 100644
+--- a/packages/fmt-core/src/zuordnung.ts
++++ b/packages/fmt-core/src/zuordnung.ts
+@@ -2790,6 +2790,7 @@ function baueMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
+     if (!stunde) return [];
+     // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
+     const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
++    (globalThis as any).__fmtGrossRang?.(methoden.filter((b) => istGrossform(b)).map((b) => [b.kennung, methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es)])); // LOKALER MESSPATCH (Großformen)
+     return methoden
+       .filter((b) => istGrossform(b) && !imPlan.has(b.kennung) && !currentMentions.has(b.kennung))
+       .filter((b) => !verneint(b) && !hasNegativeEvidence(b) && !fachfremd(b) && !rahmen(b, ohneZeit) && !stufeAusgeschlossen(b, a))
+@@ -3513,6 +3514,17 @@ function baueMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
+         davor: folge.slice(0, platz).slice(0, 3).map((b) => ({ name: b.name, grund: verworfen.get(b.kennung) ?? '' })),
+         danach: folge.slice(platz + 1, platz + 4).map((b) => b.name)
+       };
++      // LOKALER MESSPATCH (stummer Impuls 2.1.): __fmtSchrittSpur bekommt je Schritt die Kandidaten mit Gründen, Wert und Minuten.
++      if ((globalThis as any).__fmtSchrittSpur) {
++        const grS = (b: Baustein) => Object.entries({
++          schrittzeit: !passtSchritt(b), zeit: !passtZeit(b), stark: stark(b), spezial: spezialOhneAnlass(b), handlung: handlungFremd(b) === 'fremd',
++          verneint: verneint(b), warnt: warnt(b, a), gegenbeleg: hasNegativeEvidence(b), taxonomie: taxonomieKonflikt(b, a) > 0,
++          raum: raumFehlt(b, currentSituation).length > 0, technik: needsUnaskedTech(b), schon_im_plan: used.has(b.kennung),
++          zurueckgestellt: zurueckgestellt.includes(b), fremd_fach: fremd(b)
++        }).filter(([, v]) => v).map(([k]) => k);
++        (globalThis as any).__fmtSchrittSpur.push({ s: step.id, i: idx, n: steps.length, kette: kette.id, gewaehlt: gewaehlt.kennung, platz, zeitSchritt: stepCap ?? null,
++          budget: totalBudget, kand: folge.map((b) => [b.kennung, grS(b), wertHier ? Math.round(wertHier(b) * 1000) / 1000 : null, b.dauerMin, verworfen.get(b.kennung) ?? '']) });
++      }
+       if (wertHier) planWerte.push({ kennung: chosen.baustein, wert: wertHier(gewaehlt) });
+       teile.push(chosen);
+       if (step.id === checkStepId) checkBaustein = chosen.baustein;
+diff --git a/scripts/methodenwahl/schrittwahl/lesen_probe.mts b/scripts/methodenwahl/schrittwahl/lesen_probe.mts
+index 3fafc826..5c816c31 100644
+--- a/scripts/methodenwahl/schrittwahl/lesen_probe.mts
++++ b/scripts/methodenwahl/schrittwahl/lesen_probe.mts
+@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
+ import { createMatcher, createValidator, elementwahlAus, type FmtData, type MatchRequest } from '../../../packages/fmt-core/src/index.js';
+ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
+ import { schrittwahl } from '../../../packages/fmt-core/src/zuordnung.js';
++import { planeAblauf } from '../../../packages/fmt-core/src/planung.js'; // LOKALER MESSPATCH (FMT_PLANE)
+ 
+ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+ const zeilen = (p: string) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((z) => JSON.parse(z));
+@@ -76,13 +77,13 @@ function rahmen(c: any, mit: boolean): Partial<MatchRequest> {
+  * { p: x } alle Werte mit p ≥ x aus top3 (C1), { erster: true } nur der erste Wert bei p ≥ 0,5 (C2). schwelle: für die neun Felder (C4).
+  */
+ type Zusatz = { liste?: { p?: number; erster?: boolean }; schwelle?: number };
+-function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt', ersetzt?: string, z: Zusatz = {}): MatchRequest {
++function ausLesung(c: any, g: Record<string, any>, quelle: 'gelesen' | 'bekannt', ersetzt?: string | Set<string>, z: Zusatz = {}): MatchRequest {
+   const merk: Record<string, string[]> = {};
+   const felder: Record<string, string> = {};
+   const vert: Record<string, Record<string, number>> = {};
+   for (const k of leserKoepfe(g)) {
+     if (RAHMEN.includes(k)) continue;
+-    const bek = quelle === 'bekannt' || k === ersetzt;
++    const bek = quelle === 'bekannt' || (typeof ersetzt === 'string' ? k === ersetzt : Boolean(ersetzt?.has(k)));
+     if (bek) {
+       const w = bekannt(c, k);
+       if (w == null || w === KA) continue;
+@@ -200,6 +201,12 @@ for (let f = 0; f < 5; f++) {
+         }
+       }
+       else if (art === 'C' || art === 'D') a = { ...ausLesung(c0, g, 'gelesen'), ...rahmen(c0, art === 'C') } as MatchRequest;
++      else if (art === 'Ca' || art === 'Cf') {
++        // LOKALER MESSPATCH (Lesefehler 2.1.): Ca = C, nur ausgelassene Köpfe bekannt; Cf = C, nur falsch gelesene Köpfe bekannt.
++        const ks = new Set(leserKoepfe(g).filter((k) => { if (RAHMEN.includes(k)) return false; const b = (c0.m?.[k] ?? c0.merkmale?.[k] ?? []).filter((w: string) => w && w !== KA); if (!b.length) return false;
++          const los = g[k].p < SCHWELLE || g[k].wert === KA; return art === 'Ca' ? los : !los && !b.includes(g[k].wert); }));
++        a = { ...ausLesung(c0, g, 'gelesen', ks), ...rahmen(c0, true) } as MatchRequest;
++      }
+       else if (art.startsWith('C~')) a = { ...ausLesung(c0, g, 'gelesen', art.slice(2)), ...rahmen(c0, true) } as MatchRequest;
+       else if (art === 'W' || art === 'WB') a = { ...ausW(c0), ...rahmen(c0, art === 'W') } as MatchRequest;
+       else throw new Error('unbekannte Variante ' + v);
+@@ -207,11 +214,13 @@ for (let f = 0; f < 5; f++) {
+       a = { ...a, ...(t ? { text: t } : {}), ...(zeit != null ? { zeitMin: zeit } : {}) } as MatchRequest;
+       let r: any;
+       let fehler: string | null = null;
+-      try { r = m.zuordnen(a); } catch (e: any) { zahl.fehler++; r = {}; fehler = String(e?.message ?? e).slice(0, 160); if (process.env.STAPEL) { console.log(e?.stack); process.exit(1); } }
++      // LOKALER MESSPATCH (FMT_PLANE)
++      const G: any = globalThis; G.__fmtGrossLetzt = null; G.__fmtGrossRang = (x: any) => { G.__fmtGrossLetzt = x; }; // LOKALER MESSPATCH (Großformen)
++      try { r = process.env.FMT_PLANE ? planeAblauf(m, a).ergebnis : m.zuordnen(a); } catch (e: any) { zahl.fehler++; r = {}; fehler = String(e?.message ?? e).slice(0, 160); if (process.env.STAPEL) { console.log(e?.stack); process.exit(1); } }
+       const teile = (r.arrangement?.ablauf?.teile || []).filter((x: any) => x.baustein);
+       const plan = teile.map((x: any) => x.baustein as string);
+       const beurteilt = plan.filter((k: string) => k in u);
+-      out.write(JSON.stringify({ satz: 'wlo', fall: c0.fall, gruppe: c0.gruppe, d2: true, v, plan, minuten: teile.reduce((s: number, x: any) => s + (Number(x.dauerMin) || 0), 0),
++      out.write(JSON.stringify({ satz: 'wlo', fall: c0.fall, gruppe: c0.gruppe, d2: true, v, plan, gross_v: (c0.methoden ?? []).filter((k: string) => istGross.has(k)), gross: (r.grossformen || []).map((g: any) => g.baustein), gross_rang: G.__fmtGrossLetzt ?? null, minuten: teile.reduce((s: number, x: any) => s + (Number(x.dauerMin) || 0), 0),
+         einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length, beurteilt: beurteilt.length, gut: beurteilt.filter((k: string) => u[k] === 2).length,
+         kette: r.kette?.id ?? r.arrangement?.kette ?? null, kette_fall: c0.m.kette?.[0] ?? null, zeit: zeit ?? null, schritte: plan.length,
+         felder: NEUN.filter((k) => (a as any)[k] != null).length, mit_text: Boolean(t), modus: r.modus ?? null, fehler }) + '\n');
+diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
+index 597f7107..2859dc35 100644
+--- a/scripts/methodenwahl/schrittwahl/messen.mts
++++ b/scripts/methodenwahl/schrittwahl/messen.mts
+@@ -16,6 +16,7 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
+ import { passtSozialform, schrittwahl, ZAHL_GRENZEN } from '../../../packages/fmt-core/src/zuordnung.js';
+ import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
+ import { baueSchrittwerte } from '../../../packages/fmt-core/src/schrittwerte.js';
++import { planeAblauf } from '../../../packages/fmt-core/src/planung.js'; // LOKALER MESSPATCH (FMT_PLANE)
+ 
+ // FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
+ if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
+@@ -109,6 +110,7 @@ const STUFE_KENNUNG: Record<string, string> = { B1: 'elementar', B2: 'primar', B
+ // H1 „stber“ (Jan 1.1.2027): ohne Zeitangabe Schule 45 Minuten, Berufsbildung, Hochschule und Erwachsenenbildung 90.
+ const STANDARD_JE_BEREICH: Record<string, number> = { primar: 45, sek1: 45, sek2: 45, berufsbildung: 90, hochschule: 90, erwachsenenbildung: 90 };
+ const setze = (v: string, fall?: string) => {
++  (globalThis as any).__fmtFallJetzt = fall; // LOKALER MESSPATCH (Lesung)
+   if (LEIT) {
+     const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit, stunde, regelAus } = teileVariante(v);
+     (globalThis as any).__fmtRegelAus = regelAus.length ? new Set(regelAus) : undefined;
+@@ -153,10 +155,23 @@ const abw = opt.ab ? Number(opt.ab) : 0;
+ const abz = opt.abz ? Number(opt.abz) : 0;
+ const nz = opt.nz ? Number(opt.nz) : undefined;
+ const D = loadFmtData(path.join(ROOT, 'data')) as FmtData;
++// LOKALER MESSPATCH (Zeitanteile 4b): FMT_ZEITANTEILE=<json {kette: {schritt: anteil}}> ersetzt zeitanteil der Kettenschritte.
++if (process.env.FMT_ZEITANTEILE) {
++  const za = JSON.parse(fs.readFileSync(process.env.FMT_ZEITANTEILE, 'utf8')) as Record<string, Record<string, number>>;
++  let n = 0;
++  for (const k of (D as any).ketten) for (const s of k.schritte) if (za[k.id]?.[s.id] != null) { s.zeitanteil = za[k.id][s.id]; n++; }
++  console.log('Zeitanteile ersetzt', n);
++}
+ const SF0 = schrittwahl.schrittFaktor;
+ const H0 = Number((schrittwahl as any).hinweisGewicht ?? 0);
+ const P10 = new Map<string, number>(opt.p10 ? (json(String(opt.p10)).zu_hoch as any[]).map((z) => [z.methode, Math.max(5, Math.round(z.p10 / 5) * 5)]) : []);
+ const DM0 = new Map<string, number>(D.bausteine.filter((b) => P10.has(b.kennung)).map((b) => [b.kennung, b.dauerMin]));
++const MINDAUER: Record<string, Record<string, number>> | null = process.env.FMT_MINDAUER ? JSON.parse(fs.readFileSync(process.env.FMT_MINDAUER, 'utf8')) : null; // LOKALER MESSPATCH (7.5)
++const MD0 = new Map<string, number>(D.bausteine.map((b) => [b.kennung, b.dauerMin]));
++// LOKALER MESSPATCH (7.6 K2): FMT_ZEILEN=<json {methodenwerte: {zeile: {merkmal: w}}, kettenwerte: {zeile: [w je Kette]}}> fügt gelernte Zeilen hinzu (nur neue Zeilen).
++// LOKALER MESSPATCH (7.6b): FMT_KETTE_METHODEN=<json {kette: {schritt: [methoden]}}> ersetzt die Methodenliste eines Kettenschritts.
++if (process.env.FMT_KETTE_METHODEN) { const z = JSON.parse(fs.readFileSync(process.env.FMT_KETTE_METHODEN, 'utf8')); let n = 0; for (const k of (D as any).ketten) for (const st of k.schritte) if (z[k.id]?.[st.id]) { st.methoden = z[k.id][st.id]; n++; } console.log('Kettenschritte ersetzt', n); }
++if (process.env.FMT_ZEILEN) { const z = JSON.parse(fs.readFileSync(process.env.FMT_ZEILEN, 'utf8')); let n = 0; for (const t of ['methodenwerte', 'kettenwerte']) for (const [k, v] of Object.entries(z[t] ?? {})) { const g = (D as any)[t].gewichte; if (g[k]) throw new Error('Zeile schon da: ' + t + ' ' + k); g[k] = v; n++; } console.log('Zeilen ergänzt', n); }
+ const ROLLEN = new Map<string, { id: string; rolle?: string }[]>((D as any).ketten.map((k: any) => [k.id, k.schritte]));
+ const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
+ const em = json(path.join(ROOT, 'data/elementmerkmale.json'));
+@@ -185,7 +200,74 @@ function teilen(m: Record<string, string[]>) {
+  * (kettenwerte.ts, stundenmerkmaleGesetzt); bei mehreren Werten zählt der erste. Elementmerkmale bleiben Listen.
+  */
+ const EINZELN = process.env.LISTEN !== 'ja';
++// LOKALER MESSPATCH (Lesung, Schlusszahlen): FMT_LESUNG=<lesung.jsonl> und FMT_LESUNG_ART: b (gelesen, Kette, Stufe, Fach bekannt),
++// c (alles gelesen, Betrieb), dazu Zerlegung: ca / cf (c, ausgelassene bzw. falsch gelesene Köpfe bekannt), c~<kopf>, a1 (bekannt in Form der Lesung).
++const LES = new Map<string, any>(process.env.FMT_LESUNG ? fs.readFileSync(process.env.FMT_LESUNG, 'utf8').split('\n').filter(Boolean).map((z) => { const d = JSON.parse(z); return [d.fall, d.lesung]; }) : []);
++const LES_ART = process.env.FMT_LESUNG_ART ?? 'c';
++const NEUN_L = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung'];
++const RAHMEN_L = ['kette', 'bildungsstufe', 'fachbereich'];
++const KA_L = 'keine-angabe';
++const r3 = (p: number) => Math.round(p * 1000) / 1000;
++/** Gelesener Wert wie felderAusLesung (p ≥ 0,5, nicht keine-angabe; mehrfache Köpfe alle Werte ab 0,5), sonst null. */
++export const gelesenL = (l: any): string[] | null => !l || l.p < 0.5 || l.wert === KA_L || (l.werte && !l.werte.length) ? null : (l.werte ?? [l.wert]);
++const bekanntL = (c: any, k: string): string[] | null => { const v = (c.m?.[k] ?? c.merkmale?.[k]) as string[] | undefined; const w = (v ?? []).filter((x) => x && x !== KA_L); return w.length ? w : null; };
++/** Art der Abweichung je Kopf: richtig, ausgelassen (bekannt belegt, Leser nichts), falsch (anderer erster Wert), zusatz (Leser nennt, bekannt leer), leer. */
++export const abweichungL = (c: any, l: any, k: string) => { const g = gelesenL(l), b = bekanntL(c, k); return !b ? (g ? 'zusatz' : 'leer') : !g ? 'ausgelassen' : b.includes(g[0]) ? 'richtig' : 'falsch'; };
++// LOKALER MESSPATCH (Form, 2.1.): FMT_FORM mit bekannten Merkmalen, ohne Lesung. FMT_LESERKOEPFE = koepfe.json des Lesers (ziele).
++//   A0 = A ohne Köpfe, die der Leser nicht hat; A1 = bekannte Werte in der Form der Lesung (Felder der neun, merkmalsverteilung p = 1, erster Wert);
++//   F7 = A1 + die sieben Köpfe als Feld; F:<kopf> = A1 + dieser Kopf als Feld; Mw = A1 mit allen bekannten Werten in der Verteilung; F7Mw.
++const FORM = process.env.FMT_FORM;
++const LESERKOEPFE = new Set<string>(process.env.FMT_LESERKOEPFE ? JSON.parse(fs.readFileSync(process.env.FMT_LESERKOEPFE, 'utf8')).ziele : []);
++const BEKANNT: Record<string, Record<string, string[]>> | null = process.env.FMT_BEKANNT ? JSON.parse(fs.readFileSync(process.env.FMT_BEKANNT, 'utf8')) : null;
++// LOKALER MESSPATCH (5-neu b, 2.1.): FMT_ZUSATZ=<json {fall: {kopf: {wert: p}}}> fügt in formAnfrage Köpfe als merkmalsverteilung hinzu.
++const ZUSATZ: Record<string, Record<string, Record<string, number>>> | null = process.env.FMT_ZUSATZ ? JSON.parse(fs.readFileSync(process.env.FMT_ZUSATZ, 'utf8')) : null;
++// LOKALER MESSPATCH (5-neu e): FMT_ZWEI=<json {fall: {kopf: [wert1, wert2]}}>: je WLO-Fall dazu der „Anderer Vorschlag“ (variante 1..6, erster anderer Plan) und je Kopf die Pläne mit wert1 bzw. wert2; Ausgabe <aus>.zwei.jsonl.
++const ZWEI: Record<string, Record<string, string[]>> | null = process.env.FMT_ZWEI ? JSON.parse(fs.readFileSync(process.env.FMT_ZWEI, 'utf8')) : null;
++const SIEBEN_F = ['ansatz', 'anleitung', 'weltbezug', 'repraesentation', 'lernzielniveau', 'vorwissen', 'planungsprofil'];
++function formAnfrage(c: any): MatchRequest {
++  const alle = FORM === 'Mw' || FORM === 'F7Mw';
++  const alsFeld = new Set(FORM === 'F7' || FORM === 'F7Mw' ? SIEBEN_F : FORM!.startsWith('F:') ? FORM!.slice(2).split(',') : []);
++  const felder: Record<string, any> = {}, vert: Record<string, Record<string, number>> = {};
++  for (const k of LESERKOEPFE) {
++    if (RAHMEN_L.includes(k)) continue;
++    const b = bekanntL(c, k);
++    if (!b) continue;
++    vert[k] = Object.fromEntries((alle ? b : b.slice(0, 1)).map((w) => [w, 1]));
++    if (NEUN_L.includes(k) || alsFeld.has(k)) felder[k] = b[0];
++  }
++  { const zn = (globalThis as any).__fmtZusatzNr; if (zn) for (const [k, v] of Object.entries(zn)) vert[k] = v as any; } // LOKALER MESSPATCH (5-neu e)
++  const zs = ZUSATZ?.[(globalThis as any).__fmtFallJetzt]; if (zs) for (const [k, v] of Object.entries(zs)) if (!vert[k]) vert[k] = v;
++  const st = c.m?.bildungsstufe?.[0], fb = c.m?.fachbereich?.[0], ke = c.m?.kette?.[0];
++  return { ...felder, merkmalsverteilung: vert, ...(st ? { bildungsstufe: st } : {}), ...(fb && fb !== 'uebergreifend' ? { fachbereich: fb } : {}), ...(ke && !process.env.FMT_OHNE_KETTE ? { zieltyp: ke } : {}), /* LOKALER MESSPATCH (7.6): FMT_OHNE_KETTE=1 Kette aus der App */
++    ...(ZEIT != null ? { zeitMin: ZEIT } : {}), ...(TEXT ? { text: TEXT } : {}), ...((globalThis as any).__fmtVarianteNr ? { variante: (globalThis as any).__fmtVarianteNr } : {}) } as MatchRequest;
++}
++function lesungsAnfrage(c: any, L: any): MatchRequest {
++  const art = LES_ART;
++  const ersetzt = (k: string) => art === 'a1' || (art === 'ca' && abweichungL(c, L[k], k) === 'ausgelassen') || (art === 'cf' && abweichungL(c, L[k], k) === 'falsch') || art === 'c~' + k;
++  const felder: Record<string, any> = {}, vert: Record<string, Record<string, number>> = {};
++  for (const k of Object.keys(L)) {
++    if (ersetzt(k)) { const b = bekanntL(c, k); if (b) { vert[k] = { [b[0]]: 1 }; if (NEUN_L.includes(k)) felder[k] = b[0]; } continue; }
++    const l = L[k];
++    if (l?.verteilung) vert[k] = Object.fromEntries(Object.entries(l.verteilung as Record<string, number>).map(([w, p]) => [w, r3(p)]));
++    const g = gelesenL(l);
++    if (NEUN_L.includes(k) && g) felder[k] = l.werte ?? l.wert;
++  }
++  { const zn = (globalThis as any).__fmtZusatzNr; if (zn) for (const [k, v] of Object.entries(zn)) vert[k] = v as any; } // LOKALER MESSPATCH (5-neu e, Betrieb)
++  const rahmen = art !== 'c';
++  const zs = ZUSATZ?.[(globalThis as any).__fmtFallJetzt]; if (zs) for (const [k, v] of Object.entries(zs)) if (!vert[k]) vert[k] = v;
++  const st = c.m?.bildungsstufe?.[0], fb = c.m?.fachbereich?.[0], ke = c.m?.kette?.[0];
++  return { ...felder, merkmalsverteilung: vert,
++    ...(rahmen && st ? { bildungsstufe: st } : {}), ...(rahmen && fb && fb !== 'uebergreifend' ? { fachbereich: fb } : {}), ...(rahmen && ke ? { zieltyp: ke } : {}),
++    ...(ZEIT != null ? { zeitMin: ZEIT } : {}), ...(TEXT ? { text: TEXT } : {}) } as MatchRequest;
++}
+ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, string[]> }): MatchRequest {
++  { const L = LES.get((globalThis as any).__fmtFallJetzt); // LOKALER MESSPATCH (Lesung); a0 = bekannt ohne die Köpfe, die der Leser nicht hat
++    // LOKALER MESSPATCH (Gs/Gg, 2.1.): FMT_BEKANNT=<json {fall: {kopf: [werte]}}> ersetzt die bekannten Merkmale (Rahmen bleibt).
++    if (BEKANNT && BEKANNT[(globalThis as any).__fmtFallJetzt]) { const r = Object.fromEntries(Object.entries(c.m ?? {}).filter(([k]) => RAHMEN_L.includes(k))); c = { ...c, m: { ...BEKANNT[(globalThis as any).__fmtFallJetzt], ...r }, merkmale: {} }; }
++    if (FORM && FORM !== 'A' && FORM !== 'A0') return formAnfrage(c);
++    if (FORM === 'A0') { const nur = (o: any) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => LESERKOEPFE.has(k) || RAHMEN_L.includes(k))) as Record<string, string[]>; c = { m: nur(c.m), merkmale: nur(c.merkmale) }; }
++    else if (L && LES_ART === 'a0') { const lk = new Set(Object.keys(L)); const nur = (o: any) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => lk.has(k) || RAHMEN_L.includes(k))) as Record<string, string[]>; c = { m: nur(c.m), merkmale: nur(c.merkmale) }; }
++    else if (L) return lesungsAnfrage(c, L); }
+   const { kette, fachbereich, ...roh } = c.m as any;
+   // Fälle aus plan_faelle.py tragen die Stundenmerkmale nur unter merkmale: auch als Feld der Anfrage geben.
+   for (const k of STUNDE) if (!(k in roh) && c.merkmale?.[k]?.length && k !== 'fachbereich') roh[k] = c.merkmale[k];
+@@ -208,6 +290,8 @@ let VERB_ZIELE: string[] | null = null;
+ /** Plant; lehnt die App einen Wert ab, wird er entfernt (im Fall selbst, gilt dann für alle Varianten). */
+ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<string, string[]> }) {
+   const G = globalThis as any;
++  // LOKALER MESSPATCH (7.5 Mindestdauern): FMT_MINDAUER=<json {stufe: {kennung: minuten}}> senkt dauerMin je Bildungsstufe der Anfrage.
++  if (MINDAUER) { const t = MINDAUER[c.m?.bildungsstufe?.[0] ?? ''] ?? {}; for (const b of D.bausteine) { const o = MD0.get(b.kennung)!; b.dauerMin = t[b.kennung] != null ? Math.min(o, t[b.kennung]) : o; if (process.env.FMT_MINDAUER_WERTE === 'katalog') (b as any).__dauerKatalog = o; } }
+   for (let i = 0; i < 30; i++) {
+     try {
+       const spur: any[] = [];
+@@ -217,7 +301,11 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+       let auto90 = false;
+       try {
+         if (STUNDE_AUTO) { G.__fmtStandardMin = 45; G.__fmtAutoSpur = { zuLang: false }; }
+-        r = m.zuordnen(anfrage(c));
++        if (process.env.FMT_SCHRITTSPUR) G.__fmtSchrittSpur = []; // LOKALER MESSPATCH (stummer Impuls)
++        // LOKALER MESSPATCH: FMT_PLANE=1 plant wie die App (planeAblauf, planung.ts): Ablauf, sonst angenommener Zieltyp, sonst eine Phase.
++        if (process.env.FMT_PLANE) { const g = planeAblauf(m, anfrage(c)); r = g.ergebnis;
++          G.__fmtPA = { modus: r.modus ?? null, ...(g.phase ? { grund: g.phase.grund, budget: g.phase.budget ?? null, zeitAngenommen: g.phase.zeitAngenommen, kuerzesterMin: g.phase.kuerzesterMin ?? null } : {}), ...(g.angenommenerZieltyp ? { angenommen: g.angenommenerZieltyp } : {}) }; }
++        else r = m.zuordnen(anfrage(c));
+         if (STUNDE_AUTO && G.__fmtAutoSpur.zuLang) { auto90 = true; G.__fmtAutoSpur = undefined; G.__fmtStandardMin = 90; r = m.zuordnen(anfrage(c)); }
+       } finally { G.__fmtVerlust = G.__fmtTop = G.__fmtZiel = G.__fmtTopListe = G.__fmtAutoSpur = undefined; if (STUNDE_AUTO) G.__fmtStandardMin = undefined; }
+       const ms = performance.now() - t0;
+@@ -236,6 +324,8 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+         ...(STUNDE_AUTO ? { auto90 } : {}),
+         ...(VERB_ZIELE ? { verbleib: { ziele: VERB_ZIELE, schrittplan: (r.schritte || []).map((x: any) => [x.schritt, x.baustein]), schrittspur: spur } } : {}),
+         ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
++        ...(process.env.FMT_PLANE ? { pa: G.__fmtPA } : {}),
++        ...(process.env.FMT_SCHRITTSPUR ? { sspur: G.__fmtSchrittSpur } : {}),
+         plan: teile.map((t: any) => t.baustein as string),
+         minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
+         // FMT_MESS_SCHRITTE=1: Schritte des Plans mit Aufgabe und Minuten (für die volle Beurteilung, leitmethode/l3_*.py).
+@@ -253,6 +343,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+     } catch (e: any) {
+       const x = /Feld „([^“]+)“: unbekannter Wert „([^“]+)“/.exec(String(e?.message));
+       const y = /Feld „merkmale“: unbekanntes Merkmal „([^“]+)“/.exec(String(e?.message));
++      { const Lx = LES.get((globalThis as any).__fmtFallJetzt); // LOKALER MESSPATCH (Lesung): abgelehnter gelesener Wert fällt weg
++        const kx = y ? y[1] : x ? x[1].replace(/^merkmale\./, '') : null;
++        if (Lx && kx && Lx[kx]) { delete Lx[kx]; zaehl(`gelesen abgelehnt: ${kx}${x ? '=' + x[2] : ''}`); continue; } }
+       if (y) { delete c.merkmale[y[1]]; zaehl(`nicht übergeben: merkmale.${y[1]}`); continue; }
+       if (!x) throw e;
+       let [, feld, wert] = x;
+@@ -303,6 +396,14 @@ if (SAETZE.includes('wlo')) {
+         schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(c.fall) } : {}), ...(LEIT ? { zeit: mitZeit(c.fall) ?? null, ...mehr } : {}), schritte: plan.length,
+           einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length,
+           beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
++        if (ZWEI && ZWEI[c.fall]) { // LOKALER MESSPATCH (5-neu e)
++          const GG = globalThis as any; const gleich = (x: string[]) => JSON.stringify(x) === JSON.stringify(plan); let anders: string[] | null = null;
++          for (let vv = 1; vv <= 6 && !anders; vv++) { GG.__fmtVarianteNr = vv; const p = (planen(M[v], c) as any).plan; if (!gleich(p)) anders = p; }
++          GG.__fmtVarianteNr = undefined; const zwei: Record<string, string[][]> = {};
++          const zms: Record<string, number[]> = {}; for (const [k, ws] of Object.entries(ZWEI[c.fall])) zwei[k] = ws.map((w) => { GG.__fmtZusatzNr = { [k]: { [w]: 1 } }; const t1 = performance.now(); const pl = (planen(M[v], c) as any).plan; (zms[k] ??= []).push(Math.round(performance.now() - t1)); return pl; });
++          GG.__fmtZusatzNr = undefined;
++          fs.appendFileSync(aus + '.zwei.jsonl', JSON.stringify({ fall: c.fall, gruppe: c.gruppe, v, plan, anders, zwei, zms }) + '\n');
++        }
+       }
+     }
+     console.log('WLO Falte', f, 'fertig');
+@@ -328,6 +429,7 @@ if (SAETZE.includes('zurueck')) {
+     if (NUR && !NUR.zurueck?.has(f.fall)) continue;
+     const c = teilen(f.m);
+     // --stufe-kennung (H1): Stufe der Trainingsabläufe aus der Kennung als Anfragefeld (sonst kennt die App sie nicht).
++    if (process.env.FMT_B1_ELEMENTAR && String(f.fall).split('-')[1] === 'B1' && !c.m.bildungsstufe?.length) c.m.bildungsstufe = ['elementar']; // LOKALER MESSPATCH
+     if ('stufe-kennung' in opt) { const st = STUFE_KENNUNG[String(f.fall).split('-')[1]]; if (st) c.m.bildungsstufe = [st]; }
+     const verwendet = new Set<string>(f.verwendet ?? []);
+     for (const v of VARIANTEN) {
+@@ -342,6 +444,12 @@ if (SAETZE.includes('zurueck')) {
+       schreib({ satz: 'zurueck', fall: f.fall, gruppe: f.fall, v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(f.fall) } : {}), ...(LEIT ? { zeit: mitZeit(f.fall) ?? null, ...mehr } : {}),
+         schritte: plan.length, im_ablauf: plan.filter((k) => verwendet.has(k)).length,
+         beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
++      if (ZWEI && ZWEI[f.fall]) { // LOKALER MESSPATCH (5-neu e, Betrieb): wie im WLO-Zweig, ohne Anderer Vorschlag
++        const GG = globalThis as any; const zwei: Record<string, string[][]> = {}; const zms: Record<string, number[]> = {};
++        for (const [k, ws] of Object.entries(ZWEI[f.fall])) zwei[k] = ws.map((w) => { GG.__fmtZusatzNr = { [k]: { [w]: 1 } }; const t1 = performance.now(); const pl = (planen(M[v], c) as any).plan; (zms[k] ??= []).push(Math.round(performance.now() - t1)); return pl; });
++        GG.__fmtZusatzNr = undefined;
++        fs.appendFileSync(aus + '.zwei.jsonl', JSON.stringify({ fall: f.fall, v, plan, zwei, zms }) + '\n');
++      }
+     }
+     if (++i % 1000 === 0) console.log('zurückgehalten', i);
+   }
