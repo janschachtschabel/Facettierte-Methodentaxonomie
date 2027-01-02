@@ -1,0 +1,785 @@
+{
+ "hinweis": "Leiter S0 bis S2m an WLO-Trainingsbeiträgen; Auswahl claude-opus-5-6, Urteil claude-sonnet-5-5 blind, je Schritt gemischt. Anteile in Prozent der Schritte, 95-%-Bereich aus 2.000 Ziehungen nach Anbieter (Seed 42).",
+ "beitraege": 200,
+ "anbieter": 43,
+ "passt_gut": {
+  "S0": {
+   "schritte": 831,
+   "anteil": 40.0
+  },
+  "S1": {
+   "schritte": 831,
+   "anteil": 62.3,
+   "gegen_S0": [
+    22.4,
+    16.8,
+    27.4
+   ]
+  },
+  "S2": {
+   "schritte": 831,
+   "anteil": 73.9,
+   "gegen_S0": [
+    33.9,
+    30.0,
+    38.3
+   ]
+  },
+  "S2m": {
+   "schritte": 831,
+   "anteil": 60.2,
+   "gegen_S0": [
+    20.2,
+    15.6,
+    25.4
+   ]
+  }
+ },
+ "gut_oder_anpassung": {
+  "S0": {
+   "schritte": 831,
+   "anteil": 83.9
+  },
+  "S1": {
+   "schritte": 831,
+   "anteil": 97.1,
+   "gegen_S0": [
+    13.2,
+    10.4,
+    15.8
+   ]
+  },
+  "S2": {
+   "schritte": 831,
+   "anteil": 98.7,
+   "gegen_S0": [
+    14.8,
+    12.2,
+    18.1
+   ]
+  },
+  "S2m": {
+   "schritte": 831,
+   "anteil": 95.3,
+   "gegen_S0": [
+    11.4,
+    8.8,
+    14.5
+   ]
+  }
+ },
+ "vielfalt": {
+  "S0": {
+   "verschiedene": 112,
+   "anteil_top10": 52.8
+  },
+  "S1": {
+   "verschiedene": 150,
+   "anteil_top10": 40.1
+  },
+  "S2": {
+   "verschiedene": 163,
+   "anteil_top10": 32.0
+  },
+  "S2m": {
+   "verschiedene": 149,
+   "anteil_top10": 31.2
+  }
+ },
+ "je_lernfunktion": {
+  "-": {
+   "S0": {
+    "schritte": 3,
+    "anteil": 100.0
+   },
+   "S1": {
+    "schritte": 3,
+    "anteil": 100.0,
+    "gegen_S0": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "S2": {
+    "schritte": 3,
+    "anteil": 100.0,
+    "gegen_S0": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "S2m": {
+    "schritte": 3,
+    "anteil": 66.7,
+    "gegen_S0": [
+     -33.3,
+     -100.0,
+     0.0
+    ]
+   }
+  },
+  "anwendung": {
+   "S0": {
+    "schritte": 133,
+    "anteil": 29.3
+   },
+   "S1": {
+    "schritte": 133,
+    "anteil": 51.9,
+    "gegen_S0": [
+     22.6,
+     14.6,
+     32.0
+    ]
+   },
+   "S2": {
+    "schritte": 133,
+    "anteil": 65.4,
+    "gegen_S0": [
+     36.1,
+     24.8,
+     50.0
+    ]
+   },
+   "S2m": {
+    "schritte": 133,
+    "anteil": 47.4,
+    "gegen_S0": [
+     18.0,
+     10.0,
+     26.1
+    ]
+   }
+  },
+  "diagnose": {
+   "S0": {
+    "schritte": 21,
+    "anteil": 61.9
+   },
+   "S1": {
+    "schritte": 21,
+    "anteil": 57.1,
+    "gegen_S0": [
+     -4.8,
+     -21.4,
+     11.1
+    ]
+   },
+   "S2": {
+    "schritte": 21,
+    "anteil": 85.7,
+    "gegen_S0": [
+     23.8,
+     -12.5,
+     51.9
+    ]
+   },
+   "S2m": {
+    "schritte": 21,
+    "anteil": 81.0,
+    "gegen_S0": [
+     19.0,
+     -13.3,
+     38.9
+    ]
+   }
+  },
+  "erwerb": {
+   "S0": {
+    "schritte": 93,
+    "anteil": 43.0
+   },
+   "S1": {
+    "schritte": 93,
+    "anteil": 64.5,
+    "gegen_S0": [
+     21.5,
+     3.6,
+     36.6
+    ]
+   },
+   "S2": {
+    "schritte": 93,
+    "anteil": 72.0,
+    "gegen_S0": [
+     29.0,
+     15.7,
+     40.0
+    ]
+   },
+   "S2m": {
+    "schritte": 93,
+    "anteil": 52.7,
+    "gegen_S0": [
+     9.7,
+     -1.6,
+     23.3
+    ]
+   }
+  },
+  "konsolidierung": {
+   "S0": {
+    "schritte": 117,
+    "anteil": 60.7
+   },
+   "S1": {
+    "schritte": 117,
+    "anteil": 66.7,
+    "gegen_S0": [
+     6.0,
+     -6.0,
+     18.6
+    ]
+   },
+   "S2": {
+    "schritte": 117,
+    "anteil": 82.9,
+    "gegen_S0": [
+     22.2,
+     7.4,
+     35.1
+    ]
+   },
+   "S2m": {
+    "schritte": 117,
+    "anteil": 76.9,
+    "gegen_S0": [
+     16.2,
+     5.6,
+     29.6
+    ]
+   }
+  },
+  "metakognition": {
+   "S0": {
+    "schritte": 76,
+    "anteil": 36.8
+   },
+   "S1": {
+    "schritte": 76,
+    "anteil": 55.3,
+    "gegen_S0": [
+     18.4,
+     7.1,
+     27.8
+    ]
+   },
+   "S2": {
+    "schritte": 76,
+    "anteil": 81.6,
+    "gegen_S0": [
+     44.7,
+     21.0,
+     66.7
+    ]
+   },
+   "S2m": {
+    "schritte": 76,
+    "anteil": 72.4,
+    "gegen_S0": [
+     35.5,
+     16.1,
+     52.2
+    ]
+   }
+  },
+  "orientierung": {
+   "S0": {
+    "schritte": 198,
+    "anteil": 47.5
+   },
+   "S1": {
+    "schritte": 198,
+    "anteil": 76.8,
+    "gegen_S0": [
+     29.3,
+     20.7,
+     36.7
+    ]
+   },
+   "S2": {
+    "schritte": 198,
+    "anteil": 77.3,
+    "gegen_S0": [
+     29.8,
+     22.3,
+     37.4
+    ]
+   },
+   "S2m": {
+    "schritte": 198,
+    "anteil": 67.2,
+    "gegen_S0": [
+     19.7,
+     10.9,
+     27.3
+    ]
+   }
+  },
+  "problemloesen": {
+   "S0": {
+    "schritte": 40,
+    "anteil": 5.0
+   },
+   "S1": {
+    "schritte": 40,
+    "anteil": 27.5,
+    "gegen_S0": [
+     22.5,
+     6.9,
+     35.9
+    ]
+   },
+   "S2": {
+    "schritte": 40,
+    "anteil": 42.5,
+    "gegen_S0": [
+     37.5,
+     22.9,
+     52.4
+    ]
+   },
+   "S2m": {
+    "schritte": 40,
+    "anteil": 32.5,
+    "gegen_S0": [
+     27.5,
+     14.7,
+     39.1
+    ]
+   }
+  },
+  "verstehen": {
+   "S0": {
+    "schritte": 150,
+    "anteil": 28.0
+   },
+   "S1": {
+    "schritte": 150,
+    "anteil": 60.7,
+    "gegen_S0": [
+     32.7,
+     27.6,
+     40.0
+    ]
+   },
+   "S2": {
+    "schritte": 150,
+    "anteil": 73.3,
+    "gegen_S0": [
+     45.3,
+     37.4,
+     60.6
+    ]
+   },
+   "S2m": {
+    "schritte": 150,
+    "anteil": 52.0,
+    "gegen_S0": [
+     24.0,
+     14.2,
+     41.0
+    ]
+   }
+  }
+ },
+ "je_bildungsstufe": {
+  "berufsbildung": {
+   "S0": {
+    "schritte": 37,
+    "anteil": 37.8
+   },
+   "S1": {
+    "schritte": 37,
+    "anteil": 67.6,
+    "gegen_S0": [
+     29.7,
+     25.0,
+     38.5
+    ]
+   },
+   "S2": {
+    "schritte": 37,
+    "anteil": 78.4,
+    "gegen_S0": [
+     40.5,
+     37.5,
+     46.2
+    ]
+   },
+   "S2m": {
+    "schritte": 37,
+    "anteil": 73.0,
+    "gegen_S0": [
+     35.1,
+     25.0,
+     46.2
+    ]
+   }
+  },
+  "erwachsenenbildung": {
+   "S0": {
+    "schritte": 5,
+    "anteil": 20.0
+   },
+   "S1": {
+    "schritte": 5,
+    "anteil": 40.0,
+    "gegen_S0": [
+     20.0,
+     20.0,
+     20.0
+    ]
+   },
+   "S2": {
+    "schritte": 5,
+    "anteil": 60.0,
+    "gegen_S0": [
+     40.0,
+     40.0,
+     40.0
+    ]
+   },
+   "S2m": {
+    "schritte": 5,
+    "anteil": 60.0,
+    "gegen_S0": [
+     40.0,
+     40.0,
+     40.0
+    ]
+   }
+  },
+  "hochschule": {
+   "S0": {
+    "schritte": 12,
+    "anteil": 50.0
+   },
+   "S1": {
+    "schritte": 12,
+    "anteil": 58.3,
+    "gegen_S0": [
+     8.3,
+     8.3,
+     8.3
+    ]
+   },
+   "S2": {
+    "schritte": 12,
+    "anteil": 66.7,
+    "gegen_S0": [
+     16.7,
+     16.7,
+     16.7
+    ]
+   },
+   "S2m": {
+    "schritte": 12,
+    "anteil": 58.3,
+    "gegen_S0": [
+     8.3,
+     8.3,
+     8.3
+    ]
+   }
+  },
+  "primar": {
+   "S0": {
+    "schritte": 90,
+    "anteil": 45.6
+   },
+   "S1": {
+    "schritte": 90,
+    "anteil": 58.9,
+    "gegen_S0": [
+     13.3,
+     0.0,
+     34.3
+    ]
+   },
+   "S2": {
+    "schritte": 90,
+    "anteil": 67.8,
+    "gegen_S0": [
+     22.2,
+     14.3,
+     58.9
+    ]
+   },
+   "S2m": {
+    "schritte": 90,
+    "anteil": 53.3,
+    "gegen_S0": [
+     7.8,
+     -6.3,
+     46.9
+    ]
+   }
+  },
+  "sek1": {
+   "S0": {
+    "schritte": 542,
+    "anteil": 39.1
+   },
+   "S1": {
+    "schritte": 542,
+    "anteil": 63.7,
+    "gegen_S0": [
+     24.5,
+     18.9,
+     29.0
+    ]
+   },
+   "S2": {
+    "schritte": 542,
+    "anteil": 75.5,
+    "gegen_S0": [
+     36.3,
+     31.4,
+     40.1
+    ]
+   },
+   "S2m": {
+    "schritte": 542,
+    "anteil": 59.8,
+    "gegen_S0": [
+     20.7,
+     17.0,
+     24.8
+    ]
+   }
+  },
+  "sek2": {
+   "S0": {
+    "schritte": 92,
+    "anteil": 37.0
+   },
+   "S1": {
+    "schritte": 92,
+    "anteil": 62.0,
+    "gegen_S0": [
+     25.0,
+     21.2,
+     31.6
+    ]
+   },
+   "S2": {
+    "schritte": 92,
+    "anteil": 77.2,
+    "gegen_S0": [
+     40.2,
+     31.1,
+     53.7
+    ]
+   },
+   "S2m": {
+    "schritte": 92,
+    "anteil": 66.3,
+    "gegen_S0": [
+     29.3,
+     17.2,
+     42.9
+    ]
+   }
+  },
+  "unbekannt": {
+   "S0": {
+    "schritte": 53,
+    "anteil": 45.3
+   },
+   "S1": {
+    "schritte": 53,
+    "anteil": 54.7,
+    "gegen_S0": [
+     9.4,
+     3.0,
+     25.0
+    ]
+   },
+   "S2": {
+    "schritte": 53,
+    "anteil": 62.3,
+    "gegen_S0": [
+     17.0,
+     9.1,
+     31.2
+    ]
+   },
+   "S2m": {
+    "schritte": 53,
+    "anteil": 56.6,
+    "gegen_S0": [
+     11.3,
+     9.1,
+     25.0
+    ]
+   }
+  }
+ },
+ "je_rolle": {
+  "None": {},
+  "haupt": {
+   "S0": {
+    "schritte": 386,
+    "anteil": 32.1
+   },
+   "S1": {
+    "schritte": 386,
+    "anteil": 58.8,
+    "gegen_S0": [
+     26.7,
+     20.3,
+     31.6
+    ]
+   },
+   "S2": {
+    "schritte": 386,
+    "anteil": 68.9,
+    "gegen_S0": [
+     36.8,
+     31.7,
+     43.3
+    ]
+   },
+   "S2m": {
+    "schritte": 386,
+    "anteil": 49.7,
+    "gegen_S0": [
+     17.6,
+     10.3,
+     27.3
+    ]
+   }
+  },
+  "rand": {
+   "S0": {
+    "schritte": 259,
+    "anteil": 52.9
+   },
+   "S1": {
+    "schritte": 259,
+    "anteil": 76.1,
+    "gegen_S0": [
+     23.2,
+     13.8,
+     31.9
+    ]
+   },
+   "S2": {
+    "schritte": 259,
+    "anteil": 79.2,
+    "gegen_S0": [
+     26.3,
+     18.6,
+     33.6
+    ]
+   },
+   "S2m": {
+    "schritte": 259,
+    "anteil": 71.0,
+    "gegen_S0": [
+     18.1,
+     9.6,
+     25.7
+    ]
+   }
+  },
+  "sicherung": {
+   "S0": {
+    "schritte": 183,
+    "anteil": 37.2
+   },
+   "S1": {
+    "schritte": 183,
+    "anteil": 49.7,
+    "gegen_S0": [
+     12.6,
+     1.5,
+     21.4
+    ]
+   },
+   "S2": {
+    "schritte": 183,
+    "anteil": 76.5,
+    "gegen_S0": [
+     39.3,
+     21.4,
+     54.5
+    ]
+   },
+   "S2m": {
+    "schritte": 183,
+    "anteil": 66.7,
+    "gegen_S0": [
+     29.5,
+     17.4,
+     40.8
+    ]
+   }
+  }
+ },
+ "s1_in_der_wertordnung": {
+  "schritte_s1_anders": 475,
+  "s1_gut_s0_nicht": 222,
+  "davon_fest_nach_regelordnung": 0,
+  "rang_median": 5.0,
+  "rang_verteilung": {
+   "2": 33,
+   "6": 8,
+   "11": 63,
+   "4": 17,
+   "9": 7,
+   "5": 23,
+   "1": 29,
+   "7": 6,
+   "10": 7,
+   "3": 25,
+   "8": 4
+  },
+  "mittlerer_abstand_je_summand": {
+   "grund": 0.056,
+   "stundenwert": 2.036,
+   "elementteil": 0.035,
+   "phasenwert": 0.235,
+   "schrittwert_grund": 0.0,
+   "schrittwert_zeilen": -0.158,
+   "sonstiges": 0.0,
+   "hinweis": -0.005,
+   "wert": 2.184
+  },
+  "groesster_summand_zaehlung": {
+   "stundenwert": 143,
+   "grund": 36,
+   "phasenwert": 19,
+   "schrittwert_grund": 2,
+   "elementteil": 14,
+   "schrittwert_zeilen": 8
+  }
+ },
+ "mass1": {
+  "S0": 27.2,
+  "S1": 33.1,
+  "S2": 42.2,
+  "S2m": 24.1
+ },
+ "gedeckt": {
+  "hauptarbeitsform": {
+   "faelle_mit_merkmal": 200,
+   "S0": 61.0,
+   "S1": 62.0,
+   "S2": 73.0,
+   "S2m": 73.5,
+   "verwendet": 59.0
+  },
+  "arbeitsgegenstand": {
+   "faelle_mit_merkmal": 200,
+   "S0": 55.5,
+   "S1": 58.5,
+   "S2": 65.0,
+   "S2m": 65.5,
+   "verwendet": 54.0
+  }
+ }
+}
