@@ -1,0 +1,61 @@
+{
+ "hinweis": "Prüfung des Urteils (Leiter, 200 WLO-Trainingsbeiträge). Zweites Urteil claude-opus-5-6 über 300 zufällige Paare, Wiederholung claude-sonnet-5-5 über 200 davon; beide sahen je Schritt nur die gezogenen Methoden (weniger Vergleichsmethoden als im ersten Urteil). Nur Maße.",
+ "opus_zweiturteil": {
+  "paare": 300,
+  "kappa_dreistufig": 0.41,
+  "kappa_passt_gut": 0.45,
+  "uebereinstimmung": 67.0,
+  "passt_gut_erstes": 48.3,
+  "passt_gut_zweites": 54.0
+ },
+ "sonnet_wiederholung": {
+  "paare": 200,
+  "kappa_dreistufig": 0.48,
+  "kappa_passt_gut": 0.51,
+  "uebereinstimmung": 70.0,
+  "passt_gut_erstes": 43.5,
+  "passt_gut_zweites": 53.0
+ },
+ "stufen_an_den_opus_paaren": {
+  "sonnet": {
+   "S0": 40.4,
+   "S1": 59.5,
+   "S2": 68.2,
+   "S2m": 55.2
+  },
+  "opus": {
+   "S0": 48.6,
+   "S1": 67.8,
+   "S2": 65.1,
+   "S2m": 65.0
+  },
+  "paare": {
+   "S0": 109,
+   "S1": 121,
+   "S2": 129,
+   "S2m": 143
+  }
+ },
+ "nach_mindestdauer_passt_gut": {
+  "S0": {
+   "bis_10_min": [
+    627,
+    44.0
+   ],
+   "laenger": [
+    204,
+    27.5
+   ]
+  },
+  "S2": {
+   "bis_10_min": [
+    616,
+    77.9
+   ],
+   "laenger": [
+    215,
+    62.3
+   ]
+  }
+ }
+}

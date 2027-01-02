@@ -29,7 +29,8 @@ export const KONTEXT_GEWICHT = {
   rechnerOhnePc: 3.5,
   digitalOhneTechnik: 3.5,
   fachfremdOhneAnker: 3.5,
-  doppelteInstruktion: 3.5
+  // 1.5 since 2027-01-02 (3.5 before): a second presentation loses value but is no longer kept out of the first choice.
+  doppelteInstruktion: 1.5
 } as const;
 
 /** Schemes whose values carry rule weights or blocking signals. */
@@ -65,6 +66,8 @@ export interface MalusKontext {
   /** Whether a method is a presentation by the teacher. */
   darbietung: (b: Baustein) => boolean;
   werte: RegelWerte;
+  /** Weight of a second teacher-led presentation, when it differs from the default. */
+  doppelteInstruktion?: number;
 }
 
 const HOHE_STUFEN = new Set(['sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
@@ -152,7 +155,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   // A method bound to one area (e.g. only nawi-technik) needs that area or a word that anchors it in the request.
   const fb = b.fachbereich || [];
   if (fb.length === 1 && fb[0] !== k.bereich && hatFachanker(k, fb[0]) && !s.gilt(`fachanker-${fb[0]}`)) p += KONTEXT_GEWICHT.fachfremdOhneAnker;
-  // Never two teacher-led presentation blocks in one lesson. Demonstrations in practical or motor lessons are exempt:
+  // A second teacher-led presentation block in one lesson needs a clear lead in value. Demonstrations in practical or motor lessons are exempt:
   // showing and correcting a movement twice is the method there, not a second lecture (FMT 4.1).
   const motorikVormachen = (b.aufgabe || []).includes('psychomotorik');
   if (plenumsInstruktion(b, k.darbietung) && !motorikVormachen) {
@@ -160,7 +163,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
       const ub = k.bausteine.get(kennung);
       return Boolean(ub && plenumsInstruktion(ub, k.darbietung));
     });
-    if (schonDa) p += KONTEXT_GEWICHT.doppelteInstruktion;
+    if (schonDa) p += k.doppelteInstruktion ?? KONTEXT_GEWICHT.doppelteInstruktion;
   }
   return p;
 }

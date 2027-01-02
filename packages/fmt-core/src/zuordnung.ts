@@ -71,7 +71,7 @@ import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
 import { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
 import { compileSituationssignale } from './situationssignale.js';
-import { kontextMalus, regelWerte, type MalusKontext } from './kontextmalus.js';
+import { KONTEXT_GEWICHT, kontextMalus, regelWerte, type MalusKontext } from './kontextmalus.js';
 import { datenschutzHinweis } from './datenschutz.js';
 import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
@@ -145,6 +145,9 @@ export const schrittwahl: {
   zurueckHinten: boolean;
   handlungFrei: boolean;
   rollenFaktoren: RollenFaktoren;
+  reflexionMetakognitiv: boolean;
+  doppelteInstruktion: number;
+  textnaeheGewicht: number;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -196,7 +199,19 @@ export const schrittwahl: {
   handlungFrei: !(typeof process !== 'undefined' && process.env?.FMT_HANDLUNG_FREI === 'aus'),
   // Gewicht der Stundenmerkmale (beta) und der Schrittmerkmale (gelernte Zeilen samt Grundgewicht) je Rolle des Schritts, zum
   // Messen (FMT_ROLLENFAKTOREN=haupt:0.5/2,sicherung:0.25/1). Leer: alle zählen wie gelernt.
-  rollenFaktoren: leseRollenFaktoren(typeof process !== 'undefined' ? process.env?.FMT_ROLLENFAKTOREN : undefined)
+  rollenFaktoren: leseRollenFaktoren(typeof process !== 'undefined' ? process.env?.FMT_ROLLENFAKTOREN : undefined),
+  // In einem Schritt mit der Lernfunktion Metakognition tragen metakognitive Methoden (Blitzlicht, Zielscheibe …) jede Wissensart
+  // der Stunde; sonst fehlen sie in elf von zwölf Reflexionsschritten der Ketten (FMT_REFLEXION_METAKOGNITIV=aus
+  // stellt das wieder her). An seit 2.1.2027, zusammen mit doppelteInstruktion:
+  // „passt gut“ an 325 Prüffällen +0,9 (0,3 bis 1,6), zurückgehaltene Abläufe Methode +0,10 (0,05 bis 0,16), nirgends gesichert
+  // schlechter (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
+  reflexionMetakognitiv: !(typeof process !== 'undefined' && process.env?.FMT_REFLEXION_METAKOGNITIV === 'aus'),
+  // Abzug für eine zweite Darbietung der Lehrkraft im Plan (FMT_DOPPELTE_INSTRUKTION, ab 3 kommt die Methode nicht in
+  // die erste Wahl). 1,5 seit 2.1.2027, vorher 3,5 (ebenda).
+  doppelteInstruktion: Number((typeof process !== 'undefined' && process.env?.FMT_DOPPELTE_INSTRUKTION) || KONTEXT_GEWICHT.doppelteInstruktion),
+  // Zuschlag je Punkt Textnähe (0 bis 1: wie sehr die Beschreibung der Methode den Themenwörtern der Anfrage ähnelt). Die
+  // Regelordnung nutzt sie schon, das Ordnen nach Wert bisher nicht (FMT_TEXTNAEHE_GEWICHT, zum Messen; 0 = aus).
+  textnaeheGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_TEXTNAEHE_GEWICHT) || 0)
 };
 
 /**
@@ -2427,7 +2442,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     maxStepMin?: number,
     varietyPenaltyFn?: (b: Baustein) => number,
     hardCapMin?: number,
-    schritt?: Pick<KettenSchritt, 'rolle' | 'wissensart'>
+    schritt?: Pick<KettenSchritt, 'rolle' | 'wissensart' | 'funktion'>
   ): Baustein[] {
     const opening = currentStepRole === 'rand' && currentStepIndex === 0;
     const rankedAll = methoden
@@ -2480,7 +2495,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   type PlanStep = Funktionskette['schritte'][number] & { pruefung?: boolean; zusatz?: boolean; hauptanteil?: boolean };
 
   /** Binding of the knowledge type: in main and securing steps only methods that carry the step's knowledge type. */
-  const traegt = (b: Baustein, schritt: Pick<KettenSchritt, 'rolle' | 'wissensart'>) => traegtWissensart(b, schritt);
+  const traegt = (b: Baustein, schritt: Pick<KettenSchritt, 'rolle' | 'wissensart' | 'funktion'>) =>
+    traegtWissensart(b, schritt, schrittwahl.reflexionMetakognitiv);
   const gebunden = (schritt: Pick<KettenSchritt, 'rolle' | 'wissensart'>) =>
     (schritt.rolle === 'haupt' || schritt.rolle === 'sicherung') && Boolean(schritt.wissensart?.length);
   const wissensartLabel = (codes: string[]) => codes.map((c) => label('aufgabenstruktur', c)).join(' oder ');
@@ -3072,7 +3088,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         budget: totalBudget,
         bereich: currentArea,
         darbietung,
-        werte: regelwerte
+        werte: regelwerte,
+        doppelteInstruktion: schrittwahl.doppelteInstruktion
       };
       const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
       const fremdVorab = (b: Baustein) =>
@@ -3312,7 +3329,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
                 return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
               };
-          const mitHinweis = (b: Baustein) => ohneHinweis(b) + (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0);
+          const mitHinweis = (b: Baustein) =>
+            ohneHinweis(b) +
+            (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0) +
+            schrittwahl.textnaeheGewicht * (currentSemanticScores.get(b.kennung) ?? 0);
           wertHier = mitHinweis;
           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
             const form = a.sozialformSchritt?.[step.id];

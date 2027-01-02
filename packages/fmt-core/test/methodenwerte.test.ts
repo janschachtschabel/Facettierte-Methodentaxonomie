@@ -167,6 +167,34 @@ describe('Methodenwerte in der Planung', () => {
     }
   });
 
+  it('Schalter reflexionMetakognitiv und doppelteInstruktion: eingeschaltet, abgeschaltet fehlen Kandidaten in der Reflexion', () => {
+    expect(schrittwahl.reflexionMetakognitiv).toBe(true);
+    expect(schrittwahl.doppelteInstruktion).toBe(1.5);
+    const werk = { text: 'Technik Klasse 8, ein Vogelhaus bauen und über das eigene Lernen nachdenken, 90 Minuten', zieltyp: 'produktion' } as MatchRequest;
+    const kandidaten = (r: AblaufMatchResult) => r.schritte!.map((s) => [s.baustein, ...(s.alternativen ?? []).map((x) => x.baustein)]);
+    const vorher = kandidaten(plan(mit, werk));
+    try {
+      schrittwahl.reflexionMetakognitiv = false;
+      expect(kandidaten(plan(mit, werk))).not.toEqual(vorher);
+    } finally {
+      schrittwahl.reflexionMetakognitiv = true;
+    }
+  });
+
+  it('Textnähe (Beschreibung der Methode ähnelt der Anfrage) zählt auf Wunsch als Zuschlag auf den Wert, im Standard nicht', () => {
+    expect(schrittwahl.textnaeheGewicht).toBe(0);
+    const nah = { ...anfrage, semanticScores: { fishbowl: 1 } } as MatchRequest;
+    const vorher = methoden(plan(mit, anfrage));
+    expect(vorher).not.toContain('fishbowl');
+    expect(methoden(plan(mit, nah))).toEqual(vorher);
+    try {
+      schrittwahl.textnaeheGewicht = 20;
+      expect(methoden(plan(mit, nah))).toContain('fishbowl');
+    } finally {
+      schrittwahl.textnaeheGewicht = 0;
+    }
+  });
+
   it('Schrittwahl: v3 ist der Standard (Messung 31.12.), die Arten ändern nur die Methoden, nicht die Schritte', () => {
     expect(schrittwahl.art).toBe('v3');
     const v3 = plan(mit, anfrage);

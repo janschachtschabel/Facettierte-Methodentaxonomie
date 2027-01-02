@@ -97,3 +97,144 @@ In 222 Schritten passte die Wahl aus den Kandidaten gut und die der App nicht. D
 Die Hauptarbeitsform der Stunde kommt in den Hauptschritten der App so oft vor wie bei den verwendeten Methoden (61 gegen 59 %). Die App verfehlt also nicht die Tätigkeit der Stunde.
 
 Frühere Messungen nannten 89,7 % für Opus gegen 52,3 % für die App. Dort war die Hälfte der Fälle künstlich. Der Abstand ist mit 37 und 34 Punkten ähnlich, das Niveau bei echten Beiträgen niedriger.
+
+### Führt der Stundenwert in die Irre?
+
+Nein. Gegenprobe an denselben Schritten, Vorsprung der App-Methode im Mittel:
+
+| Gruppe | Schritte | Stundenwert | Phasenwert | Schrittwert | Grundwert |
+|---|---|---|---|---|---|
+| Opus passt gut, App nicht | 222 | +2,04 | +0,24 | −0,16 | +0,06 |
+| App passt gut, Opus nicht | 56 | +3,24 | +0,37 | −0,02 | +0,24 |
+| App trifft die verwendete Methode, gegen den nächsten Kandidaten | 82 | +1,07 | +0,04 | −0,02 | +0,17 |
+
+Der Stundenwert ist überall der größte Teil, auch wo die App richtig liegt. Dort ist sein Vorsprung sogar größer. Ohne diese Gegenprobe wäre der Schluss „Stundenwert dämpfen“ naheliegend und falsch gewesen.
+
+### Sollten Merkmale des Schritts stärker zählen?
+
+Geschätzt ist je Rolle, wie stark Schrittmerkmale im Verhältnis zu Stundenmerkmalen zählen müssten (bedingtes Logit über die freien Kandidaten, Falten nach Anbieter). Heute ist das Verhältnis 1.
+
+| Rolle | Ziel „passt gut“ | Ziel verwendete Methode, WLO | Ziel Methode im Ablauf |
+|---|---|---|---|
+| Einstieg | 1,05 (0,44; 1,70) | −0,59 (−1,67; 0,34) | 0,61 (0,43; 0,78) |
+| Hauptschritt | 1,07 (0,04; 2,04) | −0,59 (−1,11; −0,06) | 1,03 (0,77; 1,24) |
+| Sicherung | 3,51 (2,10; 5,06) | −0,18 (−1,42; 2,13) | 1,51 (1,17; 1,89) |
+
+Nur in der Sicherung zeigen zwei Ziele gesichert in dieselbe Richtung, und das dritte widerspricht nicht gesichert. Im Hauptschritt und im Einstieg schließt ein anderes Gewicht die Lücke nicht.
+
+### Welche Regeln schließen zu viel aus?
+
+In 201 Schritten passte die Wahl aus dem ganzen Katalog gut und war kein freier Kandidat der App. Ob eine Regel zu streng ist, zeigt erst die Gegenzahl: wie oft zufällig gezogene Methoden gut passen, die dieselbe Regel ausschließt.
+
+| Regel | gute Methode ausgeschlossen (Schritte) | Ausgeschlossene passen gut | freie Kandidaten passen gut |
+|---|---|---|---|
+| Wissensart, Sicherung | 51 | 10 % (2 von 20) | 30 % (18 von 60) |
+| Wissensart, Hauptschritt | 19 | 0 % (0 von 40) | 5 % (3 von 60) |
+| Lernfunktion | 22 | 2 % (1 von 60) | |
+| zweite Darbietung der Lehrkraft, Hauptschritt | 5 | 20 % (8 von 41) | 5 % |
+| fremdes Fach | 2 | 3 % (2 von 60) | |
+| Stufe ungeeignet | 3 | 3 % (2 von 60) | |
+
+- **Lernfunktion, Stufe und fremdes Fach bestätigen sich.** Was sie ausschließen, passt fast nie.
+- **Wissensart** ist im Ganzen richtig, hat aber eine Lücke: Zwölf Haupt- und Sicherungsschritte der Ketten haben die Lernfunktion Metakognition, nur einer davon lässt metakognitive Methoden zu. Blitzlicht oder Zielscheibe sind dort gesperrt.
+- **Schon verwendete Methoden** passen zu 38 % gut (17 von 45). Das belegt keine zu strenge Regel: Sie sind die bestbewerteten der Stunde, und das Urteil sieht die Wiederholung im Plan nicht.
+
+### Wie verlässlich ist das LLM-Urteil selbst?
+
+| Zweites Urteil | Paare | Übereinstimmung | κ dreistufig | κ „passt gut“ |
+|---|---|---|---|---|
+| Opus 5.6 | 300 | 67 % | 0,41 | 0,45 |
+| Sonnet 5.5, wiederholt | 200 | 70 % | 0,48 | 0,51 |
+
+Die Übereinstimmung ist mittelmäßig, auch wenn dasselbe Modell zweimal urteilt. Ein Teil davon liegt am Aufbau: Das zweite Urteil sah je Schritt weniger Vergleichsmethoden und fiel milder aus.
+
+| „passt gut“ an denselben Paaren | App | aus den Kandidaten | ganzer Katalog | ganzer Katalog, nur Merkmale |
+|---|---|---|---|---|
+| Urteil Sonnet 5.5 | 40 % | 60 % | 68 % | 55 % |
+| Urteil Opus 5.6 | 49 % | 68 % | 65 % | 65 % |
+
+- **Belastbar ist der Abstand durch die Ordnung**, rund 19 Punkte in beiden Urteilen.
+- **Nicht belastbar sind der Abstand durch den Ausschluss und der Vorteil des Textes.** Opus sieht beide nicht.
+- **Kurze Methoden** (Mindestdauer bis 10 Minuten) bekommen öfter „passt gut“: 44 gegen 28 % bei der App, 78 gegen 62 % bei Opus. Das kann eine Vorliebe des Urteils sein.
+
+### Was bringt ein besseres Gewicht höchstens?
+
+Zwei Modelle lernten an Urteilen, die passende Methode unter den freien Kandidaten zu wählen (400 Trainingsbeiträge, 1.501 Schritte, fünf Falten nach Anbieter). Sie dienen nur als Messgerät.
+
+| Auswahl | „passt gut“ | gegen die App | trifft die verwendete Methode |
+|---|---|---|---|
+| App | 40,4 % | | 10,8 % |
+| additiv, jedes Merkmal zählt für sich | 46,6 % | +6,5 (3,9; 10,0) | 10,5 % |
+| mit Wechselwirkungen | 48,0 % | +8,1 (4,3; 13,9) | 7,2 % |
+
+Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung. Wechselwirkungen bringen kaum mehr und entfernen die Wahl von der Praxis. Den Rest nutzt Opus aus dem Wortlaut.
+
+### Praxis und Vielfaltsregeln
+
+In 57,5 % der 3.000 Trainingsabläufe kommt dieselbe Methode in zwei Phasen vor, meist Sozialformen und Rahmen wie Partnerarbeit, Fallstudie oder Exit-Ticket. Die App wiederholt in höchstens 0,2 % der Pläne. Zwei verschiedene Darbietungen der Lehrkraft stehen in 8,8 % der Abläufe und 0,7 % der WLO-Beiträge, in der App in 0,7 und 0,2 %.
+
+### Obergrenze des Maßes
+
+Was Sonnet zuerst mit „passt gut“ beurteilt, bestätigt es beim zweiten Mal zu 82,8 % (87 Paare), Opus zu 77,2 % (145 Paare). Umgekehrt werden rund 30 % der zuerst nicht guten Paare beim zweiten Mal gut. 90 % „passt gut“ sind mit einem einzelnen Urteil deshalb kaum erreichbar, auch nicht für einen sehr guten Plan. Fehlerfreier wäre das Maß erst mit mehreren Urteilen je Paar oder mit Urteilen von Lehrkräften.
+
+### Verworfen: Schrittmerkmale drei- bis fünfmal so stark
+
+Das additive Modell legte nahe, die gelernten Schrittmerkmale fünfmal so stark und den Phasenwert viel schwächer zu zählen. Im ganzen Plan hält das nicht (Differenz in Punkten):
+
+| Fassung | WLO verwendete Methode | WLO „passt gut“ | Abläufe Methode | Abläufe „passt gut“ | stummer Impuls, WLO |
+|---|---|---|---|---|---|
+| Schritt ×5 | −3,0 (−4,1; −2,0) | −2,0 (−3,0; −1,2) | +0,3 (0,02; 0,6) | +0,8 (0,3; 1,4) | +4,2 |
+| Schritt ×5, Phasenwert schwach | −2,7 (−3,7; −1,6) | −2,2 (−3,4; −1,1) | −0,1 n. s. | +0,4 n. s. | +5,7 |
+| Schritt ×3, Phasenwert schwach | −0,7 (−1,8; 0,5) | −0,8 (−1,5; −0,2) | +0,1 n. s. | +0,1 n. s. | +2,8 |
+
+Neu in die Pläne kamen Methoden, die zum Namen des Schritts passen, aber nicht zur Stunde: Lückentext (9 % passen gut) und Versuchsplanung (8 %). Heraus fielen Experimente (95 %). **Ein Gewinn bei der Wahl je Schritt sagt den Gewinn im ganzen Plan nicht voraus.** Gemessen werden muss immer der ganze Plan.
+
+### Messfehler: getrennt nachbeurteilte Methoden
+
+Auffällig war, dass in jedem Versuch die neu hereinkommenden Methoden seltener „passt gut“ bekamen als die herausfallenden. Die neuen wurden bis dahin in einem eigenen Aufruf beurteilt, ohne die alte Methode daneben. Gegenprobe: 149 geänderte Schritte, alte und neue Methode gemischt im selben Aufruf.
+
+| Versuch | Schritte | getrennt: alt → neu | gemeinsam: alt → neu |
+|---|---|---|---|
+| Reflexionsregel | 49 | 36,7 → 14,3 % | 34,7 → 32,7 % |
+| Textnähe, Gewicht 1 | 50 | 38,0 → 40,0 % | 34,0 → 38,0 % |
+| Schrittmerkmale ×5 | 50 | 42,0 → 32,0 % | 44,0 → 26,0 % |
+
+Bei der Reflexionsregel ist der Fehler belegt (Abstand −20,6; −38,8 bis −4,1). Dort standen fast nur Reflexionsmethoden zusammen, und unter lauter ähnlichen Methoden urteilt das Modell strenger. Die Ablehnung der stärkeren Schrittmerkmale bestätigt sich dagegen. Ab hier werden alte und neue Methode gemeinsam beurteilt, und der Bericht nennt beide Zahlen. Die zurückgehaltenen Abläufe trifft der Fehler nicht, dort wurde nichts nachbeurteilt.
+
+Der zweite mögliche Fehler liegt nicht vor: Alle an WLO gelernten Tabellen sind in der Stufe 0 nach Anbieter gefaltet. Regeln und Schwellen sind aber an denselben Trainingsbeiträgen ausgewählt, das begünstigt den Ausgangsstand leicht.
+
+### Textnähe beim Ordnen
+
+Die App berechnet, wie sehr die Beschreibung einer Methode den Themenwörtern der Anfrage ähnelt. Beim Ordnen nach Wert zählt das bisher nicht. Als Zuschlag bringt es an WLO nichts: Gewicht 1 ergibt +0,30 (−0,11; 0,80) bei der verwendeten Methode, Gewicht 4 verliert bei „passt gut“ 1,9 Punkte (−2,8; −1,1). Auch an den 3.000 Abläufen gewinnt Gewicht 1 nichts gesichert (Methode +0,12; −0,04 bis 0,28). Verworfen. Gemeinsame Wörter ersetzen das Verstehen des Textes nicht.
+
+## Eingebaut: Reflexion und zweite Darbietung
+
+**Reflexionsregel.** Ein Schritt mit der Lernfunktion Metakognition nimmt auch Methoden, deren Gegenstand das eigene Lernen ist, gleich welche Wissensart die Stunde hat. Das folgt aus der Bedeutung des Schritts und nennt keine Methode. Anlass war, dass 31 von 51 guten Methoden, die in der Sicherung an der Wissensart scheiterten, genau diesen Fall betrafen. `FMT_REFLEXION_METAKOGNITIV=aus` stellt den Stand davor her.
+
+**Zweite Darbietung.** Eine zweite Darbietung der Lehrkraft verliert 1,5 statt 3,5 Punkte. Ab 3 Punkten war sie von der ersten Wahl ausgeschlossen, jetzt braucht sie nur einen klaren Vorsprung im Wert. `FMT_DOPPELTE_INSTRUKTION=3.5` stellt den Stand davor her.
+
+Training (Stufe 0), Differenz in Punkten:
+
+| Regel | WLO verwendete Methode | WLO „passt gut“, gemeinsam beurteilt | Abläufe Methode | Abläufe „passt gut“ |
+|---|---|---|---|---|
+| Reflexion | +0,30 (0,07; 0,68) | +0,26 (−0,15; 0,62) | +0,01 n. s. | +0,01 n. s. |
+| zweite Darbietung | +0,18 (0,00; 0,34) | +0,21 (0,02; 0,44) | +0,10 (0,03; 0,16) | +0,18 (0,08; 0,29) |
+
+Kontrolle an zurückgehaltenen Fällen:
+
+| Fälle | Regel | verwendete Methode | „passt gut“ |
+|---|---|---|---|
+| 325 Prüffälle, bekannte Merkmale | Reflexion | 0,0 (−0,9; 1,2) | +0,44 (0,00; 0,93) |
+| | zweite Darbietung | +0,21 (0,0; 0,96) | +0,47 (0,13; 0,94) |
+| | **beide** | +0,21 (−0,7; 1,8) | **+0,91 (0,29; 1,61)** |
+| 325 Prüffälle, gelesene Merkmale, Ablauf vorgegeben | beide | +0,64 (0,0; 1,47) | +0,48 (−0,03; 0,97) |
+| 325 Prüffälle, wie im Betrieb | beide | +0,43 (0,0; 1,05) | +0,38 (−0,22; 0,87) |
+| 6.863 Abläufe (Methode im Ablauf) | Reflexion | +0,03 (−0,01; 0,06) | −0,02 (−0,09; 0,05) |
+| | zweite Darbietung | +0,08 (0,04; 0,12) | +0,15 (0,08; 0,23) |
+| | **beide** | **+0,10 (0,05; 0,16)** | **+0,14 (0,03; 0,24)** |
+
+- Zusammen sind beide Regeln nirgends gesichert schlechter und an bekannten Merkmalen und den Abläufen gesichert besser. Den gesicherten Gewinn trägt die zweite Darbietung. Die Reflexionsregel ist für sich allein in der Kontrolle nicht gesichert besser.
+- Wie im Betrieb zeigt die Richtung nach oben, gesichert ist es dort nicht.
+- Pläne mit zwei Darbietungen der Lehrkraft: 0,4 → 3,4 %. In den Abläufen sind es 8,8 %, in den WLO-Beiträgen 0,7 %.
+- Der stumme Impuls bleibt gleich, die Vielfalt sinkt von 240 auf 237 verschiedene Methoden.
+- Dasselbe gemeinsame Urteil ergab für die Reflexionsregel einmal +0,65 und einmal +0,44. Welche anderen Methoden im selben Aufruf stehen, verschiebt das Ergebnis also um etwa 0,2 Punkte.

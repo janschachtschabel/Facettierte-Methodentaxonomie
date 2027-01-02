@@ -1,0 +1,63 @@
+{
+ "hinweis": "F1 (logistisch, additiv) und F2 (Gradient Boosting) als Messgeräte: je Schritt die freie Methode mit der höchsten vorhergesagten Passung, gelernt an den gezielten Urteilen, 5 Falten nach Anbieter. 400 WLO-Trainingsbeiträge, Einstieg, Haupt- und Sicherungsschritte. Urteil wie die Nachbewertung (claude-sonnet-5-5, je Beitrag). Nur Maße.",
+ "F1": {
+  "schritte": 1501,
+  "gleich_wie_app": 37.2,
+  "passt_gut_app": 40.4,
+  "passt_gut": 46.6,
+  "gegen_app": [
+   6.5,
+   3.9,
+   10.0
+  ],
+  "verwendete_methode_gewaehlt": [
+   10.8,
+   10.5
+  ],
+  "rand": [
+   395,
+   32.2,
+   39.7
+  ],
+  "haupt": [
+   740,
+   42.3,
+   49.5
+  ],
+  "sicherung": [
+   366,
+   45.4,
+   48.4
+  ]
+ },
+ "F2": {
+  "schritte": 1502,
+  "gleich_wie_app": 23.9,
+  "passt_gut_app": 40.4,
+  "passt_gut": 48.0,
+  "gegen_app": [
+   8.1,
+   4.3,
+   13.9
+  ],
+  "verwendete_methode_gewaehlt": [
+   10.7,
+   7.2
+  ],
+  "rand": [
+   395,
+   32.2,
+   40.5
+  ],
+  "haupt": [
+   740,
+   42.3,
+   52.0
+  ],
+  "sicherung": [
+   367,
+   45.5,
+   48.0
+  ]
+ }
+}

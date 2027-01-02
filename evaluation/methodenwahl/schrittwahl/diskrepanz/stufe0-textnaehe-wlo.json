@@ -1,0 +1,201 @@
+{
+ "hinweis": "Stufe 0 einer Fassung gegen die Basis an beiden Trainingsquellen, gepaart je Fall.",
+ "wlo:WT1.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 181,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 28.68,
+   "diff": [
+    0.3,
+    -0.11,
+    0.8,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 37.65,
+   "diff": [
+    -0.23,
+    -0.57,
+    0.01,
+    "ns"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.84,
+   "diff": [
+    -0.02,
+    -0.09,
+    0.05,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 5.21,
+   "diff": [
+    -0.27,
+    -0.5,
+    0.0,
+    "ns"
+   ]
+  },
+  "m1_nennt_verwendete": {
+   "faelle": 68,
+   "diff": [
+    0.0,
+    0.0,
+    0.0,
+    "ns"
+   ]
+  },
+  "m1_nennt_keine_verwendete": {
+   "faelle": 1045,
+   "diff": [
+    0.33,
+    -0.15,
+    0.83,
+    "ns"
+   ]
+  },
+  "vielfalt": [
+   182,
+   185
+  ]
+ },
+ "wlo:WT2.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 327,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 28.44,
+   "diff": [
+    0.06,
+    -0.47,
+    0.63,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 37.47,
+   "diff": [
+    -0.41,
+    -0.94,
+    0.04,
+    "ns"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.81,
+   "diff": [
+    -0.06,
+    -0.13,
+    0.0,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 5.48,
+   "diff": [
+    0.0,
+    -0.41,
+    0.66,
+    "ns"
+   ]
+  },
+  "m1_nennt_verwendete": {
+   "faelle": 68,
+   "diff": [
+    -0.88,
+    -3.31,
+    0.0,
+    "ns"
+   ]
+  },
+  "m1_nennt_keine_verwendete": {
+   "faelle": 1045,
+   "diff": [
+    0.13,
+    -0.41,
+    0.79,
+    "ns"
+   ]
+  },
+  "vielfalt": [
+   182,
+   192
+  ]
+ },
+ "wlo:WT4.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 574,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 27.53,
+   "diff": [
+    -0.85,
+    -1.8,
+    0.0,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 35.97,
+   "diff": [
+    -1.91,
+    -2.82,
+    -1.09,
+    "schlechter"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.77,
+   "diff": [
+    -0.1,
+    -0.2,
+    0.0,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 4.76,
+   "diff": [
+    -0.72,
+    -1.26,
+    0.12,
+    "ns"
+   ]
+  },
+  "m1_nennt_verwendete": {
+   "faelle": 68,
+   "diff": [
+    -1.75,
+    -4.81,
+    0.0,
+    "ns"
+   ]
+  },
+  "m1_nennt_keine_verwendete": {
+   "faelle": 1045,
+   "diff": [
+    -0.79,
+    -1.79,
+    0.18,
+    "ns"
+   ]
+  },
+  "vielfalt": [
+   182,
+   200
+  ]
+ }
+}

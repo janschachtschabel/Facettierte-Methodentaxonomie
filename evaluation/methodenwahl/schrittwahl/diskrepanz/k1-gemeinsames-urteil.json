@@ -1,0 +1,58 @@
+{
+ "M2a": {
+  "schritte": 49,
+  "bisher_alt": 36.7,
+  "bisher_neu": 14.3,
+  "gemeinsam_alt": 34.7,
+  "gemeinsam_neu": 32.7,
+  "diff_bisher": -22.4,
+  "diff_gemeinsam": -2.0,
+  "abstand_der_differenzen": [
+   -20.6,
+   -38.8,
+   -4.1
+  ]
+ },
+ "T1": {
+  "schritte": 50,
+  "bisher_alt": 38.0,
+  "bisher_neu": 40.0,
+  "gemeinsam_alt": 34.0,
+  "gemeinsam_neu": 38.0,
+  "diff_bisher": 2.0,
+  "diff_gemeinsam": 4.0,
+  "abstand_der_differenzen": [
+   -2.0,
+   -18.0,
+   14.0
+  ]
+ },
+ "S5": {
+  "schritte": 50,
+  "bisher_alt": 42.0,
+  "bisher_neu": 32.0,
+  "gemeinsam_alt": 44.0,
+  "gemeinsam_neu": 26.0,
+  "diff_bisher": -10.0,
+  "diff_gemeinsam": -18.0,
+  "abstand_der_differenzen": [
+   8.1,
+   -2.0,
+   20.0
+  ]
+ },
+ "alle": {
+  "schritte": 149,
+  "bisher_alt": 38.9,
+  "bisher_neu": 28.9,
+  "gemeinsam_alt": 37.6,
+  "gemeinsam_neu": 32.2,
+  "diff_bisher": -10.1,
+  "diff_gemeinsam": -5.4,
+  "abstand_der_differenzen": [
+   -4.7,
+   -13.4,
+   4.0
+  ]
+ }
+}

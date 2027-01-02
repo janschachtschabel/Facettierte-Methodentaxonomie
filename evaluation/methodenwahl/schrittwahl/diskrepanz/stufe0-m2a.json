@@ -1,0 +1,99 @@
+{
+ "hinweis": "Stufe 0 einer Fassung gegen die Basis an beiden Trainingsquellen, gepaart je Fall.",
+ "wlo:WMa.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 175,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 28.68,
+   "diff": [
+    0.3,
+    0.07,
+    0.68,
+    "besser"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 37.54,
+   "diff": [
+    -0.34,
+    -0.7,
+    0.08,
+    "ns"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.84,
+   "diff": [
+    -0.02,
+    -0.08,
+    0.0,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 5.48,
+   "diff": [
+    0.0,
+    0.0,
+    0.0,
+    "ns"
+   ]
+  },
+  "vielfalt": [
+   182,
+   181
+  ]
+ },
+ "train:TMa.jsonl": {
+  "faelle": 3000,
+  "geaenderte_plaene": 155,
+  "m4": {
+   "basis": 18.85,
+   "fassung": 18.86,
+   "diff": [
+    0.01,
+    -0.05,
+    0.06,
+    "ns"
+   ]
+  },
+  "m1": {
+   "basis": 21.25,
+   "fassung": 21.29,
+   "diff": [
+    0.04,
+    -0.02,
+    0.1,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 68.67,
+   "fassung": 68.68,
+   "diff": [
+    0.01,
+    -0.07,
+    0.1,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 6.6,
+   "fassung": 6.6,
+   "diff": [
+    0.0,
+    0.0,
+    0.0,
+    "ns"
+   ]
+  },
+  "vielfalt": [
+   208,
+   209
+  ]
+ }
+}
