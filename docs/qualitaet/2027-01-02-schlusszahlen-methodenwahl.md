@@ -211,8 +211,8 @@ ist mit gleich vielen ausgetauschten Methoden aus der eigenen Rangfolge:
 **Zeitanteile.** Geprüft ist auch, ob die Minuten je Schritt nach den Anteilen in den Trainingsabläufen verteilt werden sollten. An den Abläufen gewinnt
 die bessere der beiden Fassungen 0,2 Punkte, an den echten Stunden verliert sie 0,7 (−1,6; −0,2). Die heutigen Anteile bleiben.
 
-**Gewichte für lückenhafte Anfragen.** Die gelernten Methodenwerte sind zusätzlich an Anfragen mit künstlichen Lücken gelernt, in zwei Fassungen: F1
-nimmt die lückenhaften Fälle als weitere Kopie dazu, F2 ersetzt damit die Kopie mit den neun Kernmerkmalen. 400 Trainingsbeiträge, alle Fassungen im
+**Gewichte für lückenhafte Anfragen.** Heute lernen die Methodenwerte jeden Fall vollständig und als Kopie nur mit den Kernfeldern. F1 nimmt eine dritte
+Kopie mit den Lücken der strengen Lesung dazu, F2 ersetzt damit die Kopie der Kernfelder (bei den Abläufen mit zufälligen Lücken gleicher Häufigkeit). 400 Trainingsbeiträge, alle Fassungen im
 selben Aufruf beurteilt, gegen den heutigen Stand:
 
 | Fassung | passt gut | verwendete Methode im Plan |
