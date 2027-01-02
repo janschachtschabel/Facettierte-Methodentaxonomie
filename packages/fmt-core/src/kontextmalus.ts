@@ -69,6 +69,8 @@ export interface MalusKontext {
   werte: RegelWerte;
   /** Weight of a second teacher-led presentation, when it differs from the default. */
   doppelteInstruktion?: number;
+  /** The step lies after the last main step, so closing methods are in place even if another closing step follows. */
+  schlussphase?: boolean;
 }
 
 const HOHE_STUFEN = new Set(['sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
@@ -106,7 +108,7 @@ function malusAusDaten(b: Baustein, k: MalusKontext, nurSperre = false): number 
   const gewicht = (scheme: RegelScheme, code: string) => k.werte(scheme, code)?.gewicht ?? 0;
   if (!nurSperre) for (const c of b.einsatzposition || []) {
     if (c === 'einstieg' && k.idx > 0) p += gewicht('einsatzposition', c);
-    if (c === 'abschluss' && k.idx < k.schritte - 1) p += gewicht('einsatzposition', c);
+    if (c === 'abschluss' && k.idx < k.schritte - 1 && !k.schlussphase) p += gewicht('einsatzposition', c);
   }
   const gesperrt = (scheme: RegelScheme, codes: readonly string[] | undefined) => {
     for (const c of codes || []) {

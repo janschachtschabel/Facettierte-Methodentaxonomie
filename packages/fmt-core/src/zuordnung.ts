@@ -150,6 +150,7 @@ export const schrittwahl: {
   textnaeheGewicht: number;
   abzugImWert: number;
   preisStattSperre: boolean;
+  schlussphase: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -219,8 +220,15 @@ export const schrittwahl: {
   abzugImWert: Number((typeof process !== 'undefined' && process.env?.FMT_ABZUG_IM_WERT) || 0),
   // Sicherheit, Teilhabe, Stufe, Technik, Zeit, Fach und fehlender Gegenstand sperren; Arbeitsweise (kreativ, Kontroverse, Debatte),
   // Stellung im Ablauf, Methodenfamilie und Darbietung kosten nur ihren Abzug (FMT_PREIS_STATT_SPERRE=an, zum Messen, sinnvoll nur mit FMT_ABZUG_IM_WERT).
-  preisStattSperre: typeof process !== 'undefined' && process.env?.FMT_PREIS_STATT_SPERRE === 'an'
+  preisStattSperre: typeof process !== 'undefined' && process.env?.FMT_PREIS_STATT_SPERRE === 'an',
+  // Abschlussmethoden passen in die ganze Schlussphase (Schritte nach dem letzten Hauptschritt), nicht nur an den letzten Schritt
+  // (FMT_SCHLUSSPHASE=an, zum Messen).
+  schlussphase: typeof process !== 'undefined' && process.env?.FMT_SCHLUSSPHASE === 'an'
 };
+
+/** Liegt der Schritt nach dem letzten Hauptschritt? */
+export const inSchlussphase = (schritte: readonly { rolle?: string }[], idx: number): boolean =>
+  schritte.slice(idx).every((s) => s.rolle !== 'haupt');
 
 /**
  * Spezialisierte Methoden, die ohne Anlass nach hinten kommen, auch wenn die Spezialregel sonst nicht gilt: In der Gegenprobe
@@ -3097,7 +3105,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         bereich: currentArea,
         darbietung,
         werte: regelwerte,
-        doppelteInstruktion: schrittwahl.doppelteInstruktion
+        doppelteInstruktion: schrittwahl.doppelteInstruktion,
+        schlussphase: schrittwahl.schlussphase && inSchlussphase(steps, idx)
       };
       const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
       const fremdVorab = (b: Baustein) =>
