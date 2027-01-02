@@ -1,0 +1,23 @@
+{
+ "hinweis": "Anteile in Prozent der Stunden. Darbietung wie kontextmalus.ts (plenumsInstruktion). Nur Anteile.",
+ "ablaeufe_3000": {
+  "stunden": 3000,
+  "methode_in_zwei_phasen": 57.5,
+  "zwei_verschiedene_darbietungen": 8.8,
+  "zwei_darbietungsphasen": 13.6
+ },
+ "wlo_training": {
+  "stunden": 1113,
+  "zwei_verschiedene_darbietungen": 0.7
+ },
+ "app:WB0.jsonl": {
+  "stunden": 1113,
+  "methode_doppelt": 0.0,
+  "zwei_darbietungen": 0.2
+ },
+ "app:TB0.jsonl": {
+  "stunden": 3000,
+  "methode_doppelt": 0.2,
+  "zwei_darbietungen": 0.7
+ }
+}
