@@ -138,3 +138,37 @@ In 201 Schritten passte die Wahl aus dem ganzen Katalog gut und war kein freier 
 - **Lernfunktion, Stufe und fremdes Fach bestätigen sich.** Was sie ausschließen, passt fast nie.
 - **Wissensart** ist im Ganzen richtig, hat aber eine Lücke: Zwölf Haupt- und Sicherungsschritte der Ketten haben die Lernfunktion Metakognition, nur einer davon lässt metakognitive Methoden zu. Blitzlicht oder Zielscheibe sind dort gesperrt.
 - **Schon verwendete Methoden** passen zu 38 % gut (17 von 45). Das belegt keine zu strenge Regel: Sie sind die bestbewerteten der Stunde, und das Urteil sieht die Wiederholung im Plan nicht.
+
+### Wie verlässlich ist das LLM-Urteil selbst?
+
+| Zweites Urteil | Paare | Übereinstimmung | κ dreistufig | κ „passt gut“ |
+|---|---|---|---|---|
+| Opus 5.6 | 300 | 67 % | 0,41 | 0,45 |
+| Sonnet 5.5, wiederholt | 200 | 70 % | 0,48 | 0,51 |
+
+Die Übereinstimmung ist mittelmäßig, auch wenn dasselbe Modell zweimal urteilt. Ein Teil davon liegt am Aufbau: Das zweite Urteil sah je Schritt weniger Vergleichsmethoden und fiel milder aus.
+
+| „passt gut“ an denselben Paaren | App | aus den Kandidaten | ganzer Katalog | ganzer Katalog, nur Merkmale |
+|---|---|---|---|---|
+| Urteil Sonnet 5.5 | 40 % | 60 % | 68 % | 55 % |
+| Urteil Opus 5.6 | 49 % | 68 % | 65 % | 65 % |
+
+- **Belastbar ist der Abstand durch die Ordnung**, rund 19 Punkte in beiden Urteilen.
+- **Nicht belastbar sind der Abstand durch den Ausschluss und der Vorteil des Textes.** Opus sieht beide nicht.
+- **Kurze Methoden** (Mindestdauer bis 10 Minuten) bekommen öfter „passt gut“: 44 gegen 28 % bei der App, 78 gegen 62 % bei Opus. Das kann eine Vorliebe des Urteils sein.
+
+### Was bringt ein besseres Gewicht höchstens?
+
+Zwei Modelle lernten an Urteilen, die passende Methode unter den freien Kandidaten zu wählen (400 Trainingsbeiträge, 1.501 Schritte, fünf Falten nach Anbieter). Sie dienen nur als Messgerät.
+
+| Auswahl | „passt gut“ | gegen die App | trifft die verwendete Methode |
+|---|---|---|---|
+| App | 40,4 % | | 10,8 % |
+| additiv, jedes Merkmal zählt für sich | 46,6 % | +6,5 (3,9; 10,0) | 10,5 % |
+| mit Wechselwirkungen | 48,0 % | +8,1 (4,3; 13,9) | 7,2 % |
+
+Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung. Wechselwirkungen bringen kaum mehr und entfernen die Wahl von der Praxis. Den Rest nutzt Opus aus dem Wortlaut.
+
+### Praxis und Vielfaltsregeln
+
+In 57,5 % der 3.000 Trainingsabläufe kommt dieselbe Methode in zwei Phasen vor, meist Sozialformen und Rahmen wie Partnerarbeit, Fallstudie oder Exit-Ticket. Die App wiederholt in höchstens 0,2 % der Pläne. Zwei verschiedene Darbietungen der Lehrkraft stehen in 8,8 % der Abläufe und 0,7 % der WLO-Beiträge, in der App in 0,7 und 0,2 %.
