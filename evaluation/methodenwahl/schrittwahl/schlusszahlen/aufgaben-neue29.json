@@ -1,6 +1,6 @@
 {"zweck": "Auftrag 7: Stehen die 29 Methoden, die am 25.12. (20 aus den Abläufen) und danach (9 aus WLO) in den Katalog kamen, in den Zuordnungen? Nur Trainingsdaten.",
- "ablaeufe_alte_zuordnung_verwendet": {"phasen_mit_einer_der_29": 3225, "ablaeufe": 1702, "elemente_im_datensatz_v2_zugeordnet": 1637,
-   "hinweis": "Die alte Zuordnung (Datensatz v2.0) nennt 18 der 20 Ablauf-Methoden und 6 der 9 WLO-Methoden; sie wurde also nach der Erweiterung erneuert, zumindest für die Elemente mit Status zugeordnet."},
+ "ablaeufe_alte_zuordnung_verwendet": {"phasen_mit_einer_der_29": 3225, "ablaeufe": 1525, "elemente_im_datensatz_v2_zugeordnet": 1637,
+   "hinweis": "Die alte Zuordnung (Datensatz v2.0) nennt alle 20 Ablauf-Methoden und 7 der 9 WLO-Methoden (nicht persona, virtuelle-ortserkundung); sie wurde also nach der Erweiterung erneuert, zumindest für die Elemente mit Status zugeordnet."},
  "wlo_gold_25_12": {"nennungen_der_29": 51, "hinweis": "nur 14 der 20 Ablauf-Methoden, keine der 9 WLO-Methoden: die WLO-Auswertung vom 25.12. lag vor der Erweiterung"},
  "nachbewertung_29_30_12": {"katalog": "voller Katalog (Stand 23e50a18), alle 29 als Kandidaten möglich", "hinweis": "spätere Zuordnung mit vollem Katalog, aber nur über die je Phase vorgewählten Kandidaten (etwa 10)"},
  "leere_phasen_ablaeufe": {"phasen": 115937, "kein_methodenelement": 79398, "methodenelement_zugeordnet_aber_unter_schwelle": 29902, "nichts_passend": 6485, "ungueltig": 152,
