@@ -50,6 +50,13 @@ describe('Abzüge im Wert', () => {
     }
   });
 
+  it('wertet jeden Anlass, den eine Methode als unpassend nennt (Teilhabe, Hören, Schutz)', () => {
+    const gilt = (an: string) => kontext({ signale: { gilt: (s: string) => s === an } as never });
+    for (const s of new Set(data.bausteine.flatMap((x) => x.anlassUnpassend ?? []))) {
+      for (const x of data.bausteine.filter((y) => y.anlassUnpassend?.includes(s))) expect(kontextSperre(x, gilt(s)), `${x.kennung} bei ${s}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('zieht Abzüge auf Wunsch vom Wert ab und lässt Anlassmethoden mit Preis zu; im Standard ändert sich nichts', () => {
     const m = createMatcher(data, createValidator(data));
     const a = {

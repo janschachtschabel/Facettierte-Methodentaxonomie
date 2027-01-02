@@ -262,6 +262,10 @@ Kontrolle an zurückgehaltenen Fällen:
 
 Keine der beiden Regeln nennt eine einzelne Methode.
 
+### Nebenbefund: drei Anlässe ohne Wirkung
+
+Sieben Methoden sind als unpassend eingetragen, wenn Lernende Unterstützte Kommunikation nutzen (4), wenn sie schlecht hören (2) oder wenn das Thema sensibel ist (1). Den drei Anlässen fehlte im Vokabular das Gewicht, die Einträge wirkten also nicht. Sie haben jetzt das übliche Gewicht von 3,2 und sperren. Das ist eine Fehlerbehebung zur Teilhabe und keine gemessene Verbesserung: In den Messdaten kommen diese Anlässe kaum vor. Ein Test prüft ab jetzt, dass jeder Anlass wirkt, den eine Methode als unpassend nennt.
+
 ## Grenzen
 
 - **Urteil und Vergleich aus einem Haus.** Sonnet 5.5 beurteilt, Opus 5.6 wählt. Beide stammen von Anthropic und können dieselben Vorlieben haben. Unabhängig davon ist nur das Maß „verwendete Methode“.

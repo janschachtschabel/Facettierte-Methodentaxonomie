@@ -2048,7 +2048,8 @@
           "id": "sensibel",
           "label": "Sensibles Thema",
           "definition": "Thema mit Schutzbedarf (Mobbing, Sexualität, Gewalt, Sucht, Diskriminierung): keine öffentliche Positionierung.",
-          "muster": "(?:(?:cyber)?mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\\s+(?:raum|atmosphäre)|anonymisier|(?:sexual)?gewalt(?!ent)|(?:kindes|drogen|alkohol|medikamenten)?missbrauch|diskriminier|(?:drogen|spiel|alkohol|ess|mager|internet|medien|handy|nikotin)?sucht|suizid)"
+          "muster": "(?:(?:cyber)?mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\\s+(?:raum|atmosphäre)|anonymisier|(?:sexual)?gewalt(?!ent)|(?:kindes|drogen|alkohol|medikamenten)?missbrauch|diskriminier|(?:drogen|spiel|alkohol|ess|mager|internet|medien|handy|nikotin)?sucht|suizid)",
+          "gewicht": 3.2
         },
         {
           "id": "gefahrstoff",
@@ -2078,13 +2079,15 @@
           "id": "hoerbeeintraechtigung",
           "label": "Hörbeeinträchtigung oder schlechte Akustik",
           "definition": "Lernende mit Hörbeeinträchtigung oder ein halliger Raum: rein auditive Darbietung meiden.",
-          "muster": "(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|förderschule\\s+hören|förderschwerpunkt\\s+hören|gebärden|schlechte[a-zäöüß]*\\s+(?:raum)?akustik|akustik\\s+(?:im\\s+raum\\s+)?(?:schlecht|schwierig|hallig))"
+          "muster": "(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|förderschule\\s+hören|förderschwerpunkt\\s+hören|gebärden|schlechte[a-zäöüß]*\\s+(?:raum)?akustik|akustik\\s+(?:im\\s+raum\\s+)?(?:schlecht|schwierig|hallig))",
+          "gewicht": 3.2
         },
         {
           "id": "uk-kommunikation",
           "label": "Unterstützte Kommunikation (UK / Talker)",
           "definition": "Lernende nutzen Unterstützte Kommunikation (Talker, Gebärden, Bildsymbole): schnelle rein lautsprachliche Tempo-Methoden meiden.",
-          "muster": "(?:unterstützte[rn]?\\s+kommunikation|\\buk[- ]?(?:nutzer|kinder|lernende|schüler|hilfsmittel)|\\btalker\\b|nicht[- ]?sprechend|sprachausgabegerät)"
+          "muster": "(?:unterstützte[rn]?\\s+kommunikation|\\buk[- ]?(?:nutzer|kinder|lernende|schüler|hilfsmittel)|\\btalker\\b|nicht[- ]?sprechend|sprachausgabegerät)",
+          "gewicht": 3.2
         },
         {
           "id": "kein-pc-text",
