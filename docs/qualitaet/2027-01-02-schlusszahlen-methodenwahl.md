@@ -24,6 +24,10 @@ Gepaart an denselben Stunden:
 
 Die App verliert durch das Lesen also gesichert verwendete Methoden. Bei „passt gut“ ist der Verlust klein und nur im Betrieb knapp gesichert.
 
+Die Zeile „wie im Betrieb“ ist ohne `planeAblauf` gerechnet, also ohne die Schritte, mit denen die App eine nicht erfüllbare Anfrage lockert. 23 der 325
+Stunden blieben dort ohne Plan. Mit `planeAblauf` steht die verwendete Methode bei 24,6 % im Plan, mit dem später ergänzten Planungsprofil (unten) bei
+25,3 %. Die Zeilen mit vorgegebenem Ablauf betrifft das nicht.
+
 Gegen den Stand von PR 215, gepaart, „passt gut“ aus dem gemeinsamen Urteil alter und neuer Methoden:
 
 | Lauf | geänderte Pläne | verwendete Methode | passt gut |
@@ -150,16 +154,64 @@ mindestens eines gesichert besser wird. Alte und neue Methoden wurden im selben 
 
 Daten: `profil-aus-stufe.json`.
 
-## Was gefüllte Lücken bringen könnten
+## Umgang mit Lücken in der Anfrage
 
-An den 1.113 WLO-Trainingsbeiträgen gibt es zwei Lesungen derselben Kurzanfrage: eine strenge, aus der GeistBERT gelernt hat, und eine großzügige, die
-zusätzlich Werte aus dem Zusammenhang erschließt. Der Unterschied zeigt, was erschlossene Werte höchstens bringen. Im Median bleiben streng gelesen zwölf
-Merkmale offen, die großzügig gelesen belegt sind.
+Eine Kurzanfrage nennt nur einen Teil der Merkmale. Geprüft ist an den 1.113 WLO-Trainingsbeiträgen, was sich gewinnen ließe und mit welchem Mittel.
+Ausgangspunkt ist überall die strenge Lesung, aus der GeistBERT gelernt hat, samt abgeleitetem Planungsprofil.
 
-- Die verwendete Methode steht dadurch nicht öfter im Plan: +0,1 (−0,9; 1,4), auch nicht bei Beiträgen mit vielen Lücken.
-- „Passt gut“ liegt je nach Form der Übergabe zwischen +0,1 und +2,7. Beurteilt sind dabei nur rund 30 % der Methoden, deshalb ist das noch kein Ergebnis.
+**Was höchstens zu holen ist.** Eine zweite, großzügige Lesung derselben Anfragen erschließt zusätzlich Werte aus dem Zusammenhang, im Median zwölf
+Merkmale. Alte und neue Methoden sind im selben Aufruf beurteilt (397 Beiträge):
 
-Daten: `gs-gg.json`.
+| | Wirkung |
+|---|---:|
+| passt gut | +2,2 (1,0; 3,6) |
+| verwendete Methode im Plan | +0,5, nicht gesichert |
+
+**Merkmale, die GeistBERT nicht liest (17).**
+
+| Fassung | verwendete Methode im Plan |
+|---|---:|
+| alle 17 bekannt | +1,4 (0,6; 2,3) |
+| geschätzt aus den gelesenen Merkmalen, halbes Gewicht | +0,8 (0,3; 1,4) |
+| häufigster Wert je Bildungsstufe | +0,5, nicht gesichert |
+
+Der häufigste Wert erhöht außerdem den Anteil der Pläne mit stummem Impuls um 3,4 Punkte, die Schätzung um 1,0.
+
+**Merkmale, die GeistBERT liest, die in der Anfrage aber fehlen (38).** Geschätzte Werte mit halbem Gewicht, 400 Beiträge im selben Aufruf beurteilt:
+
+| Vergleich | passt gut | verwendete Methode im Plan |
+|---|---:|---:|
+| Schätzung gegen „bleibt offen“ | +0,8 (0,3; 1,4) | −1,0 (−1,9; −0,3) |
+| reine Häufigkeit gegen „bleibt offen“ | +0,6 (0,0; 1,0) | −0,8 (−1,6; −0,2) |
+| Schätzung gegen reine Häufigkeit | +0,3, nicht gesichert | −0,2, nicht gesichert |
+
+Die Schätzung bringt also kaum mehr als die üblichen Häufigkeiten und entfernt den Plan von dem, was die Lehrkraft verwendet hat. Sie ist nicht
+übernommen.
+
+**Ein zweiter Plan.** Für jedes offene Merkmal entstehen zwei Pläne mit seinen beiden wahrscheinlichsten Werten; gezeigt wird das Merkmal, an dem sich
+der Plan am stärksten ändert. Bei 60 % der Anfragen ändert sich überhaupt etwas, bei 21 % (235 Anfragen) sind es mindestens zwei Methoden. Verglichen
+ist mit gleich vielen ausgetauschten Methoden aus der eigenen Rangfolge:
+
+| Verwendete Methode in einem der gezeigten Pläne | alle 1.112 | 235 mit mindestens zwei Änderungen |
+|---|---:|---:|
+| ein Plan | 23,7 | 19,6 |
+| mit heutigem „Anderen Vorschlag“ | 23,7 | 19,6 |
+| jeweils nächste Methode der Rangfolge | 25,7 | 25,1 |
+| zufällige Methode aus den ersten fünf | 25,9 | 25,5 |
+| zwei Pläne nach offenem Merkmal | 26,0 | 26,8 |
+
+- Dass in zwei Plänen öfter die verwendete Methode steht, liegt fast ganz an der größeren Zahl gezeigter Methoden. Gegen den Austausch aus der
+  Rangfolge sind die Unterschiede nicht gesichert.
+- Als eigenständiger Plan unterscheiden sich die Fassungen. Auf den 235 Anfragen verliert der Plan mit der jeweils nächsten Methode gegen den ersten
+  5,5 Punkte (−8,6; −1,6) bei der verwendeten Methode. Der zweite Plan nach offenem Merkmal ist so gut wie der erste (−0,3, „passt gut“ −0,3, beides
+  nicht gesichert) und gesichert besser als der Austausch (+5,2; 2,6 bis 8,3).
+- Der heutige „Andere Vorschlag“ ändert nur bei 43 % der Anfragen etwas und nimmt fast nie die verwendete Methode auf. Er wählt unter annähernd
+  gleichwertigen Methoden neu, danach ordnet aber der gelernte Methodenwert die Schritte meist wieder gleich.
+
+**Zeitanteile.** Geprüft ist auch, ob die Minuten je Schritt nach den Anteilen in den Trainingsabläufen verteilt werden sollten. An den Abläufen gewinnt
+die bessere der beiden Fassungen 0,2 Punkte, an den echten Stunden verliert sie 0,7 (−1,6; −0,2). Die heutigen Anteile bleiben.
+
+Daten: `gs-gg.json`, `luecken-5neu.json`, `luecken-e-fair.json`, `zeitanteile-4b.json`.
 
 ## Großformen
 
