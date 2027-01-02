@@ -211,7 +211,7 @@ Die App berechnet, wie sehr die Beschreibung einer Methode den Themenwörtern de
 
 **Reflexionsregel.** Ein Schritt mit der Lernfunktion Metakognition nimmt auch Methoden, deren Gegenstand das eigene Lernen ist, gleich welche Wissensart die Stunde hat. Das folgt aus der Bedeutung des Schritts und nennt keine Methode. Anlass war, dass 31 von 51 guten Methoden, die in der Sicherung an der Wissensart scheiterten, genau diesen Fall betrafen. `FMT_REFLEXION_METAKOGNITIV=aus` stellt den Stand davor her.
 
-**Zweite Darbietung.** Eine zweite Darbietung der Lehrkraft verliert 1,5 statt 3,5 Punkte. Ab 3 Punkten war sie von der ersten Wahl ausgeschlossen, jetzt braucht sie nur einen klaren Vorsprung im Wert. `FMT_DOPPELTE_INSTRUKTION=3.5` stellt den Stand davor her.
+**Zweite Darbietung.** Eine zweite Darbietung der Lehrkraft verliert 1,5 statt 3,5 Punkte. Ab 3 Punkten war sie von der ersten Wahl ausgeschlossen, jetzt tritt sie wieder mit an. Beim Ordnen nach Wert zählen Abzüge unter 3 bisher nicht, die 1,5 Punkte wirken dort also nicht als Preis. Die Wirkung der Regel ist das Aufheben der Sperre, nicht der kleinere Abzug (siehe „Preis statt Sperre“). `FMT_DOPPELTE_INSTRUKTION=3.5` stellt den Stand davor her.
 
 Training (Stufe 0), Differenz in Punkten:
 
@@ -238,3 +238,14 @@ Kontrolle an zurückgehaltenen Fällen:
 - Pläne mit zwei Darbietungen der Lehrkraft: 0,4 → 3,4 %. In den Abläufen sind es 8,8 %, in den WLO-Beiträgen 0,7 %.
 - Der stumme Impuls bleibt gleich, die Vielfalt sinkt von 240 auf 237 verschiedene Methoden.
 - Dasselbe gemeinsame Urteil ergab für die Reflexionsregel einmal +0,65 und einmal +0,44. Welche anderen Methoden im selben Aufruf stehen, verschiebt das Ergebnis also um etwa 0,2 Punkte.
+
+## Preis statt Sperre
+
+**Befund.** Die App kennt Abzüge (Anlass, Stellung im Ablauf, Methodenfamilie, Vielfalt, Lerngruppe, zweite Darbietung). Sie wirkten bisher nur als Schwelle. Ab 3 Punkten scheidet eine Methode aus der ersten Wahl aus. Darunter zählt der Abzug beim Ordnen nach Wert gar nicht, weil dort nur der Wert verglichen wird. Ein Abzug von 2,9 kostete also nichts, einer von 3,0 alles.
+
+**Regel.** Zwei allgemeine Schalter, beide im Standard aus, prüfen die Alternative:
+
+- `FMT_ABZUG_IM_WERT` zieht jeden Abzug mal diesem Faktor vom Wert ab.
+- `FMT_PREIS_STATT_SPERRE=an` lässt nur noch sperren, was Sicherheit, Technik, Stufe, Zeit, Fach oder eine schon verwendete Methode betrifft. Anlass, Stellung im Ablauf, Methodenfamilie und Darbietung kosten ihren Abzug, schließen aber nicht mehr aus.
+
+Keine der beiden Regeln nennt eine einzelne Methode.

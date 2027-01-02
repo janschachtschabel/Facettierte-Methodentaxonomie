@@ -71,7 +71,7 @@ import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
 import { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
 import { compileSituationssignale } from './situationssignale.js';
-import { KONTEXT_GEWICHT, kontextMalus, regelWerte, type MalusKontext } from './kontextmalus.js';
+import { KONTEXT_GEWICHT, kontextMalus, kontextSperre, regelWerte, type MalusKontext } from './kontextmalus.js';
 import { datenschutzHinweis } from './datenschutz.js';
 import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
@@ -148,6 +148,8 @@ export const schrittwahl: {
   reflexionMetakognitiv: boolean;
   doppelteInstruktion: number;
   textnaeheGewicht: number;
+  abzugImWert: number;
+  preisStattSperre: boolean;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -211,7 +213,13 @@ export const schrittwahl: {
   doppelteInstruktion: Number((typeof process !== 'undefined' && process.env?.FMT_DOPPELTE_INSTRUKTION) || KONTEXT_GEWICHT.doppelteInstruktion),
   // Zuschlag je Punkt Textnähe (0 bis 1: wie sehr die Beschreibung der Methode den Themenwörtern der Anfrage ähnelt). Die
   // Regelordnung nutzt sie schon, das Ordnen nach Wert bisher nicht (FMT_TEXTNAEHE_GEWICHT, zum Messen; 0 = aus).
-  textnaeheGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_TEXTNAEHE_GEWICHT) || 0)
+  textnaeheGewicht: Number((typeof process !== 'undefined' && process.env?.FMT_TEXTNAEHE_GEWICHT) || 0),
+  // Abzüge (Kontextmalus, Vielfalt, Lerngruppe, zweite Darbietung) zählen auch beim Ordnen nach Wert, mal diesem Faktor
+  // (FMT_ABZUG_IM_WERT, zum Messen; 0 = aus). Bisher wirken Abzüge unter der Sperre von 3 dort gar nicht.
+  abzugImWert: Number((typeof process !== 'undefined' && process.env?.FMT_ABZUG_IM_WERT) || 0),
+  // Nur Sicherheit, Stufe, Technik, Zeit und Fach sperren; Anlass, Stellung im Ablauf, Methodenfamilie und Darbietung kosten nur ihren
+  // Abzug (FMT_PREIS_STATT_SPERRE=an, zum Messen, sinnvoll nur mit FMT_ABZUG_IM_WERT).
+  preisStattSperre: typeof process !== 'undefined' && process.env?.FMT_PREIS_STATT_SPERRE === 'an'
 };
 
 /**
@@ -3118,7 +3126,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
       const filteredPrimary = rawPrimaryCands.filter((c) => {
         const cb = blocks.get(c.kennung)!;
-        return phaseAndContextPenalty(cb) < 3.0 && !fremdVorab(cb);
+        return (schrittwahl.preisStattSperre ? kontextSperre(cb, malusKontext) : phaseAndContextPenalty(cb)) < 3.0 && !fremdVorab(cb);
       });
       // Fallback: if strict setting constraints (e.g. gruppe=180, distanz, asynchron) leave no primary-function method
       // reaching step.ziel, include any valid method that delivers step.ziel directly.
@@ -3332,7 +3340,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const mitHinweis = (b: Baustein) =>
             ohneHinweis(b) +
             (currentHints.has(b.kennung) ? schrittwahl.hinweisGewicht : 0) +
-            schrittwahl.textnaeheGewicht * (currentSemanticScores.get(b.kennung) ?? 0);
+            schrittwahl.textnaeheGewicht * (currentSemanticScores.get(b.kennung) ?? 0) -
+            (schrittwahl.abzugImWert ? schrittwahl.abzugImWert * penaltyHere(b) : 0);
           wertHier = mitHinweis;
           if (schrittwahl.leitmethode !== 'aus' && leitFrei && step.rolle === 'haupt' && step.id !== checkStepId) {
             const form = a.sozialformSchritt?.[step.id];
