@@ -258,7 +258,7 @@ Kontrolle an zurückgehaltenen Fällen:
 **Regel.** Zwei allgemeine Schalter, beide im Standard aus, prüfen die Alternative:
 
 - `FMT_ABZUG_IM_WERT` zieht jeden Abzug mal diesem Faktor vom Wert ab.
-- `FMT_PREIS_STATT_SPERRE=an` lässt nur noch sperren, was Sicherheit, Technik, Stufe, Zeit, Fach oder eine schon verwendete Methode betrifft. Anlass, Stellung im Ablauf, Methodenfamilie und Darbietung kosten ihren Abzug, schließen aber nicht mehr aus.
+- `FMT_PREIS_STATT_SPERRE=an` lässt nur noch sperren, was eine Methode unmöglich oder unzulässig macht: Sicherheit, Teilhabe, Technik, Stufe, Zeit, Fach, ein fehlender Gegenstand (Karikatur, Theaterszene) oder eine schon verwendete Methode. Was nur eine Arbeitsweise nennt (kreativ, Kontroverse, Debatte), kostet seinen Abzug und schließt nicht mehr aus. Dasselbe gilt für Stellung im Ablauf, Methodenfamilie und Darbietung.
 
 Keine der beiden Regeln nennt eine einzelne Methode.
 

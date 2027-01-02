@@ -85,15 +85,12 @@ export function kontextMalus(b: Baustein, k: MalusKontext): number {
 }
 
 /**
- * Occasions that stand for safety, equipment or literacy: without them (or against them) a method stays out. All other
- * occasions (creative, controversial, caricature …) are a matter of taste and may be paid for (2027-01-02).
+ * Occasions that name a way of working. They cost their penalty but need not lock a method out (2027-01-02). Every other occasion
+ * names an object, a subject, equipment, safety or participation, without which the method does not work at all.
  */
-const SPERRENDER_ANLASS: ReadonlySet<string> = new Set([
-  'gefahrstoff', 'gefahrstoff-ungeschuetzt', 'maschinensicherheit', 'programmieren', 'programmieren-im-rechnerraum', 'rechnerraum',
-  'medienproduktion', 'schrift-gering'
-]);
+const ARBEITSWEISE: ReadonlySet<string> = new Set(['kreativ', 'kontroverse', 'debatte']);
 
-/** The part of the malus that keeps a method out whatever its value: safety, level, equipment, time, subject, repetition. */
+/** The part of the malus that keeps a method out whatever its value: safety, participation, level, equipment, time, subject, repetition. */
 export function kontextSperre(b: Baustein, k: MalusKontext): number {
   if (k.verwendet.has(b.kennung)) return KONTEXT_GEWICHT.bereitsVerwendet;
   if (k.genannt.has(b.kennung)) return 0;
@@ -120,7 +117,7 @@ function malusAusDaten(b: Baustein, k: MalusKontext, nurSperre = false): number 
   if (!nurSperre) for (const f of b.familie || []) {
     if ([...k.verwendet].some((kennung) => kennung !== b.kennung && k.bausteine.get(kennung)?.familie?.includes(f))) p += gewicht('methodenfamilie', f);
   }
-  const zaehlt = (s: string) => !nurSperre || SPERRENDER_ANLASS.has(s);
+  const zaehlt = (s: string) => !nurSperre || !ARBEITSWEISE.has(s);
   for (const s of b.anlass || []) if (zaehlt(s) && !k.signale.gilt(s)) p += gewicht('situationssignal', s);
   for (const s of b.anlassUnpassend || []) if (zaehlt(s) && k.signale.gilt(s)) p += gewicht('situationssignal', s);
   if (b.mindestKlasse != null) {

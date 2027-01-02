@@ -217,8 +217,8 @@ export const schrittwahl: {
   // Abzüge (Kontextmalus, Vielfalt, Lerngruppe, zweite Darbietung) zählen auch beim Ordnen nach Wert, mal diesem Faktor
   // (FMT_ABZUG_IM_WERT, zum Messen; 0 = aus). Bisher wirken Abzüge unter der Sperre von 3 dort gar nicht.
   abzugImWert: Number((typeof process !== 'undefined' && process.env?.FMT_ABZUG_IM_WERT) || 0),
-  // Nur Sicherheit, Stufe, Technik, Zeit und Fach sperren; Anlass, Stellung im Ablauf, Methodenfamilie und Darbietung kosten nur ihren
-  // Abzug (FMT_PREIS_STATT_SPERRE=an, zum Messen, sinnvoll nur mit FMT_ABZUG_IM_WERT).
+  // Sicherheit, Teilhabe, Stufe, Technik, Zeit, Fach und fehlender Gegenstand sperren; Arbeitsweise (kreativ, Kontroverse, Debatte),
+  // Stellung im Ablauf, Methodenfamilie und Darbietung kosten nur ihren Abzug (FMT_PREIS_STATT_SPERRE=an, zum Messen, sinnvoll nur mit FMT_ABZUG_IM_WERT).
   preisStattSperre: typeof process !== 'undefined' && process.env?.FMT_PREIS_STATT_SPERRE === 'an'
 };
 

@@ -34,6 +34,22 @@ describe('Abzüge im Wert', () => {
     expect(kontextSperre(klassen, kontext({ signale: { gilt: () => false, klasse: 5 } as never }))).toBeGreaterThanOrEqual(3);
   });
 
+  it('sperrt weiter bei Schutz und Schriftsprache und wo Gegenstand oder Fach fehlen; nur Arbeitsweisen haben einen Preis', () => {
+    const gilt = (...an: string[]) => kontext({ signale: { gilt: (s: string) => an.includes(s) } as never });
+    for (const s of ['schrift-gering', 'gefahrstoff', 'theorie-wirtschaft-ethik']) {
+      const unpassend = data.bausteine.find((x) => x.anlassUnpassend?.includes(s))!;
+      expect(kontextSperre(unpassend, gilt(s)), s).toBeGreaterThanOrEqual(3);
+    }
+    for (const s of ['theater', 'karikatur', 'beratungskontext']) {
+      const gebunden = data.bausteine.find((x) => x.anlass?.length === 1 && x.anlass[0] === s)!;
+      expect(kontextSperre(gebunden, kontext()), s).toBeGreaterThanOrEqual(3);
+    }
+    for (const s of ['kreativ', 'kontroverse', 'debatte']) {
+      const arbeitsweise = data.bausteine.find((x) => x.anlass?.length === 1 && x.anlass[0] === s)!;
+      expect(kontextMalus(arbeitsweise, kontext()) - kontextSperre(arbeitsweise, kontext()), s).toBeGreaterThan(0);
+    }
+  });
+
   it('zieht Abzüge auf Wunsch vom Wert ab und lässt Anlassmethoden mit Preis zu; im Standard ändert sich nichts', () => {
     const m = createMatcher(data, createValidator(data));
     const a = {
