@@ -1,0 +1,99 @@
+diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
+index bfcaa733..3118df31 100644
+--- a/scripts/methodenwahl/schrittwahl/messen.mts
++++ b/scripts/methodenwahl/schrittwahl/messen.mts
+@@ -16,6 +16,7 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
+ import { passtSozialform, schrittwahl, ZAHL_GRENZEN } from '../../../packages/fmt-core/src/zuordnung.js';
+ import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
+ import { baueSchrittwerte } from '../../../packages/fmt-core/src/schrittwerte.js';
++import { planeAblauf } from '../../../packages/fmt-core/src/planung.js'; // LOKALER MESSPATCH (FMT_PLANE)
+ 
+ // FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
+ if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
+@@ -108,6 +109,7 @@ const STUFE_KENNUNG: Record<string, string> = { B2: 'primar', B3: 'sek1', B4: 's
+ // H1 „stber“ (Jan 1.1.2027): ohne Zeitangabe Schule 45 Minuten, Berufsbildung, Hochschule und Erwachsenenbildung 90.
+ const STANDARD_JE_BEREICH: Record<string, number> = { primar: 45, sek1: 45, sek2: 45, berufsbildung: 90, hochschule: 90, erwachsenenbildung: 90 };
+ const setze = (v: string, fall?: string) => {
++  (globalThis as any).__fmtFallJetzt = fall; // LOKALER MESSPATCH (Lesung)
+   if (LEIT) {
+     const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit, stunde, regelAus } = teileVariante(v);
+     (globalThis as any).__fmtRegelAus = regelAus.length ? new Set(regelAus) : undefined;
+@@ -184,7 +186,40 @@ function teilen(m: Record<string, string[]>) {
+  * (kettenwerte.ts, stundenmerkmaleGesetzt); bei mehreren Werten zählt der erste. Elementmerkmale bleiben Listen.
+  */
+ const EINZELN = process.env.LISTEN !== 'ja';
++// LOKALER MESSPATCH (Lesung, Schlusszahlen): FMT_LESUNG=<lesung.jsonl> und FMT_LESUNG_ART: b (gelesen, Kette, Stufe, Fach bekannt),
++// c (alles gelesen, Betrieb), dazu Zerlegung: ca / cf (c, ausgelassene bzw. falsch gelesene Köpfe bekannt), c~<kopf>, a1 (bekannt in Form der Lesung).
++const LES = new Map<string, any>(process.env.FMT_LESUNG ? fs.readFileSync(process.env.FMT_LESUNG, 'utf8').split('\n').filter(Boolean).map((z) => { const d = JSON.parse(z); return [d.fall, d.lesung]; }) : []);
++const LES_ART = process.env.FMT_LESUNG_ART ?? 'c';
++const NEUN_L = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung'];
++const RAHMEN_L = ['kette', 'bildungsstufe', 'fachbereich'];
++const KA_L = 'keine-angabe';
++const r3 = (p: number) => Math.round(p * 1000) / 1000;
++/** Gelesener Wert wie felderAusLesung (p ≥ 0,5, nicht keine-angabe; mehrfache Köpfe alle Werte ab 0,5), sonst null. */
++export const gelesenL = (l: any): string[] | null => !l || l.p < 0.5 || l.wert === KA_L || (l.werte && !l.werte.length) ? null : (l.werte ?? [l.wert]);
++const bekanntL = (c: any, k: string): string[] | null => { const v = (c.m?.[k] ?? c.merkmale?.[k]) as string[] | undefined; const w = (v ?? []).filter((x) => x && x !== KA_L); return w.length ? w : null; };
++/** Art der Abweichung je Kopf: richtig, ausgelassen (bekannt belegt, Leser nichts), falsch (anderer erster Wert), zusatz (Leser nennt, bekannt leer), leer. */
++export const abweichungL = (c: any, l: any, k: string) => { const g = gelesenL(l), b = bekanntL(c, k); return !b ? (g ? 'zusatz' : 'leer') : !g ? 'ausgelassen' : b.includes(g[0]) ? 'richtig' : 'falsch'; };
++function lesungsAnfrage(c: any, L: any): MatchRequest {
++  const art = LES_ART;
++  const ersetzt = (k: string) => art === 'a1' || (art === 'ca' && abweichungL(c, L[k], k) === 'ausgelassen') || (art === 'cf' && abweichungL(c, L[k], k) === 'falsch') || art === 'c~' + k;
++  const felder: Record<string, any> = {}, vert: Record<string, Record<string, number>> = {};
++  for (const k of Object.keys(L)) {
++    if (ersetzt(k)) { const b = bekanntL(c, k); if (b) { vert[k] = { [b[0]]: 1 }; if (NEUN_L.includes(k)) felder[k] = b[0]; } continue; }
++    const l = L[k];
++    if (l?.verteilung) vert[k] = Object.fromEntries(Object.entries(l.verteilung as Record<string, number>).map(([w, p]) => [w, r3(p)]));
++    const g = gelesenL(l);
++    if (NEUN_L.includes(k) && g) felder[k] = l.werte ?? l.wert;
++  }
++  const rahmen = art !== 'c';
++  const st = c.m?.bildungsstufe?.[0], fb = c.m?.fachbereich?.[0], ke = c.m?.kette?.[0];
++  return { ...felder, merkmalsverteilung: vert,
++    ...(rahmen && st ? { bildungsstufe: st } : {}), ...(rahmen && fb && fb !== 'uebergreifend' ? { fachbereich: fb } : {}), ...(rahmen && ke ? { zieltyp: ke } : {}),
++    ...(ZEIT != null ? { zeitMin: ZEIT } : {}), ...(TEXT ? { text: TEXT } : {}) } as MatchRequest;
++}
+ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, string[]> }): MatchRequest {
++  { const L = LES.get((globalThis as any).__fmtFallJetzt); // LOKALER MESSPATCH (Lesung); a0 = bekannt ohne die Köpfe, die der Leser nicht hat
++    if (L && LES_ART === 'a0') { const lk = new Set(Object.keys(L)); const nur = (o: any) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => lk.has(k) || RAHMEN_L.includes(k))) as Record<string, string[]>; c = { m: nur(c.m), merkmale: nur(c.merkmale) }; }
++    else if (L) return lesungsAnfrage(c, L); }
+   const { kette, fachbereich, ...roh } = c.m as any;
+   // Fälle aus plan_faelle.py tragen die Stundenmerkmale nur unter merkmale: auch als Feld der Anfrage geben.
+   for (const k of STUNDE) if (!(k in roh) && c.merkmale?.[k]?.length && k !== 'fachbereich') roh[k] = c.merkmale[k];
+@@ -216,7 +251,10 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+       let auto90 = false;
+       try {
+         if (STUNDE_AUTO) { G.__fmtStandardMin = 45; G.__fmtAutoSpur = { zuLang: false }; }
+-        r = m.zuordnen(anfrage(c));
++        // LOKALER MESSPATCH: FMT_PLANE=1 plant wie die App (planeAblauf, planung.ts): Ablauf, sonst angenommener Zieltyp, sonst eine Phase.
++        if (process.env.FMT_PLANE) { const g = planeAblauf(m, anfrage(c)); r = g.ergebnis;
++          G.__fmtPA = { modus: r.modus ?? null, ...(g.phase ? { grund: g.phase.grund, budget: g.phase.budget ?? null, zeitAngenommen: g.phase.zeitAngenommen, kuerzesterMin: g.phase.kuerzesterMin ?? null } : {}), ...(g.angenommenerZieltyp ? { angenommen: g.angenommenerZieltyp } : {}) }; }
++        else r = m.zuordnen(anfrage(c));
+         if (STUNDE_AUTO && G.__fmtAutoSpur.zuLang) { auto90 = true; G.__fmtAutoSpur = undefined; G.__fmtStandardMin = 90; r = m.zuordnen(anfrage(c)); }
+       } finally { G.__fmtVerlust = G.__fmtTop = G.__fmtZiel = G.__fmtTopListe = G.__fmtAutoSpur = undefined; if (STUNDE_AUTO) G.__fmtStandardMin = undefined; }
+       const ms = performance.now() - t0;
+@@ -235,6 +273,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+         ...(STUNDE_AUTO ? { auto90 } : {}),
+         ...(VERB_ZIELE ? { verbleib: { ziele: VERB_ZIELE, schrittplan: (r.schritte || []).map((x: any) => [x.schritt, x.baustein]), schrittspur: spur } } : {}),
+         ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
++        ...(process.env.FMT_PLANE ? { pa: G.__fmtPA } : {}),
+         plan: teile.map((t: any) => t.baustein as string),
+         minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
+         // FMT_MESS_SCHRITTE=1: Schritte des Plans mit Aufgabe und Minuten (für die volle Beurteilung, leitmethode/l3_*.py).
+@@ -252,6 +291,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+     } catch (e: any) {
+       const x = /Feld „([^“]+)“: unbekannter Wert „([^“]+)“/.exec(String(e?.message));
+       const y = /Feld „merkmale“: unbekanntes Merkmal „([^“]+)“/.exec(String(e?.message));
++      { const Lx = LES.get((globalThis as any).__fmtFallJetzt); // LOKALER MESSPATCH (Lesung): abgelehnter gelesener Wert fällt weg
++        const kx = y ? y[1] : x ? x[1].replace(/^merkmale\./, '') : null;
++        if (Lx && kx && Lx[kx]) { delete Lx[kx]; zaehl(`gelesen abgelehnt: ${kx}${x ? '=' + x[2] : ''}`); continue; } }
+       if (y) { delete c.merkmale[y[1]]; zaehl(`nicht übergeben: merkmale.${y[1]}`); continue; }
+       if (!x) throw e;
+       let [, feld, wert] = x;
+@@ -327,6 +369,7 @@ if (SAETZE.includes('zurueck')) {
+     if (NUR && !NUR.zurueck?.has(f.fall)) continue;
+     const c = teilen(f.m);
+     // --stufe-kennung (H1): Stufe der Trainingsabläufe aus der Kennung als Anfragefeld (sonst kennt die App sie nicht).
++    if (process.env.FMT_B1_ELEMENTAR && String(f.fall).split('-')[1] === 'B1' && !c.m.bildungsstufe?.length) c.m.bildungsstufe = ['elementar']; // LOKALER MESSPATCH
+     if ('stufe-kennung' in opt) { const st = STUFE_KENNUNG[String(f.fall).split('-')[1]]; if (st) c.m.bildungsstufe = [st]; }
+     const verwendet = new Set<string>(f.verwendet ?? []);
+     for (const v of VARIANTEN) {

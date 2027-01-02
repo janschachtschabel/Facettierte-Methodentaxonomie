@@ -57,6 +57,10 @@ Nennt die Anfrage keine Zeit, nimmt die App die übliche Länge eines Termins im
 
 Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) ändert die Standardzeit 3 % der Pläne: verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7).
 
+**Berichtigung (2.1.2027):** In der folgenden Messung waren die Stufen der Abläufe vertauscht. Unter „Berufliche Bildung“ standen Abläufe der Sekundarstufe II,
+unter „Hochschule“ solche der Sekundarstufe I, unter „Erwachsenenbildung“ solche der Hochschule, und die App bekam die falsche Stufe genannt. Die Tabelle belegt
+die 90 Minuten deshalb nicht. Die Messung wird mit richtigen Stufen wiederholt. Nicht betroffen sind die 325 echten Stunden und die 45 Minuten für die Schule.
+
 Je Bildungsbereich gemessen an Trainingsabläufen, aus deren Text die Zeit entfernt wurde, gegen 45 Minuten für alle:
 
 | Bildungsbereich | Fälle | Verwendete Methode im Plan | „passt gut“ | Pläne mit stummem Impuls |

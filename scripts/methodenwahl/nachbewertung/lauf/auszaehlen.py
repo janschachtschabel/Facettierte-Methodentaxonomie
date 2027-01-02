@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import orte  # noqa: E402
 D = orte.daten()
-STUFE = {'B1': 'elementar', 'B2': 'primar', 'B3': 'sek1', 'B4': 'sek2', 'B5': 'beruf', 'B6': 'hochschule', 'B7': 'erwachsene'}
+STUFE = {'B1': 'elementar', 'B2': 'primar', 'B3': 'erwachsene', 'B4': 'beruf', 'B5': 'sek2', 'B6': 'sek1', 'B7': 'hochschule'}
 MIN = 20
 
 
