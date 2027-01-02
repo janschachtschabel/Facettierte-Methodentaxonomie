@@ -1,8 +1,16 @@
 diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
-index bfcaa733..7a1d2f74 100644
+index bfcaa733..3118df31 100644
 --- a/scripts/methodenwahl/schrittwahl/messen.mts
 +++ b/scripts/methodenwahl/schrittwahl/messen.mts
-@@ -108,6 +108,7 @@ const STUFE_KENNUNG: Record<string, string> = { B2: 'primar', B3: 'sek1', B4: 's
+@@ -16,6 +16,7 @@ import { loadFmtData } from '../../../packages/fmt-core/src/load-data.js';
+ import { passtSozialform, schrittwahl, ZAHL_GRENZEN } from '../../../packages/fmt-core/src/zuordnung.js';
+ import { METHODENWERTE_FELDER } from '../../../packages/fmt-core/src/methodenwerte.js';
+ import { baueSchrittwerte } from '../../../packages/fmt-core/src/schrittwerte.js';
++import { planeAblauf } from '../../../packages/fmt-core/src/planung.js'; // LOKALER MESSPATCH (FMT_PLANE)
+ 
+ // FMT_MESS_SPEZIAL_BLEIBT=k1,k2: für diese Methoden bleibt spezialOhneAnlass auch bei „X“ (Stufe S1.5X-eng).
+ if (process.env.FMT_MESS_SPEZIAL_BLEIBT) (globalThis as any).__fmtSpezialBleibt = new Set(process.env.FMT_MESS_SPEZIAL_BLEIBT.split(','));
+@@ -108,6 +109,7 @@ const STUFE_KENNUNG: Record<string, string> = { B2: 'primar', B3: 'sek1', B4: 's
  // H1 „stber“ (Jan 1.1.2027): ohne Zeitangabe Schule 45 Minuten, Berufsbildung, Hochschule und Erwachsenenbildung 90.
  const STANDARD_JE_BEREICH: Record<string, number> = { primar: 45, sek1: 45, sek2: 45, berufsbildung: 90, hochschule: 90, erwachsenenbildung: 90 };
  const setze = (v: string, fall?: string) => {
@@ -10,7 +18,7 @@ index bfcaa733..7a1d2f74 100644
    if (LEIT) {
      const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit, stunde, regelAus } = teileVariante(v);
      (globalThis as any).__fmtRegelAus = regelAus.length ? new Set(regelAus) : undefined;
-@@ -184,7 +185,38 @@ function teilen(m: Record<string, string[]>) {
+@@ -184,7 +186,40 @@ function teilen(m: Record<string, string[]>) {
   * (kettenwerte.ts, stundenmerkmaleGesetzt); bei mehreren Werten zählt der erste. Elementmerkmale bleiben Listen.
   */
  const EINZELN = process.env.LISTEN !== 'ja';
@@ -45,11 +53,33 @@ index bfcaa733..7a1d2f74 100644
 +    ...(ZEIT != null ? { zeitMin: ZEIT } : {}), ...(TEXT ? { text: TEXT } : {}) } as MatchRequest;
 +}
  function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, string[]> }): MatchRequest {
-+  { const L = LES.get((globalThis as any).__fmtFallJetzt); if (L) return lesungsAnfrage(c, L); } // LOKALER MESSPATCH (Lesung)
++  { const L = LES.get((globalThis as any).__fmtFallJetzt); // LOKALER MESSPATCH (Lesung); a0 = bekannt ohne die Köpfe, die der Leser nicht hat
++    if (L && LES_ART === 'a0') { const lk = new Set(Object.keys(L)); const nur = (o: any) => Object.fromEntries(Object.entries(o ?? {}).filter(([k]) => lk.has(k) || RAHMEN_L.includes(k))) as Record<string, string[]>; c = { m: nur(c.m), merkmale: nur(c.merkmale) }; }
++    else if (L) return lesungsAnfrage(c, L); }
    const { kette, fachbereich, ...roh } = c.m as any;
    // Fälle aus plan_faelle.py tragen die Stundenmerkmale nur unter merkmale: auch als Feld der Anfrage geben.
    for (const k of STUNDE) if (!(k in roh) && c.merkmale?.[k]?.length && k !== 'fachbereich') roh[k] = c.merkmale[k];
-@@ -252,6 +284,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+@@ -216,7 +251,10 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+       let auto90 = false;
+       try {
+         if (STUNDE_AUTO) { G.__fmtStandardMin = 45; G.__fmtAutoSpur = { zuLang: false }; }
+-        r = m.zuordnen(anfrage(c));
++        // LOKALER MESSPATCH: FMT_PLANE=1 plant wie die App (planeAblauf, planung.ts): Ablauf, sonst angenommener Zieltyp, sonst eine Phase.
++        if (process.env.FMT_PLANE) { const g = planeAblauf(m, anfrage(c)); r = g.ergebnis;
++          G.__fmtPA = { modus: r.modus ?? null, ...(g.phase ? { grund: g.phase.grund, budget: g.phase.budget ?? null, zeitAngenommen: g.phase.zeitAngenommen, kuerzesterMin: g.phase.kuerzesterMin ?? null } : {}), ...(g.angenommenerZieltyp ? { angenommen: g.angenommenerZieltyp } : {}) }; }
++        else r = m.zuordnen(anfrage(c));
+         if (STUNDE_AUTO && G.__fmtAutoSpur.zuLang) { auto90 = true; G.__fmtAutoSpur = undefined; G.__fmtStandardMin = 90; r = m.zuordnen(anfrage(c)); }
+       } finally { G.__fmtVerlust = G.__fmtTop = G.__fmtZiel = G.__fmtTopListe = G.__fmtAutoSpur = undefined; if (STUNDE_AUTO) G.__fmtStandardMin = undefined; }
+       const ms = performance.now() - t0;
+@@ -235,6 +273,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+         ...(STUNDE_AUTO ? { auto90 } : {}),
+         ...(VERB_ZIELE ? { verbleib: { ziele: VERB_ZIELE, schrittplan: (r.schritte || []).map((x: any) => [x.schritt, x.baustein]), schrittspur: spur } } : {}),
+         ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
++        ...(process.env.FMT_PLANE ? { pa: G.__fmtPA } : {}),
+         plan: teile.map((t: any) => t.baustein as string),
+         minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
+         // FMT_MESS_SCHRITTE=1: Schritte des Plans mit Aufgabe und Minuten (für die volle Beurteilung, leitmethode/l3_*.py).
+@@ -252,6 +291,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
      } catch (e: any) {
        const x = /Feld „([^“]+)“: unbekannter Wert „([^“]+)“/.exec(String(e?.message));
        const y = /Feld „merkmale“: unbekanntes Merkmal „([^“]+)“/.exec(String(e?.message));
@@ -59,3 +89,11 @@ index bfcaa733..7a1d2f74 100644
        if (y) { delete c.merkmale[y[1]]; zaehl(`nicht übergeben: merkmale.${y[1]}`); continue; }
        if (!x) throw e;
        let [, feld, wert] = x;
+@@ -327,6 +369,7 @@ if (SAETZE.includes('zurueck')) {
+     if (NUR && !NUR.zurueck?.has(f.fall)) continue;
+     const c = teilen(f.m);
+     // --stufe-kennung (H1): Stufe der Trainingsabläufe aus der Kennung als Anfragefeld (sonst kennt die App sie nicht).
++    if (process.env.FMT_B1_ELEMENTAR && String(f.fall).split('-')[1] === 'B1' && !c.m.bildungsstufe?.length) c.m.bildungsstufe = ['elementar']; // LOKALER MESSPATCH
+     if ('stufe-kennung' in opt) { const st = STUFE_KENNUNG[String(f.fall).split('-')[1]]; if (st) c.m.bildungsstufe = [st]; }
+     const verwendet = new Set<string>(f.verwendet ?? []);
+     for (const v of VARIANTEN) {
