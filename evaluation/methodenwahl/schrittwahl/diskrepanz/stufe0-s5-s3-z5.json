@@ -1,0 +1,291 @@
+{
+ "hinweis": "Stufe 0 einer Fassung gegen die Basis an beiden Trainingsquellen, gepaart je Fall.",
+ "wlo:WZ5.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 678,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 25.4,
+   "diff": [
+    -2.98,
+    -4.06,
+    -1.99,
+    "schlechter"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 35.93,
+   "diff": [
+    -1.95,
+    -2.98,
+    -1.17,
+    "schlechter"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.94,
+   "diff": [
+    0.08,
+    0.02,
+    0.16,
+    "besser"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 9.7,
+   "diff": [
+    4.22,
+    2.36,
+    5.75,
+    "besser"
+   ]
+  },
+  "vielfalt": [
+   182,
+   172
+  ]
+ },
+ "wlo:WS5.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 756,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 25.64,
+   "diff": [
+    -2.74,
+    -3.74,
+    -1.59,
+    "schlechter"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 35.71,
+   "diff": [
+    -2.17,
+    -3.41,
+    -1.1,
+    "schlechter"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.94,
+   "diff": [
+    0.08,
+    0.02,
+    0.16,
+    "besser"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 11.14,
+   "diff": [
+    5.66,
+    3.24,
+    7.66,
+    "besser"
+   ]
+  },
+  "vielfalt": [
+   182,
+   172
+  ]
+ },
+ "wlo:WS3.jsonl": {
+  "faelle": 1113,
+  "geaenderte_plaene": 586,
+  "m1": {
+   "basis": 28.38,
+   "fassung": 27.71,
+   "diff": [
+    -0.67,
+    -1.75,
+    0.53,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 37.88,
+   "fassung": 37.07,
+   "diff": [
+    -0.81,
+    -1.47,
+    -0.2,
+    "schlechter"
+   ]
+  },
+  "abd": {
+   "basis": 99.86,
+   "fassung": 99.92,
+   "diff": [
+    0.06,
+    0.0,
+    0.12,
+    "besser"
+   ]
+  },
+  "si": {
+   "basis": 5.48,
+   "fassung": 8.27,
+   "diff": [
+    2.79,
+    1.68,
+    3.7,
+    "besser"
+   ]
+  },
+  "vielfalt": [
+   182,
+   175
+  ]
+ },
+ "train:TZ5.jsonl": {
+  "faelle": 3000,
+  "geaenderte_plaene": 1455,
+  "m4": {
+   "basis": 18.85,
+   "fassung": 19.17,
+   "diff": [
+    0.31,
+    0.02,
+    0.6,
+    "besser"
+   ]
+  },
+  "m1": {
+   "basis": 21.25,
+   "fassung": 21.61,
+   "diff": [
+    0.35,
+    0.02,
+    0.68,
+    "besser"
+   ]
+  },
+  "pg": {
+   "basis": 68.67,
+   "fassung": 69.49,
+   "diff": [
+    0.81,
+    0.25,
+    1.36,
+    "besser"
+   ]
+  },
+  "si": {
+   "basis": 6.6,
+   "fassung": 10.77,
+   "diff": [
+    4.17,
+    3.4,
+    5.0,
+    "besser"
+   ]
+  },
+  "vielfalt": [
+   208,
+   197
+  ]
+ },
+ "train:TS5.jsonl": {
+  "faelle": 3000,
+  "geaenderte_plaene": 1604,
+  "m4": {
+   "basis": 18.85,
+   "fassung": 18.74,
+   "diff": [
+    -0.12,
+    -0.45,
+    0.21,
+    "ns"
+   ]
+  },
+  "m1": {
+   "basis": 21.25,
+   "fassung": 21.12,
+   "diff": [
+    -0.13,
+    -0.5,
+    0.24,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 68.67,
+   "fassung": 69.03,
+   "diff": [
+    0.36,
+    -0.28,
+    0.96,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 6.6,
+   "fassung": 11.93,
+   "diff": [
+    5.33,
+    4.47,
+    6.23,
+    "besser"
+   ]
+  },
+  "vielfalt": [
+   208,
+   198
+  ]
+ },
+ "train:TS3.jsonl": {
+  "faelle": 3000,
+  "geaenderte_plaene": 1203,
+  "m4": {
+   "basis": 18.85,
+   "fassung": 18.98,
+   "diff": [
+    0.12,
+    -0.16,
+    0.4,
+    "ns"
+   ]
+  },
+  "m1": {
+   "basis": 21.25,
+   "fassung": 21.39,
+   "diff": [
+    0.14,
+    -0.18,
+    0.45,
+    "ns"
+   ]
+  },
+  "pg": {
+   "basis": 68.67,
+   "fassung": 68.81,
+   "diff": [
+    0.14,
+    -0.37,
+    0.61,
+    "ns"
+   ]
+  },
+  "si": {
+   "basis": 6.6,
+   "fassung": 9.67,
+   "diff": [
+    3.07,
+    2.47,
+    3.7,
+    "besser"
+   ]
+  },
+  "vielfalt": [
+   208,
+   202
+  ]
+ }
+}

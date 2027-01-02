@@ -84,6 +84,33 @@ def main(kand, paare, urteile, repo, falten, aus, abl=None, abl_faelle=None):
                 best[key] = (r[2], v, r[6])
         return best
 
+    Wfall = collections.defaultdict(dict)
+    for (f, i), k in W.items():
+        Wfall[f][i] = k
+
+    def waehle_seq(score):
+        je = collections.defaultdict(list)
+        for r, v in zip(rows, score):
+            je[(r[0], r[1])].append((r[2], v, r[6]))
+        best = {}
+        for f in sorted({a for a, _ in je}):
+            schritte = sorted(i for (a, i) in je if a == f)
+            used = {k for i, k in Wfall[f].items() if i not in schritte}
+            for i in schritte:
+                c = [x for x in je[(f, i)] if x[0] not in used]
+                if not c:
+                    continue
+                b = max(c, key=lambda x: x[1]); best[(f, i)] = b; used.add(b[0])
+        return best
+
+    def wiederholt(best):
+        n = w_ = 0
+        for f in {a for a, _ in best}:
+            ks = [best[(a, i)][0] for (a, i) in best if a == f]
+            andere = [k for i, k in Wfall[f].items() if (f, i) not in best]
+            n += len(ks); w_ += len(ks) - len(set(ks)) + sum(1 for k in set(ks) if k in andere)
+        return round(100 * w_ / max(1, n), 1)
+
     def bewerte(best, nur_dauer=None):
         a, b, v0, v1, n = [], [], [], [], 0
         for (f, i), (k, _, dm) in best.items():
@@ -125,11 +152,15 @@ def main(kand, paare, urteile, repo, falten, aus, abl=None, abl_faelle=None):
     out['koeffizienten_normiert'] = {nm[j]: [round(float(K[:, j].mean()), 3), round(float(K[:, j].min()), 3), round(float(K[:, j].max()), 3)] for j in range(K.shape[1])}
     best = waehle(sc)
     out['F1_voll'] = bewerte(best)
+    out['F1_voll']['wiederholte_schritte_ohne_sperre'] = wiederholt(best)
+    out['F1_voll']['ohne_wiederholung'] = bewerte(waehle_seq(sc))
     out['zerlegung'] = {}
     for g, sp in GRUPPEN.items():
         s_, _ = lerne(sp + [17, 18, 19])
         b_ = waehle(s_)
         out['zerlegung'][g] = bewerte(b_)
+        out['zerlegung'][g]['wiederholte_schritte_ohne_sperre'] = wiederholt(b_)
+        out['zerlegung'][g]['ohne_wiederholung'] = bewerte(waehle_seq(s_))
         out['zerlegung'][g]['gleiche_mindestdauer'] = bewerte(b_, lambda d0, d1: d0 == d1)
         out['zerlegung'][g]['kuerzer_als_app'] = bewerte(b_, lambda d0, d1: d1 < d0)
         out['zerlegung'][g]['laenger_als_app'] = bewerte(b_, lambda d0, d1: d1 > d0)
@@ -159,21 +190,37 @@ def main(kand, paare, urteile, repo, falten, aus, abl=None, abl_faelle=None):
             ver[d['fall']] = {k for ph in d.get('phasen', []) for k in ph.get('verwendet', [])}
         wa = {(d['fall'], d['i']): d['w'] for d in zeilen(abl + '.wahl')}
         t = collections.Counter()
+        alle = collections.defaultdict(list)
         for s_ in zeilen(abl):
+            alle[s_['fall']].append(s_)
+        def folge():
+            for f_, L_ in alle.items():
+                used_neu = set(); L_.sort(key=lambda q: q['i'])
+                for q in L_:
+                    yield q, used_neu
+        wdh = 0
+        for s_, used_neu in folge():
             f = s_['fall']; k0 = wa.get((f, s_['i']))
             if f not in ver or s_['r'] not in ('rand', 'haupt', 'sicherung') or not k0:
+                if k0:
+                    used_neu.add(k0)
                 continue
             fest = {a for a, _ in s_['fest']}
             ks = [k for k in s_['k'] if k not in fest]
             if k0 not in ks:
                 t['app_fest'] += 1
+                used_neu.add(k0)
                 continue
             rolle = [1.0 if s_['r'] == r else 0.0 for r in ('rand', 'haupt', 'sicherung')]
             sc2 = [float(np.dot(roh, [s_['k'][k][c] or 0.0 for c in range(8)] + rolle)) for k in ks]
-            k1 = ks[int(np.argmax(sc2))]
+            k1f = ks[int(np.argmax(sc2))]
+            wdh += k1f in used_neu
+            frei = [j for j, k in enumerate(ks) if k not in used_neu]
+            k1 = ks[max(frei, key=lambda j: sc2[j])] if frei else k0
+            used_neu.add(k1)
             t['n'] += 1; t['app'] += k0 in ver[f]; t['neu'] += k1 in ver[f]; t['gleich'] += k0 == k1
             t['n_' + s_['r']] += 1; t['app_' + s_['r']] += k0 in ver[f]; t['neu_' + s_['r']] += k1 in ver[f]
-        e = {'schritte_freie_wahl': t['n'], 'schritte_app_fest': t['app_fest'], 'gleich_wie_app': round(100 * t['gleich'] / t['n'], 1),
+        e = {'sperre': 'schon gewählte Methoden des Plans gesperrt (wie die App)', 'wiederholungen_ohne_sperre': round(100 * wdh / t['n'], 1), 'schritte_freie_wahl': t['n'], 'schritte_app_fest': t['app_fest'], 'gleich_wie_app': round(100 * t['gleich'] / t['n'], 1),
              'methode_im_ablauf_app': round(100 * t['app'] / t['n'], 1), 'methode_im_ablauf_summanden_f1': round(100 * t['neu'] / t['n'], 1)}
         for r in ('rand', 'haupt', 'sicherung'):
             e[r] = [t['n_' + r], round(100 * t['app_' + r] / max(1, t['n_' + r]), 1), round(100 * t['neu_' + r] / max(1, t['n_' + r]), 1)]
