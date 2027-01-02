@@ -1,0 +1,60 @@
+diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
+index 5ad74783..1a3b7d2e 100644
+--- a/packages/fmt-core/src/zuordnung.ts
++++ b/packages/fmt-core/src/zuordnung.ts
+@@ -2748,6 +2748,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+     if (!stunde) return [];
+     // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
+     const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
++    (globalThis as any).__fmtGrossRang?.(methoden.filter((b) => istGrossform(b)).map((b) => [b.kennung, methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es)])); // LOKALER MESSPATCH (Großformen)
+     return methoden
+       .filter((b) => istGrossform(b) && !imPlan.has(b.kennung) && !currentMentions.has(b.kennung))
+       .filter((b) => !verneint(b) && !hasNegativeEvidence(b) && !fachfremd(b) && !rahmen(b, ohneZeit) && !stufeAusgeschlossen(b, a))
+diff --git a/scripts/methodenwahl/schrittwahl/lesen_probe.mts b/scripts/methodenwahl/schrittwahl/lesen_probe.mts
+index 3fafc826..74194f36 100644
+--- a/scripts/methodenwahl/schrittwahl/lesen_probe.mts
++++ b/scripts/methodenwahl/schrittwahl/lesen_probe.mts
+@@ -207,11 +207,12 @@ for (let f = 0; f < 5; f++) {
+       a = { ...a, ...(t ? { text: t } : {}), ...(zeit != null ? { zeitMin: zeit } : {}) } as MatchRequest;
+       let r: any;
+       let fehler: string | null = null;
++      const G: any = globalThis; G.__fmtGrossLetzt = null; G.__fmtGrossRang = (x: any) => { G.__fmtGrossLetzt = x; }; // LOKALER MESSPATCH (Großformen)
+       try { r = m.zuordnen(a); } catch (e: any) { zahl.fehler++; r = {}; fehler = String(e?.message ?? e).slice(0, 160); if (process.env.STAPEL) { console.log(e?.stack); process.exit(1); } }
+       const teile = (r.arrangement?.ablauf?.teile || []).filter((x: any) => x.baustein);
+       const plan = teile.map((x: any) => x.baustein as string);
+       const beurteilt = plan.filter((k: string) => k in u);
+-      out.write(JSON.stringify({ satz: 'wlo', fall: c0.fall, gruppe: c0.gruppe, d2: true, v, plan, minuten: teile.reduce((s: number, x: any) => s + (Number(x.dauerMin) || 0), 0),
++      out.write(JSON.stringify({ satz: 'wlo', fall: c0.fall, gruppe: c0.gruppe, d2: true, v, plan, gross_v: (c0.methoden ?? []).filter((k: string) => istGross.has(k)), gross: (r.grossformen || []).map((g: any) => g.baustein), gross_rang: G.__fmtGrossLetzt ?? null, minuten: teile.reduce((s: number, x: any) => s + (Number(x.dauerMin) || 0), 0),
+         einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length, beurteilt: beurteilt.length, gut: beurteilt.filter((k: string) => u[k] === 2).length,
+         kette: r.kette?.id ?? r.arrangement?.kette ?? null, kette_fall: c0.m.kette?.[0] ?? null, zeit: zeit ?? null, schritte: plan.length,
+         felder: NEUN.filter((k) => (a as any)[k] != null).length, mit_text: Boolean(t), modus: r.modus ?? null, fehler }) + '\n');
+diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
+index bfcaa733..640cc395 100644
+--- a/scripts/methodenwahl/schrittwahl/messen.mts
++++ b/scripts/methodenwahl/schrittwahl/messen.mts
+@@ -216,6 +216,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+       let auto90 = false;
+       try {
+         if (STUNDE_AUTO) { G.__fmtStandardMin = 45; G.__fmtAutoSpur = { zuLang: false }; }
++        G.__fmtGrossLetzt = null; G.__fmtGrossRang = (x: any) => { G.__fmtGrossLetzt = x; }; // LOKALER MESSPATCH (Großformen)
+         r = m.zuordnen(anfrage(c));
+         if (STUNDE_AUTO && G.__fmtAutoSpur.zuLang) { auto90 = true; G.__fmtAutoSpur = undefined; G.__fmtStandardMin = 90; r = m.zuordnen(anfrage(c)); }
+       } finally { G.__fmtVerlust = G.__fmtTop = G.__fmtZiel = G.__fmtTopListe = G.__fmtAutoSpur = undefined; if (STUNDE_AUTO) G.__fmtStandardMin = undefined; }
+@@ -235,6 +236,7 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+         ...(STUNDE_AUTO ? { auto90 } : {}),
+         ...(VERB_ZIELE ? { verbleib: { ziele: VERB_ZIELE, schrittplan: (r.schritte || []).map((x: any) => [x.schritt, x.baustein]), schrittspur: spur } } : {}),
+         ...(process.env.FMT_MESS_BAUM ? { baum: (r.arrangement?.ablauf?.teile || []).map(knoten) } : {}),
++        gross: (r.grossformen || []).map((g: any) => g.baustein), gross_rang: G.__fmtGrossLetzt ?? null, // LOKALER MESSPATCH (Großformen)
+         plan: teile.map((t: any) => t.baustein as string),
+         minuten: teile.reduce((s: number, t: any) => s + (Number(t.dauer ?? t.minuten ?? t.dauerMin) || 0), 0),
+         // FMT_MESS_SCHRITTE=1: Schritte des Plans mit Aufgabe und Minuten (für die volle Beurteilung, leitmethode/l3_*.py).
+@@ -299,7 +301,8 @@ if (SAETZE.includes('wlo')) {
+         const pn: string[] = wk ? plan.filter((_: string, i: number) => !wk[i]) : plan;
+         const bn = pn.filter((k) => k in u);
+         const neu = { plan: pn, schritte: pn.length, im_plan: ms.filter((k) => pn.includes(k)).length, beurteilt: bn.length, gut: bn.filter((k) => u[k] === 2).length };
+-        schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(c.fall) } : {}), ...(LEIT ? { zeit: mitZeit(c.fall) ?? null, ...mehr } : {}), schritte: plan.length,
++        schreib({ satz: 'wlo', fall: c.fall, gruppe: c.gruppe, d2: d2.has(c.fall), v, plan, minuten, gross_v: (c.methoden as string[]).filter((k) => istGross.has(k)), gross: mehr.gross, gross_rang: mehr.gross_rang, // LOKALER MESSPATCH
++          ...(baum ? { baum } : {}), ...(DAUER ? { zeit: zeitVon(c.fall) } : {}), ...(LEIT ? { zeit: mitZeit(c.fall) ?? null, ...mehr } : {}), schritte: plan.length,
+           einzel: ms.length, im_plan: ms.filter((k) => plan.includes(k)).length,
+           beurteilt: beurteilt.length, gut: beurteilt.filter((k) => u[k] === 2).length, ...(LEIT ? { neu } : {}) });
+       }
