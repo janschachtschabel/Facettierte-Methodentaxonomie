@@ -40,7 +40,7 @@ export function methodenMerkmale(b: Baustein, schritt: ModellSchritt): string[] 
   for (const [k, v] of Object.entries(b.steuerung || {})) f.push(`steuerung.${k}=${v}`);
   const grade = (b.evidenz || []).map((e) => (e as { grad?: string }).grad).filter((g): g is string => !!g).sort();
   f.push('evidenz=' + (grade[0] ?? 'keine'));
-  f.push('dauerMin=' + stufe(b.dauerMin || 0, [5, 10, 20, 45]));
+  f.push('dauerMin=' + stufe((b.dauerMinKatalog ?? b.dauerMin) || 0, [5, 10, 20, 45]));
   f.push('vorbereitung=' + stufe(b.vorbereitungMin || 0, [0, 15, 45]));
   f.push('internet=' + py(!!b.internet));
   f.push('spezialisiert=' + py(!!b.spezialisiert));

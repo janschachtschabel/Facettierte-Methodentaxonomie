@@ -200,6 +200,7 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
       phasenteilSf: bundle.phasenteilSf,
       schrittwerte: bundle.schrittwerte,
       elementwahl: bundle.elementwahl,
+      stufendauern: bundle.stufendauern,
       regeln: bundle.regeln,
       teilgruppen: bundle.teilgruppen,
       planungsprofile: bundle.planungsprofile,

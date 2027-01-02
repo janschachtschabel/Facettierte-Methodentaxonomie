@@ -1,6 +1,7 @@
 export * from './types.js';
 export * from './rules.js';
 export { createValidator } from './validate.js';
+export { datenFuerStufe, methodenJeStufe, type Stufendauern } from './stufendauer.js';
 export type { FmtValidator } from './validate.js';
 export { createSearch, locate } from './suche.js';
 export type { FmtSearch } from './suche.js';

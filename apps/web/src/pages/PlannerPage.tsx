@@ -19,6 +19,8 @@ import {
   type PhasenAntwort,
   waehlePlanungsprofil,
   suchkern,
+  datenFuerStufe,
+  methodenJeStufe,
   pruefeAblauf,
   brauchtVorlage,
   wunschAusText
@@ -264,7 +266,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const {
     bundle,
     meta,
-    blocksById,
+    blocksById: katalogMethoden,
     validator,
     search,
     matcher,
@@ -301,6 +303,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     el?.scrollIntoView?.({ block: 'center' });
   }, [offenerSprung]);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
+  // Methoden mit den Mindestdauern der Bildungsstufe: In der Kita gelten kürzere Zeiten als im Katalog.
+  const stufe = arrangement?.kontext?.bildungsstufe;
+  const stufenKatalog = useMemo(() => (bundle ? datenFuerStufe(bundle, stufe) : bundle), [bundle, stufe]);
+  const blocksById = useMemo(() => (stufenKatalog ? methodenJeStufe(stufenKatalog, stufe) : katalogMethoden), [stufenKatalog, stufe, katalogMethoden]);
   // Details der Live-Prüfung: null heißt „von selbst“ (offen, solange es Fehler gibt); ein Klick legt es fest.
   const [showValidationDetails, setShowValidationDetails] = useState<boolean | null>(null);
   const [viewMode, setViewMode] = useState<'verlaufsplan' | 'partitur'>('verlaufsplan');
@@ -744,9 +750,9 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const explainedMessages = useMemo(() => {
     if (!validation || !arrangement || !bundle) return [];
     return validation.meldungen.map((m) =>
-      explainValidationMessage(m, arrangement, blocksById, bundle, validation.dauerMin)
+      explainValidationMessage(m, arrangement, blocksById, stufenKatalog ?? bundle, validation.dauerMin)
     );
-  }, [validation, arrangement, blocksById, bundle]);
+  }, [validation, arrangement, blocksById, bundle, stufenKatalog]);
   const ersterFehler = explainedMessages.find((x) => x.raw.schwere === 'Fehler');
 
   const usedBlocks = useMemo(() => {
@@ -999,7 +1005,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
 
   const runMethodAdjustment = () => {
     const phases = adjustmentPhases(scenarioRows);
-    const res = pruefeTeilgruppen(bundle.bausteine, scenarioRows, groups, checkConstraints, regelsatz);
+    const res = pruefeTeilgruppen(stufenKatalog!.bausteine, scenarioRows, groups, checkConstraints, regelsatz);
     const nach = nachErneuterPruefung(subgroupMethods, autoAdjustments, res, generatedMaterials, phaseLabelIn(scenarioRows));
     setSubgroupMethods(nach.subgroupMethods);
     setGeneratedMaterials(nach.materials);
@@ -1007,7 +1013,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     setAutoAdjustments(res.vorschlaege);
     setPruefung(res);
     setAllesZurueck(false);
-    setExtraProposals(proposeAdditionalPhases(bundle.bausteine, phases, adjustmentGroups(groups), checkConstraints));
+    setExtraProposals(proposeAdditionalPhases(stufenKatalog!.bausteine, phases, adjustmentGroups(groups), checkConstraints));
     setAdjustedFor(signatureOf(scenarioRows));
   };
   pruefRef.current = runMethodAdjustment;
@@ -1031,14 +1037,14 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (upToDate) {
       // The cards follow the new flow: every phase, the added one too, gets its answer; what was taken over stays
       // only while the new check still gives it, as after "Erneut prüfen".
-      const res = pruefeTeilgruppen(bundle.bausteine, rows, groups, checkConstraints, regelsatz);
+      const res = pruefeTeilgruppen(stufenKatalog!.bausteine, rows, groups, checkConstraints, regelsatz);
       const nach = nachErneuterPruefung(methods, previous, res, materials, phaseLabelIn(rows));
       setSubgroupMethods(nach.subgroupMethods);
       setGeneratedMaterials(nach.materials);
       setPruefStatus(nach.status);
       setAutoAdjustments(res.vorschlaege);
       setPruefung(res);
-      setExtraProposals(proposeAdditionalPhases(bundle.bausteine, adjustmentPhases(rows), adjustmentGroups(groups), checkConstraints));
+      setExtraProposals(proposeAdditionalPhases(stufenKatalog!.bausteine, adjustmentPhases(rows), adjustmentGroups(groups), checkConstraints));
       setAdjustedFor(signatureOf(rows));
     } else {
       setSubgroupMethods(methods);
@@ -2365,7 +2371,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     onResourceTabChange: setResourceTab,
     focusedStepKey: focusedStepKey || scenarioRows[0]?.key || null,
     arrangement,
-    allBlocks: bundle.bausteine,
+    allBlocks: stufenKatalog!.bausteine,
     blocksById,
     usedBlocks,
     validation,
@@ -3435,7 +3441,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                     etikett={f3.suchkern ? (kennung) => <SuchkernKlassenEtikett zustand={suchkernSuche} kennung={kennung} /> : undefined}
                     lehrkraefteInfo={lehrendeZeile}
                     spalten={verlaufSpalten}
-                    allBlocks={bundle.bausteine}
+                    allBlocks={stufenKatalog!.bausteine}
                     regelmeldungen={regelmeldungen}
                     regeln={bundle.regeln}
                     schemes={bundle.schemes}
@@ -3453,7 +3459,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   <PartiturView
                     arrangement={arrangement}
                     onChange={setArrangement}
-                    bundle={bundle}
+                    bundle={stufenKatalog ?? bundle}
                     blocksById={blocksById}
                     search={search}
                     registry={exampleRegistry}
@@ -3682,7 +3688,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       bahnen={spuren}
                       subgroupMethods={subgroupMethods}
                       veraltet={adjustmentStale}
-                      allBlocks={bundle.bausteine}
+                      allBlocks={stufenKatalog!.bausteine}
                       kandidaten={kandidatenRahmen}
                       maxTechnik={maxTechnik || undefined}
                       ohneInternet={ohneInternet}
@@ -3838,7 +3844,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       groups={groups}
                       lehrkraefteInfo={lehrendeZeile}
                       spalten={verlaufSpalten}
-                      allBlocks={bundle.bausteine}
+                      allBlocks={stufenKatalog!.bausteine}
                       schemes={bundle.schemes}
                       zielart={zielCode}
                       kandidaten={kandidatenRahmen}

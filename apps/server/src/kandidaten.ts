@@ -1,6 +1,8 @@
 import {
   alternativenFuerTeilgruppe,
+  datenFuerStufe,
   kettenSchritt,
+  methodenJeStufe,
   teilgruppenProfil,
   type AlternativenPruefung,
   type MatchRequest,
@@ -127,9 +129,9 @@ export interface TeilgruppenAlternativenArgs {
  * method (core istGleichwertig).
  */
 export function teilgruppenAlternativen(store: CatalogStore, a: TeilgruppenAlternativenArgs): AlternativenPruefung<TeilgruppenAlternative> {
-  const geplant = a.baustein ? store.blocksById.get(a.baustein) : undefined;
-  const t = store.bundle.teilgruppen;
   const situation = a.situation || {};
+  const geplant = a.baustein ? methodenJeStufe(store.bundle, situation.bildungsstufe).get(a.baustein) : undefined;
+  const t = store.bundle.teilgruppen;
   const profil = teilgruppenProfil(
     {
       id: 'teilgruppe',
@@ -141,7 +143,7 @@ export function teilgruppenAlternativen(store: CatalogStore, a: TeilgruppenAlter
     },
     t
   );
-  return alternativenFuerTeilgruppe(a.matrix, geplant, store.bundle.bausteine, store.bundle, {
+  return alternativenFuerTeilgruppe(a.matrix, geplant, datenFuerStufe(store.bundle, situation.bildungsstufe).bausteine, store.bundle, {
     limit: a.limit ?? 5,
     phaseDurationMin: a.dauerMin,
     constraints: {
