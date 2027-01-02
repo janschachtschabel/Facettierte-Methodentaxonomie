@@ -1,0 +1,148 @@
+{
+ "hinweis": "Preis statt Sperre an den 3.000 Trainingsabläufen (Seed 42) und P3h an WLO, gegen 1fa89670 ohne Schalter (ede03c54 ohne Schalter planidentisch). Differenz in Punkten [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Ablauf bzw. Anbieter. passt gut der Abläufe: Urteile der Nachbewertung; WLO gemeinsam: gemeinsam.py, claude-sonnet-5-5. Nur Maße.",
+ "ablaeufe": {
+  "P1h": {
+   "plaene": 214,
+   "mass4": [
+    -0.17,
+    -0.28,
+    -0.07
+   ],
+   "mass1": [
+    -0.19,
+    -0.31,
+    -0.08
+   ],
+   "passt_gut": [
+    -0.28,
+    -0.47,
+    -0.09
+   ],
+   "stummer_impuls": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vielfalt": [
+    209,
+    210
+   ],
+   "urteil": "gesichert schlechter, verworfen"
+  },
+  "P3h": {
+   "plaene": 448,
+   "mass4": [
+    0.55,
+    0.37,
+    0.75
+   ],
+   "mass1": [
+    0.62,
+    0.42,
+    0.85
+   ],
+   "passt_gut": [
+    0.11,
+    -0.15,
+    0.37
+   ],
+   "stummer_impuls": [
+    0.07,
+    -0.1,
+    0.27
+   ],
+   "vielfalt": [
+    209,
+    213
+   ]
+  },
+  "P3f": {
+   "plaene": 615,
+   "mass4": [
+    1.31,
+    1.07,
+    1.54
+   ],
+   "mass1": [
+    1.48,
+    1.21,
+    1.73
+   ],
+   "passt_gut": [
+    0.36,
+    0.02,
+    0.7
+   ],
+   "stummer_impuls": [
+    0.13,
+    -0.23,
+    0.5
+   ],
+   "vielfalt": [
+    209,
+    212
+   ]
+  }
+ },
+ "wlo": {
+  "P3h": {
+   "plaene": 148,
+   "mass1": [
+    0.0,
+    -0.4,
+    0.55
+   ],
+   "stummer_impuls": [
+    -0.36,
+    -0.69,
+    0.0
+   ],
+   "vielfalt": [
+    183,
+    184
+   ],
+   "passt_gut_gemeinsam": [
+    0.1,
+    -0.14,
+    0.4
+   ],
+   "passt_gut_bisher": [
+    -0.09,
+    -0.44,
+    0.41
+   ],
+   "gemeinsam_beitraege": 148,
+   "gemeinsam_paare": 876
+  },
+  "P3f": {
+   "plaene": 126,
+   "mass1": [
+    0.37,
+    0.08,
+    0.74
+   ],
+   "stummer_impuls": [
+    -0.81,
+    -1.39,
+    -0.12
+   ],
+   "vielfalt": [
+    183,
+    184
+   ],
+   "passt_gut_gemeinsam": [
+    -0.09,
+    -0.29,
+    0.18
+   ],
+   "passt_gut_bisher": [
+    -0.24,
+    -0.47,
+    0.12
+   ],
+   "gemeinsam_beitraege": 126,
+   "gemeinsam_paare": 707
+  }
+ },
+ "auswahl_kontrolle": "P3f (FMT_PREIS_STATT_SPERRE=an, FMT_ABZUG_IM_WERT=0 auf ede03c54)"
+}

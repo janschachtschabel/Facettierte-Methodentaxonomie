@@ -2,6 +2,20 @@
 
 Zwei Fragen: Welche Regeln hindern passende Methoden daran, in den Plan zu kommen? Und wie groß ist der Abstand zwischen der App und einem Sprachmodell, das dieselbe Aufgabe löst? Jede Regel gilt für alle Methoden. Ausnahmen für einzelne Methoden oder Beispieltexte gibt es nicht.
 
+## Ergebnis in Kürze
+
+- **Abstand:** An 200 Trainingsbeiträgen stuft das Urteilsmodell 40 % der Methoden der App als „passt gut“ ein, bei einer Auswahl durch Opus 5.6 sind es 74 %. Zwei Urteilsmodelle bestätigen nur den Teil, der durch die Reihenfolge der Kandidaten entsteht, rund 19 Punkte.
+- **Ursache:** Bessere Gewichte holen je Schritt höchstens 6 bis 8 Punkte auf, und im ganzen Plan blieb davon nichts übrig. Ohne den Wortlaut trifft auch Opus die verwendete Methode nicht öfter als die App.
+- **Obergrenze:** Dasselbe Modell bestätigt sein „passt gut“ beim zweiten Mal nur zu 83 %. Ein Ziel von 90 % lässt sich mit diesem Maß kaum nachweisen.
+- **Eingebaut** sind vier allgemeine Regeln und zwei Fehlerbehebungen. Jede Regel nennt Eigenschaften von Methoden oder Schritten, keine nennt eine einzelne Methode:
+  1. Methoden mit anderer Lernhandlung ordnen sich nach ihrem Wert ein.
+  2. Reflexionsschritte nehmen Methoden, deren Gegenstand das eigene Lernen ist.
+  3. Eine zweite Darbietung der Lehrkraft ist nicht mehr gesperrt.
+  4. Abschlussmethoden passen in die ganze Schlussphase, nicht nur an den letzten Schritt.
+  5. Signalwörter gelten nur am Wortanfang (Fehlerbehebung).
+  6. Hinweise zu Hörbeeinträchtigung, Unterstützter Kommunikation und sensiblen Themen wirken jetzt (Fehlerbehebung).
+- **Wirkung:** Die Gewinne sind gesichert, aber klein, an WLO-Beiträgen höchstens etwa ein Punkt. Am stärksten wirkt die Schlussphase, allerdings nur an den erzeugten Abläufen („passt gut“ +1,4). Die größeren Schritte lagen davor in berichtigten Katalogangaben ([Ausschlussgründe](2027-01-01-ausschlussgruende.md)).
+
 ## Vorgehen
 
 Jede Fassung ändert eine Sache. Gemessen wird in zwei Stufen:
@@ -167,7 +181,7 @@ Zwei Modelle lernten an Urteilen, die passende Methode unter den freien Kandidat
 | additiv, jedes Merkmal zählt für sich | 46,6 % | +6,5 (3,9; 10,0) | 10,5 % |
 | mit Wechselwirkungen | 48,0 % | +8,1 (4,3; 13,9) | 7,2 % |
 
-Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung. Wechselwirkungen bringen kaum mehr und entfernen die Wahl von der Praxis. Den Rest nutzt Opus aus dem Wortlaut.
+Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung. Wechselwirkungen bringen kaum mehr und entfernen die Wahl von der Praxis. Der Rest verlangt etwas, das ein Modell über den Merkmalen nicht lernt: den Wortlaut der Anfrage oder Wissen über Methoden, das nicht im Katalog steht. Welcher Anteil überwiegt, ist nicht gemessen.
 
 ### Praxis und Vielfaltsregeln
 
@@ -211,7 +225,7 @@ Die App berechnet, wie sehr die Beschreibung einer Methode den Themenwörtern de
 
 **Reflexionsregel.** Ein Schritt mit der Lernfunktion Metakognition nimmt auch Methoden, deren Gegenstand das eigene Lernen ist, gleich welche Wissensart die Stunde hat. Das folgt aus der Bedeutung des Schritts und nennt keine Methode. Anlass war, dass 31 von 51 guten Methoden, die in der Sicherung an der Wissensart scheiterten, genau diesen Fall betrafen. `FMT_REFLEXION_METAKOGNITIV=aus` stellt den Stand davor her.
 
-**Zweite Darbietung.** Eine zweite Darbietung der Lehrkraft verliert 1,5 statt 3,5 Punkte. Ab 3 Punkten war sie von der ersten Wahl ausgeschlossen, jetzt braucht sie nur einen klaren Vorsprung im Wert. `FMT_DOPPELTE_INSTRUKTION=3.5` stellt den Stand davor her.
+**Zweite Darbietung.** Eine zweite Darbietung der Lehrkraft verliert 1,5 statt 3,5 Punkte. Ab 3 Punkten war sie von der ersten Wahl ausgeschlossen, jetzt tritt sie wieder mit an. Beim Ordnen nach Wert zählen Abzüge unter 3 bisher nicht, die 1,5 Punkte wirken dort also nicht als Preis. Die Wirkung der Regel ist das Aufheben der Sperre, nicht der kleinere Abzug (siehe „Preis statt Sperre“). `FMT_DOPPELTE_INSTRUKTION=3.5` stellt den Stand davor her.
 
 Training (Stufe 0), Differenz in Punkten:
 
@@ -238,3 +252,87 @@ Kontrolle an zurückgehaltenen Fällen:
 - Pläne mit zwei Darbietungen der Lehrkraft: 0,4 → 3,4 %. In den Abläufen sind es 8,8 %, in den WLO-Beiträgen 0,7 %.
 - Der stumme Impuls bleibt gleich, die Vielfalt sinkt von 240 auf 237 verschiedene Methoden.
 - Dasselbe gemeinsame Urteil ergab für die Reflexionsregel einmal +0,65 und einmal +0,44. Welche anderen Methoden im selben Aufruf stehen, verschiebt das Ergebnis also um etwa 0,2 Punkte.
+
+## Preis statt Sperre
+
+**Befund.** Die App kennt Abzüge (Anlass, Stellung im Ablauf, Methodenfamilie, Vielfalt, Lerngruppe, zweite Darbietung). Sie wirkten bisher nur als Schwelle. Ab 3 Punkten scheidet eine Methode aus der ersten Wahl aus. Darunter zählt der Abzug beim Ordnen nach Wert gar nicht, weil dort nur der Wert verglichen wird. Ein Abzug von 2,9 kostete also nichts, einer von 3,0 alles.
+
+**Regel.** Zwei allgemeine Schalter, beide im Standard aus, prüfen die Alternative:
+
+- `FMT_ABZUG_IM_WERT` zieht jeden Abzug mal diesem Faktor vom Wert ab.
+- `FMT_PREIS_STATT_SPERRE=an` lässt nur noch sperren, was eine Methode unmöglich oder unzulässig macht: Sicherheit, Teilhabe, Technik, Stufe, Zeit, Fach, ein fehlender Gegenstand (Karikatur, Theaterszene) oder eine schon verwendete Methode. Was nur eine Arbeitsweise nennt (kreativ, Kontroverse, Debatte), kostet seinen Abzug und schließt nicht mehr aus. Dasselbe gilt für Stellung im Ablauf, Methodenfamilie und Darbietung.
+
+Keine der beiden Regeln nennt eine einzelne Methode. Der Grundsatz lautet: **Gesperrt wird nur, was unmöglich oder unzulässig ist. Über alles andere entscheidet der Wert.**
+
+**Training (Stufe 0),** Differenz in Punkten gegen den Stand ohne Schalter:
+
+| Fassung | WLO verwendete Methode | WLO „passt gut“, gemeinsam beurteilt | Abläufe Methode | Abläufe „passt gut“ |
+|---|---|---|---|---|
+| Abzug im Wert × 1 | −0,37 (−0,75; 0,24) | | | |
+| Abzug im Wert × 0,5 | −0,24 (−0,63; 0,20) | +0,02 (−0,18; 0,28) | **−0,17 (−0,28; −0,07)** | **−0,28 (−0,47; −0,09)** |
+| Abzug × 0,5, alle Anlässe frei | +0,24 (−0,21; 0,74) | +0,28 (0,06; 0,55) | nicht gerechnet | nicht gerechnet |
+| Abzug × 0,5, nur Arbeitsweisen frei | 0,00 (−0,40; 0,55) | +0,10 (−0,14; 0,40) | +0,55 (0,37; 0,75) | +0,11 (−0,15; 0,37) |
+| **kein Abzug, nur Arbeitsweisen frei** | **+0,37 (0,08; 0,74)** | −0,09 (−0,29; 0,18) | **+1,31 (1,07; 1,54)** | **+0,36 (0,02; 0,70)** |
+
+- **Abzüge im Wert schaden.** Je kleiner der Abzug, desto besser. Der Wert enthält schon, ob eine Methode zu Stunde und Schritt passt. Ein Abzug nach fester Regel bestraft dasselbe ein zweites Mal.
+- **Gewonnen wird durch das Aufheben der Sperren.**
+- Die Fassung mit allen Anlässen frei wurde trotz des besseren Urteils nicht weiterverfolgt. Sie brachte Theater- und Karikaturmethoden in Stunden ohne Theaterszene oder Karikatur. Der schnelle Rollenwechsel kam 27-mal in den Plan und passte zweimal.
+
+**Woher der Gewinn kommt.** Für jede Methode, die neu in einen Plan kam, wurde festgehalten, welche Sperre sie vorher ausschloss (3.000 Abläufe, Fassung ohne Abzug):
+
+| aufgehobene Sperre | neue Methoden | davon im Ablauf | Anteil am Maß (Punkte) |
+|---|---|---|---|
+| Stellung im Ablauf | 283 | 239 | +1,63 |
+| Arbeitsweise (kreativ, Kontroverse, Debatte) | 288 | 11 | +0,07 |
+| Diskurs in der Praxis, Bewegung, Familie, Benotung, zweite Darbietung | 72 | 7 | +0,04 |
+| keine, Folge anderer Änderungen | 163 | 12 | +0,08 |
+| verdrängte Treffer | | −77 | etwa −0,5 |
+
+- **Der Gewinn stammt fast allein vom Exit-Ticket.** Es kam 285-mal neu in den Plan, nie an die letzte Stelle, 109-mal an die vorletzte.
+- **Ein Teil davon ist ein Zählfehler.** Das Maß fragte nur, ob eine Methode im Ablauf vorkommt. Zählt auch die Stellung (Abweichung höchstens ein Drittel der Stunde), sinkt der Gewinn von +1,31 auf +0,94 (0,73; 1,15). Er verschwindet also nicht.
+- **Der Rest spiegelt vor allem eine Gewohnheit der erzeugten Abläufe.** 72 % von ihnen enthalten ein Exit-Ticket (2.155 von 3.000), zur Hälfte nicht als letzte Phase. An den WLO-Beiträgen kam es nur sechsmal neu in den Plan und passte kein Mal gut.
+- **Die freigegebenen Arbeitsweisen bringen vor allem Brainstorming** (227-mal). Im Ablauf kommt es in 5 % dieser Fälle vor, „passt gut“ gilt für 30 %, an WLO für 16 %.
+
+**Entscheidung: verworfen,** obwohl die Fassung nach den vorher festgelegten Zahlen in die Kontrolle durfte. Sie hätte viele unpassende Brainstormings in die Pläne gebracht, und ein Testfall des Repos sprach dagegen: Eine Bewegungsmethode stand in einer Stunde zur Deckungsbeitragsrechnung. Die Kontrolle wurde vor ihrem Ende abgebrochen, Kontrollzahlen gibt es dafür nicht. Weiterverfolgt wird nur der Teil, der den Gewinn trägt (nächster Abschnitt).
+
+## Schlussphase statt letzter Schritt
+
+**Befund.** Fünf Methoden sind Abschlussmethoden, darunter Exit-Ticket und One-Minute-Paper. Die App erlaubte sie nur am allerletzten Schritt. Viele Abläufe enden aber mit zwei Schritten nach der Hauptarbeit, zum Beispiel Auswertung und Reflexion. In den Trainingsabläufen steht das Exit-Ticket zu 53 % in der letzten und zu 28 % in der vorletzten Phase.
+
+**Regel.** Eine Abschlussmethode passt in die ganze Schlussphase, also in alle Schritte nach dem letzten Hauptschritt. Davor bleibt sie gesperrt. `FMT_SCHLUSSPHASE=aus` stellt den Stand davor her.
+
+**Training (Stufe 0):**
+
+| Quelle | geänderte Pläne | Methode | Methode an passender Stelle | „passt gut“ |
+|---|---|---|---|---|
+| WLO (1.113) | 6 | 0,00 | | −0,04 (−0,16; 0,05) |
+| Abläufe (3.000) | 284 | +1,53 (1,34; 1,73) | **+1,19 (1,02; 1,36)** | **+1,36 (1,15; 1,56)** |
+
+Neu in die Pläne kommen Exit-Ticket (281), Selbstevaluation (10) und Lerntagebuch (3). Heraus fallen vor allem Abrufquiz (102) und Vorführung mit Rückmeldung (91). An den WLO-Beiträgen ändert sich fast nichts. 
+**Kontrolle:**
+
+| Fälle | geänderte Pläne | Methode | Methode an passender Stelle | „passt gut“ |
+|---|---|---|---|---|
+| 6.863 zurückgehaltene Abläufe | 702 | +1,59 (1,46; 1,72) | **+1,19 (1,07; 1,30)** | **+1,40 (1,26; 1,54)** |
+| 325 Prüffälle, bekannte Merkmale | 0 | 0 | | 0 |
+| 325 Prüffälle, gelesene Merkmale | 0 | 0 | | 0 |
+| 325 Prüffälle, wie im Betrieb | 0 | 0 | | 0 |
+
+Der stumme Impuls bleibt gleich, die Zahl verschiedener Methoden steigt von 237 auf 238. Die Regel ist damit nirgends gesichert schlechter und an den Abläufen gesichert besser.
+
+**Warum sich kein Prüffall ändert.** Das war auffällig und wurde nachgeprüft. Der Schalter kam an, zehn bekannte Änderungen ließen sich mit demselben Programm wiederholen. Die Regel wirkt fast nur in zwei Ablaufmustern, der direkten Instruktion (170 von 225 Plänen) und der vollständigen Handlung (107 von 174). Die 325 Prüffälle sind alle WLO-Beiträge, und dort kommen diese Muster kaum vor. An echten Beiträgen dieser Art ist die Regel also nicht bestätigt, sondern nur ohne Wirkung.
+
+**Einschränkung.** Die Abläufe hat ein Sprachmodell geschrieben, und 72 % davon enthalten ein Exit-Ticket. Ein Teil des Gewinns kann diese Vorliebe abbilden.
+
+### Nebenbefund: drei Anlässe ohne Wirkung
+
+Sieben Methoden sind als unpassend eingetragen, wenn Lernende Unterstützte Kommunikation nutzen (4), wenn sie schlecht hören (2) oder wenn das Thema sensibel ist (1). Den drei Anlässen fehlte im Vokabular das Gewicht, die Einträge wirkten also nicht. Sie haben jetzt das übliche Gewicht von 3,2 und sperren. Das ist eine Fehlerbehebung zur Teilhabe und keine gemessene Verbesserung: In den Messdaten kommen diese Anlässe kaum vor. Ein Test prüft ab jetzt, dass jeder Anlass wirkt, den eine Methode als unpassend nennt.
+
+## Grenzen
+
+- **Urteil und Vergleich aus einem Haus.** Sonnet 5.5 beurteilt, Opus 5.6 wählt. Beide stammen von Anthropic und können dieselben Vorlieben haben. Unabhängig davon ist nur das Maß „verwendete Methode“.
+- **Kein Urteil von Lehrkräften.** „Passt gut“ ist eine Einstufung durch ein Sprachmodell. Eine Stichprobe von 50 bis 100 Stunden mit menschlichem Urteil fehlt.
+- **Die verwendete Methode ist nicht die einzig richtige.** Ein Beitrag zeigt eine Möglichkeit unter vielen. Das Maß taugt für Vergleiche zwischen Fassungen, nicht als Trefferquote.
+- **Abläufe sind von einem Sprachmodell geschrieben.** Sie zeigen, wie ein Modell Unterricht beschreibt, und nicht unmittelbar die Praxis.
+- **Viele Vergleiche.** Bei jeder Regel wurden mehrere Maße an mehreren Quellen geprüft, ohne Korrektur für die Anzahl. Ein einzelner knapp gesicherter Wert kann Zufall sein. Deshalb zählt nur, was im Training und in der Kontrolle in dieselbe Richtung zeigt.
+- **Die 325 Prüffälle sind nicht unberührt.** An ihnen wurden schon frühere Fassungen kontrolliert.

@@ -29,7 +29,8 @@ export const KONTEXT_GEWICHT = {
   rechnerOhnePc: 3.5,
   digitalOhneTechnik: 3.5,
   fachfremdOhneAnker: 3.5,
-  // 1.5 since 2027-01-02 (3.5 before): a second presentation loses value but is no longer kept out of the first choice.
+  // 1.5 since 2027-01-02 (3.5 before): below the lock of 3, so a second presentation is no longer kept out of
+  // the first choice. Ordering by value only feels the amount with schrittwahl.abzugImWert.
   doppelteInstruktion: 1.5
 } as const;
 
@@ -68,6 +69,8 @@ export interface MalusKontext {
   werte: RegelWerte;
   /** Weight of a second teacher-led presentation, when it differs from the default. */
   doppelteInstruktion?: number;
+  /** The step lies after the last main step, so closing methods are in place even if another closing step follows. */
+  schlussphase?: boolean;
 }
 
 const HOHE_STUFEN = new Set(['sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
@@ -83,13 +86,29 @@ export function kontextMalus(b: Baustein, k: MalusKontext): number {
   return malusAusDaten(b, k) + malusAusRegeln(b, k);
 }
 
+/**
+ * Occasions that name a way of working. They cost their penalty but need not lock a method out (2027-01-02). Every other occasion
+ * names an object, a subject, equipment, safety or participation, without which the method does not work at all.
+ */
+const ARBEITSWEISE: ReadonlySet<string> = new Set(['kreativ', 'kontroverse', 'debatte']);
+
+/**
+ * The part of the malus that keeps a method out whatever its value: safety, participation, level, equipment, time, subject,
+ * movement without a motor context, grading nobody asked for, repetition.
+ */
+export function kontextSperre(b: Baustein, k: MalusKontext): number {
+  if (k.verwendet.has(b.kennung)) return KONTEXT_GEWICHT.bereitsVerwendet;
+  if (k.genannt.has(b.kennung)) return 0;
+  return malusAusDaten(b, k, true) + malusAusRegeln(b, k, true);
+}
+
 /** Rules on the rule-knowledge facets: each value names its weight and the signals that block it. */
-function malusAusDaten(b: Baustein, k: MalusKontext): number {
+function malusAusDaten(b: Baustein, k: MalusKontext, nurSperre = false): number {
   let p = 0;
   const gewicht = (scheme: RegelScheme, code: string) => k.werte(scheme, code)?.gewicht ?? 0;
-  for (const c of b.einsatzposition || []) {
+  if (!nurSperre) for (const c of b.einsatzposition || []) {
     if (c === 'einstieg' && k.idx > 0) p += gewicht('einsatzposition', c);
-    if (c === 'abschluss' && k.idx < k.schritte - 1) p += gewicht('einsatzposition', c);
+    if (c === 'abschluss' && k.idx < k.schritte - 1 && !k.schlussphase) p += gewicht('einsatzposition', c);
   }
   const gesperrt = (scheme: RegelScheme, codes: readonly string[] | undefined) => {
     for (const c of codes || []) {
@@ -100,11 +119,12 @@ function malusAusDaten(b: Baustein, k: MalusKontext): number {
   gesperrt('exposition', b.exposition);
   gesperrt('kanal', b.kanal);
   gesperrt('geraetearbeit', b.geraetearbeit);
-  for (const f of b.familie || []) {
+  if (!nurSperre) for (const f of b.familie || []) {
     if ([...k.verwendet].some((kennung) => kennung !== b.kennung && k.bausteine.get(kennung)?.familie?.includes(f))) p += gewicht('methodenfamilie', f);
   }
-  for (const s of b.anlass || []) if (!k.signale.gilt(s)) p += gewicht('situationssignal', s);
-  for (const s of b.anlassUnpassend || []) if (k.signale.gilt(s)) p += gewicht('situationssignal', s);
+  const zaehlt = (s: string) => !nurSperre || !ARBEITSWEISE.has(s);
+  for (const s of b.anlass || []) if (zaehlt(s) && !k.signale.gilt(s)) p += gewicht('situationssignal', s);
+  for (const s of b.anlassUnpassend || []) if (zaehlt(s) && k.signale.gilt(s)) p += gewicht('situationssignal', s);
   if (b.mindestKlasse != null) {
     const klasse = k.signale.klasse ?? k.werte('bildungsstufe', k.bildungsstufe)?.klasseBis;
     if (klasse != null && klasse < b.mindestKlasse) p += KONTEXT_GEWICHT.mindestKlasse;
@@ -114,7 +134,7 @@ function malusAusDaten(b: Baustein, k: MalusKontext): number {
 }
 
 /** Generic rules on the classic facets (unchanged from E8 except that they read signals instead of inline patterns). */
-function malusAusRegeln(b: Baustein, k: MalusKontext): number {
+function malusAusRegeln(b: Baustein, k: MalusKontext, nurSperre = false): number {
   const s = k.signale;
   const schrift = b.schriftbedarf || [];
   const liestUndSchreibt = schrift.includes('liest') && schrift.includes('schreibt');
@@ -134,6 +154,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   const motorisch = s.gilt('praktisch-motorisch');
   if (!motorisch && (b.aufgabe || []).includes('psychomotorik') && !(b.fachbereich || []).includes('uebergreifend')) p += KONTEXT_GEWICHT.motorikOhneKontext;
   if (
+    !nurSperre &&
     s.gilt('praxis-handwerk') &&
     (b.ansatz || []).includes('diskurs') &&
     !(b.aufgabe || []).includes('psychomotorik') &&
@@ -155,10 +176,10 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   // A method bound to one area (e.g. only nawi-technik) needs that area or a word that anchors it in the request.
   const fb = b.fachbereich || [];
   if (fb.length === 1 && fb[0] !== k.bereich && hatFachanker(k, fb[0]) && !s.gilt(`fachanker-${fb[0]}`)) p += KONTEXT_GEWICHT.fachfremdOhneAnker;
-  // A second teacher-led presentation block in one lesson needs a clear lead in value. Demonstrations in practical or motor lessons are exempt:
+  // A second teacher-led presentation block in one lesson costs a penalty. Demonstrations in practical or motor lessons are exempt:
   // showing and correcting a movement twice is the method there, not a second lecture (FMT 4.1).
   const motorikVormachen = (b.aufgabe || []).includes('psychomotorik');
-  if (plenumsInstruktion(b, k.darbietung) && !motorikVormachen) {
+  if (!nurSperre && plenumsInstruktion(b, k.darbietung) && !motorikVormachen) {
     const schonDa = [...k.verwendet].some((kennung) => {
       const ub = k.bausteine.get(kennung);
       return Boolean(ub && plenumsInstruktion(ub, k.darbietung));

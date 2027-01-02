@@ -1,0 +1,106 @@
+{
+ "hinweis": "Kontrolle Schlussphase (SP, FMT_SCHLUSSPHASE=an, 9f650aca-Änderung auf ede03c54) gegen ede03c54 ohne Schalter. Zurückgehaltene Abläufe (6.863, nur gemessen, nicht gelernt), D2 325 Fälle mit Text (bekannt) sowie gelesen (C) und im Betrieb (D). Vollständig gerechnet. Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Ablauf, Seed 42. Maß 4s: Planmethode im Ablauf und relative Stellung weicht um höchstens 0,34 ab. Nur Zählungen und Maße.",
+ "zurueckgehalten": {
+  "faelle": 6863,
+  "plaene": 702,
+  "mass4_basis": 18.92,
+  "mass4s_basis": 17.73,
+  "mass4": [
+   1.59,
+   1.46,
+   1.72
+  ],
+  "mass4s": [
+   1.19,
+   1.07,
+   1.3
+  ],
+  "passt_gut": [
+   1.4,
+   1.26,
+   1.54
+  ],
+  "stummer_impuls": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vielfalt": [
+   237,
+   238
+  ]
+ },
+ "d2": {
+  "text": {
+   "faelle": 325,
+   "geaendert": 0
+  },
+  "gelesen_C": {
+   "faelle": 325,
+   "geaendert": 0
+  },
+  "betrieb_D": {
+   "faelle": 325,
+   "geaendert": 0
+  },
+  "urteil": "keine Änderung, kein gemeinsames Urteil nötig"
+ },
+ "gegenprobe": {
+  "schalterwert_im_prozess": {
+   "FMT_SCHLUSSPHASE=an": true,
+   "ohne": false
+  },
+  "d2_herkunft": {
+   "wlo": 325,
+   "ablaeufe": 0
+  },
+  "ketten_mit_mind_zwei_schritten_nach_letztem_hauptschritt_laut_ketten_json": {
+   "d2": 82,
+   "wlo_training": 288,
+   "trainingsablaeufe": 807,
+   "zurueckgehalten": 1926
+  },
+  "geaenderte_plaene_je_kette_trainingsablaeufe": {
+   "direkte-instruktion": [
+    170,
+    225
+   ],
+   "vollstaendige-handlung": [
+    107,
+    174
+   ],
+   "diagnose-nachsteuerung": [
+    6,
+    7
+   ],
+   "design-zyklus": [
+    1,
+    4
+   ]
+  },
+  "diese_vier_ketten_in": {
+   "d2": {
+    "design-zyklus": 1
+   },
+   "wlo_training": {
+    "direkte-instruktion": 3,
+    "vollstaendige-handlung": 4,
+    "design-zyklus": 7
+   },
+   "zurueckgehalten": {
+    "direkte-instruktion": 525,
+    "vollstaendige-handlung": 404,
+    "diagnose-nachsteuerung": 14,
+    "design-zyklus": 27
+   }
+  },
+  "wlo_training_geaendert_je_kette": {
+   "design-zyklus": 6
+  },
+  "positivkontrolle_gleicher_runner": {
+   "wlo_training_geaenderte": "6/6 wieder geändert",
+   "d2_design_zyklus": "0/1 geändert (wie im D2-Lauf)",
+   "trainingsablaeufe_geaenderte": "10/10 wieder geändert"
+  }
+ }
+}

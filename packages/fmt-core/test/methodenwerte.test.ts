@@ -171,7 +171,7 @@ describe('Methodenwerte in der Planung', () => {
     expect(schrittwahl.reflexionMetakognitiv).toBe(true);
     expect(schrittwahl.doppelteInstruktion).toBe(1.5);
     const werk = { text: 'Technik Klasse 8, ein Vogelhaus bauen und über das eigene Lernen nachdenken, 90 Minuten', zieltyp: 'produktion' } as MatchRequest;
-    const kandidaten = (r: AblaufMatchResult) => r.schritte!.map((s) => [s.baustein, ...(s.alternativen ?? []).map((x) => x.baustein)]);
+    const kandidaten = (r: AblaufMatchResult) => r.schritte!.map((s) => [s.baustein, ...(s.alternativen ?? [])]);
     const vorher = kandidaten(plan(mit, werk));
     try {
       schrittwahl.reflexionMetakognitiv = false;

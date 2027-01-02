@@ -1,0 +1,405 @@
+{
+ "hinweis": "P3f (Preis statt Sperre ohne Abzug, ede03c54) und P3g (36daeaf4-Änderung auf ede03c54): Stufe 0, Zerlegung des Maß-4-Gewinns nach Sperrgrund der Basis (Protokolllauf, planidentisch 615/615), rein/raus, Abschlussmethoden in den 3.000 Trainingsabläufen, Maß 4s. Nur Zählungen und Maße. Maß 4s: Planmethode kommt im Ablauf vor und relative Stellung (Index/(n-1), bei n=1 0,5) weicht um höchstens 0,34 ab. Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42. Urteile: claude-sonnet-5-5. Entscheidung Koordinator: P3f und P3g nicht ausgeliefert.",
+ "p3g_stufe0": {
+  "stichprobe_planidentisch": {
+   "wlo": "25/25",
+   "ablaeufe": "25/25"
+  },
+  "betroffene_geaendert": {
+   "wlo": "10/136",
+   "ablaeufe": "28/367"
+  },
+  "wlo": {
+   "plaene": 119,
+   "mass1": [
+    0.37,
+    0.08,
+    0.74
+   ],
+   "passt_gut_gemeinsam": [
+    -0.12,
+    -0.3,
+    0.13
+   ],
+   "passt_gut_bisher": [
+    -0.37,
+    -0.61,
+    0.0
+   ]
+  },
+  "ablaeufe": {
+   "plaene": 601,
+   "mass4": [
+    1.31,
+    1.07,
+    1.53
+   ],
+   "mass1": [
+    1.48,
+    1.21,
+    1.73
+   ],
+   "passt_gut": [
+    0.38,
+    0.04,
+    0.72
+   ]
+  }
+ },
+ "p3f_zerlegung_ablaeufe": {
+  "mass4_diff": 1.31,
+  "mass4_diff_ohne_brainstorming": 1.23,
+  "mass4_diff_ohne_brainstorming_und_brain_dump": 1.23,
+  "treffer_rein": 269,
+  "treffer_raus": 77,
+  "schritte_basis": 14674,
+  "schritte_p3f": 14673,
+  "treffer_rein_nach_sperrgrund": {
+   "stellung": 239.0,
+   "ohne Sperre im Basisplan (Folgewirkung)": 12.0,
+   "arbeitsweise": 11.0,
+   "diskurs-praxis": 5.0,
+   "motorik": 2.0
+  },
+  "mass4_anteil_nach_sperrgrund_punkte": {
+   "stellung": 1.63,
+   "ohne Sperre im Basisplan (Folgewirkung)": 0.08,
+   "arbeitsweise": 0.07,
+   "diskurs-praxis": 0.03,
+   "motorik": 0.01
+  },
+  "methoden_rein_nach_sperrgrund": {
+   "arbeitsweise": 288.0,
+   "stellung": 283.0,
+   "ohne Sperre im Basisplan (Folgewirkung)": 163.0,
+   "diskurs-praxis": 43.0,
+   "motorik": 26.0,
+   "summativ": 2.0,
+   "familie": 1.0
+  },
+  "rein": [
+   [
+    "exit-ticket",
+    285,
+    85,
+    99
+   ],
+   [
+    "brainstorming",
+    227,
+    5,
+    30
+   ],
+   [
+    "soll-ist-folgerung",
+    34,
+    3,
+    50
+   ],
+   [
+    "kreatives-schreiben",
+    33,
+    0,
+    5
+   ],
+   [
+    "stummer-impuls",
+    20,
+    0,
+    75
+   ],
+   [
+    "blitzlicht",
+    19,
+    26,
+    55
+   ],
+   [
+    "vier-stufen-methode",
+    19,
+    0,
+    0
+   ],
+   [
+    "selbstevaluation-bogen",
+    9,
+    0,
+    33
+   ],
+   [
+    "pro-contra-debatte",
+    8,
+    0,
+    0
+   ],
+   [
+    "reverse-brainstorming",
+    8,
+    0,
+    null
+   ]
+  ],
+  "raus": [
+   [
+    "vermutungen-sammeln",
+    124,
+    14,
+    66
+   ],
+   [
+    "abrufquiz",
+    104,
+    3,
+    20
+   ],
+   [
+    "vorfuehrung-rueckmeldung",
+    90,
+    6,
+    26
+   ],
+   [
+    "tps",
+    69,
+    43,
+    71
+   ],
+   [
+    "experiment",
+    46,
+    2,
+    25
+   ],
+   [
+    "partneruebung-rollenwechsel",
+    31,
+    13,
+    71
+   ],
+   [
+    "brain-dump",
+    29,
+    0,
+    null
+   ],
+   [
+    "soll-ist-folgerung",
+    21,
+    0,
+    null
+   ],
+   [
+    "teach-back",
+    17,
+    0,
+    0
+   ],
+   [
+    "stummer-impuls",
+    16,
+    0,
+    71
+   ]
+  ],
+  "rein_gesamt": [
+   806,
+   33.4,
+   62.8
+  ],
+  "raus_gesamt": [
+   807,
+   9.5,
+   51.0
+  ]
+ },
+ "p3f_exit_ticket_stellung_rein": {
+  "letzter": 0,
+  "vorletzter": 109,
+  "frueher": 176
+ },
+ "p3f_rein_raus_wlo_gemeinsam": {
+  "rein": [
+   138,
+   16.7,
+   [
+    [
+     "brainstorming",
+     68,
+     16
+    ],
+    [
+     "kreatives-schreiben",
+     20,
+     10
+    ],
+    [
+     "positionslinie",
+     11,
+     45
+    ],
+    [
+     "exit-ticket",
+     6,
+     0
+    ],
+    [
+     "blitzlicht",
+     5,
+     0
+    ],
+    [
+     "brain-dump",
+     3,
+     0
+    ],
+    [
+     "blitz-anwendung",
+     2,
+     0
+    ],
+    [
+     "lernspiel",
+     2,
+     50
+    ]
+   ]
+  ],
+  "raus": [
+   138,
+   20.3,
+   [
+    [
+     "vermutungen-sammeln",
+     38,
+     8
+    ],
+    [
+     "tps",
+     11,
+     55
+    ],
+    [
+     "transferaufgabe",
+     9,
+     22
+    ],
+    [
+     "stummer-impuls",
+     9,
+     33
+    ],
+    [
+     "schreiben-mit-schreibrahmen",
+     8,
+     38
+    ],
+    [
+     "bild-leitfrage",
+     7,
+     29
+    ],
+    [
+     "exit-ticket",
+     5,
+     0
+    ],
+    [
+     "reflexionsprompt",
+     3,
+     0
+    ]
+   ]
+  ]
+ },
+ "abschlussmethoden_ablaeufe": {
+  "exit-ticket": {
+   "ablaeufe": 2155,
+   "stellung": {
+    "letzte": 1146,
+    "früher": 396,
+    "vorletzte": 613
+   },
+   "danach_funktion": {
+    "null": 814,
+    "konsolidierung": 465,
+    "organisation": 316,
+    "metakognition": 62,
+    "problemloesen": 29
+   },
+   "danach_methoden": {
+    "transferaufgabe": 29,
+    "ergebnissicherung-plenum": 24,
+    "blitzlicht": 14,
+    "ampelabfrage": 12,
+    "[gleiche Phase] pruefen-mit-checkliste": 8,
+    "nachsteuern-lernstand": 8
+   }
+  },
+  "one-minute-paper": {
+   "ablaeufe": 0,
+   "stellung": {},
+   "danach_funktion": {},
+   "danach_methoden": {}
+  },
+  "votum-ei": {
+   "ablaeufe": 0,
+   "stellung": {},
+   "danach_funktion": {},
+   "danach_methoden": {}
+  },
+  "fuenf-finger-feedback": {
+   "ablaeufe": 0,
+   "stellung": {},
+   "danach_funktion": {},
+   "danach_methoden": {}
+  },
+  "cool-down-auswertung": {
+   "ablaeufe": 0,
+   "stellung": {},
+   "danach_funktion": {},
+   "danach_methoden": {}
+  }
+ },
+ "mass4s": {
+  "basis": {
+   "mass4": 18.96,
+   "mass4s": 17.87
+  },
+  "P3f": {
+   "mass4": [
+    1.31,
+    1.09,
+    1.53
+   ],
+   "mass4s": [
+    0.94,
+    0.73,
+    1.15
+   ]
+  },
+  "P3h": {
+   "mass4": [
+    0.55,
+    0.36,
+    0.74
+   ],
+   "mass4s": [
+    0.47,
+    0.28,
+    0.66
+   ]
+  },
+  "P1h": {
+   "mass4": [
+    -0.17,
+    -0.28,
+    -0.06
+   ],
+   "mass4s": [
+    -0.11,
+    -0.21,
+    -0.01
+   ]
+  }
+ }
+}
