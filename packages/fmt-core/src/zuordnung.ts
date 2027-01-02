@@ -202,7 +202,9 @@ export const schrittwahl: {
   rollenFaktoren: leseRollenFaktoren(typeof process !== 'undefined' ? process.env?.FMT_ROLLENFAKTOREN : undefined),
   // In einem Schritt mit der Lernfunktion Metakognition tragen metakognitive Methoden (Blitzlicht, Zielscheibe …) jede Wissensart
   // der Stunde; sonst fehlen sie in elf von zwölf Reflexionsschritten der Ketten (FMT_REFLEXION_METAKOGNITIV=aus
-  // stellt das wieder her). An seit 2.1.2027 (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
+  // stellt das wieder her). An seit 2.1.2027, zusammen mit doppelteInstruktion:
+  // „passt gut“ an 325 Prüffällen +0,9 (0,3 bis 1,6), zurückgehaltene Abläufe Methode +0,10 (0,05 bis 0,16), nirgends gesichert
+  // schlechter (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
   reflexionMetakognitiv: !(typeof process !== 'undefined' && process.env?.FMT_REFLEXION_METAKOGNITIV === 'aus'),
   // Abzug für eine zweite Darbietung der Lehrkraft im Plan (FMT_DOPPELTE_INSTRUKTION, ab 3 kommt die Methode nicht in
   // die erste Wahl). 1,5 seit 2.1.2027, vorher 3,5 (ebenda).

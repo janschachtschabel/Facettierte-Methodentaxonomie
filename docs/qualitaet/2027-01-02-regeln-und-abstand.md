@@ -205,4 +205,36 @@ Der zweite mögliche Fehler liegt nicht vor: Alle an WLO gelernten Tabellen sind
 
 ### Textnähe beim Ordnen
 
-Die App berechnet, wie sehr die Beschreibung einer Methode den Themenwörtern der Anfrage ähnelt. Beim Ordnen nach Wert zählt das bisher nicht. Als Zuschlag bringt es an WLO nichts: Gewicht 1 ergibt +0,30 (−0,11; 0,80) bei der verwendeten Methode, Gewicht 4 verliert bei „passt gut“ 1,9 Punkte (−2,8; −1,1). Gemeinsame Wörter ersetzen das Verstehen des Textes nicht.
+Die App berechnet, wie sehr die Beschreibung einer Methode den Themenwörtern der Anfrage ähnelt. Beim Ordnen nach Wert zählt das bisher nicht. Als Zuschlag bringt es an WLO nichts: Gewicht 1 ergibt +0,30 (−0,11; 0,80) bei der verwendeten Methode, Gewicht 4 verliert bei „passt gut“ 1,9 Punkte (−2,8; −1,1). Auch an den 3.000 Abläufen gewinnt Gewicht 1 nichts gesichert (Methode +0,12; −0,04 bis 0,28). Verworfen. Gemeinsame Wörter ersetzen das Verstehen des Textes nicht.
+
+## Eingebaut: Reflexion und zweite Darbietung
+
+**Reflexionsregel.** Ein Schritt mit der Lernfunktion Metakognition nimmt auch Methoden, deren Gegenstand das eigene Lernen ist, gleich welche Wissensart die Stunde hat. Das folgt aus der Bedeutung des Schritts und nennt keine Methode. Anlass war, dass 31 von 51 guten Methoden, die in der Sicherung an der Wissensart scheiterten, genau diesen Fall betrafen. `FMT_REFLEXION_METAKOGNITIV=aus` stellt den Stand davor her.
+
+**Zweite Darbietung.** Eine zweite Darbietung der Lehrkraft verliert 1,5 statt 3,5 Punkte. Ab 3 Punkten war sie von der ersten Wahl ausgeschlossen, jetzt braucht sie nur einen klaren Vorsprung im Wert. `FMT_DOPPELTE_INSTRUKTION=3.5` stellt den Stand davor her.
+
+Training (Stufe 0), Differenz in Punkten:
+
+| Regel | WLO verwendete Methode | WLO „passt gut“, gemeinsam beurteilt | Abläufe Methode | Abläufe „passt gut“ |
+|---|---|---|---|---|
+| Reflexion | +0,30 (0,07; 0,68) | +0,26 (−0,15; 0,62) | +0,01 n. s. | +0,01 n. s. |
+| zweite Darbietung | +0,18 (0,00; 0,34) | +0,21 (0,02; 0,44) | +0,10 (0,03; 0,16) | +0,18 (0,08; 0,29) |
+
+Kontrolle an zurückgehaltenen Fällen:
+
+| Fälle | Regel | verwendete Methode | „passt gut“ |
+|---|---|---|---|
+| 325 Prüffälle, bekannte Merkmale | Reflexion | 0,0 (−0,9; 1,2) | +0,44 (0,00; 0,93) |
+| | zweite Darbietung | +0,21 (0,0; 0,96) | +0,47 (0,13; 0,94) |
+| | **beide** | +0,21 (−0,7; 1,8) | **+0,91 (0,29; 1,61)** |
+| 325 Prüffälle, gelesene Merkmale, Ablauf vorgegeben | beide | +0,64 (0,0; 1,47) | +0,48 (−0,03; 0,97) |
+| 325 Prüffälle, wie im Betrieb | beide | +0,43 (0,0; 1,05) | +0,38 (−0,22; 0,87) |
+| 6.863 Abläufe (Methode im Ablauf) | Reflexion | +0,03 (−0,01; 0,06) | −0,02 (−0,09; 0,05) |
+| | zweite Darbietung | +0,08 (0,04; 0,12) | +0,15 (0,08; 0,23) |
+| | **beide** | **+0,10 (0,05; 0,16)** | **+0,14 (0,03; 0,24)** |
+
+- Zusammen sind beide Regeln nirgends gesichert schlechter und an bekannten Merkmalen und den Abläufen gesichert besser. Den gesicherten Gewinn trägt die zweite Darbietung. Die Reflexionsregel ist für sich allein in der Kontrolle nicht gesichert besser.
+- Wie im Betrieb zeigt die Richtung nach oben, gesichert ist es dort nicht.
+- Pläne mit zwei Darbietungen der Lehrkraft: 0,4 → 3,4 %. In den Abläufen sind es 8,8 %, in den WLO-Beiträgen 0,7 %.
+- Der stumme Impuls bleibt gleich, die Vielfalt sinkt von 240 auf 237 verschiedene Methoden.
+- Dasselbe gemeinsame Urteil ergab für die Reflexionsregel einmal +0,65 und einmal +0,44. Welche anderen Methoden im selben Aufruf stehen, verschiebt das Ergebnis also um etwa 0,2 Punkte.
