@@ -1,0 +1,439 @@
+{
+ "stand": "main da67e185 (Code gleich bc95427a, PR 219). Nur gemessen, nichts gelernt. Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42, nach Anbieter (WLO) bzw. Ablauf.",
+ "modelle": {
+  "urteile_neu": "claude-sonnet-5-5 (gemeinsames Urteil: je geänderter Beitrag alle Methoden des Plans aus PR 215 und des heutigen Plans in einem Aufruf, Kandidaten gemischt)",
+  "urteile_vorhanden": "Nachbewertung je Phase und Nachurteile, claude-sonnet-5-5",
+  "leser": "GeistBERT-Dev (Lesungen der D2-Fälle, ohne diese gelernt)"
+ },
+ "einstellungen": "messen.mts bzw. lesen_probe.mts wie PR 215: Faltentabellen falten-a2 (fünf Falten nach Anbieter), Merkmalsfaktoren je Falte, Schrittwerte T1 (m0,1), Dauerlesung; --leit=M1+text.",
+ "1_pruefsaetze_d2": {
+  "definition": "325 Prüffälle D2 mit Text. Maß 1 = verwendete Einzelmethoden im Plan / verwendete Einzelmethoden (Σ/Σ). passt gut = Planmethoden mit Urteil 2 / beurteilte Planmethoden (Feld plan wie PR 215). Urteile: vorhandene zuerst, neue nur für noch nicht beurteilte Methoden. Drei Läufe: bekannt_text = bekannte Merkmale mit Text (messen.mts); gelesen_C = GeistBERT-Lesung mit vorgegebener Kette, Stufe und Fach; betrieb_D = GeistBERT-Lesung ohne Vorgaben (wie im Betrieb). abdeckung = [beurteilt, Planmethoden, Prozent]; ohne_urteil sind vor allem Methoden, die schon in PR 215 ohne Urteil waren (etwa blitzlicht 23), dazu 4 Großformen.",
+  "pr215_zum_vergleich": {
+   "bekannt_text": [
+    30.6,
+    36.2
+   ],
+   "gelesen_C": [
+    23.6,
+    33.6
+   ],
+   "betrieb_D": [
+    21.8,
+    33.4
+   ],
+   "hinweis": "an denselben Fällen und Urteilen nachgerechnet, identisch"
+  },
+  "faelle": 325,
+  "anbieter": 75,
+  "bekannt_text": {
+   "mass1": [
+    30.6,
+    25.9,
+    36.1
+   ],
+   "passt_gut": [
+    36.5,
+    34.2,
+    39.0
+   ],
+   "abdeckung": [
+    1483,
+    1492,
+    99.4
+   ],
+   "ohne_urteil": 9,
+   "pr215_nachgerechnet": {
+    "mass1": [
+     30.6,
+     26.1,
+     35.5
+    ],
+    "passt_gut": [
+     36.2,
+     33.7,
+     38.8
+    ]
+   },
+   "gegen_pr215": {
+    "mass1": [
+     0.0,
+     -1.2,
+     1.7
+    ],
+    "plan_gleich": 49.8
+   },
+   "stummer_impuls": 7.4,
+   "vielfalt": 140
+  },
+  "gelesen_C": {
+   "mass1": [
+    24.8,
+    21.1,
+    29.2
+   ],
+   "passt_gut": [
+    34.8,
+    31.8,
+    38.0
+   ],
+   "abdeckung": [
+    1450,
+    1492,
+    97.2
+   ],
+   "ohne_urteil": 42,
+   "pr215_nachgerechnet": {
+    "mass1": [
+     23.6,
+     19.6,
+     28.2
+    ],
+    "passt_gut": [
+     33.6,
+     30.4,
+     36.8
+    ]
+   },
+   "gegen_pr215": {
+    "mass1": [
+     1.3,
+     0.2,
+     2.4
+    ],
+    "plan_gleich": 60.9
+   },
+   "stummer_impuls": 1.8,
+   "vielfalt": 118
+  },
+  "betrieb_D": {
+   "mass1": [
+    23.1,
+    20.1,
+    26.9
+   ],
+   "passt_gut": [
+    34.6,
+    31.6,
+    37.4
+   ],
+   "abdeckung": [
+    1360,
+    1398,
+    97.3
+   ],
+   "ohne_urteil": 38,
+   "pr215_nachgerechnet": {
+    "mass1": [
+     21.8,
+     18.7,
+     25.9
+    ],
+    "passt_gut": [
+     33.4,
+     30.3,
+     36.4
+    ]
+   },
+   "gegen_pr215": {
+    "mass1": [
+     1.3,
+     0.4,
+     2.3
+    ],
+    "plan_gleich": 66.2
+   },
+   "stummer_impuls": 1.5,
+   "vielfalt": 115
+  },
+  "gelesen_C_gegen_bekannt": {
+   "n": 325,
+   "mass1": [
+    -5.8,
+    -9.7,
+    -1.7
+   ],
+   "passt_gut": [
+    -1.8,
+    -4.0,
+    0.4
+   ]
+  },
+  "betrieb_D_gegen_bekannt": {
+   "n": 325,
+   "mass1": [
+    -7.5,
+    -11.9,
+    -3.4
+   ],
+   "passt_gut": [
+    -1.9,
+    -4.0,
+    -0.2
+   ]
+  },
+  "gemeinsames_urteil": {
+   "beitraege": 193,
+   "paare": 1338,
+   "passt_gut_heute_gegen_pr215": {
+    "bekannt_text": {
+     "geaendert": 163,
+     "bisher": [
+      1.75,
+      0.87,
+      2.99
+     ],
+     "gemeinsam": [
+      2.06,
+      0.87,
+      3.4
+     ]
+    },
+    "gelesen_C": {
+     "geaendert": 127,
+     "bisher": [
+      1.98,
+      1.21,
+      3.09
+     ],
+     "gemeinsam": [
+      1.45,
+      0.24,
+      2.36
+     ]
+    },
+    "betrieb_D": {
+     "geaendert": 110,
+     "bisher": [
+      1.93,
+      1.19,
+      2.94
+     ],
+     "gemeinsam": [
+      1.58,
+      0.52,
+      2.62
+     ]
+    }
+   },
+   "hinweis": "bisher = alle Urteile, je Methode das höchste; gemeinsam = geänderte Beiträge nur aus dem gemeinsamen Aufruf (gemeinsam.py)."
+  }
+ },
+ "1c_zurueckgehalten": {
+  "definition": "6.863 zurückgehaltene Abläufe, bekannte Merkmale mit Text. Maß 4 = Planmethoden, die im Ablauf vorkommen / Planschritte. Maß 4s = dazu relative Stelle höchstens 0,34 von der Phase im Ablauf entfernt. passt gut aus der Nachbewertung je Phase (höchstes Urteil je Methode). alt = Zählweise PR 215 (Feld plan), neu = Wiederkehr außerhalb des Budgets nicht als Planschritt. Pläne identisch mit dem Kontrolllauf der Schlussphase der Nacht (6.863 von 6.863).",
+  "alt": {
+   "ablaeufe": 6863,
+   "mass4": [
+    20.51,
+    20.1,
+    20.91
+   ],
+   "mass4s": [
+    18.91,
+    18.52,
+    19.31
+   ],
+   "passt_gut": [
+    69.59,
+    68.94,
+    70.24
+   ],
+   "abdeckung_passt_gut": 58.6,
+   "stummer_impuls_anteil": 5.9,
+   "gegen_Z1": {
+    "ablaeufe": 6863,
+    "werte_gleich": 76.6,
+    "mass4": [
+     2.01,
+     1.83,
+     2.18
+    ],
+    "mass4s": [
+     1.62,
+     1.46,
+     1.79
+    ],
+    "passt_gut": [
+     1.21,
+     0.93,
+     1.49
+    ],
+    "mass4_vergleich": [
+     18.5,
+     18.09,
+     18.9
+    ]
+   }
+  },
+  "neu": {
+   "ablaeufe": 6863,
+   "mass4": [
+    23.24,
+    22.76,
+    23.67
+   ],
+   "mass4s": [
+    21.62,
+    21.18,
+    22.06
+   ],
+   "passt_gut": [
+    71.87,
+    71.24,
+    72.5
+   ],
+   "abdeckung_passt_gut": 64.0,
+   "stummer_impuls_anteil": 5.9,
+   "gegen_Z1": {
+    "ablaeufe": 6863,
+    "werte_gleich": 76.7,
+    "mass4": [
+     2.29,
+     2.09,
+     2.48
+    ],
+    "mass4s": [
+     2.3,
+     2.11,
+     2.5
+    ],
+    "passt_gut": [
+     1.32,
+     1.02,
+     1.62
+    ],
+    "mass4_vergleich": [
+     20.95,
+     20.49,
+     21.41
+    ]
+   }
+  }
+ },
+ "2_nachbildungstest": "nicht gerechnet: die 470 WLO-Stunden (w, p, f) gehören zu den 710 gesperrten Testfällen; Wert vom 26.12.2026 (PR 129) bleibt mit Datum stehen. Die 3.395 Abläufe: Etiketten (einflussanalyse-eingang-1) nicht auf diesem Rechner.",
+ "4_betrieb_zurueckgehalten": "nicht gerechnet: das trainierte GeistBERT (20 Köpfe) liegt nicht lokal; Kettenetiketten und Kurzanfragen lägen vor, GeistBERT hatte die Abläufe laut Modellkarte nicht im Training.",
+ "3_grossformen": {
+  "definition": "WLO-Beiträge mit mindestens einer verwendeten Großform (Reichweite r3/r4, keine Hilfe). unter_3_rang = Definition vom 29.12.: Rang nach Methodenwert plus Elementteil unter allen 89 Großformen, verwendete Großform unter den ersten drei, je Beitrag gemittelt, Bereich über Anbieter; heute mit der Stunde, wie die App sie für die Großformen baut (gewählte Kette); ohne Wertung (ohne_rang) zählt als nicht getroffen. in_den_3_vorschlaegen = die drei Großform-Vorschläge der App (mit ihren Filtern) oder im Plan. Code und Tabelle sind seit der Messung geändert (methodenwerte.json PR 186, methodenwerte.ts sechs Commits), deshalb neu gerechnet, mit Faltentabellen.",
+  "frueher": {
+   "bekannt_1674": [
+    80.3,
+    73.8,
+    85.7
+   ],
+   "d2_bekannt": [
+    70.5,
+    54.0,
+    83.7
+   ],
+   "d2_geistbert": [
+    69.3,
+    56.0,
+    81.1
+   ]
+  },
+  "bekannt_alle": {
+   "faelle": 208,
+   "anbieter": 53,
+   "ohne_rang": 0,
+   "unter_3_rang_alle_grossformen": [
+    78.8,
+    74.2,
+    86.0
+   ],
+   "in_den_3_vorschlaegen_der_app_oder_im_plan": [
+    66.6,
+    61.8,
+    74.0
+   ]
+  },
+  "d2": {
+   "bekannt_A": {
+    "faelle": 44,
+    "anbieter": 20,
+    "ohne_rang": 0,
+    "unter_3_rang_alle_grossformen": [
+     80.7,
+     65.6,
+     91.9
+    ],
+    "in_den_3_vorschlaegen_der_app_oder_im_plan": [
+     68.2,
+     51.8,
+     83.3
+    ]
+   },
+   "gelesen_C": {
+    "faelle": 44,
+    "anbieter": 20,
+    "ohne_rang": 0,
+    "unter_3_rang_alle_grossformen": [
+     59.1,
+     46.0,
+     78.8
+    ],
+    "in_den_3_vorschlaegen_der_app_oder_im_plan": [
+     58.0,
+     44.6,
+     78.8
+    ]
+   },
+   "betrieb_D": {
+    "faelle": 44,
+    "anbieter": 20,
+    "ohne_rang": 3,
+    "unter_3_rang_alle_grossformen": [
+     52.3,
+     40.0,
+     71.9
+    ],
+    "in_den_3_vorschlaegen_der_app_oder_im_plan": [
+     53.4,
+     41.2,
+     72.2
+    ]
+   }
+  },
+  "d2_gepaart_gegen_bekannt": {
+   "C_rang": {
+    "diff": [
+     -21.6,
+     -31.0,
+     -4.2
+    ],
+    "besser": 0,
+    "schlechter": 10,
+    "n": 44
+   },
+   "C_vorschlag": {
+    "diff": [
+     -10.2,
+     -21.4,
+     8.3
+    ],
+    "besser": 4,
+    "schlechter": 9,
+    "n": 44
+   },
+   "D_rang": {
+    "diff": [
+     -28.4,
+     -38.2,
+     -11.1
+    ],
+    "besser": 0,
+    "schlechter": 13,
+    "n": 44
+   },
+   "D_vorschlag": {
+    "diff": [
+     -14.8,
+     -26.6,
+     3.5
+    ],
+    "besser": 3,
+    "schlechter": 10,
+    "n": 44
+   }
+  },
+  "hinweis": "1.675 Beiträge in den Falten, davon 208 mit Großform (früher 1.674). Warum der Abstand bekannt gegen gelesen an D2 heute viel größer ist als am 29.12. (−1,1), ist nicht geprüft; die frühere Messung lief mit elementwahl_methoden.py statt mit dem Code der App."
+ }
+}
