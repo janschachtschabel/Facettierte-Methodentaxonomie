@@ -50,6 +50,18 @@ describe('Abzüge im Wert', () => {
     }
   });
 
+  it('sperrt Bewegungsmethoden ohne Bewegungskontext weiter: Ihnen fehlt der Gegenstand', () => {
+    const bewegung = b('teil-ganz-ueben');
+    expect(bewegung.aufgabe).toContain('psychomotorik');
+    expect(kontextSperre(bewegung, kontext())).toBeGreaterThanOrEqual(3);
+    expect(kontextSperre(bewegung, kontext({ signale: { gilt: (s: string) => s === 'praktisch-motorisch' } as never }))).toBe(0);
+  });
+
+  it('sperrt benotende Methoden weiter, wenn keine Leistungsüberprüfung gefragt ist', () => {
+    const benotend = data.bausteine.find((x) => x.feedback?.includes('summativ'))!;
+    expect(kontextSperre(benotend, kontext())).toBeGreaterThanOrEqual(3);
+  });
+
   it('wertet jeden Anlass, den eine Methode als unpassend nennt (Teilhabe, Hören, Schutz)', () => {
     const gilt = (an: string) => kontext({ signale: { gilt: (s: string) => s === an } as never });
     for (const s of new Set(data.bausteine.flatMap((x) => x.anlassUnpassend ?? []))) {

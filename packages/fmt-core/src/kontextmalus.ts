@@ -90,7 +90,10 @@ export function kontextMalus(b: Baustein, k: MalusKontext): number {
  */
 const ARBEITSWEISE: ReadonlySet<string> = new Set(['kreativ', 'kontroverse', 'debatte']);
 
-/** The part of the malus that keeps a method out whatever its value: safety, participation, level, equipment, time, subject, repetition. */
+/**
+ * The part of the malus that keeps a method out whatever its value: safety, participation, level, equipment, time, subject,
+ * movement without a motor context, grading nobody asked for, repetition.
+ */
 export function kontextSperre(b: Baustein, k: MalusKontext): number {
   if (k.verwendet.has(b.kennung)) return KONTEXT_GEWICHT.bereitsVerwendet;
   if (k.genannt.has(b.kennung)) return 0;
@@ -147,7 +150,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext, nurSperre = false): number
     p += KONTEXT_GEWICHT.mehrtaegigImKurzbudget;
   }
   const motorisch = s.gilt('praktisch-motorisch');
-  if (!nurSperre && !motorisch && (b.aufgabe || []).includes('psychomotorik') && !(b.fachbereich || []).includes('uebergreifend')) p += KONTEXT_GEWICHT.motorikOhneKontext;
+  if (!motorisch && (b.aufgabe || []).includes('psychomotorik') && !(b.fachbereich || []).includes('uebergreifend')) p += KONTEXT_GEWICHT.motorikOhneKontext;
   if (
     !nurSperre &&
     s.gilt('praxis-handwerk') &&
@@ -157,7 +160,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext, nurSperre = false): number
   ) {
     p += KONTEXT_GEWICHT.diskursInDerPraxis;
   }
-  if (!nurSperre && !s.gilt('test') && (b.feedback || []).includes('summativ')) p += KONTEXT_GEWICHT.summativOhneTest;
+  if (!s.gilt('test') && (b.feedback || []).includes('summativ')) p += KONTEXT_GEWICHT.summativOhneTest;
   if (s.klasse === 1 && ((b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) || liestUndSchreibt)) p += KONTEXT_GEWICHT.klasse1;
   if (s.gilt('schrift-gering') && schrift.includes('schreibt') && b.dauerMin >= 15) p += KONTEXT_GEWICHT.schriftGering;
   // Methods with an auditory channel already lose through their `kanal` value; this covers the other presentations.
