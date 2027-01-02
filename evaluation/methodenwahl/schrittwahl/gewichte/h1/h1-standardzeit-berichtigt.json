@@ -1,0 +1,1628 @@
+{
+ "zweck": "H1 wiederholt mit richtigen Stufen: angenommene Zeit ohne Zeitangabe 45, 60 oder 90 Minuten, je Stufe. Nur gemessen, nichts umgestellt.",
+ "code": "App-Code wie main 30dbf8a2 (Worktree auf bc95427a, App-Code gleich da67e185), lokale Messpatches: zuordnung.ts (globalThis.__fmtStandardMin setzt die Annahme für alle Stufen, messpatch-h1-standardzeit.diff), messen.mts (FMT_PLANE=1: planeAblauf wie die App; schlusszahlen/messpatch-betrieb.diff)",
+ "faelle": "je 300 zufällige synthetische Trainingsabläufe (Seed 42, random.Random(42).sample je Stufe über die sortierten Kennungen) aus Primarstufe, Sek I, Sek II, Beruflicher Bildung, Hochschule, Erwachsenenbildung; keine zurückgehaltenen, kein D2",
+ "aufbau": "wie H1 damals: --zsatz=train, --text-ohne-zeit (Zeitangaben aus dem Text entfernt), keine Zeit mitgegeben, --leit=M1+text mit Schrittwerten T1-m0.1-n0, Merkmalsfaktoren g6/faktoren-a; Varianten st45, st60, st90. Neu: Stufe aus den Daten (m.bildungsstufe), ohne --stufe-kennung; Planung mit planeAblauf.",
+ "zaehlung": "nur Fälle, in denen die App in allen drei Läufen eine Zeit angenommen hat (1.791 von 1.800). Nicht gezählt: 5 Fälle, in denen die App trotz entfernter Zeitangabe eine Zeit las (in allen drei Läufen), und 4 Fälle, die bei 45 Minuten nur eine Einzelphase bekommen (Grund zeit: kürzester Ablauf 45 Minuten, aber ein Schritt bliebe offen; 1 Berufliche Bildung, 3 Hochschule), bei 60 und 90 einen Ablauf.",
+ "masse": "mass4_je_planmethode = Planmethoden im annotierten Ablauf / Planschritte (Maß 4, je Planmethode, längere Pläne gewinnen dadurch nicht von selbst); treffer_je_verwendete_methode = verschiedene verwendete Methoden im Plan / verwendete Methoden des Ablaufs (steigt mit längeren Plänen); Maß 4s mit Lage ±0,34; passt gut = Urteil 2 / beurteilte Planmethoden; stummer Impuls = Anteil Pläne; einzelphase = Anteil Einzelphasen; Planschritte und Minuten je Ablauf als Mittel.",
+ "bereich": "95 %, 2.000 Ziehungen über Abläufe, Seed 42, gepaart",
+ "ergebnis": {
+  "faelle": 1800,
+  "mit_zeitannahme_in_allen": 1791,
+  "stufen": {
+   "primar": {
+    "ablaeufe": 299,
+    "st45": {
+     "mass4_je_planmethode": [
+      20.35,
+      18.54,
+      22.18
+     ],
+     "mass4s": [
+      18.48,
+      16.74,
+      20.31
+     ],
+     "treffer_je_verwendete_methode": [
+      24.46,
+      22.41,
+      26.5
+     ],
+     "passt_gut": [
+      75.55,
+      72.64,
+      78.3
+     ],
+     "stummer_impuls": [
+      7.02,
+      4.35,
+      10.03
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 55.3,
+     "planschritte_je_ablauf": [
+      5.19,
+      5.1,
+      5.29
+     ],
+     "minuten_je_ablauf": [
+      49.46,
+      49.11,
+      49.83
+     ]
+    },
+    "st60": {
+     "mass4_je_planmethode": [
+      19.39,
+      17.64,
+      21.15
+     ],
+     "mass4s": [
+      17.53,
+      15.84,
+      19.27
+     ],
+     "treffer_je_verwendete_methode": [
+      25.0,
+      22.91,
+      27.15
+     ],
+     "passt_gut": [
+      72.44,
+      69.56,
+      75.11
+     ],
+     "stummer_impuls": [
+      7.36,
+      4.68,
+      10.37
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 56.8,
+     "planschritte_je_ablauf": [
+      5.57,
+      5.48,
+      5.67
+     ],
+     "minuten_je_ablauf": [
+      64.24,
+      63.87,
+      64.62
+     ]
+    },
+    "st90": {
+     "mass4_je_planmethode": [
+      18.85,
+      17.13,
+      20.61
+     ],
+     "mass4s": [
+      16.87,
+      15.28,
+      18.58
+     ],
+     "treffer_je_verwendete_methode": [
+      24.3,
+      22.21,
+      26.45
+     ],
+     "passt_gut": [
+      70.31,
+      67.49,
+      72.88
+     ],
+     "stummer_impuls": [
+      7.36,
+      4.68,
+      10.37
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 58.8,
+     "planschritte_je_ablauf": [
+      5.57,
+      5.48,
+      5.67
+     ],
+     "minuten_je_ablauf": [
+      90.71,
+      89.78,
+      91.63
+     ]
+    },
+    "60_gegen_45": {
+     "mass4_je_planmethode": [
+      -0.96,
+      -1.72,
+      -0.19
+     ],
+     "mass4s": [
+      -0.95,
+      -1.7,
+      -0.18
+     ],
+     "treffer_je_verwendete_methode": [
+      0.54,
+      -0.39,
+      1.5
+     ],
+     "passt_gut": [
+      -3.11,
+      -4.68,
+      -1.72
+     ],
+     "stummer_impuls": [
+      0.33,
+      0.0,
+      1.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_45": {
+     "mass4_je_planmethode": [
+      -1.5,
+      -2.33,
+      -0.64
+     ],
+     "mass4s": [
+      -1.61,
+      -2.46,
+      -0.76
+     ],
+     "treffer_je_verwendete_methode": [
+      -0.15,
+      -1.17,
+      0.9
+     ],
+     "passt_gut": [
+      -5.25,
+      -7.24,
+      -3.4
+     ],
+     "stummer_impuls": [
+      0.33,
+      0.0,
+      1.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_60": {
+     "mass4_je_planmethode": [
+      -0.54,
+      -1.18,
+      0.06
+     ],
+     "mass4s": [
+      -0.66,
+      -1.26,
+      -0.06
+     ],
+     "treffer_je_verwendete_methode": [
+      -0.7,
+      -1.5,
+      0.08
+     ],
+     "passt_gut": [
+      -2.13,
+      -3.53,
+      -0.78
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sek1": {
+    "ablaeufe": 297,
+    "st45": {
+     "mass4_je_planmethode": [
+      22.99,
+      21.01,
+      25.03
+     ],
+     "mass4s": [
+      21.26,
+      19.35,
+      23.14
+     ],
+     "treffer_je_verwendete_methode": [
+      25.41,
+      23.21,
+      27.74
+     ],
+     "passt_gut": [
+      73.51,
+      70.69,
+      76.33
+     ],
+     "stummer_impuls": [
+      0.67,
+      0.0,
+      1.68
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 58.3,
+     "planschritte_je_ablauf": [
+      5.04,
+      4.93,
+      5.15
+     ],
+     "minuten_je_ablauf": [
+      49.81,
+      49.34,
+      50.27
+     ]
+    },
+    "st60": {
+     "mass4_je_planmethode": [
+      21.87,
+      19.97,
+      23.83
+     ],
+     "mass4s": [
+      20.42,
+      18.64,
+      22.25
+     ],
+     "treffer_je_verwendete_methode": [
+      25.63,
+      23.45,
+      27.82
+     ],
+     "passt_gut": [
+      69.75,
+      66.78,
+      72.83
+     ],
+     "stummer_impuls": [
+      1.01,
+      0.0,
+      2.36
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 59.4,
+     "planschritte_je_ablauf": [
+      5.34,
+      5.24,
+      5.45
+     ],
+     "minuten_je_ablauf": [
+      64.82,
+      64.35,
+      65.29
+     ]
+    },
+    "st90": {
+     "mass4_je_planmethode": [
+      21.52,
+      19.69,
+      23.47
+     ],
+     "mass4s": [
+      20.01,
+      18.25,
+      21.87
+     ],
+     "treffer_je_verwendete_methode": [
+      25.33,
+      23.13,
+      27.57
+     ],
+     "passt_gut": [
+      68.3,
+      65.37,
+      71.44
+     ],
+     "stummer_impuls": [
+      1.01,
+      0.0,
+      2.36
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 62.5,
+     "planschritte_je_ablauf": [
+      5.37,
+      5.27,
+      5.47
+     ],
+     "minuten_je_ablauf": [
+      93.59,
+      92.94,
+      94.26
+     ]
+    },
+    "60_gegen_45": {
+     "mass4_je_planmethode": [
+      -1.13,
+      -2.05,
+      -0.2
+     ],
+     "mass4s": [
+      -0.84,
+      -1.71,
+      0.05
+     ],
+     "treffer_je_verwendete_methode": [
+      0.22,
+      -0.83,
+      1.32
+     ],
+     "passt_gut": [
+      -3.76,
+      -5.33,
+      -2.3
+     ],
+     "stummer_impuls": [
+      0.34,
+      0.0,
+      1.01
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_45": {
+     "mass4_je_planmethode": [
+      -1.48,
+      -2.64,
+      -0.25
+     ],
+     "mass4s": [
+      -1.24,
+      -2.41,
+      -0.03
+     ],
+     "treffer_je_verwendete_methode": [
+      -0.07,
+      -1.48,
+      1.33
+     ],
+     "passt_gut": [
+      -5.2,
+      -7.19,
+      -3.27
+     ],
+     "stummer_impuls": [
+      0.34,
+      0.0,
+      1.01
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_60": {
+     "mass4_je_planmethode": [
+      -0.35,
+      -1.14,
+      0.44
+     ],
+     "mass4s": [
+      -0.4,
+      -1.25,
+      0.43
+     ],
+     "treffer_je_verwendete_methode": [
+      -0.3,
+      -1.24,
+      0.65
+     ],
+     "passt_gut": [
+      -1.44,
+      -3.01,
+      0.03
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sek2": {
+    "ablaeufe": 300,
+    "st45": {
+     "mass4_je_planmethode": [
+      22.35,
+      20.27,
+      24.5
+     ],
+     "mass4s": [
+      20.39,
+      18.5,
+      22.33
+     ],
+     "treffer_je_verwendete_methode": [
+      24.36,
+      21.99,
+      26.76
+     ],
+     "passt_gut": [
+      73.06,
+      69.98,
+      75.69
+     ],
+     "stummer_impuls": [
+      0.33,
+      0.0,
+      1.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 57.4,
+     "planschritte_je_ablauf": [
+      4.94,
+      4.82,
+      5.04
+     ],
+     "minuten_je_ablauf": [
+      48.15,
+      47.88,
+      48.43
+     ]
+    },
+    "st60": {
+     "mass4_je_planmethode": [
+      21.37,
+      19.45,
+      23.41
+     ],
+     "mass4s": [
+      19.19,
+      17.36,
+      21.07
+     ],
+     "treffer_je_verwendete_methode": [
+      25.31,
+      22.91,
+      27.67
+     ],
+     "passt_gut": [
+      69.96,
+      67.13,
+      72.63
+     ],
+     "stummer_impuls": [
+      0.33,
+      0.0,
+      1.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 58.5,
+     "planschritte_je_ablauf": [
+      5.37,
+      5.26,
+      5.47
+     ],
+     "minuten_je_ablauf": [
+      63.14,
+      62.86,
+      63.42
+     ]
+    },
+    "st90": {
+     "mass4_je_planmethode": [
+      21.51,
+      19.59,
+      23.56
+     ],
+     "mass4s": [
+      19.47,
+      17.64,
+      21.35
+     ],
+     "treffer_je_verwendete_methode": [
+      25.53,
+      23.19,
+      27.85
+     ],
+     "passt_gut": [
+      68.03,
+      65.1,
+      70.67
+     ],
+     "stummer_impuls": [
+      0.33,
+      0.0,
+      1.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 62.1,
+     "planschritte_je_ablauf": [
+      5.38,
+      5.27,
+      5.48
+     ],
+     "minuten_je_ablauf": [
+      92.35,
+      91.89,
+      92.79
+     ]
+    },
+    "60_gegen_45": {
+     "mass4_je_planmethode": [
+      -0.98,
+      -1.83,
+      -0.12
+     ],
+     "mass4s": [
+      -1.2,
+      -2.03,
+      -0.33
+     ],
+     "treffer_je_verwendete_methode": [
+      0.96,
+      0.0,
+      1.97
+     ],
+     "passt_gut": [
+      -3.1,
+      -4.53,
+      -1.69
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_45": {
+     "mass4_je_planmethode": [
+      -0.84,
+      -2.06,
+      0.42
+     ],
+     "mass4s": [
+      -0.92,
+      -2.13,
+      0.31
+     ],
+     "treffer_je_verwendete_methode": [
+      1.18,
+      -0.22,
+      2.62
+     ],
+     "passt_gut": [
+      -5.03,
+      -6.82,
+      -3.21
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_60": {
+     "mass4_je_planmethode": [
+      0.15,
+      -0.66,
+      0.96
+     ],
+     "mass4s": [
+      0.27,
+      -0.48,
+      1.06
+     ],
+     "treffer_je_verwendete_methode": [
+      0.22,
+      -0.74,
+      1.19
+     ],
+     "passt_gut": [
+      -1.93,
+      -3.33,
+      -0.51
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "berufsbildung": {
+    "ablaeufe": 298,
+    "st45": {
+     "mass4_je_planmethode": [
+      24.69,
+      22.97,
+      26.46
+     ],
+     "mass4s": [
+      23.07,
+      21.34,
+      24.84
+     ],
+     "treffer_je_verwendete_methode": [
+      24.48,
+      22.71,
+      26.31
+     ],
+     "passt_gut": [
+      73.95,
+      71.01,
+      76.9
+     ],
+     "stummer_impuls": [
+      32.89,
+      27.52,
+      38.26
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 52.6,
+     "planschritte_je_ablauf": [
+      5.16,
+      5.03,
+      5.31
+     ],
+     "minuten_je_ablauf": [
+      49.26,
+      48.79,
+      49.77
+     ]
+    },
+    "st60": {
+     "mass4_je_planmethode": [
+      22.72,
+      21.01,
+      24.45
+     ],
+     "mass4s": [
+      21.18,
+      19.57,
+      22.84
+     ],
+     "treffer_je_verwendete_methode": [
+      24.74,
+      22.87,
+      26.61
+     ],
+     "passt_gut": [
+      69.62,
+      66.81,
+      72.46
+     ],
+     "stummer_impuls": [
+      33.56,
+      28.19,
+      39.26
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 52.8,
+     "planschritte_je_ablauf": [
+      5.67,
+      5.58,
+      5.78
+     ],
+     "minuten_je_ablauf": [
+      64.19,
+      63.72,
+      64.69
+     ]
+    },
+    "st90": {
+     "mass4_je_planmethode": [
+      23.08,
+      21.39,
+      24.8
+     ],
+     "mass4s": [
+      21.53,
+      19.96,
+      23.2
+     ],
+     "treffer_je_verwendete_methode": [
+      24.94,
+      23.05,
+      26.99
+     ],
+     "passt_gut": [
+      70.73,
+      68.02,
+      73.66
+     ],
+     "stummer_impuls": [
+      20.13,
+      15.77,
+      24.83
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 57.2,
+     "planschritte_je_ablauf": [
+      5.63,
+      5.51,
+      5.74
+     ],
+     "minuten_je_ablauf": [
+      92.94,
+      92.31,
+      93.62
+     ]
+    },
+    "60_gegen_45": {
+     "mass4_je_planmethode": [
+      -1.97,
+      -2.65,
+      -1.33
+     ],
+     "mass4s": [
+      -1.88,
+      -2.58,
+      -1.26
+     ],
+     "treffer_je_verwendete_methode": [
+      0.26,
+      -0.32,
+      0.85
+     ],
+     "passt_gut": [
+      -4.33,
+      -5.91,
+      -2.8
+     ],
+     "stummer_impuls": [
+      0.67,
+      0.0,
+      1.68
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_45": {
+     "mass4_je_planmethode": [
+      -1.61,
+      -2.72,
+      -0.46
+     ],
+     "mass4s": [
+      -1.54,
+      -2.6,
+      -0.41
+     ],
+     "treffer_je_verwendete_methode": [
+      0.45,
+      -0.64,
+      1.58
+     ],
+     "passt_gut": [
+      -3.22,
+      -5.59,
+      -0.75
+     ],
+     "stummer_impuls": [
+      -12.75,
+      -16.78,
+      -9.05
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_60": {
+     "mass4_je_planmethode": [
+      0.36,
+      -0.59,
+      1.3
+     ],
+     "mass4s": [
+      0.34,
+      -0.61,
+      1.31
+     ],
+     "treffer_je_verwendete_methode": [
+      0.19,
+      -0.85,
+      1.26
+     ],
+     "passt_gut": [
+      1.11,
+      -0.64,
+      3.1
+     ],
+     "stummer_impuls": [
+      -13.42,
+      -17.45,
+      -9.73
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "hochschule": {
+    "ablaeufe": 297,
+    "st45": {
+     "mass4_je_planmethode": [
+      21.81,
+      20.05,
+      23.46
+     ],
+     "mass4s": [
+      20.82,
+      19.02,
+      22.42
+     ],
+     "treffer_je_verwendete_methode": [
+      24.91,
+      22.64,
+      27.14
+     ],
+     "passt_gut": [
+      71.89,
+      69.25,
+      74.59
+     ],
+     "stummer_impuls": [
+      2.02,
+      0.67,
+      3.7
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 59.3,
+     "planschritte_je_ablauf": [
+      5.43,
+      5.29,
+      5.57
+     ],
+     "minuten_je_ablauf": [
+      48.62,
+      48.35,
+      48.87
+     ]
+    },
+    "st60": {
+     "mass4_je_planmethode": [
+      21.75,
+      20.02,
+      23.37
+     ],
+     "mass4s": [
+      20.46,
+      18.75,
+      22.17
+     ],
+     "treffer_je_verwendete_methode": [
+      26.19,
+      23.99,
+      28.3
+     ],
+     "passt_gut": [
+      70.17,
+      67.58,
+      72.74
+     ],
+     "stummer_impuls": [
+      2.02,
+      0.67,
+      3.7
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 61.5,
+     "planschritte_je_ablauf": [
+      5.73,
+      5.6,
+      5.85
+     ],
+     "minuten_je_ablauf": [
+      63.61,
+      63.34,
+      63.89
+     ]
+    },
+    "st90": {
+     "mass4_je_planmethode": [
+      23.17,
+      21.36,
+      24.9
+     ],
+     "mass4s": [
+      21.63,
+      19.82,
+      23.38
+     ],
+     "treffer_je_verwendete_methode": [
+      27.74,
+      25.4,
+      29.99
+     ],
+     "passt_gut": [
+      68.58,
+      66.12,
+      70.93
+     ],
+     "stummer_impuls": [
+      2.02,
+      0.67,
+      3.7
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 66.0,
+     "planschritte_je_ablauf": [
+      5.7,
+      5.56,
+      5.83
+     ],
+     "minuten_je_ablauf": [
+      93.03,
+      92.47,
+      93.51
+     ]
+    },
+    "60_gegen_45": {
+     "mass4_je_planmethode": [
+      -0.06,
+      -0.65,
+      0.52
+     ],
+     "mass4s": [
+      -0.36,
+      -0.94,
+      0.2
+     ],
+     "treffer_je_verwendete_methode": [
+      1.27,
+      0.56,
+      1.97
+     ],
+     "passt_gut": [
+      -1.72,
+      -3.04,
+      -0.4
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_45": {
+     "mass4_je_planmethode": [
+      1.36,
+      0.33,
+      2.38
+     ],
+     "mass4s": [
+      0.81,
+      -0.23,
+      1.81
+     ],
+     "treffer_je_verwendete_methode": [
+      2.83,
+      1.58,
+      4.03
+     ],
+     "passt_gut": [
+      -3.31,
+      -5.1,
+      -1.6
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_60": {
+     "mass4_je_planmethode": [
+      1.42,
+      0.58,
+      2.25
+     ],
+     "mass4s": [
+      1.17,
+      0.42,
+      1.94
+     ],
+     "treffer_je_verwendete_methode": [
+      1.56,
+      0.57,
+      2.56
+     ],
+     "passt_gut": [
+      -1.6,
+      -3.09,
+      -0.13
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "erwachsenenbildung": {
+    "ablaeufe": 300,
+    "st45": {
+     "mass4_je_planmethode": [
+      18.0,
+      16.28,
+      19.67
+     ],
+     "mass4s": [
+      16.54,
+      14.84,
+      18.28
+     ],
+     "treffer_je_verwendete_methode": [
+      18.9,
+      16.96,
+      20.72
+     ],
+     "passt_gut": [
+      64.62,
+      61.49,
+      67.62
+     ],
+     "stummer_impuls": [
+      1.67,
+      0.33,
+      3.33
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 57.0,
+     "planschritte_je_ablauf": [
+      5.24,
+      5.11,
+      5.36
+     ],
+     "minuten_je_ablauf": [
+      48.44,
+      48.12,
+      48.75
+     ]
+    },
+    "st60": {
+     "mass4_je_planmethode": [
+      18.5,
+      16.84,
+      20.15
+     ],
+     "mass4s": [
+      17.08,
+      15.43,
+      18.69
+     ],
+     "treffer_je_verwendete_methode": [
+      20.04,
+      18.14,
+      21.89
+     ],
+     "passt_gut": [
+      63.83,
+      60.85,
+      66.77
+     ],
+     "stummer_impuls": [
+      1.67,
+      0.33,
+      3.33
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 59.3,
+     "planschritte_je_ablauf": [
+      5.41,
+      5.29,
+      5.52
+     ],
+     "minuten_je_ablauf": [
+      63.3,
+      62.96,
+      63.63
+     ]
+    },
+    "st90": {
+     "mass4_je_planmethode": [
+      19.67,
+      17.9,
+      21.5
+     ],
+     "mass4s": [
+      18.13,
+      16.39,
+      19.95
+     ],
+     "treffer_je_verwendete_methode": [
+      21.38,
+      19.49,
+      23.28
+     ],
+     "passt_gut": [
+      62.8,
+      59.84,
+      65.86
+     ],
+     "stummer_impuls": [
+      1.67,
+      0.33,
+      3.33
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "abdeckung_passt_gut": 62.0,
+     "planschritte_je_ablauf": [
+      5.42,
+      5.31,
+      5.54
+     ],
+     "minuten_je_ablauf": [
+      92.21,
+      91.6,
+      92.76
+     ]
+    },
+    "60_gegen_45": {
+     "mass4_je_planmethode": [
+      0.49,
+      -0.17,
+      1.18
+     ],
+     "mass4s": [
+      0.54,
+      -0.12,
+      1.23
+     ],
+     "treffer_je_verwendete_methode": [
+      1.14,
+      0.4,
+      1.88
+     ],
+     "passt_gut": [
+      -0.8,
+      -2.03,
+      0.46
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_45": {
+     "mass4_je_planmethode": [
+      1.67,
+      0.41,
+      2.94
+     ],
+     "mass4s": [
+      1.59,
+      0.33,
+      2.89
+     ],
+     "treffer_je_verwendete_methode": [
+      2.47,
+      1.1,
+      3.82
+     ],
+     "passt_gut": [
+      -1.82,
+      -3.91,
+      0.26
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "90_gegen_60": {
+     "mass4_je_planmethode": [
+      1.17,
+      0.07,
+      2.26
+     ],
+     "mass4s": [
+      1.05,
+      -0.07,
+      2.17
+     ],
+     "treffer_je_verwendete_methode": [
+      1.34,
+      0.13,
+      2.52
+     ],
+     "passt_gut": [
+      -1.03,
+      -2.72,
+      0.65
+     ],
+     "stummer_impuls": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "einzelphase": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "alle": {
+   "ablaeufe": 1791,
+   "st45": {
+    "mass4_je_planmethode": [
+     21.67,
+     20.93,
+     22.43
+    ],
+    "mass4s": [
+     20.08,
+     19.34,
+     20.82
+    ],
+    "treffer_je_verwendete_methode": [
+     23.69,
+     22.85,
+     24.61
+    ],
+    "passt_gut": [
+     72.03,
+     70.83,
+     73.18
+    ],
+    "stummer_impuls": [
+     7.43,
+     6.2,
+     8.6
+    ],
+    "einzelphase": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "abdeckung_passt_gut": 56.7,
+    "planschritte_je_ablauf": [
+     5.17,
+     5.12,
+     5.22
+    ],
+    "minuten_je_ablauf": [
+     48.95,
+     48.8,
+     49.1
+    ]
+   },
+   "st60": {
+    "mass4_je_planmethode": [
+     20.94,
+     20.21,
+     21.71
+    ],
+    "mass4s": [
+     19.32,
+     18.61,
+     20.05
+    ],
+    "treffer_je_verwendete_methode": [
+     24.42,
+     23.56,
+     25.35
+    ],
+    "passt_gut": [
+     69.29,
+     68.11,
+     70.39
+    ],
+    "stummer_impuls": [
+     7.65,
+     6.48,
+     8.82
+    ],
+    "einzelphase": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "abdeckung_passt_gut": 58.0,
+    "planschritte_je_ablauf": [
+     5.51,
+     5.47,
+     5.56
+    ],
+    "minuten_je_ablauf": [
+     63.88,
+     63.72,
+     64.02
+    ]
+   },
+   "st90": {
+    "mass4_je_planmethode": [
+     21.31,
+     20.55,
+     22.08
+    ],
+    "mass4s": [
+     19.62,
+     18.88,
+     20.35
+    ],
+    "treffer_je_verwendete_methode": [
+     24.84,
+     23.95,
+     25.76
+    ],
+    "passt_gut": [
+     68.1,
+     66.98,
+     69.24
+    ],
+    "stummer_impuls": [
+     5.42,
+     4.36,
+     6.42
+    ],
+    "einzelphase": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "abdeckung_passt_gut": 61.4,
+    "planschritte_je_ablauf": [
+     5.51,
+     5.46,
+     5.55
+    ],
+    "minuten_je_ablauf": [
+     92.47,
+     92.2,
+     92.73
+    ]
+   },
+   "60_gegen_45": {
+    "mass4_je_planmethode": [
+     -0.74,
+     -1.04,
+     -0.42
+    ],
+    "mass4s": [
+     -0.76,
+     -1.06,
+     -0.44
+    ],
+    "treffer_je_verwendete_methode": [
+     0.73,
+     0.37,
+     1.09
+    ],
+    "passt_gut": [
+     -2.74,
+     -3.34,
+     -2.15
+    ],
+    "stummer_impuls": [
+     0.22,
+     0.06,
+     0.45
+    ],
+    "einzelphase": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "90_gegen_45": {
+    "mass4_je_planmethode": [
+     -0.37,
+     -0.82,
+     0.09
+    ],
+    "mass4s": [
+     -0.46,
+     -0.91,
+     -0.01
+    ],
+    "treffer_je_verwendete_methode": [
+     1.15,
+     0.62,
+     1.64
+    ],
+    "passt_gut": [
+     -3.92,
+     -4.77,
+     -3.07
+    ],
+    "stummer_impuls": [
+     -2.01,
+     -2.74,
+     -1.34
+    ],
+    "einzelphase": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "90_gegen_60": {
+    "mass4_je_planmethode": [
+     0.37,
+     0.0,
+     0.72
+    ],
+    "mass4s": [
+     0.3,
+     -0.06,
+     0.64
+    ],
+    "treffer_je_verwendete_methode": [
+     0.41,
+     -0.01,
+     0.81
+    ],
+    "passt_gut": [
+     -1.19,
+     -1.82,
+     -0.55
+    ],
+    "stummer_impuls": [
+     -2.23,
+     -2.96,
+     -1.56
+    ],
+    "einzelphase": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "hinweise": [
+  "Abdeckung von passt gut steigt mit der Zeit (alle: 45 Minuten 56,7 %, 60 Minuten 58,0 %, 90 Minuten 61,4 %); nicht nachbeurteilt, passt gut gilt nur für den beurteilten Teil.",
+  "Planschritte: 45 Minuten im Mittel 5,17, 60 und 90 Minuten 5,51; bei 90 Minuten werden die Schritte länger, kaum zahlreicher.",
+  "Die frühere H1-Messung an Trainingsabläufen (train-7bcb, train-ber, train-c146) lief mit --stufe-kennung und damit mit vertauschten Stufen (B3 sek1 statt Erwachsenenbildung, B4 sek2 statt Berufliche Bildung, B5 Berufliche Bildung statt Sek II, B6 Hochschule statt Sek I, B7 Erwachsenenbildung statt Hochschule); sie setzte die falsche Stufe auch gegen die richtige in den Daten durch."
+ ],
+ "stufe_kennung_verwendet": {
+  "laeufe_mit_flag": [
+   "H1 Trainingsabläufe train-7bcb (Standardzeit je Bereich, ohne Zeit im Text)",
+   "H1 Trainingsabläufe train-c146 (45 überall, ohne Zeit im Text)",
+   "H1 Trainingsabläufe train-ber (Zeit im Text, M1+text gegen M1+text+stber)"
+  ],
+  "gesucht": "Befehlszeilen in allen .log, .sh, .txt, .md, .json, .ps1 des privaten Datenordners und in den versionierten Dateien der Worktrees; sonst kein Lauf mit --stufe-kennung gefunden. Die WLO-Läufe von H1 (wlo, wlo-7bcb, wlo-ber) liefen ohne das Flag.",
+  "gleiche_falsche_zuordnung_in_skripten": [
+   "scripts/methodenwahl/schrittwahl/gewichte/h1_auswerten.py (STUFE, Gruppierung der Trainingsabläufe nach Bereich)",
+   "scripts/methodenwahl/nachbewertung/lauf/auszaehlen.py (STUFE, Stufe der Trainings- und zurückgehaltenen Abläufe in evaluation/methodenwahl/nachbewertung/auszaehlung.json)"
+  ]
+ }
+}

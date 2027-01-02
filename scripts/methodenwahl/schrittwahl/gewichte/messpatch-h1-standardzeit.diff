@@ -1,0 +1,15 @@
+diff --git a/packages/fmt-core/src/zuordnung.ts b/packages/fmt-core/src/zuordnung.ts
+index 5ad74783..3d20088a 100644
+--- a/packages/fmt-core/src/zuordnung.ts
++++ b/packages/fmt-core/src/zuordnung.ts
+@@ -994,8 +994,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
+   const ELEMENTAR_ANGEBOT_MIN = 30;
+   const DOPPELSTUNDE_STUFEN = new Set(['berufsbildung', 'hochschule', 'erwachsenenbildung']);
+   /** An offer in a Kita (Bildungsangebot) without a stated time; see ELEMENTAR_ANGEBOT_MIN. */
+-  const standardzeit = (stufe: unknown) =>
+-    stufe === 'elementar' ? ELEMENTAR_ANGEBOT_MIN : DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN;
++  const standardzeit = (stufe: unknown) => // LOKALER MESSPATCH (H1): globalThis.__fmtStandardMin setzt die Annahme für alle Stufen
++    Number((globalThis as any).__fmtStandardMin) > 0 ? Number((globalThis as any).__fmtStandardMin) : stufe === 'elementar' ? ELEMENTAR_ANGEBOT_MIN : DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN;
+   /** Practical rooms of vocational education. */
+   const PRAXISRAEUME = new Set(['werkraum', 'lehrkueche', 'fachraum']);
+   /** Fields whose rules read negations themselves ("ohne Tablets", "ohne Vorbereitung"); all others read the text without negated phrases. */
