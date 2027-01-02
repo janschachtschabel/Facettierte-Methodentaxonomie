@@ -1,0 +1,61 @@
+diff --git a/scripts/methodenwahl/schrittwahl/messen.mts b/scripts/methodenwahl/schrittwahl/messen.mts
+index bfcaa733..7a1d2f74 100644
+--- a/scripts/methodenwahl/schrittwahl/messen.mts
++++ b/scripts/methodenwahl/schrittwahl/messen.mts
+@@ -108,6 +108,7 @@ const STUFE_KENNUNG: Record<string, string> = { B2: 'primar', B3: 'sek1', B4: 's
+ // H1 „stber“ (Jan 1.1.2027): ohne Zeitangabe Schule 45 Minuten, Berufsbildung, Hochschule und Erwachsenenbildung 90.
+ const STANDARD_JE_BEREICH: Record<string, number> = { primar: 45, sek1: 45, sek2: 45, berufsbildung: 90, hochschule: 90, erwachsenenbildung: 90 };
+ const setze = (v: string, fall?: string) => {
++  (globalThis as any).__fmtFallJetzt = fall; // LOKALER MESSPATCH (Lesung)
+   if (LEIT) {
+     const { tab, leit, text, hinweis, schrittFaktor, hauptAnteil, sperreHaupt, p10, nurMitZeit, stunde, regelAus } = teileVariante(v);
+     (globalThis as any).__fmtRegelAus = regelAus.length ? new Set(regelAus) : undefined;
+@@ -184,7 +185,38 @@ function teilen(m: Record<string, string[]>) {
+  * (kettenwerte.ts, stundenmerkmaleGesetzt); bei mehreren Werten zählt der erste. Elementmerkmale bleiben Listen.
+  */
+ const EINZELN = process.env.LISTEN !== 'ja';
++// LOKALER MESSPATCH (Lesung, Schlusszahlen): FMT_LESUNG=<lesung.jsonl> und FMT_LESUNG_ART: b (gelesen, Kette, Stufe, Fach bekannt),
++// c (alles gelesen, Betrieb), dazu Zerlegung: ca / cf (c, ausgelassene bzw. falsch gelesene Köpfe bekannt), c~<kopf>, a1 (bekannt in Form der Lesung).
++const LES = new Map<string, any>(process.env.FMT_LESUNG ? fs.readFileSync(process.env.FMT_LESUNG, 'utf8').split('\n').filter(Boolean).map((z) => { const d = JSON.parse(z); return [d.fall, d.lesung]; }) : []);
++const LES_ART = process.env.FMT_LESUNG_ART ?? 'c';
++const NEUN_L = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung'];
++const RAHMEN_L = ['kette', 'bildungsstufe', 'fachbereich'];
++const KA_L = 'keine-angabe';
++const r3 = (p: number) => Math.round(p * 1000) / 1000;
++/** Gelesener Wert wie felderAusLesung (p ≥ 0,5, nicht keine-angabe; mehrfache Köpfe alle Werte ab 0,5), sonst null. */
++export const gelesenL = (l: any): string[] | null => !l || l.p < 0.5 || l.wert === KA_L || (l.werte && !l.werte.length) ? null : (l.werte ?? [l.wert]);
++const bekanntL = (c: any, k: string): string[] | null => { const v = (c.m?.[k] ?? c.merkmale?.[k]) as string[] | undefined; const w = (v ?? []).filter((x) => x && x !== KA_L); return w.length ? w : null; };
++/** Art der Abweichung je Kopf: richtig, ausgelassen (bekannt belegt, Leser nichts), falsch (anderer erster Wert), zusatz (Leser nennt, bekannt leer), leer. */
++export const abweichungL = (c: any, l: any, k: string) => { const g = gelesenL(l), b = bekanntL(c, k); return !b ? (g ? 'zusatz' : 'leer') : !g ? 'ausgelassen' : b.includes(g[0]) ? 'richtig' : 'falsch'; };
++function lesungsAnfrage(c: any, L: any): MatchRequest {
++  const art = LES_ART;
++  const ersetzt = (k: string) => art === 'a1' || (art === 'ca' && abweichungL(c, L[k], k) === 'ausgelassen') || (art === 'cf' && abweichungL(c, L[k], k) === 'falsch') || art === 'c~' + k;
++  const felder: Record<string, any> = {}, vert: Record<string, Record<string, number>> = {};
++  for (const k of Object.keys(L)) {
++    if (ersetzt(k)) { const b = bekanntL(c, k); if (b) { vert[k] = { [b[0]]: 1 }; if (NEUN_L.includes(k)) felder[k] = b[0]; } continue; }
++    const l = L[k];
++    if (l?.verteilung) vert[k] = Object.fromEntries(Object.entries(l.verteilung as Record<string, number>).map(([w, p]) => [w, r3(p)]));
++    const g = gelesenL(l);
++    if (NEUN_L.includes(k) && g) felder[k] = l.werte ?? l.wert;
++  }
++  const rahmen = art !== 'c';
++  const st = c.m?.bildungsstufe?.[0], fb = c.m?.fachbereich?.[0], ke = c.m?.kette?.[0];
++  return { ...felder, merkmalsverteilung: vert,
++    ...(rahmen && st ? { bildungsstufe: st } : {}), ...(rahmen && fb && fb !== 'uebergreifend' ? { fachbereich: fb } : {}), ...(rahmen && ke ? { zieltyp: ke } : {}),
++    ...(ZEIT != null ? { zeitMin: ZEIT } : {}), ...(TEXT ? { text: TEXT } : {}) } as MatchRequest;
++}
+ function anfrage(c: { m: Record<string, string[]>; merkmale?: Record<string, string[]> }): MatchRequest {
++  { const L = LES.get((globalThis as any).__fmtFallJetzt); if (L) return lesungsAnfrage(c, L); } // LOKALER MESSPATCH (Lesung)
+   const { kette, fachbereich, ...roh } = c.m as any;
+   // Fälle aus plan_faelle.py tragen die Stundenmerkmale nur unter merkmale: auch als Feld der Anfrage geben.
+   for (const k of STUNDE) if (!(k in roh) && c.merkmale?.[k]?.length && k !== 'fachbereich') roh[k] = c.merkmale[k];
+@@ -252,6 +284,9 @@ function planen(m: any, c: { m: Record<string, string[]>; merkmale: Record<strin
+     } catch (e: any) {
+       const x = /Feld „([^“]+)“: unbekannter Wert „([^“]+)“/.exec(String(e?.message));
+       const y = /Feld „merkmale“: unbekanntes Merkmal „([^“]+)“/.exec(String(e?.message));
++      { const Lx = LES.get((globalThis as any).__fmtFallJetzt); // LOKALER MESSPATCH (Lesung): abgelehnter gelesener Wert fällt weg
++        const kx = y ? y[1] : x ? x[1].replace(/^merkmale\./, '') : null;
++        if (Lx && kx && Lx[kx]) { delete Lx[kx]; zaehl(`gelesen abgelehnt: ${kx}${x ? '=' + x[2] : ''}`); continue; } }
+       if (y) { delete c.merkmale[y[1]]; zaehl(`nicht übergeben: merkmale.${y[1]}`); continue; }
+       if (!x) throw e;
+       let [, feld, wert] = x;

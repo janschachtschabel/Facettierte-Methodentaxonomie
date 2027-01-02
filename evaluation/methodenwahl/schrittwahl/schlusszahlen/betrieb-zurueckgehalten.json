@@ -1,0 +1,248 @@
+{
+ "zweck": "Teil 4 der Schlusszahlen: 1.000 der 6.863 zurückgehaltenen Abläufe wie im Betrieb gelesen und geplant. Nur gemessen, nichts gelernt oder gewählt.",
+ "code": {
+  "app": "main 30dbf8a2 (App-Code gleich da67e185); Messung in einem Worktree auf bc95427a mit dem lokalen Messpatch messpatch-betrieb.diff (nur messen.mts)"
+ },
+ "modell": {
+  "hugging_face": "JanSchachtschabel/fmt-stundenleser-geistbert-base",
+  "revision": "b85ef6db8f13e152ff1764efb8c883ca12e769fc",
+  "variante": "fp16 (model.fp16.onnx, 252.098.874 Byte)",
+  "koepfe": 85,
+  "herkunft": "Adresse, Revision und Variante aus dem Dockerfile auf main; geladen mit ladeStundenleser des Servers, ohne Anmeldung, nicht im Repo"
+ },
+ "aufteilung": {
+  "trainingspaket": "Paket v2 vom 27.12.2026 (alles/daten.jsonl, SHA-256 f7f1563b…), nach dem die Fassung 4 trainiert wurde",
+  "trainingsfaelle": 33363,
+  "zurueckgehaltene_im_paket": 6863,
+  "davon": {
+   "test": 3441,
+   "validation": 3422
+  },
+  "schnitt_training_zurueckgehalten": 0,
+  "zurueckgehaltene_gleich_messsatz": true,
+  "modellkarte": "nennt dieselben 6.863 Abläufe als aus jedem Training und jeder Wahl herausgehalten (3.441 Test, 3.422 Validierung)"
+ },
+ "auswahl": {
+  "anzahl": 1000,
+  "aus": 6863,
+  "seed": 42,
+  "verfahren": "random.Random(42).sample über die sortierten Kennungen"
+ },
+ "lesen": {
+  "text": "Kurzanfrage (Feld „Ziel (Anfrage)“)",
+  "leseweg": "loadStundenleser und lies() des Servers; Felder wie felderAusLesung (9 Anfragefelder, p ≥ 0,5, ohne keine-angabe), alle Köpfe als merkmalsverteilung (p ≥ 0,01), gerundet wie textsignale.ts",
+  "rechner": "CPU, 4 Threads",
+  "ms_je_fall": 71,
+  "gesamtlast_cpu_prozent_gemessen": "unter 50"
+ },
+ "laeufe": {
+  "a": "bekannte Merkmale mit Text, Ablauf (Kette), Stufe und Fach vorgegeben",
+  "b": "gelesene Merkmale mit Text, Ablauf, Stufe und Fach vorgegeben",
+  "c": "wie im Betrieb: alles gelesen, die App wählt den Ablauf, Stufe und Fach"
+ },
+ "einstellung": "--leit=M1+text, Schrittwerte T1-m0.1-n0, Dauer dauer3, Merkmalsfaktoren g6/faktoren-a (wie Teil 1)",
+ "masse": {
+  "zaehlweise": "Feld plan wie PR 215; Maß 4 = Planmethoden im annotierten Ablauf / Planschritte; Maß 4s zusätzlich Lage ±0,34; passt gut = Urteil 2 / beurteilte Planmethoden; stummer Impuls = Anteil Pläne mit ihm; Kette an Abläufen mit Plan in a",
+  "bereich": "95 %, 2.000 Ziehungen über Abläufe, Seed 42, gepaart"
+ },
+ "ergebnis": {
+  "ablaeufe": 1000,
+  "a": {
+   "mass4": [
+    20.51,
+    19.33,
+    21.61
+   ],
+   "mass4s": [
+    18.93,
+    17.77,
+    20.05
+   ],
+   "passt_gut": [
+    70.69,
+    69.04,
+    72.34
+   ],
+   "abdeckung_passt_gut": 58.4,
+   "stummer_impuls": [
+    5.9,
+    4.5,
+    7.4
+   ],
+   "kette_gleich_beste": [
+    90.8,
+    89.0,
+    92.6
+   ],
+   "kette_passend": [
+    90.8,
+    89.0,
+    92.6
+   ],
+   "planschritte": 4812,
+   "ohne_plan": 92,
+   "kette_gleich_beste_mit_plan": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "kette_passend_mit_plan": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "b": {
+   "mass4": [
+    19.02,
+    17.89,
+    20.08
+   ],
+   "mass4s": [
+    17.58,
+    16.47,
+    18.63
+   ],
+   "passt_gut": [
+    70.26,
+    68.46,
+    71.91
+   ],
+   "abdeckung_passt_gut": 55.2,
+   "stummer_impuls": [
+    3.2,
+    2.2,
+    4.3
+   ],
+   "kette_gleich_beste": [
+    90.8,
+    89.0,
+    92.6
+   ],
+   "kette_passend": [
+    90.8,
+    89.0,
+    92.6
+   ],
+   "planschritte": 4817,
+   "ohne_plan": 92,
+   "kette_gleich_beste_mit_plan": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "kette_passend_mit_plan": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "c": {
+   "mass4": [
+    18.98,
+    17.9,
+    20.05
+   ],
+   "mass4s": [
+    17.64,
+    16.56,
+    18.68
+   ],
+   "passt_gut": [
+    70.04,
+    68.32,
+    71.76
+   ],
+   "abdeckung_passt_gut": 54.8,
+   "stummer_impuls": [
+    3.1,
+    2.1,
+    4.2
+   ],
+   "kette_gleich_beste": [
+    60.7,
+    57.7,
+    63.7
+   ],
+   "kette_passend": [
+    81.7,
+    79.2,
+    84.1
+   ],
+   "planschritte": 4694,
+   "ohne_plan": 102,
+   "kette_gleich_beste_mit_plan": [
+    66.85,
+    63.55,
+    69.71
+   ],
+   "kette_passend_mit_plan": [
+    89.87,
+    87.78,
+    91.74
+   ]
+  },
+  "b_gegen_a": {
+   "mass4": [
+    -1.5,
+    -2.2,
+    -0.8
+   ],
+   "mass4s": [
+    -1.35,
+    -2.0,
+    -0.71
+   ],
+   "passt_gut": [
+    -0.42,
+    -1.59,
+    0.79
+   ],
+   "stummer_impuls": [
+    -2.7,
+    -4.0,
+    -1.4
+   ],
+   "kette_passend": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "kette_gleich_a": 100.0
+  },
+  "c_gegen_a": {
+   "mass4": [
+    -1.53,
+    -2.41,
+    -0.61
+   ],
+   "mass4s": [
+    -1.29,
+    -2.12,
+    -0.44
+   ],
+   "passt_gut": [
+    -0.65,
+    -2.1,
+    0.82
+   ],
+   "stummer_impuls": [
+    -2.8,
+    -4.2,
+    -1.4
+   ],
+   "kette_passend": [
+    -9.1,
+    -10.9,
+    -7.4
+   ],
+   "kette_gleich_a": 69.8
+  },
+  "mit_plan_in_a": 908
+ },
+ "hinweise": [
+  "92 Abläufe des Elementarbereichs (B1) bekommen in allen drei Läufen keinen Plan, in c 102 (10 weitere aus B1, B2, B3, B7). Sie zählen in Maß 4 und passt gut nicht mit, weil sie keine Schritte haben; bei der Kette zählen sie in c als verfehlt.",
+  "Abdeckung von passt gut: a 58,4 %, b 55,2 %, c 54,8 %. b und c haben etwa 3,5 Punkte weniger beurteilte Planmethoden; nicht nachbeurteilt, passt gut von b und c gilt nur für den beurteilten Teil.",
+  "In a und b ist die Kette vorgegeben; dort ist Kette gleich der besten annotierten immer erfüllt."
+ ]
+}
