@@ -260,7 +260,22 @@ Kontrolle an zurückgehaltenen Fällen:
 - `FMT_ABZUG_IM_WERT` zieht jeden Abzug mal diesem Faktor vom Wert ab.
 - `FMT_PREIS_STATT_SPERRE=an` lässt nur noch sperren, was eine Methode unmöglich oder unzulässig macht: Sicherheit, Teilhabe, Technik, Stufe, Zeit, Fach, ein fehlender Gegenstand (Karikatur, Theaterszene) oder eine schon verwendete Methode. Was nur eine Arbeitsweise nennt (kreativ, Kontroverse, Debatte), kostet seinen Abzug und schließt nicht mehr aus. Dasselbe gilt für Stellung im Ablauf, Methodenfamilie und Darbietung.
 
-Keine der beiden Regeln nennt eine einzelne Methode.
+Keine der beiden Regeln nennt eine einzelne Methode. Der Grundsatz lautet: **Gesperrt wird nur, was unmöglich oder unzulässig ist. Über alles andere entscheidet der Wert.**
+
+**Training (Stufe 0),** Differenz in Punkten gegen den Stand ohne Schalter:
+
+| Fassung | WLO verwendete Methode | WLO „passt gut“, gemeinsam beurteilt | Abläufe Methode | Abläufe „passt gut“ |
+|---|---|---|---|---|
+| Abzug im Wert × 1 | −0,37 (−0,75; 0,24) | | | |
+| Abzug im Wert × 0,5 | −0,24 (−0,63; 0,20) | +0,02 (−0,18; 0,28) | **−0,17 (−0,28; −0,07)** | **−0,28 (−0,47; −0,09)** |
+| Abzug × 0,5, alle Anlässe frei | +0,24 (−0,21; 0,74) | +0,28 (0,06; 0,55) | nicht gerechnet | nicht gerechnet |
+| Abzug × 0,5, nur Arbeitsweisen frei | 0,00 (−0,40; 0,55) | +0,10 (−0,14; 0,40) | +0,55 (0,37; 0,75) | +0,11 (−0,15; 0,37) |
+| **kein Abzug, nur Arbeitsweisen frei** | **+0,37 (0,08; 0,74)** | −0,09 (−0,29; 0,18) | **+1,31 (1,07; 1,54)** | **+0,36 (0,02; 0,70)** |
+
+- **Abzüge im Wert schaden.** Je kleiner der Abzug, desto besser. Der Wert enthält schon, ob eine Methode zu Stunde und Schritt passt. Ein Abzug nach fester Regel bestraft dasselbe ein zweites Mal.
+- **Gewonnen wird durch das Aufheben der Sperren.**
+- Die Fassung mit allen Anlässen frei wurde trotz des besseren Urteils nicht weiterverfolgt. Sie brachte Theater- und Karikaturmethoden in Stunden ohne Theaterszene oder Karikatur. Der schnelle Rollenwechsel kam 27-mal in den Plan und passte zweimal.
+- Nach dem Training kamen zwei Sperren zurück, weil ein Testfall sie verlangte: Eine Bewegungsmethode stand sonst in einer Stunde zur Deckungsbeitragsrechnung. Methoden mit Bewegung brauchen weiter einen Bewegungskontext, benotende Methoden eine gefragte Leistungsüberprüfung.
 
 ### Nebenbefund: drei Anlässe ohne Wirkung
 
