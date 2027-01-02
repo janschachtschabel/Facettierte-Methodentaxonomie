@@ -1,0 +1,77 @@
+# Schlusszahlen der Methodenwahl (2.1.2027)
+
+Stand main da67e185 (nach PR 221). Nur gemessen, nichts gelernt oder gewählt. Zahlen: `evaluation/methodenwahl/schrittwahl/schlusszahlen/schlusszahlen.json`,
+Skripte: `scripts/methodenwahl/schrittwahl/schlusszahlen/`. In Klammern steht der 95-%-Bereich (2.000 Ziehungen, Seed 42), bei WLO-Beiträgen über
+Anbieter gezogen, bei Abläufen über Abläufe.
+
+## 325 echte Stunden (Prüffälle D2)
+
+Alle 325 sind WLO-Beiträge von 75 Anbietern. „Verwendete Methode“ ist der Anteil der tatsächlich verwendeten Einzelmethoden, die im Plan der App
+stehen. „Passt gut“ ist der Anteil der beurteilten Planmethoden mit dem höchsten Urteil (`claude-sonnet-5-5`).
+
+| Lauf | verwendete Methode im Plan | passt gut | beurteilt |
+|---|---:|---:|---:|
+| bekannte Merkmale, Ablauf vorgegeben | 30,6 (25,9; 36,1) | 36,5 (34,2; 39,0) | 99,4 % |
+| gelesene Merkmale (GeistBERT), Ablauf vorgegeben | 24,8 (21,1; 29,2) | 34,8 (31,8; 38,0) | 97,2 % |
+| wie im Betrieb: gelesene Merkmale, Ablauf von der App gewählt | 23,1 (20,1; 26,9) | 34,6 (31,6; 37,4) | 97,3 % |
+
+Gepaart an denselben Stunden:
+
+| Vergleich | verwendete Methode | passt gut |
+|---|---:|---:|
+| gelesen gegen bekannt | −5,8 (−9,7; −1,7) | −1,8 (−4,0; 0,4) |
+| Betrieb gegen bekannt | −7,5 (−11,9; −3,4) | −1,9 (−4,0; −0,2) |
+
+Die App verliert durch das Lesen also gesichert verwendete Methoden. Bei „passt gut“ ist der Verlust klein und nur im Betrieb knapp gesichert.
+
+Gegen den Stand von PR 215, gepaart, „passt gut“ aus dem gemeinsamen Urteil alter und neuer Methoden:
+
+| Lauf | geänderte Pläne | verwendete Methode | passt gut |
+|---|---:|---:|---:|
+| bekannt | 163 | 0,0 (−1,2; 1,7) | +2,1 (0,9; 3,4) |
+| gelesen, Ablauf vorgegeben | 127 | +1,3 (0,2; 2,4) | +1,5 (0,2; 2,4) |
+| Betrieb | 110 | +1,3 (0,4; 2,3) | +1,6 (0,5; 2,6) |
+
+## 6.863 zurückgehaltene Abläufe
+
+Synthetische Abläufe, die nie zum Lernen oder Wählen dienten, mit bekannten Merkmalen und Text. „Kommt vor“: Planmethode steht auch im Ablauf.
+„An ähnlicher Stelle“: dazu höchstens 0,34 der Stundenlänge daneben.
+
+| Zählweise | kommt vor | an ähnlicher Stelle | passt gut | beurteilt |
+|---|---:|---:|---:|---:|
+| wie in den früheren Berichten | 20,5 (20,1; 20,9) | 18,9 (18,5; 19,3) | 69,6 (68,9; 70,2) | 58,6 % |
+| ohne Wiederkehrrituale außerhalb der Stundenzeit | 23,2 (22,8; 23,7) | 21,6 (21,2; 22,1) | 71,9 (71,2; 72,5) | 64,0 % |
+
+Gegen PR 215 (frühere Zählweise, gepaart): kommt vor +2,0 (1,8; 2,2), an ähnlicher Stelle +1,6 (1,5; 1,8), passt gut +1,2 (0,9; 1,5).
+
+## Großformen
+
+Anteil der verwendeten Großformen (Projekt, Stationenlernen …) unter den ersten drei von 89, je Beitrag gemittelt. „Vorschlag der App“ zählt die drei
+angezeigten Großformen nach ihren Filtern (Rahmen, Fach, Stufe, Verneinung) und den Plan.
+
+| Satz | Fälle | unter den ersten drei | Vorschlag der App |
+|---|---:|---:|---:|
+| WLO-Beiträge, bekannte Merkmale | 208 | 78,8 (74,2; 86,0) | 66,6 (61,8; 74,0) |
+| Prüffälle, bekannt | 44 | 80,7 (65,6; 91,9) | 68,2 (51,8; 83,3) |
+| Prüffälle, gelesen, Ablauf vorgegeben | 44 | 59,1 (46,0; 78,8) | 58,0 (44,6; 78,8) |
+| Prüffälle, Betrieb | 44 | 52,3 (40,0; 71,9) | 53,4 (41,2; 72,2) |
+
+- Gepaart gegen bekannt verliert der Rang −21,6 (−31,0; −4,2) mit gelesenen Merkmalen und −28,4 (−38,2; −11,1) im Betrieb. Beim Vorschlag der App ist
+  der Verlust nicht gesichert (−10,2 und −14,8).
+- Am 29.12. lag der Abstand bei −1,1. Damals rechnete ein eigenes Skript, das gelesene Werte voll statt mit ihrer Wahrscheinlichkeit zählte, heute
+  rechnet der Code der App. Die Ursache wird in einer eigenen Zerlegung geprüft. Bis dahin sind beide Stände nicht vergleichbar.
+- Mit 44 Fällen sind die Bereiche weit.
+- Die 80,3 % vom 29.12. stammen ebenfalls aus 208 Beiträgen mit Großform (so auch im Einflussbericht vom 29.12.). Die Angabe 1.674 ist die Zahl aller Beiträge.
+
+## Nicht neu gemessen
+
+- **Nachbildungstest** (26.12., 458 WLO-Stunden, 3.395 Abläufe): Die WLO-Stunden gehören zu den gesperrten Testfällen für die eine Schlussmessung.
+  Der Wert bleibt mit Datum stehen, die Methodenwahl hat sich seither geändert.
+- **Zurückgehaltene Abläufe wie im Betrieb:** Es fehlt ein Lauf mit gelesenen Merkmalen.
+
+## Grenzen
+
+- „Bekannt“ heißt von Sprachmodellen annotiert, nicht von Menschen geprüft. Auch „passt gut“ ist das Urteil eines Sprachmodells.
+- Die 325 Stunden sind kreuzvalidiert, nicht unberührt: Gemessen wurde mit Tabellen ohne die jeweilige Falte, an denselben Stunden wurden aber Regeln
+  geprüft. Die 6.863 Abläufe sind beim Lernen unberührt, wurden aber für mehrere Kontrollmessungen genutzt.
+- „Passt gut“ lässt sich nur innerhalb derselben Messung vergleichen, nicht zwischen den echten Stunden und den Abläufen.
