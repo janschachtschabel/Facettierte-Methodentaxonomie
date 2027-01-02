@@ -1,0 +1,191 @@
+{
+ "hinweis": "Kontrolle M2a (FMT_REFLEXION_METAKOGNITIV=an), M2b (FMT_DOPPELTE_INSTRUKTION=1.5) und beide zusammen gegen b4662496 ohne Schalter (= da76d36d). D2: 325 Beiträge, Schritt 1 mit Text, Schritt 2 Leser C und D; passt gut gemeinsam beurteilt (alle Methoden von Basis und Fassungen eines geänderten Beitrags in einem Aufruf, claude-sonnet-5-5). Zurückgehaltene Abläufe: 6.863, Urteile der Nachbewertung. Werte: Differenz in Punkten [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen nach Anbieter bzw. Ablauf.",
+ "d2_text": {
+  "M2a": {
+   "geaendert": 60,
+   "mass1": [
+    0.0,
+    -0.87,
+    1.22
+   ],
+   "passt_gut_gemeinsam": [
+    0.44,
+    0.0,
+    0.93
+   ],
+   "passt_gut_bisher": [
+    0.24,
+    -0.1,
+    0.73
+   ]
+  },
+  "M2b": {
+   "geaendert": 7,
+   "mass1": [
+    0.21,
+    0.0,
+    0.96
+   ],
+   "passt_gut_gemeinsam": [
+    0.47,
+    0.13,
+    0.94
+   ],
+   "passt_gut_bisher": [
+    0.34,
+    0.0,
+    1.03
+   ]
+  },
+  "M2a_M2b": {
+   "geaendert": 66,
+   "mass1": [
+    0.21,
+    -0.74,
+    1.76
+   ],
+   "passt_gut_gemeinsam": [
+    0.91,
+    0.29,
+    1.61
+   ],
+   "passt_gut_bisher": [
+    0.58,
+    0.06,
+    1.44
+   ]
+  }
+ },
+ "d2_leser_C": {
+  "M2a": {
+   "geaendert": 56,
+   "mass1": [
+    0.43,
+    0.0,
+    1.4
+   ],
+   "passt_gut_gemeinsam": [
+    0.33,
+    -0.13,
+    0.72
+   ]
+  },
+  "M2b": {
+   "geaendert": 7,
+   "mass1": [
+    0.21,
+    0.0,
+    0.53
+   ],
+   "passt_gut_gemeinsam": [
+    0.14,
+    0.0,
+    0.38
+   ]
+  },
+  "M2a_M2b": {
+   "geaendert": 62,
+   "mass1": [
+    0.64,
+    0.0,
+    1.47
+   ],
+   "passt_gut_gemeinsam": [
+    0.48,
+    -0.03,
+    0.97
+   ]
+  }
+ },
+ "d2_leser_D": {
+  "M2a": {
+   "geaendert": 44,
+   "mass1": [
+    0.21,
+    0.0,
+    0.85
+   ],
+   "passt_gut_gemeinsam": [
+    0.23,
+    -0.3,
+    0.61
+   ]
+  },
+  "M2b": {
+   "geaendert": 9,
+   "mass1": [
+    0.21,
+    0.0,
+    0.53
+   ],
+   "passt_gut_gemeinsam": [
+    0.15,
+    0.0,
+    0.38
+   ]
+  },
+  "M2a_M2b": {
+   "geaendert": 52,
+   "mass1": [
+    0.43,
+    0.0,
+    1.05
+   ],
+   "passt_gut_gemeinsam": [
+    0.38,
+    -0.22,
+    0.87
+   ]
+  }
+ },
+ "zurueckgehalten": {
+  "M2a": {
+   "geaendert": 318,
+   "mass4": [
+    0.03,
+    -0.01,
+    0.06
+   ],
+   "passt_gut": [
+    -0.02,
+    -0.09,
+    0.05
+   ]
+  },
+  "M2b": {
+   "geaendert": 228,
+   "mass4": [
+    0.08,
+    0.04,
+    0.12
+   ],
+   "passt_gut": [
+    0.15,
+    0.08,
+    0.23
+   ]
+  },
+  "M2a_M2b": {
+   "geaendert": 542,
+   "mass4": [
+    0.1,
+    0.05,
+    0.16
+   ],
+   "passt_gut": [
+    0.14,
+    0.03,
+    0.24
+   ],
+   "vielfalt": [
+    240,
+    237
+   ],
+   "zwei_darbietungen_prozent": [
+    0.4,
+    3.4
+   ]
+  }
+ },
+ "stummer_impuls": "in keiner Fassung verändert"
+}
