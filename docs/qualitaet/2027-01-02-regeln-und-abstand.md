@@ -172,3 +172,19 @@ Bessere Gewichte schließen also etwa ein Drittel des Abstands durch die Ordnung
 ### Praxis und Vielfaltsregeln
 
 In 57,5 % der 3.000 Trainingsabläufe kommt dieselbe Methode in zwei Phasen vor, meist Sozialformen und Rahmen wie Partnerarbeit, Fallstudie oder Exit-Ticket. Die App wiederholt in höchstens 0,2 % der Pläne. Zwei verschiedene Darbietungen der Lehrkraft stehen in 8,8 % der Abläufe und 0,7 % der WLO-Beiträge, in der App in 0,7 und 0,2 %.
+
+### Obergrenze des Maßes
+
+Was Sonnet zuerst mit „passt gut“ beurteilt, bestätigt es beim zweiten Mal zu 82,8 % (87 Paare), Opus zu 77,2 % (145 Paare). Umgekehrt werden rund 30 % der zuerst nicht guten Paare beim zweiten Mal gut. 90 % „passt gut“ sind mit einem einzelnen Urteil deshalb kaum erreichbar, auch nicht für einen sehr guten Plan. Fehlerfreier wäre das Maß erst mit mehreren Urteilen je Paar oder mit Urteilen von Lehrkräften.
+
+### Verworfen: Schrittmerkmale drei- bis fünfmal so stark
+
+Das additive Modell legte nahe, die gelernten Schrittmerkmale fünfmal so stark und den Phasenwert viel schwächer zu zählen. Im ganzen Plan hält das nicht (Differenz in Punkten):
+
+| Fassung | WLO verwendete Methode | WLO „passt gut“ | Abläufe Methode | Abläufe „passt gut“ | stummer Impuls, WLO |
+|---|---|---|---|---|---|
+| Schritt ×5 | −3,0 (−4,1; −2,0) | −2,0 (−3,0; −1,2) | +0,3 (0,02; 0,6) | +0,8 (0,3; 1,4) | +4,2 |
+| Schritt ×5, Phasenwert schwach | −2,7 (−3,7; −1,6) | −2,2 (−3,4; −1,1) | −0,1 n. s. | +0,4 n. s. | +5,7 |
+| Schritt ×3, Phasenwert schwach | −0,7 (−1,8; 0,5) | −0,8 (−1,5; −0,2) | +0,1 n. s. | +0,1 n. s. | +2,8 |
+
+Neu in die Pläne kamen Methoden, die zum Namen des Schritts passen, aber nicht zur Stunde: Lückentext (9 % passen gut) und Versuchsplanung (8 %). Heraus fielen Experimente (95 %). **Ein Gewinn bei der Wahl je Schritt sagt den Gewinn im ganzen Plan nicht voraus.** Gemessen werden muss immer der ganze Plan.
