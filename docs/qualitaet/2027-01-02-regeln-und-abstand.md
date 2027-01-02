@@ -275,7 +275,23 @@ Keine der beiden Regeln nennt eine einzelne Methode. Der Grundsatz lautet: **Ges
 - **Abzüge im Wert schaden.** Je kleiner der Abzug, desto besser. Der Wert enthält schon, ob eine Methode zu Stunde und Schritt passt. Ein Abzug nach fester Regel bestraft dasselbe ein zweites Mal.
 - **Gewonnen wird durch das Aufheben der Sperren.**
 - Die Fassung mit allen Anlässen frei wurde trotz des besseren Urteils nicht weiterverfolgt. Sie brachte Theater- und Karikaturmethoden in Stunden ohne Theaterszene oder Karikatur. Der schnelle Rollenwechsel kam 27-mal in den Plan und passte zweimal.
-- Nach dem Training kamen zwei Sperren zurück, weil ein Testfall sie verlangte: Eine Bewegungsmethode stand sonst in einer Stunde zur Deckungsbeitragsrechnung. Methoden mit Bewegung brauchen weiter einen Bewegungskontext, benotende Methoden eine gefragte Leistungsüberprüfung.
+
+**Woher der Gewinn kommt.** Für jede Methode, die neu in einen Plan kam, wurde festgehalten, welche Sperre sie vorher ausschloss (3.000 Abläufe, Fassung ohne Abzug):
+
+| aufgehobene Sperre | neue Methoden | davon im Ablauf | Anteil am Maß (Punkte) |
+|---|---|---|---|
+| Stellung im Ablauf | 283 | 239 | +1,63 |
+| Arbeitsweise (kreativ, Kontroverse, Debatte) | 288 | 11 | +0,07 |
+| Diskurs in der Praxis, Bewegung, Familie, Benotung, zweite Darbietung | 72 | 7 | +0,04 |
+| keine, Folge anderer Änderungen | 163 | 12 | +0,08 |
+| verdrängte Treffer | | −77 | etwa −0,5 |
+
+- **Der Gewinn ist zum Teil ein Zählfehler des Maßes.** Er stammt fast allein vom Exit-Ticket. Es kam 285-mal neu in den Plan, aber nie an die letzte Stelle. Das Maß fragt nur, ob eine Methode im Ablauf vorkommt, und nicht, an welcher Stelle.
+- **Die freigegebenen Arbeitsweisen bringen vor allem Brainstorming** (227-mal). Im Ablauf kommt es in 5 % dieser Fälle vor, „passt gut“ gilt für 30 %, an WLO für 16 %.
+
+**Entscheidung: verworfen,** obwohl die Fassung nach den vorher festgelegten Zahlen in die Kontrolle durfte. Sie wurde vor dem Ende der Kontrolle abgebrochen, Kontrollzahlen gibt es dafür nicht. Ein Testfall sprach ebenfalls dagegen: Eine Bewegungsmethode stand in einer Stunde zur Deckungsbeitragsrechnung.
+
+**Folgen für das Messen:** Ab hier zählt an den Abläufen zusätzlich ein stellungsbewusstes Maß. Eine Methode gilt nur als getroffen, wenn ihre Stellung im Plan um höchstens ein Drittel der Stunde von der im Ablauf abweicht.
 
 ### Nebenbefund: drei Anlässe ohne Wirkung
 
