@@ -328,6 +328,21 @@ Der stumme Impuls bleibt gleich, die Zahl verschiedener Methoden steigt von 237 
 
 Sieben Methoden sind als unpassend eingetragen, wenn Lernende Unterstützte Kommunikation nutzen (4), wenn sie schlecht hören (2) oder wenn das Thema sensibel ist (1). Den drei Anlässen fehlte im Vokabular das Gewicht, die Einträge wirkten also nicht. Sie haben jetzt das übliche Gewicht von 3,2 und sperren. Das ist eine Fehlerbehebung zur Teilhabe und keine gemessene Verbesserung: In den Messdaten kommen diese Anlässe kaum vor. Ein Test prüft ab jetzt, dass jeder Anlass wirkt, den eine Methode als unpassend nennt.
 
+## Merkmalsgewichte mit Vorzeichenregel
+
+**Befund.** Jedes der 99 Elementmerkmale hat zwei gelernte Gewichte: eines für Passung zwischen Anfrage und Methode, eines für Widerspruch. Der Bedeutung nach müsste Passung den Wert erhöhen und Widerspruch ihn senken. Bei rund drei Vierteln der Merkmale (71 bis 76 je Falte) hat mindestens eines der beiden Gewichte das umgekehrte Vorzeichen.
+
+**Versuch.** Die Gewichte wurden neu gelernt, mit der Vorgabe Passung mindestens 0 und Widerspruch höchstens 0. Danach stimmen alle Vorzeichen. Dafür fallen 52 bis 54 Merkmale ganz auf 0, es wirken also nur noch 45 bis 47.
+
+| Quelle | geänderte Pläne | Methode | „passt gut“ | stummer Impuls |
+|---|---|---|---|---|
+| WLO (1.113) | 359 | +0,49 (−0,31; 1,56) | −0,05 (−0,50; 0,49), gemeinsam beurteilt | −0,36 n. s. |
+| Abläufe (3.000) | 745 | +0,03 (−0,17; 0,24) | −0,23 (−0,58; 0,13) | −1,63 (−2,10; −1,13) |
+
+**Entscheidung: nicht eingebaut.** Weder die Methode noch das Urteil werden gesichert besser, und gut die Hälfte der Merkmale hätte keine Wirkung mehr. Eine Kontrolle gab es deshalb nicht.
+
+**Was daraus folgt.** Rund ein Drittel der Pläne an WLO und ein Viertel an den Abläufen ändern sich, ohne dass sich die Güte messbar bewegt. Viele Methoden sind für eine Stunde also nach diesen Maßen gleichwertig. Ein einzelnes Merkmalsgewicht darf man deshalb nicht als Beleg lesen, dass dieses Merkmal für oder gegen eine Methode spricht: Merkmale hängen zusammen, und ein Gewicht kann ein anderes ausgleichen.
+
 ## Gesamtwirkung aller Regeln
 
 Verglichen sind der Stand vor und nach allen eingebauten Regeln, nicht die Summe der einzelnen Messungen.
