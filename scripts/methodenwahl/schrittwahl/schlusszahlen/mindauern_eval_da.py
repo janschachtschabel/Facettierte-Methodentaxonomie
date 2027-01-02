@@ -8,7 +8,7 @@ D, HW, VW, HA, VA, SW, SA, U, AUS = sys.argv[1:]
 z = lambda p, S: {d['fall']: d for d in map(json.loads, open(p, encoding='utf8')) if d['fall'] in S}
 G = {d['fall']: {k: int(v) for k, v in d['phasen'][0]['u'].items()} for d in map(json.loads, open(U, encoding='utf8'))}
 SW, SA = set(json.load(open(SW))), set(json.load(open(SA)))
-STUFE_A = {'B2': 'primar', 'B3': 'sek1', 'B4': 'berufsbildung', 'B5': 'sek2', 'B6': 'hochschule', 'B7': 'erwachsenenbildung'}
+STUFE_A = {'B2': 'primar', 'B3': 'erwachsenenbildung', 'B4': 'berufsbildung', 'B5': 'sek2', 'B6': 'sek1', 'B7': 'hochschule'}
 VER = {}
 for l in open(D + '/faelle.jsonl', encoding='utf8'):
     d = json.loads(l)
