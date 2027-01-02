@@ -1,0 +1,222 @@
+{
+ "zweck": "Stummer Impuls in der Beruflichen Bildung bei 45 Minuten: wo er steht und warum die übrigen Kandidaten des Schritts nicht gewählt werden. Nur gezählt, nichts geändert.",
+ "faelle": "die 300 Trainingsabläufe der Beruflichen Bildung aus H1 berichtigt (Seed 42), Variante 45 Minuten; die Pläne sind mit denen aus H1 berichtigt identisch (300 von 300). Die Aufgabe nannte 298: das sind die Fälle mit angenommener Zeit, hier sind alle 300 gezählt (2 davon ohne Zeitannahme bzw. als Einzelphase, keiner mit stummem Impuls).",
+ "aufbau": "messen.mts wie H1 berichtigt (--zsatz=train, --text-ohne-zeit, M1+text+st45, planeAblauf), dazu FMT_SCHRITTSPUR=1 und FMT_MESS_SCHRITTE=1; lokaler Messpunkt in zuordnung.ts hinter der Wahl jedes Schritts (messpatch-stummer-impuls.diff, gehört nicht zur App). Gezählt wird der letzte Durchlauf der gewählten Kette, dessen Methoden dem Plan entsprechen.",
+ "gruende_erklaert": {
+  "schrittzeit": "länger als die Zeit des Schritts",
+  "zeit": "länger als die ganze Stunde",
+  "zurueckgestellt": "vom Kontextfilter nach hinten gestellt",
+  "fremd_fach": "gehört zu einem anderen Fachbereich",
+  "technik": "braucht Technik, die nicht genannt ist",
+  "raum": "braucht einen Raum, der fehlt",
+  "taxonomie": "Konflikt mit der Taxonomie der Anfrage",
+  "warnt": "Warnung zur Anfrage",
+  "stark": "starke Methode ohne Anlass",
+  "gegenbeleg": "Gegenbeleg im Text",
+  "verletzt an dieser Stelle eine Regel des Ablaufs": "versucht und verworfen (Regel des Ablaufs)",
+  "erreicht hier das Ziel des Schritts nicht": "versucht und verworfen (Ziel des Schritts)",
+  "ohne Grund, nur später in der Folge (Regeln und Wert)": "kein Sperrgrund, steht nur hinter der gewählten Methode"
+ },
+ "ergebnis": {
+  "plaene": 300,
+  "mit_stummer_impuls": 98,
+  "ohne_zuordenbaren_lauf": 0,
+  "ort_kette_schritt_rolle_funktion": {
+   "vollstaendige-handlung | h1 | rand | orientierung": 48,
+   "anwendung-sicherung-transfer | ast1 | rand | orientierung": 14,
+   "abgleich-einzelpruefung | aepr1 | rand | orientierung": 12,
+   "direkte-instruktion | di1 | rand | orientierung": 7,
+   "produktion | pd1 | rand | orientierung": 6,
+   "fertigkeit-bewegung | b1 | rand | orientierung": 4,
+   "simulation | si1 | rand | orientierung": 3,
+   "kooperatives-lernen | ko1 | rand | orientierung": 3,
+   "faktenwissen | f1 | rand | orientierung": 1
+  },
+  "minuten_des_schritts": {
+   "5": 97,
+   "10": 1
+  },
+  "zeit_des_schritts_laut_budget": {
+   "5": 94,
+   "6": 4
+  },
+  "platz_in_der_folge": {
+   "1": 57,
+   "2": 36,
+   "3": 5
+  },
+  "kandidaten_je_schritt": {
+   "mittel": 151.3,
+   "min": 82,
+   "max": 244
+  },
+  "gruende_der_uebrigen_kandidaten": {
+   "schrittzeit": 6849,
+   "ohne Grund, nur später in der Folge (Regeln und Wert)": 4398,
+   "zurueckgestellt": 3921,
+   "fremd_fach": 3347,
+   "zeit": 1961,
+   "technik": 1229,
+   "raum": 1088,
+   "taxonomie": 396,
+   "warnt": 170,
+   "stark": 137,
+   "gegenbeleg": 122,
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 27,
+   "erreicht hier das Ziel des Schritts nicht": 19
+  },
+  "kandidaten_nach_zahl_der_gruende": {
+   "0": 4398,
+   "1": 4322,
+   "2": 3514,
+   "3 und mehr": 2495
+  },
+  "gruende_vor_der_wahl_verworfen": {
+   "verletzt an dieser Stelle eine Regel des Ablaufs": 27,
+   "erreicht hier das Ziel des Schritts nicht": 19
+  },
+  "gruende_nach_der_wahl": {
+   "schrittzeit": 6849,
+   "zurueckgestellt": 3921,
+   "fremd_fach": 3347,
+   "zeit": 1961,
+   "technik": 1229,
+   "raum": 1088,
+   "taxonomie": 396,
+   "warnt": 170,
+   "stark": 137,
+   "gegenbeleg": 122
+  },
+  "zehn_beste_mit_nur_einem_grund": [
+   {
+    "methode": "rollenskript-leitfaden",
+    "faelle_im_schritt": 98,
+    "faelle_mit_nur_einem_grund": 18,
+    "grund": "verletzt an dieser Stelle eine Regel des Ablaufs",
+    "gruende": {
+     "verletzt an dieser Stelle eine Regel des Ablaufs": 18
+    },
+    "wert_mittel": 12.818,
+    "wert_stummer_impuls_mittel": 10.68,
+    "anteil_wert_ueber_stummer_impuls": 100.0
+   },
+   {
+    "methode": "debriefing-deroling",
+    "faelle_im_schritt": 41,
+    "faelle_mit_nur_einem_grund": 1,
+    "grund": "verletzt an dieser Stelle eine Regel des Ablaufs",
+    "gruende": {
+     "verletzt an dieser Stelle eine Regel des Ablaufs": 1
+    },
+    "wert_mittel": 10.561,
+    "wert_stummer_impuls_mittel": 9.584,
+    "anteil_wert_ueber_stummer_impuls": 100.0
+   },
+   {
+    "methode": "kontrastvergleich",
+    "faelle_im_schritt": 41,
+    "faelle_mit_nur_einem_grund": 1,
+    "grund": "verletzt an dieser Stelle eine Regel des Ablaufs",
+    "gruende": {
+     "verletzt an dieser Stelle eine Regel des Ablaufs": 1
+    },
+    "wert_mittel": 10.408,
+    "wert_stummer_impuls_mittel": 10.172,
+    "anteil_wert_ueber_stummer_impuls": 100.0
+   },
+   {
+    "methode": "partnerarbeit",
+    "faelle_im_schritt": 41,
+    "faelle_mit_nur_einem_grund": 4,
+    "grund": "verletzt an dieser Stelle eine Regel des Ablaufs",
+    "gruende": {
+     "verletzt an dieser Stelle eine Regel des Ablaufs": 4
+    },
+    "wert_mittel": 10.261,
+    "wert_stummer_impuls_mittel": 9.553,
+    "anteil_wert_ueber_stummer_impuls": 100.0
+   },
+   {
+    "methode": "brainstorming",
+    "faelle_im_schritt": 98,
+    "faelle_mit_nur_einem_grund": 97,
+    "grund": "zurueckgestellt",
+    "gruende": {
+     "zurueckgestellt": 94,
+     "erreicht hier das Ziel des Schritts nicht": 3
+    },
+    "wert_mittel": 9.63,
+    "wert_stummer_impuls_mittel": 10.012,
+    "anteil_wert_ueber_stummer_impuls": 39.2
+   },
+   {
+    "methode": "ankerfall",
+    "faelle_im_schritt": 98,
+    "faelle_mit_nur_einem_grund": 97,
+    "grund": "schrittzeit",
+    "gruende": {
+     "schrittzeit": 97
+    },
+    "wert_mittel": 9.208,
+    "wert_stummer_impuls_mittel": 10.024,
+    "anteil_wert_ueber_stummer_impuls": 38.1
+   },
+   {
+    "methode": "tps",
+    "faelle_im_schritt": 98,
+    "faelle_mit_nur_einem_grund": 14,
+    "grund": "erreicht hier das Ziel des Schritts nicht",
+    "gruende": {
+     "erreicht hier das Ziel des Schritts nicht": 14
+    },
+    "wert_mittel": 8.818,
+    "wert_stummer_impuls_mittel": 8.368,
+    "anteil_wert_ueber_stummer_impuls": 100.0
+   },
+   {
+    "methode": "lehrgespraech",
+    "faelle_im_schritt": 40,
+    "faelle_mit_nur_einem_grund": 39,
+    "grund": "schrittzeit",
+    "gruende": {
+     "schrittzeit": 39
+    },
+    "wert_mittel": 8.329,
+    "wert_stummer_impuls_mittel": 11.075,
+    "anteil_wert_ueber_stummer_impuls": 0.0
+   },
+   {
+    "methode": "soziometrie-aufstellung",
+    "faelle_im_schritt": 98,
+    "faelle_mit_nur_einem_grund": 3,
+    "grund": "zurueckgestellt",
+    "gruende": {
+     "zurueckgestellt": 2,
+     "erreicht hier das Ziel des Schritts nicht": 1
+    },
+    "wert_mittel": 8.16,
+    "wert_stummer_impuls_mittel": 11.046,
+    "anteil_wert_ueber_stummer_impuls": 33.3
+   },
+   {
+    "methode": "demonstration-nachmachen",
+    "faelle_im_schritt": 41,
+    "faelle_mit_nur_einem_grund": 3,
+    "grund": "verletzt an dieser Stelle eine Regel des Ablaufs",
+    "gruende": {
+     "verletzt an dieser Stelle eine Regel des Ablaufs": 3
+    },
+    "wert_mittel": 8.034,
+    "wert_stummer_impuls_mittel": 7.773,
+    "anteil_wert_ueber_stummer_impuls": 100.0
+   }
+  ]
+ },
+ "hinweise": [
+  "Der stumme Impuls steht in 98 von 300 Plänen, immer im ersten Schritt (Rand, Funktion Orientierung), zu 49 % in der vollständigen Handlung (h1 „Auftrag analysieren, informieren“).",
+  "Dieser Schritt bekommt bei 45 Minuten fast immer 5 Minuten (97 von 98). Von im Mittel 151 Kandidaten sind die meisten dafür zu lang (schrittzeit 6.849 Nennungen).",
+  "Der stumme Impuls ist in 57 Fällen der erste, in 36 der zweite, in 5 der dritte Kandidat der Folge. Vor ihm wurden nur wenige Methoden versucht und verworfen (27 wegen einer Regel des Ablaufs, 19 weil sie das Ziel des Schritts nicht erreichen).",
+  "Mit nur einem Grund und höherem Wert als der stumme Impuls scheitern vor allem rollenskript-leitfaden (18 Fälle, Regel des Ablaufs), brainstorming (94 Fälle zurückgestellt, Wert in 39 % über dem stummen Impuls) und ankerfall (97 Fälle, nur zu lang für 5 Minuten, Wert in 38 % darüber).",
+  "Werte sind die Werte der Schrittwahl (wertHier); der Vergleich mit dem stummen Impuls ist je Fall gepaart."
+ ]
+}
