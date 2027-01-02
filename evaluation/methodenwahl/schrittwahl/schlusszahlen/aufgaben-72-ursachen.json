@@ -1,0 +1,559 @@
+{
+ "zweck": "Auftrag 7.2: Ursachen der nicht abgedeckten Phasen aus der Einordnung gegen den heutigen Katalog (einordnen72, claude-sonnet-5-5, Stapel 30).",
+ "erklaerung": "Ursache je Phase, in dieser Reihenfolge: (iv) organisatorisch (Pause, Aufräumen, Gruppen bilden …); (v) keine Methode passt; (iii) passende Methode da, aber ihre Mindestdauer liegt über der Phasenzeit; (ii) passende Methode ist eine der 29 neuen (seit 24.12.); (i) passende Methode war schon im Katalog, nur nicht zugeordnet. Passung entspricht und ähnlich getrennt ausgewiesen. Abläufe: Stichprobe je Zelle Stufe × Fachbereich × Aufgabe, hochgerechnet mit der Zahl der nicht abgedeckten Phasen der Zelle (Gewicht = Phasen der Zelle / eingeordnete Phasen der Zelle); Gegenproben und WLO ungewichtet. Nur Trainingsdaten.",
+ "eingeordnet": 5127,
+ "eingabe": 5127,
+ "ablaeufe_luecken_hochgerechnet": {
+  "phasen": 4211,
+  "gewicht": 48668.0,
+  "anteil": {
+   "i_nur_nicht_zugeordnet": 36.9,
+   "ii_neue_29": 3.5,
+   "iii_zu_lang": 17.1,
+   "iv_organisatorisch": 16.4,
+   "v_wirkliche_luecke": 26.1
+  },
+  "davon_entspricht": {
+   "i_nur_nicht_zugeordnet": 13.0,
+   "ii_neue_29": 1.6,
+   "iii_zu_lang": 3.3
+  }
+ },
+ "ablaeufe_luecken_stichprobe": {
+  "phasen": 4211,
+  "gewicht": 4211.0,
+  "anteil": {
+   "i_nur_nicht_zugeordnet": 42.2,
+   "ii_neue_29": 3.5,
+   "iii_zu_lang": 19.0,
+   "iv_organisatorisch": 10.4,
+   "v_wirkliche_luecke": 24.9
+  },
+  "davon_entspricht": {
+   "i_nur_nicht_zugeordnet": 15.6,
+   "ii_neue_29": 1.5,
+   "iii_zu_lang": 3.8
+  }
+ },
+ "gegenproben": {
+  "leer_kandidat_passt_gut": {
+   "phasen": 300,
+   "gewicht": 300.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 52.3,
+    "ii_neue_29": 1.0,
+    "iii_zu_lang": 30.0,
+    "iv_organisatorisch": 1.7,
+    "v_wirkliche_luecke": 15.0
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 16.3,
+    "ii_neue_29": 0.3,
+    "iii_zu_lang": 5.3
+   }
+  },
+  "vorhanden_passt_gut": {
+   "phasen": 200,
+   "gewicht": 200.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 67.0,
+    "ii_neue_29": 2.5,
+    "iii_zu_lang": 28.5,
+    "iv_organisatorisch": 0.0,
+    "v_wirkliche_luecke": 2.0
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 42.5,
+    "ii_neue_29": 1.0,
+    "iii_zu_lang": 6.0
+   }
+  }
+ },
+ "wlo": {
+  "phasen": 416,
+  "gewicht": 416.0,
+  "anteil": {
+   "i_nur_nicht_zugeordnet": 43.8,
+   "ii_neue_29": 2.9,
+   "iii_zu_lang": 1.4,
+   "iv_organisatorisch": 20.7,
+   "v_wirkliche_luecke": 31.2
+  },
+  "davon_entspricht": {
+   "i_nur_nicht_zugeordnet": 9.6,
+   "ii_neue_29": 1.0,
+   "iii_zu_lang": 0.2
+  }
+ },
+ "je_stufe": {
+  "berufsbildung": {
+   "phasen": 102,
+   "gewicht": 7615.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 28.5,
+    "ii_neue_29": 0.0,
+    "iii_zu_lang": 17.8,
+    "iv_organisatorisch": 28.1,
+    "v_wirkliche_luecke": 25.6
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 13.1,
+    "ii_neue_29": 0.0,
+    "iii_zu_lang": 4.0
+   }
+  },
+  "elementar": {
+   "phasen": 605,
+   "gewicht": 5500.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 17.4,
+    "ii_neue_29": 3.7,
+    "iii_zu_lang": 29.3,
+    "iv_organisatorisch": 8.1,
+    "v_wirkliche_luecke": 41.5
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 2.6,
+    "ii_neue_29": 0.7,
+    "iii_zu_lang": 6.2
+   }
+  },
+  "erwachsenenbildung": {
+   "phasen": 703,
+   "gewicht": 11302.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 37.8,
+    "ii_neue_29": 4.7,
+    "iii_zu_lang": 12.6,
+    "iv_organisatorisch": 23.1,
+    "v_wirkliche_luecke": 21.9
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 12.4,
+    "ii_neue_29": 3.3,
+    "iii_zu_lang": 1.8
+   }
+  },
+  "hochschule": {
+   "phasen": 574,
+   "gewicht": 4920.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 41.6,
+    "ii_neue_29": 6.4,
+    "iii_zu_lang": 22.0,
+    "iv_organisatorisch": 12.1,
+    "v_wirkliche_luecke": 17.9
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 14.0,
+    "ii_neue_29": 2.3,
+    "iii_zu_lang": 4.5
+   }
+  },
+  "primar": {
+   "phasen": 739,
+   "gewicht": 6599.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 44.2,
+    "ii_neue_29": 3.4,
+    "iii_zu_lang": 17.1,
+    "iv_organisatorisch": 10.3,
+    "v_wirkliche_luecke": 25.0
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 16.1,
+    "ii_neue_29": 0.7,
+    "iii_zu_lang": 2.4
+   }
+  },
+  "sek1": {
+   "phasen": 765,
+   "gewicht": 6675.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 45.8,
+    "ii_neue_29": 4.3,
+    "iii_zu_lang": 14.2,
+    "iv_organisatorisch": 10.8,
+    "v_wirkliche_luecke": 24.9
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 14.9,
+    "ii_neue_29": 2.6,
+    "iii_zu_lang": 3.3
+   }
+  },
+  "sek2": {
+   "phasen": 723,
+   "gewicht": 6057.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 42.0,
+    "ii_neue_29": 2.5,
+    "iii_zu_lang": 12.9,
+    "iv_organisatorisch": 12.8,
+    "v_wirkliche_luecke": 29.8
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 17.1,
+    "ii_neue_29": 0.8,
+    "iii_zu_lang": 2.7
+   }
+  }
+ },
+ "je_fachbereich": {
+  "aesthetik": {
+   "phasen": 562,
+   "gewicht": 3977.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 29.9,
+    "ii_neue_29": 2.8,
+    "iii_zu_lang": 17.6,
+    "iv_organisatorisch": 13.3,
+    "v_wirkliche_luecke": 36.4
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 8.6,
+    "ii_neue_29": 1.1,
+    "iii_zu_lang": 3.4
+   }
+  },
+  "beruf-praxis": {
+   "phasen": 97,
+   "gewicht": 7610.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 28.5,
+    "ii_neue_29": 0.0,
+    "iii_zu_lang": 17.8,
+    "iv_organisatorisch": 28.1,
+    "v_wirkliche_luecke": 25.6
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 13.0,
+    "ii_neue_29": 0.0,
+    "iii_zu_lang": 4.0
+   }
+  },
+  "gesellschaft": {
+   "phasen": 614,
+   "gewicht": 8379.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 42.9,
+    "ii_neue_29": 2.6,
+    "iii_zu_lang": 15.6,
+    "iv_organisatorisch": 11.4,
+    "v_wirkliche_luecke": 27.5
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 14.3,
+    "ii_neue_29": 0.0,
+    "iii_zu_lang": 2.5
+   }
+  },
+  "mathe-informatik": {
+   "phasen": 590,
+   "gewicht": 3142.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 39.6,
+    "ii_neue_29": 4.6,
+    "iii_zu_lang": 20.9,
+    "iv_organisatorisch": 14.8,
+    "v_wirkliche_luecke": 20.1
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 15.2,
+    "ii_neue_29": 3.2,
+    "iii_zu_lang": 3.0
+   }
+  },
+  "nawi-technik": {
+   "phasen": 504,
+   "gewicht": 6132.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 43.1,
+    "ii_neue_29": 4.5,
+    "iii_zu_lang": 17.3,
+    "iv_organisatorisch": 12.5,
+    "v_wirkliche_luecke": 22.6
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 16.8,
+    "ii_neue_29": 2.4,
+    "iii_zu_lang": 4.1
+   }
+  },
+  "ohne-angabe": {
+   "phasen": 593,
+   "gewicht": 10877.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 31.9,
+    "ii_neue_29": 4.4,
+    "iii_zu_lang": 19.1,
+    "iv_organisatorisch": 18.5,
+    "v_wirkliche_luecke": 26.0
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 10.0,
+    "ii_neue_29": 3.2,
+    "iii_zu_lang": 3.0
+   }
+  },
+  "sport": {
+   "phasen": 456,
+   "gewicht": 1298.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 29.6,
+    "ii_neue_29": 3.3,
+    "iii_zu_lang": 18.1,
+    "iv_organisatorisch": 24.8,
+    "v_wirkliche_luecke": 24.2
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 6.2,
+    "ii_neue_29": 0.7,
+    "iii_zu_lang": 3.0
+   }
+  },
+  "sprachen": {
+   "phasen": 591,
+   "gewicht": 6986.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 44.8,
+    "ii_neue_29": 6.1,
+    "iii_zu_lang": 12.8,
+    "iv_organisatorisch": 10.7,
+    "v_wirkliche_luecke": 25.6
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 15.3,
+    "ii_neue_29": 2.0,
+    "iii_zu_lang": 3.5
+   }
+  },
+  "uebergreifend": {
+   "phasen": 204,
+   "gewicht": 267.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 49.5,
+    "ii_neue_29": 5.6,
+    "iii_zu_lang": 14.0,
+    "iv_organisatorisch": 7.2,
+    "v_wirkliche_luecke": 23.8
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 18.7,
+    "ii_neue_29": 2.3,
+    "iii_zu_lang": 4.2
+   }
+  }
+ },
+ "je_aufgabe": {
+  "anwenden-transfer": {
+   "phasen": 544,
+   "gewicht": 7770.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 38.8,
+    "ii_neue_29": 1.5,
+    "iii_zu_lang": 24.4,
+    "iv_organisatorisch": 1.7,
+    "v_wirkliche_luecke": 33.6
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 13.5,
+    "ii_neue_29": 0.6,
+    "iii_zu_lang": 4.8
+   }
+  },
+  "diagnose": {
+   "phasen": 490,
+   "gewicht": 2229.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 73.1,
+    "ii_neue_29": 4.5,
+    "iii_zu_lang": 9.9,
+    "iv_organisatorisch": 1.4,
+    "v_wirkliche_luecke": 11.1
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 41.9,
+    "ii_neue_29": 2.4,
+    "iii_zu_lang": 4.1
+   }
+  },
+  "einstieg-orientierung": {
+   "phasen": 504,
+   "gewicht": 4258.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 24.6,
+    "ii_neue_29": 1.3,
+    "iii_zu_lang": 16.7,
+    "iv_organisatorisch": 9.8,
+    "v_wirkliche_luecke": 47.7
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 3.3,
+    "ii_neue_29": 0.1,
+    "iii_zu_lang": 1.9
+   }
+  },
+  "erarbeitung": {
+   "phasen": 564,
+   "gewicht": 7382.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 55.8,
+    "ii_neue_29": 1.2,
+    "iii_zu_lang": 31.6,
+    "iv_organisatorisch": 0.2,
+    "v_wirkliche_luecke": 11.1
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 15.9,
+    "ii_neue_29": 0.1,
+    "iii_zu_lang": 6.3
+   }
+  },
+  "ohne-funktion": {
+   "phasen": 558,
+   "gewicht": 8728.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 30.9,
+    "ii_neue_29": 9.7,
+    "iii_zu_lang": 6.2,
+    "iv_organisatorisch": 6.8,
+    "v_wirkliche_luecke": 46.4
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 7.8,
+    "ii_neue_29": 6.2,
+    "iii_zu_lang": 1.5
+   }
+  },
+  "organisation": {
+   "phasen": 548,
+   "gewicht": 9434.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 9.5,
+    "ii_neue_29": 1.9,
+    "iii_zu_lang": 5.6,
+    "iv_organisatorisch": 70.9,
+    "v_wirkliche_luecke": 12.1
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 3.8,
+    "ii_neue_29": 0.4,
+    "iii_zu_lang": 0.9
+   }
+  },
+  "reflektieren": {
+   "phasen": 429,
+   "gewicht": 1215.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 53.2,
+    "ii_neue_29": 2.7,
+    "iii_zu_lang": 32.6,
+    "iv_organisatorisch": 0.2,
+    "v_wirkliche_luecke": 11.3
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 12.0,
+    "ii_neue_29": 0.3,
+    "iii_zu_lang": 4.1
+   }
+  },
+  "ueben-sichern": {
+   "phasen": 574,
+   "gewicht": 7652.0,
+   "anteil": {
+    "i_nur_nicht_zugeordnet": 51.1,
+    "ii_neue_29": 3.8,
+    "iii_zu_lang": 22.1,
+    "iv_organisatorisch": 1.1,
+    "v_wirkliche_luecke": 21.8
+   },
+   "davon_entspricht": {
+    "i_nur_nicht_zugeordnet": 24.1,
+    "ii_neue_29": 1.4,
+    "iii_zu_lang": 4.5
+   }
+  }
+ },
+ "neue_29_haeufigste": {
+  "nachsteuern-lernstand": 59,
+  "anfangs-abschlussritual": 29,
+  "korrektives-feedback": 19,
+  "position-vorher-nachher": 7,
+  "loesung-selbst-pruefen": 5,
+  "begruenden-nach-schema": 5,
+  "saetze-bauen": 3,
+  "lernende-erstellen-aufgaben": 3,
+  "hoeren-und-handeln": 3,
+  "pantomime-ratespiel": 3,
+  "gefuehlskarten": 2,
+  "loesungsschema": 2,
+  "menschenmodell": 2,
+  "sinneserkundung": 1,
+  "bewegungslied-geschichte": 1
+ },
+ "wirkliche_luecke_handlungen_haeufigste": {
+  "ausblick geben": 15,
+  "kinder beobachten und dokumentieren": 14,
+  "beobachtung notieren": 13,
+  "ziel und regeln klären": 12,
+  "leitfrage und ziele vorstellen": 9,
+  "zusatzaufgabe für schnelle": 9,
+  "beobachtung dokumentieren": 8,
+  "beobachten und dokumentieren": 7,
+  "beobachtungen dokumentieren": 6,
+  "begrüßen und ziele vorstellen": 6,
+  "präsentation vorbereiten": 5,
+  "abschluss und ausblick": 5,
+  "gruppenarbeit begleiten": 5,
+  "aufgabe mit hilfen bearbeiten": 5,
+  "beobachtungen notieren": 4,
+  "arbeitsauftrag erklären": 4,
+  "ziele und ablauf vorstellen": 4,
+  "auftrag erklären": 4,
+  "ziel und sicherheit klären": 4,
+  "hilfen bereitstellen": 4,
+  "unterstützung bereitstellen": 3,
+  "unterstützung anbieten": 3,
+  "alternative teilnahme anbieten": 3,
+  "eigenes bild gestalten": 3,
+  "arbeitsauftrag klären": 3,
+  "rückfragen klären": 3,
+  "verständnisfragen klären": 3,
+  "zusatzaufgabe bearbeiten": 3,
+  "eigene sätze schreiben": 3,
+  "zusatzaufgabe zeichnen": 3,
+  "auftrag erklären, gruppen bilden": 3,
+  "kurzes feedback geben": 3,
+  "zusatzaufgaben bearbeiten": 3,
+  "eigenen text überarbeiten": 2,
+  "arbeitsauftrag erläutern": 2,
+  "ziel und kriterien vorstellen": 2,
+  "auftrag und regeln erklären": 2,
+  "eigenes produkt gestalten": 2,
+  "differenzierung für jüngere": 2,
+  "abschließen und aufräumen": 2
+ },
+ "zu_lang_methoden_haeufigste": {
+  "ergebnissicherung-plenum": 61,
+  "gruppenarbeit-klassisch": 46,
+  "exit-ticket": 31,
+  "lehrgespraech": 27,
+  "transferaufgabe": 24,
+  "reflexionsprompt": 22,
+  "anfangs-abschlussritual": 22,
+  "vorfuehrung-rueckmeldung": 21,
+  "bildkarten-zuordnung": 19,
+  "klassendiskussion": 18,
+  "partneruebung-rollenwechsel": 16,
+  "tafelbild-entwicklung": 16,
+  "stummer-impuls": 15,
+  "selbstevaluation-bogen": 14,
+  "kriterien-kartensortierung": 13,
+  "figurenimpuls": 13,
+  "tps": 13,
+  "partnerabgleich": 12,
+  "revision-zweitversuch": 12,
+  "blitzlicht": 11
+ }
+}

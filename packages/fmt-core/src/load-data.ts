@@ -14,6 +14,7 @@ import type { Methodenwerte } from './methodenwerte.js';
 import type { Phasenteil } from './phasenteil.js';
 import type { Schrittwerte } from './schrittwerte.js';
 import type { Stufendauern } from './stufendauer.js';
+import type { OffeneMerkmale } from './zweiter-plan.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
 export function loadFmtData(dataDir: string): FmtData {
@@ -100,6 +101,7 @@ export function loadFmtData(dataDir: string): FmtData {
   // Eigene Mindestdauern je Bildungsstufe (2027-01-02); ohne Datei und mit FMT_STUFENDAUERN=aus gilt überall der Katalog.
   const stufendauern =
     process.env.FMT_STUFENDAUERN !== 'aus' && fs.existsSync(path.join(dataDir, 'stufendauern.json')) ? readJson<Stufendauern>('stufendauern.json') : undefined;
+  const offeneMerkmale = fs.existsSync(path.join(dataDir, 'offene-merkmale.json')) ? readJson<OffeneMerkmale>('offene-merkmale.json') : undefined;
 
   return {
     VERSION: meta.version,
@@ -125,6 +127,7 @@ export function loadFmtData(dataDir: string): FmtData {
     schrittwerte,
     elementwahl,
     ...(stufendauern ? { stufendauern } : {}),
+    ...(offeneMerkmale ? { offeneMerkmale } : {}),
     regeln,
     teilgruppen,
     planungsprofile,

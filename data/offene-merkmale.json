@@ -1,0 +1,691 @@
+{
+ "zweck": "Offene Merkmale für „Anderer Vorschlag“: je Kopf des Lesers (außer kette, bildungsstufe, fachbereich) die Häufigkeit des Werts in der großzügigen Lesung (Gg, erster Wert ohne keine-angabe, wie die Grundrate in annahmen.py) unter den WLO-Trainingsbeiträgen, in denen der Kopf in der strengen Lesung (Gs) fehlt; über alle fünf Falten zusammen. „fehlt“ = auch in Gg ohne Wert, getrennt ausgewiesen. Werte unter 5 Fällen weggelassen.",
+ "beitraege": 1113,
+ "merkmale": {
+  "ausgangspunkt": {
+   "luecken": 109,
+   "fehlt": 0,
+   "werte": {
+    "sachfrage": 38,
+    "streitfrage": 14,
+    "problemfall": 13,
+    "koennen": 11,
+    "erfahrung": 10,
+    "werk": 10,
+    "vorhaben": 9
+   }
+  },
+  "arbeitsgegenstand": {
+   "luecken": 117,
+   "fehlt": 0,
+   "werte": {
+    "sachinformation": 21,
+    "eigenes-produkt": 18,
+    "fall-problem": 16,
+    "quelle-daten": 15,
+    "versuch": 13,
+    "eigenes-erleben": 10,
+    "aufgaben": 10,
+    "werk-medium": 7
+   }
+  },
+  "hauptarbeitsform": {
+   "luecken": 132,
+   "fehlt": 0,
+   "werte": {
+    "zuhoeren-erarbeiten": 31,
+    "erkunden": 17,
+    "lesen-deuten": 13,
+    "gestalten-bauen": 13,
+    "ueben-anwenden": 13,
+    "recherchieren-praesentieren": 13,
+    "diskutieren-abwaegen": 8,
+    "rollenspiel-planspiel": 7,
+    "austauschen-reflektieren": 6
+   }
+  },
+  "stundenprodukt": {
+   "luecken": 351,
+   "fehlt": 0,
+   "werte": {
+    "ergebnissicherung": 152,
+    "keines": 82,
+    "loesung": 49,
+    "urteil": 40,
+    "eigenes-werk": 27
+   }
+  },
+  "stundenfunktion": {
+   "luecken": 179,
+   "fehlt": 0,
+   "werte": {
+    "erarbeitung": 117,
+    "vertiefung": 29,
+    "transfer": 13,
+    "einfuehrung": 12,
+    "ueben": 8
+   }
+  },
+  "sozialform": {
+   "luecken": 306,
+   "fehlt": 0,
+   "werte": {
+    "gruppen-gleich": 126,
+    "partner": 57,
+    "plenum": 54,
+    "einzeln": 52,
+    "gruppen-arbeitsteilig": 14
+   }
+  },
+  "vorlauf": {
+   "luecken": 5,
+   "fehlt": 0,
+   "werte": {}
+  },
+  "zielart": {
+   "luecken": 138,
+   "fehlt": 0,
+   "werte": {
+    "konzepte": 35,
+    "rezeption": 23,
+    "urteilen": 20,
+    "prozeduren": 15,
+    "erfahrung": 14,
+    "fakten": 11,
+    "problemloesen": 7,
+    "simulation": 7
+   }
+  },
+  "handlung": {
+   "luecken": 300,
+   "fehlt": 0,
+   "werte": {
+    "act.explain": 53,
+    "act.investigate": 36,
+    "act.analyse": 34,
+    "act.describe": 27,
+    "act.judge": 21,
+    "act.justify": 20,
+    "act.execute_procedure": 20,
+    "act.create": 19,
+    "act.explore": 12,
+    "act.negotiate": 11,
+    "act.listen_watch": 9,
+    "act.compare": 8,
+    "act.read": 7,
+    "act.perform_artistic": 6,
+    "act.recall": 5
+   }
+  },
+  "planungsprofil": {
+   "luecken": 36,
+   "fehlt": 36,
+   "werte": {}
+  },
+  "fach": {
+   "luecken": 109,
+   "fehlt": 109,
+   "werte": {}
+  },
+  "lernzielniveau": {
+   "luecken": 22,
+   "fehlt": 22,
+   "werte": {}
+  },
+  "weltbezug": {
+   "luecken": 0,
+   "fehlt": 0,
+   "werte": {}
+  },
+  "repraesentation": {
+   "luecken": 8,
+   "fehlt": 8,
+   "werte": {}
+  },
+  "vorwissen": {
+   "luecken": 832,
+   "fehlt": 832,
+   "werte": {}
+  },
+  "ansatz": {
+   "luecken": 264,
+   "fehlt": 264,
+   "werte": {}
+  },
+  "anleitung": {
+   "luecken": 4,
+   "fehlt": 4,
+   "werte": {}
+  },
+  "kompetenzbereich": {
+   "luecken": 124,
+   "fehlt": 22,
+   "werte": {
+    "personal-sozial": 33,
+    "bewertung": 24,
+    "fachwissen": 19,
+    "erkenntnisgewinnung": 12,
+    "kommunikation": 9,
+    "gestaltung": 5
+   }
+  },
+  "wissensart": {
+   "luecken": 309,
+   "fehlt": 20,
+   "werte": {
+    "konzept": 141,
+    "haltung": 90,
+    "verfahren": 35,
+    "fakten": 15,
+    "strategie": 5
+   }
+  },
+  "lernprozess": {
+   "luecken": 223,
+   "fehlt": 0,
+   "werte": {
+    "begriffsaufbau": 85,
+    "erfahrung": 51,
+    "urteilen": 23,
+    "fertigkeit": 21,
+    "problemloesen": 15,
+    "gestalten": 12,
+    "werkverstehen": 8,
+    "strategie": 6
+   }
+  },
+  "anforderungsbereich": {
+   "luecken": 343,
+   "fehlt": 57,
+   "werte": {
+    "zwei": 194,
+    "eins": 65,
+    "drei": 27
+   }
+  },
+  "begleitziel": {
+   "luecken": 907,
+   "fehlt": 907,
+   "werte": {}
+  },
+  "stoffumfang": {
+   "luecken": 91,
+   "fehlt": 8,
+   "werte": {
+    "thema": 46,
+    "einzelaspekt": 33
+   }
+  },
+  "komplexitaet": {
+   "luecken": 452,
+   "fehlt": 99,
+   "werte": {
+    "mehrschrittig": 174,
+    "vernetzt": 101,
+    "einfach": 78
+   }
+  },
+  "sprachanforderung": {
+   "luecken": 632,
+   "fehlt": 360,
+   "werte": {
+    "argumentation": 121,
+    "fachsprache": 85,
+    "gering": 33,
+    "viel-text": 33
+   }
+  },
+  "zerlegbarkeit": {
+   "luecken": 941,
+   "fehlt": 517,
+   "werte": {
+    "ganz": 272,
+    "teilbar": 152
+   }
+  },
+  "strittigkeit": {
+   "luecken": 476,
+   "fehlt": 226,
+   "werte": {
+    "unstrittig": 115,
+    "deutbar": 98,
+    "strittig": 37
+   }
+  },
+  "entdeckbarkeit": {
+   "luecken": 781,
+   "fehlt": 431,
+   "werte": {
+    "erschliessbar": 306,
+    "setzung": 44
+   }
+  },
+  "anlass": {
+   "luecken": 91,
+   "fehlt": 91,
+   "werte": {}
+  },
+  "aufhaenger": {
+   "luecken": 631,
+   "fehlt": 228,
+   "werte": {
+    "auftrag": 254,
+    "geschichte": 77,
+    "phaenomen": 38,
+    "leitfrage": 28,
+    "keiner": 6
+   }
+  },
+  "problemfunktion": {
+   "luecken": 866,
+   "fehlt": 866,
+   "werte": {}
+  },
+  "erkenntnisweg": {
+   "luecken": 415,
+   "fehlt": 415,
+   "werte": {}
+  },
+  "reihenfolge": {
+   "luecken": 729,
+   "fehlt": 729,
+   "werte": {}
+  },
+  "untersuchung": {
+   "luecken": 431,
+   "fehlt": 431,
+   "werte": {}
+  },
+  "input": {
+   "luecken": 899,
+   "fehlt": 490,
+   "werte": {
+    "kurz": 283,
+    "ausfuehrlich": 78,
+    "keiner": 48
+   }
+  },
+  "wissensquelle": {
+   "luecken": 162,
+   "fehlt": 162,
+   "werte": {}
+  },
+  "aktivierung": {
+   "luecken": 748,
+   "fehlt": 646,
+   "werte": {
+    "nein": 72,
+    "ja": 30
+   }
+  },
+  "erfahrungslernen": {
+   "luecken": 574,
+   "fehlt": 309,
+   "werte": {
+    "keines": 124,
+    "ausprobieren": 113,
+    "erleben": 28
+   }
+  },
+  "reflexion": {
+   "luecken": 957,
+   "fehlt": 832,
+   "werte": {
+    "ergebnis": 81,
+    "keine": 24,
+    "vorgehen": 20
+   }
+  },
+  "transfer": {
+   "luecken": 933,
+   "fehlt": 682,
+   "werte": {
+    "aehnlich": 141,
+    "keiner": 57,
+    "neu": 53
+   }
+  },
+  "uebung": {
+   "luecken": 934,
+   "fehlt": 520,
+   "werte": {
+    "keine": 213,
+    "einmal": 188,
+    "wiederholt": 13
+   }
+  },
+  "facharbeitsweise": {
+   "luecken": 50,
+   "fehlt": 34,
+   "werte": {}
+  },
+  "aktivitaet": {
+   "luecken": 436,
+   "fehlt": 57,
+   "werte": {
+    "konstruktiv": 186,
+    "aktiv": 103,
+    "interaktiv": 76,
+    "aufnehmend": 14
+   }
+  },
+  "kreativitaet": {
+   "luecken": 835,
+   "fehlt": 377,
+   "werte": {
+    "wiedergabe": 331,
+    "eigenes": 69,
+    "abwandlung": 58
+   }
+  },
+  "ausdruck": {
+   "luecken": 263,
+   "fehlt": 163,
+   "werte": {
+    "muendlich": 38,
+    "schriftlich": 37,
+    "hantieren": 14,
+    "digital": 10
+   }
+  },
+  "diskurs": {
+   "luecken": 593,
+   "fehlt": 401,
+   "werte": {
+    "austausch": 142,
+    "keiner": 37,
+    "argumentieren": 13
+   }
+  },
+  "perspektiven": {
+   "luecken": 878,
+   "fehlt": 592,
+   "werte": {
+    "eine": 140,
+    "mehrere": 132,
+    "rollenuebernahme": 14
+   }
+  },
+  "praxis": {
+   "luecken": 390,
+   "fehlt": 54,
+   "werte": {
+    "theoretisch": 252,
+    "nachgestellt": 39,
+    "praktisch": 28,
+    "echt": 17
+   }
+  },
+  "anwendungsfeld": {
+   "luecken": 377,
+   "fehlt": 90,
+   "werte": {
+    "keiner": 180,
+    "gesellschaft": 51,
+    "alltag": 51,
+    "beruf": 5
+   }
+  },
+  "spielform": {
+   "luecken": 355,
+   "fehlt": 355,
+   "werte": {}
+  },
+  "verfahren": {
+   "luecken": 490,
+   "fehlt": 6,
+   "werte": {
+    "keines": 356,
+    "anderes": 40,
+    "kooperativ": 24,
+    "spiel": 22,
+    "experiment": 15,
+    "projekt": 12,
+    "debatte": 10
+   }
+  },
+  "entscheidungsrecht": {
+   "luecken": 657,
+   "fehlt": 657,
+   "werte": {}
+  },
+  "loesungsweg": {
+   "luecken": 904,
+   "fehlt": 904,
+   "werte": {}
+  },
+  "problemstruktur": {
+   "luecken": 397,
+   "fehlt": 397,
+   "werte": {}
+  },
+  "rolle": {
+   "luecken": 971,
+   "fehlt": 246,
+   "werte": {
+    "begleiten": 499,
+    "moderieren": 156,
+    "anleiten": 62,
+    "erklaeren": 8
+   }
+  },
+  "regelung": {
+   "luecken": 803,
+   "fehlt": 424,
+   "werte": {
+    "auftrag": 177,
+    "schritte": 149,
+    "regeln": 51
+   }
+  },
+  "lernwegorganisation": {
+   "luecken": 526,
+   "fehlt": 262,
+   "werte": {
+    "parallel": 126,
+    "gleichschritt": 97,
+    "runden": 23,
+    "eigener-plan": 12
+   }
+  },
+  "wer-mit-wem": {
+   "luecken": 398,
+   "fehlt": 398,
+   "werte": {}
+  },
+  "zusammenarbeit": {
+   "luecken": 526,
+   "fehlt": 526,
+   "werte": {}
+  },
+  "abhaengigkeit": {
+   "luecken": 837,
+   "fehlt": 325,
+   "werte": {
+    "hilfreich": 326,
+    "keine": 104,
+    "notwendig": 82
+   }
+  },
+  "lernendenrolle": {
+   "luecken": 924,
+   "fehlt": 403,
+   "werte": {
+    "keine": 485,
+    "experten": 24,
+    "figuren": 8
+   }
+  },
+  "informationsverteilung": {
+   "luecken": 464,
+   "fehlt": 64,
+   "werte": {
+    "gleich": 286,
+    "selbst-erzeugt": 62,
+    "verteilt": 20,
+    "ungeordnet": 11,
+    "selbst-gesucht": 9,
+    "widerspruechlich": 7,
+    "an-orten": 5
+   }
+  },
+  "informationsfluss": {
+   "luecken": 822,
+   "fehlt": 822,
+   "werte": {}
+  },
+  "gruppenbildung": {
+   "luecken": 872,
+   "fehlt": 731,
+   "werte": {
+    "keine": 95,
+    "fest": 27,
+    "interesse": 18
+   }
+  },
+  "zusammenfuehrung": {
+   "luecken": 891,
+   "fehlt": 790,
+   "werte": {
+    "keine": 27,
+    "sammeln-ordnen": 26,
+    "vergleichen": 22,
+    "zusammensetzen": 10,
+    "einigen": 8,
+    "vorstellen": 7
+   }
+  },
+  "ergebnistraeger": {
+   "luecken": 706,
+   "fehlt": 460,
+   "werte": {
+    "gruppe": 114,
+    "person": 87,
+    "klasse": 45
+   }
+  },
+  "bewegungsmuster": {
+   "luecken": 1007,
+   "fehlt": 582,
+   "werte": {
+    "sitzplatz": 412,
+    "frei": 12
+   }
+  },
+  "produktart": {
+   "luecken": 503,
+   "fehlt": 246,
+   "werte": {
+    "notiz": 106,
+    "loesung": 40,
+    "keines": 39,
+    "praesentation": 31,
+    "urteil": 12,
+    "auffuehrung": 10,
+    "werkstueck": 7,
+    "digital": 6,
+    "text": 6
+   }
+  },
+  "darstellungsform": {
+   "luecken": 813,
+   "fehlt": 641,
+   "werte": {
+    "text": 63,
+    "nichts": 56,
+    "digital": 17,
+    "karten": 15,
+    "liste-tabelle": 11,
+    "plakat-tafel": 5
+   }
+  },
+  "sicherung": {
+   "luecken": 1075,
+   "fehlt": 1075,
+   "werte": {}
+  },
+  "rueckmeldung": {
+   "luecken": 970,
+   "fehlt": 884,
+   "werte": {
+    "peer": 50,
+    "selbst": 20,
+    "lehrkraft": 16
+   }
+  },
+  "rueckmeldeform": {
+   "luecken": 1059,
+   "fehlt": 936,
+   "werte": {
+    "automatisch": 77,
+    "muendlich": 38
+   }
+  },
+  "beurteilung": {
+   "luecken": 1082,
+   "fehlt": 1082,
+   "werte": {}
+  },
+  "unterstuetzung": {
+   "luecken": 1029,
+   "fehlt": 859,
+   "werte": {
+    "hilfen": 150,
+    "eng": 14,
+    "gering": 6
+   }
+  },
+  "material": {
+   "luecken": 140,
+   "fehlt": 105,
+   "werte": {
+    "text": 13,
+    "gegenstaende": 10,
+    "digital": 5,
+    "ohne": 5
+   }
+  },
+  "vorliebe": {
+   "luecken": 983,
+   "fehlt": 937,
+   "werte": {
+    "offen": 14,
+    "strukturiert": 12,
+    "bewegt": 10,
+    "spielerisch": 6
+   }
+  },
+  "unterschied": {
+   "luecken": 1076,
+   "fehlt": 1076,
+   "werte": {}
+  },
+  "zielstruktur": {
+   "luecken": 1097,
+   "fehlt": 1097,
+   "werte": {}
+  },
+  "differenzierungsart": {
+   "luecken": 838,
+   "fehlt": 838,
+   "werte": {}
+  },
+  "zuweisung": {
+   "luecken": 1033,
+   "fehlt": 1033,
+   "werte": {}
+  },
+  "lernstandskenntnis": {
+   "luecken": 1105,
+   "fehlt": 1105,
+   "werte": {}
+  },
+  "heterogenitaet": {
+   "luecken": 1093,
+   "fehlt": 1062,
+   "werte": {
+    "verschieden": 27
+   }
+  }
+ }
+}

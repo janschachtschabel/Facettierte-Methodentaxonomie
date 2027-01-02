@@ -228,7 +228,13 @@ gemeinsame Beurteilung aller Fassungen führt hier in die Irre.
 **Aufwand des zweiten Plans.** Je Anfrage sind im Median zehn Merkmale offen. Eine Vorauswahl von fünf Merkmalen findet in 92 % dieser Anfragen dasselbe
 oder ein gleichwertiges Merkmal und braucht etwa zehn Planungsläufe, gemessen 2,6 Sekunden (Median, belegter Rechner) statt 5,1 mit allen.
 
-Daten: `gs-gg.json`, `luecken-5neu.json`, `luecken-d-gem.json`, `luecken-e-fair.json`, `luecken-e-aufwand.json`, `zeitanteile-4b.json`.
+**In der App.** Nachfragen, Annahmen und lückenfeste Gewichte entfallen. Der erste Plan bleibt ohne Annahme. Der Knopf „Anderen Vorschlag zeigen“
+rechnet erst auf Klick einen zweiten Plan: Er behält den Ablauf, nimmt für ein offenes Merkmal einen seiner zwei häufigsten Werte an
+(`data/offene-merkmale.json`, gezählt an 1.113 Trainingsbeiträgen) und zeigt den Plan, an dem sich die meisten Methoden ändern. Die Annahme steht
+dabei. Gerechnet werden höchstens zehn Annahmen, ausgewählt nach ihrem Gewicht unter den ersten fünf Kandidaten je Schritt
+(`packages/fmt-core/src/zweiter-plan.ts`). Ändert keine etwas, erscheinen die bisherigen gleichwertigen Fassungen. Die Messung dieser Fassung steht noch aus.
+
+Daten: `gs-gg.json`, `luecken-5neu.json`, `luecken-d-gem.json`, `luecken-e-fair.json`, `luecken-e-aufwand.json`, `zeitanteile-4b.json`, `offene-merkmale.json`.
 
 ## Großformen
 

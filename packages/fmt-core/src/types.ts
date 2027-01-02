@@ -646,6 +646,8 @@ export interface FmtData {
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   /** Own minimum durations of a Bildungsstufe (data/stufendauern.json, 2027-01-02); without an entry the catalogue's count. */
   stufendauern?: import('./stufendauer.js').Stufendauern;
+  /** Values of features a short request leaves open, counted (data/offene-merkmale.json); for the second plan. */
+  offeneMerkmale?: import('./zweiter-plan.js').OffeneMerkmale;
   ketten: Funktionskette[];
   /** Fit rules (Passungsregeln). */
   regeln: Passungsregel[];
@@ -1091,6 +1093,8 @@ export interface CatalogBundle {
   elementwahl?: import('./elementgewichte.js').Elementwahl;
   /** Own minimum durations of a Bildungsstufe (data/stufendauern.json, 2027-01-02); without an entry the catalogue's count. */
   stufendauern?: import('./stufendauer.js').Stufendauern;
+  /** Values of features a short request leaves open, counted (data/offene-merkmale.json); for the second plan. */
+  offeneMerkmale?: import('./zweiter-plan.js').OffeneMerkmale;
   ketten: Funktionskette[];
   regeln: Passungsregel[];
   teilgruppen: TeilgruppenRegelsatz;

@@ -7,11 +7,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { createMatcher, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
-import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCandidate } from '@fmt/core';
+import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCandidate, ZweiterPlan } from '@fmt/core';
 import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell, zeitSummen } from '../src/planner/zeitleiste.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn } from '../src/planner/teilgruppenSpur.js';
 import { ablaufNachRollen, BEGLEITUNG_LEHRKRAFT, rolleVonSchritt, rollenZeilen, schritteNachRollen } from '../src/planner/ablaufRollen.js';
-import { ablaufSchritte, alternativeZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
+import { ablaufSchritte, alsZusammenstellung, alternativeZusammenstellungen, inSchritten, unterschiede } from '../src/planner/alternativen.js';
 import { tauschKandidaten } from '../src/planner/tauschKandidaten.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
 import type { ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
@@ -241,6 +241,32 @@ describe('Alternative Zusammenstellungen', () => {
   it('weniger, wenn der Kern nicht mehr liefert', () => {
     const aktuell = arr([['a', 10]]);
     expect(alternativeZusammenstellungen(() => ergebnis(aktuell), aktuell)).toEqual([]);
+  });
+
+  it('der zweite Plan des Kerns steht mit seiner Annahme da, aber nie als Kopie des aktuellen Ablaufs', () => {
+    const neu = arr([['a', 10], ['c', 20]]);
+    const z = { ergebnis: ergebnis(neu), merkmal: 'sozialform', wert: 'partner', merkmalName: 'Sozialform', wertName: 'Partnerarbeit', geaendert: 1 } as ZweiterPlan;
+    const [eine] = alsZusammenstellung(z, arr([['a', 10], ['b', 20]]));
+    expect(eine.annahme).toEqual({ merkmal: 'Sozialform', wert: 'Partnerarbeit' });
+    expect(eine.arrangement).toBe(neu);
+    expect(alsZusammenstellung(z, neu)).toEqual([]);
+    expect(alsZusammenstellung(null, neu)).toEqual([]);
+  });
+
+  it('eine Suche in Schritten liefert ihr Ergebnis und hört auf, sobald sie abgebrochen ist', async () => {
+    let schritte = 0;
+    const suche = function* () {
+      for (let i = 0; i < 3; i++) {
+        schritte++;
+        yield;
+      }
+      return 'fertig';
+    };
+    expect(await inSchritten(suche())).toBe('fertig');
+    expect(schritte).toBe(3);
+    schritte = 0;
+    expect(await inSchritten(suche(), () => schritte >= 1)).toBeNull();
+    expect(schritte).toBe(1);
   });
 
   it('Unterschied in Sätzen', () => {

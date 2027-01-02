@@ -32,6 +32,7 @@ export function planungsDaten(bundle: CatalogBundle): FmtData {
     schrittwerte: bundle.schrittwerte,
     elementwahl: bundle.elementwahl,
     stufendauern: bundle.stufendauern,
+    offeneMerkmale: bundle.offeneMerkmale,
     regeln: bundle.regeln ?? [],
     // Without the subgroup table no row triggers.
     teilgruppen: bundle.teilgruppen ?? { merkmale: [], sonst: { antwort: 'hilfe', grundlage: 'U', wohin: '' }, gesperrt: [], gesperrtText: '', abbau: {}, neutral: [] },
