@@ -7,12 +7,14 @@ Zwei Fragen: Welche Regeln hindern passende Methoden daran, in den Plan zu komme
 - **Abstand:** An 200 Trainingsbeiträgen stuft das Urteilsmodell 40 % der Methoden der App als „passt gut“ ein, bei einer Auswahl durch Opus 5.6 sind es 74 %. Zwei Urteilsmodelle bestätigen nur den Teil, der durch die Reihenfolge der Kandidaten entsteht, rund 19 Punkte.
 - **Ursache:** Bessere Gewichte holen je Schritt höchstens 6 bis 8 Punkte auf, und im ganzen Plan blieb davon nichts übrig. Ohne den Wortlaut trifft auch Opus die verwendete Methode nicht öfter als die App.
 - **Obergrenze:** Dasselbe Modell bestätigt sein „passt gut“ beim zweiten Mal nur zu 83 %. Ein Ziel von 90 % lässt sich mit diesem Maß kaum nachweisen.
-- **Eingebaut** sind drei allgemeine Regeln und eine Fehlerbehebung. Jede Regel nennt Eigenschaften von Methoden oder Schritten, keine nennt eine einzelne Methode:
+- **Eingebaut** sind vier allgemeine Regeln und zwei Fehlerbehebungen. Jede Regel nennt Eigenschaften von Methoden oder Schritten, keine nennt eine einzelne Methode:
   1. Methoden mit anderer Lernhandlung ordnen sich nach ihrem Wert ein.
   2. Reflexionsschritte nehmen Methoden, deren Gegenstand das eigene Lernen ist.
   3. Eine zweite Darbietung der Lehrkraft ist nicht mehr gesperrt.
-  4. Signalwörter gelten nur am Wortanfang (Fehlerbehebung).
-- **Wirkung:** Die Gewinne sind gesichert, aber klein, meist unter einem Punkt. Die größeren Schritte lagen davor in berichtigten Katalogangaben ([Ausschlussgründe](2027-01-01-ausschlussgruende.md)).
+  4. Abschlussmethoden passen in die ganze Schlussphase, nicht nur an den letzten Schritt.
+  5. Signalwörter gelten nur am Wortanfang (Fehlerbehebung).
+  6. Hinweise zu Hörbeeinträchtigung, Unterstützter Kommunikation und sensiblen Themen wirken jetzt (Fehlerbehebung).
+- **Wirkung:** Die Gewinne sind gesichert, aber klein, an WLO-Beiträgen höchstens etwa ein Punkt. Am stärksten wirkt die Schlussphase, allerdings nur an den erzeugten Abläufen („passt gut“ +1,4). Die größeren Schritte lagen davor in berichtigten Katalogangaben ([Ausschlussgründe](2027-01-01-ausschlussgruende.md)).
 
 ## Vorgehen
 
@@ -306,7 +308,21 @@ Keine der beiden Regeln nennt eine einzelne Methode. Der Grundsatz lautet: **Ges
 | WLO (1.113) | 6 | 0,00 | | −0,04 (−0,16; 0,05) |
 | Abläufe (3.000) | 284 | +1,53 (1,34; 1,73) | **+1,19 (1,02; 1,36)** | **+1,36 (1,15; 1,56)** |
 
-Neu in die Pläne kommen Exit-Ticket (281), Selbstevaluation (10) und Lerntagebuch (3). Heraus fallen vor allem Abrufquiz (102) und Vorführung mit Rückmeldung (91). An den WLO-Beiträgen ändert sich fast nichts. Der Gewinn zeigt sich also an den erzeugten Abläufen, und dort ist das Exit-Ticket besonders beliebt.
+Neu in die Pläne kommen Exit-Ticket (281), Selbstevaluation (10) und Lerntagebuch (3). Heraus fallen vor allem Abrufquiz (102) und Vorführung mit Rückmeldung (91). An den WLO-Beiträgen ändert sich fast nichts. 
+**Kontrolle:**
+
+| Fälle | geänderte Pläne | Methode | Methode an passender Stelle | „passt gut“ |
+|---|---|---|---|---|
+| 6.863 zurückgehaltene Abläufe | 702 | +1,59 (1,46; 1,72) | **+1,19 (1,07; 1,30)** | **+1,40 (1,26; 1,54)** |
+| 325 Prüffälle, bekannte Merkmale | 0 | 0 | | 0 |
+| 325 Prüffälle, gelesene Merkmale | 0 | 0 | | 0 |
+| 325 Prüffälle, wie im Betrieb | 0 | 0 | | 0 |
+
+Der stumme Impuls bleibt gleich, die Zahl verschiedener Methoden steigt von 237 auf 238. Die Regel ist damit nirgends gesichert schlechter und an den Abläufen gesichert besser.
+
+**Warum sich kein Prüffall ändert.** Das war auffällig und wurde nachgeprüft. Der Schalter kam an, zehn bekannte Änderungen ließen sich mit demselben Programm wiederholen. Die Regel wirkt fast nur in zwei Ablaufmustern, der direkten Instruktion (170 von 225 Plänen) und der vollständigen Handlung (107 von 174). Die 325 Prüffälle sind alle WLO-Beiträge, und dort kommen diese Muster kaum vor. An echten Beiträgen dieser Art ist die Regel also nicht bestätigt, sondern nur ohne Wirkung.
+
+**Einschränkung.** Die Abläufe hat ein Sprachmodell geschrieben, und 72 % davon enthalten ein Exit-Ticket. Ein Teil des Gewinns kann diese Vorliebe abbilden.
 
 ### Nebenbefund: drei Anlässe ohne Wirkung
 
