@@ -211,7 +211,24 @@ ist mit gleich vielen ausgetauschten Methoden aus der eigenen Rangfolge:
 **Zeitanteile.** Geprüft ist auch, ob die Minuten je Schritt nach den Anteilen in den Trainingsabläufen verteilt werden sollten. An den Abläufen gewinnt
 die bessere der beiden Fassungen 0,2 Punkte, an den echten Stunden verliert sie 0,7 (−1,6; −0,2). Die heutigen Anteile bleiben.
 
-Daten: `gs-gg.json`, `luecken-5neu.json`, `luecken-e-fair.json`, `zeitanteile-4b.json`.
+**Gewichte für lückenhafte Anfragen.** Die gelernten Methodenwerte sind zusätzlich an Anfragen mit künstlichen Lücken gelernt, in zwei Fassungen: F1
+nimmt die lückenhaften Fälle als weitere Kopie dazu, F2 ersetzt damit die Kopie mit den neun Kernmerkmalen. 400 Trainingsbeiträge, alle Fassungen im
+selben Aufruf beurteilt, gegen den heutigen Stand:
+
+| Fassung | passt gut | verwendete Methode im Plan |
+|---|---:|---:|
+| F1, strenge Lesung | −1,5 (−2,5; −0,7) | −1,7 (−3,1; −0,5) |
+| F1, großzügige Lesung | −0,9 (−1,8; −0,3) | −1,2 (−2,3; 0,0) |
+| F2, strenge Lesung | −1,2, nicht gesichert | −0,3, nicht gesichert |
+| F2, großzügige Lesung | −2,4 (−3,4; −1,2) | +0,8, nicht gesichert |
+
+Keine Fassung ist übernommen. Mit den schon vorhandenen Urteilen allein (30 % der Methoden beurteilt) hatte F1 noch +1,0 gezeigt: Ein Vergleich ohne
+gemeinsame Beurteilung aller Fassungen führt hier in die Irre.
+
+**Aufwand des zweiten Plans.** Je Anfrage sind im Median zehn Merkmale offen. Eine Vorauswahl von fünf Merkmalen findet in 92 % dieser Anfragen dasselbe
+oder ein gleichwertiges Merkmal und braucht etwa zehn Planungsläufe, gemessen 2,6 Sekunden (Median, belegter Rechner) statt 5,1 mit allen.
+
+Daten: `gs-gg.json`, `luecken-5neu.json`, `luecken-d-gem.json`, `luecken-e-fair.json`, `luecken-e-aufwand.json`, `zeitanteile-4b.json`.
 
 ## Großformen
 
