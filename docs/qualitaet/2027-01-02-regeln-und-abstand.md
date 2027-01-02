@@ -14,7 +14,7 @@ Zwei Fragen: Welche Regeln hindern passende Methoden daran, in den Plan zu komme
   4. Abschlussmethoden passen in die ganze Schlussphase, nicht nur an den letzten Schritt.
   5. Signalwörter gelten nur am Wortanfang (Fehlerbehebung).
   6. Hinweise zu Hörbeeinträchtigung, Unterstützter Kommunikation und sensiblen Themen wirken jetzt (Fehlerbehebung).
-- **Wirkung:** Die Gewinne sind gesichert, aber klein, an WLO-Beiträgen höchstens etwa ein Punkt. Am stärksten wirkt die Schlussphase, allerdings nur an den erzeugten Abläufen („passt gut“ +1,4). Die größeren Schritte lagen davor in berichtigten Katalogangaben ([Ausschlussgründe](2027-01-01-ausschlussgruende.md)).
+- **Wirkung aller Regeln zusammen:** An den 1.113 WLO-Trainingsbeiträgen steigt die verwendete Methode um 0,6 und „passt gut“ um 0,8 Punkte, an 3.000 Trainingsabläufen die Methode um 1,8 und „passt gut“ um 1,4 Punkte, alles gesichert. Der Abstand zur Auswahl durch Opus schrumpft dadurch nur um gut einen Punkt. Die größeren Schritte lagen davor in berichtigten Katalogangaben ([Ausschlussgründe](2027-01-01-ausschlussgruende.md)).
 
 ## Vorgehen
 
@@ -327,6 +327,29 @@ Der stumme Impuls bleibt gleich, die Zahl verschiedener Methoden steigt von 237 
 ### Nebenbefund: drei Anlässe ohne Wirkung
 
 Sieben Methoden sind als unpassend eingetragen, wenn Lernende Unterstützte Kommunikation nutzen (4), wenn sie schlecht hören (2) oder wenn das Thema sensibel ist (1). Den drei Anlässen fehlte im Vokabular das Gewicht, die Einträge wirkten also nicht. Sie haben jetzt das übliche Gewicht von 3,2 und sperren. Das ist eine Fehlerbehebung zur Teilhabe und keine gemessene Verbesserung: In den Messdaten kommen diese Anlässe kaum vor. Ein Test prüft ab jetzt, dass jeder Anlass wirkt, den eine Methode als unpassend nennt.
+
+## Gesamtwirkung aller Regeln
+
+Verglichen sind der Stand vor und nach allen eingebauten Regeln, nicht die Summe der einzelnen Messungen.
+
+| Quelle | geänderte Pläne | Methode | „passt gut“ |
+|---|---|---|---|
+| WLO-Trainingsbeiträge (1.113) | 418 | +0,55 (0,09; 1,14) | +0,81 (0,31; 1,35) |
+| Trainingsabläufe (3.000) | 1.190 | +1,82 (1,56; 2,07), an passender Stelle +1,51 (1,26; 1,74) | +1,35 (0,94; 1,76) |
+
+Der stumme Impuls bleibt gleich. An den Abläufen sinkt die Zahl verschiedener Methoden von 215 auf 209, an WLO bleibt sie bei 182.
+
+**Abstand zur Auswahl durch Opus** an den 200 Beiträgen von oben. 75 Pläne haben sich geändert. Für sie wurden die alte und die neue Wahl der App und beide Auswahlen von Opus gemeinsam neu beurteilt, für die übrigen gelten die Urteile von oben:
+
+| „passt gut“ | App vorher | App jetzt | Opus aus den Kandidaten | Opus aus dem ganzen Katalog |
+|---|---|---|---|---|
+| nur die 75 geänderten Beiträge | 27,3 % | 30,1 % | 41,7 % | 44,0 % |
+| alle 200 Beiträge | 37,2 % | 38,3 % | 55,0 % | 62,5 % |
+
+- Die App gewinnt +1,1 Punkte (0,0; 2,2). Der Abstand zur Auswahl aus den Kandidaten sinkt von 17,8 auf 16,7 Punkte, der zum ganzen Katalog von 25,3 auf 24,2.
+- **Die Höhe der Werte hängt am Aufbau des Urteils.** Dieselben Vorschläge von Opus bekommen hier weniger „passt gut“ als oben, weil jetzt alle Methoden eines Beitrags in einem Aufruf stehen und nicht nur die eines Schritts. Vergleichbar sind deshalb nur Abstände aus demselben Urteil, keine Prozentwerte aus verschiedenen Messungen.
+
+Allgemeine Regeln über die vorhandenen Merkmale sind damit weitgehend ausgereizt. Der Rest des Abstands liegt in dem, was nur im Wortlaut der Anfrage steht, und in Wissen über Methoden, das der Katalog nicht enthält. Diese Deutung stützt sich auf die Modelle über den Merkmalen und auf die Auswahl ohne Text, ein direkter Nachweis ist sie nicht.
 
 ## Grenzen
 
