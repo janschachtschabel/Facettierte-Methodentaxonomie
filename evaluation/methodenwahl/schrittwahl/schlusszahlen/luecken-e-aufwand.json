@@ -1,0 +1,69 @@
+{
+ "zweck": "(e) Aufwand: Suche nach dem Merkmal mit der größten Planänderung. Voll: je offenes Merkmal zwei Planungsläufe (wahrscheinlichster und",
+ "erklaerung": "zweitwahrscheinlichster Wert). Sparsam: die offenen Merkmale vorsortiert nach dem Unterschied ihrer zwei Werte in den Methodenwerten (Tabelle methodenwerte.json mit Merkmalfaktoren, je Methode Summe der Gewichte über ihre Methodenmerkmale; Maß: mittlere Streuung dieses Unterschieds unter den ersten 5 Kandidaten je Schritt des Grundplans, aus der Schrittspur), dann nur für die ersten 5 bzw. 10 die Läufe. Treffer: dasselbe Merkmal wie die volle Suche, oder ein gleichwertiges (mindestens 2 geänderte Methoden, wenn die volle Suche ≥ 2 fand). Zeiten aus dem Zeitlauf (e-zeit, Millisekunden je Planungslauf, bei belegtem Rechner).",
+ "spur_plan_gleich_grundplan": 100.0,
+ "ab_2_geaendert": {
+  "anfragen": 235,
+  "offene_merkmale": {
+   "median": 10.0,
+   "p90": 15.0,
+   "max": 20
+  },
+  "laeufe_voll": {
+   "median": 20.0,
+   "p90": 30.0
+  },
+  "voll_ab_2": 100.0,
+  "sparsam_5": {
+   "laeufe_median": 10.0,
+   "laeufe_p90": 10.0,
+   "dasselbe_merkmal": 84.7,
+   "dasselbe_oder_gleichwertig": 92.3,
+   "ab_2": 92.3,
+   "geaenderte_methoden_mittel": 2.08
+  },
+  "sparsam_10": {
+   "laeufe_median": 20.0,
+   "laeufe_p90": 20.0,
+   "dasselbe_merkmal": 98.3,
+   "dasselbe_oder_gleichwertig": 100.0,
+   "ab_2": 100.0,
+   "geaenderte_methoden_mittel": 2.19
+  },
+  "zufall_5_dasselbe_oder_gleichwertig": 72.4,
+  "zufall_10_dasselbe_oder_gleichwertig": 95.2,
+  "geaenderte_methoden_mittel_voll": 2.19
+ },
+ "alle": {
+  "anfragen": 1112,
+  "offene_merkmale": {
+   "median": 10.0,
+   "p90": 15.0,
+   "max": 21
+  },
+  "laeufe_voll": {
+   "median": 20.0,
+   "p90": 30.0
+  },
+  "voll_ab_2": 21.1,
+  "sparsam_5": {
+   "laeufe_median": 10.0,
+   "laeufe_p90": 10.0,
+   "dasselbe_merkmal": 70.1,
+   "dasselbe_oder_gleichwertig": 96.3,
+   "ab_2": 19.5,
+   "geaenderte_methoden_mittel": 0.81
+  },
+  "sparsam_10": {
+   "laeufe_median": 20.0,
+   "laeufe_p90": 20.0,
+   "dasselbe_merkmal": 93.3,
+   "dasselbe_oder_gleichwertig": 100.0,
+   "ab_2": 21.1,
+   "geaenderte_methoden_mittel": 0.85
+  },
+  "zufall_5_dasselbe_oder_gleichwertig": 86.1,
+  "zufall_10_dasselbe_oder_gleichwertig": 97.9,
+  "geaenderte_methoden_mittel_voll": 0.85
+ }
+}

@@ -9,6 +9,7 @@ import jsonld from 'jsonld';
 import { loadFmtData } from '../src/load-data.js';
 import { loadSuchkernData } from '../src/suchkern/laden.js';
 import { loadFmt4Data } from '../src/fmt4/laden.js';
+import { planungsDaten } from '../src/planung.js';
 import { VOCAB_PROPS, turtleLiteral } from '../scripts/build-artefacts.js';
 import type { CatalogBundle } from '../src/types.js';
 
@@ -49,6 +50,18 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
     expect(von('http://www.w3.org/2000/01/rdf-schema#domain')).toBe(NS + 'ns#Evidenzaussage');
     expect(von('http://www.w3.org/2000/01/rdf-schema#comment')).toMatch(/methode, prinzip, programm/);
     expect(readJson<{ '@context': Record<string, unknown> }>('context.jsonld')['@context'].evidenzBezug).toBe('fmt:evidenzBezug');
+  });
+
+  // App, API und MCP planen mit dem Datenpaket, Messungen mit loadFmtData: Fehlt dort eine Tabelle, planen sie verschieden.
+  it('das Datenpaket enthält alle Daten, mit denen geplant wird', () => {
+    const bundle = readJson<CatalogBundle>('catalog.bundle.json');
+    // Nicht für die Planung: Material, Qualität und Schritttexte lesen ihre Nutzer direkt aus dem Paket.
+    const { materialEntwurf, qualitaetEntwurf, schrittTexte } = bundle;
+    const paket: Record<string, unknown> = { ...planungsDaten(bundle), materialEntwurf, qualitaetEntwurf, schrittTexte };
+    const abweichend = Object.entries(D)
+      .filter(([k, v]) => v !== undefined && JSON.stringify(paket[k]) !== JSON.stringify(v))
+      .map(([k]) => k);
+    expect(abweichend).toEqual([]);
   });
 
   it('parses all SKOS vocabularies and ontology as valid Turtle with creator & CC-BY 4.0 license', () => {
@@ -185,6 +198,7 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
       methodenwerte: bundle.methodenwerte,
       phasenteil: bundle.phasenteil,
       phasenteilSf: bundle.phasenteilSf,
+      schrittwerte: bundle.schrittwerte,
       elementwahl: bundle.elementwahl,
       regeln: bundle.regeln,
       teilgruppen: bundle.teilgruppen,

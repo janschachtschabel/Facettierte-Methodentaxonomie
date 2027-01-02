@@ -1,0 +1,21 @@
+{
+ "faelle": 400,
+ "anbieter": 94,
+ "plan_gleich": 77.2,
+ "mass1": [
+  0.17,
+  -0.57,
+  1.04
+ ],
+ "mass1_basis": 24.34,
+ "mass1_fassung": 24.5,
+ "passt_gut": [
+  0.11,
+  -0.62,
+  1.03
+ ],
+ "passt_gut_basis": 33.06,
+ "passt_gut_fassung": 33.17,
+ "abdeckung_basis": 100.0,
+ "abdeckung_fassung": 100.0
+}
