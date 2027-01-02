@@ -100,14 +100,14 @@ export function wissensartenVon(b: Pick<Baustein, 'aufgabe'>): string[] {
 }
 
 /**
- * Whether the method delivers its learning state for a knowledge type the chain step asks for. With `reflexion`, a step whose
+ * Whether the method delivers its learning state for a knowledge type the chain step asks for. A step whose
  * learning function is metacognition also takes methods on metacognitive knowledge: thinking about one's learning is its point,
- * whatever the lesson was about (2027-01-02).
+ * whatever the lesson was about (2027-01-02; `reflexion` false restores the rule before).
  */
 export function traegtWissensart(
   b: Pick<Baustein, 'aufgabe'>,
   schritt: Pick<KettenSchritt, 'rolle' | 'wissensart'> & Partial<Pick<KettenSchritt, 'funktion'>>,
-  reflexion = false
+  reflexion = true
 ): boolean {
   if (schritt.rolle === 'rand' || !schritt.wissensart?.length) return true;
   const eigene = wissensartenVon(b);

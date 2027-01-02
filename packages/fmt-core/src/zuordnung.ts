@@ -201,9 +201,11 @@ export const schrittwahl: {
   // Messen (FMT_ROLLENFAKTOREN=haupt:0.5/2,sicherung:0.25/1). Leer: alle zählen wie gelernt.
   rollenFaktoren: leseRollenFaktoren(typeof process !== 'undefined' ? process.env?.FMT_ROLLENFAKTOREN : undefined),
   // In einem Schritt mit der Lernfunktion Metakognition tragen metakognitive Methoden (Blitzlicht, Zielscheibe …) jede Wissensart
-  // der Stunde; sonst fehlen sie in elf von zwölf Reflexionsschritten der Ketten (FMT_REFLEXION_METAKOGNITIV=an, zum Messen).
-  reflexionMetakognitiv: typeof process !== 'undefined' && process.env?.FMT_REFLEXION_METAKOGNITIV === 'an',
-  // Abzug für eine zweite Darbietung der Lehrkraft im Plan (FMT_DOPPELTE_INSTRUKTION, ab 3 kommt die Methode nicht in die erste Wahl).
+  // der Stunde; sonst fehlen sie in elf von zwölf Reflexionsschritten der Ketten (FMT_REFLEXION_METAKOGNITIV=aus
+  // stellt das wieder her). An seit 2.1.2027 (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
+  reflexionMetakognitiv: !(typeof process !== 'undefined' && process.env?.FMT_REFLEXION_METAKOGNITIV === 'aus'),
+  // Abzug für eine zweite Darbietung der Lehrkraft im Plan (FMT_DOPPELTE_INSTRUKTION, ab 3 kommt die Methode nicht in
+  // die erste Wahl). 1,5 seit 2.1.2027, vorher 3,5 (ebenda).
   doppelteInstruktion: Number((typeof process !== 'undefined' && process.env?.FMT_DOPPELTE_INSTRUKTION) || KONTEXT_GEWICHT.doppelteInstruktion),
   // Zuschlag je Punkt Textnähe (0 bis 1: wie sehr die Beschreibung der Methode den Themenwörtern der Anfrage ähnelt). Die
   // Regelordnung nutzt sie schon, das Ordnen nach Wert bisher nicht (FMT_TEXTNAEHE_GEWICHT, zum Messen; 0 = aus).

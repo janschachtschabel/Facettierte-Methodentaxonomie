@@ -167,17 +167,17 @@ describe('Methodenwerte in der Planung', () => {
     }
   });
 
-  it('Schalter reflexionMetakognitiv und doppelteInstruktion: aus dem Standard heraus unverändert, eingeschaltet weitere Kandidaten', () => {
-    expect(schrittwahl.reflexionMetakognitiv).toBe(false);
-    expect(schrittwahl.doppelteInstruktion).toBe(3.5);
+  it('Schalter reflexionMetakognitiv und doppelteInstruktion: eingeschaltet, abgeschaltet fehlen Kandidaten in der Reflexion', () => {
+    expect(schrittwahl.reflexionMetakognitiv).toBe(true);
+    expect(schrittwahl.doppelteInstruktion).toBe(1.5);
     const werk = { text: 'Technik Klasse 8, ein Vogelhaus bauen und über das eigene Lernen nachdenken, 90 Minuten', zieltyp: 'produktion' } as MatchRequest;
     const kandidaten = (r: AblaufMatchResult) => r.schritte!.map((s) => [s.baustein, ...(s.alternativen ?? []).map((x) => x.baustein)]);
     const vorher = kandidaten(plan(mit, werk));
     try {
-      schrittwahl.reflexionMetakognitiv = true;
+      schrittwahl.reflexionMetakognitiv = false;
       expect(kandidaten(plan(mit, werk))).not.toEqual(vorher);
     } finally {
-      schrittwahl.reflexionMetakognitiv = false;
+      schrittwahl.reflexionMetakognitiv = true;
     }
   });
 

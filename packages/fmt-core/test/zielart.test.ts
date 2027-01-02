@@ -55,15 +55,15 @@ describe('Bindung der Wissensart', () => {
     expect(traegtWissensart({ aufgabe: [] } as unknown as Baustein, { rolle: 'haupt', wissensart: ['fakten'] })).toBe(false);
     expect(traegtWissensart({ aufgabe: [] } as unknown as Baustein, { rolle: 'haupt' })).toBe(true);
   });
-  it('ein Reflexionsschritt verlangt Nachdenken über das Lernen: metakognitive Methoden tragen ihn bei jeder Wissensart (auf Wunsch)', () => {
+  it('ein Reflexionsschritt verlangt Nachdenken über das Lernen: metakognitive Methoden tragen ihn bei jeder Wissensart', () => {
     const reflexion = { rolle: 'sicherung' as const, wissensart: ['prozeduren', 'konzepte'], funktion: ['metakognition'] };
     const ueben = { ...reflexion, funktion: ['konsolidierung'] };
     expect(wissensartenVon(baustein('blitzlicht'))).toEqual(['metakognitiv', 'einstellungen']);
-    expect(traegtWissensart(baustein('blitzlicht'), reflexion)).toBe(false);
-    expect(traegtWissensart(baustein('blitzlicht'), reflexion, true)).toBe(true);
+    expect(traegtWissensart(baustein('blitzlicht'), reflexion)).toBe(true);
+    expect(traegtWissensart(baustein('blitzlicht'), reflexion, false)).toBe(false);
     // Üben und Festigen binden weiter an die Wissensart, und fachlich Unpassendes trägt auch die Reflexion nicht.
-    expect(traegtWissensart(baustein('blitzlicht'), ueben, true)).toBe(false);
-    expect(traegtWissensart({ aufgabe: ['einstellungen'] } as unknown as Baustein, reflexion, true)).toBe(false);
+    expect(traegtWissensart(baustein('blitzlicht'), ueben)).toBe(false);
+    expect(traegtWissensart({ aufgabe: ['einstellungen'] } as unknown as Baustein, reflexion)).toBe(false);
   });
   it('wissensartenVon filtert D1 auf Wissensarten', () => {
     expect(wissensartenVon({ aufgabe: ['afb2', 'prozeduren', 'fall', 'konzepte'] } as unknown as Baustein).sort()).toEqual(['konzepte', 'prozeduren']);
