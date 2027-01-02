@@ -1,0 +1,807 @@
+{
+ "hinweis": "G5: Warum wird eine verwendete Methode an keinem Schritt Kandidat? Je Fall die Regeln, die sie an den Schritten sperren. WLO-Training, nur Zählungen. Stand main 5e1e9028 (G6 je Falte), M1 mit Text, 1.113 WLO-Trainingsbeiträge. Andere Abgrenzung als verbleib-verwendet.json (dort: an keinem Schritt unter den freien oder festen Kandidaten der Wertordnung, Stand 32e7ef44, 295): hier zählen auch die vom Vorfilter zurückgestellten, die erst nach allen anderen versucht werden (150 von 223).",
+ "verwendete_einzelmethoden": 1642,
+ "nie_kandidat": 223,
+ "davon_nur_zurueckgestellt": 150,
+ "je_regel": [
+  {
+   "regel": "vorfilter:anlass-fehlt-kreativ",
+   "faelle": 34,
+   "allein": 34,
+   "anbieter": 11
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-karikatur",
+   "faelle": 27,
+   "allein": 27,
+   "anbieter": 9
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "faelle": 24,
+   "allein": 18,
+   "anbieter": 15
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "faelle": 22,
+   "allein": 21,
+   "anbieter": 8
+  },
+  {
+   "regel": "wissensart",
+   "faelle": 19,
+   "allein": 19,
+   "anbieter": 13
+  },
+  {
+   "regel": "vorfilter:digitalOhneTechnik",
+   "faelle": 15,
+   "allein": 15,
+   "anbieter": 11
+  },
+  {
+   "regel": "ohne_sperre",
+   "faelle": 15,
+   "allein": 0,
+   "anbieter": 10
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "faelle": 12,
+   "allein": 12,
+   "anbieter": 12
+  },
+  {
+   "regel": "lernfunktion",
+   "faelle": 11,
+   "allein": 7,
+   "anbieter": 7
+  },
+  {
+   "regel": "vorfilter:mehrtaegigImKurzbudget",
+   "faelle": 8,
+   "allein": 7,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kontroverse",
+   "faelle": 6,
+   "allein": 6,
+   "anbieter": 3
+  },
+  {
+   "regel": "rahmen:raumbedarf",
+   "faelle": 5,
+   "allein": 5,
+   "anbieter": 5
+  },
+  {
+   "regel": "rahmen:raumzeit",
+   "faelle": 5,
+   "allein": 5,
+   "anbieter": 4
+  },
+  {
+   "regel": "rahmen:technik",
+   "faelle": 3,
+   "allein": 2,
+   "anbieter": 3
+  },
+  {
+   "regel": "vorfilter:stufeHoch",
+   "faelle": 3,
+   "allein": 3,
+   "anbieter": 2
+  },
+  {
+   "regel": "rahmen:dauerMin",
+   "faelle": 3,
+   "allein": 3,
+   "anbieter": 3
+  },
+  {
+   "regel": "vorfilter:summativOhneTest",
+   "faelle": 2,
+   "allein": 1,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:schriftGering",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:diskursInDerPraxis",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-debatte",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:geraetearbeit-online-werkzeug",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-theater",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-programmieren",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  }
+ ],
+ "je_regel_und_methode": [
+  {
+   "regel": "vorfilter:anlass-fehlt-karikatur",
+   "methode": "karikatur-bildanalyse",
+   "faelle": 27,
+   "allein": 27,
+   "anbieter": 9
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kreativ",
+   "methode": "brainstorming",
+   "faelle": 24,
+   "allein": 24,
+   "anbieter": 9
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "methode": "lernplakat",
+   "faelle": 13,
+   "allein": 13,
+   "anbieter": 4
+  },
+  {
+   "regel": "ohne_sperre",
+   "methode": "scaffolding-hilfen",
+   "faelle": 9,
+   "allein": 0,
+   "anbieter": 7
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kreativ",
+   "methode": "kreatives-schreiben",
+   "faelle": 8,
+   "allein": 8,
+   "anbieter": 6
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "gestaltungsaufgabe-gruppen",
+   "faelle": 7,
+   "allein": 2,
+   "anbieter": 5
+  },
+  {
+   "regel": "vorfilter:mehrtaegigImKurzbudget",
+   "methode": "heimexperiment",
+   "faelle": 7,
+   "allein": 7,
+   "anbieter": 1
+  },
+  {
+   "regel": "ohne_sperre",
+   "methode": "satzmuster-redemittel",
+   "faelle": 6,
+   "allein": 0,
+   "anbieter": 5
+  },
+  {
+   "regel": "vorfilter:digitalOhneTechnik",
+   "methode": "erklaervideo",
+   "faelle": 5,
+   "allein": 5,
+   "anbieter": 4
+  },
+  {
+   "regel": "wissensart",
+   "methode": "quellenkritik-faktencheck",
+   "faelle": 5,
+   "allein": 5,
+   "anbieter": 4
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kontroverse",
+   "methode": "positionslinie",
+   "faelle": 4,
+   "allein": 4,
+   "anbieter": 3
+  },
+  {
+   "regel": "vorfilter:digitalOhneTechnik",
+   "methode": "digitale-messwerterfassung",
+   "faelle": 4,
+   "allein": 4,
+   "anbieter": 4
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "vorhersage-aufgabe",
+   "faelle": 4,
+   "allein": 4,
+   "anbieter": 4
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "methode": "gruppenpuzzle",
+   "faelle": 4,
+   "allein": 4,
+   "anbieter": 3
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "gestaltungsaufgabe-gruppen",
+   "faelle": 3,
+   "allein": 3,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:dauerMin",
+   "methode": "stop-motion-erklaerfilm",
+   "faelle": 3,
+   "allein": 3,
+   "anbieter": 3
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "bildkarten-zuordnung",
+   "faelle": 3,
+   "allein": 3,
+   "anbieter": 3
+  },
+  {
+   "regel": "vorfilter:digitalOhneTechnik",
+   "methode": "planspiel-simulation-computer",
+   "faelle": 3,
+   "allein": 3,
+   "anbieter": 2
+  },
+  {
+   "regel": "rahmen:technik",
+   "methode": "live-coding-uebung",
+   "faelle": 2,
+   "allein": 1,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-debatte",
+   "methode": "pro-contra-debatte",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kontroverse",
+   "methode": "vier-ecken-methode",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:digitalOhneTechnik",
+   "methode": "lernpodcast-hoeren",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "darstellungswechsel",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "rollenspiel",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "methode": "world-cafe",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "vorfilter:stufeHoch",
+   "methode": "gespraechskreis",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:summativOhneTest",
+   "methode": "multiple-choice-test",
+   "faelle": 2,
+   "allein": 1,
+   "anbieter": 2
+  },
+  {
+   "regel": "wissensart",
+   "methode": "bewegungsspiel-signal",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 2
+  },
+  {
+   "regel": "wissensart",
+   "methode": "referenz-selbstabgleich",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "reflexionsprompt",
+   "faelle": 2,
+   "allein": 2,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "lehrfilm-rezeption",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "museumsgang",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "peer-assessment",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "satzmuster-redemittel",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "schreiben-mit-schreibrahmen",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "tafelabschrift-abschreiben",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "vorlesung-klassisch",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "lernfunktion",
+   "methode": "zielsetzung-planungsbogen",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumbedarf",
+   "methode": "demonstrationsexperiment",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumbedarf",
+   "methode": "klassenspaziergang",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumbedarf",
+   "methode": "kugellager",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumbedarf",
+   "methode": "messreihe-auswertung",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumbedarf",
+   "methode": "punktabfrage",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumzeit",
+   "methode": "kreatives-schreiben",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumzeit",
+   "methode": "lernplakat",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumzeit",
+   "methode": "schnitzeljagd",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumzeit",
+   "methode": "standbild",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:raumzeit",
+   "methode": "world-cafe",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "rahmen:technik",
+   "methode": "live-abstimmung",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "elevator-pitch",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "lern-bingo",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "lernspiel",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "materialarbeit-enaktiv",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "musik-bewegung-hoeren",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "netzplantechnik-projekt",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "pair-programming",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "peer-feedback-rubric",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "stufe_ungeeignet",
+   "methode": "referat",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kreativ",
+   "methode": "bisoziation",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-kreativ",
+   "methode": "reverse-brainstorming",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-programmieren",
+   "methode": "live-coding-uebung",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:anlass-fehlt-theater",
+   "methode": "standbild",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:digitalOhneTechnik",
+   "methode": "wortwolke",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:diskursInDerPraxis",
+   "methode": "position-vorher-nachher",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:diskursInDerPraxis",
+   "methode": "positionslinie",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "aufwaermen",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "demonstrationsexperiment",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "fantasiereise",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "hoeren-hoerauftraege",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "klanggeschichte",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "kreatives-schreiben",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "live-coding-uebung",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "materialarbeit-enaktiv",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:fremdVorab",
+   "methode": "modellexperiment",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:geraetearbeit-online-werkzeug",
+   "methode": "live-abstimmung",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:mehrtaegigImKurzbudget",
+   "methode": "freie-internetrecherche",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "methode": "messreihe-auswertung",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "methode": "podcast-produktion",
+   "faelle": 1,
+   "allein": 0,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:monolith",
+   "methode": "quelleninterpretation",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:schriftGering",
+   "methode": "experiment",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:schriftGering",
+   "methode": "schreiben-mit-schreibrahmen",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "vorfilter:stufeHoch",
+   "methode": "klassenspaziergang",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "fuenf-finger-feedback",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "gamification",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "hoeren-und-handeln",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "pantomime-ratespiel",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "pruefen-mit-checkliste",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "scaffolding-hilfen",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "strukturierte-gruppenreflexion",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  },
+  {
+   "regel": "wissensart",
+   "methode": "zielsetzung-planungsbogen",
+   "faelle": 1,
+   "allein": 1,
+   "anbieter": 1
+  }
+ ],
+ "verletzte_bedingungen_zusammen": {
+  "vorfilter:anlass-fehlt-kreativ": 34,
+  "vorfilter:anlass-fehlt-karikatur": 27,
+  "vorfilter:monolith": 21,
+  "wissensart": 19,
+  "vorfilter:fremdVorab": 18,
+  "vorfilter:digitalOhneTechnik": 15,
+  "": 15,
+  "stufe_ungeeignet": 12,
+  "vorfilter:mehrtaegigImKurzbudget": 7,
+  "vorfilter:anlass-fehlt-kontroverse": 6,
+  "vorfilter:fachfremdOhneAnker+fremdVorab": 6,
+  "rahmen:raumbedarf": 5,
+  "rahmen:raumzeit": 5,
+  "vorfilter:stufeHoch": 3,
+  "rahmen:dauerMin": 3,
+  "rahmen:technik": 2,
+  "vorfilter:schriftGering": 2,
+  "vorfilter:diskursInDerPraxis": 2,
+  "vorfilter:anlass-fehlt-debatte": 2,
+  "vorfilter:digitalOhneTechnik+summativOhneTest": 1,
+  "vorfilter:digitalOhneTechnik+geraetearbeit-online-werkzeug": 1,
+  "vorfilter:summativOhneTest": 1,
+  "vorfilter:anlass-fehlt-theater": 1,
+  "rahmen:technik+stufe_ungeeignet": 1,
+  "vorfilter:anlass-fehlt-medienproduktion+monolith": 1,
+  "vorfilter:anlass-fehlt-programmieren": 1,
+  "vorfilter:digitalOhneTechnik+mehrtaegigImKurzbudget": 1
+ }
+}

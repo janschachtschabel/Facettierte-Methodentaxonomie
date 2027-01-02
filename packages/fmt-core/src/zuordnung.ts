@@ -109,6 +109,20 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
   planungsprofil: 'Planungsprofil'
 };
 
+/** Wie stark Merkmale der Stunde und Merkmale des Schritts in einer Rolle (haupt, rand, sicherung) zählen; 1 = wie gelernt. */
+export type RollenFaktoren = Readonly<Record<string, { stunde: number; schritt: number }>>;
+
+/** Liest „haupt:0.5/2,sicherung:0.25/1“ (Rolle:Stunde/Schritt). */
+export function leseRollenFaktoren(s: string | undefined): RollenFaktoren {
+  const out: Record<string, { stunde: number; schritt: number }> = {};
+  for (const teil of (s ?? '').split(',').filter(Boolean)) {
+    const m = /^(haupt|rand|sicherung):(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(teil.trim());
+    if (!m) throw new Error(`FMT_ROLLENFAKTOREN: „${teil}“ ist nicht lesbar, erwartet wird rolle:stunde/schritt`);
+    out[m[1]] = { stunde: Number(m[2]), schritt: Number(m[3]) };
+  }
+  return out;
+}
+
 /**
  * Wie die Schritte die Methodenwerte nutzen, zum Messen umschaltbar (FMT_SCHRITTWAHL, 2026-12-31): „heute“ Rangsumme in
  * Einstiegs- und Hauptschritten; v1 nur nach dem Wert; v2 dazu typische Methoden des Schritts nicht fest; v3 dazu auch in
@@ -129,6 +143,8 @@ export const schrittwahl: {
   hinweisGewicht: number;
   phasenwertFaktor: number;
   zurueckHinten: boolean;
+  handlungFrei: boolean;
+  rollenFaktoren: RollenFaktoren;
 } = {
   art: ((typeof process !== 'undefined' && process.env?.FMT_SCHRITTWAHL) || 'v3') as 'heute' | 'v1' | 'v2' | 'v3',
   // Auch gelesene Stundenmerkmale (Verteilung des Stundenlesers) zählen für die Methodenwerte, nicht nur gesetzte (FMT_WERTE_GELESEN=an).
@@ -169,7 +185,18 @@ export const schrittwahl: {
   phasenwertFaktor: Number((typeof process !== 'undefined' && process.env?.FMT_PHASENWERT_FAKTOR) || 0.5),
   // Methoden, die eine Regel vom Ordnen nach Wert ausnimmt (fremde Handlung, Warnung, fehlender Raum oder Technik …), kommen hinter
   // die freien Kandidaten, statt ihren Platz aus der Regelordnung zu behalten (FMT_ZURUECK_HINTEN=an). Genannte Methoden bleiben vorn.
-  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an'
+  // Aus: an 325 Prüffällen „passt gut“ +0,7 bis +0,9 gesichert, an 6.863 zurückgehaltenen Abläufen aber −0,5 (−0,8 bis −0,3)
+  // gesichert schlechter (evaluation/methodenwahl/schrittwahl/gewichte/zurueck-hinten.json).
+  zurueckHinten: typeof process !== 'undefined' && process.env?.FMT_ZURUECK_HINTEN === 'an',
+  // Methoden, deren Lernhandlung der Schritt nicht verlangt, werden wie die übrigen nach ihrem Wert geordnet, statt ihren Platz aus
+  // der Regelordnung zu behalten (FMT_HANDLUNG_FREI=aus stellt das wieder her). In Schritten einer kooperativen Kette bleibt eine
+  // Methode ohne Partner- oder Gruppenform ausgenommen. An seit 2.1.2027: wie im Betrieb verwendete Methode +1,1 (0,3 bis 1,9),
+  // „passt gut“ +0,7 (0,2 bis 1,4), zurückgehaltene Abläufe Methode +0,2 (0,1 bis 0,3), nirgends gesichert schlechter
+  // (docs/qualitaet/2027-01-02-regeln-und-abstand.md).
+  handlungFrei: !(typeof process !== 'undefined' && process.env?.FMT_HANDLUNG_FREI === 'aus'),
+  // Gewicht der Stundenmerkmale (beta) und der Schrittmerkmale (gelernte Zeilen samt Grundgewicht) je Rolle des Schritts, zum
+  // Messen (FMT_ROLLENFAKTOREN=haupt:0.5/2,sicherung:0.25/1). Leer: alle zählen wie gelernt.
+  rollenFaktoren: leseRollenFaktoren(typeof process !== 'undefined' ? process.env?.FMT_ROLLENFAKTOREN : undefined)
 };
 
 /**
@@ -1345,7 +1372,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /spielerisch\w*|simulationsbasiert\w*|erfahrungsbasiert\w*|handlungsorientiert\w*|situationsorientiert\w*|gamification|planspiel|rollenspiel|simulation|\b(?:lern)?spiele?\b|quizspiel/
     ],
     ['diskurs', /debatt\w*|diskurs\w*|dialogisch\w*|(?<!kurven)diskussion|pro-?contra|streitgesprach|argumentier\w*/],
-    ['kreativ', /kreativ\w*|brainstorming|ideen\s+sammeln|erfinden|design\s+thinking|geschichten\s+schreiben/],
+    ['kreativ', /kreativ\w*|brainstorming|ideen\s+sammeln|\berfinden|design\s+thinking|geschichten\s+schreiben/],
     ['visualisierung', /visualisier\w*|mindmap|mind-?map|concept-?map|plakat|sketchnote\w*|schaubild|diagramm|strukturlegen/],
     ['uebung', /intensiv\w*\s+uben|trainier\w*|automatisier\w*|abrufubung|rechenverfahren\s+uben|festigen/],
     ['diagnose-feedback', /diagnose|lernstand\w*|kurztest|abfrage|peer-?feedback|ruckmeldung\s+einholen|kompetenzorientiert\w*|individualisiert\w*/],
@@ -1765,11 +1792,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   // Only in the work steps (main and securing): an opening or closing step is open to many actions, and there the
   // phase judgement found the methods fitting already (Phasenurteil 2026-12-12: rand 62 % „passt“).
   const arbeitsSchritt = () => currentStepRole === 'haupt' || currentStepRole === 'sicherung';
+  const kooperationFehlt = (b: Baustein) =>
+    currentStepRole === 'haupt' && currentKetteAnsatz.includes('kooperativ') && !(b.interaktion || []).some((i) => KOOPERATIVE_FORMEN.has(i));
   const handlungFremd = (b: Baustein): 'neben' | 'fremd' | undefined => {
     // Eine Kette mit kooperativem Ansatz verlangt im Hauptschritt Zusammenarbeit: eine Methode ohne Partner- oder
     // Gruppenform tut dort nicht, was der Schritt verlangt (Kettenfix 2026-12-17: ein Vortrag füllte „Kooperative Erarbeitung“).
-    if (currentStepRole === 'haupt' && currentKetteAnsatz.includes('kooperativ') && !(b.interaktion || []).some((i) => KOOPERATIVE_FORMEN.has(i)))
-      return 'fremd';
+    if (kooperationFehlt(b)) return 'fremd';
     if (!arbeitsSchritt() || !currentStepHandlung.size || !b.handlung?.length) return undefined;
     if (b.handlung.some((h) => currentStepHandlung.has(h))) return undefined;
     return b.handlungNeben?.some((h) => currentStepHandlung.has(h)) ? 'neben' : 'fremd';
@@ -3249,7 +3277,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                   (currentStepMethoden.has(b.kennung) && (schrittwahl.art === 'heute' || schrittwahl.art === 'v1')) ||
                   stark(b) ||
                   spezialOhneAnlass(b) ||
-                  handlungFremd(b) === 'fremd' ||
+                  (schrittwahl.handlungFrei ? kooperationFehlt(b) : handlungFremd(b) === 'fremd') ||
                   // What a hard tier of the ranking (rankOf) moved back, the features do not bring forward.
                   verneint(b) ||
                   warnt(b, a) ||
@@ -3272,13 +3300,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const zeilen = sw ? schrittZeilen(step, { kette: kette.id, index: idx, anzahl: steps.length, zeit: stepCap, stunde, elemente: es }) : [];
           // Was die Tabelle nicht kennt (neue Methoden vor dem nächsten Bauen), kommt danach in der bisherigen Ordnung.
           const UNBEKANNT = -1e6;
+          const rf = schrittwahl.rollenFaktoren[step.rolle ?? ''];
           const ohneHinweis: (b: Baustein) => number = !sw
             ? bisher
             : (b) => {
                 const sonst = bisher(b);
                 const stundenwert = methodenwert(data.methodenwerte!, stunde, b) + elementTeil(b, es);
                 const pw = phasenwert(data.methodenwerte!, step.funktion, b.kennung);
-                const w = schrittwert(sw, zeilen, b.kennung, stundenwert, schrittwahl.phasenwertFaktor * pw);
+                let w = schrittwert(sw, zeilen, b.kennung, (rf?.stunde ?? 1) * stundenwert, schrittwahl.phasenwertFaktor * pw);
+                if (rf && w != null) w += (rf.schritt - 1) * schrittwert(sw, zeilen, b.kennung, 0, 0)!;
                 // Phasenteil und Sozialform der Phase (phaseWert) stecken nur in `sonst` und kommen unverändert dazu.
                 return w == null ? UNBEKANNT + sonst : w + (sonst - stundenwert - pw);
               };
@@ -4082,7 +4112,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Runde 2, Vorschlag 5: in grade 1 or 2 most learners cannot write yet; without a writing goal, writing methods come last.
     currentSchreibanfang =
       /\b(?:klasse|kl\.?|jahrgang(?:sstufe)?|jgst\.?)\s*[12]\b(?![.,]\d)|\b[12]\.\s*(?:klasse|schuljahr)\b|\b(?:erst|zweit)klass\w*|\bschulanfang\w*/.test(currentRawText) &&
-      !/schreib|buchstab|\bschrift\w*|\bdiktat\w*|\bwort(?:er)?\s+(?:auf|ab)schreib/.test(currentRawText);
+      !/\b(?:(?:ab|auf|nach|mit|recht|vor|ver|grob|erst)?schreib|buchstab)|\bschrift\w*|\bdiktat\w*|\bwort(?:er)?\s+(?:auf|ab)schreib/.test(currentRawText);
     currentSemanticScores = new Map(
       // Text relevance is measured on the topic words only: "Klasse 8" or "45 Minuten" must not favour a method.
       given(anfrage.text)

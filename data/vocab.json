@@ -2048,7 +2048,7 @@
           "id": "sensibel",
           "label": "Sensibles Thema",
           "definition": "Thema mit Schutzbedarf (Mobbing, Sexualität, Gewalt, Sucht, Diskriminierung): keine öffentliche Positionierung.",
-          "muster": "(?:cybermobbing|mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\\s+(?:raum|atmosphäre)|anonymisier|gewalt|missbrauch|diskriminier|sucht|suizid)"
+          "muster": "(?:(?:cyber)?mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\\s+(?:raum|atmosphäre)|anonymisier|(?:sexual)?gewalt(?!ent)|(?:kindes|drogen|alkohol|medikamenten)?missbrauch|diskriminier|(?:drogen|spiel|alkohol|ess|mager|internet|medien|handy|nikotin)?sucht|suizid)"
         },
         {
           "id": "gefahrstoff",
@@ -2183,7 +2183,7 @@
               }
             },
             {
-              "muster": "(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)"
+              "muster": "(?:kreativ|\\w*ideen|brainstorm|erfind|innovativ|design[- ]?thinking|\\w*assoziation|lösungsideen)"
             }
           ],
           "gewicht": 3.2
@@ -2197,7 +2197,7 @@
               "zustand": "kettePruefung"
             },
             {
-              "muster": "(?:\\btest\\b|klausur|prüfung|benot|leistungsnachweis|klassenarbeit|\\bquiz\\b|abfrage|lernkontrolle)"
+              "muster": "(?:\\btest\\b|\\w*klausur|(?:abschluss|zwischen|gesellen|meister|führerschein|leistungs|leistungsüber)?prüfung|(?:leistungs)?benot|leistungsnachweis|klassenarbeit|\\bquiz\\b|(?:vokabel|leistungs)?abfrage|lernkontrolle)"
             }
           ]
         },
@@ -2216,7 +2216,7 @@
               "schrittWissensart": "psychomotorik"
             },
             {
-              "muster": "(?:werkstatt|werkraum|lehrküche|kochkurs|kochen|backen|pflege|kinästhetik|blutdruck|löten|sägen|drehen|fräsen|bewegung|sport|fahrrad|schwimmen|tanzen|turnen|handwerk|labor|mikroskop|instrument|singen|zeichnen|malen|nähen)"
+              "muster": "(?:(?!schreib|lese|lern|text|ideen|zukunfts|geschichts|denk|forsch)\\w*werkstatt|werkraum|lehrküche|kochkurs|kochen|backen|(?:alten|kranken|körper|säuglings|kinder|wund|zahn|haut)?pflege|kinästhetik|blutdruck|löten|sägen|drehen|fräsen|(?:körper|tanz|grund)?bewegung|(?:schul|ball|kampf|mannschafts|schwimm|leistungs|wasser|winter|hallen)?sport|fahrrad|schwimmen|tanzen|(?:geräte?|boden|kinder)?turnen|handwerk|(?:chemie|physik|schüler|foto|zahn|lern)?labor|mikroskop|(?:musik|schlag|blas|streich|orff)?instrument|singen|zeichnen|malen|nähen)"
             }
           ]
         },
@@ -2227,7 +2227,7 @@
           "alle": [
             "praktisch-motorisch"
           ],
-          "muster": "\\b(?:kochkurs|lehrküche|kochen|backen|(?:schul|ball)?sport|schwimmen|handwerk|fahrrad)|(?<!schreib|lese|lern|text|ideen|zukunfts|geschichts)werkstatt"
+          "muster": "\\b(?:kochkurs|lehrküche|kochen|backen|(?:schul|ball)?sport|schwimmen|handwerk|fahrrad)|(?!schreib|lese|lern|text|ideen|zukunfts|geschichts|denk|forsch)\\w*werkstatt"
         },
         {
           "id": "klasse-1",
@@ -2263,27 +2263,27 @@
           "id": "kontroverse",
           "label": "Kontroverse oder Meinungsfrage",
           "definition": "Das Thema verlangt Positionen, Werturteile oder eine Debatte.",
-          "muster": "(?:meinung|position|kontrovers|dilemma|ethik|ethisch|debatte|diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|politik|moral|gerechtigkeit|verantwortung|bewert|kritisch\\s+(?:reflektier|beurteil|diskutier))",
+          "muster": "(?:meinung|(?:gegen)?position|kontrovers|\\w*dilemma|\\w*ethik|ethisch|\\w*debatte|(?:aus)?diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|\\w*politik|moral|\\w*gerechtigkeit|verantwortung|(?:quellen)?bewert|kritisch\\s+(?:reflektier|beurteil|diskutier))",
           "gewicht": 3.2
         },
         {
           "id": "theorie-wirtschaft-ethik",
           "label": "Theorie in Wirtschaft, Recht oder Ethik",
           "definition": "Rein theoretische Stunde (Rechnungswesen, Recht, Ethik): Vorführmethoden passen nicht.",
-          "muster": "(?:buchungssätz|rechnungswesen|bilanz|arbeitsrecht|wiso|ethik|ethisch|dilemma|freiheitsentziehend|bwl|vwl|recht|gesetz|vertrag|kalkulation|kostenrechnung)",
+          "muster": "(?:buchungssätz|rechnungswesen|(?:handels|steuer|eröffnungs|schluss)?bilanz|wiso|\\w*ethik|ethisch|\\w*dilemma|freiheitsentziehend|bwl|vwl|(?:arbeits|straf|wirtschafts|vertrags|privat|grund|menschen|kinder|kauf|miet|urheber|verwaltungs|erb|familien|sozial|steuer|handels|völker|wahl|persönlichkeits|bild|datenschutz)?recht(?!eck|schreib|winkl)|(?:grund|arbeits|arbeitszeit|jugendschutz|arbeitsschutz|mutterschutz|berufsbildungs|sozial)?gesetz|(?!lern)\\w*vertrag|kalkulation|kostenrechnung)",
           "gewicht": 3.5
         },
         {
           "id": "fachanker-nawi-technik",
           "label": "Naturwissenschaftlicher Anlass",
           "definition": "Der Text nennt Experiment, Versuch oder ein naturwissenschaftliches Fach.",
-          "muster": "(?:experiment|versuch|physik|chemie|biologie|sachunterricht|naturwissenschaft|labor|mikroskop)"
+          "muster": "(?:\\w*experiment|(?!lösung|erklärung|zweit|erst)\\w*versuch(?!t|en\\b)|\\w*physik|\\w*chemie|\\w*biologie|sachunterricht|naturwissenschaft|(?:chemie|physik|schüler|foto|zahn|lern)?labor|mikroskop)"
         },
         {
           "id": "fachanker-aesthetik",
           "label": "Ästhetischer Anlass",
           "definition": "Der Text nennt Kunst, Musik, Theater oder Gestaltung.",
-          "muster": "(?:kunst|musik|theater|darstellend|malen|zeichnen|rhythmus|singen|instrument|gestalt|tanz|choreografie|plakat|bildanalyse)"
+          "muster": "(?:(?:film|bau|klein|aktions)?kunst(?!stoff)|\\w*musik|\\w*theater|darstellend|malen|zeichnen|(?:klatsch|sprech|sprung|wechsel|grund)?rhythmus|singen|(?:musik|schlag|blas|streich|orff)?instrument|(?:klang|raum|text|produkt|buch|umwelt)?gestalt|(?:volks|gruppen|ausdrucks)?tanz|choreografie|(?!lern)\\w*plakat|bildanalyse)"
         },
         {
           "id": "zeichnen-ohne-bewegung",
@@ -2292,29 +2292,29 @@
           "bereich": [
             "aesthetik"
           ],
-          "muster": "(?:zeichnen|bildanalyse|skizze|perspektive|malerei|expressionismus|kunst)",
-          "nichtMuster": "(?:tanz|bewegung|theater|darstellend|sport)",
+          "muster": "(?:zeichnen|bildanalyse|\\w*skizze|(?:zentral|kamera|frosch|vogel|farb|luft)?perspektive|\\w*malerei|expressionismus|kunst(?!stoff))",
+          "nichtMuster": "(?:(?:volks|gruppen|ausdrucks)?tanz|(?:ausdrucks|körper|tanz|grund)?bewegung|\\w*theater|darstellend|(?:schul|ball|kampf|mannschafts|schwimm|leistungs|wasser|winter|hallen)?sport)",
           "gewicht": 3.2
         },
         {
           "id": "perspektivkonstruktion",
           "label": "Konstruktives Zeichnen",
           "definition": "Zentralperspektive oder Konstruktion mit Lineal und Geodreieck.",
-          "muster": "(?:zentralperspektive|konstruktion|geodreieck|lineal|perspektive\\s+zeichnen)",
+          "muster": "(?:zentralperspektive|(?:perspektiv)?konstruktion|geodreieck|lineal|perspektive\\s+zeichnen)",
           "gewicht": 3.0
         },
         {
           "id": "theater",
           "label": "Theater oder Szene",
           "definition": "Der Text nennt Theater, Szene oder Rollenspiel.",
-          "muster": "(?:theater|darstellend|bühne|szene|szenisch|rollenspiel|ballade|drama|schauspiel)",
+          "muster": "(?:\\w*theater|darstellend|bühne|\\w*szene|szenisch|\\w*rollenspiel|ballade|drama|schauspiel)",
           "gewicht": 3.5
         },
         {
           "id": "karikatur",
           "label": "Karikatur oder Bildanalyse",
           "definition": "Der Text nennt Karikatur, Satire oder Bildanalyse.",
-          "muster": "(?:karikatur|satire|cartoon|bildanalyse|plakat)",
+          "muster": "(?:karikatur|satire|cartoon|bildanalyse|(?:wahl|werbe|film|propaganda)?plakat)",
           "gewicht": 3.0
         },
         {
@@ -2324,7 +2324,7 @@
           "gewicht": 3.0,
           "oder": [
             {
-              "muster": "(?:tandem|zweisprachig|muttersprachl|austausch|sprachpartner)"
+              "muster": "(?:(?:sprach)?tandem|zweisprachig|muttersprachl|austausch|sprachpartner)"
             },
             {
               "bereich": [
@@ -2344,7 +2344,7 @@
           "id": "beratungskontext",
           "label": "Beratungsberuf",
           "definition": "Supervision, Fallberatung oder ein pädagogischer, pflegerischer, therapeutischer Beruf.",
-          "muster": "(?:supervision|fallberatung|sozialarbeit|pflege|pädagogik|lehramt|therapie|coaching|beratung)",
+          "muster": "(?:supervision|fallberatung|sozialarbeit|(?:alten|kranken|säuglings|kinder|körper)?pflege|\\w*pädagogik|lehramt|\\w*therapie|\\w*coaching|\\w*beratung)",
           "gewicht": 3.0
         },
         {
@@ -2354,7 +2354,7 @@
           "gewicht": 3.2,
           "oder": [
             {
-              "muster": "(?:debatte|pro[- ]?und[- ]?contra|kontrovers|dilemma|streitfrage|position\\s+beziehen|urteilsbildung|diskutier|erörter)"
+              "muster": "(?:\\w*debatte|pro[- ]?und[- ]?contra|kontrovers|\\w*dilemma|streitfrage|position\\s+beziehen|urteilsbildung|(?:aus)?diskutier|\\w*erörter)"
             },
             {
               "alle": [

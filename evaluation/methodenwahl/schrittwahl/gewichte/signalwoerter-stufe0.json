@@ -1,0 +1,152 @@
+{
+ "hinweis": "W1 (Signalwörter nur am Wortanfang oder in erlaubten Zusammensetzungen), Stufe 0 an beiden Trainingsquellen: 6b84f2f7 gegen 86f0a083 (= A0 in der Wirkung, geprüft: 1.113 von 1.113 WLO-Plänen und 3.000 von 3.000 Ablaufplänen gleich A0), FMT_HANDLUNG_FREI nicht gesetzt. Signale: wie oft jedes Situationssignal am ersten Schritt eines Falls gilt (lokaler Zählpatch). Nur Zählungen und Maße.",
+ "wlo_training": {
+  "faelle": 1113,
+  "plaene_geaendert": 1,
+  "signal_faelle": 1107,
+  "faelle_mit_anderem_signal": 136,
+  "signale_vorher_nachher": {
+   "fachanker-nawi-technik": [
+    322,
+    318
+   ],
+   "debatte": [
+    272,
+    230
+   ],
+   "kontroverse": [
+    272,
+    230
+   ],
+   "fachanker-aesthetik": [
+    128,
+    118
+   ],
+   "praktisch-motorisch": [
+    138,
+    105
+   ],
+   "tandem": [
+    114,
+    113
+   ],
+   "theorie-wirtschaft-ethik": [
+    114,
+    85
+   ],
+   "karikatur": [
+    50,
+    43
+   ],
+   "sensibel": [
+    38,
+    23
+   ],
+   "test": [
+    26,
+    25
+   ],
+   "theater": [
+    19,
+    17
+   ],
+   "zeichnen-ohne-bewegung": [
+    15,
+    16
+   ],
+   "gefahrstoff": [
+    13,
+    12
+   ]
+  }
+ },
+ "ablaeufe_3000": {
+  "plaene_geaendert": 29,
+  "mass4": [
+   -0.02,
+   -0.06,
+   0.01
+  ],
+  "passt_gut": [
+   -0.04,
+   -0.15,
+   0.06
+  ],
+  "stummer_impuls": 0.0,
+  "signal_faelle": 2749,
+  "faelle_mit_anderem_signal": 426,
+  "signale_vorher_nachher": {
+   "praktisch-motorisch": [
+    575,
+    454
+   ],
+   "fachanker-nawi-technik": [
+    491,
+    482
+   ],
+   "debatte": [
+    532,
+    367
+   ],
+   "kontroverse": [
+    532,
+    367
+   ],
+   "tandem": [
+    379,
+    378
+   ],
+   "fachanker-aesthetik": [
+    320,
+    274
+   ],
+   "theorie-wirtschaft-ethik": [
+    323,
+    222
+   ],
+   "kreativ": [
+    182,
+    181
+   ],
+   "beratungskontext": [
+    120,
+    107
+   ],
+   "theater": [
+    59,
+    58
+   ],
+   "test": [
+    60,
+    41
+   ],
+   "zeichnen-ohne-bewegung": [
+    51,
+    49
+   ],
+   "sensibel": [
+    32,
+    18
+   ],
+   "perspektivkonstruktion": [
+    20,
+    18
+   ],
+   "gefahrstoff": [
+    8,
+    7
+   ]
+  },
+  "neu": {
+   "vorfuehrung-rueckmeldung": 15,
+   "selbstevaluation-bogen": 4,
+   "blitz-anwendung": 4
+  },
+  "weg": {
+   "kompetenzraster-diagnose": 6,
+   "brain-dump": 4,
+   "fall-simulation-osce": 4
+  }
+ },
+ "ergebnis": "an beiden Quellen nirgends gesichert, weder besser noch schlechter; fast keine Pläne ändern sich"
+}

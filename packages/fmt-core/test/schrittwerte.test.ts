@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { baueSchrittwerte, merkmaleDerMethode, schrittwert, schrittZeilen, type Schrittwerte } from '../src/schrittwerte.js';
-import { createMatcher, schrittwahl } from '../src/zuordnung.js';
+import { createMatcher, leseRollenFaktoren, schrittwahl } from '../src/zuordnung.js';
 import { createValidator } from '../src/validate.js';
 import { loadFmtData } from '../src/load-data.js';
 import type { AblaufMatchResult, MatchRequest } from '../src/types.js';
@@ -10,9 +10,11 @@ import type { AblaufMatchResult, MatchRequest } from '../src/types.js';
 const data = loadFmtData(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../data'));
 const standard = schrittwahl.schrittwerte;
 const standardPhase = schrittwahl.phasenwertFaktor;
+const standardRollen = schrittwahl.rollenFaktoren;
 afterEach(() => {
   schrittwahl.schrittwerte = standard;
   schrittwahl.phasenwertFaktor = standardPhase;
+  schrittwahl.rollenFaktoren = standardRollen;
 });
 
 const t: Schrittwerte = {
@@ -88,6 +90,39 @@ describe('Phasenwert zählt halb', () => {
     expect(halb).toEqual(plan(0.5, 0.25));
     expect(halb).not.toEqual(plan(1, 0.25));
   }, 20000);
+});
+
+describe('Gewicht von Stunde und Schritt je Rolle des Schritts', () => {
+  const liebling = 'fishbowl';
+  const methoden = data.bausteine.filter((b) => b.eintragsart !== 'hilfe').map((b) => b.kennung);
+  const plan = (beta: number, vorsprung: number) => {
+    const eigene: Schrittwerte = { version: 1, variante: 'T1', beta, gamma: 1, teiler: 1, methoden, grund: methoden.map((k) => (k === liebling ? vorsprung : 0)), zeilen: {} };
+    const d = { ...data, schrittwerte: eigene };
+    return (createMatcher(d, createValidator(d)).zuordnen({
+      modus: 'ablauf', text: 'Politik, Klasse 9, 90 Minuten: Die Lernenden beurteilen, ob ein Tempolimit sinnvoll ist.',
+      ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen'
+    } as unknown as MatchRequest) as AblaufMatchResult).schritte!.map((s) => s.baustein);
+  };
+
+  it('liest „rolle:stunde/schritt“; Fehlendes zählt 1, Unlesbares ist ein Fehler', () => {
+    expect(leseRollenFaktoren('haupt:0.5/2,sicherung:0.25/1')).toEqual({ haupt: { stunde: 0.5, schritt: 2 }, sicherung: { stunde: 0.25, schritt: 1 } });
+    expect(leseRollenFaktoren(undefined)).toEqual({});
+    expect(() => leseRollenFaktoren('haupt:viel')).toThrow(/FMT_ROLLENFAKTOREN/);
+  });
+
+  it('wirkt wie andere Gewichte in der Tabelle, in jeder genannten Rolle', () => {
+    const alle = (stunde: number, schritt: number) => ({ haupt: { stunde, schritt }, rand: { stunde, schritt }, sicherung: { stunde, schritt } });
+    schrittwahl.rollenFaktoren = {};
+    const halbeStunde = plan(0.5, 1);
+    const doppelterSchritt = plan(1, 2);
+    schrittwahl.rollenFaktoren = alle(0.5, 1);
+    expect(plan(1, 1)).toEqual(halbeStunde);
+    schrittwahl.rollenFaktoren = alle(1, 2);
+    expect(plan(1, 1)).toEqual(doppelterSchritt);
+    schrittwahl.rollenFaktoren = {};
+    expect(plan(1, 1)).not.toEqual(halbeStunde);
+    expect(plan(1, 1)).not.toEqual(doppelterSchritt);
+  }, 30000);
 });
 
 describe('Tabelle bauen', () => {
