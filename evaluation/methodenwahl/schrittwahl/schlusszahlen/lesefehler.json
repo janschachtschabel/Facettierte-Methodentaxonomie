@@ -1,0 +1,3946 @@
+{
+ "zweck": "Diagnose der Lesefehler des Stundenlesers je Kopf am heutigen Stand (main 30dbf8a2, geplant mit planeAblauf wie die App). Nichts gelernt oder gewählt; D2 und die zurückgehaltenen Abläufe entscheiden nichts.",
+ "modell": {
+  "leser": "JanSchachtschabel/fmt-stundenleser-geistbert-base, Revision b85ef6db, fp16 (zurückgehaltene Abläufe); D2: Lesungen des GeistBERT-Dev (evaluation/elementwahl/geistbert-d2-dev.jsonl)",
+  "urteil_teil4": "claude-sonnet-5-5 (Aufwand low)"
+ },
+ "definitionen": {
+  "gelesen": "Wert mit p ≥ 0,5 und nicht keine-angabe (mehrfache Köpfe: alle Werte ab 0,5), wie felderAusLesung",
+  "richtig": "bekannt belegt, der erste gelesene Wert ist einer der bekannten",
+  "ausgelassen": "bekannt belegt, der Leser sagt keine-angabe oder bleibt unter 0,5",
+  "falsch": "bekannt belegt, der erste gelesene Wert ist keiner der bekannten",
+  "zusatz": "der Leser nennt einen Wert, bekannt ist keine Angabe",
+  "leer": "weder bekannt noch gelesen",
+  "varianten": {
+   "A": "bekannte Merkmale in der Form der Anfrage (Felder, Elementmerkmale als Listen), Ablauf, Stufe und Fach vorgegeben",
+   "A0": "A ohne die Köpfe, die der Leser nicht hat",
+   "A1": "bekannte Werte in der Form der Lesung (Felder und merkmalsverteilung mit p = 1)",
+   "C": "gelesen wie im Server, Ablauf, Stufe und Fach vorgegeben",
+   "Ca": "C, nur die ausgelassenen Köpfe mit dem bekannten Wert",
+   "Cf": "C, nur die falsch gelesenen Köpfe mit dem bekannten Wert",
+   "C~kopf": "C, nur dieser Kopf bekannt statt gelesen (bekannt leer: Kopf entfällt)"
+  }
+ },
+ "1_lesegute_je_kopf": {
+  "zurueckgehalten": {
+   "faelle": 1000,
+   "koepfe": {
+    "verfahren": {
+     "richtig": 327,
+     "ausgelassen": 229,
+     "falsch": 13,
+     "zusatz": 61,
+     "leer": 370,
+     "bekannt": 569,
+     "anteil_richtig_von_bekannt": 57.5
+    },
+    "entscheidungsrecht": {
+     "richtig": 371,
+     "ausgelassen": 169,
+     "falsch": 4,
+     "zusatz": 98,
+     "leer": 358,
+     "bekannt": 544,
+     "anteil_richtig_von_bekannt": 68.2
+    },
+    "regelung": {
+     "richtig": 64,
+     "ausgelassen": 155,
+     "falsch": 1,
+     "zusatz": 50,
+     "leer": 730,
+     "bekannt": 220,
+     "anteil_richtig_von_bekannt": 29.1
+    },
+    "untersuchung": {
+     "richtig": 389,
+     "ausgelassen": 144,
+     "falsch": 12,
+     "zusatz": 134,
+     "leer": 321,
+     "bekannt": 545,
+     "anteil_richtig_von_bekannt": 71.4
+    },
+    "spielform": {
+     "richtig": 429,
+     "ausgelassen": 140,
+     "falsch": 6,
+     "zusatz": 147,
+     "leer": 278,
+     "bekannt": 575,
+     "anteil_richtig_von_bekannt": 74.6
+    },
+    "problemfunktion": {
+     "richtig": 236,
+     "ausgelassen": 126,
+     "falsch": 18,
+     "zusatz": 99,
+     "leer": 521,
+     "bekannt": 380,
+     "anteil_richtig_von_bekannt": 62.1
+    },
+    "begleitziel": {
+     "richtig": 91,
+     "ausgelassen": 120,
+     "falsch": 8,
+     "zusatz": 15,
+     "leer": 766,
+     "bekannt": 219,
+     "anteil_richtig_von_bekannt": 41.6
+    },
+    "strittigkeit": {
+     "richtig": 419,
+     "ausgelassen": 111,
+     "falsch": 9,
+     "zusatz": 76,
+     "leer": 385,
+     "bekannt": 539,
+     "anteil_richtig_von_bekannt": 77.7
+    },
+    "anwendungsfeld": {
+     "richtig": 579,
+     "ausgelassen": 109,
+     "falsch": 28,
+     "zusatz": 59,
+     "leer": 225,
+     "bekannt": 716,
+     "anteil_richtig_von_bekannt": 80.9
+    },
+    "erfahrungslernen": {
+     "richtig": 323,
+     "ausgelassen": 100,
+     "falsch": 27,
+     "zusatz": 57,
+     "leer": 493,
+     "bekannt": 450,
+     "anteil_richtig_von_bekannt": 71.8
+    },
+    "gruppenbildung": {
+     "richtig": 20,
+     "ausgelassen": 100,
+     "falsch": 0,
+     "zusatz": 10,
+     "leer": 870,
+     "bekannt": 120,
+     "anteil_richtig_von_bekannt": 16.7
+    },
+    "sprachanforderung": {
+     "richtig": 538,
+     "ausgelassen": 100,
+     "falsch": 5,
+     "zusatz": 62,
+     "leer": 295,
+     "bekannt": 643,
+     "anteil_richtig_von_bekannt": 83.7
+    },
+    "komplexitaet": {
+     "richtig": 566,
+     "ausgelassen": 96,
+     "falsch": 60,
+     "zusatz": 63,
+     "leer": 215,
+     "bekannt": 722,
+     "anteil_richtig_von_bekannt": 78.4
+    },
+    "lernprozess": {
+     "richtig": 638,
+     "ausgelassen": 96,
+     "falsch": 28,
+     "zusatz": 95,
+     "leer": 143,
+     "bekannt": 762,
+     "anteil_richtig_von_bekannt": 83.7
+    },
+    "transfer": {
+     "richtig": 111,
+     "ausgelassen": 95,
+     "falsch": 18,
+     "zusatz": 50,
+     "leer": 726,
+     "bekannt": 224,
+     "anteil_richtig_von_bekannt": 49.6
+    },
+    "kette": {
+     "richtig": 689,
+     "ausgelassen": 93,
+     "falsch": 218,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 68.9
+    },
+    "loesungsweg": {
+     "richtig": 126,
+     "ausgelassen": 93,
+     "falsch": 2,
+     "zusatz": 44,
+     "leer": 735,
+     "bekannt": 221,
+     "anteil_richtig_von_bekannt": 57.0
+    },
+    "wissensart": {
+     "richtig": 652,
+     "ausgelassen": 92,
+     "falsch": 54,
+     "zusatz": 70,
+     "leer": 132,
+     "bekannt": 798,
+     "anteil_richtig_von_bekannt": 81.7
+    },
+    "wissensquelle": {
+     "richtig": 533,
+     "ausgelassen": 90,
+     "falsch": 9,
+     "zusatz": 86,
+     "leer": 282,
+     "bekannt": 632,
+     "anteil_richtig_von_bekannt": 84.3
+    },
+    "produktart": {
+     "richtig": 530,
+     "ausgelassen": 89,
+     "falsch": 24,
+     "zusatz": 76,
+     "leer": 281,
+     "bekannt": 643,
+     "anteil_richtig_von_bekannt": 82.4
+    },
+    "zerlegbarkeit": {
+     "richtig": 87,
+     "ausgelassen": 88,
+     "falsch": 1,
+     "zusatz": 54,
+     "leer": 770,
+     "bekannt": 176,
+     "anteil_richtig_von_bekannt": 49.4
+    },
+    "informationsfluss": {
+     "richtig": 55,
+     "ausgelassen": 86,
+     "falsch": 0,
+     "zusatz": 31,
+     "leer": 828,
+     "bekannt": 141,
+     "anteil_richtig_von_bekannt": 39.0
+    },
+    "praxis": {
+     "richtig": 632,
+     "ausgelassen": 85,
+     "falsch": 25,
+     "zusatz": 71,
+     "leer": 187,
+     "bekannt": 742,
+     "anteil_richtig_von_bekannt": 85.2
+    },
+    "problemstruktur": {
+     "richtig": 513,
+     "ausgelassen": 82,
+     "falsch": 19,
+     "zusatz": 106,
+     "leer": 280,
+     "bekannt": 614,
+     "anteil_richtig_von_bekannt": 83.6
+    },
+    "kreativitaet": {
+     "richtig": 191,
+     "ausgelassen": 81,
+     "falsch": 12,
+     "zusatz": 57,
+     "leer": 659,
+     "bekannt": 284,
+     "anteil_richtig_von_bekannt": 67.3
+    },
+    "erkenntnisweg": {
+     "richtig": 360,
+     "ausgelassen": 80,
+     "falsch": 18,
+     "zusatz": 63,
+     "leer": 479,
+     "bekannt": 458,
+     "anteil_richtig_von_bekannt": 78.6
+    },
+    "kompetenzbereich": {
+     "richtig": 762,
+     "ausgelassen": 80,
+     "falsch": 55,
+     "zusatz": 48,
+     "leer": 55,
+     "bekannt": 897,
+     "anteil_richtig_von_bekannt": 84.9
+    },
+    "aktivitaet": {
+     "richtig": 581,
+     "ausgelassen": 78,
+     "falsch": 12,
+     "zusatz": 119,
+     "leer": 210,
+     "bekannt": 671,
+     "anteil_richtig_von_bekannt": 86.6
+    },
+    "informationsverteilung": {
+     "richtig": 465,
+     "ausgelassen": 78,
+     "falsch": 20,
+     "zusatz": 68,
+     "leer": 369,
+     "bekannt": 563,
+     "anteil_richtig_von_bekannt": 82.6
+    },
+    "diskurs": {
+     "richtig": 307,
+     "ausgelassen": 77,
+     "falsch": 12,
+     "zusatz": 55,
+     "leer": 549,
+     "bekannt": 396,
+     "anteil_richtig_von_bekannt": 77.5
+    },
+    "entdeckbarkeit": {
+     "richtig": 129,
+     "ausgelassen": 77,
+     "falsch": 0,
+     "zusatz": 58,
+     "leer": 736,
+     "bekannt": 206,
+     "anteil_richtig_von_bekannt": 62.6
+    },
+    "material": {
+     "richtig": 596,
+     "ausgelassen": 77,
+     "falsch": 19,
+     "zusatz": 33,
+     "leer": 275,
+     "bekannt": 692,
+     "anteil_richtig_von_bekannt": 86.1
+    },
+    "zusammenarbeit": {
+     "richtig": 633,
+     "ausgelassen": 76,
+     "falsch": 14,
+     "zusatz": 105,
+     "leer": 172,
+     "bekannt": 723,
+     "anteil_richtig_von_bekannt": 87.6
+    },
+    "handlung": {
+     "richtig": 721,
+     "ausgelassen": 75,
+     "falsch": 204,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 72.1
+    },
+    "reflexion": {
+     "richtig": 62,
+     "ausgelassen": 75,
+     "falsch": 3,
+     "zusatz": 37,
+     "leer": 823,
+     "bekannt": 140,
+     "anteil_richtig_von_bekannt": 44.3
+    },
+    "uebung": {
+     "richtig": 261,
+     "ausgelassen": 74,
+     "falsch": 30,
+     "zusatz": 59,
+     "leer": 576,
+     "bekannt": 365,
+     "anteil_richtig_von_bekannt": 71.5
+    },
+    "anlass": {
+     "richtig": 758,
+     "ausgelassen": 72,
+     "falsch": 82,
+     "zusatz": 39,
+     "leer": 49,
+     "bekannt": 912,
+     "anteil_richtig_von_bekannt": 83.1
+    },
+    "ausdruck": {
+     "richtig": 675,
+     "ausgelassen": 71,
+     "falsch": 15,
+     "zusatz": 61,
+     "leer": 178,
+     "bekannt": 761,
+     "anteil_richtig_von_bekannt": 88.7
+    },
+    "lernwegorganisation": {
+     "richtig": 546,
+     "ausgelassen": 70,
+     "falsch": 11,
+     "zusatz": 67,
+     "leer": 306,
+     "bekannt": 627,
+     "anteil_richtig_von_bekannt": 87.1
+    },
+    "facharbeitsweise": {
+     "richtig": 833,
+     "ausgelassen": 67,
+     "falsch": 18,
+     "zusatz": 24,
+     "leer": 58,
+     "bekannt": 918,
+     "anteil_richtig_von_bekannt": 90.7
+    },
+    "abhaengigkeit": {
+     "richtig": 93,
+     "ausgelassen": 65,
+     "falsch": 1,
+     "zusatz": 24,
+     "leer": 817,
+     "bekannt": 159,
+     "anteil_richtig_von_bekannt": 58.5
+    },
+    "reihenfolge": {
+     "richtig": 365,
+     "ausgelassen": 63,
+     "falsch": 4,
+     "zusatz": 56,
+     "leer": 512,
+     "bekannt": 432,
+     "anteil_richtig_von_bekannt": 84.5
+    },
+    "darstellungsform": {
+     "richtig": 170,
+     "ausgelassen": 62,
+     "falsch": 5,
+     "zusatz": 33,
+     "leer": 730,
+     "bekannt": 237,
+     "anteil_richtig_von_bekannt": 71.7
+    },
+    "aufhaenger": {
+     "richtig": 371,
+     "ausgelassen": 61,
+     "falsch": 4,
+     "zusatz": 34,
+     "leer": 530,
+     "bekannt": 436,
+     "anteil_richtig_von_bekannt": 85.1
+    },
+    "ansatz": {
+     "richtig": 597,
+     "ausgelassen": 60,
+     "falsch": 29,
+     "zusatz": 67,
+     "leer": 247,
+     "bekannt": 686,
+     "anteil_richtig_von_bekannt": 87.0
+    },
+    "ergebnistraeger": {
+     "richtig": 322,
+     "ausgelassen": 59,
+     "falsch": 11,
+     "zusatz": 68,
+     "leer": 540,
+     "bekannt": 392,
+     "anteil_richtig_von_bekannt": 82.1
+    },
+    "wer-mit-wem": {
+     "richtig": 710,
+     "ausgelassen": 51,
+     "falsch": 20,
+     "zusatz": 95,
+     "leer": 124,
+     "bekannt": 781,
+     "anteil_richtig_von_bekannt": 90.9
+    },
+    "anforderungsbereich": {
+     "richtig": 653,
+     "ausgelassen": 49,
+     "falsch": 50,
+     "zusatz": 73,
+     "leer": 175,
+     "bekannt": 752,
+     "anteil_richtig_von_bekannt": 86.8
+    },
+    "input": {
+     "richtig": 142,
+     "ausgelassen": 49,
+     "falsch": 0,
+     "zusatz": 25,
+     "leer": 784,
+     "bekannt": 191,
+     "anteil_richtig_von_bekannt": 74.3
+    },
+    "stoffumfang": {
+     "richtig": 767,
+     "ausgelassen": 49,
+     "falsch": 137,
+     "zusatz": 17,
+     "leer": 30,
+     "bekannt": 953,
+     "anteil_richtig_von_bekannt": 80.5
+    },
+    "beurteilung": {
+     "richtig": 57,
+     "ausgelassen": 42,
+     "falsch": 9,
+     "zusatz": 29,
+     "leer": 863,
+     "bekannt": 108,
+     "anteil_richtig_von_bekannt": 52.8
+    },
+    "perspektiven": {
+     "richtig": 124,
+     "ausgelassen": 42,
+     "falsch": 4,
+     "zusatz": 12,
+     "leer": 818,
+     "bekannt": 170,
+     "anteil_richtig_von_bekannt": 72.9
+    },
+    "zusammenfuehrung": {
+     "richtig": 139,
+     "ausgelassen": 41,
+     "falsch": 15,
+     "zusatz": 19,
+     "leer": 786,
+     "bekannt": 195,
+     "anteil_richtig_von_bekannt": 71.3
+    },
+    "unterstuetzung": {
+     "richtig": 22,
+     "ausgelassen": 39,
+     "falsch": 2,
+     "zusatz": 10,
+     "leer": 927,
+     "bekannt": 63,
+     "anteil_richtig_von_bekannt": 34.9
+    },
+    "rolle": {
+     "richtig": 34,
+     "ausgelassen": 38,
+     "falsch": 1,
+     "zusatz": 29,
+     "leer": 898,
+     "bekannt": 73,
+     "anteil_richtig_von_bekannt": 46.6
+    },
+    "lernendenrolle": {
+     "richtig": 124,
+     "ausgelassen": 36,
+     "falsch": 3,
+     "zusatz": 12,
+     "leer": 825,
+     "bekannt": 163,
+     "anteil_richtig_von_bekannt": 76.1
+    },
+    "rueckmeldung": {
+     "richtig": 74,
+     "ausgelassen": 36,
+     "falsch": 1,
+     "zusatz": 12,
+     "leer": 877,
+     "bekannt": 111,
+     "anteil_richtig_von_bekannt": 66.7
+    },
+    "sicherung": {
+     "richtig": 59,
+     "ausgelassen": 36,
+     "falsch": 12,
+     "zusatz": 21,
+     "leer": 872,
+     "bekannt": 107,
+     "anteil_richtig_von_bekannt": 55.1
+    },
+    "aktivierung": {
+     "richtig": 226,
+     "ausgelassen": 32,
+     "falsch": 0,
+     "zusatz": 16,
+     "leer": 726,
+     "bekannt": 258,
+     "anteil_richtig_von_bekannt": 87.6
+    },
+    "fach": {
+     "richtig": 927,
+     "ausgelassen": 29,
+     "falsch": 44,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 92.7
+    },
+    "zielart": {
+     "richtig": 829,
+     "ausgelassen": 27,
+     "falsch": 144,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 82.9
+    },
+    "hauptarbeitsform": {
+     "richtig": 824,
+     "ausgelassen": 25,
+     "falsch": 151,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 82.4
+    },
+    "vorwissen": {
+     "richtig": 307,
+     "ausgelassen": 24,
+     "falsch": 12,
+     "zusatz": 24,
+     "leer": 633,
+     "bekannt": 343,
+     "anteil_richtig_von_bekannt": 89.5
+    },
+    "stundenprodukt": {
+     "richtig": 838,
+     "ausgelassen": 22,
+     "falsch": 140,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 83.8
+    },
+    "bewegungsmuster": {
+     "richtig": 100,
+     "ausgelassen": 17,
+     "falsch": 3,
+     "zusatz": 12,
+     "leer": 868,
+     "bekannt": 120,
+     "anteil_richtig_von_bekannt": 83.3
+    },
+    "ausgangspunkt": {
+     "richtig": 863,
+     "ausgelassen": 14,
+     "falsch": 123,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 86.3
+    },
+    "lernzielniveau": {
+     "richtig": 856,
+     "ausgelassen": 14,
+     "falsch": 117,
+     "zusatz": 11,
+     "leer": 2,
+     "bekannt": 987,
+     "anteil_richtig_von_bekannt": 86.7
+    },
+    "rueckmeldeform": {
+     "richtig": 8,
+     "ausgelassen": 13,
+     "falsch": 0,
+     "zusatz": 1,
+     "leer": 978,
+     "bekannt": 21,
+     "anteil_richtig_von_bekannt": 38.1
+    },
+    "vorliebe": {
+     "richtig": 29,
+     "ausgelassen": 13,
+     "falsch": 0,
+     "zusatz": 6,
+     "leer": 952,
+     "bekannt": 42,
+     "anteil_richtig_von_bekannt": 69.0
+    },
+    "arbeitsgegenstand": {
+     "richtig": 878,
+     "ausgelassen": 10,
+     "falsch": 112,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 87.8
+    },
+    "fachbereich": {
+     "richtig": 750,
+     "ausgelassen": 4,
+     "falsch": 18,
+     "zusatz": 214,
+     "leer": 14,
+     "bekannt": 772,
+     "anteil_richtig_von_bekannt": 97.2
+    },
+    "sozialform": {
+     "richtig": 930,
+     "ausgelassen": 4,
+     "falsch": 66,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 93.0
+    },
+    "stundenfunktion": {
+     "richtig": 977,
+     "ausgelassen": 2,
+     "falsch": 21,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 97.7
+    },
+    "weltbezug": {
+     "richtig": 988,
+     "ausgelassen": 1,
+     "falsch": 11,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 98.8
+    },
+    "anleitung": {
+     "richtig": 903,
+     "ausgelassen": 0,
+     "falsch": 73,
+     "zusatz": 24,
+     "leer": 0,
+     "bekannt": 976,
+     "anteil_richtig_von_bekannt": 92.5
+    },
+    "bildungsstufe": {
+     "richtig": 857,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 143,
+     "leer": 0,
+     "bekannt": 857,
+     "anteil_richtig_von_bekannt": 100.0
+    },
+    "differenzierungsart": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 431,
+     "leer": 569,
+     "bekannt": 0
+    },
+    "heterogenitaet": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 89,
+     "leer": 911,
+     "bekannt": 0
+    },
+    "lernstandskenntnis": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 42,
+     "leer": 958,
+     "bekannt": 0
+    },
+    "planungsprofil": {
+     "richtig": 853,
+     "ausgelassen": 0,
+     "falsch": 4,
+     "zusatz": 143,
+     "leer": 0,
+     "bekannt": 857,
+     "anteil_richtig_von_bekannt": 99.5
+    },
+    "repraesentation": {
+     "richtig": 997,
+     "ausgelassen": 0,
+     "falsch": 2,
+     "zusatz": 1,
+     "leer": 0,
+     "bekannt": 999,
+     "anteil_richtig_von_bekannt": 99.8
+    },
+    "unterschied": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 89,
+     "leer": 911,
+     "bekannt": 0
+    },
+    "vorlauf": {
+     "richtig": 1000,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 1000,
+     "anteil_richtig_von_bekannt": 100.0
+    },
+    "zielstruktur": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 2,
+     "leer": 998,
+     "bekannt": 0
+    },
+    "zuweisung": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 248,
+     "leer": 752,
+     "bekannt": 0
+    }
+   }
+  },
+  "d2": {
+   "faelle": 325,
+   "koepfe": {
+    "rolle": {
+     "richtig": 32,
+     "ausgelassen": 215,
+     "falsch": 2,
+     "zusatz": 3,
+     "leer": 73,
+     "bekannt": 249,
+     "anteil_richtig_von_bekannt": 12.9
+    },
+    "verfahren": {
+     "richtig": 118,
+     "ausgelassen": 190,
+     "falsch": 15,
+     "zusatz": 0,
+     "leer": 2,
+     "bekannt": 323,
+     "anteil_richtig_von_bekannt": 36.5
+    },
+    "abhaengigkeit": {
+     "richtig": 68,
+     "ausgelassen": 157,
+     "falsch": 3,
+     "zusatz": 1,
+     "leer": 96,
+     "bekannt": 228,
+     "anteil_richtig_von_bekannt": 29.8
+    },
+    "lernendenrolle": {
+     "richtig": 53,
+     "ausgelassen": 153,
+     "falsch": 1,
+     "zusatz": 2,
+     "leer": 116,
+     "bekannt": 207,
+     "anteil_richtig_von_bekannt": 25.6
+    },
+    "regelung": {
+     "richtig": 62,
+     "ausgelassen": 146,
+     "falsch": 9,
+     "zusatz": 5,
+     "leer": 103,
+     "bekannt": 217,
+     "anteil_richtig_von_bekannt": 28.6
+    },
+    "input": {
+     "richtig": 28,
+     "ausgelassen": 143,
+     "falsch": 6,
+     "zusatz": 3,
+     "leer": 145,
+     "bekannt": 177,
+     "anteil_richtig_von_bekannt": 15.8
+    },
+    "informationsverteilung": {
+     "richtig": 148,
+     "ausgelassen": 142,
+     "falsch": 14,
+     "zusatz": 3,
+     "leer": 18,
+     "bekannt": 304,
+     "anteil_richtig_von_bekannt": 48.7
+    },
+    "zerlegbarkeit": {
+     "richtig": 36,
+     "ausgelassen": 142,
+     "falsch": 1,
+     "zusatz": 0,
+     "leer": 146,
+     "bekannt": 179,
+     "anteil_richtig_von_bekannt": 20.1
+    },
+    "kreativitaet": {
+     "richtig": 56,
+     "ausgelassen": 122,
+     "falsch": 6,
+     "zusatz": 2,
+     "leer": 139,
+     "bekannt": 184,
+     "anteil_richtig_von_bekannt": 30.4
+    },
+    "aufhaenger": {
+     "richtig": 132,
+     "ausgelassen": 118,
+     "falsch": 13,
+     "zusatz": 5,
+     "leer": 57,
+     "bekannt": 263,
+     "anteil_richtig_von_bekannt": 50.2
+    },
+    "uebung": {
+     "richtig": 31,
+     "ausgelassen": 118,
+     "falsch": 2,
+     "zusatz": 1,
+     "leer": 173,
+     "bekannt": 151,
+     "anteil_richtig_von_bekannt": 20.5
+    },
+    "entdeckbarkeit": {
+     "richtig": 54,
+     "ausgelassen": 116,
+     "falsch": 0,
+     "zusatz": 10,
+     "leer": 145,
+     "bekannt": 170,
+     "anteil_richtig_von_bekannt": 31.8
+    },
+    "erfahrungslernen": {
+     "richtig": 119,
+     "ausgelassen": 115,
+     "falsch": 3,
+     "zusatz": 2,
+     "leer": 86,
+     "bekannt": 237,
+     "anteil_richtig_von_bekannt": 50.2
+    },
+    "bewegungsmuster": {
+     "richtig": 18,
+     "ausgelassen": 114,
+     "falsch": 2,
+     "zusatz": 0,
+     "leer": 191,
+     "bekannt": 134,
+     "anteil_richtig_von_bekannt": 13.4
+    },
+    "sprachanforderung": {
+     "richtig": 111,
+     "ausgelassen": 110,
+     "falsch": 1,
+     "zusatz": 2,
+     "leer": 101,
+     "bekannt": 222,
+     "anteil_richtig_von_bekannt": 50.0
+    },
+    "transfer": {
+     "richtig": 21,
+     "ausgelassen": 106,
+     "falsch": 3,
+     "zusatz": 2,
+     "leer": 193,
+     "bekannt": 130,
+     "anteil_richtig_von_bekannt": 16.2
+    },
+    "perspektiven": {
+     "richtig": 56,
+     "ausgelassen": 102,
+     "falsch": 4,
+     "zusatz": 1,
+     "leer": 162,
+     "bekannt": 162,
+     "anteil_richtig_von_bekannt": 34.6
+    },
+    "komplexitaet": {
+     "richtig": 180,
+     "ausgelassen": 101,
+     "falsch": 13,
+     "zusatz": 9,
+     "leer": 22,
+     "bekannt": 294,
+     "anteil_richtig_von_bekannt": 61.2
+    },
+    "wissensart": {
+     "richtig": 208,
+     "ausgelassen": 100,
+     "falsch": 12,
+     "zusatz": 1,
+     "leer": 4,
+     "bekannt": 320,
+     "anteil_richtig_von_bekannt": 65.0
+    },
+    "aktivitaet": {
+     "richtig": 191,
+     "ausgelassen": 99,
+     "falsch": 17,
+     "zusatz": 1,
+     "leer": 17,
+     "bekannt": 307,
+     "anteil_richtig_von_bekannt": 62.2
+    },
+    "praxis": {
+     "richtig": 207,
+     "ausgelassen": 98,
+     "falsch": 7,
+     "zusatz": 1,
+     "leer": 12,
+     "bekannt": 312,
+     "anteil_richtig_von_bekannt": 66.3
+    },
+    "anwendungsfeld": {
+     "richtig": 175,
+     "ausgelassen": 95,
+     "falsch": 22,
+     "zusatz": 1,
+     "leer": 32,
+     "bekannt": 292,
+     "anteil_richtig_von_bekannt": 59.9
+    },
+    "lernwegorganisation": {
+     "richtig": 137,
+     "ausgelassen": 89,
+     "falsch": 17,
+     "zusatz": 6,
+     "leer": 76,
+     "bekannt": 243,
+     "anteil_richtig_von_bekannt": 56.4
+    },
+    "produktart": {
+     "richtig": 154,
+     "ausgelassen": 82,
+     "falsch": 16,
+     "zusatz": 7,
+     "leer": 66,
+     "bekannt": 252,
+     "anteil_richtig_von_bekannt": 61.1
+    },
+    "ergebnistraeger": {
+     "richtig": 116,
+     "ausgelassen": 73,
+     "falsch": 6,
+     "zusatz": 9,
+     "leer": 121,
+     "bekannt": 195,
+     "anteil_richtig_von_bekannt": 59.5
+    },
+    "anforderungsbereich": {
+     "richtig": 221,
+     "ausgelassen": 70,
+     "falsch": 18,
+     "zusatz": 0,
+     "leer": 16,
+     "bekannt": 309,
+     "anteil_richtig_von_bekannt": 71.5
+    },
+    "strittigkeit": {
+     "richtig": 171,
+     "ausgelassen": 70,
+     "falsch": 8,
+     "zusatz": 9,
+     "leer": 67,
+     "bekannt": 249,
+     "anteil_richtig_von_bekannt": 68.7
+    },
+    "gruppenbildung": {
+     "richtig": 47,
+     "ausgelassen": 68,
+     "falsch": 1,
+     "zusatz": 0,
+     "leer": 209,
+     "bekannt": 116,
+     "anteil_richtig_von_bekannt": 40.5
+    },
+    "diskurs": {
+     "richtig": 155,
+     "ausgelassen": 65,
+     "falsch": 3,
+     "zusatz": 6,
+     "leer": 96,
+     "bekannt": 223,
+     "anteil_richtig_von_bekannt": 69.5
+    },
+    "lernprozess": {
+     "richtig": 228,
+     "ausgelassen": 63,
+     "falsch": 32,
+     "zusatz": 0,
+     "leer": 2,
+     "bekannt": 323,
+     "anteil_richtig_von_bekannt": 70.6
+    },
+    "reflexion": {
+     "richtig": 24,
+     "ausgelassen": 58,
+     "falsch": 5,
+     "zusatz": 3,
+     "leer": 235,
+     "bekannt": 87,
+     "anteil_richtig_von_bekannt": 27.6
+    },
+    "unterstuetzung": {
+     "richtig": 15,
+     "ausgelassen": 56,
+     "falsch": 0,
+     "zusatz": 0,
+     "leer": 254,
+     "bekannt": 71,
+     "anteil_richtig_von_bekannt": 21.1
+    },
+    "kompetenzbereich": {
+     "richtig": 228,
+     "ausgelassen": 53,
+     "falsch": 32,
+     "zusatz": 5,
+     "leer": 7,
+     "bekannt": 313,
+     "anteil_richtig_von_bekannt": 72.8
+    },
+    "untersuchung": {
+     "richtig": 112,
+     "ausgelassen": 53,
+     "falsch": 4,
+     "zusatz": 49,
+     "leer": 107,
+     "bekannt": 169,
+     "anteil_richtig_von_bekannt": 66.3
+    },
+    "darstellungsform": {
+     "richtig": 77,
+     "ausgelassen": 51,
+     "falsch": 4,
+     "zusatz": 5,
+     "leer": 188,
+     "bekannt": 132,
+     "anteil_richtig_von_bekannt": 58.3
+    },
+    "erkenntnisweg": {
+     "richtig": 120,
+     "ausgelassen": 47,
+     "falsch": 13,
+     "zusatz": 23,
+     "leer": 122,
+     "bekannt": 180,
+     "anteil_richtig_von_bekannt": 66.7
+    },
+    "rueckmeldung": {
+     "richtig": 10,
+     "ausgelassen": 47,
+     "falsch": 2,
+     "zusatz": 3,
+     "leer": 263,
+     "bekannt": 59,
+     "anteil_richtig_von_bekannt": 16.9
+    },
+    "zusammenfuehrung": {
+     "richtig": 55,
+     "ausgelassen": 46,
+     "falsch": 7,
+     "zusatz": 1,
+     "leer": 216,
+     "bekannt": 108,
+     "anteil_richtig_von_bekannt": 50.9
+    },
+    "informationsfluss": {
+     "richtig": 52,
+     "ausgelassen": 42,
+     "falsch": 2,
+     "zusatz": 12,
+     "leer": 217,
+     "bekannt": 96,
+     "anteil_richtig_von_bekannt": 54.2
+    },
+    "entscheidungsrecht": {
+     "richtig": 70,
+     "ausgelassen": 41,
+     "falsch": 10,
+     "zusatz": 35,
+     "leer": 169,
+     "bekannt": 121,
+     "anteil_richtig_von_bekannt": 57.9
+    },
+    "aktivierung": {
+     "richtig": 105,
+     "ausgelassen": 40,
+     "falsch": 0,
+     "zusatz": 6,
+     "leer": 174,
+     "bekannt": 145,
+     "anteil_richtig_von_bekannt": 72.4
+    },
+    "ausdruck": {
+     "richtig": 228,
+     "ausgelassen": 40,
+     "falsch": 13,
+     "zusatz": 10,
+     "leer": 34,
+     "bekannt": 281,
+     "anteil_richtig_von_bekannt": 81.1
+    },
+    "handlung": {
+     "richtig": 218,
+     "ausgelassen": 40,
+     "falsch": 67,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 67.1
+    },
+    "problemstruktur": {
+     "richtig": 159,
+     "ausgelassen": 38,
+     "falsch": 7,
+     "zusatz": 35,
+     "leer": 86,
+     "bekannt": 204,
+     "anteil_richtig_von_bekannt": 77.9
+    },
+    "reihenfolge": {
+     "richtig": 62,
+     "ausgelassen": 37,
+     "falsch": 4,
+     "zusatz": 26,
+     "leer": 196,
+     "bekannt": 103,
+     "anteil_richtig_von_bekannt": 60.2
+    },
+    "rueckmeldeform": {
+     "richtig": 5,
+     "ausgelassen": 37,
+     "falsch": 0,
+     "zusatz": 1,
+     "leer": 282,
+     "bekannt": 42,
+     "anteil_richtig_von_bekannt": 11.9
+    },
+    "problemfunktion": {
+     "richtig": 28,
+     "ausgelassen": 35,
+     "falsch": 2,
+     "zusatz": 11,
+     "leer": 249,
+     "bekannt": 65,
+     "anteil_richtig_von_bekannt": 43.1
+    },
+    "loesungsweg": {
+     "richtig": 23,
+     "ausgelassen": 32,
+     "falsch": 1,
+     "zusatz": 15,
+     "leer": 254,
+     "bekannt": 56,
+     "anteil_richtig_von_bekannt": 41.1
+    },
+    "begleitziel": {
+     "richtig": 24,
+     "ausgelassen": 31,
+     "falsch": 2,
+     "zusatz": 8,
+     "leer": 260,
+     "bekannt": 57,
+     "anteil_richtig_von_bekannt": 42.1
+    },
+    "spielform": {
+     "richtig": 174,
+     "ausgelassen": 31,
+     "falsch": 11,
+     "zusatz": 57,
+     "leer": 52,
+     "bekannt": 216,
+     "anteil_richtig_von_bekannt": 80.6
+    },
+    "zusammenarbeit": {
+     "richtig": 146,
+     "ausgelassen": 31,
+     "falsch": 6,
+     "zusatz": 23,
+     "leer": 119,
+     "bekannt": 183,
+     "anteil_richtig_von_bekannt": 79.8
+    },
+    "material": {
+     "richtig": 247,
+     "ausgelassen": 28,
+     "falsch": 6,
+     "zusatz": 3,
+     "leer": 41,
+     "bekannt": 281,
+     "anteil_richtig_von_bekannt": 87.9
+    },
+    "differenzierungsart": {
+     "richtig": 66,
+     "ausgelassen": 26,
+     "falsch": 2,
+     "zusatz": 3,
+     "leer": 228,
+     "bekannt": 94,
+     "anteil_richtig_von_bekannt": 70.2
+    },
+    "stoffumfang": {
+     "richtig": 246,
+     "ausgelassen": 25,
+     "falsch": 49,
+     "zusatz": 1,
+     "leer": 4,
+     "bekannt": 320,
+     "anteil_richtig_von_bekannt": 76.9
+    },
+    "vorliebe": {
+     "richtig": 23,
+     "ausgelassen": 23,
+     "falsch": 0,
+     "zusatz": 4,
+     "leer": 275,
+     "bekannt": 46,
+     "anteil_richtig_von_bekannt": 50.0
+    },
+    "ansatz": {
+     "richtig": 212,
+     "ausgelassen": 22,
+     "falsch": 11,
+     "zusatz": 22,
+     "leer": 58,
+     "bekannt": 245,
+     "anteil_richtig_von_bekannt": 86.5
+    },
+    "anlass": {
+     "richtig": 235,
+     "ausgelassen": 21,
+     "falsch": 32,
+     "zusatz": 31,
+     "leer": 6,
+     "bekannt": 288,
+     "anteil_richtig_von_bekannt": 81.6
+    },
+    "kette": {
+     "richtig": 243,
+     "ausgelassen": 21,
+     "falsch": 61,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 74.8
+    },
+    "wer-mit-wem": {
+     "richtig": 190,
+     "ausgelassen": 19,
+     "falsch": 6,
+     "zusatz": 27,
+     "leer": 83,
+     "bekannt": 215,
+     "anteil_richtig_von_bekannt": 88.4
+    },
+    "vorwissen": {
+     "richtig": 52,
+     "ausgelassen": 15,
+     "falsch": 11,
+     "zusatz": 9,
+     "leer": 238,
+     "bekannt": 78,
+     "anteil_richtig_von_bekannt": 66.7
+    },
+    "wissensquelle": {
+     "richtig": 259,
+     "ausgelassen": 14,
+     "falsch": 4,
+     "zusatz": 17,
+     "leer": 31,
+     "bekannt": 277,
+     "anteil_richtig_von_bekannt": 93.5
+    },
+    "sozialform": {
+     "richtig": 277,
+     "ausgelassen": 13,
+     "falsch": 35,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 85.2
+    },
+    "facharbeitsweise": {
+     "richtig": 284,
+     "ausgelassen": 12,
+     "falsch": 19,
+     "zusatz": 2,
+     "leer": 8,
+     "bekannt": 315,
+     "anteil_richtig_von_bekannt": 90.2
+    },
+    "sicherung": {
+     "richtig": 4,
+     "ausgelassen": 10,
+     "falsch": 0,
+     "zusatz": 4,
+     "leer": 307,
+     "bekannt": 14,
+     "anteil_richtig_von_bekannt": 28.6
+    },
+    "zuweisung": {
+     "richtig": 24,
+     "ausgelassen": 10,
+     "falsch": 1,
+     "zusatz": 10,
+     "leer": 280,
+     "bekannt": 35,
+     "anteil_richtig_von_bekannt": 68.6
+    },
+    "lernzielniveau": {
+     "richtig": 258,
+     "ausgelassen": 9,
+     "falsch": 49,
+     "zusatz": 9,
+     "leer": 0,
+     "bekannt": 316,
+     "anteil_richtig_von_bekannt": 81.6
+    },
+    "arbeitsgegenstand": {
+     "richtig": 265,
+     "ausgelassen": 8,
+     "falsch": 52,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 81.5
+    },
+    "beurteilung": {
+     "richtig": 0,
+     "ausgelassen": 8,
+     "falsch": 1,
+     "zusatz": 4,
+     "leer": 312,
+     "bekannt": 9,
+     "anteil_richtig_von_bekannt": 0.0
+    },
+    "fachbereich": {
+     "richtig": 298,
+     "ausgelassen": 7,
+     "falsch": 19,
+     "zusatz": 1,
+     "leer": 0,
+     "bekannt": 324,
+     "anteil_richtig_von_bekannt": 92.0
+    },
+    "heterogenitaet": {
+     "richtig": 3,
+     "ausgelassen": 7,
+     "falsch": 0,
+     "zusatz": 1,
+     "leer": 314,
+     "bekannt": 10,
+     "anteil_richtig_von_bekannt": 30.0
+    },
+    "ausgangspunkt": {
+     "richtig": 277,
+     "ausgelassen": 6,
+     "falsch": 42,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 85.2
+    },
+    "stundenfunktion": {
+     "richtig": 271,
+     "ausgelassen": 6,
+     "falsch": 48,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 83.4
+    },
+    "stundenprodukt": {
+     "richtig": 250,
+     "ausgelassen": 6,
+     "falsch": 69,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 76.9
+    },
+    "unterschied": {
+     "richtig": 3,
+     "ausgelassen": 6,
+     "falsch": 0,
+     "zusatz": 0,
+     "leer": 316,
+     "bekannt": 9,
+     "anteil_richtig_von_bekannt": 33.3
+    },
+    "zielart": {
+     "richtig": 268,
+     "ausgelassen": 5,
+     "falsch": 52,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 82.5
+    },
+    "hauptarbeitsform": {
+     "richtig": 271,
+     "ausgelassen": 4,
+     "falsch": 50,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 83.4
+    },
+    "zielstruktur": {
+     "richtig": 0,
+     "ausgelassen": 4,
+     "falsch": 0,
+     "zusatz": 0,
+     "leer": 321,
+     "bekannt": 4,
+     "anteil_richtig_von_bekannt": 0.0
+    },
+    "repraesentation": {
+     "richtig": 318,
+     "ausgelassen": 2,
+     "falsch": 2,
+     "zusatz": 3,
+     "leer": 0,
+     "bekannt": 322,
+     "anteil_richtig_von_bekannt": 98.8
+    },
+    "bildungsstufe": {
+     "richtig": 276,
+     "ausgelassen": 1,
+     "falsch": 5,
+     "zusatz": 43,
+     "leer": 0,
+     "bekannt": 282,
+     "anteil_richtig_von_bekannt": 97.9
+    },
+    "anleitung": {
+     "richtig": 307,
+     "ausgelassen": 0,
+     "falsch": 18,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 94.5
+    },
+    "fach": {
+     "richtig": 0,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 311,
+     "leer": 14,
+     "bekannt": 0
+    },
+    "lernstandskenntnis": {
+     "richtig": 1,
+     "ausgelassen": 0,
+     "falsch": 0,
+     "zusatz": 1,
+     "leer": 323,
+     "bekannt": 1,
+     "anteil_richtig_von_bekannt": 100.0
+    },
+    "planungsprofil": {
+     "richtig": 310,
+     "ausgelassen": 0,
+     "falsch": 1,
+     "zusatz": 13,
+     "leer": 1,
+     "bekannt": 311,
+     "anteil_richtig_von_bekannt": 99.7
+    },
+    "vorlauf": {
+     "richtig": 324,
+     "ausgelassen": 0,
+     "falsch": 1,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 99.7
+    },
+    "weltbezug": {
+     "richtig": 314,
+     "ausgelassen": 0,
+     "falsch": 11,
+     "zusatz": 0,
+     "leer": 0,
+     "bekannt": 325,
+     "anteil_richtig_von_bekannt": 96.6
+    }
+   }
+  }
+ },
+ "2_zerlegung": {
+  "zurueckgehalten": {
+   "ablaeufe": 1000,
+   "laeufe": {
+    "A": {
+     "mass4": [
+      20.33,
+      19.16,
+      21.46
+     ],
+     "mass4s": [
+      18.72,
+      17.56,
+      19.81
+     ],
+     "passt_gut": [
+      70.37,
+      68.71,
+      72.05
+     ],
+     "abdeckung_passt_gut": 58.3,
+     "plan_gleich_C": 34.3
+    },
+    "C": {
+     "mass4": [
+      18.8,
+      17.67,
+      19.86
+     ],
+     "mass4s": [
+      17.33,
+      16.22,
+      18.37
+     ],
+     "passt_gut": [
+      69.89,
+      68.09,
+      71.54
+     ],
+     "abdeckung_passt_gut": 55.2,
+     "plan_gleich_C": 100.0
+    },
+    "A0": {
+     "mass4": [
+      20.33,
+      19.16,
+      21.46
+     ],
+     "mass4s": [
+      18.72,
+      17.56,
+      19.81
+     ],
+     "passt_gut": [
+      70.37,
+      68.71,
+      72.05
+     ],
+     "abdeckung_passt_gut": 58.3,
+     "plan_gleich_C": 34.3
+    },
+    "A1": {
+     "mass4": [
+      18.44,
+      17.32,
+      19.51
+     ],
+     "mass4s": [
+      17.09,
+      15.99,
+      18.16
+     ],
+     "passt_gut": [
+      69.25,
+      67.57,
+      70.91
+     ],
+     "abdeckung_passt_gut": 55.9,
+     "plan_gleich_C": 59.0
+    },
+    "Ca": {
+     "mass4": [
+      18.43,
+      17.25,
+      19.47
+     ],
+     "mass4s": [
+      17.04,
+      15.9,
+      18.09
+     ],
+     "passt_gut": [
+      69.28,
+      67.52,
+      71.0
+     ],
+     "abdeckung_passt_gut": 55.2,
+     "plan_gleich_C": 78.3
+    },
+    "Cf": {
+     "mass4": [
+      18.34,
+      17.21,
+      19.43
+     ],
+     "mass4s": [
+      16.95,
+      15.83,
+      18.03
+     ],
+     "passt_gut": [
+      69.29,
+      67.61,
+      70.91
+     ],
+     "abdeckung_passt_gut": 55.6,
+     "plan_gleich_C": 73.5
+    }
+   },
+   "gegen_C": {
+    "A": {
+     "mass4": [
+      1.53,
+      0.84,
+      2.23
+     ],
+     "mass4s": [
+      1.39,
+      0.76,
+      2.03
+     ],
+     "passt_gut": [
+      0.48,
+      -0.72,
+      1.66
+     ]
+    },
+    "A0": {
+     "mass4": [
+      1.53,
+      0.84,
+      2.23
+     ],
+     "mass4s": [
+      1.39,
+      0.76,
+      2.03
+     ],
+     "passt_gut": [
+      0.48,
+      -0.72,
+      1.66
+     ]
+    },
+    "A1": {
+     "mass4": [
+      -0.36,
+      -0.87,
+      0.16
+     ],
+     "mass4s": [
+      -0.23,
+      -0.75,
+      0.26
+     ],
+     "passt_gut": [
+      -0.64,
+      -1.54,
+      0.18
+     ]
+    },
+    "Ca": {
+     "mass4": [
+      -0.37,
+      -0.71,
+      -0.06
+     ],
+     "mass4s": [
+      -0.29,
+      -0.63,
+      0.04
+     ],
+     "passt_gut": [
+      -0.61,
+      -1.18,
+      -0.05
+     ]
+    },
+    "Cf": {
+     "mass4": [
+      -0.46,
+      -0.84,
+      -0.06
+     ],
+     "mass4s": [
+      -0.38,
+      -0.76,
+      -0.0
+     ],
+     "passt_gut": [
+      -0.6,
+      -1.26,
+      0.02
+     ]
+    }
+   }
+  },
+  "d2": {
+   "faelle": 325,
+   "anbieter": 75,
+   "laeufe": {
+    "A": {
+     "mass1": [
+      30.8,
+      25.9,
+      36.5
+     ],
+     "passt_gut": [
+      36.6,
+      34.2,
+      39.1
+     ],
+     "abdeckung_passt_gut": 99.4,
+     "ohne_plan": 0
+    },
+    "A0": {
+     "mass1": [
+      26.6,
+      22.6,
+      30.8
+     ],
+     "passt_gut": [
+      35.0,
+      32.8,
+      37.2
+     ],
+     "abdeckung_passt_gut": 97.5,
+     "ohne_plan": 0
+    },
+    "A1": {
+     "mass1": [
+      24.0,
+      20.6,
+      28.5
+     ],
+     "passt_gut": [
+      35.1,
+      32.5,
+      38.3
+     ],
+     "abdeckung_passt_gut": 95.8,
+     "ohne_plan": 0
+    },
+    "C": {
+     "mass1": [
+      24.8,
+      21.1,
+      29.2
+     ],
+     "passt_gut": [
+      34.8,
+      31.8,
+      38.0
+     ],
+     "abdeckung_passt_gut": 97.2,
+     "ohne_plan": 0
+    },
+    "Ca": {
+     "mass1": [
+      24.0,
+      20.4,
+      28.9
+     ],
+     "passt_gut": [
+      35.8,
+      33.0,
+      38.5
+     ],
+     "abdeckung_passt_gut": 96.1,
+     "ohne_plan": 0
+    },
+    "Cf": {
+     "mass1": [
+      26.1,
+      22.6,
+      30.7
+     ],
+     "passt_gut": [
+      35.2,
+      32.1,
+      38.9
+     ],
+     "abdeckung_passt_gut": 95.4,
+     "ohne_plan": 0
+    }
+   },
+   "gegen_C": {
+    "A": {
+     "mass1": [
+      6.0,
+      1.7,
+      10.2
+     ],
+     "passt_gut": [
+      1.9,
+      -0.4,
+      4.1
+     ]
+    },
+    "A0": {
+     "mass1": [
+      1.7,
+      -1.3,
+      4.2
+     ],
+     "passt_gut": [
+      0.2,
+      -1.7,
+      2.0
+     ]
+    },
+    "A1": {
+     "mass1": [
+      -0.9,
+      -2.8,
+      0.9
+     ],
+     "passt_gut": [
+      0.3,
+      -0.8,
+      2.0
+     ]
+    },
+    "Ca": {
+     "mass1": [
+      -0.9,
+      -1.7,
+      0.4
+     ],
+     "passt_gut": [
+      1.0,
+      -0.1,
+      1.8
+     ]
+    },
+    "Cf": {
+     "mass1": [
+      1.3,
+      0.0,
+      2.6
+     ],
+     "passt_gut": [
+      0.4,
+      -0.5,
+      1.7
+     ]
+    }
+   }
+  }
+ },
+ "3_ersatz_je_kopf": {
+  "ablaeufe": 500,
+  "koepfe": 55,
+  "vergleiche": 165,
+  "gesichert_bh5": 0,
+  "je_kopf": {
+   "lernprozess": {
+    "abweichend": 219,
+    "ausgelassen": 96,
+    "falsch": 28,
+    "zusatz": 95,
+    "plan_gleich_C": 96.6,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.13,
+      -0.08,
+      0.37
+     ],
+     "p": 0.309,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.08,
+      -0.13,
+      0.34
+     ],
+     "p": 0.56,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.1,
+      -0.23,
+      0.44
+     ],
+     "p": 0.569,
+     "gesichert_bh5": false
+    }
+   },
+   "erfahrungslernen": {
+    "abweichend": 184,
+    "ausgelassen": 100,
+    "falsch": 27,
+    "zusatz": 57,
+    "plan_gleich_C": 96.4,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.13,
+      -0.08,
+      0.35
+     ],
+     "p": 0.34,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.17,
+      -0.04,
+      0.42
+     ],
+     "p": 0.209,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.29,
+      -0.72,
+      0.13
+     ],
+     "p": 0.17,
+     "gesichert_bh5": false
+    }
+   },
+   "material": {
+    "abweichend": 129,
+    "ausgelassen": 77,
+    "falsch": 19,
+    "zusatz": 33,
+    "plan_gleich_C": 92.6,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.13,
+      -0.09,
+      0.38
+     ],
+     "p": 0.392,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.17,
+      -0.08,
+      0.42
+     ],
+     "p": 0.254,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.05,
+      -0.52,
+      0.6
+     ],
+     "p": 0.869,
+     "gesichert_bh5": false
+    }
+   },
+   "loesungsweg": {
+    "abweichend": 139,
+    "ausgelassen": 93,
+    "falsch": 2,
+    "zusatz": 44,
+    "plan_gleich_C": 98.0,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.08,
+      0.0,
+      0.21
+     ],
+     "p": 0.263,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.08,
+      0.0,
+      0.21
+     ],
+     "p": 0.263,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.1,
+      -0.11,
+      0.36
+     ],
+     "p": 0.396,
+     "gesichert_bh5": false
+    }
+   },
+   "anlass": {
+    "abweichend": 193,
+    "ausgelassen": 72,
+    "falsch": 82,
+    "zusatz": 39,
+    "plan_gleich_C": 99.4,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.04,
+      0.0,
+      0.13
+     ],
+     "p": 0.725,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.0,
+      -0.23,
+      0.23
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    }
+   },
+   "ergebnistraeger": {
+    "abweichend": 138,
+    "ausgelassen": 59,
+    "falsch": 11,
+    "zusatz": 68,
+    "plan_gleich_C": 96.8,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.04,
+      0.0,
+      0.13
+     ],
+     "p": 0.725,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.17
+     ],
+     "p": 0.808,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.21,
+      -0.56,
+      0.07
+     ],
+     "p": 0.169,
+     "gesichert_bh5": false
+    }
+   },
+   "begleitziel": {
+    "abweichend": 143,
+    "ausgelassen": 120,
+    "falsch": 8,
+    "zusatz": 15,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.21
+     ],
+     "p": 0.779,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.17,
+      0.17
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.05,
+      -0.25,
+      0.33
+     ],
+     "p": 0.758,
+     "gesichert_bh5": false
+    }
+   },
+   "problemstruktur": {
+    "abweichend": 207,
+    "ausgelassen": 82,
+    "falsch": 19,
+    "zusatz": 106,
+    "plan_gleich_C": 96.8,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.18
+     ],
+     "p": 0.793,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.18
+     ],
+     "p": 0.793,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.13,
+      -0.42,
+      0.14
+     ],
+     "p": 0.376,
+     "gesichert_bh5": false
+    }
+   },
+   "differenzierungsart": {
+    "abweichend": 431,
+    "ausgelassen": 0,
+    "falsch": 0,
+    "zusatz": 431,
+    "plan_gleich_C": 96.8,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.17
+     ],
+     "p": 0.776,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.17,
+      0.17
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.08,
+      -0.28,
+      0.44
+     ],
+     "p": 0.702,
+     "gesichert_bh5": false
+    }
+   },
+   "erkenntnisweg": {
+    "abweichend": 161,
+    "ausgelassen": 80,
+    "falsch": 18,
+    "zusatz": 63,
+    "plan_gleich_C": 97.6,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.17
+     ],
+     "p": 0.837,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.17
+     ],
+     "p": 0.837,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.03,
+      -0.25,
+      0.17
+     ],
+     "p": 0.808,
+     "gesichert_bh5": false
+    }
+   },
+   "kreativitaet": {
+    "abweichend": 150,
+    "ausgelassen": 81,
+    "falsch": 12,
+    "zusatz": 57,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.04,
+      -0.13,
+      0.25
+     ],
+     "p": 0.811,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.13,
+      0.25
+     ],
+     "p": 0.8,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.14,
+      -0.48,
+      0.19
+     ],
+     "p": 0.438,
+     "gesichert_bh5": false
+    }
+   },
+   "ausdruck": {
+    "abweichend": 147,
+    "ausgelassen": 71,
+    "falsch": 15,
+    "zusatz": 61,
+    "plan_gleich_C": 97.6,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.04,
+      -0.13,
+      0.22
+     ],
+     "p": 0.815,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.21,
+      0.21
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.14,
+      -0.48,
+      0.17
+     ],
+     "p": 0.425,
+     "gesichert_bh5": false
+    }
+   },
+   "ansatz": {
+    "abweichend": 156,
+    "ausgelassen": 60,
+    "falsch": 29,
+    "zusatz": 67,
+    "plan_gleich_C": 100.0,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    }
+   },
+   "planungsprofil": {
+    "abweichend": 147,
+    "ausgelassen": 0,
+    "falsch": 4,
+    "zusatz": 143,
+    "plan_gleich_C": 100.0,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    }
+   },
+   "diskurs": {
+    "abweichend": 144,
+    "ausgelassen": 77,
+    "falsch": 12,
+    "zusatz": 55,
+    "plan_gleich_C": 98.6,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.05,
+      -0.17,
+      0.05
+     ],
+     "p": 0.569,
+     "gesichert_bh5": false
+    }
+   },
+   "kompetenzbereich": {
+    "abweichend": 183,
+    "ausgelassen": 80,
+    "falsch": 55,
+    "zusatz": 48,
+    "plan_gleich_C": 98.4,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.21,
+      0.09
+     ],
+     "p": 0.792,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.02,
+      -0.28,
+      0.24
+     ],
+     "p": 0.921,
+     "gesichert_bh5": false
+    }
+   },
+   "komplexitaet": {
+    "abweichend": 219,
+    "ausgelassen": 96,
+    "falsch": 60,
+    "zusatz": 63,
+    "plan_gleich_C": 98.6,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.03,
+      -0.28,
+      0.21
+     ],
+     "p": 0.852,
+     "gesichert_bh5": false
+    }
+   },
+   "lernzielniveau": {
+    "abweichend": 142,
+    "ausgelassen": 14,
+    "falsch": 117,
+    "zusatz": 11,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.21
+     ],
+     "p": 0.819,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.04,
+      -0.33,
+      0.25
+     ],
+     "p": 0.797,
+     "gesichert_bh5": false
+    }
+   },
+   "stoffumfang": {
+    "abweichend": 203,
+    "ausgelassen": 49,
+    "falsch": 137,
+    "zusatz": 17,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.21,
+      -0.54,
+      0.1
+     ],
+     "p": 0.202,
+     "gesichert_bh5": false
+    }
+   },
+   "strittigkeit": {
+    "abweichend": 196,
+    "ausgelassen": 111,
+    "falsch": 9,
+    "zusatz": 76,
+    "plan_gleich_C": 97.0,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.13
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.14,
+      -0.53,
+      0.25
+     ],
+     "p": 0.514,
+     "gesichert_bh5": false
+    }
+   },
+   "entdeckbarkeit": {
+    "abweichend": 135,
+    "ausgelassen": 77,
+    "falsch": 0,
+    "zusatz": 58,
+    "plan_gleich_C": 97.8,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.17,
+      0.17
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.18
+     ],
+     "p": 0.803,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.24,
+      -0.56,
+      0.02
+     ],
+     "p": 0.075,
+     "gesichert_bh5": false
+    }
+   },
+   "hauptarbeitsform": {
+    "abweichend": 176,
+    "ausgelassen": 25,
+    "falsch": 151,
+    "zusatz": 0,
+    "plan_gleich_C": 95.6,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.17,
+      0.17
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.08,
+      -0.08,
+      0.26
+     ],
+     "p": 0.493,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.13,
+      -0.59,
+      0.29
+     ],
+     "p": 0.569,
+     "gesichert_bh5": false
+    }
+   },
+   "wissensart": {
+    "abweichend": 216,
+    "ausgelassen": 92,
+    "falsch": 54,
+    "zusatz": 70,
+    "plan_gleich_C": 97.0,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      0.0,
+      -0.17,
+      0.17
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.21,
+      0.13
+     ],
+     "p": 0.823,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.21,
+      -0.51,
+      0.05
+     ],
+     "p": 0.157,
+     "gesichert_bh5": false
+    }
+   },
+   "anwendungsfeld": {
+    "abweichend": 196,
+    "ausgelassen": 109,
+    "falsch": 28,
+    "zusatz": 59,
+    "plan_gleich_C": 98.0,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.749,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.12,
+      0.12
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.02,
+      -0.18,
+      0.17
+     ],
+     "p": 0.814,
+     "gesichert_bh5": false
+    }
+   },
+   "informationsfluss": {
+    "abweichend": 117,
+    "ausgelassen": 86,
+    "falsch": 0,
+    "zusatz": 31,
+    "plan_gleich_C": 98.4,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.723,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.723,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.15,
+      -0.44,
+      0.1
+     ],
+     "p": 0.267,
+     "gesichert_bh5": false
+    }
+   },
+   "reflexion": {
+    "abweichend": 115,
+    "ausgelassen": 75,
+    "falsch": 3,
+    "zusatz": 37,
+    "plan_gleich_C": 98.2,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.763,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.763,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.18,
+      -0.4,
+      0.0
+     ],
+     "p": 0.106,
+     "gesichert_bh5": false
+    }
+   },
+   "wer-mit-wem": {
+    "abweichend": 166,
+    "ausgelassen": 51,
+    "falsch": 20,
+    "zusatz": 95,
+    "plan_gleich_C": 98.4,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.723,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.13,
+      0.09
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.15,
+      -0.34,
+      0.0
+     ],
+     "p": 0.068,
+     "gesichert_bh5": false
+    }
+   },
+   "zerlegbarkeit": {
+    "abweichend": 143,
+    "ausgelassen": 88,
+    "falsch": 1,
+    "zusatz": 54,
+    "plan_gleich_C": 99.8,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.749,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.749,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.08,
+      -0.24,
+      0.0
+     ],
+     "p": 0.749,
+     "gesichert_bh5": false
+    }
+   },
+   "transfer": {
+    "abweichend": 163,
+    "ausgelassen": 95,
+    "falsch": 18,
+    "zusatz": 50,
+    "plan_gleich_C": 97.6,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.17,
+      0.09
+     ],
+     "p": 0.767,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.21
+     ],
+     "p": 0.813,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.15,
+      -0.39,
+      0.02
+     ],
+     "p": 0.133,
+     "gesichert_bh5": false
+    }
+   },
+   "zusammenarbeit": {
+    "abweichend": 195,
+    "ausgelassen": 76,
+    "falsch": 14,
+    "zusatz": 105,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.17,
+      0.09
+     ],
+     "p": 0.774,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.04,
+      -0.09,
+      0.17
+     ],
+     "p": 0.824,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.21,
+      -0.51,
+      0.02
+     ],
+     "p": 0.076,
+     "gesichert_bh5": false
+    }
+   },
+   "reihenfolge": {
+    "abweichend": 123,
+    "ausgelassen": 63,
+    "falsch": 4,
+    "zusatz": 56,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.18,
+      0.09
+     ],
+     "p": 0.819,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.18,
+      0.09
+     ],
+     "p": 0.819,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.28,
+      -0.6,
+      -0.03
+     ],
+     "p": 0.025,
+     "gesichert_bh5": false
+    }
+   },
+   "untersuchung": {
+    "abweichend": 290,
+    "ausgelassen": 144,
+    "falsch": 12,
+    "zusatz": 134,
+    "plan_gleich_C": 95.2,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.21,
+      0.09
+     ],
+     "p": 0.752,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.08,
+      -0.08,
+      0.25
+     ],
+     "p": 0.488,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.05,
+      -0.36,
+      0.3
+     ],
+     "p": 0.794,
+     "gesichert_bh5": false
+    }
+   },
+   "zuweisung": {
+    "abweichend": 248,
+    "ausgelassen": 0,
+    "falsch": 0,
+    "zusatz": 248,
+    "plan_gleich_C": 96.2,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.21,
+      0.09
+     ],
+     "p": 0.77,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.21,
+      0.09
+     ],
+     "p": 0.77,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.18,
+      -0.56,
+      0.18
+     ],
+     "p": 0.368,
+     "gesichert_bh5": false
+    }
+   },
+   "entscheidungsrecht": {
+    "abweichend": 271,
+    "ausgelassen": 169,
+    "falsch": 4,
+    "zusatz": 98,
+    "plan_gleich_C": 96.2,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.81,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.08,
+      -0.3,
+      0.13
+     ],
+     "p": 0.564,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.24,
+      -0.61,
+      0.12
+     ],
+     "p": 0.204,
+     "gesichert_bh5": false
+    }
+   },
+   "problemfunktion": {
+    "abweichend": 243,
+    "ausgelassen": 126,
+    "falsch": 18,
+    "zusatz": 99,
+    "plan_gleich_C": 96.4,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.852,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.852,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.07,
+      -0.25,
+      0.39
+     ],
+     "p": 0.689,
+     "gesichert_bh5": false
+    }
+   },
+   "stundenprodukt": {
+    "abweichend": 162,
+    "ausgelassen": 22,
+    "falsch": 140,
+    "zusatz": 0,
+    "plan_gleich_C": 95.0,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.842,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.842,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.14,
+      -0.63,
+      0.32
+     ],
+     "p": 0.602,
+     "gesichert_bh5": false
+    }
+   },
+   "verfahren": {
+    "abweichend": 303,
+    "ausgelassen": 229,
+    "falsch": 13,
+    "zusatz": 61,
+    "plan_gleich_C": 93.2,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.26,
+      0.17
+     ],
+     "p": 0.876,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.26,
+      0.17
+     ],
+     "p": 0.814,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.44,
+      -0.91,
+      0.01
+     ],
+     "p": 0.058,
+     "gesichert_bh5": false
+    }
+   },
+   "facharbeitsweise": {
+    "abweichend": 109,
+    "ausgelassen": 67,
+    "falsch": 18,
+    "zusatz": 24,
+    "plan_gleich_C": 91.2,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.29,
+      0.21
+     ],
+     "p": 0.915,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.3,
+      0.21
+     ],
+     "p": 0.874,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.15,
+      -0.69,
+      0.34
+     ],
+     "p": 0.586,
+     "gesichert_bh5": false
+    }
+   },
+   "produktart": {
+    "abweichend": 189,
+    "ausgelassen": 89,
+    "falsch": 24,
+    "zusatz": 76,
+    "plan_gleich_C": 95.0,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      -0.04,
+      -0.29,
+      0.21
+     ],
+     "p": 0.833,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.08,
+      -0.34,
+      0.17
+     ],
+     "p": 0.602,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.47,
+      -0.9,
+      -0.08
+     ],
+     "p": 0.027,
+     "gesichert_bh5": false
+    }
+   },
+   "handlung": {
+    "abweichend": 279,
+    "ausgelassen": 75,
+    "falsch": 204,
+    "zusatz": 0,
+    "plan_gleich_C": 99.0,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.21,
+      0.0
+     ],
+     "p": 0.268,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.13,
+      0.0
+     ],
+     "p": 0.739,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.0,
+      -0.07,
+      0.07
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    }
+   },
+   "regelung": {
+    "abweichend": 206,
+    "ausgelassen": 155,
+    "falsch": 1,
+    "zusatz": 50,
+    "plan_gleich_C": 96.2,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.21,
+      0.0
+     ],
+     "p": 0.271,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.806,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.2,
+      -0.59,
+      0.15
+     ],
+     "p": 0.285,
+     "gesichert_bh5": false
+    }
+   },
+   "wissensquelle": {
+    "abweichend": 185,
+    "ausgelassen": 90,
+    "falsch": 9,
+    "zusatz": 86,
+    "plan_gleich_C": 95.4,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.21,
+      0.0
+     ],
+     "p": 0.266,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.08,
+      -0.21,
+      0.0
+     ],
+     "p": 0.266,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.31,
+      -0.68,
+      0.02
+     ],
+     "p": 0.081,
+     "gesichert_bh5": false
+    }
+   },
+   "sprachanforderung": {
+    "abweichend": 167,
+    "ausgelassen": 100,
+    "falsch": 5,
+    "zusatz": 62,
+    "plan_gleich_C": 95.2,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.25,
+      0.04
+     ],
+     "p": 0.446,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.08,
+      -0.25,
+      0.04
+     ],
+     "p": 0.446,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.07,
+      -0.17,
+      0.34
+     ],
+     "p": 0.606,
+     "gesichert_bh5": false
+    }
+   },
+   "gruppenbildung": {
+    "abweichend": 110,
+    "ausgelassen": 100,
+    "falsch": 0,
+    "zusatz": 10,
+    "plan_gleich_C": 97.6,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.26,
+      0.08
+     ],
+     "p": 0.462,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.08,
+      -0.26,
+      0.08
+     ],
+     "p": 0.462,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.13,
+      -0.48,
+      0.22
+     ],
+     "p": 0.493,
+     "gesichert_bh5": false
+    }
+   },
+   "aktivitaet": {
+    "abweichend": 209,
+    "ausgelassen": 78,
+    "falsch": 12,
+    "zusatz": 119,
+    "plan_gleich_C": 97.8,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.3,
+      0.13
+     ],
+     "p": 0.554,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.22,
+      0.13
+     ],
+     "p": 0.868,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.05,
+      -0.37,
+      0.26
+     ],
+     "p": 0.808,
+     "gesichert_bh5": false
+    }
+   },
+   "anforderungsbereich": {
+    "abweichend": 172,
+    "ausgelassen": 49,
+    "falsch": 50,
+    "zusatz": 73,
+    "plan_gleich_C": 95.6,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      -0.08,
+      -0.3,
+      0.13
+     ],
+     "p": 0.588,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.25,
+      0.25
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.35,
+      -0.75,
+      0.01
+     ],
+     "p": 0.067,
+     "gesichert_bh5": false
+    }
+   },
+   "informationsverteilung": {
+    "abweichend": 166,
+    "ausgelassen": 78,
+    "falsch": 20,
+    "zusatz": 68,
+    "plan_gleich_C": 98.2,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.29,
+      0.0
+     ],
+     "p": 0.089,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.13,
+      -0.29,
+      0.0
+     ],
+     "p": 0.103,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.31,
+      -0.63,
+      -0.07
+     ],
+     "p": 0.026,
+     "gesichert_bh5": false
+    }
+   },
+   "uebung": {
+    "abweichend": 163,
+    "ausgelassen": 74,
+    "falsch": 30,
+    "zusatz": 59,
+    "plan_gleich_C": 97.4,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.29,
+      0.0
+     ],
+     "p": 0.098,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.13,
+      -0.29,
+      0.0
+     ],
+     "p": 0.098,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.22,
+      -0.45,
+      -0.05
+     ],
+     "p": 0.005,
+     "gesichert_bh5": false
+    }
+   },
+   "ausgangspunkt": {
+    "abweichend": 137,
+    "ausgelassen": 14,
+    "falsch": 123,
+    "zusatz": 0,
+    "plan_gleich_C": 97.2,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.33,
+      0.04
+     ],
+     "p": 0.251,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.08,
+      -0.29,
+      0.09
+     ],
+     "p": 0.51,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      0.02,
+      -0.26,
+      0.29
+     ],
+     "p": 0.885,
+     "gesichert_bh5": false
+    }
+   },
+   "darstellungsform": {
+    "abweichend": 100,
+    "ausgelassen": 62,
+    "falsch": 5,
+    "zusatz": 33,
+    "plan_gleich_C": 97.0,
+    "abdeckung_passt_gut": 54.9,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.33,
+      0.04
+     ],
+     "p": 0.24,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.17,
+      -0.38,
+      0.0
+     ],
+     "p": 0.126,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.18,
+      -0.54,
+      0.17
+     ],
+     "p": 0.366,
+     "gesichert_bh5": false
+    }
+   },
+   "zielart": {
+    "abweichend": 171,
+    "ausgelassen": 27,
+    "falsch": 144,
+    "zusatz": 0,
+    "plan_gleich_C": 96.6,
+    "abdeckung_passt_gut": 55.1,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.34,
+      0.09
+     ],
+     "p": 0.351,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.04,
+      -0.26,
+      0.17
+     ],
+     "p": 0.858,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.21,
+      -0.6,
+      0.18
+     ],
+     "p": 0.324,
+     "gesichert_bh5": false
+    }
+   },
+   "arbeitsgegenstand": {
+    "abweichend": 122,
+    "ausgelassen": 10,
+    "falsch": 112,
+    "zusatz": 0,
+    "plan_gleich_C": 97.2,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.34,
+      0.0
+     ],
+     "p": 0.256,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.13,
+      -0.34,
+      0.0
+     ],
+     "p": 0.256,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.12,
+      -0.39,
+      0.12
+     ],
+     "p": 0.363,
+     "gesichert_bh5": false
+    }
+   },
+   "lernwegorganisation": {
+    "abweichend": 148,
+    "ausgelassen": 70,
+    "falsch": 11,
+    "zusatz": 67,
+    "plan_gleich_C": 95.8,
+    "abdeckung_passt_gut": 54.8,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.35,
+      0.08
+     ],
+     "p": 0.345,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.13,
+      -0.35,
+      0.08
+     ],
+     "p": 0.345,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.12,
+      -0.5,
+      0.26
+     ],
+     "p": 0.518,
+     "gesichert_bh5": false
+    }
+   },
+   "praxis": {
+    "abweichend": 181,
+    "ausgelassen": 85,
+    "falsch": 25,
+    "zusatz": 71,
+    "plan_gleich_C": 95.4,
+    "abdeckung_passt_gut": 55.0,
+    "mass4": {
+     "differenz": [
+      -0.13,
+      -0.35,
+      0.08
+     ],
+     "p": 0.328,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      0.0,
+      -0.18,
+      0.21
+     ],
+     "p": 1.0,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.31,
+      -0.75,
+      0.07
+     ],
+     "p": 0.102,
+     "gesichert_bh5": false
+    }
+   },
+   "spielform": {
+    "abweichend": 293,
+    "ausgelassen": 140,
+    "falsch": 6,
+    "zusatz": 147,
+    "plan_gleich_C": 91.2,
+    "abdeckung_passt_gut": 54.7,
+    "mass4": {
+     "differenz": [
+      -0.3,
+      -0.55,
+      -0.08
+     ],
+     "p": 0.017,
+     "gesichert_bh5": false
+    },
+    "mass4s": {
+     "differenz": [
+      -0.25,
+      -0.49,
+      -0.04
+     ],
+     "p": 0.029,
+     "gesichert_bh5": false
+    },
+    "passt_gut": {
+     "differenz": [
+      -0.73,
+      -1.28,
+      -0.2
+     ],
+     "p": 0.003,
+     "gesichert_bh5": false
+    }
+   }
+  }
+ },
+ "4_stehen_auslassungen_in_der_kurzanfrage": {
+  "modell": "claude-sonnet-5-5",
+  "aufwand": "low",
+  "auswahl": "je Kopf 20 zufällige (Seed 42) aus 4.000 zufälligen synthetischen Trainingsabläufen (Seed 42), in denen der Wert annotiert ist und der Leser ihn auslässt",
+  "koepfe": {
+   "verfahren": {
+    "im_pool_ausgelassen": 740,
+    "beurteilt": 20,
+    "erschliessbar": 14,
+    "nicht_enthalten": 6
+   },
+   "entscheidungsrecht": {
+    "im_pool_ausgelassen": 515,
+    "beurteilt": 20,
+    "erschliessbar": 19,
+    "nicht_enthalten": 1
+   },
+   "regelung": {
+    "im_pool_ausgelassen": 534,
+    "beurteilt": 20,
+    "erschliessbar": 13,
+    "nicht_enthalten": 5,
+    "genannt": 2
+   },
+   "untersuchung": {
+    "im_pool_ausgelassen": 454,
+    "beurteilt": 20,
+    "erschliessbar": 20
+   },
+   "spielform": {
+    "im_pool_ausgelassen": 458,
+    "beurteilt": 20,
+    "nicht_enthalten": 19,
+    "erschliessbar": 1
+   },
+   "problemfunktion": {
+    "im_pool_ausgelassen": 377,
+    "beurteilt": 20,
+    "erschliessbar": 18,
+    "nicht_enthalten": 2
+   },
+   "begleitziel": {
+    "im_pool_ausgelassen": 383,
+    "beurteilt": 20,
+    "nicht_enthalten": 14,
+    "erschliessbar": 3,
+    "genannt": 3
+   },
+   "strittigkeit": {
+    "im_pool_ausgelassen": 323,
+    "beurteilt": 20,
+    "erschliessbar": 18,
+    "nicht_enthalten": 1,
+    "genannt": 1
+   },
+   "anwendungsfeld": {
+    "im_pool_ausgelassen": 243,
+    "beurteilt": 20,
+    "erschliessbar": 20
+   },
+   "erfahrungslernen": {
+    "im_pool_ausgelassen": 336,
+    "beurteilt": 20,
+    "erschliessbar": 14,
+    "nicht_enthalten": 2,
+    "genannt": 4
+   },
+   "gruppenbildung": {
+    "im_pool_ausgelassen": 349,
+    "beurteilt": 20,
+    "erschliessbar": 20
+   },
+   "sprachanforderung": {
+    "im_pool_ausgelassen": 288,
+    "beurteilt": 20,
+    "erschliessbar": 10,
+    "nicht_enthalten": 9,
+    "genannt": 1
+   }
+  }
+ },
+ "hinweise": [
+  "Zurückgehaltene Abläufe: A0 ist gleich A (der Leser hat alle Köpfe dieser Daten). Der Abstand A − C von +1,5 Punkten Maß 4 liegt ganz in der Form: A1 (bekannte Werte in der Form der Lesung) liegt 0,4 Punkte unter C (nicht gesichert). Die Lesefehler selbst kosten hier nichts: Ca −0,4 (−0,7; −0,1) und Cf −0,5 (−0,8; −0,1) Punkte Maß 4 gegen C, passt gut Ca −0,6 (−1,2; −0,05), Cf −0,6 (−1,3; +0,02).",
+  "D2: A − C = +6,0 (+1,7; +10,2) Punkte Maß 1. Davon entfallen etwa 4,3 auf die Köpfe, die der Leser nicht hat (A0 − C = +1,7, nicht gesichert), etwa 2,6 auf die Form (A1 − C = −0,9, nicht gesichert). Falsch gelesene Köpfe berichtigt: Cf +1,3 (0,0; +2,6), an der Grenze; ausgelassene berichtigt: Ca −0,9 (−1,7; +0,4).",
+  "Ersatz je Kopf: 55 Köpfe mit mindestens 100 abweichenden Fällen (ausgelassen, falsch oder zusatz) an den 1.000; 165 Vergleiche (Maß 4, 4s, passt gut), nach Benjamini-Hochberg bei 5 % keiner gesichert. Größte Einzelwerte: lernprozess, erfahrungslernen, material je +0,13 Maß 4; spielform −0,3 Maß 4 und −0,7 passt gut (ungesichert, p 0,017 vor Korrektur).",
+  "Teil 4: In 10 der 12 Köpfe steht der ausgelassene Wert meist nicht wörtlich in der Kurzanfrage, ist aber nach dem Urteil erschließbar (genannt 0 bis 4 von 20). Nicht enthalten ist er überwiegend bei spielform (19 von 20), begleitziel (14 von 20) und sprachanforderung (9 von 20).",
+  "Abdeckung von passt gut: zurückgehalten A 58,3 %, A1 55,9 %, C 55,2 %, Ca 55,2 %, Cf 55,6 %; D2 95,4 bis 99,4 %. Nicht nachbeurteilt.",
+  "Die D2-Lesungen stammen vom GeistBERT-Dev, nicht von der Fassung b85ef6db; die Zahlen an D2 beschreiben den Entwicklungsleser."
+ ],
+ "umfang": {
+  "zurueckgehalten": "dieselben 1.000 wie Teil 4 (Seed 42); Ersatz je Kopf an den ersten 500 davon, weil 55 Läufe an 1.000 länger als zwei Stunden gedauert hätten (die ersten vier Ersatzläufe liefen an 1.000 und zählen nur mit diesen 500)",
+  "d2": "325 Prüffälle mit Lesung (75 Anbieter)",
+  "teil4": "4.000 zufällige synthetische Trainingsabläufe (Seed 42) mit dem Leser gelesen; je Kopf 20 zufällige (Seed 42), in denen der Wert annotiert ist und der Leser ihn auslässt. Zehn Köpfe mit den meisten Auslassungen an den 1.000; Rang 10 bis 12 gleichauf (je 100), daher 12 Köpfe."
+ }
+}
