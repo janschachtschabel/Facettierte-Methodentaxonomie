@@ -1,0 +1,108 @@
+{
+ "hinweis": "Vorsprung der App-Methode je Summand (App minus Vergleich), Mittel und Median, und wie oft jeder Summand der größte ist. Werte aus dem lokalen Dump am Stand A0. Nur Zählungen und Maße.",
+ "gruppen": {
+  "A_s1_gut_app_nicht": {
+   "schritte": 222,
+   "mittel": {
+    "grund": 0.056,
+    "stundenwert": 2.036,
+    "elementteil": 0.035,
+    "phasenwert": 0.235,
+    "schrittwert_grund": 0.0,
+    "schrittwert_zeilen": -0.158,
+    "sonstiges": 0.0,
+    "hinweis": -0.005,
+    "wert": 2.184
+   },
+   "median": {
+    "grund": 0.015,
+    "stundenwert": 2.115,
+    "elementteil": 0.049,
+    "phasenwert": 0.21,
+    "schrittwert_grund": 0.0,
+    "schrittwert_zeilen": -0.155,
+    "sonstiges": 0.0,
+    "hinweis": 0.0,
+    "wert": 2.137
+   },
+   "groesster": {
+    "stundenwert": 143,
+    "grund": 36,
+    "phasenwert": 19,
+    "schrittwert_grund": 2,
+    "elementteil": 14,
+    "schrittwert_zeilen": 8
+   },
+   "anteil_stundenwert_groesser_als_abstand": 44.6
+  },
+  "C_app_traf_verwendete": {
+   "schritte": 82,
+   "mittel": {
+    "grund": 0.171,
+    "stundenwert": 1.065,
+    "elementteil": 0.072,
+    "phasenwert": 0.043,
+    "schrittwert_grund": 0.0,
+    "schrittwert_zeilen": -0.022,
+    "sonstiges": 0.0,
+    "hinweis": 0.049,
+    "wert": 1.523
+   },
+   "median": {
+    "grund": 0.19,
+    "stundenwert": 1.36,
+    "elementteil": 0.06,
+    "phasenwert": 0.001,
+    "schrittwert_grund": 0.0,
+    "schrittwert_zeilen": 0.018,
+    "sonstiges": 0.0,
+    "hinweis": 0.0,
+    "wert": 1.431
+   },
+   "groesster": {
+    "stundenwert": 50,
+    "phasenwert": 1,
+    "grund": 24,
+    "elementteil": 6,
+    "schrittwert_zeilen": 1
+   },
+   "anteil_stundenwert_groesser_als_abstand": 41.5
+  },
+  "B_app_gut_s1_nicht": {
+   "schritte": 56,
+   "mittel": {
+    "grund": 0.24,
+    "stundenwert": 3.244,
+    "elementteil": 0.119,
+    "phasenwert": 0.368,
+    "schrittwert_grund": 0.0,
+    "schrittwert_zeilen": -0.021,
+    "sonstiges": 0.0,
+    "hinweis": 0.0,
+    "wert": 3.95
+   },
+   "median": {
+    "grund": 0.101,
+    "stundenwert": 3.1,
+    "elementteil": 0.051,
+    "phasenwert": 0.204,
+    "schrittwert_grund": 0.0,
+    "schrittwert_zeilen": -0.009,
+    "sonstiges": 0.0,
+    "hinweis": 0.0,
+    "wert": 3.855
+   },
+   "groesster": {
+    "grund": 11,
+    "stundenwert": 39,
+    "phasenwert": 5,
+    "schrittwert_zeilen": 1
+   },
+   "anteil_stundenwert_groesser_als_abstand": 33.9
+  }
+ },
+ "rang1_nicht_genommen": {
+  "nicht vorn nach Zeit oder Regel": 27,
+  "im Plan an anderem Schritt": 2
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "hinweis": "Schritte, in denen die S2-Methode gut passt (Urteil 2) und nicht frei nach Wert unter den Kandidaten der App war. Grund nach dem Schema von g5_nie_kandidat.py. Nur Zählungen.",
+ "schritte": 201,
+ "je_rolle": {
+  "sicherung": {
+   "wissensart": 51,
+   "lernfunktion": 6,
+   "fest:zeit": 6,
+   "vorfilter:stufeHoch": 3,
+   "vorfilter:doppelteInstruktion": 2,
+   "fest:ohneZeit": 2,
+   "vorfilter:bereitsVerwendet": 2,
+   "vorfilter:fachfremdOhneAnker+fremdVorab": 1,
+   "vorfilter:einsatzposition-einstieg": 1,
+   "vorfilter:anlass-fehlt-kontroverse": 1
+  },
+  "haupt": {
+   "wissensart": 19,
+   "lernfunktion": 16,
+   "vorfilter:bereitsVerwendet": 11,
+   "fest:ohneZeit": 11,
+   "vorfilter:mehrtaegigImKurzbudget": 8,
+   "fest:zeit": 6,
+   "vorfilter:doppelteInstruktion": 5,
+   "vorfilter:digitalOhneTechnik": 4,
+   "vorfilter:fachfremdOhneAnker+fremdVorab": 3,
+   "vorfilter:anlass-fehlt-karikatur": 3,
+   "vorfilter:fremdVorab+motorikOhneKontext": 2,
+   "vorfilter:fremdVorab": 2,
+   "vorfilter:anlass-fehlt-kreativ": 1,
+   "vorfilter:anlass-fehlt-theater": 1,
+   "vorfilter:fachfremdOhneAnker": 1,
+   "rahmen:raumbedarf": 1
+  },
+  "rand": {
+   "fest:ohneZeit": 8,
+   "vorfilter:anlass-fehlt-kreativ": 5,
+   "vorfilter:summativOhneTest": 5,
+   "vorfilter:stufeHoch": 3,
+   "stufe_ungeeignet": 3,
+   "vorfilter:bereitsVerwendet": 3,
+   "vorfilter:anlass-fehlt-kontroverse": 1,
+   "vorfilter:digitalOhneTechnik+summativOhneTest": 1,
+   "vorfilter:diskursInDerPraxis": 1,
+   "vorfilter:exposition-positionierung": 1,
+   "rahmen:raumbedarf": 1
+  }
+ },
+ "gesamt": {
+  "wissensart": 70,
+  "lernfunktion": 22,
+  "fest:ohneZeit": 21,
+  "vorfilter:bereitsVerwendet": 16,
+  "fest:zeit": 12,
+  "vorfilter:mehrtaegigImKurzbudget": 8,
+  "vorfilter:doppelteInstruktion": 7,
+  "vorfilter:stufeHoch": 6,
+  "vorfilter:anlass-fehlt-kreativ": 6,
+  "vorfilter:summativOhneTest": 5,
+  "vorfilter:fachfremdOhneAnker+fremdVorab": 4,
+  "vorfilter:digitalOhneTechnik": 4,
+  "vorfilter:anlass-fehlt-karikatur": 3,
+  "stufe_ungeeignet": 3,
+  "vorfilter:anlass-fehlt-kontroverse": 2,
+  "vorfilter:fremdVorab+motorikOhneKontext": 2,
+  "vorfilter:fremdVorab": 2,
+  "rahmen:raumbedarf": 2,
+  "vorfilter:anlass-fehlt-theater": 1,
+  "vorfilter:digitalOhneTechnik+summativOhneTest": 1,
+  "vorfilter:diskursInDerPraxis": 1,
+  "vorfilter:fachfremdOhneAnker": 1,
+  "vorfilter:einsatzposition-einstieg": 1,
+  "vorfilter:exposition-positionierung": 1
+ },
+ "gegenzahl_passt_gut": {
+  "fest:ohneZeit": {
+   "beurteilt": 60,
+   "anteil": 11.7
+  },
+  "fest:schritt": {
+   "beurteilt": 60,
+   "anteil": 0.0
+  },
+  "fest:zeit": {
+   "beurteilt": 60,
+   "anteil": 15.0
+  },
+  "lernfunktion": {
+   "beurteilt": 60,
+   "anteil": 1.7
+  },
+  "stufe_ungeeignet": {
+   "beurteilt": 60,
+   "anteil": 3.3
+  },
+  "vorfilter:anlass-fehlt-kreativ": {
+   "beurteilt": 60,
+   "anteil": 5.0
+  },
+  "vorfilter:digitalOhneTechnik": {
+   "beurteilt": 60,
+   "anteil": 10.0
+  },
+  "vorfilter:fremdVorab": {
+   "beurteilt": 60,
+   "anteil": 3.3
+  },
+  "vorfilter:mehrtaegigImKurzbudget": {
+   "beurteilt": 60,
+   "anteil": 10.0
+  },
+  "vorfilter:monolith": {
+   "beurteilt": 60,
+   "anteil": 1.7
+  },
+  "wissensart": {
+   "beurteilt": 60,
+   "anteil": 3.3
+  },
+  "frei:haupt": {
+   "beurteilt": 60,
+   "anteil": 5.0
+  },
+  "frei:rand": {
+   "beurteilt": 60,
+   "anteil": 13.3
+  },
+  "frei:sicherung": {
+   "beurteilt": 60,
+   "anteil": 30.0
+  },
+  "vorfilter:doppelteInstruktion": {
+   "beurteilt": 49,
+   "anteil": 20.4
+  },
+  "vorfilter:stufeHoch": {
+   "beurteilt": 48,
+   "anteil": 8.3
+  },
+  "vorfilter:bereitsVerwendet": {
+   "beurteilt": 45,
+   "anteil": 37.8
+  },
+  "vorfilter:summativOhneTest": {
+   "beurteilt": 20,
+   "anteil": 10.0
+  }
+ }
+}
