@@ -1,0 +1,84 @@
+{
+ "hinweis": "M1: gute S2-Methoden (Urteil 2), die die Regel Wissensart vom Schritt ausschloss (Leiter, 200 WLO-Trainingsbeiträge, Stand A0). Wissensart des Schritts × Merkmale der Methode (Feld aufgabe) × Lernfunktion des Schritts. Nur Zählungen.",
+ "ausgeschlossen_wissensart": {
+  "sicherung": 51,
+  "haupt": 19
+ },
+ "davon_metakognition_und_methode_metakognitiv": {
+  "sicherung": 31,
+  "haupt": 0
+ },
+ "uebrige_haeufigste": [
+  {
+   "rolle": "haupt",
+   "schritt": [
+    "konzepte"
+   ],
+   "methode": [
+    "abstrakt",
+    "afb3",
+    "prozeduren",
+    "psychomotorik"
+   ],
+   "lernfunktion": [
+    "anwendung",
+    "problemloesen"
+   ],
+   "faelle": 12,
+   "methode_kennung": "transferauftrag-variation"
+  },
+  {
+   "rolle": "sicherung",
+   "schritt": [
+    "fakten",
+    "prozeduren"
+   ],
+   "methode": [
+    "abstrakt",
+    "afb2",
+    "konzepte",
+    "wohlstrukturiert"
+   ],
+   "lernfunktion": [
+    "metakognition",
+    "konsolidierung"
+   ],
+   "faelle": 5,
+   "methode_kennung": "ergebnissicherung-plenum"
+  },
+  {
+   "rolle": "sicherung",
+   "schritt": [
+    "prozeduren"
+   ],
+   "methode": [
+    "afb1",
+    "afb2",
+    "fakten",
+    "konzepte"
+   ],
+   "lernfunktion": [
+    "konsolidierung"
+   ],
+   "faelle": 4,
+   "methode_kennung": "abrufquiz"
+  },
+  {
+   "rolle": "sicherung",
+   "schritt": [
+    "fakten"
+   ],
+   "methode": [
+    "abstrakt",
+    "afb2",
+    "konzepte",
+    "wohlstrukturiert"
+   ],
+   "lernfunktion": [
+    "konsolidierung"
+   ],
+   "faelle": 2
+  }
+ ],
+ "rest": "Einzelfälle, meist Festigungsschritte mit verlangten Fakten oder Prozeduren und Methoden mit Konzepten"
+}
