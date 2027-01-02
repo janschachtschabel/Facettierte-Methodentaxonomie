@@ -3942,5 +3942,706 @@
   "zurueckgehalten": "dieselben 1.000 wie Teil 4 (Seed 42); Ersatz je Kopf an den ersten 500 davon, weil 55 Läufe an 1.000 länger als zwei Stunden gedauert hätten (die ersten vier Ersatzläufe liefen an 1.000 und zählen nur mit diesen 500)",
   "d2": "325 Prüffälle mit Lesung (75 Anbieter)",
   "teil4": "4.000 zufällige synthetische Trainingsabläufe (Seed 42) mit dem Leser gelesen; je Kopf 20 zufällige (Seed 42), in denen der Wert annotiert ist und der Leser ihn auslässt. Zehn Köpfe mit den meisten Auslassungen an den 1.000; Rang 10 bis 12 gleichauf (je 100), daher 12 Köpfe."
+ },
+ "auslassungen_d2": {
+  "zweck": "Warum GeistBERT-Dev an den 325 Prüffällen (D2) 27 % der bekannten Angaben auslässt. Nur Zählungen.",
+  "texte": {
+   "geistbert_dev": "Text des Trainingspakets (texte.jsonl, Feld text); an allen 325 gleich „Ziel (Anfrage)“ aus texte-wlo.jsonl, also die Kurzanfrage, nicht der ganze Beitrag",
+   "woerter_median_quartile": {
+    "kurzanfrage_d2": [
+     39,
+     44,
+     50
+    ],
+    "phasentexte_des_beitrags_d2": [
+     476,
+     516,
+     551
+    ],
+    "kurzanfrage_zurueckgehalten_1000": [
+     40,
+     44,
+     49
+    ],
+    "phasentexte_zurueckgehalten_1000": [
+     228,
+     275,
+     328
+    ],
+    "trainingstexte_geistbert": {
+     "ablaeufe_27826": [
+      40,
+      44,
+      49
+     ],
+     "wlo_praxis_2028": [
+      39,
+      45,
+      50
+     ],
+     "wlo_weitere_515": [
+      37,
+      43,
+      48
+     ]
+    }
+   },
+   "bezug_d2": "bekannte Werte aus faelle-a2 (Einflussanalyse): Sonnet-Lesungen N, P1 bis P3, M (26.12.) und G1 bis G3 derselben Kurzanfrage, zusammengeführt ohne keine-angabe",
+   "trainingsetiketten": "für die 59 neuen Köpfe die Lesungen G1 bis G3 derselben Kurzanfrage (fehlend = keine-angabe); P1 bis P3 und M sind nicht im Paket",
+   "zurueckgehalten_1000": "betrieb_lies.mts liest „Ziel (Anfrage)“, gleich dem Pakettext in 1.000 von 1.000; Bezug sind die Paketetiketten derselben Kurzanfrage"
+  },
+  "aufteilung_der_4606": {
+   "sicher_keine_angabe_p_ab_0_5": 4000,
+   "richtiger_wert_vorn_unter_0_5": 223,
+   "keine_angabe_vorn_unter_0_5": 202,
+   "anderer_wert_vorn_unter_0_5": 181,
+   "bekannter_wert_unter_den_ersten_drei": 4046,
+   "nach_textlaenge_in_token_ausgelassen_prozent": {
+    "bis 256": 30.1,
+    "257-512": 27.7,
+    "513-1024": 26.4,
+    "über 1024": 26.5
+   }
+  },
+  "bezug_gegen_trainingsetikett_d2": {
+   "rolle": {
+    "P1": 248,
+    "davon_erschlossen_grundlage_1": 226,
+    "G2": 37
+   },
+   "input": {
+    "P1": 173,
+    "G1": 55
+   },
+   "verfahren": {
+    "P3": 322,
+    "G2": 182
+   },
+   "zerlegbarkeit": {
+    "P3": 176,
+    "G1": 51
+   },
+   "abhaengigkeit": {
+    "M": 227,
+    "G3": 78
+   },
+   "informationsverteilung": {
+    "M": 303,
+    "G3": 175
+   },
+   "lernendenrolle": {
+    "M": 203,
+    "G3": 65
+   },
+   "regelung": {
+    "M": 205,
+    "G2": 96
+   },
+   "hinweis": "Fälle mit Wert von 325"
+  },
+  "koepfe_mehr_als_30_punkte_haeufiger_im_bezug": {
+   "koepfe": 12,
+   "ausgelassen": 1689,
+   "bekannt": 2702,
+   "uebrige_ausgelassen": 2917,
+   "uebrige_bekannt": 14654
+  },
+  "belegung_je_kopf_prozent": {
+   "abhaengigkeit": {
+    "synthetisch_training": 14.3,
+    "d2_bezug": 70.2,
+    "d2_trainingsetikett": 24.0,
+    "ausgelassen": 157,
+    "bekannt": 228
+   },
+   "aktivierung": {
+    "synthetisch_training": 27.7,
+    "d2_bezug": 44.6,
+    "d2_trainingsetikett": 37.2,
+    "ausgelassen": 40,
+    "bekannt": 145
+   },
+   "aktivitaet": {
+    "synthetisch_training": 66.6,
+    "d2_bezug": 94.5,
+    "d2_trainingsetikett": 64.0,
+    "ausgelassen": 99,
+    "bekannt": 307
+   },
+   "anforderungsbereich": {
+    "synthetisch_training": 76.7,
+    "d2_bezug": 95.1,
+    "d2_trainingsetikett": 73.5,
+    "ausgelassen": 70,
+    "bekannt": 309
+   },
+   "anlass": {
+    "synthetisch_training": 92.2,
+    "d2_bezug": 88.6,
+    "d2_trainingsetikett": 88.6,
+    "ausgelassen": 21,
+    "bekannt": 288
+   },
+   "anleitung": {
+    "synthetisch_training": 98.9,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 100.0,
+    "ausgelassen": 0,
+    "bekannt": 325
+   },
+   "ansatz": {
+    "synthetisch_training": 66.2,
+    "d2_bezug": 75.4,
+    "d2_trainingsetikett": 75.4,
+    "ausgelassen": 22,
+    "bekannt": 245
+   },
+   "anwendungsfeld": {
+    "synthetisch_training": 71.4,
+    "d2_bezug": 89.8,
+    "d2_trainingsetikett": 68.6,
+    "ausgelassen": 95,
+    "bekannt": 292
+   },
+   "arbeitsgegenstand": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 87.4,
+    "ausgelassen": 8,
+    "bekannt": 325
+   },
+   "aufhaenger": {
+    "synthetisch_training": 44.0,
+    "d2_bezug": 80.9,
+    "d2_trainingsetikett": 44.9,
+    "ausgelassen": 118,
+    "bekannt": 263
+   },
+   "ausdruck": {
+    "synthetisch_training": 75.1,
+    "d2_bezug": 86.5,
+    "d2_trainingsetikett": 77.5,
+    "ausgelassen": 40,
+    "bekannt": 281
+   },
+   "ausgangspunkt": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 88.6,
+    "ausgelassen": 6,
+    "bekannt": 325
+   },
+   "begleitziel": {
+    "synthetisch_training": 20.6,
+    "d2_bezug": 17.5,
+    "d2_trainingsetikett": 17.5,
+    "ausgelassen": 31,
+    "bekannt": 57
+   },
+   "beurteilung": {
+    "synthetisch_training": 9.4,
+    "d2_bezug": 2.8,
+    "d2_trainingsetikett": 2.8,
+    "ausgelassen": 8,
+    "bekannt": 9
+   },
+   "bewegungsmuster": {
+    "synthetisch_training": 12.2,
+    "d2_bezug": 41.2,
+    "d2_trainingsetikett": 8.6,
+    "ausgelassen": 114,
+    "bekannt": 134
+   },
+   "bildungsstufe": {
+    "synthetisch_training": 85.6,
+    "d2_bezug": 86.8,
+    "d2_trainingsetikett": 86.8,
+    "ausgelassen": 1,
+    "bekannt": 282
+   },
+   "darstellungsform": {
+    "synthetisch_training": 23.2,
+    "d2_bezug": 40.6,
+    "d2_trainingsetikett": 30.5,
+    "ausgelassen": 51,
+    "bekannt": 132
+   },
+   "differenzierungsart": {
+    "synthetisch_training": 4.6,
+    "d2_bezug": 28.9,
+    "d2_trainingsetikett": 28.9,
+    "ausgelassen": 26,
+    "bekannt": 94
+   },
+   "diskurs": {
+    "synthetisch_training": 36.1,
+    "d2_bezug": 68.6,
+    "d2_trainingsetikett": 48.3,
+    "ausgelassen": 65,
+    "bekannt": 223
+   },
+   "entdeckbarkeit": {
+    "synthetisch_training": 21.7,
+    "d2_bezug": 52.3,
+    "d2_trainingsetikett": 20.9,
+    "ausgelassen": 116,
+    "bekannt": 170
+   },
+   "entscheidungsrecht": {
+    "synthetisch_training": 52.2,
+    "d2_bezug": 37.2,
+    "d2_trainingsetikett": 37.2,
+    "ausgelassen": 41,
+    "bekannt": 121
+   },
+   "erfahrungslernen": {
+    "synthetisch_training": 45.5,
+    "d2_bezug": 72.9,
+    "d2_trainingsetikett": 44.9,
+    "ausgelassen": 115,
+    "bekannt": 237
+   },
+   "ergebnistraeger": {
+    "synthetisch_training": 38.2,
+    "d2_bezug": 60.0,
+    "d2_trainingsetikett": 39.7,
+    "ausgelassen": 73,
+    "bekannt": 195
+   },
+   "erkenntnisweg": {
+    "synthetisch_training": 45.5,
+    "d2_bezug": 55.4,
+    "d2_trainingsetikett": 55.4,
+    "ausgelassen": 47,
+    "bekannt": 180
+   },
+   "fach": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 0.0,
+    "d2_trainingsetikett": 92.0,
+    "ausgelassen": 0,
+    "bekannt": 0
+   },
+   "facharbeitsweise": {
+    "synthetisch_training": 92.0,
+    "d2_bezug": 96.9,
+    "d2_trainingsetikett": 95.4,
+    "ausgelassen": 12,
+    "bekannt": 315
+   },
+   "fachbereich": {
+    "synthetisch_training": 78.2,
+    "d2_bezug": 99.7,
+    "d2_trainingsetikett": 99.7,
+    "ausgelassen": 7,
+    "bekannt": 324
+   },
+   "gruppenbildung": {
+    "synthetisch_training": 11.9,
+    "d2_bezug": 35.7,
+    "d2_trainingsetikett": 22.5,
+    "ausgelassen": 68,
+    "bekannt": 116
+   },
+   "handlung": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 72.0,
+    "ausgelassen": 40,
+    "bekannt": 325
+   },
+   "hauptarbeitsform": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 87.1,
+    "ausgelassen": 4,
+    "bekannt": 325
+   },
+   "heterogenitaet": {
+    "synthetisch_training": 1.4,
+    "d2_bezug": 3.1,
+    "d2_trainingsetikett": 1.5,
+    "ausgelassen": 7,
+    "bekannt": 10
+   },
+   "informationsfluss": {
+    "synthetisch_training": 14.0,
+    "d2_bezug": 29.5,
+    "d2_trainingsetikett": 29.5,
+    "ausgelassen": 42,
+    "bekannt": 96
+   },
+   "informationsverteilung": {
+    "synthetisch_training": 56.6,
+    "d2_bezug": 93.5,
+    "d2_trainingsetikett": 53.8,
+    "ausgelassen": 142,
+    "bekannt": 304
+   },
+   "input": {
+    "synthetisch_training": 19.4,
+    "d2_bezug": 54.5,
+    "d2_trainingsetikett": 16.9,
+    "ausgelassen": 143,
+    "bekannt": 177
+   },
+   "kette": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 100.0,
+    "ausgelassen": 21,
+    "bekannt": 325
+   },
+   "kompetenzbereich": {
+    "synthetisch_training": 88.4,
+    "d2_bezug": 96.3,
+    "d2_trainingsetikett": 89.2,
+    "ausgelassen": 53,
+    "bekannt": 313
+   },
+   "komplexitaet": {
+    "synthetisch_training": 73.5,
+    "d2_bezug": 90.5,
+    "d2_trainingsetikett": 67.4,
+    "ausgelassen": 101,
+    "bekannt": 294
+   },
+   "kreativitaet": {
+    "synthetisch_training": 27.9,
+    "d2_bezug": 56.6,
+    "d2_trainingsetikett": 23.4,
+    "ausgelassen": 122,
+    "bekannt": 184
+   },
+   "lernendenrolle": {
+    "synthetisch_training": 15.3,
+    "d2_bezug": 63.7,
+    "d2_trainingsetikett": 20.0,
+    "ausgelassen": 153,
+    "bekannt": 207
+   },
+   "lernprozess": {
+    "synthetisch_training": 75.1,
+    "d2_bezug": 99.4,
+    "d2_trainingsetikett": 77.2,
+    "ausgelassen": 63,
+    "bekannt": 323
+   },
+   "lernstandskenntnis": {
+    "synthetisch_training": 0.5,
+    "d2_bezug": 0.3,
+    "d2_trainingsetikett": 0.3,
+    "ausgelassen": 0,
+    "bekannt": 1
+   },
+   "lernwegorganisation": {
+    "synthetisch_training": 62.2,
+    "d2_bezug": 74.8,
+    "d2_trainingsetikett": 47.7,
+    "ausgelassen": 89,
+    "bekannt": 243
+   },
+   "lernzielniveau": {
+    "synthetisch_training": 98.6,
+    "d2_bezug": 97.2,
+    "d2_trainingsetikett": 97.2,
+    "ausgelassen": 9,
+    "bekannt": 316
+   },
+   "loesungsweg": {
+    "synthetisch_training": 20.4,
+    "d2_bezug": 17.2,
+    "d2_trainingsetikett": 17.2,
+    "ausgelassen": 32,
+    "bekannt": 56
+   },
+   "material": {
+    "synthetisch_training": 68.9,
+    "d2_bezug": 86.5,
+    "d2_trainingsetikett": 80.0,
+    "ausgelassen": 28,
+    "bekannt": 281
+   },
+   "perspektiven": {
+    "synthetisch_training": 16.6,
+    "d2_bezug": 49.8,
+    "d2_trainingsetikett": 23.4,
+    "ausgelassen": 102,
+    "bekannt": 162
+   },
+   "planungsprofil": {
+    "synthetisch_training": 85.6,
+    "d2_bezug": 95.7,
+    "d2_trainingsetikett": 95.7,
+    "ausgelassen": 0,
+    "bekannt": 311
+   },
+   "praxis": {
+    "synthetisch_training": 74.1,
+    "d2_bezug": 96.0,
+    "d2_trainingsetikett": 63.4,
+    "ausgelassen": 98,
+    "bekannt": 312
+   },
+   "problemfunktion": {
+    "synthetisch_training": 38.0,
+    "d2_bezug": 20.0,
+    "d2_trainingsetikett": 20.0,
+    "ausgelassen": 35,
+    "bekannt": 65
+   },
+   "problemstruktur": {
+    "synthetisch_training": 61.5,
+    "d2_bezug": 62.8,
+    "d2_trainingsetikett": 62.8,
+    "ausgelassen": 38,
+    "bekannt": 204
+   },
+   "produktart": {
+    "synthetisch_training": 65.8,
+    "d2_bezug": 77.5,
+    "d2_trainingsetikett": 58.8,
+    "ausgelassen": 82,
+    "bekannt": 252
+   },
+   "reflexion": {
+    "synthetisch_training": 13.3,
+    "d2_bezug": 26.8,
+    "d2_trainingsetikett": 16.3,
+    "ausgelassen": 58,
+    "bekannt": 87
+   },
+   "regelung": {
+    "synthetisch_training": 22.4,
+    "d2_bezug": 66.8,
+    "d2_trainingsetikett": 29.5,
+    "ausgelassen": 146,
+    "bekannt": 217
+   },
+   "reihenfolge": {
+    "synthetisch_training": 41.5,
+    "d2_bezug": 31.7,
+    "d2_trainingsetikett": 31.7,
+    "ausgelassen": 37,
+    "bekannt": 103
+   },
+   "repraesentation": {
+    "synthetisch_training": 99.8,
+    "d2_bezug": 99.1,
+    "d2_trainingsetikett": 99.1,
+    "ausgelassen": 2,
+    "bekannt": 322
+   },
+   "rolle": {
+    "synthetisch_training": 7.4,
+    "d2_bezug": 76.6,
+    "d2_trainingsetikett": 11.4,
+    "ausgelassen": 215,
+    "bekannt": 249
+   },
+   "rueckmeldeform": {
+    "synthetisch_training": 2.3,
+    "d2_bezug": 12.9,
+    "d2_trainingsetikett": 3.7,
+    "ausgelassen": 37,
+    "bekannt": 42
+   },
+   "rueckmeldung": {
+    "synthetisch_training": 11.3,
+    "d2_bezug": 18.2,
+    "d2_trainingsetikett": 9.8,
+    "ausgelassen": 47,
+    "bekannt": 59
+   },
+   "sicherung": {
+    "synthetisch_training": 10.3,
+    "d2_bezug": 4.3,
+    "d2_trainingsetikett": 4.3,
+    "ausgelassen": 10,
+    "bekannt": 14
+   },
+   "sozialform": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 72.3,
+    "ausgelassen": 13,
+    "bekannt": 325
+   },
+   "spielform": {
+    "synthetisch_training": 57.8,
+    "d2_bezug": 66.5,
+    "d2_trainingsetikett": 66.5,
+    "ausgelassen": 31,
+    "bekannt": 216
+   },
+   "sprachanforderung": {
+    "synthetisch_training": 63.9,
+    "d2_bezug": 68.3,
+    "d2_trainingsetikett": 45.5,
+    "ausgelassen": 110,
+    "bekannt": 222
+   },
+   "stoffumfang": {
+    "synthetisch_training": 95.1,
+    "d2_bezug": 98.5,
+    "d2_trainingsetikett": 89.2,
+    "ausgelassen": 25,
+    "bekannt": 320
+   },
+   "strittigkeit": {
+    "synthetisch_training": 53.1,
+    "d2_bezug": 76.6,
+    "d2_trainingsetikett": 56.3,
+    "ausgelassen": 70,
+    "bekannt": 249
+   },
+   "stundenfunktion": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 81.8,
+    "ausgelassen": 6,
+    "bekannt": 325
+   },
+   "stundenprodukt": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 67.7,
+    "ausgelassen": 6,
+    "bekannt": 325
+   },
+   "transfer": {
+    "synthetisch_training": 22.1,
+    "d2_bezug": 40.0,
+    "d2_trainingsetikett": 14.5,
+    "ausgelassen": 106,
+    "bekannt": 130
+   },
+   "uebung": {
+    "synthetisch_training": 37.0,
+    "d2_bezug": 46.5,
+    "d2_trainingsetikett": 14.5,
+    "ausgelassen": 118,
+    "bekannt": 151
+   },
+   "unterschied": {
+    "synthetisch_training": 1.3,
+    "d2_bezug": 2.8,
+    "d2_trainingsetikett": 2.8,
+    "ausgelassen": 6,
+    "bekannt": 9
+   },
+   "unterstuetzung": {
+    "synthetisch_training": 5.6,
+    "d2_bezug": 21.8,
+    "d2_trainingsetikett": 6.2,
+    "ausgelassen": 56,
+    "bekannt": 71
+   },
+   "untersuchung": {
+    "synthetisch_training": 53.8,
+    "d2_bezug": 52.0,
+    "d2_trainingsetikett": 52.0,
+    "ausgelassen": 53,
+    "bekannt": 169
+   },
+   "verfahren": {
+    "synthetisch_training": 53.7,
+    "d2_bezug": 99.4,
+    "d2_trainingsetikett": 56.0,
+    "ausgelassen": 190,
+    "bekannt": 323
+   },
+   "vorlauf": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 100.0,
+    "ausgelassen": 0,
+    "bekannt": 325
+   },
+   "vorliebe": {
+    "synthetisch_training": 3.9,
+    "d2_bezug": 14.2,
+    "d2_trainingsetikett": 9.8,
+    "ausgelassen": 23,
+    "bekannt": 46
+   },
+   "vorwissen": {
+    "synthetisch_training": 36.0,
+    "d2_bezug": 24.0,
+    "d2_trainingsetikett": 24.0,
+    "ausgelassen": 15,
+    "bekannt": 78
+   },
+   "weltbezug": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 100.0,
+    "ausgelassen": 0,
+    "bekannt": 325
+   },
+   "wer-mit-wem": {
+    "synthetisch_training": 79.6,
+    "d2_bezug": 66.2,
+    "d2_trainingsetikett": 66.2,
+    "ausgelassen": 19,
+    "bekannt": 215
+   },
+   "wissensart": {
+    "synthetisch_training": 80.5,
+    "d2_bezug": 98.5,
+    "d2_trainingsetikett": 68.3,
+    "ausgelassen": 100,
+    "bekannt": 320
+   },
+   "wissensquelle": {
+    "synthetisch_training": 62.0,
+    "d2_bezug": 85.2,
+    "d2_trainingsetikett": 85.2,
+    "ausgelassen": 14,
+    "bekannt": 277
+   },
+   "zerlegbarkeit": {
+    "synthetisch_training": 18.7,
+    "d2_bezug": 55.1,
+    "d2_trainingsetikett": 15.7,
+    "ausgelassen": 142,
+    "bekannt": 179
+   },
+   "zielart": {
+    "synthetisch_training": 100.0,
+    "d2_bezug": 100.0,
+    "d2_trainingsetikett": 86.8,
+    "ausgelassen": 5,
+    "bekannt": 325
+   },
+   "zielstruktur": {
+    "synthetisch_training": 0.2,
+    "d2_bezug": 1.2,
+    "d2_trainingsetikett": 1.2,
+    "ausgelassen": 4,
+    "bekannt": 4
+   },
+   "zusammenarbeit": {
+    "synthetisch_training": 72.9,
+    "d2_bezug": 56.3,
+    "d2_trainingsetikett": 56.3,
+    "ausgelassen": 31,
+    "bekannt": 183
+   },
+   "zusammenfuehrung": {
+    "synthetisch_training": 18.1,
+    "d2_bezug": 33.2,
+    "d2_trainingsetikett": 23.1,
+    "ausgelassen": 46,
+    "bekannt": 108
+   },
+   "zuweisung": {
+    "synthetisch_training": 2.5,
+    "d2_bezug": 10.8,
+    "d2_trainingsetikett": 10.8,
+    "ausgelassen": 10,
+    "bekannt": 35
+   }
+  }
  }
 }

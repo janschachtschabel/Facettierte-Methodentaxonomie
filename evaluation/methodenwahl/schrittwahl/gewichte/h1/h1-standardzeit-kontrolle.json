@@ -1,0 +1,198 @@
+{
+ "zweck": "Einmalige Kontrolle der Standardzeit (H1) an zurückgehaltenen Abläufen: 45 gegen 90 Minuten in Beruflicher Bildung, Hochschule und Erwachsenenbildung.",
+ "aufbau": {
+  "faelle": "je Stufe 500 zufällige zurückgehaltene Abläufe (Seed 42), gezählt nur mit Zeitannahme in beiden Läufen",
+  "lauf": "messen.mts wie h1-standardzeit-berichtigt: planeAblauf, Zeit aus dem Text entfernt, keine Zeit mitgegeben, M1+text+st45 und +st90, Messpatch messpatch-h1-standardzeit.diff",
+  "passt_gut": "Teilmenge: die ersten 150 der Ziehung je Stufe; alle Methoden beider Pläne im selben Aufruf (claude-sonnet-5-5, Aufwand low, Reihenfolge gemischt, Seed 42), der Ablauf als eine Phase mit allen Phasentexten (h1_kontrolle_gemeinsam.py). Das Niveau ist deshalb ein anderes als mit den bisherigen Urteilen je Phase; verglichen wird nur gepaart.",
+  "bereich": "gepaart 90 − 45, 95 %, 2.000 Ziehungen über Abläufe, Seed 42",
+  "regel_vorab": "Berufliche Bildung geht auf 45 zurück, wenn 90 weder bei Maß 4 noch bei passt gut (gemeinsam) gesichert besser ist. Hochschule und Erwachsenenbildung bleiben bei 90, außer Maß 4 ist dort gesichert schlechter."
+ },
+ "stufen": {
+  "berufsbildung": {
+   "ablaeufe": 500,
+   "mit_zeitannahme_in_beiden": 498,
+   "teilmenge_passt_gut": 150,
+   "teilmenge_gemeinsam_beurteilt": 150,
+   "45": {
+    "mass4": 23.74,
+    "mass4s": 22.17,
+    "stummer_impuls": 33.53,
+    "passt_gut_gemeinsam": 41.21,
+    "abdeckung_gemeinsam": 100.0,
+    "passt_gut_bisherige_urteile": 70.77,
+    "abdeckung_bisherige_urteile": 53.49,
+    "planschritte_je_ablauf": 5.13,
+    "minuten_je_ablauf": 49.1
+   },
+   "90": {
+    "mass4": 22.25,
+    "mass4s": 20.99,
+    "stummer_impuls": 22.69,
+    "passt_gut_gemeinsam": 42.51,
+    "abdeckung_gemeinsam": 100.0,
+    "passt_gut_bisherige_urteile": 69.39,
+    "abdeckung_bisherige_urteile": 57.13,
+    "planschritte_je_ablauf": 5.59,
+    "minuten_je_ablauf": 93.0
+   },
+   "90_gegen_45": {
+    "mass4": [
+     -1.49,
+     -2.43,
+     -0.6
+    ],
+    "mass4s": [
+     -1.18,
+     -2.06,
+     -0.33
+    ],
+    "stummer_impuls": [
+     -10.84,
+     -13.65,
+     -8.23
+    ],
+    "passt_gut_gemeinsam": [
+     1.3,
+     -0.89,
+     3.6
+    ],
+    "passt_gut_bisherige_urteile": [
+     -1.38,
+     -4.95,
+     1.9
+    ]
+   },
+   "entscheidung": {
+    "regel": "zurück auf 45, wenn 90 weder bei Maß 4 noch bei passt gut (gemeinsam) gesichert besser ist",
+    "ergebnis": "45 Minuten"
+   }
+  },
+  "hochschule": {
+   "ablaeufe": 500,
+   "mit_zeitannahme_in_beiden": 499,
+   "teilmenge_passt_gut": 150,
+   "teilmenge_gemeinsam_beurteilt": 150,
+   "45": {
+    "mass4": 22.59,
+    "mass4s": 21.1,
+    "stummer_impuls": 1.6,
+    "passt_gut_gemeinsam": 47.65,
+    "abdeckung_gemeinsam": 100.0,
+    "passt_gut_bisherige_urteile": 71.64,
+    "abdeckung_bisherige_urteile": 58.12,
+    "planschritte_je_ablauf": 5.53,
+    "minuten_je_ablauf": 48.6
+   },
+   "90": {
+    "mass4": 23.58,
+    "mass4s": 22.03,
+    "stummer_impuls": 1.6,
+    "passt_gut_gemeinsam": 48.5,
+    "abdeckung_gemeinsam": 100.0,
+    "passt_gut_bisherige_urteile": 66.72,
+    "abdeckung_bisherige_urteile": 68.2,
+    "planschritte_je_ablauf": 5.68,
+    "minuten_je_ablauf": 93.1
+   },
+   "90_gegen_45": {
+    "mass4": [
+     0.99,
+     0.29,
+     1.68
+    ],
+    "mass4s": [
+     0.92,
+     0.23,
+     1.62
+    ],
+    "stummer_impuls": [
+     0.0,
+     -0.6,
+     0.6
+    ],
+    "passt_gut_gemeinsam": [
+     0.85,
+     -1.44,
+     2.96
+    ],
+    "passt_gut_bisherige_urteile": [
+     -4.91,
+     -7.51,
+     -2.71
+    ]
+   },
+   "entscheidung": {
+    "regel": "bleibt bei 90, außer Maß 4 ist gesichert schlechter",
+    "ergebnis": "90 Minuten bleiben"
+   }
+  },
+  "erwachsenenbildung": {
+   "ablaeufe": 500,
+   "mit_zeitannahme_in_beiden": 498,
+   "teilmenge_passt_gut": 150,
+   "teilmenge_gemeinsam_beurteilt": 149,
+   "45": {
+    "mass4": 17.82,
+    "mass4s": 15.7,
+    "stummer_impuls": 4.22,
+    "passt_gut_gemeinsam": 37.29,
+    "abdeckung_gemeinsam": 99.25,
+    "passt_gut_bisherige_urteile": 65.09,
+    "abdeckung_bisherige_urteile": 58.22,
+    "planschritte_je_ablauf": 5.22,
+    "minuten_je_ablauf": 48.4
+   },
+   "90": {
+    "mass4": 19.08,
+    "mass4s": 16.89,
+    "stummer_impuls": 3.82,
+    "passt_gut_gemeinsam": 39.61,
+    "abdeckung_gemeinsam": 99.28,
+    "passt_gut_bisherige_urteile": 63.46,
+    "abdeckung_bisherige_urteile": 62.35,
+    "planschritte_je_ablauf": 5.41,
+    "minuten_je_ablauf": 92.2
+   },
+   "90_gegen_45": {
+    "mass4": [
+     1.26,
+     0.32,
+     2.3
+    ],
+    "mass4s": [
+     1.18,
+     0.25,
+     2.16
+    ],
+    "stummer_impuls": [
+     -0.4,
+     -1.0,
+     0.0
+    ],
+    "passt_gut_gemeinsam": [
+     2.32,
+     0.04,
+     4.72
+    ],
+    "passt_gut_bisherige_urteile": [
+     -1.62,
+     -4.84,
+     1.61
+    ]
+   },
+   "entscheidung": {
+    "regel": "bleibt bei 90, außer Maß 4 ist gesichert schlechter",
+    "ergebnis": "90 Minuten bleiben"
+   }
+  }
+ },
+ "ergebnis": {
+  "berufsbildung": "45 Minuten (90 bei Maß 4 gesichert schlechter, bei passt gut nicht gesichert besser)",
+  "hochschule": "90 Minuten bleiben (Maß 4 gesichert besser)",
+  "erwachsenenbildung": "90 Minuten bleiben (Maß 4 und passt gut gesichert besser)"
+ },
+ "hinweise": [
+  "Die Kontrolle bestätigt die Richtung aus H1 berichtigt in allen drei Stufen.",
+  "Mit den bisherigen Urteilen ist passt gut bei 90 in der Hochschule gesichert schlechter; dort ist die Abdeckung aber ungleich (58 gegen 68 %). Mit der gemeinsamen Nachbeurteilung (Abdeckung 99 bis 100 %) verschwindet der Unterschied."
+ ]
+}

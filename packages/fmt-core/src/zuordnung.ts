@@ -983,7 +983,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['450', 'Philosophie'],
     ['520', 'Religion']
   ]);
-  /** Session length assumed for a plan when the request names no time: one lesson at school, a double period elsewhere. */
+  /**
+   * Session length assumed for a plan when the request names no time: one lesson at school and in vocational education, a
+   * double period in higher and adult education. Measured per area (docs/qualitaet/2027-01-01-zeitregeln.md): 90 minutes met
+   * the methods in use less often in vocational education, more often in the other two.
+   */
   const STANDARD_STUNDE_MIN = 45;
   const STANDARD_DOPPELSTUNDE_MIN = 90;
   /**
@@ -992,7 +996,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    * from 40 minutes on, shorter ones as an exploration; evaluation/elementarbereich/LIESMICH.md).
    */
   const ELEMENTAR_ANGEBOT_MIN = 30;
-  const DOPPELSTUNDE_STUFEN = new Set(['berufsbildung', 'hochschule', 'erwachsenenbildung']);
+  const DOPPELSTUNDE_STUFEN = new Set(['hochschule', 'erwachsenenbildung']);
   /** An offer in a Kita (Bildungsangebot) without a stated time; see ELEMENTAR_ANGEBOT_MIN. */
   const standardzeit = (stufe: unknown) =>
     stufe === 'elementar' ? ELEMENTAR_ANGEBOT_MIN : DOPPELSTUNDE_STUFEN.has(String(stufe ?? '')) ? STANDARD_DOPPELSTUNDE_MIN : STANDARD_STUNDE_MIN;

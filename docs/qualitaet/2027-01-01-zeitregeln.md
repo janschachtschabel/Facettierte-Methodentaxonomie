@@ -51,11 +51,11 @@ Nennt die Anfrage keine Zeit, nimmt die App die übliche Länge eines Termins im
 
 | Bildungsbereich | Annahme |
 |---|---|
-| Primarstufe, Sekundarstufe I und II | 45 Minuten |
-| Berufliche Bildung, Hochschule, Erwachsenenbildung | 90 Minuten |
+| Primarstufe, Sekundarstufe I und II, Berufliche Bildung | 45 Minuten |
+| Hochschule, Erwachsenenbildung | 90 Minuten |
 | nicht bekannt | 45 Minuten |
 
-Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) ändert die Standardzeit 3 % der Pläne: verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7).
+Die 90 Minuten entsprechen einer Doppelstunde. Die Werte sind gesetzt, nicht aus den Daten gelernt. An den 325 Fällen wie im Betrieb (siehe unten) änderte die Standardzeit 3 % der Pläne (gemessen, als auch die Berufliche Bildung noch 90 Minuten hatte): verwendete Methode im Plan +0,2 (0,0; 0,7), „passt gut“ 0,0 (−0,9; 0,7).
 
 Je Bildungsbereich gemessen an je 300 Trainingsabläufen, aus deren Text die Zeit entfernt wurde (2.1.2027, 1.791 von 1.800 Fällen zählbar). Die Werte sind
 Abstände von 90 gegen 45 Minuten in Punkten, in Klammern die Spanne von 95 %.
@@ -71,16 +71,36 @@ Abstände von 90 gegen 45 Minuten in Punkten, in Klammern die Spanne von 95 %.
 
 - **Schule:** Die 45 Minuten sind bestätigt.
 - **Hochschule und Erwachsenenbildung:** Mit 90 Minuten trifft der Plan die verwendeten Methoden besser. „Passt gut“ sinkt in der Hochschule.
-- **Berufliche Bildung:** Die Messung spricht gegen 90 Minuten. Nur der stumme Impuls wird seltener (20 statt 33 % der Pläne). Bevor sich die Annahme ändert,
-  wird sie einmalig an zurückgehaltenen Abläufen geprüft.
+- **Berufliche Bildung:** Die Messung spricht gegen 90 Minuten. Nur der stumme Impuls wird seltener (20 statt 33 % der Pläne).
 - 60 Minuten sind in Primarstufe, Sekundarstufe I und II und Beruflicher Bildung schlechter als 45 und liegen in Hochschule und Erwachsenenbildung
   zwischen 45 und 90.
 
 „Passt gut“ ist mit Vorsicht zu lesen: Bei 45 Minuten sind 57 % der Planmethoden beurteilt, bei 90 Minuten 61 %. In echten WLO-Beiträgen ohne Zeitangabe
 kommen die drei Bereiche außerhalb der Schule kaum vor (35 von 843).
 
-Eine frühere Fassung dieser Tabelle beruhte auf vertauschten Bildungsstufen und ist ersetzt. Daten:
+**Einmalige Kontrolle an zurückgehaltenen Abläufen.** Je 500 Abläufe der drei Bereiche, 90 gegen 45 Minuten. Die Regel stand vorher fest: Die Berufliche
+Bildung geht auf 45 Minuten zurück, wenn 90 Minuten in keinem der beiden Maße gesichert besser sind. Die beiden anderen bleiben bei 90, außer die
+Planmethoden kommen gesichert seltener vor. „Passt gut“ ist hier an je 150 Abläufen für beide Pläne im selben Aufruf beurteilt (Sonnet 5.5, Abdeckung ab 99 %).
+
+| Bildungsbereich | Planmethode kommt im Ablauf vor | „passt gut“ | Pläne mit stummem Impuls | Annahme |
+|---|---|---|---|---|
+| Berufliche Bildung | −1,5 (−2,4; −0,6) | +1,3 (−0,9; 3,6) | 33,5 → 22,7 % | **45 Minuten** |
+| Hochschule | +1,0 (0,3; 1,7) | +0,9 (−1,4; 3,0) | gleich | 90 Minuten |
+| Erwachsenenbildung | +1,3 (0,3; 2,3) | +2,3 (0,0; 4,7) | nicht ausgewiesen | 90 Minuten |
+
+Bei gleicher Abdeckung sinkt „passt gut“ mit 90 Minuten in keinem der drei Bereiche gesichert. Der Rückgang in der Tabelle darüber beruht also
+mindestens zum Teil auf der ungleichen Abdeckung. **Preis der Umstellung:** In der Beruflichen Bildung steht ohne Zeitangabe wieder in jedem dritten Plan
+ein stummer Impuls. Daten: `evaluation/methodenwahl/schrittwahl/gewichte/h1/h1-standardzeit-kontrolle.json`.
+
+Eine frühere Fassung der ersten Tabelle beruhte auf vertauschten Bildungsstufen und ist ersetzt. Daten:
 `evaluation/methodenwahl/schrittwahl/gewichte/h1/h1-standardzeit-berichtigt.json`.
+
+### Warum in der Beruflichen Bildung so oft der stumme Impuls steht
+
+An 300 Trainingsabläufen der Beruflichen Bildung bei 45 Minuten steht er in 98 Plänen, immer im ersten Schritt, in 48 davon in der vollständigen Handlung
+(„Auftrag analysieren, informieren“). In 97 der 98 Pläne bekommt dieser Schritt 5 Minuten. Der häufigste Ausschlussgrund der übrigen Kandidaten ist, dass
+sie dafür zu lang sind. Die Zeitanteile der Schritte sind gesetzt und noch nicht an der Praxis geprüft; das folgt als Nächstes. Daten:
+`evaluation/methodenwahl/schrittwahl/schlusszahlen/stummer-impuls-beruf.json`.
 
 ## Gegenprobe wie im Betrieb
 
