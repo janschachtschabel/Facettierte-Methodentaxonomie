@@ -82,6 +82,13 @@ kommen die drei Bereiche außerhalb der Schule kaum vor (35 von 843).
 Eine frühere Fassung dieser Tabelle beruhte auf vertauschten Bildungsstufen und ist ersetzt. Daten:
 `evaluation/methodenwahl/schrittwahl/gewichte/h1/h1-standardzeit-berichtigt.json`.
 
+### Warum in der Beruflichen Bildung so oft der stumme Impuls steht
+
+An 300 Trainingsabläufen der Beruflichen Bildung bei 45 Minuten steht er in 98 Plänen, immer im ersten Schritt, in 48 davon in der vollständigen Handlung
+(„Auftrag analysieren, informieren“). In 97 der 98 Pläne bekommt dieser Schritt 5 Minuten. Der häufigste Ausschlussgrund der übrigen Kandidaten ist, dass
+sie dafür zu lang sind. Die Zeitanteile der Schritte sind gesetzt und noch nicht an der Praxis geprüft; das folgt als Nächstes. Daten:
+`evaluation/methodenwahl/schrittwahl/schlusszahlen/stummer-impuls-beruf.json`.
+
 ## Gegenprobe wie im Betrieb
 
 Merkmale von GeistBERT gelesen, Ablauf von der App selbst gewählt, 325 Fälle von 75 Anbietern, gepaart, 2.000 Ziehungen über Anbieter.
