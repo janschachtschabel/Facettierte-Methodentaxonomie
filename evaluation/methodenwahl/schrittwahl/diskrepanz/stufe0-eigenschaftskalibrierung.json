@@ -1,0 +1,225 @@
+{
+ "hinweis": "Eigenschafts-Kalibrierung (EK), Stufe 0 gegen bc95427a (Code wie 5facbf85) ohne EK. d(v)=log((Anteil verwendet+0,01)/(Anteil App-Wahl+0,01)) je Katalogwert (mindestens 10 Nennungen beidseitig), gelernt an WLO-Trainingsbeiträgen der jeweils anderen Falten (falten-a2), für die Abläufe an allen 1.113. Zuschlag je Methode = Mittel der d(v), über den Katalog zentriert, Standardabweichung 0,25 (EK1) bzw. 0,5 (EK2) Wertpunkte, addiert wie hinweisGewicht. Keine LLM-Urteile beim Lernen. Bereiche [Schätzung, 2,5 %, 97,5 %], 2.000 Ziehungen, Seed 42. Nur Zählungen und Maße. Skript: ek_tabelle.py (braucht eigenschaften.py).",
+ "tabellen": {
+  "f0": {
+   "faelle": 894,
+   "werte": 231,
+   "sd_roh": 0.1591
+  },
+  "f1": {
+   "faelle": 873,
+   "werte": 235,
+   "sd_roh": 0.1562
+  },
+  "f2": {
+   "faelle": 905,
+   "werte": 235,
+   "sd_roh": 0.1561
+  },
+  "f3": {
+   "faelle": 891,
+   "werte": 231,
+   "sd_roh": 0.1562
+  },
+  "f4": {
+   "faelle": 889,
+   "werte": 234,
+   "sd_roh": 0.1513
+  },
+  "alle": {
+   "faelle": 1113,
+   "werte": 237,
+   "sd_roh": 0.1569
+  },
+  "alle_top_plus": [
+   [
+    "umfrage",
+    1.0
+   ],
+   [
+    "digitale-messwerterfassung",
+    1.0
+   ],
+   [
+    "experiment",
+    1.03
+   ],
+   [
+    "standbild",
+    1.04
+   ],
+   [
+    "makerspace-tueftelwerkstatt",
+    1.06
+   ],
+   [
+    "forschendes-lernen",
+    1.1
+   ],
+   [
+    "forumtheater",
+    1.17
+   ],
+   [
+    "zukunftswerkstatt",
+    1.28
+   ]
+  ],
+  "alle_top_minus": [
+   [
+    "abrufquiz",
+    -1.3
+   ],
+   [
+    "spiral-wiederholung",
+    -1.24
+   ],
+   [
+    "vokabeltest-kurzkontrolle",
+    -1.18
+   ],
+   [
+    "vermutungen-sammeln",
+    -1.18
+   ],
+   [
+    "multiple-choice-test",
+    -1.12
+   ],
+   [
+    "rosenshine-daily-review",
+    -1.08
+   ],
+   [
+    "exit-ticket",
+    -1.05
+   ],
+   [
+    "brain-dump",
+    -1.02
+   ]
+  ]
+ },
+ "wlo": {
+  "EK1": {
+   "plaene": 201,
+   "mass1": [
+    0.43,
+    -0.16,
+    0.78
+   ],
+   "passt_gut_vorhanden": [
+    -0.25,
+    -0.62,
+    0.17
+   ],
+   "stummer_impuls": [
+    1.71,
+    0.82,
+    2.39
+   ],
+   "vielfalt": [
+    182,
+    182
+   ],
+   "schreibplatz_prozent": 26.3
+  },
+  "EK2": {
+   "plaene": 397,
+   "mass1": [
+    0.67,
+    -0.27,
+    1.32
+   ],
+   "passt_gut_vorhanden": [
+    -0.22,
+    -0.81,
+    0.43
+   ],
+   "stummer_impuls": [
+    4.31,
+    2.49,
+    5.78
+   ],
+   "vielfalt": [
+    182,
+    185
+   ],
+   "schreibplatz_prozent": 26.7
+  },
+  "basis_schreibplatz_prozent": 25.8,
+  "verwendet_schreibplatz_prozent": 35.5,
+  "gemeinsames_urteil": "entfällt, Maß 1 nicht gesichert besser"
+ },
+ "ablaeufe": {
+  "basis": {
+   "mass4": 20.49,
+   "mass4s": 19.06
+  },
+  "EK1": {
+   "plaene": 556,
+   "mass4": [
+    -0.22,
+    -0.42,
+    -0.03
+   ],
+   "mass4s": [
+    -0.25,
+    -0.44,
+    -0.07
+   ],
+   "mass1": [
+    -0.25,
+    -0.47,
+    -0.04
+   ],
+   "passt_gut": [
+    -0.66,
+    -0.97,
+    -0.34
+   ],
+   "stummer_impuls": [
+    1.9,
+    1.4,
+    2.47
+   ],
+   "vielfalt": [
+    209,
+    213
+   ]
+  },
+  "EK2": {
+   "plaene": 1054,
+   "mass4": [
+    -0.55,
+    -0.83,
+    -0.28
+   ],
+   "mass4s": [
+    -0.65,
+    -0.9,
+    -0.39
+   ],
+   "mass1": [
+    -0.62,
+    -0.93,
+    -0.32
+   ],
+   "passt_gut": [
+    -1.17,
+    -1.62,
+    -0.72
+   ],
+   "stummer_impuls": [
+    3.27,
+    2.57,
+    4.03
+   ],
+   "vielfalt": [
+    209,
+    213
+   ]
+  }
+ },
+ "urteil": "verworfen: an den Abläufen gesichert schlechter"
+}

@@ -5,7 +5,7 @@ Zwei Fragen: Welche Regeln hindern passende Methoden daran, in den Plan zu komme
 ## Ergebnis in Kürze
 
 - **Abstand:** An 200 Trainingsbeiträgen stuft das Urteilsmodell 40 % der Methoden der App als „passt gut“ ein, bei einer Auswahl durch Opus 5.6 sind es 74 %. Zwei Urteilsmodelle bestätigen nur den Teil, der durch die Reihenfolge der Kandidaten entsteht, rund 19 Punkte.
-- **Ursache:** Bessere Gewichte holen je Schritt höchstens 6 bis 8 Punkte auf, und im ganzen Plan blieb davon nichts übrig. Ohne den Wortlaut trifft auch Opus die verwendete Methode nicht öfter als die App.
+- **Ursache:** Bessere Gewichte holen je Schritt höchstens 6 bis 8 Punkte auf, und im ganzen Plan blieb davon nichts übrig. Auch neu gelernte Gewichte mit Vorzeichenregel und ein Ausgleich auf die Häufigkeiten der Praxis halfen nicht. Ohne den Wortlaut trifft auch Opus die verwendete Methode nicht öfter als die App.
 - **Obergrenze:** Dasselbe Modell bestätigt sein „passt gut“ beim zweiten Mal nur zu 83 %. Ein Ziel von 90 % lässt sich mit diesem Maß kaum nachweisen.
 - **Eingebaut** sind vier allgemeine Regeln und zwei Fehlerbehebungen. Jede Regel nennt Eigenschaften von Methoden oder Schritten, keine nennt eine einzelne Methode:
   1. Methoden mit anderer Lernhandlung ordnen sich nach ihrem Wert ein.
@@ -379,7 +379,16 @@ Geprüft wurden 210 Werte aus dem Katalog, zum Beispiel Sozialform, Dauer oder R
 
 Wählt die App eine solche Methode, passt sie öfter gut (47,6 gegen 35,7 %). Der Schreibplatz ist vermutlich nur ein Stellvertreter für Phasen, in denen Lernende schriftlich arbeiten: Opus wählt dort Einzelarbeit, Gruppenarbeit und Versuchsplanung, die App vor allem Abrufquiz und Lern-Bingo. Auch Rückmeldung unter Lernenden kommt in der App seltener vor als in den Beiträgen (30,9 gegen 46,7 %), besteht aber nicht alle Proben.
 
-Das ist eine Spur an Trainingsdaten und noch keine Regel. Eine Regel dazu müsste durch dieselben zwei Stufen wie alle anderen.
+### Verworfen: Eigenschaften auf die Häufigkeit der Praxis bringen
+
+Die naheliegende allgemeine Regel zur Spur: Jede Methode bekommt einen Zuschlag oder Abzug, je nachdem, ob ihre Eigenschaften in den verwendeten Methoden häufiger oder seltener vorkommen als in der Wahl der App. Gelernt wurde das ohne Urteile, über 231 bis 237 Katalogwerte und getrennt nach Anbietern.
+
+| Stärke (Streuung des Zuschlags) | WLO verwendete Methode | WLO stummer Impuls | Abläufe Methode an passender Stelle | Abläufe „passt gut“ |
+|---|---|---|---|---|
+| 0,25 Punkte | +0,43 (−0,16; 0,78) | +1,71 (0,82; 2,39) | −0,25 (−0,44; −0,07) | −0,66 (−0,97; −0,34) |
+| 0,5 Punkte | +0,67 (−0,27; 1,32) | +4,31 (2,49; 5,78) | −0,65 (−0,90; −0,39) | −1,17 (−1,62; −0,72) |
+
+An WLO wird nichts gesichert besser, an den Abläufen beide Fassungen gesichert schlechter. Der Anteil der Methoden mit Schreibplatz steigt kaum (25,8 auf 26,7 %, in den Beiträgen 35,5 %). Dass die App eine Eigenschaft zu selten wählt, sagt also nicht, in welcher Stunde sie fehlt. Ein Ausgleich der Häufigkeiten hilft nicht.
 
 ## Grenzen
 
