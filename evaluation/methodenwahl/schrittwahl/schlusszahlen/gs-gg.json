@@ -1,0 +1,588 @@
+{
+ "zweck": "Gg gegen Gs: was ein Training mit der großzügigeren Lesung an den 1.113 WLO-Trainingsbeiträgen höchstens brächte. Nichts trainiert.",
+ "gs": "nur G1 bis G3 und die Kernfelder des Trainingspakets (was GeistBERT lernen konnte)",
+ "gg": "alle Werte der Einflussfälle (N, P1 bis P3, M, G1 bis G3), nur Köpfe des Lesers; identisch mit den Läufen A1, F7, F7Mw aus form-stufe0.json",
+ "ergebnis": {
+  "faelle": 1113,
+  "luecken_je_fall": {
+   "median": 12.0,
+   "p25": 10.0,
+   "p75": 14.0
+  },
+  "formen": {
+   "A1": {
+    "alle": {
+     "mass1": [
+      0.06,
+      -0.93,
+      1.35
+     ],
+     "mass1_gs": 22.11,
+     "mass1_gg": 22.17,
+     "passt_gut": [
+      0.1,
+      -1.54,
+      1.28
+     ],
+     "passt_gut_gs": 48.04,
+     "passt_gut_gg": 48.14,
+     "abdeckung_gs": 27.1,
+     "abdeckung_gg": 26.5,
+     "plan_gleich": 46.3
+    },
+    "wenige (bis 10)": {
+     "faelle": 377,
+     "mass1": [
+      0.0,
+      -1.04,
+      1.32
+     ],
+     "mass1_gs": 23.2,
+     "mass1_gg": 23.2,
+     "passt_gut": [
+      0.51,
+      -1.68,
+      2.1
+     ],
+     "passt_gut_gs": 47.35,
+     "passt_gut_gg": 47.85,
+     "abdeckung_gs": 26.3,
+     "abdeckung_gg": 26.0,
+     "plan_gleich": 49.1
+    },
+    "mittel (11 bis 13)": {
+     "faelle": 367,
+     "mass1": [
+      0.18,
+      -1.46,
+      2.0
+     ],
+     "mass1_gs": 21.94,
+     "mass1_gg": 22.12,
+     "passt_gut": [
+      0.1,
+      -2.52,
+      2.45
+     ],
+     "passt_gut_gs": 49.59,
+     "passt_gut_gg": 49.69,
+     "abdeckung_gs": 28.2,
+     "abdeckung_gg": 27.9,
+     "plan_gleich": 45.8
+    },
+    "viele (über 13)": {
+     "faelle": 369,
+     "mass1": [
+      0.0,
+      -1.52,
+      2.13
+     ],
+     "mass1_gs": 21.1,
+     "mass1_gg": 21.1,
+     "passt_gut": [
+      -0.39,
+      -3.25,
+      1.5
+     ],
+     "passt_gut_gs": 47.09,
+     "passt_gut_gg": 46.7,
+     "abdeckung_gs": 26.9,
+     "abdeckung_gg": 25.6,
+     "plan_gleich": 43.9
+    }
+   },
+   "F7": {
+    "alle": {
+     "mass1": [
+      0.43,
+      -0.41,
+      1.59
+     ],
+     "mass1_gs": 23.2,
+     "mass1_gg": 23.63,
+     "passt_gut": [
+      2.66,
+      1.23,
+      3.73
+     ],
+     "passt_gut_gs": 46.85,
+     "passt_gut_gg": 49.51,
+     "abdeckung_gs": 30.4,
+     "abdeckung_gg": 29.5,
+     "plan_gleich": 41.9
+    },
+    "wenige (bis 10)": {
+     "faelle": 377,
+     "mass1": [
+      0.18,
+      -1.04,
+      1.36
+     ],
+     "mass1_gs": 22.85,
+     "mass1_gg": 23.02,
+     "passt_gut": [
+      1.56,
+      -0.31,
+      3.29
+     ],
+     "passt_gut_gs": 47.04,
+     "passt_gut_gg": 48.6,
+     "abdeckung_gs": 29.2,
+     "abdeckung_gg": 27.9,
+     "plan_gleich": 46.4
+    },
+    "mittel (11 bis 13)": {
+     "faelle": 367,
+     "mass1": [
+      0.91,
+      -1.03,
+      3.14
+     ],
+     "mass1_gs": 23.22,
+     "mass1_gg": 24.13,
+     "passt_gut": [
+      4.34,
+      2.33,
+      6.27
+     ],
+     "passt_gut_gs": 46.22,
+     "passt_gut_gg": 50.56,
+     "abdeckung_gs": 32.3,
+     "abdeckung_gg": 31.1,
+     "plan_gleich": 40.9
+    },
+    "viele (über 13)": {
+     "faelle": 369,
+     "mass1": [
+      0.19,
+      -1.24,
+      2.25
+     ],
+     "mass1_gs": 23.57,
+     "mass1_gg": 23.76,
+     "passt_gut": [
+      1.93,
+      -1.21,
+      4.32
+     ],
+     "passt_gut_gs": 47.36,
+     "passt_gut_gg": 49.29,
+     "abdeckung_gs": 29.7,
+     "abdeckung_gg": 29.7,
+     "plan_gleich": 38.2
+    }
+   },
+   "F7Mw": {
+    "alle": {
+     "mass1": [
+      0.24,
+      -1.13,
+      1.87
+     ],
+     "mass1_gs": 23.69,
+     "mass1_gg": 23.93,
+     "passt_gut": [
+      1.75,
+      0.13,
+      3.63
+     ],
+     "passt_gut_gs": 47.9,
+     "passt_gut_gg": 49.64,
+     "abdeckung_gs": 30.4,
+     "abdeckung_gg": 29.7,
+     "plan_gleich": 44.2
+    },
+    "wenige (bis 10)": {
+     "faelle": 377,
+     "mass1": [
+      0.0,
+      -1.67,
+      1.82
+     ],
+     "mass1_gs": 23.2,
+     "mass1_gg": 23.2,
+     "passt_gut": [
+      0.36,
+      -1.87,
+      1.96
+     ],
+     "passt_gut_gs": 47.88,
+     "passt_gut_gg": 48.24,
+     "abdeckung_gs": 29.0,
+     "abdeckung_gg": 28.6,
+     "plan_gleich": 47.7
+    },
+    "mittel (11 bis 13)": {
+     "faelle": 367,
+     "mass1": [
+      0.73,
+      -1.15,
+      2.95
+     ],
+     "mass1_gs": 23.77,
+     "mass1_gg": 24.5,
+     "passt_gut": [
+      2.93,
+      0.47,
+      5.75
+     ],
+     "passt_gut_gs": 47.73,
+     "passt_gut_gg": 50.66,
+     "abdeckung_gs": 32.0,
+     "abdeckung_gg": 30.7,
+     "plan_gleich": 43.1
+    },
+    "viele (über 13)": {
+     "faelle": 369,
+     "mass1": [
+      0.0,
+      -1.68,
+      2.8
+     ],
+     "mass1_gs": 24.14,
+     "mass1_gg": 24.14,
+     "passt_gut": [
+      1.91,
+      -0.56,
+      5.02
+     ],
+     "passt_gut_gs": 48.09,
+     "passt_gut_gg": 50.0,
+     "abdeckung_gs": 30.0,
+     "abdeckung_gg": 29.9,
+     "plan_gleich": 41.7
+    }
+   }
+  },
+  "belegung_je_kopf": {
+   "ausgangspunkt": {
+    "gg": 100.0,
+    "gs": 90.2
+   },
+   "arbeitsgegenstand": {
+    "gg": 100.0,
+    "gs": 89.5
+   },
+   "hauptarbeitsform": {
+    "gg": 100.0,
+    "gs": 88.1
+   },
+   "stundenprodukt": {
+    "gg": 100.0,
+    "gs": 68.5
+   },
+   "stundenfunktion": {
+    "gg": 100.0,
+    "gs": 83.9
+   },
+   "sozialform": {
+    "gg": 100.0,
+    "gs": 72.5
+   },
+   "vorlauf": {
+    "gg": 100.0,
+    "gs": 99.6
+   },
+   "zielart": {
+    "gg": 100.0,
+    "gs": 87.6
+   },
+   "handlung": {
+    "gg": 100.0,
+    "gs": 73.0
+   },
+   "planungsprofil": {
+    "gg": 96.8,
+    "gs": 96.8
+   },
+   "fach": {
+    "gg": 0.0,
+    "gs": 90.2
+   },
+   "lernzielniveau": {
+    "gg": 98.0,
+    "gs": 98.0
+   },
+   "weltbezug": {
+    "gg": 100.0,
+    "gs": 100.0
+   },
+   "repraesentation": {
+    "gg": 99.3,
+    "gs": 99.3
+   },
+   "vorwissen": {
+    "gg": 25.2,
+    "gs": 25.2
+   },
+   "ansatz": {
+    "gg": 76.3,
+    "gs": 76.3
+   },
+   "anleitung": {
+    "gg": 99.6,
+    "gs": 99.6
+   },
+   "kompetenzbereich": {
+    "gg": 98.0,
+    "gs": 88.9
+   },
+   "wissensart": {
+    "gg": 98.2,
+    "gs": 72.2
+   },
+   "lernprozess": {
+    "gg": 100.0,
+    "gs": 80.0
+   },
+   "anforderungsbereich": {
+    "gg": 94.9,
+    "gs": 69.2
+   },
+   "begleitziel": {
+    "gg": 18.5,
+    "gs": 18.5
+   },
+   "stoffumfang": {
+    "gg": 99.3,
+    "gs": 91.8
+   },
+   "komplexitaet": {
+    "gg": 91.1,
+    "gs": 59.4
+   },
+   "sprachanforderung": {
+    "gg": 67.7,
+    "gs": 43.2
+   },
+   "zerlegbarkeit": {
+    "gg": 53.5,
+    "gs": 15.5
+   },
+   "strittigkeit": {
+    "gg": 79.7,
+    "gs": 57.2
+   },
+   "entdeckbarkeit": {
+    "gg": 61.3,
+    "gs": 29.8
+   },
+   "anlass": {
+    "gg": 91.8,
+    "gs": 91.8
+   },
+   "aufhaenger": {
+    "gg": 79.5,
+    "gs": 43.3
+   },
+   "problemfunktion": {
+    "gg": 22.2,
+    "gs": 22.2
+   },
+   "erkenntnisweg": {
+    "gg": 62.7,
+    "gs": 62.7
+   },
+   "reihenfolge": {
+    "gg": 34.5,
+    "gs": 34.5
+   },
+   "untersuchung": {
+    "gg": 61.3,
+    "gs": 61.3
+   },
+   "input": {
+    "gg": 56.0,
+    "gs": 19.2
+   },
+   "wissensquelle": {
+    "gg": 85.4,
+    "gs": 85.4
+   },
+   "aktivierung": {
+    "gg": 42.0,
+    "gs": 32.8
+   },
+   "erfahrungslernen": {
+    "gg": 72.2,
+    "gs": 48.4
+   },
+   "reflexion": {
+    "gg": 25.2,
+    "gs": 14.0
+   },
+   "transfer": {
+    "gg": 38.7,
+    "gs": 16.2
+   },
+   "uebung": {
+    "gg": 53.3,
+    "gs": 16.1
+   },
+   "facharbeitsweise": {
+    "gg": 96.9,
+    "gs": 95.5
+   },
+   "aktivitaet": {
+    "gg": 94.9,
+    "gs": 60.8
+   },
+   "kreativitaet": {
+    "gg": 66.1,
+    "gs": 25.0
+   },
+   "ausdruck": {
+    "gg": 85.4,
+    "gs": 76.4
+   },
+   "diskurs": {
+    "gg": 64.0,
+    "gs": 46.7
+   },
+   "perspektiven": {
+    "gg": 46.8,
+    "gs": 21.1
+   },
+   "praxis": {
+    "gg": 95.1,
+    "gs": 65.0
+   },
+   "anwendungsfeld": {
+    "gg": 91.9,
+    "gs": 66.1
+   },
+   "spielform": {
+    "gg": 68.1,
+    "gs": 68.1
+   },
+   "verfahren": {
+    "gg": 99.5,
+    "gs": 56.0
+   },
+   "entscheidungsrecht": {
+    "gg": 41.0,
+    "gs": 41.0
+   },
+   "loesungsweg": {
+    "gg": 18.8,
+    "gs": 18.8
+   },
+   "problemstruktur": {
+    "gg": 64.3,
+    "gs": 64.3
+   },
+   "rolle": {
+    "gg": 77.9,
+    "gs": 12.8
+   },
+   "regelung": {
+    "gg": 61.9,
+    "gs": 27.9
+   },
+   "lernwegorganisation": {
+    "gg": 76.5,
+    "gs": 52.7
+   },
+   "wer-mit-wem": {
+    "gg": 64.2,
+    "gs": 64.2
+   },
+   "zusammenarbeit": {
+    "gg": 52.7,
+    "gs": 52.7
+   },
+   "abhaengigkeit": {
+    "gg": 70.8,
+    "gs": 24.8
+   },
+   "lernendenrolle": {
+    "gg": 63.8,
+    "gs": 17.0
+   },
+   "informationsverteilung": {
+    "gg": 94.2,
+    "gs": 58.3
+   },
+   "informationsfluss": {
+    "gg": 26.1,
+    "gs": 26.1
+   },
+   "gruppenbildung": {
+    "gg": 34.3,
+    "gs": 21.7
+   },
+   "zusammenfuehrung": {
+    "gg": 29.0,
+    "gs": 19.9
+   },
+   "ergebnistraeger": {
+    "gg": 58.7,
+    "gs": 36.6
+   },
+   "bewegungsmuster": {
+    "gg": 47.7,
+    "gs": 9.5
+   },
+   "produktart": {
+    "gg": 77.9,
+    "gs": 54.8
+   },
+   "darstellungsform": {
+    "gg": 42.4,
+    "gs": 27.0
+   },
+   "sicherung": {
+    "gg": 3.4,
+    "gs": 3.4
+   },
+   "rueckmeldung": {
+    "gg": 20.6,
+    "gs": 12.8
+   },
+   "rueckmeldeform": {
+    "gg": 15.9,
+    "gs": 4.9
+   },
+   "beurteilung": {
+    "gg": 2.8,
+    "gs": 2.8
+   },
+   "unterstuetzung": {
+    "gg": 22.8,
+    "gs": 7.5
+   },
+   "material": {
+    "gg": 90.6,
+    "gs": 87.4
+   },
+   "vorliebe": {
+    "gg": 15.8,
+    "gs": 11.7
+   },
+   "unterschied": {
+    "gg": 3.3,
+    "gs": 3.3
+   },
+   "zielstruktur": {
+    "gg": 1.4,
+    "gs": 1.4
+   },
+   "differenzierungsart": {
+    "gg": 24.7,
+    "gs": 24.7
+   },
+   "zuweisung": {
+    "gg": 7.2,
+    "gs": 7.2
+   },
+   "lernstandskenntnis": {
+    "gg": 0.7,
+    "gs": 0.7
+   },
+   "heterogenitaet": {
+    "gg": 4.6,
+    "gs": 1.8
+   }
+  }
+ }
+}
