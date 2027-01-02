@@ -1,0 +1,430 @@
+{
+ "hinweis": "F1-Z: Woher kommt der Gewinn von F1? Koeffizienten je Falte (auf Standardabweichung normiert), Zerlegung nach Merkmalsgruppen,",
+ "paare": 56880,
+ "beurteilt": 12836,
+ "koeffizienten_normiert": {
+  "grund": [
+   0.213,
+   0.164,
+   0.241
+  ],
+  "stundenwert": [
+   0.939,
+   0.857,
+   1.046
+  ],
+  "elementteil": [
+   0.014,
+   -0.085,
+   0.14
+  ],
+  "phasenwert": [
+   0.122,
+   0.076,
+   0.172
+  ],
+  "schrittwert_grund": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "schrittwert_zeilen": [
+   0.359,
+   0.293,
+   0.44
+  ],
+  "sonstiges": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hinweis": [
+   0.075,
+   0.059,
+   0.087
+  ],
+  "kern_ausgangspunkt": [
+   0.473,
+   0.404,
+   0.552
+  ],
+  "kern_arbeitsgegenstand": [
+   -0.111,
+   -0.187,
+   -0.054
+  ],
+  "kern_hauptarbeitsform": [
+   -0.034,
+   -0.102,
+   0.005
+  ],
+  "kern_stundenprodukt": [
+   0.083,
+   -0.112,
+   0.151
+  ],
+  "kern_stundenfunktion": [
+   0.282,
+   0.236,
+   0.346
+  ],
+  "kern_sozialform": [
+   0.25,
+   0.066,
+   0.314
+  ],
+  "kern_vorlauf": [
+   -0.05,
+   -0.08,
+   0.03
+  ],
+  "dauer_passt": [
+   0.18,
+   0.069,
+   0.247
+  ],
+  "lernfunktion_passt": [
+   -0.206,
+   -0.344,
+   -0.104
+  ],
+  "rolle_rand": [
+   -1.219,
+   -1.607,
+   -0.973
+  ],
+  "rolle_haupt": [
+   -0.954,
+   -1.309,
+   -0.796
+  ],
+  "rolle_sicherung": [
+   -0.657,
+   -0.902,
+   -0.407
+  ]
+ },
+ "F1_voll": {
+  "schritte": 1496,
+  "passt_gut_app": 40.4,
+  "passt_gut": 46.7,
+  "gegen_app": 6.4,
+  "verwendet_app": 10.8,
+  "verwendet": 10.6,
+  "ohne_urteil": 14
+ },
+ "zerlegung": {
+  "summanden": {
+   "schritte": 1490,
+   "passt_gut_app": 40.5,
+   "passt_gut": 50.0,
+   "gegen_app": 9.5,
+   "verwendet_app": 10.7,
+   "verwendet": 12.6,
+   "ohne_urteil": 20,
+   "gleiche_mindestdauer": {
+    "schritte": 1070,
+    "passt_gut_app": 45.4,
+    "passt_gut": 50.6,
+    "gegen_app": 5.1,
+    "verwendet_app": 12.4,
+    "verwendet": 12.4,
+    "ohne_urteil": 440
+   },
+   "kuerzer_als_app": {
+    "schritte": 241,
+    "passt_gut_app": 32.8,
+    "passt_gut": 47.7,
+    "gegen_app": 14.9,
+    "verwendet_app": 6.2,
+    "verwendet": 12.4,
+    "ohne_urteil": 1269
+   },
+   "laenger_als_app": {
+    "schritte": 179,
+    "passt_gut_app": 21.2,
+    "passt_gut": 49.7,
+    "gegen_app": 28.5,
+    "verwendet_app": 6.7,
+    "verwendet": 13.4,
+    "ohne_urteil": 1331
+   }
+  },
+  "+dauer": {
+   "schritte": 1489,
+   "passt_gut_app": 40.4,
+   "passt_gut": 50.3,
+   "gegen_app": 9.9,
+   "verwendet_app": 10.7,
+   "verwendet": 12.6,
+   "ohne_urteil": 21,
+   "gleiche_mindestdauer": {
+    "schritte": 1068,
+    "passt_gut_app": 45.2,
+    "passt_gut": 50.6,
+    "gegen_app": 5.3,
+    "verwendet_app": 12.5,
+    "verwendet": 12.7,
+    "ohne_urteil": 442
+   },
+   "kuerzer_als_app": {
+    "schritte": 258,
+    "passt_gut_app": 33.7,
+    "passt_gut": 47.7,
+    "gegen_app": 14.0,
+    "verwendet_app": 6.6,
+    "verwendet": 11.6,
+    "ohne_urteil": 1252
+   },
+   "laenger_als_app": {
+    "schritte": 163,
+    "passt_gut_app": 19.6,
+    "passt_gut": 52.8,
+    "gegen_app": 33.1,
+    "verwendet_app": 5.5,
+    "verwendet": 13.5,
+    "ohne_urteil": 1347
+   }
+  },
+  "+lernfunktion": {
+   "schritte": 1483,
+   "passt_gut_app": 40.4,
+   "passt_gut": 49.7,
+   "gegen_app": 9.3,
+   "verwendet_app": 10.9,
+   "verwendet": 11.5,
+   "ohne_urteil": 27,
+   "gleiche_mindestdauer": {
+    "schritte": 1052,
+    "passt_gut_app": 44.0,
+    "passt_gut": 49.0,
+    "gegen_app": 5.0,
+    "verwendet_app": 12.2,
+    "verwendet": 11.8,
+    "ohne_urteil": 458
+   },
+   "kuerzer_als_app": {
+    "schritte": 274,
+    "passt_gut_app": 37.6,
+    "passt_gut": 50.4,
+    "gegen_app": 12.8,
+    "verwendet_app": 9.5,
+    "verwendet": 10.6,
+    "ohne_urteil": 1236
+   },
+   "laenger_als_app": {
+    "schritte": 157,
+    "passt_gut_app": 21.0,
+    "passt_gut": 52.9,
+    "gegen_app": 31.8,
+    "verwendet_app": 4.5,
+    "verwendet": 11.5,
+    "ohne_urteil": 1353
+   }
+  },
+  "+kern": {
+   "schritte": 1496,
+   "passt_gut_app": 40.4,
+   "passt_gut": 46.7,
+   "gegen_app": 6.4,
+   "verwendet_app": 10.8,
+   "verwendet": 10.6,
+   "ohne_urteil": 14,
+   "gleiche_mindestdauer": {
+    "schritte": 961,
+    "passt_gut_app": 44.2,
+    "passt_gut": 47.7,
+    "gegen_app": 3.4,
+    "verwendet_app": 12.4,
+    "verwendet": 11.4,
+    "ohne_urteil": 549
+   },
+   "kuerzer_als_app": {
+    "schritte": 269,
+    "passt_gut_app": 40.1,
+    "passt_gut": 48.7,
+    "gegen_app": 8.6,
+    "verwendet_app": 11.9,
+    "verwendet": 9.3,
+    "ohne_urteil": 1241
+   },
+   "laenger_als_app": {
+    "schritte": 266,
+    "passt_gut_app": 26.7,
+    "passt_gut": 41.4,
+    "gegen_app": 14.7,
+    "verwendet_app": 4.1,
+    "verwendet": 8.6,
+    "ohne_urteil": 1244
+   }
+  }
+ },
+ "zusatz_feste_summanden": {
+  "schritte": 1461,
+  "passt_gut_app": 40.5,
+  "passt_gut": 47.8,
+  "gegen_app": 7.3,
+  "verwendet_app": 10.8,
+  "verwendet": 11.2,
+  "ohne_urteil": 49
+ },
+ "zusatz_koeffizienten_in_werteinheiten": {
+  "kern_ausgangspunkt": [
+   2.03,
+   1.536,
+   2.358
+  ],
+  "kern_arbeitsgegenstand": [
+   -0.538,
+   -0.657,
+   -0.319
+  ],
+  "kern_hauptarbeitsform": [
+   -0.152,
+   -0.438,
+   0.094
+  ],
+  "kern_stundenprodukt": [
+   0.311,
+   -0.492,
+   0.601
+  ],
+  "kern_stundenfunktion": [
+   1.144,
+   1.039,
+   1.275
+  ],
+  "kern_sozialform": [
+   0.93,
+   0.159,
+   1.263
+  ],
+  "kern_vorlauf": [
+   -0.167,
+   -0.35,
+   0.163
+  ],
+  "dauer_passt": [
+   1.019,
+   0.546,
+   1.289
+  ],
+  "lernfunktion_passt": [
+   -0.446,
+   -0.641,
+   -0.127
+  ],
+  "rolle_rand": [
+   -5.032,
+   -6.716,
+   -3.478
+  ],
+  "rolle_haupt": [
+   -4.264,
+   -5.829,
+   -3.143
+  ],
+  "rolle_sicherung": [
+   -2.81,
+   -3.892,
+   -1.573
+  ]
+ },
+ "dauerpruefung": {
+  "F1_gleiche_mindestdauer": {
+   "schritte": 961,
+   "passt_gut_app": 44.2,
+   "passt_gut": 47.7,
+   "gegen_app": 3.4,
+   "verwendet_app": 12.4,
+   "verwendet": 11.4,
+   "ohne_urteil": 549
+  },
+  "F1_laengere_oder_gleiche": {
+   "schritte": 1227,
+   "passt_gut_app": 40.4,
+   "passt_gut": 46.3,
+   "gegen_app": 5.9,
+   "verwendet_app": 10.6,
+   "verwendet": 10.8,
+   "ohne_urteil": 283
+  },
+  "F1_kuerzer_als_app": {
+   "schritte": 269,
+   "passt_gut_app": 40.1,
+   "passt_gut": 48.7,
+   "gegen_app": 8.6,
+   "verwendet_app": 11.9,
+   "verwendet": 9.3,
+   "ohne_urteil": 1241
+  },
+  "zusatz_gleiche_mindestdauer": {
+   "schritte": 934,
+   "passt_gut_app": 44.4,
+   "passt_gut": 49.6,
+   "gegen_app": 5.1,
+   "verwendet_app": 12.2,
+   "verwendet": 12.1,
+   "ohne_urteil": 576
+  },
+  "zusatz_kuerzer_als_app": {
+   "schritte": 242,
+   "passt_gut_app": 40.9,
+   "passt_gut": 50.8,
+   "gegen_app": 9.9,
+   "verwendet_app": 12.4,
+   "verwendet": 10.3,
+   "ohne_urteil": 1268
+  }
+ },
+ "summanden_gewichte_relativ_zum_stundenwert": {
+  "grund": 1.06,
+  "stundenwert": 1.0,
+  "elementteil": 1.032,
+  "phasenwert": 0.133,
+  "schrittwert_grund": 0.0,
+  "schrittwert_zeilen": 4.95,
+  "sonstiges": 0.0,
+  "hinweis": 13.452,
+  "rolle_rand": -10.851,
+  "rolle_haupt": -8.095,
+  "rolle_sicherung": -8.378
+ },
+ "uebertrag_ablaeufe_summanden": {
+  "schritte_freie_wahl": 12068,
+  "schritte_app_fest": 1733,
+  "gleich_wie_app": 59.7,
+  "methode_im_ablauf_app": 23.4,
+  "methode_im_ablauf_summanden_f1": 26.3,
+  "rand": [
+   4818,
+   27.2,
+   27.6
+  ],
+  "haupt": [
+   4785,
+   16.5,
+   22.8
+  ],
+  "sicherung": [
+   2465,
+   29.3,
+   30.8
+  ]
+ },
+ "obergrenze_wiederholung": {
+  "hinweis": "Leiter-Paare: Anteil der zuerst mit passt gut beurteilten Paare, die im zweiten Urteil wieder passt gut sind (und umgekehrt).",
+  "sonnet_wiederholung": {
+   "erst_gut": 87,
+   "wieder_gut": 82.8,
+   "erst_nicht_gut": 113,
+   "dann_gut": 30.1
+  },
+  "opus_zweiturteil": {
+   "erst_gut": 145,
+   "wieder_gut": 77.2,
+   "erst_nicht_gut": 155,
+   "dann_gut": 32.3
+  }
+ }
+}
