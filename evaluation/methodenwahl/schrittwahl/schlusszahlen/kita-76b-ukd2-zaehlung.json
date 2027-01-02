@@ -1,0 +1,170 @@
+{
+ "zweck": "7.6b: Welche Methoden in Elementar-Trainingsabläufen (ohne die 418 Messabläufe) in der Phase „zeigen und Neugier wecken“ mit „passt gut“",
+ "ablaeufe": {
+  "ab3": 2599,
+  "unter3": 991
+ },
+ "phasen": {
+  "produktion_pd1": 337,
+  "unter3": 171,
+  "ab3": 607
+ },
+ "passt_gut_je_methode": {
+  "unter3": {
+   "aufwaermen": 27,
+   "figurenimpuls": 25,
+   "sinneserkundung": 24,
+   "bewegungslied-geschichte": 21,
+   "storytelling": 19,
+   "anfangs-abschlussritual": 15,
+   "demonstration-nachmachen": 12,
+   "bewegungsspiel-signal": 9,
+   "gebundene-musik-rhythmus": 8,
+   "gespraechskreis": 5,
+   "begriffe-verkoerpern": 5,
+   "musik-bewegung-hoeren": 4,
+   "stummer-impuls": 4,
+   "bild-leitfrage": 3,
+   "silben-rhythmus-klatschen": 2,
+   "gefuehlskarten": 2,
+   "stilleuebung": 2,
+   "godly-play": 2,
+   "handlungsbegleitendes-sprechen": 2,
+   "korrektives-feedback": 2,
+   "jeux-dramatiques": 1,
+   "vermutungen-sammeln": 1,
+   "materialarbeit-enaktiv": 1,
+   "bewegungspause": 1,
+   "klanggeschichte": 1,
+   "lernen-am-modell": 1
+  },
+  "ab3": {
+   "vermutungen-sammeln": 88,
+   "aufwaermen": 85,
+   "figurenimpuls": 75,
+   "bewegungsspiel-signal": 65,
+   "storytelling": 60,
+   "bild-leitfrage": 57,
+   "gespraechskreis": 46,
+   "demonstration-nachmachen": 26,
+   "vorhersage-aufgabe": 25,
+   "bewegungslied-geschichte": 21,
+   "vbe": 20,
+   "stummer-impuls": 13,
+   "lehrgespraech": 13,
+   "begriffe-verkoerpern": 12,
+   "musik-bewegung-hoeren": 12,
+   "brainstorming": 10,
+   "gebundene-musik-rhythmus": 10,
+   "demonstrationsexperiment": 9,
+   "hoeren-und-handeln": 8,
+   "anfangs-abschlussritual": 8,
+   "ankerfall": 7,
+   "kontrastvergleich": 6,
+   "redestabrunde": 6,
+   "stilleuebung": 5,
+   "sinneserkundung": 5,
+   "freihandexperiment": 4,
+   "entdeckendes-lernen": 4,
+   "materialarbeit-enaktiv": 3,
+   "silben-rhythmus-klatschen": 3,
+   "godly-play": 3
+  },
+  "produktion_pd1": {
+   "stummer-impuls": 133,
+   "bild-leitfrage": 34,
+   "anfangs-abschlussritual": 28,
+   "bewegungsspiel-signal": 20,
+   "gebundene-musik-rhythmus": 18,
+   "vermutungen-sammeln": 13,
+   "musik-bewegung-hoeren": 12,
+   "demonstration-nachmachen": 12,
+   "storytelling": 12,
+   "kontrastvergleich": 11,
+   "brainstorming": 11,
+   "figurenimpuls": 9,
+   "begriffe-verkoerpern": 6,
+   "aufwaermen": 4,
+   "sinneserkundung": 3,
+   "silben-rhythmus-klatschen": 3,
+   "gespraechskreis": 2,
+   "chorsprechen": 2,
+   "lehrgespraech": 2,
+   "klanggeschichte": 2,
+   "materialarbeit-enaktiv": 2,
+   "storyline-methode": 2,
+   "darstellungswechsel": 1,
+   "vbe": 1,
+   "stop-motion-erklaerfilm": 1,
+   "bildkarten-zuordnung": 1,
+   "bedingung-veraendern": 1,
+   "fantasiereise": 1,
+   "bewegungslied-geschichte": 1,
+   "blitzlicht": 1
+  }
+ },
+ "ukd2_liste": [
+  "anfangs-abschlussritual",
+  "aufwaermen",
+  "bewegungslied-geschichte",
+  "bild-leitfrage",
+  "figurenimpuls",
+  "gespraechskreis",
+  "sinneserkundung",
+  "storytelling",
+  "vermutungen-sammeln",
+  "vorhersage-aufgabe"
+ ],
+ "ukd2_liste_zaehlung": {
+  "anfangs-abschlussritual": {
+   "gesamt": 23,
+   "unter3": 15,
+   "ab3": 8
+  },
+  "aufwaermen": {
+   "gesamt": 112,
+   "unter3": 27,
+   "ab3": 85
+  },
+  "bewegungslied-geschichte": {
+   "gesamt": 42,
+   "unter3": 21,
+   "ab3": 21
+  },
+  "bild-leitfrage": {
+   "gesamt": 60,
+   "unter3": 3,
+   "ab3": 57
+  },
+  "figurenimpuls": {
+   "gesamt": 100,
+   "unter3": 25,
+   "ab3": 75
+  },
+  "gespraechskreis": {
+   "gesamt": 51,
+   "unter3": 5,
+   "ab3": 46
+  },
+  "sinneserkundung": {
+   "gesamt": 29,
+   "unter3": 24,
+   "ab3": 5
+  },
+  "storytelling": {
+   "gesamt": 79,
+   "unter3": 19,
+   "ab3": 60
+  },
+  "vermutungen-sammeln": {
+   "gesamt": 89,
+   "unter3": 1,
+   "ab3": 88
+  },
+  "vorhersage-aufgabe": {
+   "gesamt": 25,
+   "unter3": 0,
+   "ab3": 25
+  }
+ }
+}
