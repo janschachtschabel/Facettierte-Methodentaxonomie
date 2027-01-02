@@ -65,3 +65,35 @@ Situationssignale wie „kontroverses Thema“ oder „sensibles Thema“ lösen
 | sensibles Thema | 38 → 23 | 32 → 18 |
 
 Die Pläne ändern sich kaum: 1 von 1.113 und 29 von 3.000, ohne gesicherte Wirkung (Abläufe Methode −0,02, passt gut −0,04). Die Änderung behebt einen Lesefehler und ist keine gemessene Verbesserung. Eine Kontrolle an den zurückgehaltenen Fällen gab es dafür nicht.
+
+## Wie groß ist der Abstand zur LLM-Auswahl, und woher kommt er?
+
+Gemessen an 200 WLO-Trainingsbeiträgen von 43 Anbietern mit 831 Schritten. Opus 5.6 wählte für dieselben Schritte wie die App Methoden aus, jede Stufe mit etwas mehr Freiheit. Sonnet 5.5 beurteilte alle Vorschläge eines Schritts gemischt und ohne Angabe der Herkunft. Bereiche: 95 %, 2.000 Ziehungen nach Anbieter.
+
+| Auswahl | „passt gut“ | gegen die App | gut oder mit Anpassung | verwendete Methode im Plan | verschiedene Methoden |
+|---|---|---|---|---|---|
+| App | 40,0 % | | 83,9 % | 27,2 % | 112 |
+| Opus aus den freien Kandidaten der App | 62,3 % | +22,4 (16,8; 27,4) | 97,1 % | 33,1 % | 150 |
+| Opus aus dem ganzen Katalog | 73,9 % | +33,9 (30,0; 38,3) | 98,7 % | 42,2 % | 163 |
+| Opus aus dem ganzen Katalog, nur mit Merkmalen statt Text | 60,2 % | +20,2 (15,6; 25,4) | 95,3 % | 24,1 % | 149 |
+
+Der Abstand von 34 Punkten zerfällt in zwei Teile:
+
+- **Ordnung, rund 22 Punkte:** Die passende Methode war Kandidat, stand aber nicht vorn.
+- **Ausschluss, rund 12 Punkte:** Die passende Methode war nach den Regeln kein freier Kandidat.
+
+Quer dazu liegt, was Opus nur aus dem Wortlaut wissen kann: ohne Text verliert es 14 Punkte. Mit Merkmalen allein trifft Opus die verwendete Methode nicht öfter als die App (24,1 gegen 27,2 %).
+
+| „passt gut“ je Rolle | Schritte | App | aus den Kandidaten | ganzer Katalog |
+|---|---|---|---|---|
+| Einstieg | 259 | 52,9 % | 76,1 % | 79,2 % |
+| Hauptschritt | 386 | 32,1 % | 58,8 % | 68,9 % |
+| Sicherung | 183 | 37,2 % | 49,7 % | 76,5 % |
+
+Im Einstieg und im Hauptschritt liegt es vor allem an der Ordnung, in der Sicherung vor allem am Ausschluss.
+
+In 222 Schritten passte die Wahl aus den Kandidaten gut und die der App nicht. Die bessere Methode stand dort im Mittel (Median) auf Rang 5. Den Vorsprung der App-Methode trug fast allein der Stundenwert, also Merkmale der ganzen Stunde (+2,04 von +2,18). Der Schrittwert sprach schon für die bessere Methode (−0,16). Das ist ein Hinweis und noch kein Beleg: Der Stundenwert streut am stärksten und trägt deshalb auch richtige Siege.
+
+Die Hauptarbeitsform der Stunde kommt in den Hauptschritten der App so oft vor wie bei den verwendeten Methoden (61 gegen 59 %). Die App verfehlt also nicht die Tätigkeit der Stunde.
+
+Frühere Messungen nannten 89,7 % für Opus gegen 52,3 % für die App. Dort war die Hälfte der Fälle künstlich. Der Abstand ist mit 37 und 34 Punkten ähnlich, das Niveau bei echten Beiträgen niedriger.
