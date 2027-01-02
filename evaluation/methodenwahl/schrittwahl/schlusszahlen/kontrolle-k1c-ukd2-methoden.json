@@ -1,0 +1,15 @@
+{
+ "hinweis": "K1c: Methodenliste des Schritts ukd2 der Kette angebot-unter-drei (data/ketten.json, nurTypisch bleibt).",
+ "kette": "angebot-unter-drei",
+ "schritt": "ukd2",
+ "methoden": [
+  "stummer-impuls",
+  "anfangs-abschlussritual",
+  "aufwaermen",
+  "bewegungslied-geschichte",
+  "figurenimpuls",
+  "gespraechskreis",
+  "sinneserkundung",
+  "storytelling"
+ ]
+}
