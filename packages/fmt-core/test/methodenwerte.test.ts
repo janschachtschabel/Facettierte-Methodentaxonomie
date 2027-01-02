@@ -167,6 +167,20 @@ describe('Methodenwerte in der Planung', () => {
     }
   });
 
+  it('Schalter reflexionMetakognitiv und doppelteInstruktion: aus dem Standard heraus unverändert, eingeschaltet weitere Kandidaten', () => {
+    expect(schrittwahl.reflexionMetakognitiv).toBe(false);
+    expect(schrittwahl.doppelteInstruktion).toBe(3.5);
+    const werk = { text: 'Technik Klasse 8, ein Vogelhaus bauen und über das eigene Lernen nachdenken, 90 Minuten', zieltyp: 'produktion' } as MatchRequest;
+    const kandidaten = (r: AblaufMatchResult) => r.schritte!.map((s) => [s.baustein, ...(s.alternativen ?? []).map((x) => x.baustein)]);
+    const vorher = kandidaten(plan(mit, werk));
+    try {
+      schrittwahl.reflexionMetakognitiv = true;
+      expect(kandidaten(plan(mit, werk))).not.toEqual(vorher);
+    } finally {
+      schrittwahl.reflexionMetakognitiv = false;
+    }
+  });
+
   it('Schrittwahl: v3 ist der Standard (Messung 31.12.), die Arten ändern nur die Methoden, nicht die Schritte', () => {
     expect(schrittwahl.art).toBe('v3');
     const v3 = plan(mit, anfrage);

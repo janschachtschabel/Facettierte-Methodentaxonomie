@@ -65,6 +65,8 @@ export interface MalusKontext {
   /** Whether a method is a presentation by the teacher. */
   darbietung: (b: Baustein) => boolean;
   werte: RegelWerte;
+  /** Weight of a second teacher-led presentation, when it differs from the default. */
+  doppelteInstruktion?: number;
 }
 
 const HOHE_STUFEN = new Set(['sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung']);
@@ -160,7 +162,7 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
       const ub = k.bausteine.get(kennung);
       return Boolean(ub && plenumsInstruktion(ub, k.darbietung));
     });
-    if (schonDa) p += KONTEXT_GEWICHT.doppelteInstruktion;
+    if (schonDa) p += k.doppelteInstruktion ?? KONTEXT_GEWICHT.doppelteInstruktion;
   }
   return p;
 }

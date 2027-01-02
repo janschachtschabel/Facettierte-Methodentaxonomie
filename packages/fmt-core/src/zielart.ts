@@ -99,10 +99,19 @@ export function wissensartenVon(b: Pick<Baustein, 'aufgabe'>): string[] {
   return (b.aufgabe || []).filter((x) => WISSENSARTEN.includes(x));
 }
 
-/** Whether the method delivers its learning state for a knowledge type the chain step asks for. */
-export function traegtWissensart(b: Pick<Baustein, 'aufgabe'>, schritt: Pick<KettenSchritt, 'rolle' | 'wissensart'>): boolean {
+/**
+ * Whether the method delivers its learning state for a knowledge type the chain step asks for. With `reflexion`, a step whose
+ * learning function is metacognition also takes methods on metacognitive knowledge: thinking about one's learning is its point,
+ * whatever the lesson was about (2027-01-02).
+ */
+export function traegtWissensart(
+  b: Pick<Baustein, 'aufgabe'>,
+  schritt: Pick<KettenSchritt, 'rolle' | 'wissensart'> & Partial<Pick<KettenSchritt, 'funktion'>>,
+  reflexion = false
+): boolean {
   if (schritt.rolle === 'rand' || !schritt.wissensart?.length) return true;
   const eigene = wissensartenVon(b);
+  if (reflexion && schritt.funktion?.includes('metakognition') && eigene.includes('metakognitiv')) return true;
   return schritt.wissensart.some((w) => eigene.includes(w));
 }
 
